@@ -2,7 +2,7 @@
    The same units, labs and questions are used in the Hands-On Lab videos on YouTube.
 
    HOL_UNITS  the 5 units and 16 labs (17 videos, because Lab 1 has two parts). A lab with a `slug`
-              has its own page at hands-on-labs/<slug>/; the others show "Coming soon".
+              has its own page at hands-on-labs/<slug>/; a lab without one shows "Coming soon".
    HOL_LABS   full content for a live lab, keyed by slug:
      sim        which simulator to run ('router' or 'cafe') and its starting settings (`start`)
      fixes      what the student must fix. `check(s)` gets the simulator's settings and returns true when fixed.
@@ -50,17 +50,17 @@
       ] },
     { n: 4, title: 'Watch and Detect', blurb: 'See traffic, read logs, catch a password attack and check whether a file has been changed.',
       labs: [
-        { num: '9', title: 'See the Traffic', does: 'Packet capture: Telnet password in plain text vs SSH', los: '3.1.A, 3.1.B, 3.5.A' },
-        { num: '10', title: 'Find the Attack in the Logs', does: 'Network log reading, IDS alert, choosing a detection method', los: '3.5.A to 3.5.E' },
-        { num: '11', title: 'Catch a Password Attack', does: 'Failed-login logs, lockout settings, MFA', los: '4.2.B, 4.2.D, 4.4.D' },
-        { num: '12', title: 'Has This File Been Changed?', does: "Check a file's hash on Windows and Linux", los: '5.6.D' }
+        { num: '9', title: 'See the Traffic', does: 'Packet capture: Telnet password in plain text vs SSH', los: '3.1.A, 3.1.B, 3.5.A', slug: 'lab-9' },
+        { num: '10', title: 'Find the Attack in the Logs', does: 'Network log reading, IDS alert, choosing a detection method', los: '3.5.A to 3.5.E', slug: 'lab-10' },
+        { num: '11', title: 'Catch a Password Attack', does: 'Failed-login logs, lockout settings, MFA', los: '4.2.B, 4.2.D, 4.4.D', slug: 'lab-11' },
+        { num: '12', title: 'Has This File Been Changed?', does: "Check a file's hash on Windows and Linux", los: '5.6.D', slug: 'lab-12' }
       ] },
     { n: 5, title: 'Attack and Defense', safety: true, blurb: 'See an attack on a practice network, find it in the logs, then fix it. Practice equipment only.',
       labs: [
-        { num: '13', title: 'Evil Twin and Rogue Access Point', does: 'See the attack in a simulator, then defend', los: '1.3.B, 3.1.A, 3.1.C' },
-        { num: '14', title: 'Flood the Switch, Then Fix It', does: 'MAC flooding and ARP poisoning, then port security', los: '3.1.A, 3.1.B' },
-        { num: '15', title: 'Who Can Open This File?', does: 'Linux permissions and chmod, least privilege', los: '5.2.A, 5.2.C, 5.2.D' },
-        { num: '16', title: 'Break and Fix a Login Form', does: 'SQL injection on a practice app, find it in the log, fix it', los: '5.1.A to 5.1.C, 5.6.E' }
+        { num: '13', title: 'Evil Twin and Rogue Access Point', does: 'See the attack in a simulator, then defend', los: '1.3.B, 3.1.A, 3.1.C', slug: 'lab-13' },
+        { num: '14', title: 'Flood the Switch, Then Fix It', does: 'MAC flooding and ARP poisoning, then port security', los: '3.1.A, 3.1.B', slug: 'lab-14' },
+        { num: '15', title: 'Who Can Open This File?', does: 'Linux permissions and chmod, least privilege', los: '5.2.A, 5.2.C, 5.2.D', slug: 'lab-15' },
+        { num: '16', title: 'Break and Fix a Login Form', does: 'SQL injection on a practice app, find it in the log, fix it', los: '5.1.A to 5.1.C, 5.6.E', slug: 'lab-16' }
       ] }
   ];
 

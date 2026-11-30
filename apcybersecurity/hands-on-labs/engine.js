@@ -106,11 +106,11 @@
         return `<li class="fix"><div class="t"><span class="mk"></span><span>${ui.hints[f.id] ? esc(f.label) : 'Something is still unsafe'}</span></div>
           <div class="hint">${ui.hints[f.id] ? esc(f.hint) : `<button class="linkish" data-hint="${f.id}">Show a hint</button>`}</div></li>`;
       }).join('')}</ul>
-      <div><span class="label">Challenge · ${bonusDone} of ${LAB.bonus.length}</span>
+      ${LAB.bonus.length ? '' : '<!--'}<div><span class="label">Challenge · ${bonusDone} of ${LAB.bonus.length}</span>
         <ul class="fixes" style="margin-top:6px">${LAB.bonus.map(f => {
           const ok = safeCheck(f, S);
           return `<li class="fix${ok ? ' ok' : ''}"><div class="t"><span class="mk">${ok ? '✓' : ''}</span><span>${esc(f.label)}</span></div>${ok ? `<div class="why">${esc(f.why)} ${lessonLink(f.lesson)}</div>` : ''}</li>`;
-        }).join('')}</ul></div>
+        }).join('')}</ul></div>${LAB.bonus.length ? '' : '-->'}
       ${S.mistakes && S.mistakes.length ? `<div><span class="label" style="color:var(--bad)">Risky moves</span><ul style="margin:4px 0 0;padding-left:18px">${S.mistakes.map(m => `<li class="oops">${esc(m)}</li>`).join('')}</ul></div>` : ''}
       <div>${ui.confirmReset ? `<span style="font-size:14px">Start over from the beginning?</span> <button class="btn small" data-reset="yes">Yes, start over</button> <button class="btn small" data-reset="no">Cancel</button>`
         : `<button class="btn small" data-reset="ask">Start over</button>`}</div>`;
