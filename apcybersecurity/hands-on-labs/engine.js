@@ -24,8 +24,9 @@
     usedHotspot: false, refusedProfile: false, mistakes: []
   };
   const fresh = () => clone(LAB.sim.type === 'cafe' ? CAFE_START : LAB.sim.start);
+  const startPageOf = () => LAB.sim.startPage || (LAB.sim.pages && LAB.sim.pages[0].id);
   let S = Object.assign(fresh(), store.get(KEY) || {});
-  const ui = { page: LAB.sim.startPage, msg: null, hints: {}, fwProg: null, pass: {}, confirmReset: false, site: 'grades' };
+  const ui = { page: startPageOf(), msg: null, hints: {}, fwProg: null, pass: {}, confirmReset: false, site: 'grades' };
   const Q = store.get(QKEY) || { mc: null, frq: {}, shown: {} };
   const save = () => store.set(KEY, S);
   const saveQ = () => store.set(QKEY, Q);
@@ -84,7 +85,7 @@
 
   const simEl = document.getElementById('sim'), scoreEl = document.getElementById('score'), qEl = document.getElementById('questions');
 
-  function update() { (LAB.sim.type === 'cafe' ? renderCafe : renderRouter)(); renderScore(); save(); }
+  function update() { ({ cafe: renderCafe, panel: renderPanel, router: renderRouter })[LAB.sim.type](); renderScore(); save(); }
 
   // ---------- score panel ----------
   function renderScore() {
@@ -122,7 +123,7 @@
     if (!r) return;
     if (r.dataset.reset === 'ask') ui.confirmReset = true;
     else if (r.dataset.reset === 'no') ui.confirmReset = false;
-    else { S = fresh(); ui.confirmReset = false; ui.page = LAB.sim.startPage; ui.msg = null; ui.hints = {}; ui.site = 'grades'; termLines = []; }
+    else { S = fresh(); ui.confirmReset = false; ui.page = startPageOf(); ui.msg = null; ui.hints = {}; ui.site = 'grades'; termLines = []; }
     update();
   });
 
@@ -305,6 +306,13 @@
     termLines.push('> ' + cmd);
     const lan = '192.168.0.101';
     if (!cmd) return;
+    if (LAB.sim.type === 'panel') {
+      S.usedCmd = true;
+      if (low === 'clear' || low === 'cls') { termLines = []; return; }
+      const r = LAB.sim.cmds(cmd, S);
+      termLines.push(...(r || ["'" + cmd.split(/\s+/)[0] + "' is not a command here. Type help."]));
+      return;
+    }
     if (low === 'help') termLines.push('Commands: ipconfig, ipconfig /all, ip route, ip a, ping <address>, nslookup <name>, clear');
     else if (low === 'ipconfig' || low === 'ipconfig /all') {
       S.usedCmd = true;
@@ -532,6 +540,101 @@
     ui.page = 'browser';
   }
 
+  // ---------- panel simulator: a data-driven device admin page (Labs 3 and up) ----------
+  // LAB.sim = { type:'panel', title, addr, who, intro, start, pages:[{ id, label, desc, fields:[...], tests }], cmds(cmd, S) }
+  // Field types: select, toggle, text, info, pre, note, ask, table, rules, button. `k` is a dotted path into the settings.
+  const getP = (o, p) => p.split('.').reduce((a, k) => a == null ? a : a[k], o);
+  const setP = (o, p, v) => { const ks = p.split('.'); let a = o; for (let i = 0; i < ks.length - 1; i++) a = a[ks[i]]; a[ks[ks.length - 1]] = v; };
+  const val = (v, s) => typeof v === 'function' ? v(s) : v;
+  const opts = (list, cur) => list.map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}"${String(cur) === String(v) ? ' selected' : ''}>${esc(t)}</option>`; }).join('');
+  function cell(c, name, v) {
+    if (c.type === 'ro') return esc(v);
+    if (c.type === 'select') return `<select name="${name}" aria-label="${esc(c.label)}">${opts(c.options, v)}</select>`;
+    if (c.type === 'toggle') return `<input type="checkbox" name="${name}" aria-label="${esc(c.label)}"${v ? ' checked' : ''}>`;
+    return `<input type="text" name="${name}" value="${esc(v)}" aria-label="${esc(c.label)}" style="max-width:${c.w || 140}px" autocomplete="off" spellcheck="false">`;
+  }
+  function fieldHtml(f) {
+    const v = f.k ? getP(S, f.k) : undefined;
+    switch (f.type) {
+      case 'select': return row(f.label, `<select name="${f.k}">${opts(val(f.options, S), v)}</select>${f.help ? `<div style="font-size:13px;color:#65717E">${esc(f.help)}</div>` : ''}`);
+      case 'toggle': return row(f.label, sw(f.k, v, f.text || 'On'));
+      case 'text': return row(f.label, `<input type="text" name="${f.k}" value="${esc(v)}" autocomplete="off" spellcheck="false" placeholder="${esc(f.placeholder || '')}">`);
+      case 'info': return row(f.label, val(f.value, S));
+      case 'note': return `<p class="desc" style="margin:10px 0">${val(f.value, S)}</p>`;
+      case 'pre': return `${f.label ? `<h4 style="margin:12px 0 6px">${esc(f.label)}</h4>` : ''}<div class="r-log">${val(f.value, S)}</div>`;
+      case 'button': return `<div class="r-actions"><button class="r-btn${f.ghost ? ' ghost' : ''}" data-pact="${f.id}">${esc(f.text)}</button>${f.status ? `<span class="r-msg ok">${val(f.status, S) || ''}</span>` : ''}</div>`;
+      case 'ask': {
+        const ans = v == null ? '' : String(v), ok = ans !== '' && f.answer(ans);
+        return `<div class="r-group" style="margin-top:12px"><h4>${esc(f.label)}</h4><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">
+          ${f.options ? `<select name="${f.k}"><option value="">Choose…</option>${opts(f.options, ans)}</select>` : `<input type="text" name="${f.k}" value="${esc(ans)}" style="max-width:220px;border:1px solid #B9C1CA;border-radius:6px;padding:6px 8px" autocomplete="off">`}
+          <button class="r-btn ghost" data-ask="${f.k}">Check</button>${ans !== '' ? `<span class="r-msg ${ok ? 'ok' : 'err'}">${esc(ok ? f.ok : f.no)}</span>` : ''}</div></div>`;
+      }
+      case 'table': {
+        const rows = getP(S, f.k) || [];
+        return `${f.label ? `<h4 style="margin:12px 0 6px">${esc(f.label)}</h4>` : ''}<div style="overflow-x:auto"><table class="r-table"><thead><tr>${f.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}</tr></thead><tbody>
+          ${rows.map((r, i) => `<tr>${f.cols.map(c => `<td>${cell(c, `${f.k}.${i}.${c.key}`, r[c.key])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+      }
+      case 'rules': {
+        const rows = getP(S, f.k) || [];
+        return `${f.label ? `<h4 style="margin:12px 0 6px">${esc(f.label)}</h4>` : ''}<div style="overflow-x:auto"><table class="r-table"><thead><tr><th>#</th>${f.cols.map(c => `<th>${esc(c.label)}</th>`).join('')}<th>Move</th></tr></thead><tbody>
+          ${rows.map((r, i) => `<tr><td><b>${i + 1}</b></td>${f.cols.map(c => `<td>${cell(c, `${f.k}.${i}.${c.key}`, r[c.key])}</td>`).join('')}
+            <td style="white-space:nowrap"><button class="r-btn ghost" data-rule="up" data-k="${f.k}" data-i="${i}" aria-label="Move rule ${i + 1} up"${i ? '' : ' disabled'}>↑</button> <button class="r-btn ghost" data-rule="down" data-k="${f.k}" data-i="${i}" aria-label="Move rule ${i + 1} down"${i < rows.length - 1 ? '' : ' disabled'}>↓</button> <button class="r-btn danger" data-rule="del" data-k="${f.k}" data-i="${i}" aria-label="Delete rule ${i + 1}">✕</button></td></tr>`).join('')}
+          </tbody></table></div><div class="r-actions"><button class="r-btn ghost" data-rule="add" data-k="${f.k}">Add a rule</button><span class="desc" style="margin:0;font-size:13px">Rules are checked top to bottom; the first match wins.</span></div>`;
+      }
+    }
+    return '';
+  }
+  function testsHtml(pg) {
+    if (!pg.tests) return '';
+    const rules = getP(S, pg.tests.k) || [];
+    return `<div class="r-group" style="margin-top:14px"><h4>Test traffic (uses the saved rules)</h4><table class="r-table"><thead><tr><th>Packet</th><th>Result</th><th>Should be</th></tr></thead><tbody>
+      ${pg.tests.list.map(t => { const d = window.HOL_FW.decide(rules, t.pkt), good = d.allow === t.allow;
+        return `<tr><td>${esc(t.label)}</td><td><b style="color:${d.allow ? '#1E7B4A' : '#B3392B'}">${d.allow ? 'Allowed' : 'Blocked'}</b> <small style="color:#65717E">${d.i < 0 ? 'no rule matched: implicit deny' : 'by rule ' + (d.i + 1)}</small></td><td>${t.allow ? 'Allowed' : 'Blocked'} ${good ? '✓' : '✗'}</td></tr>`; }).join('')}
+      </tbody></table></div>`;
+  }
+  function renderPanel() {
+    const P = LAB.sim, pg = P.pages.find(x => x.id === ui.page) || P.pages[0];
+    const hasSave = pg.fields.some(f => ['select', 'toggle', 'text', 'table', 'rules'].includes(f.type));
+    simEl.innerHTML = `${P.intro ? `<div class="card" style="padding:14px 18px;margin-bottom:12px"><span class="label">The setup</span><p style="margin:4px 0 0">${P.intro}</p></div>` : ''}
+      <div class="win" role="region" aria-label="${esc(P.title)}">
+        <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="addr"><span class="sec-chip lock">🔒</span><input value="${esc(P.addr)}" readonly aria-label="Address"></span></div>
+        <div class="page"><div class="r-top"><b>${esc(P.title)}</b><span class="sp"></span><small>${esc(P.who || '')}</small></div>
+          <div class="r-body"><nav class="r-menu" aria-label="Menu">${P.pages.map(p => `<button data-page="${p.id}" class="${pg.id === p.id ? 'on' : ''}">${esc(p.label)}</button>`).join('')}</nav>
+          <div class="r-main" data-page-body="${pg.id}"><h3>${esc(pg.label)}</h3>${pg.desc ? `<p class="desc">${pg.desc}</p>` : ''}
+            ${pg.fields.map(fieldHtml).join('')}${hasSave ? saveBtn(pg.id) : msgHtml(pg.id)}${testsHtml(pg)}</div></div></div></div>
+      ${P.cmds ? `<details class="term-wrap"${termLines.length ? ' open' : ''}><summary style="cursor:pointer;font-weight:700;margin-top:12px">${esc(P.termTitle || 'Command line')}</summary>
+        <div class="term"><div class="out" id="tout">${termLines.map(esc).join('\n')}</div>
+          <form data-form="term"><label for="tin">${esc(P.prompt || '>')}</label><input id="tin" name="c" autocomplete="off" spellcheck="false" aria-label="Command"></form></div></details>` : ''}`;
+    const out = document.getElementById('tout'); if (out) out.scrollTop = out.scrollHeight;
+  }
+  function readPanel() {
+    const body = simEl.querySelector('[data-page-body]'); if (!body) return;
+    body.querySelectorAll('[name]').forEach(el => {
+      if (el.closest('[data-ask-wrap]')) return;
+      const n = el.name; if (LAB.sim.pages.some(p => p.fields.some(f => f.type === 'ask' && f.k === n))) return;
+      setP(S, n, el.type === 'checkbox' ? el.checked : el.value.trim());
+    });
+  }
+  simEl.addEventListener('click', e => {
+    if (LAB.sim.type !== 'panel') return;
+    const t = e.target.closest('[data-page],[data-save],[data-rule],[data-ask],[data-pact]');
+    if (!t) return;
+    const pg = LAB.sim.pages.find(x => x.id === ui.page) || LAB.sim.pages[0];
+    if (t.dataset.page) { ui.page = t.dataset.page; ui.msg = null; }
+    else if (t.dataset.save) { readPanel(); const m = pg.onSave ? pg.onSave(S) : null; ui.msg = { page: pg.id, text: (m && m.text) || 'Saved.', ok: !m || m.ok !== false }; }
+    else if (t.dataset.rule) {
+      readPanel();
+      const list = getP(S, t.dataset.k), i = +t.dataset.i, a = t.dataset.rule;
+      if (a === 'up' && i > 0) [list[i - 1], list[i]] = [list[i], list[i - 1]];
+      else if (a === 'down' && i < list.length - 1) [list[i + 1], list[i]] = [list[i], list[i + 1]];
+      else if (a === 'del') list.splice(i, 1);
+      else if (a === 'add') list.push(clone(pg.newRule || pg.fields.find(f => f.type === 'rules').blank));
+      ui.msg = { page: pg.id, text: 'Rules changed and saved.', ok: true };
+    } else if (t.dataset.ask) { const el = simEl.querySelector(`[name="${t.dataset.ask}"]`); setP(S, t.dataset.ask, el ? el.value.trim() : ''); }
+    else if (t.dataset.pact) { readPanel(); const f = pg.fields.find(x => x.id === t.dataset.pact); const m = f && f.run ? f.run(S) : null; if (m) ui.msg = { page: pg.id, text: m, ok: true }; }
+    update();
+  });
+
   // ---------- questions ----------
   function renderQuestions() {
     const { mc, frq } = LAB.questions;
@@ -539,7 +642,7 @@
     const picked = Q.mc;
     qEl.innerHTML = `
       <div class="card q"><span class="label">Review question · ${esc(mc.lo)}</span>
-        <div class="stim" style="margin-top:8px">${esc(mc.stim)}</div>
+        ${mc.stim ? `<div class="stim" style="margin-top:8px">${esc(mc.stim)}</div>` : '<div style="height:8px"></div>'}
         <h3>${esc(mc.q)}</h3>
         <div class="choices">${mc.a.map((t, i) => `<button class="choice${picked != null ? (i === mc.c ? ' right' : i === picked ? ' wrong' : '') : ''}" data-mc="${i}"${picked != null ? ' disabled' : ''}><span class="letter">(${L[i]})</span> ${esc(t)}</button>`).join('')}</div>
         ${picked != null ? `<div class="solution"><h4>${picked === mc.c ? 'Correct.' : 'Not quite.'} The answer is (${L[mc.c]}).</h4><p style="margin:0">${esc(mc.why)}</p>
@@ -549,7 +652,7 @@
         <div class="stim" style="margin-top:8px">${esc(frq.stem)}</div>
         ${frq.parts.map((pt, i) => `<div class="frq-part"><h3 style="font-size:17px">${esc(pt.p)}</h3>
           <textarea data-frq="${i}" aria-label="Your answer to part ${'abc'[i]}" placeholder="Write your answer, then compare it with the model answer.">${esc(Q.frq[i] || '')}</textarea>
-          ${Q.shown[i] ? `<div class="model"><b>Model answer.</b> ${esc(pt.model)}<ul>${pt.rubric.map(r => `<li>${esc(r)}</li>`).join('')}</ul><small class="muted">A full-credit answer does both things in the list. Your answer is not saved anywhere except this browser.</small></div>`
+          ${Q.shown[i] ? `<div class="model"><b>Model answer.</b> ${esc(pt.model)}${pt.rubric && pt.rubric.length ? `<ul>${pt.rubric.map(r => `<li>${esc(r)}</li>`).join('')}</ul><small class="muted">A full-credit answer does both things in the list.</small>` : ''}</div>`
             : `<button class="btn small" data-show="${i}" style="margin-top:6px">Show the model answer</button>`}</div>`).join('')}
       </div>`;
   }

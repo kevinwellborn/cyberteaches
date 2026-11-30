@@ -38,19 +38,19 @@
       ] },
     { n: 2, title: 'Build a Bigger Network', blurb: 'Grow from one home router to a school network with a switch, access points, DHCP and VLANs.',
       labs: [
-        { num: '3', title: 'WiFi for a 200-Person School', does: 'Router, switch, access points, DHCP pool that runs out', los: '3.2.B, 3.3.A' },
-        { num: '4', title: 'Split the Network with VLANs', does: 'Staff, student and guest segments, subnets', los: '3.3.A, 3.3.B' },
-        { num: '5', title: 'Secure the Router and Switch', does: 'SSH instead of Telnet, port security, MAC filtering, config audit', los: '3.2.A' }
+        { num: '3', title: 'WiFi for a 200-Person School', does: 'Router, switch, access points, DHCP pool that runs out', los: '3.2.A, 3.2.B, 3.3.A, 3.3.B' , slug: 'lab-3' },
+        { num: '4', title: 'Split the Network with VLANs', does: 'Staff, student and guest segments, subnets', los: '3.3.A, 3.3.B' , slug: 'lab-4' },
+        { num: '5', title: 'Secure the Router and Switch', does: 'SSH instead of Telnet, port security, MAC filtering, config audit', los: '3.2.A' , slug: 'lab-5' }
       ] },
     { n: 3, title: 'Firewalls', blurb: 'Read and write firewall rules, decide where the firewall goes, and turn on the firewall on your own device.',
       labs: [
-        { num: '6', title: 'Read and Write Firewall Rules', does: 'Rule list, allow and deny, order of rules', los: '3.4.B, 3.4.D' },
-        { num: '7', title: 'Where the Firewall Goes', does: 'Firewall types, screened subnet (DMZ) for a web server', los: '3.4.A, 3.4.C' },
-        { num: '8', title: "Turn On Your Device's Firewall", does: 'Host firewall on Windows and Linux, updates', los: '4.3.C, 4.3.D' }
+        { num: '6', title: 'Read and Write Firewall Rules', does: 'Rule list, allow and deny, order of rules', los: '3.4.B, 3.4.D' , slug: 'lab-6' },
+        { num: '7', title: 'Where the Firewall Goes', does: 'Firewall types, screened subnet (DMZ) for a web server', los: '3.4.A, 3.4.C' , slug: 'lab-7' },
+        { num: '8', title: "Turn On Your Device's Firewall", does: 'Host firewall on Windows and Linux, updates', los: '4.3.C, 4.3.D' , slug: 'lab-8' }
       ] },
     { n: 4, title: 'Watch and Detect', blurb: 'See traffic, read logs, catch a password attack and check whether a file has been changed.',
       labs: [
-        { num: '9', title: 'See the Traffic', does: 'Packet capture: Telnet password in plain text vs SSH', los: '3.1.B, 3.5.A' },
+        { num: '9', title: 'See the Traffic', does: 'Packet capture: Telnet password in plain text vs SSH', los: '3.1.A, 3.1.B, 3.5.A' },
         { num: '10', title: 'Find the Attack in the Logs', does: 'Network log reading, IDS alert, choosing a detection method', los: '3.5.A to 3.5.E' },
         { num: '11', title: 'Catch a Password Attack', does: 'Failed-login logs, lockout settings, MFA', los: '4.2.B, 4.2.D, 4.4.D' },
         { num: '12', title: 'Has This File Been Changed?', does: "Check a file's hash on Windows and Linux", los: '5.6.D' }
@@ -59,10 +59,38 @@
       labs: [
         { num: '13', title: 'Evil Twin and Rogue Access Point', does: 'See the attack in a simulator, then defend', los: '1.3.B, 3.1.A, 3.1.C' },
         { num: '14', title: 'Flood the Switch, Then Fix It', does: 'MAC flooding and ARP poisoning, then port security', los: '3.1.A, 3.1.B' },
-        { num: '15', title: 'Who Can Open This File?', does: 'Linux permissions and chmod, least privilege', los: '5.2' },
-        { num: '16', title: 'Break and Fix a Login Form', does: 'SQL injection on a practice app, find it in the log, fix it', los: '5.1, 5.6.E' }
+        { num: '15', title: 'Who Can Open This File?', does: 'Linux permissions and chmod, least privilege', los: '5.2.A, 5.2.C, 5.2.D' },
+        { num: '16', title: 'Break and Fix a Login Form', does: 'SQL injection on a practice app, find it in the log, fix it', los: '5.1.A to 5.1.C, 5.6.E' }
       ] }
   ];
+
+
+  // Firewall helper used by the rule labs: rules are checked top to bottom, the first match decides,
+  // and traffic that matches no rule is blocked (implicit deny).
+  const ipNum = ip => String(ip).split('.').reduce((a, b) => a * 256 + (+b || 0), 0);
+  function inNet(ip, net) {
+    if (net == null || net === '' || /^any$/i.test(net)) return true;
+    if (!/^\d{1,3}(\.\d{1,3}){3}(\/\d{1,2})?$/.test(String(net).trim())) return false;
+    const [n, b] = String(net).trim().split('/'), bits = b == null ? 32 : +b;
+    if (bits === 0) return true;
+    const mask = bits >= 32 ? 0xFFFFFFFF : (0xFFFFFFFF << (32 - bits)) >>> 0;
+    return ((ipNum(ip) & mask) >>> 0) === ((ipNum(n) & mask) >>> 0);
+  }
+  const anyish = v => v == null || v === '' || /^(any|all)$/i.test(String(v).trim());
+  function matches(r, p) {
+    if (r.dir && !/^any$/i.test(r.dir) && p.dir && r.dir !== p.dir) return false;
+    if (!anyish(r.proto) && p.proto && String(r.proto).toUpperCase() !== String(p.proto).toUpperCase()) return false;
+    if (!inNet(p.src, r.src) || !inNet(p.dst, r.dst) || !inNet(p.remote, r.remote)) return false;
+    if (!anyish(r.port) && String(r.port).trim() !== String(p.port)) return false;
+    return true;
+  }
+  const HOL_FW = {
+    inNet,
+    decide(rules, p) {
+      for (let i = 0; i < (rules || []).length; i++) if (matches(rules[i], p)) return { i, allow: /^(permit|allow)$/i.test(rules[i].act) };
+      return { i: -1, allow: false };
+    }
+  };
 
   // ---- shared helpers for the checks ----
   const SAFE_MODES = ['WPA3', 'WPA2-WPA3', 'WPA2-AES'];
@@ -368,4 +396,5 @@
   window.HOL_UNITS = HOL_UNITS;
   window.HOL_LABS = HOL_LABS;
   window.HOL_STICKER_WIFI = STICKER_WIFI;
+  window.HOL_FW = HOL_FW;
 })();

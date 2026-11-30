@@ -60,6 +60,8 @@ ol.chk li::before{content:"";flex:none;width:12px;height:12px;border:1.5px solid
 <div class="bar"><a href="../">← All Hands-On Labs</a><span class="sp"></span><span id="sw"></span><button onclick="window.print()">Print</button></div>
 <div class="sheet" id="sheet"></div>
 <script src="../data.js?v=1"></script>
+<script src="../data-unit2.js?v=1"></script>
+<script src="../data-unit3.js?v=1"></script>
 <script>
 (function () {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -72,7 +74,7 @@ ol.chk li::before{content:"";flex:none;width:12px;height:12px;border:1.5px solid
   document.getElementById('sw').innerHTML = KEY ? `<a href="?lab=${id}">Student worksheet</a>` : `<a href="?lab=${id}&key=1">Answer key</a>`;
 
   // Blank diagrams. Each box is [x, y, w, h, letter, answer]. Arrows are [x1, y1, x2, y2].
-  const D = {
+  const D = typeof L.worksheet.diagram === 'object' ? L.worksheet.diagram : {
     home: { h: 150, boxes: [[10, 50, 120, 50, 'A', 'ISP cable (internet)'], [170, 50, 110, 50, 'B', 'Modem'], [320, 50, 140, 50, 'C', 'Router (WAN port)'], [510, 10, 150, 46, 'D', 'Laptop (LAN cable)'], [510, 94, 150, 46, 'E', 'Phone (WiFi, WPA3)']],
       arrows: [[130, 75, 170, 75], [280, 75, 320, 75], [460, 70, 510, 36], [460, 82, 510, 116]],
       bank: 'Word bank: Modem · Router (WAN port) · ISP cable (internet) · Laptop (LAN cable) · Phone (WiFi, WPA3)',
@@ -103,13 +105,13 @@ ol.chk li::before{content:"";flex:none;width:12px;height:12px;border:1.5px solid
     <h2>Label the diagram</h2><div class="diagram">${svg}</div>
     <div class="bank">${esc(D.ask)}${KEY ? '' : '<br>' + esc(D.bank)}</div>
     <h2>Review question · ${esc(mc.lo)}</h2>
-    <div class="stim">${esc(mc.stim)}</div>
+    ${mc.stim ? `<div class="stim">${esc(mc.stim)}</div>` : ''}
     <div>${esc(mc.q)}</div>
     <ul class="ch">${mc.a.map((t, i) => `<li class="${KEY && i === mc.c ? 'ans' : ''}">(${AB[i]}) ${esc(t)}${KEY && i === mc.c ? ' ✓' : ''}</li>`).join('')}</ul>
     ${KEY ? `<div class="keybox"><b>Answer (${AB[mc.c]}).</b> ${esc(mc.why)}</div>` : ''}
     <h2>Open-ended question · ${esc(frq.lo)}</h2>
     <div class="stim">${esc(frq.stem)}</div>
-    ${frq.parts.map(p => `<div style="margin-top:4px">${esc(p.p)}</div>${KEY ? `<div class="keybox"><b>Model answer.</b> ${esc(p.model)}<br><b>Full credit:</b> ${p.rubric.map(esc).join('; ')}.</div>` : '<div class="lines"></div><div class="lines"></div>'}`).join('')}
+    ${frq.parts.map(p => `<div style="margin-top:4px">${esc(p.p)}</div>${KEY ? `<div class="keybox"><b>Model answer.</b> ${esc(p.model)}<br>${p.rubric && p.rubric.length ? `<b>Full credit:</b> ${p.rubric.map(esc).join('; ')}.` : ''}</div>` : '<div class="lines"></div><div class="lines"></div>'}`).join('')}
     <div class="foot"><span>cyberteaches.com/apcybersecurity/hands-on-labs/${id}/ · free for classroom use</span><span>Practice only on networks and devices you own or have permission to use.</span></div>`;
 })();
 </script>
