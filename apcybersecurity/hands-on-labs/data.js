@@ -123,7 +123,7 @@
   const HOL_LABS = {
     'lab-1-part-1': {
       unit: 1, num: '1', part: 1, title: 'Set Up Your Home WiFi Router', los: '3.2.A, 3.2.B, 4.3.C', lessons: ['3.2', '4.3'],
-      video: '',
+      video: 'PVY74kX6jj8',
       lede: 'A brand-new router is on your desk. Connect it, log in to its admin page, and change the settings that matter most. This practice router runs only in your browser, so nothing you do here touches a real network.',
       breakIt: 'This router just came out of the box. Its admin login is admin / admin, printed on the sticker and on the internet. Anyone who joins the WiFi could log in and change everything, from the WiFi password to where your traffic goes. In 2016 the Mirai malware took over hundreds of thousands of cameras and routers that still used factory passwords, then used them together to knock big websites offline.',
       howTo: [
@@ -206,7 +206,7 @@
 
     'lab-1-part-2': {
       unit: 1, num: '1', part: 2, title: 'Lock Down Your Home Router', los: '3.2.B, 3.3.B, 3.4.B, 3.5.E', lessons: ['3.2', '3.3', '3.4', '3.5'],
-      video: '',
+      video: 'c-cXDHTMc_E',
       lede: 'Same router as Part 1, now hardened setting by setting, top to bottom of the admin page. You are already logged in with the new admin password from Part 1.',
       breakIt: 'Your WiFi password is strong now. So who is the device called Galaxy-A14 that connected at 2:13 in the morning? Maybe a friend you gave the password to last summer. Maybe not. Find out who is on your network and close the doors you did not know were open.',
       howTo: [
@@ -396,5 +396,7 @@
   window.HOL_UNITS = HOL_UNITS;
   window.HOL_LABS = HOL_LABS;
   window.HOL_STICKER_WIFI = STICKER_WIFI;
+  // Full YouTube playlist id for "Hands-On Labs | AP Cybersecurity" (PL + 32 characters). Empty = no playlist link.
+  window.HOL_PLAYLIST = '';
   window.HOL_FW = HOL_FW;
 })();

@@ -54,7 +54,7 @@
     </div>
 
     <div class="sec">
-      ${LAB.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(LAB.video)}" title="${esc(LAB.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`
+      ${LAB.video ? `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(LAB.video)}" title="${esc(LAB.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p style="margin:8px 0 0;font-size:14px"><a href="https://youtu.be/${esc(LAB.video)}" target="_blank" rel="noopener">Watch on YouTube</a>${window.HOL_PLAYLIST ? ` · <a href="https://www.youtube.com/playlist?list=${esc(window.HOL_PLAYLIST)}" target="_blank" rel="noopener">All Hands-On Lab videos</a>` : ''}</p>`
         : `<div class="card video-soon"><div><span class="label">The video</span><p style="margin:2px 0 0">The Hands-On Lab video for this page is coming soon on <a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube @cyberteaches</a>. You can do the practice lab now.</p></div></div>`}
     </div>
 
