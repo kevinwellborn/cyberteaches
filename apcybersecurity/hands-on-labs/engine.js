@@ -266,12 +266,12 @@
     let page;
     if (!url) page = `<div class="blank"><p style="font-size:18px;margin:0 0 6px">New tab</p><p style="margin:0">Type the router's address in the bar above. It is printed on the sticker.</p></div>`;
     else if (!atRouter) page = `<div class="blank"><p style="font-size:18px;margin:0 0 6px">This site can't be reached</p><p style="margin:0">${esc(url)} did not answer. Check the address on the router's sticker, or find the Default Gateway with ipconfig.</p></div>`;
-    else if (!S.loggedIn) page = `<form class="login" data-form="login"><h3>Router</h3><p style="margin:0;color:#65717E;font-size:14px">Log in to manage your router.</p>
+    else if (!S.loggedIn) page = `<form class="login" data-form="login"><h3>WiFi Router</h3><p style="margin:0;color:#65717E;font-size:14px">Log in to manage your router.</p>
         ${ui.msg && ui.msg.page === 'login' ? `<p class="r-msg ${ui.msg.ok ? 'ok' : 'err'}" style="margin:10px 0 0">${esc(ui.msg.text)}</p>` : ''}
         <label>Username<input name="u" autocomplete="off"></label><label>Password<input name="p" type="password" autocomplete="off"></label>
         <div class="r-actions"><button class="r-btn" type="submit">Log in</button></div>
         <p style="font-size:13px;margin:14px 0 0">${ui.confirmFactory ? `Holding the reset button for 10 seconds puts every setting back to the factory default. <button type="button" class="r-btn danger" data-act="factory">Reset the router</button> <button type="button" class="r-btn ghost" data-act="factory-no">Cancel</button>` : `<a href="#" data-act="forgot">Forgot your password?</a>`}</p></form>`;
-    else page = `<div class="r-top"><b>Router</b><span class="sp"></span><small>Admin: ${esc(S.admin.user)}</small><button data-act="logout">Log out</button></div>
+    else page = `<div class="r-top"><b>WiFi Router</b><span class="sp"></span><small>Admin: ${esc(S.admin.user)}</small><button data-act="logout">Log out</button></div>
         <div class="r-body"><nav class="r-menu" aria-label="Router menu">${MENU.map(([k, t]) => `<button data-page="${k}" class="${ui.page === k ? 'on' : ''}">${t}</button>`).join('')}</nav>
         <div class="r-main" data-page-body="${ui.page}">${routerPage(ui.page)}</div></div>`;
     simEl.innerHTML = `
@@ -279,14 +279,14 @@
         <div class="card" style="padding:16px 18px"><span class="label">Your desk</span>
           <p style="margin:4px 0 0">The ISP cable goes into the modem, and an Ethernet cable runs from the modem to the router's <b>WAN</b> port. Your laptop is plugged into a LAN port. The router's Internet light is steady white, so it is online.</p></div>
         <div class="sticker" aria-label="Label on the bottom of the router">
-          <div class="s-title">Router</div>
+          <div class="s-title">WiFi Router</div>
           <div class="s-row"><span>Web address</span><span>http://192.168.0.1</span></div>
           <div class="s-row"><span>Admin username</span><span>admin</span></div>
           <div class="s-row"><span>Admin password</span><span>admin</span></div>
-          <div class="s-row"><span>WiFi name (2.4 GHz)</span><span>Router-8F2A</span></div>
-          <div class="s-row"><span>WiFi name (5 GHz)</span><span>Router-8F2A-5G</span></div>
+          <div class="s-row"><span>WiFi name (2.4 GHz)</span><span>HomeNet-4F2A</span></div>
+          <div class="s-row"><span>WiFi name (5 GHz)</span><span>HomeNet-4F2A-5G</span></div>
           <div class="s-row"><span>WiFi password</span><span>${window.HOL_STICKER_WIFI}</span></div>
-          <div class="s-bar"></div><div class="s-fine">S/N 2241A0F8F2A · Model: Example home router · Input 12V 1.5A</div>
+          <div class="s-bar"></div><div class="s-fine">S/N 2241A0F84F2A · Model: Example home router · Input 12V 1.5A</div>
         </div>
       </div>
       <div class="win" role="region" aria-label="Pretend web browser showing the router admin page">
