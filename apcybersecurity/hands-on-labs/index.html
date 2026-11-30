@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hands-On Labs | AP Cybersecurity | CyberTeaches</title>
+<meta name="description" content="Free AP Cybersecurity Hands-On Labs: 5 units and 16 labs, from setting up a home WiFi router to attack and defense. Practice in your browser with no sign-in, then answer AP-style questions with worked solutions.">
+<link rel="canonical" href="https://cyberteaches.com/apcybersecurity/hands-on-labs/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="CyberTeaches">
+<meta property="og:title" content="AP Cybersecurity Hands-On Labs">
+<meta property="og:description" content="5 units, 16 labs. Practice real network security skills in your browser, matched to the Hands-On Lab videos on YouTube.">
+<meta property="og:image" content="https://cyberteaches.com/yt-banner.jpg">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="labs.css?v=1">
+</head><body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="./"><img class="logo" src="../../logo.png" alt="" width="36" height="36">Hands-On Labs</a>
+    <span class="spacer"></span>
+    <nav class="nav" aria-label="Main"><a href="./" class="on">All labs</a><a href="../">AP Cybersecurity</a><a href="../exam/">Practice exams</a><a href="../../">All courses</a></nav>
+  </header>
+  <main>
+    <section class="hub-hero">
+      <span class="badge">LAB</span>
+      <h1 style="margin-top:10px">AP Cybersecurity Hands-On Labs</h1>
+      <p>Build a network the way it happens in real life, one piece at a time: a home router first, then a school network, firewalls, monitoring, and finally attack and defense. Every lab goes with a Hands-On Lab video on <a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube @cyberteaches</a> and an AP Cybersecurity lesson.</p>
+      <div class="card" style="display:grid;gap:6px;max-width:760px">
+        <span class="label">How every lab works</span>
+        <ol class="steps" style="margin:0">
+          <li><b>Break it first.</b> See what goes wrong when a setting is ignored.</li>
+          <li><b>Practice.</b> The pretend device starts with every setting wrong. Fix them and watch your score.</li>
+          <li><b>Learn why.</b> Each fix explains itself in one line and links to its lesson.</li>
+          <li><b>Challenge.</b> A few extra steps for students who finish early.</li>
+          <li><b>Exam questions.</b> One review question and one open-ended question, with worked solutions.</li>
+        </ol>
+        <p class="muted" style="margin:6px 0 0;font-size:15px">No sign-in and nothing is sent anywhere. Progress stays in this browser. Teachers: each lab has a one-page printable worksheet with an answer key.</p>
+      </div>
+    </section>
+    <div id="units"></div>
+  </main>
+  <div class="foot"><span>Units and objectives follow the College Board AP Cybersecurity course framework.</span><span>Units 2 to 5 also use a free network simulator and real command lines.</span></div>
+</div>
+<script src="data.js?v=1"></script>
+<script>
+(function () {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let done = {}; try { done = JSON.parse(localStorage.getItem('ct-hol-done') || '{}') || {}; } catch (e) {}
+  document.getElementById('units').innerHTML = window.HOL_UNITS.map(u => `
+    <section class="card unit" style="--u:var(--u${u.n})">
+      <div class="unit-head"><span class="unit-num">${u.n}</span><div><span class="label">Unit ${u.n}</span><h2>${esc(u.title)}</h2></div></div>
+      <p class="muted" style="margin:0 0 12px;max-width:72ch">${esc(u.blurb)}</p>
+      ${u.safety ? '<p class="note safe" style="margin:0 0 12px"><b>Safety and ethics.</b> Attack labs open with a reminder: only test networks and devices you own or have written permission to test. Every attack runs on practice equipment.</p>' : ''}
+      <div class="lab-grid">${u.labs.map(l => {
+        const name = 'Lab ' + l.num + (l.part ? ', Part ' + l.part : '');
+        const inner = `<span class="label">${name}</span><h3>${esc(l.title)}</h3><span class="meta">${esc(l.does)}</span><span class="meta">Objectives ${esc(l.los)}</span>
+          <span class="state${l.slug ? ' live' : ''}">${l.slug ? (done[l.slug] ? '✓ Completed in this browser' : 'Practice lab ready') : 'Coming soon'}</span>`;
+        return l.slug ? `<a class="lab-card" href="${l.slug}/">${inner}</a>` : `<div class="lab-card soon">${inner}</div>`;
+      }).join('')}</div>
+    </section>`).join('');
+})();
+</script>
+</body></html>

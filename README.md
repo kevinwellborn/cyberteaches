@@ -22,6 +22,19 @@ and `#puzzle-N` links to `academy/`.
 paragraph, vocabulary, a video, and AP-style practice questions (`questions.js`). There are six quick labs and a
 pretend-terminal mission for each unit (`missions.js`). Lesson text lives in `apcybersecurity/content.js`.
 
+### Hands-On Labs
+
+`apcybersecurity/hands-on-labs/` is the practice side of the Hands-On Lab video series: 5 units, 16 labs (Lab 1 has two
+parts). Each live lab has its own page (`lab-1-part-1/`, `lab-1-part-2/`, `lab-2/`) that runs a pretend device in the
+browser: a plain unbranded "Router" admin page, or a laptop on cafe WiFi. Every setting starts wrong; students fix them,
+get a score, and each fix links to its lesson. Each lab ends with the same review and open-ended questions as its video,
+with worked solutions. `worksheet/?lab=<slug>` prints a one-page teacher worksheet (`&key=1` for the answer key).
+
+- The plan, all lab content and the score checks are in `hands-on-labs/data.js`; the simulators are in `engine.js`.
+  To publish another lab, add its entry to `HOL_LABS`, give it a `slug` in `HOL_UNITS`, and copy one of the lab folders.
+- Set `video` on a lab to its YouTube id once the video is public.
+- No sign-in, no analytics and nothing sent anywhere (Academy students are under 13). Progress stays in localStorage.
+
 ## AP Computer Science A (high school)
 
 `apcsa/` covers all four units and 53 topics of the College Board AP CSA course framework (2025-26 revision): Using Objects
