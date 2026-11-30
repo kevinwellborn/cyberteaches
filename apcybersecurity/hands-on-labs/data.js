@@ -396,7 +396,7 @@
   window.HOL_UNITS = HOL_UNITS;
   window.HOL_LABS = HOL_LABS;
   window.HOL_STICKER_WIFI = STICKER_WIFI;
-  // Full YouTube playlist id for "Hands-On Labs | AP Cybersecurity" (PL + 32 characters). Empty = no playlist link.
-  window.HOL_PLAYLIST = '';
+  // YouTube playlist "Hands-On Labs | AP Cybersecurity". Empty = no playlist link.
+  window.HOL_PLAYLIST = 'PLEk5AloZhbCM';
   window.HOL_FW = HOL_FW;
 })();
