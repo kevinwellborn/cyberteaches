@@ -395,6 +395,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
   function renderLabs(){
     app.innerHTML = `<div class="section-head"><div><span class="label">Practice</span><h2>Hands-on labs</h2></div></div>
       <p class="muted" style="max-width:68ch;margin-top:-6px">Short interactive activities that go with the lessons. Everything runs in your browser and nothing you type is sent anywhere.</p>
+      <a class="card lab-card" href="hands-on-labs/" style="border-top:6px solid #F2C230;margin:16px 0 6px;max-width:760px"><span class="label">New · 5 units, 16 labs</span><h3>Hands-On Lab series</h3><span class="muted">Set up and lock down a home router, stay safe on public WiFi, and build up to firewalls, monitoring and attack and defense. Each lab matches a Hands-On Lab video and ends with AP-style questions.</span></a>
       <h3 style="font-size:22px;margin:22px 0 4px">Terminal missions</h3>
       <p class="muted" style="max-width:68ch;margin:0 0 12px">One investigation per unit on a pretend command line. Type real commands, follow the clues, and capture the flag.</p>
       <div class="labs">${MISSIONS.map(m => `<a class="card lab-card" href="#/lab/${m.key}" style="border-top:6px solid var(--u${m.unit})"><span class="label">Unit ${m.unit} · Topic ${m.topic}</span><h3>${esc(m.title)}</h3><span class="muted">${esc(m.blurb)}</span></a>`).join('')}</div>
