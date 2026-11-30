@@ -286,7 +286,7 @@
       breakIt: 'Two networks at the cafe have exactly the same name. One has a stronger signal and no password. An adversary sitting two tables away set it up, and every page you open on it goes through their laptop first. That is an evil twin.',
       howTo: [
         'Read the sign on the counter. It shows the real network name and password.',
-        'Open WiFi and join the right network (or your own phone hotspot).',
+        'Open WiFi and join the right network (or use cellular data through your phone hotspot).',
         'Open Settings and set this network up for a public place.',
         'Turn on the VPN, then open Browser and decide which sites are safe to sign in to.',
         'When you are done, press Leave the cafe.'
@@ -319,8 +319,8 @@
           why: 'A remembered public network is a name an evil twin can copy later, anywhere.', lesson: '1.3' }
       ],
       bonus: [
-        { id: 'hotspot', label: 'Use your own phone hotspot instead', check: s => s.usedHotspot,
-          why: 'Your own hotspot with WPA3 is not shared with strangers at all.', lesson: '1.3' },
+        { id: 'hotspot', label: 'Use cellular data (your phone hotspot) instead', check: s => s.usedHotspot,
+          why: 'Cellular data through your own WPA3 hotspot is not shared with strangers at all.', lesson: '1.3' },
         { id: 'kill', label: 'Turn on the VPN kill switch', check: s => s.killSwitch,
           why: 'If the VPN drops, the kill switch stops traffic instead of sending it unprotected.', lesson: '1.3' },
         { id: 'portal', label: 'Refuse to install anything from a WiFi sign-in page', check: s => s.refusedProfile,
@@ -343,11 +343,11 @@
               model: 'A VPN creates an encrypted tunnel from the laptop to a trusted VPN server. The adversary still carries the traffic, but sees only scrambled data and cannot read or change what is inside.',
               rubric: ['Says the VPN encrypts the traffic (tunnel)', 'Explains the adversary cannot read it even though they carry it'] },
             { p: '(c) Describe two other practices that reduce the risk on public WiFi, and explain how each one helps.',
-              model: 'Turn off auto-join, so the laptop does not connect to a network just because the name looks familiar or it is open. Confirm the exact network name with staff or a sign before joining. Other good answers: only sign in on HTTPS sites, set the network to Public to turn off file sharing, use your own phone hotspot, forget the network afterwards.',
+              model: 'Turn off auto-join, so the laptop does not connect to a network just because the name looks familiar or it is open. Confirm the exact network name with staff or a sign before joining. Other good answers: only sign in on HTTPS sites, set the network to Public to turn off file sharing, use cellular data instead of public WiFi, forget the network afterwards.',
               rubric: ['Names two different practices', 'Explains how each one reduces the risk'] }
           ] }
       },
-      challengeText: 'Use your own phone hotspot, turn on the VPN kill switch, and refuse any WiFi page that asks you to install something.',
+      challengeText: 'Use cellular data through your phone hotspot, turn on the VPN kill switch, and refuse any WiFi page that asks you to install something.',
       worksheet: {
         goal: 'Use public WiFi safely: spot an evil twin, protect your traffic with HTTPS and a VPN, and set up your device for a public place.',
         steps: [
@@ -355,7 +355,7 @@
           'Never install a certificate, profile or app from a WiFi sign-in page.',
           'Set the network to Public so file sharing is off.',
           'Turn off auto-join and "connect to open networks automatically".',
-          'Turn on a VPN before you browse, or use your own phone hotspot.',
+          'Turn on a VPN before you browse, or use cellular data instead.',
           'Only sign in on HTTPS sites. Save banking for a trusted network.',
           'Forget the network when you leave.'
         ],
