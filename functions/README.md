@@ -1,10 +1,11 @@
 # Teacher access emails
 
-Two Cloud Functions in `index.js` (email text in `emails.js`):
+Three emails from two Cloud Functions in `index.js` (email text in `emails.js`):
 
 | When | Who gets the email |
 | --- | --- |
 | A teacher sends "Request teacher access" (a new `teachers/{uid}` doc) | Kevin (`ADMIN_EMAIL`), with the name, school, school website, email, the school checks below, and a link to the Admin panel. Reply goes to the teacher. |
+| Right after the request | The teacher: "We got your request, and we approve it once we verify your application." |
 | Kevin clicks **Approve** on the Admin panel (status changes to `approved`) | The teacher, with a "Sign in to CyberTeaches" button. Sent once; Reject and Remove send nothing. |
 
 Mail is sent from Kevin's Gmail (kevinwellborn714@gmail.com) with a Gmail **app password** stored in Google Secret Manager

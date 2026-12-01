@@ -1,6 +1,6 @@
 // node functions/test.js : checks the email text without Firebase.
 const assert = require('assert');
-const {requestAlert, approvedNote, justApproved, siteMatchesEmail, TEACHER_PAGE} = require('./emails');
+const {requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, TEACHER_PAGE} = require('./emails');
 const {privateIp, titleOf} = require('./site-check');
 const fs = require('fs'), path = require('path');
 
@@ -10,6 +10,8 @@ assert(a.html.includes('Ms. &lt;b&gt;Lee&lt;/b&gt;') && !a.html.includes('<b>Lee
 assert(a.text.includes(TEACHER_PAGE) && a.replyTo === 'lee@school.org');
 assert(requestAlert({}).subject.startsWith('New teacher request: A teacher'));
 
+const r = receivedNote({name: 'Pat', school: 'Lincoln <High>'});
+assert(r.text.startsWith('Hi Pat,') && r.text.includes('approve it once we verify') && r.html.includes('Lincoln &lt;High&gt;'));
 const n = approvedNote({name: 'Pat'});
 assert(n.text.startsWith('Hi Pat,') && n.html.includes(TEACHER_PAGE));
 assert(approvedNote({}).text.startsWith('Hi,'));

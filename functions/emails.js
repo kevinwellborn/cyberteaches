@@ -52,6 +52,22 @@ ${button(TEACHER_PAGE, 'Open the Admin panel')}<p style="font-size:14px;color:#6
   };
 }
 
+// (1b) To the teacher right after they ask: we got it, and we approve it once we verify it.
+function receivedNote(t) {
+  const name = oneLine(t.name), school = oneLine(t.school);
+  const hi = name ? `Hi ${name},` : 'Hi,';
+  return {
+    subject: 'We got your CyberTeaches teacher access request',
+    text: `${hi}\n\nThanks for asking for teacher access on CyberTeaches${school ? ' for ' + school : ''}. We got your request.\n\n` +
+      `We check each request to make sure it comes from a teacher, and we approve it once we verify your application, usually within a day. ` +
+      `You will get another email when you are approved.\n\nMeanwhile, the teacher resources (slides, classwork and lesson plans) are open to everyone: ${SITE}/academy/resources/\n\nKevin Wellborn\nCyberTeaches`,
+    html: wrap(`<p>${esc(hi)}</p><p>Thanks for asking for teacher access on CyberTeaches${school ? ' for <b>' + esc(school) + '</b>' : ''}. We got your request.</p>
+<p>We check each request to make sure it comes from a teacher, and we approve it once we verify your application, usually within a day. You will get another email when you are approved.</p>
+<p>Meanwhile, the <a href="${SITE}/academy/resources/">teacher resources</a> (slides, classwork and lesson plans) are open to everyone.</p>
+<p>Kevin Wellborn<br>CyberTeaches</p>`)
+  };
+}
+
 // (2) To the teacher when Kevin approves the request.
 function approvedNote(t) {
   const name = oneLine(t.name);
@@ -72,4 +88,4 @@ ${button(TEACHER_PAGE, 'Sign in to CyberTeaches')}
 // Send the approval note only when the status changes to approved (not on other edits, not twice).
 const justApproved = (before, after) => !!after && after.status === 'approved' && (!before || before.status !== 'approved');
 
-module.exports = {siteMatchesEmail, requestAlert, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};
+module.exports = {siteMatchesEmail, requestAlert, receivedNote, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};

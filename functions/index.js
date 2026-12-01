@@ -1,5 +1,5 @@
 // CyberTeaches Cloud Functions: teacher access emails.
-//  - teacherRequestAlert: a teacher asks for access (teachers/{uid} is created) -> email Kevin.
+//  - teacherRequestAlert: a teacher asks for access (teachers/{uid} is created) -> email Kevin, and a "we got it" email to the teacher.
 //  - teacherApprovedEmail: Kevin approves on the Admin panel (status becomes 'approved') -> email the teacher.
 // Mail goes out through Kevin's Gmail with an app password kept in Secret Manager (GMAIL_APP_PASSWORD),
 // never in this repo. Setup steps: functions/README.md.
@@ -9,7 +9,7 @@ const logger = require('firebase-functions/logger');
 const nodemailer = require('nodemailer');
 const {initializeApp} = require('firebase-admin/app');
 const {getFirestore} = require('firebase-admin/firestore');
-const {requestAlert, approvedNote, justApproved} = require('./emails');
+const {requestAlert, receivedNote, approvedNote, justApproved} = require('./emails');
 const {checkSite} = require('./site-check');
 initializeApp();
 
@@ -31,6 +31,8 @@ async function send(to, msg) {
   else logger.info('Email sent', {to, subject: msg.subject});
 }
 
+const usable = e => { const v = String(e || '').trim(); return /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(v) ? v : ''; };
+
 exports.teacherRequestAlert = onDocumentCreated(opts, async event => {
   const t = event.data && event.data.data();
   if (!t || t.status !== 'pending') return;
@@ -38,12 +40,14 @@ exports.teacherRequestAlert = onDocumentCreated(opts, async event => {
   const site = t.website ? await checkSite(t.website) : null;
   if (site) await getFirestore().doc(`teachers/${event.params.uid}`).update({siteCheck: {...site, at: new Date()}}).catch(e => logger.warn('Could not save the site check', e));
   await send(ADMIN_EMAIL, requestAlert(t, site));
+  const to = usable(t.email);
+  if (to) await send(to, receivedNote(t)).catch(e => logger.warn('Could not send the "we got it" email', e));
 });
 
 exports.teacherApprovedEmail = onDocumentUpdated(opts, async event => {
   const before = event.data.before.data(), after = event.data.after.data();
   if (!justApproved(before, after)) return;
-  const to = String(after.email || '').trim();
-  if (!/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(to)) { logger.warn('Approved teacher has no usable email', {uid: event.params.uid}); return; }
+  const to = usable(after.email);
+  if (!to) { logger.warn('Approved teacher has no usable email', {uid: event.params.uid}); return; }
   await send(to, approvedNote(after));
 });
