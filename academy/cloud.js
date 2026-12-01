@@ -122,10 +122,25 @@
   Cloud.isAdmin = u => !!(u && u.email && u.email.toLowerCase() === ADMIN_EMAIL);
   Cloud.watchTeacherStatus = cb => db.collection('teachers').doc(Cloud.user.uid)
     .onSnapshot(s => cb(s.exists ? s.data() : null), e => { console.error(e); cb(null, e) });
-  Cloud.requestTeacher = (name, school) => db.collection('teachers').doc(Cloud.user.uid).set({
-    name: String(name).trim().slice(0, 60), school: String(school).trim().slice(0, 80), email: Cloud.user.email || '',
-    status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
+  Cloud.requestTeacher = (name, school, website) => db.collection('teachers').doc(Cloud.user.uid).set({
+    name: String(name).trim().slice(0, 60), school: String(school).trim().slice(0, 80), website: String(website || '').trim().slice(0, 120),
+    email: Cloud.user.email || '', status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
   });
+  // School website typed on the request form: adds https:// when missing. Returns '' when it isn't a web address.
+  Cloud.normalizeSite = v => {
+    v = String(v || '').trim(); if(!v) return '';
+    if(!/^https?:\/\//i.test(v)) v = 'https://' + v;
+    try { const u = new URL(v); return /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(u.hostname) ? u.href.slice(0, 120) : '' } catch(e) { return '' }
+  };
+  // Does the teacher's email domain belong to the school website? (lee@lausd.net matches lincoln.lausd.net, and the reverse.)
+  Cloud.siteMatchesEmail = (site, email) => {
+    let host = ''; try { host = new URL(site).hostname.toLowerCase().replace(/^www\./, '') } catch(e) { return false }
+    const dom = String(email || '').toLowerCase().split('@')[1] || '';
+    if(!host || !dom) return false;
+    const base = h => h.split('.').slice(-2).join('.');   // lausd.net, or k12.ca.us style below
+    const reg = h => /\.(k12\.[a-z]{2}\.us|[a-z]{2,3}\.[a-z]{2})$/.test(h) ? h.split('.').slice(-4).join('.') : base(h);
+    return host === dom || host.endsWith('.' + dom) || dom.endsWith('.' + host) || reg(host) === reg(dom);
+  };
   Cloud.watchTeachers = cb => db.collection('teachers')
     .onSnapshot(s => cb(s.docs.map(d => ({uid: d.id, ...d.data()}))), e => { console.error(e); cb([], e) });
   Cloud.setTeacherStatus = (uid, status) => db.collection('teachers').doc(uid).update({status, decidedAt: firebase.firestore.FieldValue.serverTimestamp()});

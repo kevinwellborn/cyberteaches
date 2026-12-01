@@ -7,7 +7,11 @@ const {onDocumentCreated, onDocumentUpdated} = require('firebase-functions/v2/fi
 const {defineSecret} = require('firebase-functions/params');
 const logger = require('firebase-functions/logger');
 const nodemailer = require('nodemailer');
+const {initializeApp} = require('firebase-admin/app');
+const {getFirestore} = require('firebase-admin/firestore');
 const {requestAlert, approvedNote, justApproved} = require('./emails');
+const {checkSite} = require('./site-check');
+initializeApp();
 
 const ADMIN_EMAIL = 'kevinwellborn714@gmail.com';   // same as ADMIN_EMAIL in academy/cloud.js; also the Gmail that sends
 const GMAIL_APP_PASSWORD = defineSecret('GMAIL_APP_PASSWORD');
@@ -30,7 +34,10 @@ async function send(to, msg) {
 exports.teacherRequestAlert = onDocumentCreated(opts, async event => {
   const t = event.data && event.data.data();
   if (!t || t.status !== 'pending') return;
-  await send(ADMIN_EMAIL, requestAlert(t));
+  // Check the school website first, save the result for the Admin panel, and put it in the email.
+  const site = t.website ? await checkSite(t.website) : null;
+  if (site) await getFirestore().doc(`teachers/${event.params.uid}`).update({siteCheck: {...site, at: new Date()}}).catch(e => logger.warn('Could not save the site check', e));
+  await send(ADMIN_EMAIL, requestAlert(t, site));
 });
 
 exports.teacherApprovedEmail = onDocumentUpdated(opts, async event => {
