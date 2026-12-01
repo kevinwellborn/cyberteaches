@@ -164,3 +164,8 @@ then print login cards). Students choose Sign in, then Student login, and type t
 
 Each login is a Firebase email/password account with a made-up address (`username.classcode@students.cyberteaches.com`) that never
 receives mail, so a forgotten password is reset by the teacher with "New password".
+
+## Teacher access emails
+
+`functions/` holds two Cloud Functions: an email to Kevin when a teacher requests access, and a "You are approved" email to
+the teacher when Kevin approves them on the Admin panel. Setup and deploy steps: `functions/README.md`.

@@ -1,2 +1,6 @@
 tools/answer-key/answer-key.json
 tools/answer-key/.secret
+functions/node_modules/
+functions/.secret.local
+firebase-debug.log
+firestore-debug.log
