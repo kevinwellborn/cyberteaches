@@ -1,0 +1,66 @@
+// node functions/test.js : checks the email text without Firebase.
+const assert = require('assert');
+const {requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, TEACHER_PAGE} = require('./emails');
+const {privateIp, titleOf} = require('./site-check');
+const fs = require('fs'), path = require('path');
+
+const a = requestAlert({name: 'Ms. <b>Lee</b>', school: 'Lincoln\r\nBcc: x@y.z', email: 'lee@school.org'});
+assert(a.subject.includes('Ms. <b>Lee</b>') && !/[\r\n]/.test(a.subject), 'subject is one line');
+assert(a.html.includes('Ms. &lt;b&gt;Lee&lt;/b&gt;') && !a.html.includes('<b>Lee</b>'), 'html escapes the name');
+assert(a.text.includes(TEACHER_PAGE) && a.replyTo === 'lee@school.org');
+assert(requestAlert({}).subject.startsWith('New teacher request: A teacher'));
+
+const r = receivedNote({name: 'Pat', school: 'Lincoln <High>'});
+assert(r.text.startsWith('Hi Pat,') && r.text.includes('approve it once we verify') && r.html.includes('Lincoln &lt;High&gt;'));
+const n = approvedNote({name: 'Pat'});
+assert(n.text.startsWith('Hi Pat,') && n.html.includes(TEACHER_PAGE));
+assert(approvedNote({}).text.startsWith('Hi,'));
+
+assert(justApproved({status: 'pending'}, {status: 'approved'}));
+assert(justApproved({status: 'rejected'}, {status: 'approved'}));
+assert(!justApproved({status: 'approved'}, {status: 'approved'}), 'no second email');
+assert(!justApproved({status: 'pending'}, {status: 'rejected'}));
+assert(!justApproved({status: 'approved'}, null));
+
+// Email vs school website
+const cases = [
+  ['https://lincoln.lausd.net/', 'lee@lausd.net', true], ['https://www.lincolnhigh.org', 'lee@lincolnhigh.org', true],
+  ['https://lincolnhigh.org', 'lee@gmail.com', false], ['https://www.mvusd.k12.ca.us', 'lee@mvusd.k12.ca.us', true],
+  ['https://abc.k12.ca.us', 'lee@xyz.k12.ca.us', false], ['https://school.sch.uk', 'a@other.sch.uk', false],
+  ['not a url', 'lee@x.org', false], ['https://x.org', '', false]];
+// The Admin panel (academy/cloud.js) must give the same answers.
+const src = fs.readFileSync(path.join(__dirname, '../academy/cloud.js'), 'utf8');
+const m = /Cloud\.siteMatchesEmail = (\(site, email\) => \{[\s\S]*?\n  \});/.exec(src);
+assert(m, 'found Cloud.siteMatchesEmail'); const clientMatch = eval(m[1]);
+for (const [site, email, want] of cases) {
+  assert.strictEqual(siteMatchesEmail(site, email), want, `server ${site} ${email}`);
+  assert.strictEqual(clientMatch(site, email), want, `client ${site} ${email}`);
+}
+const n2 = /Cloud\.normalizeSite = (v => \{[\s\S]*?\n  \});/.exec(src); const norm = eval(n2[1]);
+assert.strictEqual(norm('lincolnhigh.org'), 'https://lincolnhigh.org/'); assert.strictEqual(norm('hello'), ''); assert.strictEqual(norm(''), '');
+
+// Alert email shows the checks
+const b = requestAlert({name: 'Pat', email: 'pat@gmail.com', website: 'https://lincolnhigh.org/'}, {reachable: true, title: 'Lincoln High School'});
+assert(b.text.includes('[ok] Website found: "Lincoln High School"') && b.text.includes('[!]  Email address does not match'));
+assert(requestAlert({name: 'Pat', website: 'https://nope.org'}, {reachable: false, reason: 'no such website'}).text.includes('Website not found (no such website)'));
+
+// Site check safety
+for (const ip of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '192.168.0.1', '172.20.0.1', '::1', 'fd00::1', '::ffff:10.0.0.1']) assert(privateIp(ip), ip);
+for (const ip of ['8.8.8.8', '172.32.0.1', '2607:f8b0::1']) assert(!privateIp(ip), ip);
+assert.strictEqual(titleOf('<html><title>\n Lincoln &amp; High </title>'), 'Lincoln & High');
+
+// checkSite with the network stubbed: a public address and a page with a title.
+(async () => {
+  const dns = require('dns').promises, realLookup = dns.lookup, realFetch = global.fetch;
+  const {checkSite} = require('./site-check');
+  dns.lookup = async () => [{address: '93.184.216.34', family: 4}];
+  global.fetch = async () => new Response('<html><head><title>Lincoln High School</title></head><body>' + 'x'.repeat(200000), {status: 200, headers: {'content-type': 'text/html'}});
+  assert.deepStrictEqual(await checkSite('https://lincolnhigh.org/'), {reachable: true, status: 200, title: 'Lincoln High School'});
+  global.fetch = async () => new Response('', {status: 403});
+  assert.strictEqual((await checkSite('https://lincolnhigh.org/')).reachable, true, 'a 403 still means the site exists');
+  dns.lookup = async () => [{address: '169.254.169.254', family: 4}];
+  assert.deepStrictEqual(await checkSite('https://sneaky.example.org/'), {reachable: false, reason: 'not a public website'});
+  assert.strictEqual((await checkSite('ftp://x.org')).reachable, false);
+  dns.lookup = realLookup; global.fetch = realFetch;
+  console.log('functions/test.js: all checks passed');
+})().catch(e => { console.error(e); process.exit(1); });
