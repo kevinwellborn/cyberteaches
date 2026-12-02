@@ -4,7 +4,7 @@
 // Otherwise the sound is made on the fly with Web Audio, so the game always has sound.
 (function(){
   const CLIPS = ['step', 'jump', 'land', 'climb', 'gem', 'key', 'chest', 'pickup', 'mine', 'drink', 'swing', 'clang', 'ko', 'hurt', 'shield', 'block',
-                 'gate', 'bump', 'splash', 'lava', 'spikes', 'win', 'rescue', 'lose', 'click',
+                 'gate', 'bump', 'call', 'splash', 'lava', 'spikes', 'win', 'rescue', 'lose', 'click',
                  'music-jungle', 'music-river', 'music-lava', 'music-sea'];
   const HAVE = [];   // clip names from CLIPS that have an mp3 in sounds/
   const VOL = {step: 0.35, click: 0.4};
@@ -57,6 +57,7 @@
     step:   () => noise(0.05, 0.25, 900, 0, 'bandpass', 0, 0, 2),
     jump:   () => { tone('square', 240, 640, 0.2, 0.06); noise(0.15, 0.08, 3000, 0, 'highpass') },
     land:   () => noise(0.12, 0.3, 400),
+    call:   () => { tone('sine', 660, 990, 0.14, 0.07); tone('sine', 990, 1320, 0.16, 0.05, 0.08) },
     climb:  () => { noise(0.08, 0.2, 700, 0); noise(0.08, 0.2, 800, 0.16); tone('triangle', 300, 420, 0.1, 0.05, 0.05) },
     gem:    () => { tone('sine', 1320, 0, 0.12, 0.16); tone('sine', 1760, 0, 0.2, 0.14, 0.07); tone('sine', 2640, 0, 0.25, 0.06, 0.12) },
     key:    () => { metal(1800, 0.25, 0.08); metal(2400, 0.3, 0.06, 0.08) },
