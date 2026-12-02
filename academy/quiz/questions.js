@@ -583,6 +583,28 @@
       { q: 'Which sentence is true?', time: 20,
         opts: ['for repeats a set number of times; while repeats as long as something is True', 'for and while are exactly the same', 'while can only repeat once', 'for checks a condition every time'], a: 0 },
     ] },
+    py6: { course: 'python', n: 6, title: 'Your own commands', questions: [
+      { q: 'What does def do?', time: 20,
+        opts: ['Makes your own new command (a function)', 'Deletes a command', 'Repeats a line forever', 'Makes the explorer jump'], a: 0 },
+      { q: 'How do you call (run) the function hop?', time: 20,
+        opts: [c('hop()'), c('def hop'), c('hop:'), c('call hop')], a: 0 },
+      { q: 'What does this program do?', time: 30,
+        pic: C('def hop():\n    hero.jump()\n    hero.take()'), opts: ['Nothing yet: hop is never called', 'Jumps and takes once', 'Jumps and takes forever', 'It is an error'], a: 0 },
+      { q: 'How many times does the explorer jump?', time: 30,
+        pic: C('def hop():\n    hero.jump()\n    hero.take()\n\nhop()\nhop()\nhop()'), opts: ['1', '2', '3', '6'], a: 2 },
+      { q: 'In dash(4), what is the 4?', time: 20,
+        opts: ['The argument: the value given to the function', 'The name of the function', 'A line number', 'How many times dash is defined'], a: 0 },
+      { q: 'In def dash(steps):, what is steps?', time: 20,
+        opts: ['A parameter: a name for the value you pass in', 'A gadget', 'A loop', 'The function name'], a: 0 },
+      { q: 'Where should the def go?', time: 20,
+        opts: ['Above the lines that call it', 'Below the lines that call it', 'Inside the call', 'At the very end'], a: 0 },
+      { q: 'How many steps does the explorer run in total?', time: 30,
+        pic: C('def dash(steps):\n    hero.run(steps)\n    hero.jump()\n\ndash(2)\ndash(3)'), opts: ['2', '3', '5', '6'], a: 2 },
+      { q: 'Which line starts a function with two parameters?', time: 30,
+        opts: [c('def go(steps, hits):'), c('def go(steps hits):'), c('def go(steps, hits)'), c('go(steps, hits):')], a: 0 },
+      { q: 'Why use a function?', time: 20,
+        opts: ['Write the lines once and call them anywhere', 'It makes the explorer faster', 'Python needs one in every program', 'It stops loops'], a: 0 },
+    ] },
   });
   // Move the right answer around so it is not always the same colour. Options that are all numbers keep their order.
   const hash = str => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);

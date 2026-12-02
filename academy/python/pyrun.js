@@ -325,9 +325,11 @@
         if(args.length !== f.params.length) err(n.line, 'Line ' + n.line + ': ' + f.name + '() needs ' + f.params.length + ' value' + (f.params.length === 1 ? '' : 's') + ' inside ( ), but got ' + args.length + '.');
         if(++depth > 100) err(n.line, 'Line ' + n.line + ': ' + f.name + '() keeps calling itself and never stops.');
         const scope = {}; f.params.forEach((p, i) => scope[p] = args[i]);
+        if(opts.onCall) opts.onCall(f.name, n.line, args);
+        const done = () => { depth--; if(opts.onReturn) opts.onReturn(f.name, n.line) };
         try { execBlock(f.body, scope) }
-        catch(e){ if(e instanceof ReturnSig){ depth--; return e.v } depth--; throw e }
-        depth--; return null;
+        catch(e){ if(e instanceof ReturnSig){ done(); return e.v } done(); throw e }
+        done(); return null;
       }
       err(n.line, 'Line ' + n.line + ': ' + repr(f) + ' is not something you can call with ( ).');
     }

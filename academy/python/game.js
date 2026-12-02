@@ -44,7 +44,7 @@
   }
   const snap = w => ({hero: {...w.hero}, items: {...w.items}, gates: {...w.gates}, guards: JSON.parse(JSON.stringify(w.guards)),
     hearts: w.hearts, keys: w.keys, gems: w.gems, block: w.block, freed: w.freed, chests: w.chests, opened: w.opened.slice(),
-    bag: w.bag.slice(), cracked: {...w.cracked}, shieldMax: w.shieldMax});
+    bag: w.bag.slice(), cracked: {...w.cracked}, shieldMax: w.shieldMax, fn: w.calls && w.calls.length ? w.calls[w.calls.length - 1] : null});
   const doorOpen = w => w.gems === w.gemsTotal && !w.chests;
   PQ.doorOpen = doorOpen;
   PQ.load = load;
@@ -228,10 +228,14 @@
     };
     ['defence', 'defense'].forEach(n => Object.defineProperty(shield, n, {value: shield.defend}));   // common spellings work too (hidden from suggestions)
     const anyBelow = (x, y) => { for(let yy = y + 1; yy < w.H; yy++) if(S(x, yy)) return true; return false };
+    // Your own functions (Lesson 6): show which one is running. level.need = 'def' means the level must be solved with your own function.
+    w.calls = []; const called = {};
+    const onCall = (name, line, args) => { called[name] = (called[name] || 0) + 1; w.calls.push(name + '(' + args.map(a => PyRun.repr(a)).join(', ') + ')'); ev('call', line, {name}) };
+    const onReturn = () => { w.calls.pop() };
     ev('start', 0);
     let result;
     try {
-      PyRun.run(source, {globals: {hero, sword, shield, pickaxe}, maxSteps: 20000, print: (s, line) => { prints.push(s); ev('print', line, {text: s}) }});
+      PyRun.run(source, {globals: {hero, sword, shield, pickaxe}, maxSteps: 20000, onCall, onReturn, print: (s, line) => { prints.push(s); ev('print', line, {text: s}) }});
       const h = w.hero;
       if(w.door && h.x === w.door.x && h.y === w.door.y && !doorOpen(w))
         result = {result: 'fail', msg: w.chests ? 'The door is still shut: open the treasure chest first with hero.take().' : 'The door is still shut: take every gem first (' + (w.gemsTotal - w.gems) + ' left).'};
@@ -243,6 +247,13 @@
       else { console.error(e); result = {result: 'error', msg: 'Something went wrong: ' + e.message} }
     }
     if(result.result === 'error' && events.length > 1) result.partial = true;
+    if(level.need === 'def' && result.result === 'win'){
+      const defs = [...source.matchAll(/^\s*def\s+([A-Za-z_]\w*)/gm)].map(m => m[1]);
+      const needArgs = level.needParam && !/^\s*def\s+\w+\s*\(\s*\w/m.test(source);
+      if(!defs.length) result = {result: 'fail', msg: 'The explorer made it, but this level is about functions! Make your own command with def, like  def hop():  and then call it.'};
+      else if(!defs.some(d => called[d])) result = {result: 'fail', msg: 'You made the function ' + defs[0] + '(), but never called it. Write ' + defs[0] + '() on its own line (not pushed in) to run it.'};
+      else if(needArgs) result = {result: 'fail', msg: 'The explorer made it! Now give your function a parameter, like  def dash(steps):  so one function works for every distance.'};
+    }
     // A misspelled sensor word ('Pit', 'gaurd') is never equal, so the if silently does nothing. Point it out.
     if(result.result === 'fail' || result.result === 'lose'){
       const WORDS = ['pit', 'drop', 'wall', 'cracked', 'spikes', 'guard', 'guardian', 'gate', 'door', 'floor', 'edge', 'gem', 'key', 'potion', 'sword', 'shield', 'pickaxe', 'rope', 'chest'];
@@ -400,7 +411,14 @@
   }
   function drawItem(g, kind, x, y, t){
     const cx = x * T + T / 2, by = y * T + T - 6 + Math.sin(t / 250 + x) * 2;
-    if(kind === 'gem'){
+    if(kind === 'gem' && theme === 'sea'){
+      // in the Sunken Temple, gems are pearls resting in an open shell
+      g.fillStyle = '#F4A6B8'; g.strokeStyle = '#C2577A'; g.lineWidth = 1.5;
+      g.beginPath(); g.ellipse(cx, by - 4, 13, 5, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      const pg = g.createRadialGradient(cx - 3, by - 15, 1, cx, by - 12, 9); pg.addColorStop(0, '#FFFFFF'); pg.addColorStop(1, '#D9E3F0');
+      g.fillStyle = pg; g.beginPath(); g.arc(cx, by - 12, 8, 0, Math.PI * 2); g.fill();
+      if(Math.sin(t / 200 + x) > 0.7){ g.fillStyle = '#fff'; g.fillRect(cx + 7, by - 23, 2, 6); g.fillRect(cx + 5, by - 21, 6, 2) }
+    } else if(kind === 'gem'){
       g.fillStyle = C.jade; g.strokeStyle = C.jadeLo; g.lineWidth = 2;
       g.beginPath(); g.moveTo(cx, by - 26); g.lineTo(cx + 11, by - 15); g.lineTo(cx, by - 2); g.lineTo(cx - 11, by - 15); g.closePath(); g.fill(); g.stroke();
       g.fillStyle = C.jadeHi; g.beginPath(); g.moveTo(cx - 3, by - 21); g.lineTo(cx + 3, by - 17); g.lineTo(cx - 4, by - 13); g.fill();
@@ -503,7 +521,7 @@
       g.font = 'bold 12px system-ui, sans-serif'; g.fillStyle = '#FFD3CF'; g.textAlign = 'left'; g.fillText(gd.power, bx + 14, byy + 12);
     }
   }
-  // A friend waiting in a bamboo cage. who: monkey | parrot | brother | kids | cub
+  // A friend waiting in a bamboo cage. who: monkey | parrot | brother | kids | cub | turtle
   function drawCaptive(g, cp, freed, t){
     const px = cp.x * T + T / 2, by = cp.y * T + T, hop = freed ? Math.abs(Math.sin(t / 160)) * 6 : 0;
     g.save(); g.translate(px, by - hop);
@@ -517,6 +535,13 @@
       g.fillStyle = face; g.beginPath(); g.ellipse(0, -22, 5, 4, 0, 0, Math.PI * 2); g.fill();
       if(who === 'cub'){ g.fillStyle = '#5A3A10'; [[-6, -12], [5, -8], [0, -14], [-3, -6]].forEach(([a, b]) => { g.beginPath(); g.arc(a, b, 1.6, 0, Math.PI * 2); g.fill() }) }
       g.fillStyle = '#1C1410'; g.fillRect(-3, -26, 2, 2); g.fillRect(2, -26, 2, 2);
+    } else if(who === 'turtle'){
+      const sh = '#2F855A', shHi = '#68D391', skin = '#A3D9A5';
+      g.fillStyle = skin; g.beginPath(); g.ellipse(-13, -7, 5, 3, -0.4, 0, Math.PI * 2); g.ellipse(12, -5, 5, 3, 0.4, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(-15, -16, 5.5, 0, Math.PI * 2); g.fill();
+      g.fillStyle = sh; g.beginPath(); g.ellipse(0, -12, 13, 9, 0, Math.PI, 0); g.lineTo(13, -9); g.lineTo(-13, -9); g.fill();
+      g.strokeStyle = shHi; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-6, -9); g.lineTo(-3, -18); g.lineTo(4, -18); g.lineTo(7, -9); g.stroke();
+      g.fillStyle = '#1C1410'; g.fillRect(-17, -18, 2, 2);
     } else if(who === 'parrot'){
       g.fillStyle = '#2E8BD6'; g.beginPath(); g.ellipse(2, -8, 4, 9, 0.3, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#E2445C'; g.beginPath(); g.ellipse(0, -16, 7, 10, 0, 0, Math.PI * 2); g.fill();
@@ -623,7 +648,7 @@
   PQ.drawHero = drawHero;
 
   // ---------- player: animates the events ----------
-  const DUR = {mine: 480, start: 200, step: 260, jump: 520, climb: 520, fall: 160, turn: 180, take: 380, drink: 600, attack: 420, hurt: 420, bump: 380, shrug: 600, open: 300, die: 900, win: 1200, print: 120, defend: 380, block: 460};
+  const DUR = {mine: 480, start: 200, step: 260, jump: 520, climb: 520, fall: 160, turn: 180, take: 380, drink: 600, attack: 420, hurt: 420, bump: 380, shrug: 600, open: 300, die: 900, win: 1200, print: 120, defend: 380, block: 460, call: 460};
   PQ.Player = class {
     constructor(canvas, hooks = {}){ this.cv = canvas; this.g = canvas.getContext('2d'); this.hooks = hooks; this.speed = 1; this.t0 = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop) }
     setLevel(level){
@@ -693,6 +718,14 @@
         else if(e.a === 'die'){ if(e.why === 'pit'){ pose = 'jump' } else { pose = 'hurt' } }
         else if(e.a === 'take'){ pose = 'idle'; hy = s.hero.y + Math.sin(p * Math.PI) * 0.12 }
       } else if(this.events === null && this.lastPose) pose = this.lastPose;
+      // Inside one of your own functions (Lesson 6): a soft sea-glass glow around the explorer, and the function's name above.
+      const fnNow = this.cur ? this.cur.e.s.fn : (this.events ? this.state.fn : null);
+      if(fnNow){
+        const cx = hx * T + T / 2, cy = hy * T + T * 0.45, pul = 0.5 + 0.5 * Math.sin(t / 180);
+        const gr = g.createRadialGradient(cx, cy, 4, cx, cy, T * 0.75);
+        gr.addColorStop(0, 'rgba(94,234,212,' + (0.30 + 0.15 * pul) + ')'); gr.addColorStop(1, 'rgba(94,234,212,0)');
+        g.fillStyle = gr; g.beginPath(); g.arc(cx, cy, T * 0.75, 0, Math.PI * 2); g.fill();
+      }
       const shieldUp = (this.cur ? this.cur.e.s.block : this.state.block) > 0;
       if(!(this.cur && this.cur.e.a === 'die' && this.cur.e.why === 'pit')) drawHero(g, hx, hy, dir, pose, ph, t, shieldUp, w.gadgets && !((this.cur ? this.cur.e.s : this.state).bag || []).includes('sword') ? {...(this.gear || {}), noWeapon: true} : this.gear);
       if(this.cur && this.cur.e.a === 'mine'){
@@ -722,6 +755,19 @@
       if(this.cur && (this.cur.e.a === 'take' || this.cur.e.a === 'drink')){
         const p = (t - this.cur.start) / this.cur.dur; g.fillStyle = this.cur.e.a === 'drink' ? C.potion : C.gold;
         for(let i = 0; i < 6; i++){ const a = i / 6 * Math.PI * 2 + p * 3; g.globalAlpha = 1 - p; g.beginPath(); g.arc(hx * T + T / 2 + Math.cos(a) * p * 24, hy * T + T / 2 + Math.sin(a) * p * 24 - 6, 3, 0, Math.PI * 2); g.fill() }
+        g.globalAlpha = 1;
+      }
+      if(fnNow){
+        g.font = 'bold 12px ui-monospace, Menlo, monospace'; const label = '📜 ' + fnNow, tw = g.measureText(label).width + 14;
+        const bx = Math.max(4, Math.min(w.W * T - tw - 4, hx * T + T / 2 - tw / 2)), byy = hy * T - 44;
+        g.fillStyle = 'rgba(15,118,110,.92)'; g.beginPath(); g.roundRect ? g.roundRect(bx, byy, tw, 20, 10) : g.rect(bx, byy, tw, 20); g.fill();
+        g.fillStyle = '#ECFEFF'; g.fillText(label, bx + 7, byy + 14);
+      }
+      if(this.cur && this.cur.e.a === 'call'){
+        // calling a function: a ring of sea-glass sparkles bursts out of the explorer
+        const p = Math.min(1, (t - this.cur.start) / this.cur.dur), cx = hx * T + T / 2, cy = hy * T + T * 0.45;
+        g.strokeStyle = 'rgba(94,234,212,' + (1 - p) + ')'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, 8 + p * 30, 0, Math.PI * 2); g.stroke();
+        for(let i = 0; i < 8; i++){ const a = i / 8 * Math.PI * 2 + p * 2; g.globalAlpha = 1 - p; g.fillStyle = i % 2 ? '#5EEAD4' : '#FDE68A'; g.beginPath(); g.arc(cx + Math.cos(a) * (12 + p * 34), cy + Math.sin(a) * (12 + p * 34), 3, 0, Math.PI * 2); g.fill() }
         g.globalAlpha = 1;
       }
       if(this.say && t < this.say.until){
