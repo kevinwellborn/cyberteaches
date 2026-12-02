@@ -40,7 +40,7 @@ const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cwd-'));
       const dr = after('Part D and Reflect'); const ri = dr.indexOf('Reflection:');
       return {q: a, match, design: ri < 0 ? dr : dr.slice(0, ri).trim(), reflect: ri < 0 ? '' : cap(dr.slice(ri + 11).trim()), exit: after('Exit ticket')};
     });
-    if (KEY && !ans) throw new Error(`Lesson ${n} ${sub || 'hard'}: no answer key page`);
+    if (KEY && !ans) throw new Error(`Lesson ${n} ${sub || 'hard'}: no answer key page (run node tools/answer-key/lock-keys.js unlock first)`);
     await p.evaluate(() => { document.querySelectorAll('section.key').forEach(s => s.remove()); document.querySelectorAll('.page .board.blank').forEach(e => e.closest('.task').querySelector('.board').remove()) });
     // Maps and block programs become pictures (outermost ones only).
     for (const el of await p.$$('.page .board, .page .prog, .page .rep, .page .blk')) {

@@ -4,3 +4,5 @@ functions/node_modules/
 functions/.secret.local
 firebase-debug.log
 firestore-debug.log
+# Plain Word answer keys: lock them (tools/answer-key/lock-keys.js lock) so only answer-key.enc.json is committed
+academy/resources/**/classwork-key.docx
