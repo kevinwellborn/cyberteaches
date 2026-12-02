@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 17 Lesson Plan · Functions · Medium level</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-medium" style="--lv:#D9A013;--lv-ink:#2A2000;--lv-soft:#FBF0CC">
+<div class="lvlrib"><b>Medium level</b> · made for the Medium puzzles · <a href="../../../#medium">all Medium resources</a></div>
+<div class="toolbar">
+  <a class="btn" href="../../">← All lessons</a><span class="label">Teacher resources · Lesson 17 · Medium level</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches Academy · Block coding · Grades 6 to 12 · Medium level</span><h1>Lesson 17: Functions</h1></div>
+    <div class="meta"><b>Time</b> 50 minutes<br><b>Unit</b> Functions<br><b>Puzzles</b> 17.1 to 17.10</div>
+  </header>
+
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn their first <b>function</b>: a group of blocks with a name. They define the steps once inside <i>define my function</i> and run them with <i>call my function</i>, as many times as they need. Unlike a repeat, a function still helps when other blocks (like turns) come between the times the steps are used.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol>
+        <li>Explain that a function is a named group of steps.</li>
+        <li>Define a function and call it more than once.</li>
+        <li>Explain that defining a function does not run it; a call does.</li>
+        <li>Choose a function when the same steps come back with other blocks in between.</li>
+        <li>Count the blocks in a program that uses a function.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std">
+        <li><b>2-AP-13</b> Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.</li>
+        <li><b>2-AP-14</b> Create procedures with parameters to organize code and make it easier to reuse.</li>
+        <li><b>2-AP-17</b> Systematically test and refine programs using a range of test cases.</li>
+        <li><b>2-AP-19</b> Document programs in order to make them easier to follow, test, and debug.</li>
+      </ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, Information and Communication Technologies (ICT) sector: anchor standards and the Software and Systems Development pathway (C). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std">
+        <li><b>ICT 5.9</b> Break large problems into smaller parts (decomposition).</li>
+        <li><b>ICT 5.10</b> Use multiple layers of abstraction.</li>
+        <li><b>ICT C4.9</b> Use control structures, functions and variables in programs.</li>
+        <li><b>ICT C5.6</b> Debug programs as part of quality assurance.</li>
+      </ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6 to 8 band; the matching 9 to 12 standards apply in high school</p>
+      <ul class="std">
+        <li><b>ELD-SI.6-8</b> Language for Social and Instructional Purposes: follow and give step-by-step directions, and work with a partner to solve a problem.</li>
+        <li><b>ELD-SC.6-8.Explain</b> Language for Science: explain how a program works (interpretive and expressive), using sequence words such as first, next and then.</li>
+        <li><b>ELD-MA.6-8.Explain</b> Language for Mathematics: explain patterns, counting and "how many times" with numbers and words.</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>Vocabulary</h2>
+  <table class="voc">
+    <thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody>
+      <tr><td><b>function</b></td><td>a group of steps with a name</td><td lang="es">función</td></tr>
+      <tr><td><b>define</b></td><td>say what steps are inside a function</td><td lang="es">definir</td></tr>
+      <tr><td><b>call</b></td><td>tell the program to run the function now</td><td lang="es">llamar</td></tr>
+      <tr><td><b>reuse</b></td><td>use the same thing again</td><td lang="es">reutilizar</td></tr>
+      <tr><td><b>program</b></td><td>a list of steps for a computer</td><td lang="es">programa</td></tr>
+    </tbody>
+  </table>
+
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 17 slides</a></li>
+        <li>Printed <a href="classwork.html">Lesson 17 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices with a web browser: cyberteaches.com/academy</li>
+        <li>A class on the Teacher Dashboard, with student logins or Google sign-in</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Try puzzles 17.1 to 17.10 yourself (the answer key is on the Teacher Dashboard).</li>
+        <li>Practice the secret handshake (clap, snap, high five) for the warm-up.</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:15%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td>5 min</td><td><b>Warm-up</b><br>The secret handshake <span class="sl">Slide 3</span></td><td>"The secret handshake": teach a 3-step handshake once, then "call" it several times with other moves in between.</td></tr>
+      <tr><td>10 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 4 to 7</span></td><td>Show why a repeat cannot solve Snake road (the turns in between change). Introduce define my function and call my function on puzzle 17.1, count the blocks (9 → 7), and stress that defining does not move the rover.</td></tr>
+      <tr><td>5 min</td><td><b>Guided practice</b><br>Think, pair, share <span class="sl">Slides 8 to 9</span></td><td>Solve puzzle 17.4 (side pockets) together, then pairs plan the function for puzzle 17.5 (tank alleys) before the reveal. Review the tips.</td></tr>
+      <tr><td>12 min</td><td><b>Unplugged practice</b><br>Classwork <span class="sl">Slide 11</span></td><td>Students complete Parts A to C and E in pairs. Part A question 2 shows a function that is never called. Part D is for early finishers.</td></tr>
+      <tr><td>15 min</td><td><b>Independent practice</b><br>Code <span class="sl">Slide 12</span></td><td>Students solve puzzles 17.1 to 17.10: crystal hops going down, stairs, a snake road, right-side pockets, tank alleys, deep pockets, two loops with one function, tanks on both sides, crystal hooks and a final mission.</td></tr>
+      <tr><td>3 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>Exit ticket: 5 steps used 3 times with turns between → 1 + 5 + 3 + 2 = 11 blocks.</td></tr>
+    </tbody>
+  </table>
+
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> classwork Parts A to C, observation during coding, and the exit ticket.</li>
+        <li><b>Progress:</b> the Teacher Dashboard shows stars per puzzle and a Lesson 17 score out of 100 (3 stars = 100, 2 stars = 90, 1 star = 80 per puzzle).</li>
+        <li><b>Success criteria:</b> the student solves at least 7 of 10 puzzles and can explain the difference between defining and calling a function.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul>
+        <li>Building the function but never calling it.</li>
+        <li>Thinking the define block runs the steps when the program reaches it.</li>
+        <li>Putting the turns between calls inside the function, so every call turns.</li>
+        <li>Forgetting which way the rover faces after the function ends.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> start with puzzles 17.1 and 17.2; have students say the steps aloud ("in, grab, turn around, out") before building the function.</li>
+        <li><b>Extension:</b> 3 stars on 17.8 and 17.9; design a map where a function saves at least 10 blocks.</li>
+        <li><b>Accessibility:</b> blocks can be added by tapping or by dragging, and moved with the ▲▼ buttons.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> post the block pictures and vocabulary on a word wall; point to blocks while you say them.</li>
+        <li><b>Gestures:</b> students stand and turn left or right with the rover before coding turns.</li>
+        <li><b>Partners:</b> pair students to read programs aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “First I ___ the function. Then I ___ it.” “The same steps come back, so I put them in a ___.” “There are three crystals, so I call the function ___ times.”</li>
+        <li><b>Classwork Part E</b> uses a word bank, pictures and fill-in sentences.</li>
+      </ul>
+      <h2>Connections</h2>
+      <ul>
+        <li><b>Everyday life:</b> recipes, dance moves and sports plays have names, so we can use them again without saying every step.</li>
+        <li><b>Careers:</b> programmers break big programs into functions so teams can reuse and test each part.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 18, Function practice: more practice with functions, including calls inside repeat loops.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches Academy · cyberteaches.com/academy · Free to use and adapt for your classes.</footer>
+</article>
+</body></html>

@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CyberTeaches Academy: Free Block Coding for Middle and High School</title>
-<meta name="description" content="Free block-coding course for middle and high school: program a rover through puzzles and tank battles to learn sequences, loops, conditionals and variables. Teachers can create classes and student logins.">
+<meta name="description" content="Free block-coding course for middle and high school: program a rover through puzzles and tank battles to learn sequences, loops, conditionals, variables and functions. Teachers can create classes and student logins.">
 <link rel="canonical" href="https://cyberteaches.com/academy/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CyberTeaches">
 <meta property="og:title" content="CyberTeaches Academy: Free Block Coding for Middle and High School">
-<meta property="og:description" content="Free block-coding course for middle and high school: program a rover through puzzles and tank battles to learn sequences, loops, conditionals and variables. Teachers can create classes and student logins.">
+<meta property="og:description" content="Free block-coding course for middle and high school: program a rover through puzzles and tank battles to learn sequences, loops, conditionals, variables and functions. Teachers can create classes and student logins.">
 <meta property="og:url" content="https://cyberteaches.com/academy/">
 <meta property="og:image" content="https://cyberteaches.com/yt-banner.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "CyberTeaches Academy block coding", "alternateName": "Rover coding", "description": "Free block-coding course for middle and high school: program a rover through puzzles and tank battles to learn sequences, loops, conditionals and variables. Teachers can create classes and student logins.", "url": "https://cyberteaches.com/academy/", "provider": {"@type": "Organization", "name": "CyberTeaches", "url": "https://cyberteaches.com/"}, "inLanguage": "en", "isAccessibleForFree": true, "educationalLevel": "Middle school, High school", "teaches": ["Sequences", "Loops", "Conditionals", "Variables"], "offers": {"@type": "Offer", "category": "Free", "price": 0, "priceCurrency": "USD"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT40H"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "CyberTeaches Academy block coding", "alternateName": "Rover coding", "description": "Free block-coding course for middle and high school: program a rover through puzzles and tank battles to learn sequences, loops, conditionals, variables and functions. Teachers can create classes and student logins.", "url": "https://cyberteaches.com/academy/", "provider": {"@type": "Organization", "name": "CyberTeaches", "url": "https://cyberteaches.com/"}, "inLanguage": "en", "isAccessibleForFree": true, "educationalLevel": "Middle school, High school", "teaches": ["Sequences", "Loops", "Conditionals", "Variables", "Functions"], "offers": {"@type": "Offer", "category": "Free", "price": 0, "priceCurrency": "USD"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "courseWorkload": "PT40H"}}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -23,7 +23,7 @@
   --accent:#0F7B78; --accent-ink:#FFFFFF; --accent-soft:#D6EEEA;
   --sand:#E8D9B8; --sand-2:#E1D0AA; --rock:#8C7F69; --rock-2:#6F6453;
   --rover:#F2A93B; --wheel:#2E3A3D; --eye:#1C292C; --gem:#2BB3C9; --gem-hi:#8FE3EF; --flag:#D9443C;
-  --b-move:#2F6FDE; --b-act:#C2417A; --b-loop:#D97E16; --b-logic:#2E9363; --b-var:#7A4BD6;
+  --b-move:#2F6FDE; --b-act:#C2417A; --b-loop:#D97E16; --b-logic:#2E9363; --b-var:#7A4BD6; --b-func:#0B8A9C;
   --good:#2E9363; --bad:#C8402F; --coin:#E9B21B; --coin-edge:#9A6F06; --crack:#A99A80; --enemy:#B54A3A; --enemy-2:#8E3326;
   --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
@@ -34,7 +34,7 @@
   --accent:#3FC1B8; --accent-ink:#0B1A1A; --accent-soft:#1D3A38;
   --sand:#4A4232; --sand-2:#433B2C; --rock:#26221C; --rock-2:#1A1713;
   --rover:#F5B24E; --wheel:#0E1415; --eye:#0E1415; --gem:#45C9DD; --gem-hi:#A6EEF7; --flag:#EF5B50;
-  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA;
+  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA; --b-func:#22B2C4;
   --good:#4CC28A; --bad:#EF6B57; --coin:#F2C14A; --coin-edge:#7A5604; --crack:#3D362B; --enemy:#D0604C; --enemy-2:#A9442F; color-scheme:dark }
 }
 :root[data-theme="dark"]{
@@ -42,7 +42,7 @@
   --accent:#3FC1B8; --accent-ink:#0B1A1A; --accent-soft:#1D3A38;
   --sand:#4A4232; --sand-2:#433B2C; --rock:#26221C; --rock-2:#1A1713;
   --rover:#F5B24E; --wheel:#0E1415; --eye:#0E1415; --gem:#45C9DD; --gem-hi:#A6EEF7; --flag:#EF5B50;
-  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA;
+  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA; --b-func:#22B2C4;
   --good:#4CC28A; --bad:#EF6B57; --coin:#F2C14A; --coin-edge:#7A5604; --crack:#3D362B; --enemy:#D0604C; --enemy-2:#A9442F; color-scheme:dark
 }
 *{box-sizing:border-box}
@@ -237,7 +237,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .block .row{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:42px}
 .block .ico{width:18px;height:18px;flex:none}
 .block select{background:rgba(255,255,255,.92);color:#1C292C;border:0;border-radius:6px;padding:2px 4px;font-weight:700}
-.b-move{background:var(--b-move)} .b-act{background:var(--b-act)} .b-loop{background:var(--b-loop)} .b-logic{background:var(--b-logic)} .b-var{background:var(--b-var)}
+.b-move{background:var(--b-move)} .b-act{background:var(--b-act)} .b-loop{background:var(--b-loop)} .b-logic{background:var(--b-logic)} .b-var{background:var(--b-var)} .b-func{background:var(--b-func)}
 .chip.var{background:var(--b-var);color:#fff;border-color:transparent} .chip.var b{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px}
 .pal{border:0;text-align:left;width:100%;padding:0;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .1s}
 .pal:hover{transform:translateX(3px)}
@@ -254,6 +254,28 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .wb{cursor:grab;box-shadow:0 2px 0 rgba(0,0,0,.18)}
 .wb.dragging{opacity:.4}
 .wb.running{outline:3px solid var(--ink);outline-offset:1px}
+/* Functions: the define block glows while its blocks run, the rover gets a ring, and it leaves a fading trail */
+.wb.b-func.live{animation:fnglow 1s ease-in-out infinite}
+@keyframes fnglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--b-func) 70%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--b-func) 25%,transparent)}}
+.rover.infn::before{content:"";position:absolute;inset:4%;border-radius:50%;border:3px solid var(--b-func);animation:fnring 1s ease-out infinite;pointer-events:none}
+@keyframes fnring{from{transform:scale(.7);opacity:1}to{transform:scale(1.25);opacity:0}}
+.sprite.trail{pointer-events:none;transition:none}
+.sprite.trail i{display:block;width:34%;height:34%;border-radius:50%;background:var(--b-func);opacity:.55;animation:trail 2.4s ease-out forwards}
+@keyframes trail{0%{transform:scale(1.5);opacity:.8}100%{transform:scale(.6);opacity:.25}}
+.fn-badge{position:absolute;top:-6px;right:-6px;background:var(--b-func);color:#fff;border-radius:999px;font:700 11px/1 var(--f-body);padding:3px 6px;animation:pop .9s ease-out forwards;pointer-events:none}
+/* Lesson intro demo: a small board that plays a program on a loop */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.demo .board{max-width:260px;justify-self:center;width:100%}
+.demo .dprog{font-size:13px;display:flex;flex-direction:column;gap:4px}
+.demo .dprog .db{border-radius:7px;color:#fff;padding:3px 8px;font-weight:700;transition:outline-color .15s}
+.demo .dprog .db.on{outline:3px solid var(--ink);outline-offset:1px}
+.demo .dprog .dfn{border-radius:9px;background:var(--b-func);color:#fff;padding:4px 6px 6px}
+.demo .dprog .dfn > b{display:block;padding:0 2px 4px}
+.demo .dprog .dfn .in{background:var(--panel);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:4px}
+.demo .dprog .dfn.live{animation:fnglow 1s ease-in-out infinite}
+.demo .cap{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:520px){ .demo{grid-template-columns:minmax(0,1fr)} }
+@media (prefers-reduced-motion:reduce){ .wb.b-func.live,.rover.infn::before,.sprite.trail i,.demo .dprog .dfn.live{animation:none} }
 .wb .x{margin-left:auto;background:rgba(0,0,0,.18);border:0;color:#fff;width:26px;height:26px;border-radius:6px;font-size:16px;line-height:1;flex:none;display:grid;place-items:center}
 .wb .x:hover{background:rgba(0,0,0,.35)}
 .wb .mv{background:rgba(0,0,0,.12);border:0;color:#fff;width:26px;height:26px;border-radius:6px;font-size:12px;line-height:1;flex:none;display:grid;place-items:center;padding:0}
@@ -345,7 +367,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=19"></script>
+<script src="course.js?v=20"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=23"></script>
 <script src="sound.js?v=1"></script>
@@ -370,6 +392,8 @@ ICON.iftank=ICON.ifelse; ICON.untilclear=ICON.repeat;
 ICON.set='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h8M11 7l3 3-3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 ICON.change='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 ICON.repeatvar=ICON.repeat;
+ICON.func='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 6.5c-1.6-.6-2.8 0-3 1.6L8.6 13c-.3 1.6-1.4 2.1-3 1.5M7 9.5h5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
+ICON.call='<svg class="ico" viewBox="0 0 20 20"><path d="M3 10h9M9 6l4 4-4 4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="5" width="4" height="10" rx="1.5" fill="currentColor"/></svg>';
 const VAR_SVG='<svg viewBox="0 0 24 24" aria-label="variable"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.8"/><text x="12" y="16.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="Atkinson Hyperlegible,sans-serif">x</text></svg>';
 const ROVER_SVG = '<svg viewBox="0 0 40 40" aria-label="rover"><rect x="6" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="27" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="10.5" y="10" width="19" height="22" rx="5.5" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5"/><circle cx="20" cy="16" r="4.4" fill="#fff"/><circle cx="20" cy="15" r="2.2" fill="var(--eye)"/><path d="M20 2.5 25 8.5H15z" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const GEM_SVG = '<svg viewBox="0 0 24 24" aria-label="crystal"><path d="M12 2 L20 9 L12 22 L4 9Z" fill="var(--gem)"/><path d="M12 2 L15.5 9 L12 22 L8.5 9Z" fill="var(--gem-hi)"/></svg>';
@@ -399,7 +423,9 @@ const BLOCKS = {
   untilclear:{cls:'b-loop', label:'repeat until no tanks left', container:true},
   set:{cls:'b-var', label:'set steps to …'},
   change:{cls:'b-var', label:'change steps by …'},
-  repeatvar:{cls:'b-loop', label:'repeat steps times', container:true}
+  repeatvar:{cls:'b-loop', label:'repeat steps times', container:true},
+  func:{cls:'b-func', label:'define my function', container:true},
+  call:{cls:'b-func', label:'call my function', text:'myFunction();'}
 };
 const CHANGE_BY=[1,2,3,-1,-2,-3];
 const DRIVE_KEYS = {ArrowUp:'forward', w:'forward', W:'forward', ArrowLeft:'left', a:'left', A:'left', ArrowRight:'right', d:'right', D:'right', ' ':'fire', f:'fire', F:'fire'};
@@ -592,7 +618,7 @@ function buildBoard(level){
     Object.values(tankEls).forEach(e=>e.classList.remove('dead','spotted'));
     board.querySelectorAll('.shell').forEach(b=>b.remove());
     for(let y=0;y<m.H;y++) for(let x=0;x<m.W;x++) paintCell(x,y);
-    board.querySelectorAll('.boom').forEach(b=>b.remove());
+    board.querySelectorAll('.boom,.trail').forEach(b=>b.remove()); rover.classList.remove('infn');
     rover.style.transition='none'; inner.style.transition='none';
     place(rover,world.x,world.y); inner.style.transform='rotate('+(world.turns*90)+'deg)';
     rover.classList.remove('crash');
@@ -728,7 +754,7 @@ function showHome(){
 
 // ---------- puzzle ----------
 let L, world, program, selKey, runTimer=null, running=false, uid=1, dragId=null, dragNew=null;
-const newNode=type=>{ const n={id:'b'+(uid++), type}; if(type==='repeat'){n.n=3;n.body=[]} if(type==='until'||type==='iftank'||type==='untilclear'||type==='repeatvar') n.body=[]; if(type==='set') n.n=1; if(type==='change') n.d=1; if(type==='ifelse'){n.cond='ahead';n.body=[];n.elseBody=[]} return n };
+const newNode=type=>{ const n={id:'b'+(uid++), type}; if(type==='repeat'){n.n=3;n.body=[]} if(type==='until'||type==='iftank'||type==='untilclear'||type==='repeatvar'||type==='func') n.body=[]; if(type==='set') n.n=1; if(type==='change') n.d=1; if(type==='ifelse'){n.cond='ahead';n.body=[];n.elseBody=[]} return n };
 function reid(list){ list.forEach(n=>{ n.id='b'+(uid++); if(n.body) reid(n.body); if(n.elseBody) reid(n.elseBody) }); return list }
 
 // t: a Class Tournament match (tourney.js): {tourney:true, head, maxBlocks}. It starts empty, saves nothing and shows its own header.
@@ -829,11 +855,49 @@ function showIntro(unit){
     <h2 id="it" style="margin-top:6px">${unit.title}</h2>
     <p style="margin:10px 0 12px">${unit.newBlocks.length?'New '+(unit.newBlocks.length>1?'blocks':'block')+' in this lesson:':'Practice lesson: no new blocks.'}</p>
     <div class="intro-blocks">${blocks}</div>
+    ${unit.demo?'<div class="demo" id="demo"></div>':''}
     ${videoEmbed(unit.video)}
     <ul class="intro-list">${unit.intro.map(t=>`<li><span>${t}</span></li>`).join('')}</ul>
     <div class="acts"><button class="btn primary" id="introGo">Let's go</button></div></div></div>`;
   $('#introGo').onclick=()=>{ m.innerHTML='' };
+  if(unit.demo) playDemo($('#demo'), unit.demo);
   $('#introGo').focus();
+}
+// Lesson intro demo: a small board plays a program on a loop, highlighting each block as it runs.
+// The define block glows while the function runs, so students see the call jump into the function and back.
+function playDemo(box, demo){
+  const dw=buildBoard({map:demo.map, dir:demo.dir, blocks:[]});
+  const steps=[]; let key=0;
+  const label=n=> n.type==='repeat' ? `repeat ${n.n} times` : BLOCKS[n.type].label;
+  const view=(list,inFn)=>list.map(n=>{ n._k='d'+(key++);
+    if(n.type==='func') return `<div class="dfn" data-k="${n._k}"><b>define my function</b><div class="in">${view(n.body,true)}</div></div>`;
+    return `<div class="db ${BLOCKS[n.type].cls}" data-k="${n._k}">${label(n)}</div>` }).join('');
+  const prog=JSON.parse(JSON.stringify(demo.prog));
+  box.innerHTML=`<div class="dprog">${view(prog)}</div>`; box.prepend(dw.board);
+  if(demo.cap) box.insertAdjacentHTML('beforeend',`<p class="cap">${demo.cap}</p>`);
+  const def=prog.find(n=>n.type==='func');
+  const walk=list=>list.forEach(n=>{ if(n.type==='func') return;
+    if(n.type==='call'){ steps.push({k:n._k}); steps.push({live:true}); walk(def.body); steps.push({live:false}); return }
+    if(n.type==='repeat'){ for(let i=0;i<n.n;i++){ steps.push({k:n._k}); walk(n.body) } return }
+    steps.push({k:n._k, act:n.type}) });
+  walk(prog);
+  const reduce=typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0, x, y, dir, turns;
+  const restart=()=>{ dw.reset(); x=dw.m.start.x; y=dw.m.start.y; dir=demo.dir; turns=demo.dir; i=0; box.querySelectorAll('.on,.live').forEach(e=>e.classList.remove('on','live')); dw.rover.classList.remove('infn'); dw.board.querySelectorAll('.trail').forEach(t=>t.remove()) };
+  let inFn=false;
+  const tick=()=>{
+    if(!box.isConnected) return;
+    if(i>=steps.length){ setTimeout(()=>{ restart(); setTimeout(tick,500) }, 1400); return }
+    const st=steps[i++];
+    if(st.live!=null){ inFn=st.live; const d=box.querySelector('.dfn'); if(d) d.classList.toggle('live',inFn); dw.rover.classList.toggle('infn',inFn); return setTimeout(tick,250) }
+    box.querySelectorAll('.db.on').forEach(e=>e.classList.remove('on')); const el=box.querySelector(`[data-k="${st.k}"]`); if(el&&el.classList.contains('db')) el.classList.add('on');
+    if(st.act==='forward'){ if(inFn){ const t=h('div','sprite trail','<i></i>'); dw.place(t,x,y); dw.board.insertBefore(t,dw.rover) } x+=DX[dir]; y+=DY[dir]; dw.place(dw.rover,x,y) }
+    else if(st.act==='left'){ dir=(dir+3)%4; turns--; dw.inner.style.transform='rotate('+(turns*90)+'deg)' }
+    else if(st.act==='right'){ dir=(dir+1)%4; turns++; dw.inner.style.transform='rotate('+(turns*90)+'deg)' }
+    else if(st.act==='collect'){ const g=dw.gemEls[x+','+y]; if(g) g.classList.add('got') }
+    setTimeout(tick, st.act ? 520 : 300);
+  };
+  restart(); if(!reduce) setTimeout(tick,700);
 }
 
 // ---------- drive mode ----------
@@ -864,6 +928,9 @@ function findNode(id, list=program){ for(const n of list){ if(n.id===id) return 
 function findParent(id, list=program){ for(let i=0;i<list.length;i++){ const n=list[i]; if(n.id===id) return {list,i}; for(const k of ['body','elseBody']) if(n[k]){ const r=findParent(id,n[k]); if(r) return r } } return null }
 function getList(key){ if(key==='root') return program; const [id,which]=key.split(':'); const n=findNode(id); return n ? n[which] : (selKey='root', program) }
 function contains(node,id){ if(node.id===id) return true; return [...(node.body||[]),...(node.elseBody||[])].some(c=>contains(c,id)) }
+// Functions: one "define my function" block per program. "call my function" runs the blocks inside it.
+function findDef(list=program){ for(const n of list){ if(n.type==='func') return n; for(const k of ['body','elseBody']) if(n[k]){ const r=findDef(n[k]); if(r) return r } } return null }
+const countType=(t,list=program)=>list.reduce((s,n)=>s+(n.type===t?1:0)+countType(t,n.body||[])+countType(t,n.elseBody||[]),0);
 function countBlocks(list=program){ return list.reduce((s,n)=>s+1+countBlocks(n.body||[])+countBlocks(n.elseBody||[]),0) }
 // Puzzles with maxBlocks only let the program grow to that many blocks, so students have to use repeat.
 function atLimit(){ if(!L.maxBlocks || countBlocks()<L.maxBlocks) return false; setFb('bad',`Block limit reached: this mission allows ${L.maxBlocks} blocks. Look for steps that happen again and again, and put them in a repeat.`); return true }
@@ -957,7 +1024,7 @@ function renderProgram(){
   const c=countBlocks();
   $('#count').textContent=c+' block'+(c===1?'':'s')+(L.duel?'':(L.maxBlocks?' of '+L.maxBlocks+' max':'')+' · goal '+L.ideal); $('#count').classList.toggle('full',!!L.maxBlocks&&c>=L.maxBlocks);
   let where='the main program';
-  if(selKey!=='root'){ const [id,which]=selKey.split(':'); const n=findNode(id); if(n) where = n.type==='repeat'?'inside “repeat”': n.type==='until'?'inside “repeat until at flag”': n.type==='iftank'?'inside “if tank ahead”': n.type==='untilclear'?'inside “repeat until no tanks left”': n.type==='repeatvar'?'inside “repeat steps times”': which==='elseBody'?'the “else” part':'the “if” part' }
+  if(selKey!=='root'){ const [id,which]=selKey.split(':'); const n=findNode(id); if(n) where = n.type==='repeat'?'inside “repeat”': n.type==='until'?'inside “repeat until at flag”': n.type==='iftank'?'inside “if tank ahead”': n.type==='untilclear'?'inside “repeat until no tanks left”': n.type==='repeatvar'?'inside “repeat steps times”': n.type==='func'?'inside “define my function”': which==='elseBody'?'the “else” part':'the “if” part' }
   $('#target').innerHTML='New blocks go into <b>'+where+'</b>.'+(selKey!=='root'?' Tap the grey area to go back to the main program.':'');
   renderCode();
 }
@@ -975,9 +1042,12 @@ function renderCode(){
     if(n.type==='iftank') return [p+'if (isTankAhead()) {',...lines(n.body,ind+1),p+'}'];
     if(n.type==='untilclear') return [p+'while (tanksLeft() > 0) {',...lines(n.body,ind+1),p+'}'];
     if(n.type==='ifelse') return [p+`if (${cond[n.cond]}) {`,...lines(n.body,ind+1),p+'} else {',...lines(n.elseBody,ind+1),p+'}'];
+    if(n.type==='func') return [];   // shown at the top (see below)
     return [p+BLOCKS[n.type].text];
   });
-  c.textContent = program.length ? lines(program,0).join('\n') : '// Your program is empty';
+  const def=findDef(program), main=program.filter(n=>n.type!=='func');
+  c.textContent = !program.length ? '// Your program is empty'
+    : (def ? ['function myFunction() {',...lines(def.body,1),'}',''] : []).concat(lines(main,0)).join('\n');
 }
 
 // ---------- interpreter ----------
@@ -992,6 +1062,9 @@ function* exec(list, ctx){
     else if(n.type==='until'){ while(!atFlag()){ guard(ctx); yield {id:n.id, act:'mark'}; yield* exec(n.body,ctx) } }
     else if(n.type==='untilclear'){ while(world.tanks.size){ guard(ctx); yield {id:n.id, act:'mark'}; yield* exec(n.body,ctx) } }
     else if(n.type==='repeatvar'){ const k=world.vars.steps; for(let i=0;i<k;i++){ guard(ctx); yield {id:n.id, act:'mark'}; yield* exec(n.body,ctx) } }
+    else if(n.type==='func'){}   // a definition does nothing until it is called
+    else if(n.type==='call'){ guard(ctx); const def=findDef(program); if(!def) throw new Error('nodef'); if((ctx.depth||0)>=20) throw new Error('loop');
+      yield {id:n.id, act:'call', def:def.id}; ctx.depth=(ctx.depth||0)+1; yield* exec(def.body,ctx); ctx.depth--; yield {id:def.id, act:'ret'} }
     else if(n.type==='set'){ world.vars.steps=n.n; yield {id:n.id, act:'var'} }
     else if(n.type==='change'){ world.vars.steps=Math.max(0,Math.min(99,world.vars.steps+n.d)); yield {id:n.id, act:'var'} }
     else if(n.type==='iftank'){ guard(ctx); yield {id:n.id, act:'mark'}; if(world.tankAhead()) yield* exec(n.body,ctx) }
@@ -1041,7 +1114,9 @@ function doAct(a){
 function run(){
   if(!program.length){ setFb('bad','Your program is empty. Add some blocks first.'); return }
   if(L.maxBlocks && countBlocks()>L.maxBlocks){ setFb('bad',`Too many blocks: this mission allows ${L.maxBlocks}. Remove some, or use a repeat.`); return }
-  world.reset(); running=true;
+  if(countType('func')>1){ setFb('bad','Use only one “define my function” block. Put all the steps of your function inside it.'); return }
+  if(countType('call') && !findDef()){ setFb('bad','“call my function” needs a “define my function” block. Add one and put the steps inside it.'); return }
+  world.reset(); running=true; fnDepth=0;
   const btn=$('#runBtn'); btn.textContent='■ Stop';
   setFb('info','Running…');
   const delay=+$('#spd').value;
@@ -1050,14 +1125,20 @@ function run(){
   let steps=0;
   const tick=()=>{
     let r;
-    try{ r=gen.next() }catch(e){ return finish(false,'The rover is stuck in a loop that never ends. Check what is inside your repeat block.') }
+    try{ r=gen.next() }catch(e){ return finish(false, countType('call') ? 'The rover is stuck in a loop that never ends. Check your repeat blocks, and do not call my function from inside itself.' : 'The rover is stuck in a loop that never ends. Check what is inside your repeat block.') }
     document.querySelectorAll('.wb.running').forEach(e=>e.classList.remove('running'));
     if(r.done) return endCheck();
     const st=r.value; const el=document.querySelector(`.wb[data-id="${st.id}"]`); if(el) el.classList.add('running');
     if(st.act==='mark'){ runTimer=setTimeout(tick, delay*0.35); return }
     if(st.act==='var'){ world.updateHud('steps'); sfx('click'); runTimer=setTimeout(tick, delay*0.7); return }
+    if(st.act==='call'){ fnDepth++; const d=document.querySelector(`.wb[data-id="${st.def}"]`); if(d) d.classList.add('live');
+      world.rover.classList.add('infn'); const bd=h('span','fn-badge','f( )'); world.rover.appendChild(bd); setTimeout(()=>bd.remove(),900);
+      sfx('click'); runTimer=setTimeout(tick, delay*0.6); return }
+    if(st.act==='ret'){ fnDepth=Math.max(0,fnDepth-1); if(!fnDepth) fnOff(); runTimer=setTimeout(tick, delay*0.25); return }
     if(++steps>300) return finish(false,'That program ran for too long. Try a shorter one.');
+    const fx=world.x, fy=world.y;
     const res=doAct(st.act);
+    if(fnDepth && (world.x!==fx || world.y!==fy)){ const t=h('div','sprite trail','<i></i>'); world.place(t,fx,fy); world.board.insertBefore(t, world.rover) }
     if(res.fail) return finish(false,res.fail);
     if(res.win){ runTimer=setTimeout(()=>finish(true), delay); return }
     runTimer=setTimeout(tick, delay);
@@ -1071,8 +1152,10 @@ function run(){
   };
   runTimer=setTimeout(tick, 150);
 }
+let fnDepth=0;
+function fnOff(){ document.querySelectorAll('.wb.live').forEach(e=>e.classList.remove('live')); if(world) world.rover.classList.remove('infn') }
 function stopRun(manual){
-  if(runTimer) clearTimeout(runTimer); runTimer=null;
+  if(runTimer) clearTimeout(runTimer); runTimer=null; fnDepth=0; fnOff();
   if(!running) return; running=false;
   document.querySelectorAll('.wb.running').forEach(e=>e.classList.remove('running'));
   const btn=$('#runBtn'); if(btn) btn.textContent='▶ Run';

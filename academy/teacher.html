@@ -173,11 +173,11 @@ body{border-top:6px solid var(--lv,var(--accent))}
   </header>
   <main id="app"><p class="muted">Loading…</p></main>
 </div>
-<script src="course.js?v=19"></script>
+<script src="course.js?v=20"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=23"></script>
 <script src="python/levels.js?v=17"></script>
-<script src="quiz/questions.js?v=6"></script>
+<script src="quiz/questions.js?v=7"></script>
 <script src="tourney.js?v=1"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
@@ -312,7 +312,7 @@ function selectClass(code){
 }
 
 // ---------- answer key (teachers only; answer-key.js is loaded after sign-in) ----------
-const KEY_LABEL={forward:'move forward',left:'turn left',right:'turn right',collect:'collect crystal',fire:'fire cannon',blast:'blast wall ahead',until:'repeat until at flag',untilclear:'repeat until no tanks left',iftank:'if tank ahead',repeatvar:'repeat steps times'};
+const KEY_LABEL={forward:'move forward',left:'turn left',right:'turn right',collect:'collect crystal',fire:'fire cannon',blast:'blast wall ahead',until:'repeat until at flag',untilclear:'repeat until no tanks left',iftank:'if tank ahead',repeatvar:'repeat steps times',func:'define my function',call:'call my function'};
 const KEY_COND={ahead:'path ahead',left:'path to the left',right:'path to the right',crystal:'crystal here',cracked:'cracked wall ahead',tank:'tank ahead'};
 const KEY_DRIVE={forward:'↑ forward',left:'← turn left',right:'→ turn right',fire:'Space fire'};
 function keyLines(list,ind){

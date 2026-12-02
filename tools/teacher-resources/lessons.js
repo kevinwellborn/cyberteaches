@@ -9,10 +9,13 @@ const IT = body => ({ type: 'iftank', body }), IE = (cond, body, elseBody = []) 
 const Sv = n => ({ type: 'set', n }), Ch = d => ({ type: 'change', d }), RV = body => ({ type: 'repeatvar', body });
 const S1 = Sv(1), S2 = Sv(2), S3 = Sv(3), S5 = Sv(5), RVF = RV([F]);
 const TURN = IE('left', [L], [R]);
+// Functions (Lesson 17): D([...]) define my function; K call my function.
+const D = body => ({ type: 'func', body }), K = { type: 'call' };
 const b = (cls, label) => `<span class="blk ${cls}">${label}</span>`;
 const fwd = b('move', 'move forward'), tl = b('move', 'turn left'), tr = b('move', 'turn right'), col = b('act', 'collect crystal'), fire = b('act', 'fire cannon');
 const rep = (head, inner, cls = '') => `<div class="rep ${cls}" style="display:inline-block"><div class="head">${head}</div><div class="inner">${inner}</div></div>`;
 const cnt = n => `<span class="count">${n} blocks</span>`;
+const callb = b('func', 'call my function'), defb = b('func', 'define my function');
 const vb = (label, n) => `<span class="blk var">${label} <span class="num">${n}</span></span>`;
 const set3 = vb('set steps to', 3), chg1 = vb('change steps by', '+1'), chgm1 = vb('change steps by', '-1');
 // Renders a program as block pictures (same markup as build.js blocks()).
@@ -22,6 +25,8 @@ const blocksOf = p => p.map(n => {
   if (n.type === 'repeat') return rep(`repeat <span class="num">${n.n}</span> times`, blocksOf(n.body));
   if (n.type === 'repeatvar') return rep('repeat <span class="num">steps</span> times', blocksOf(n.body));
   if (n.type === 'until') return rep('repeat until at flag', blocksOf(n.body));
+  if (n.type === 'func') return rep('define my function', blocksOf(n.body), 'func');
+  if (n.type === 'call') return callb;
   if (n.type === 'ifelse') { const head = `if ${{ ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead' }[n.cond]}`;
     return n.elseBody && n.elseBody.length ? rep(head, blocksOf(n.body), 'logic').replace(/<\/div><\/div>$/, `</div><div class="elsel">else</div><div class="inner">${blocksOf(n.elseBody)}</div></div>`) : rep(head, blocksOf(n.body), 'logic') }
   throw new Error('blocksOf: ' + n.type) }).join('');
@@ -64,6 +69,12 @@ const V = {
   increase: ['increase', 'make a number bigger', 'aumentar'],
   decrease: ['decrease', 'make a number smaller', 'disminuir'],
   difference: ['difference', 'how far apart two numbers are (subtract to find it)', 'diferencia'],
+  func: ['function', 'a group of steps with a name', 'función'],
+  define: ['define', 'say what steps are inside a function', 'definir'],
+  call: ['call', 'tell the program to run the function now', 'llamar'],
+  reuse: ['reuse', 'use the same thing again', 'reutilizar'],
+  decompose: ['decompose', 'break a big problem into smaller parts', 'descomponer'],
+  check: ['check', 'look to see if something is true', 'verificar'],
 };
 const TIPS = {
   repeat: ['<b>Count first.</b> Count the crystals or steps before you set the repeat number.', '<b>Find one copy</b> of the pattern, build it once, then repeat it.', '<b>Inside or outside?</b> Check which blocks are inside the repeat.', '<b>Run, watch, fix.</b> Change one thing at a time.'],
@@ -72,6 +83,9 @@ const TIPS = {
   ifelse: ['<b>Read it as a sentence:</b> "If there is a path ahead, move forward, else turn right."', '<b>Check at every step.</b> Put the if / else inside repeat until at flag.', '<b>Most important first.</b> Check for a tank before you check the path.', '<b>Left or right?</b> Paths are checked from the rover\'s point of view.'],
   variable: ['<b>Set it first.</b> An empty box holds 0, and repeat 0 times does nothing.', '<b>Set or change?</b> Set replaces the number. Change adds to it or takes from it.', '<b>Inside the loop.</b> The change block goes inside the repeat, so every lap is different.', '<b>Watch the box.</b> The purple box shows steps while the rover runs. Say the number for each lap.'],
   variable2: ['<b>Write the lengths.</b> Write the list (1, 2, 3, 4 or 9, 7, 5 …) before you build.', '<b>Start = first length.</b> Set steps to the first number in the list.', '<b>Change = the jump.</b> The difference between two lengths is your change. Smaller each time? Use a minus.', '<b>Watch the box.</b> Say the number for each lap while the rover runs.'],
+  function: ['<b>Find the part that comes back.</b> Circle the steps that happen again and again. That is your function.', '<b>Define, then call.</b> Defining does not move the rover. Nothing happens until you call it.', '<b>Test the function first.</b> Call it once and watch where the rover stops and which way it faces.', '<b>Count both parts.</b> The define block, the blocks inside it, and every call all count.'],
+  function2: ['<b>Function or repeat?</b> Steps right after each other: repeat. Steps with other blocks in between: function.', '<b>Calls inside loops.</b> A call inside a repeat runs the function on every lap.', '<b>Where does it end?</b> Check where the rover is and which way it faces after one call.', '<b>One function, two loops.</b> You can call the same function from two different repeats.'],
+  function3: ['<b>Put the check in the function.</b> An if / else inside the function runs every time you call it.', '<b>Test one call.</b> Call the function once and watch it decide.', '<b>The box still works.</b> A function can use the steps box. Change the box between calls.', '<b>Build in stages.</b> Get the function right first, then build the main program around it.'],
   varmix: ['<b>Can you count the laps?</b> If not, put repeat until at flag around your loop.', '<b>Every square or every corner?</b> A check for every square goes inside repeat steps times. A check for each corner goes after it.', '<b>Two loops, one box.</b> After the first loop, ask what is in the box now. Change it before the next loop starts.', '<b>Shells are limited.</b> Use if tank ahead so you only fire when a tank is there.'],
 };
 const DESIGN = {
@@ -81,15 +95,21 @@ const DESIGN = {
   ifelse: 'Draw a winding road from the rover to a flag (⚑), with rocks around it. Write one program with if / else that drives the whole road, then swap with a partner and test it.',
   variable: 'Draw a spiral or stairs where every lap is a different length, with a flag (⚑) at the end. Write one program with set, change and repeat steps that drives it, then swap with a partner and trace the box together.',
   variable2: 'Draw a road where the gaps or laps count down (like 5, 4, 3, 2, 1) or jump by 2, with crystals (◆) or a flag (⚑). Write one program with set, change and repeat steps, then swap with a partner and check it.',
+  function: 'Draw a map where the same shape of crystals (◆) comes back 2 or 3 times, with a turn or a move in between. Write one function and the main program that calls it, then swap with a partner.',
+  function2: 'Draw a road with pockets or alleys beside it, some close together and some farther apart. Write a program that calls one function inside repeat loops, then swap with a partner.',
+  function3: 'Draw a road with pockets on both sides. Put crystals (◆) in only some pockets. Write one function with an if / else check, then swap with a partner and test it.',
   varmix: 'Draw a spiral with crystals (◆) on some squares and a flag (⚑) at the end. Write one program with set, change, repeat steps and an if / else check, then swap with a partner and test it.',
 };
-const STD = { repeat: ['2-AP-10', '2-AP-12', '2-AP-13', '2-AP-17'], tank: ['2-AP-10', '2-AP-12', '2-AP-13', '2-AP-17'], ifelse: ['2-AP-10', '2-AP-12', '2-AP-17', '2-AP-19'], variable: ['2-AP-11', '2-AP-12', '2-AP-13', '2-AP-17'] };
+const STD = { repeat: ['2-AP-10', '2-AP-12', '2-AP-13', '2-AP-17'], tank: ['2-AP-10', '2-AP-12', '2-AP-13', '2-AP-17'], ifelse: ['2-AP-10', '2-AP-12', '2-AP-17', '2-AP-19'], variable: ['2-AP-11', '2-AP-12', '2-AP-13', '2-AP-17'], function: ['2-AP-13', '2-AP-14', '2-AP-17', '2-AP-19'] };
 const LEG = {
   until: [['until flag [ F ]', 'repeat until at flag']],
   tank: [['X', 'fire cannon']],
   patrol: [['if tank [ X ]', 'if tank ahead, fire'], ['until no tanks [ … ]', 'repeat until no tanks left']],
   ifelse: [['if path ahead [ F ] else [ R ]', 'if / else'], ['until flag [ … ]', 'repeat until at flag']],
   variable: [['set 3', 'set steps to 3'], ['change +1', 'change steps by +1'], ['repeat steps [ F ]', 'repeat steps times']],
+  function: [['function [ F F C ]', 'define my function'], ['call', 'call my function']],
+  function2: [['function [ F F C ]', 'define my function'], ['call', 'call my function'], ['repeat 2 [ F call ]', 'a call inside a repeat']],
+  function3: [['function [ … ]', 'define my function'], ['call', 'call my function'], ['if crystal here [ C ]', 'if crystal here, collect'], ['if tank ahead [ X ]', 'if tank ahead, fire'], ['until flag [ … ]', 'repeat until at flag']],
   varmix: [['set 3', 'set steps to 3'], ['change +1', 'change steps by +1'], ['repeat steps [ F ]', 'repeat steps times'], ['until flag [ … ]', 'repeat until at flag'], ['if crystal here [ C ]', 'if crystal here, collect'], ['if tank ahead [ X ]', 'if tank ahead, fire']],
 };
 const CODE_NOTE = 'Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.';
@@ -976,7 +996,176 @@ module.exports = [
     misconceptions: ['Putting if crystal here after repeat steps times, so only corner squares are checked.', 'Forgetting that the box keeps its value after a loop ends.', 'Firing at every corner without if tank ahead and running out of shells.', 'Using repeat until at flag when a plain repeat count is needed for another part.'],
     support: 'let students build and test the plain spiral first, then add one check at a time; provide the "box card" from Lesson 14.', extension: '3 stars on 16.8 and 16.10; design a spiral with crystals and tanks for a partner.',
     connections: ['<b>Math:</b> patterns that grow then shrink (1, 2, 3, 2, 1) and finding a missing step.', '<b>Careers:</b> game developers combine variables, loops and conditions to control characters.'],
-    next: 'Congratulations! Students have finished the variables unit. More lessons (Destroy walls) are coming soon. Students can return to any lesson for 3 stars.',
+    next: 'group blocks into a function you define once and call many times.',
+  },
+},
+
+// ===== Lesson 17: Functions =====
+{
+  n: 17, unitName: 'Functions', notation: 'CX', legend: LEG.function,
+  titleHtml: 'Functions', tagline: 'Build the steps once. Call them again and again.',
+  goals: ['Explain what a <b>function</b> is: a group of steps with a name', '<b>Define</b> a function once and <b>call</b> it many times', 'Use a function when the same steps come back with other blocks in between'],
+  warmup: { time: '3 minutes', title: 'The secret handshake', body: `<div class="row"><div class="grow"><p>Our handshake is: <b>clap, snap, high five</b>.</p><p class="big">When I say "handshake!", do all three steps.</p><p class="muted">How many words did I need to say to get three steps?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">One word: "handshake". Giving the steps a name is a <b>function</b>. Saying the name is a <b>call</b>.</p></div></div>`, note: 'Teach the handshake once (define it). Then call it a few times, with other moves between: "handshake, turn around, handshake". The steps were taught once, used many times.' },
+  review: { title: 'When repeat is not enough', body: `<div class="row">${bd(['#########', '#S*.*####', '####*####', '####.####', '####**.*#', '#########'], 1, 52)}<div class="grow"><p>Each part of the road has the same crystals, but there is a <b>turn</b> between the parts, and the turns change: right, then left.</p><p class="reveal">A repeat only works when the same steps come <b>right after each other</b>. Here we need something new.</p></div></div>`, note: 'This is Snake road (Easy puzzle 17.3). Let students try to use a repeat. They find the turn in between gets in the way.' },
+  concepts: [
+    { kicker: 'Big idea', title: 'Define once, <em>call</em> many times', body: `<div class="row">${bd(['#########', '#S.*.*.*#', '#########'], 1, 52)}<div class="grow"><p>The steps for one crystal: forward, forward, collect. Put them in <b>define my function</b>.</p><div class="prog reveal">${blocksOf([D([F, F, C]), K, K, K])}</div><p class="reveal" style="margin-top:14px">${cnt(9)} → ${cntA(7)}</p></div></div>`, note: 'Puzzle 17.1. The define block, the 3 blocks inside and the 3 calls make 7 blocks. Without a function it is 9.' },
+    { kicker: 'Big idea', title: 'Calls with <em>other blocks</em> between', body: `<div class="row">${bd(['#########', '#S*.*####', '####*####', '####.####', '####**.*#', '#########'], 1, 52)}<div class="grow"><p>Write the road part once. The main program calls it and turns in between.</p><div class="prog reveal">${blocksOf([D([F, C, F, F, C]), K, R, K, L, K])}</div><p class="reveal" style="margin-top:14px">${cnt(17)} → ${cntA(11)}</p></div></div>`, note: 'Snake road. A repeat cannot do this, because the turns between the parts are different. A function can.' },
+    { kicker: 'Careful', title: 'Defining does not <em>move</em>', body: `<div class="row"><div class="grow"><p>A program with only ${defb} does nothing. The rover moves when you <b>call</b> it.</p><p class="reveal">Think of a recipe card: writing the recipe does not make dinner. Cooking it does.</p><p class="reveal">${callb} runs every block inside the function, then the program goes on with the next block.</p></div></div>`, note: 'A common mistake: students build the function but forget to call it, then wonder why nothing happens.' },
+  ],
+  together: [{ k: 4, ask: 'Each crystal sits in a pocket. What are the steps for one pocket?', note: 'Puzzle 17.4: the function is L F C R R F L (in, collect, turn around, out, face the road). Drive to each pocket, then call.' }, { k: 5, ask: 'Every tank is in an alley. What goes in the function?', note: 'Puzzle 17.5: drive, turn to face the alley, fire, turn back. Call it once for each tank.' }],
+  tips: TIPS.function, codeTip: 'Find the part that comes back, build it once in the function, then call it.',
+  exit: { q: 'The same 5 steps happen 3 times, with a turn between each time. How many blocks with a function? (Count the define block, the steps inside, the calls and the turns.)', a: `1 + 5 + 3 + 2 = <b>11 blocks</b> (instead of 17).` },
+  notes: { title: 'Students meet functions: a named group of steps that is defined once and called many times. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Ask: which tip helped you most? Many students forget to call the function at first.', code: CODE_NOTE },
+  trace: [
+    { map: ['#######', '#S.*.*#', '#######'], dir: 1, prog: [D([F, F, C]), K, K], q: 'How many times does the rover move forward? How many crystals does it collect?', answer: '4 moves and 2 crystals.', why: 'Each call runs forward, forward, collect. There are 2 calls.', expect: { won: true, collected: 2 } },
+    { map: ['#####', '#S.*#', '#####'], dir: 1, prog: [D([F, F, C])], q: 'What does the rover do? Why?', answer: 'Nothing. It does not move.', why: 'The function is defined, but it is never called.', expect: { won: false, collected: 0 } },
+  ],
+  traceInstr: "Draw the rover's path with a pencil. <b>function [ … ]</b> only defines the steps; <b>call</b> runs them.",
+  writeInstr: 'Write the function first: <span class="code">function [ … ]</span>. Then write the main program with <span class="code">call</span>.',
+  write: [{ k: 1, q: 'Collect the 3 crystals. Use a function and call it 3 times.' }, { k: 2, q: 'Climb the stairs. The function climbs one step and collects a crystal.' }],
+  partC: { title: 'Find the function', pts: 'Make each program shorter with a function.', instr: 'Circle the steps that come back. Write them once as a function, then write the main program with calls. Count the blocks: the define block counts 1, plus the blocks inside it, plus every call.', colA: 'Long program', colB: 'Function + main program', colC: 'Blocks before → after',
+    rows: [
+      { a: code('F F C R F F C L F F C'), c: '11 → ____', key: `${code('function [ F F C ] call R call L call')} · 11 → 9` },
+      { a: code('L F C R R F L F L F C R R F L'), c: '15 → ____', key: `${code('function [ L F C R R F L ] call F call')} · 15 → 11` },
+      { a: code('F C F F C R F C F F C L F C F F C'), c: '17 → ____', key: `${code('function [ F C F F C ] call R call L call')} · 17 → 11` },
+      { a: code('F R X L F F C F R X L'), c: '11 → ____', key: `${code('function [ F R X L ] call F F C call')} · 11 → 10` },
+    ] },
+  design: DESIGN.function,
+  reflect: { q: 'Why is a function useful even when other blocks come between the times you use it?', look: 'a function defined once and called more than once', key: 'a repeat only works when the same steps come right after each other; a function can be called anywhere, so you write the steps once and use them again after turns or other moves.' },
+  vocab: [V.func, V.define, V.call, V.reuse, V.program],
+  ell: { eld: [ELD.SI, ELD.SC, ELD.MA],
+    frames: [['First I ____ the function. Then I ____ it.', 'define / call'], ['The same steps come back, so I put them in a ____.', 'function'], ['There are three crystals, so I call the function ____ times.', 'three']],
+    choices: [
+      { text: 'Which block runs the steps inside the function?', opts: [defb, callb, fwd], a: 1 },
+      { text: 'A program has only "define my function". What does the rover do?', opts: ['It runs the function', 'Nothing', 'It repeats forever'], a: 1 },
+    ] },
+  plan: {
+    overview: 'Students learn their first <b>function</b>: a group of blocks with a name. They define the steps once inside <i>define my function</i> and run them with <i>call my function</i>, as many times as they need. Unlike a repeat, a function still helps when other blocks (like turns) come between the times the steps are used.',
+    objectives: ['Explain that a function is a named group of steps.', 'Define a function and call it more than once.', 'Explain that defining a function does not run it; a call does.', 'Choose a function when the same steps come back with other blocks in between.', 'Count the blocks in a program that uses a function.'],
+    standards: STD.function, before: ['Practice the secret handshake (clap, snap, high five) for the warm-up.'],
+    warmup: '"The secret handshake": teach a 3-step handshake once, then "call" it several times with other moves in between.',
+    direct: 'Show why a repeat cannot solve Snake road (the turns in between change). Introduce define my function and call my function on puzzle 17.1, count the blocks (9 → 7), and stress that defining does not move the rover.',
+    guided: 'Solve puzzle 17.4 (side pockets) together, then pairs plan the function for puzzle 17.5 (tank alleys) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part A question 2 shows a function that is never called. Part D is for early finishers.',
+    code: 'Students solve puzzles 17.1 to 17.10: crystal hops, stairs, a snake road, side pockets, tank alleys, deep pockets (with a repeat inside the function), two loops with one function, tanks on both sides, crystal hooks and a final mission.',
+    closure: 'Exit ticket: 5 steps used 3 times with turns between → 1 + 5 + 3 + 2 = 11 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can explain the difference between defining and calling a function.',
+    misconceptions: ['Building the function but never calling it.', 'Thinking the define block runs the steps when the program reaches it.', 'Putting the turns between calls inside the function, so every call turns.', 'Forgetting which way the rover faces after the function ends.'],
+    support: 'start with puzzles 17.1 and 17.2; have students say the steps aloud ("in, grab, turn around, out") before building the function.', extension: '3 stars on 17.8 and 17.9; design a map where a function saves at least 10 blocks.',
+    connections: ['<b>Everyday life:</b> recipes, dance moves and sports plays have names, so we can use them again without saying every step.', '<b>Careers:</b> programmers break big programs into functions so teams can reuse and test each part.'],
+    next: 'more practice with functions, including calls inside repeat loops.',
+  },
+},
+
+// ===== Lesson 18: Function practice =====
+{
+  n: 18, unitName: 'Functions', notation: 'CX', legend: LEG.function2,
+  titleHtml: 'Function <em>practice</em>', tagline: 'Functions and loops together: call inside a repeat, and repeat inside a function.',
+  goals: ['Call a function <b>inside a repeat</b>', 'Use the <b>same function in two loops</b>', 'Put a <b>repeat inside a function</b>'],
+  warmup: { time: '3 minutes', title: 'Handshake loop', body: `<div class="row"><div class="grow"><p>Remember the handshake? <b>clap, snap, high five</b>.</p><p class="big">Now: "Repeat 3 times: step forward, handshake."</p><p class="muted">How many claps happen?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0"><b>3 claps</b>. The handshake is called once on every lap of the repeat.</p></div></div>`, note: 'A call inside a repeat runs the whole function on every lap.' },
+  review: { title: 'Define and call', body: `<div class="row"><div class="grow"><p>${rep('define my function', fwd + fwd + col, 'func')}</p><p>${callb} runs the blocks inside, then the program goes on.</p><p class="muted">The define block, the blocks inside it and every call each count as 1 block.</p></div></div>`, note: 'Quick review from Lesson 17. Ask: how many blocks is the function above with 3 calls? (1 + 3 + 3 = 7.)' },
+  concepts: [
+    { kicker: 'Big idea', title: 'A call <em>inside a repeat</em>', body: `<div class="row">${bd(['#######', '###*#*#', '#S....#', '#######'], 1, 56)}<div class="grow"><p>Drive 2, grab the pocket crystal. Drive 2, grab again.</p><div class="prog reveal">${blocksOf([D([L, F, C, R, R, F, L]), Rp(2, [F, F, K])])}</div><p class="reveal" style="margin-top:14px">${cnt(12)}</p></div></div>`, note: 'The repeat runs 2 laps. On each lap the rover drives 2 squares and calls the function once.' },
+    { kicker: 'Big idea', title: 'One function, <em>two loops</em>', body: `<div class="row"><div class="grow"><p>Pockets close together, then farther apart: two loops, but the pocket steps are the same.</p><div class="prog reveal">${blocksOf([Rp(3, [F, K]), Rp(2, [F, F, K])])}</div><p class="reveal">Both loops call the same function. Without the function, the 7 pocket steps would be written twice.</p></div></div>`, note: 'Puzzle 18.1 (Pocket loops). The function is written once and used by both loops.' },
+    { kicker: 'Big idea', title: 'A repeat <em>inside a function</em>', body: `<div class="row">${bd(['######', '#S..*#', '####.#', '####.#', '####*#', '######'], 1, 52)}<div class="grow"><p>The function drives 3 and collects. Call it, turn, call it again.</p><div class="prog reveal">${blocksOf([D([Rp(3, [F]), C]), K, R, K])}</div><p class="reveal" style="margin-top:14px">${cnt(7)}</p></div></div>`, note: 'A function can hold any blocks, including a repeat.' },
+  ],
+  together: [{ k: 4, ask: 'Every row has the same crystals. What is the function, and what goes in the loop?', note: 'Puzzle 18.4: the function drives one row. The loop turns at the ends: right, forward, right, then left, forward, left.' }, { k: 7, ask: 'A repeat inside the function, and the function inside a repeat. Where does each go?', note: 'Puzzle 18.7: the function is repeat 2 (forward, collect), then a little step to the side. The main program repeats the call.' }],
+  tips: TIPS.function2, codeTip: 'Build the function, call it once to test it, then put the call in a repeat.',
+  exit: { q: 'Write a program: define a function that collects 2 crystals in a row (F C F C), then call it inside repeat 3 with a turn right after each call.', a: `${code('function [ F C F C ] repeat 3 [ call R ]')} · 1 + 4 + 1 + 2 = 8 blocks` },
+  notes: { title: 'Practice with functions and loops together. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Ask students to test one call before they put it inside a repeat.', code: CODE_NOTE },
+  trace: [
+    { map: ['#######', '###*#*#', '#S....#', '#######'], dir: 1, prog: [D([L, F, C, R, R, F, L]), Rp(2, [F, F, K])], q: 'How many times does the function run? Where does the rover stop?', answer: 'The function runs 2 times. The rover stops in the second pocket, on the last crystal.', why: 'The call is inside repeat 2, so it runs once on each lap. The program ends when the last crystal is collected.', expect: { won: true, collected: 2 } },
+    { map: ['######', '#S..*#', '####.#', '####.#', '####*#', '######'], dir: 1, prog: [D([Rp(3, [F]), C]), K, R, K], q: 'How many squares does the rover move in all? How many crystals does it collect?', answer: '6 squares and 2 crystals.', why: 'Each call moves 3 squares and collects. There are 2 calls with a turn between them.', expect: { won: true, collected: 2 } },
+  ],
+  writeInstr: 'Use a function and repeat together. Write the function first, then the main program.',
+  write: [{ k: 1, q: 'Grab every pocket crystal. Call the function inside two repeat loops.' }, { k: 5, q: 'The same crystal hop comes back with turns. Write the function and the main program.' }],
+  partC: { title: 'Function or repeat?', pts: 'Pick the best tool.', instr: 'Read each job. Write <b>repeat</b>, <b>function</b> or <b>both</b>, and say why.', colA: 'The job', colB: 'Repeat, function or both? Why?',
+    rows: [
+      { a: 'Collect 6 crystals in a row, right next to each other.', key: 'repeat · the same steps come right after each other: repeat 6 [ F C ]' },
+      { a: 'Grab crystals from pockets that are 1, 2, then 4 squares apart.', key: 'function · the pocket steps are the same, but the moves between them change' },
+      { a: 'Grab pockets that are 1 apart, 1 apart, 1 apart, then 2 apart, 2 apart.', key: 'both · the function grabs a pocket, and two repeats call it (repeat 3 [ F call ], repeat 2 [ F F call ])' },
+      { a: 'The same hook of crystals comes back after a left turn, then after a right turn.', key: 'function · the turns between the hooks are different, so a repeat does not fit' },
+    ] },
+  design: DESIGN.function2,
+  reflect: { q: 'When is a repeat enough, and when do you need a function?', look: 'a call inside a repeat', key: 'a repeat is enough when the same steps come right after each other; a function helps when the same steps come back with different blocks in between, or in two different loops.' },
+  vocab: [V.func, V.call, V.loop, V.reuse, V.decompose],
+  ell: { eld: [ELD.SI, ELD.SC, ELD.SCA],
+    frames: [['The call is inside the repeat, so the function runs on every ____.', 'lap'], ['I use a ____ when the same steps come right after each other.', 'repeat'], ['I use a ____ when other blocks come between the same steps.', 'function']],
+    choices: [
+      { text: 'A call is inside repeat 4. How many times does the function run?', opts: ['1', '4', '8'], a: 1 },
+      { text: 'Which can go inside a function?', opts: ['Only move blocks', 'Any blocks, even a repeat', 'Only call blocks'], a: 1 },
+    ] },
+  plan: {
+    overview: 'A practice lesson with no new blocks. Students combine functions with repeat loops: they call a function inside a repeat, call the same function from two different loops, and put a repeat inside a function. They also decide when a repeat is enough and when a function helps.',
+    objectives: ['Call a function inside a repeat loop.', 'Call one function from two different loops.', 'Use a repeat inside a function.', 'Choose between a repeat, a function or both, and explain why.'],
+    standards: STD.function, before: ['Review the secret handshake from Lesson 17.'],
+    warmup: '"Handshake loop": repeat 3 times (step forward, handshake). Students count the claps.',
+    direct: 'Model a call inside a repeat (pocket crystals), one function used by two loops (puzzle 18.1), and a repeat inside a function.',
+    guided: 'Solve puzzle 18.4 (crystal rows) together, then pairs plan puzzle 18.7 (loops in and out) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part C asks repeat, function or both.',
+    code: 'Students solve puzzles 18.1 to 18.10: pocket loops, big steps, a tank sweep, crystal rows, hops and turns, crystal guards, loops in and out, double pockets, stairs and landings and a practice mission.',
+    closure: 'Exit ticket: function [ F C F C ] repeat 3 [ call R ], 8 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can explain when to use a repeat, a function or both.',
+    misconceptions: ['Putting the moves between calls inside the function.', 'Thinking a call inside a repeat runs only once.', 'Building the function inside the repeat instead of calling it there.', 'Forgetting the direction the rover faces after the function.'],
+    support: 'let students write the long program first and circle the part that comes back; test one call before adding the repeat.', extension: '3 stars on 18.8 and 18.10; rewrite a Lesson 1 puzzle with a function and compare the block counts.',
+    connections: ['<b>Math:</b> grouping, like 3 × (2 + 1): the group is the function, the 3 is the repeat.', '<b>Careers:</b> game developers write a function for one enemy move and call it in a loop for every enemy.'],
+    next: 'function challenges with checks (if / else), repeat until at flag and the steps box inside functions.',
+  },
+},
+
+// ===== Lesson 19: Function challenges =====
+{
+  n: 19, unitName: 'Functions', notation: 'CX', legend: LEG.function3,
+  titleHtml: 'Function <em>challenges</em>', tagline: 'Put checks and variables inside your functions.',
+  goals: ['Put an <b>if / else check</b> inside a function', 'Call a function from <b>repeat until at flag</b>', 'Use the <b>steps box</b> with a function'],
+  warmup: { time: '3 minutes', title: 'Smart handshake', body: `<div class="row"><div class="grow"><p>New handshake: <b>if your partner is wearing blue, high five, else fist bump</b>.</p><p class="big">Call "handshake!" with 3 different partners.</p><p class="muted">Is the handshake the same every time?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">The steps are the same, but the <b>check</b> gives a different result for each partner. A function with an if / else can do different things each call.</p></div></div>`, note: 'A function can hold a decision. Every call checks again.' },
+  review: { title: 'Blocks you know', body: `<div class="row"><div class="grow"><p>${defb} ${callb}</p><p>${rep('if crystal here', col, 'logic')} ${rep('if tank ahead', fire, 'logic')}</p><p>${rep('repeat until at flag', fwd)} ${vb('set steps to', 1)} ${rep('repeat <span class="num">steps</span> times', fwd)}</p></div></div>`, note: 'Every block in this lesson is one students already know. The challenge is putting them inside a function.' },
+  concepts: [
+    { kicker: 'Big idea', title: 'A check <em>inside</em> the function', body: `<div class="row">${bd(['#######', '#S.*.*#', '#######'], 1, 56)}<div class="grow"><p>Some squares have crystals. The function moves and checks.</p><div class="prog reveal">${blocksOf([D([F, IE('crystal', [C])]), Rp(4, [K])])}</div><p class="reveal" style="margin-top:14px">4 checks, 2 crystals</p></div></div>`, note: 'Every call runs the check again, so the rover only collects where there is a crystal.' },
+    { kicker: 'Big idea', title: 'Look <em>both ways</em>', body: `<div class="row"><div class="grow"><p>Turn left and check for a tank, turn around and check again, then face the road.</p><div class="prog reveal" style="font-size:20px">${blocksOf([D([L, IE('tank', [X]), R, R, IE('tank', [X]), L])])}</div><p class="reveal">Call it at every step of both roads: ${code('repeat 3 [ F call ] R until flag [ F call ]')}</p></div></div>`, note: 'Puzzle 19.1 (Patrol two roads). Only fire when a tank is there: shells are limited.' },
+    { kicker: 'Big idea', title: 'The <em>box</em> and the function', body: `<div class="row"><div class="grow"><p>The function uses ${rep('repeat <span class="num">steps</span> times', fwd)} to go into a pocket.</p><p class="reveal">Change the box between calls: ${code('set 1 repeat 3 [ F call change +1 ]')}. Each pocket is one square deeper.</p></div></div>`, note: 'Puzzle 19.6 (Growing pockets). The function is the same every time, but the box makes it go deeper.' },
+  ],
+  together: [{ k: 1, ask: 'Tanks may be on either side. What does the function check, and how do you keep going until the flag?', note: 'Puzzle 19.1: the function looks left and right with if tank ahead. Main: repeat 3 (forward, call), turn, repeat until at flag (forward, call).' }, { k: 7, ask: 'There is a pocket on each side, but not every pocket has a crystal. What is in the function?', note: 'Puzzle 19.7: peek into the left pocket, check for a crystal, cross to the right pocket, check again, come back.' }],
+  tips: TIPS.function3, codeTip: 'Get the function working with one call first, then build the main program around it.',
+  exit: { q: 'Write a function that moves forward and collects a crystal only if there is one. Then call it 5 times with one block.', a: `${code('function [ F if crystal here [ C ] ] repeat 5 [ call ]')} · 6 blocks` },
+  notes: { title: 'The last functions lesson: checks, repeat until at flag and the steps box inside functions. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Encourage students to test the function with one call. Celebrate finishing the functions unit!', code: CODE_NOTE },
+  trace: [
+    { map: ['#######', '#S.*.*#', '#######'], dir: 1, prog: [D([F, IE('crystal', [C])]), Rp(4, [K])], q: 'How many times does the rover check for a crystal? How many times does it collect?', answer: 'It checks 4 times and collects 2 times.', why: 'The check is inside the function, and the function is called 4 times, but only 2 squares have a crystal.', expect: { won: true, collected: 2 } },
+    { map: ['######', '##^###', '##.###', '#S..G#', '######'], dir: 1, prog: [D([L, IE('tank', [X]), R]), F, K, F, K, F], q: 'How many times does the rover check for a tank? How many shells does it fire?', answer: '2 checks, 1 shell.', why: 'The function runs twice. Only the first time is a tank ahead, so it fires only once, then drives to the flag.', expect: { won: true, destroyed: 1 } },
+  ],
+  writeInstr: 'Put the check or the steps box inside the function. Then write the main program.',
+  write: [{ k: 2, q: 'Spiral out with each length used twice. The function checks every square for a crystal.' }, { k: 3, q: 'Check every square of each row with one function.' }],
+  partC: { title: 'What goes in the function?', pts: 'Plan the program', instr: 'Read the job. Write what goes inside the function and what goes in the main program.', colA: 'The job', colB: 'Inside the function · in the main program',
+    rows: [
+      { a: 'Tanks may be on the left or right of a road. Check at every step.', key: code('L if tank [ X ] R R if tank [ X ] L') + ' · main: repeat (F call)' },
+      { a: 'Crystals on some squares of 4 rows that look the same.', key: code('repeat 4 [ F if crystal here [ C ] ]') + ' · main: call, turn, F, turn, call …' },
+      { a: 'Pockets get one square deeper each time.', key: code('L repeat steps [ F ] C R R repeat steps [ F ] L') + ' · main: set 1 repeat 3 [ F call change +1 ]' },
+      { a: 'Rocks block some squares of the road. You do not know how many.', key: 'the hop around one rock · main: until flag [ if path ahead [ F ] else [ call ] ]' },
+    ] },
+  design: DESIGN.function3,
+  reflect: { q: 'Why can one function do different things on different calls?', look: 'a check or the steps box inside the function', key: 'the check inside the function looks at the map again on every call (or the box holds a different number), so the same steps can give a different result.' },
+  vocab: [V.func, V.call, V.condition, V.check, V.algorithm],
+  ell: { eld: [ELD.SI, ELD.SCC, ELD.SCA],
+    frames: [['If there is a tank, then the rover ____.', 'fires'], ['The check is inside the function, so it runs on every ____.', 'call'], ['I test the function with ____ call first.', 'one']],
+    choices: [
+      { text: 'Crystals are on some squares only. What goes in the function?', opts: ['collect crystal', 'if crystal here [ collect ]', 'repeat 4 [ collect ]'], a: 1 },
+      { text: 'You do not know how many steps to the flag. Which loop calls the function?', opts: ['repeat 3 times', 'repeat until at flag', 'repeat steps times'], a: 1 },
+    ] },
+  plan: {
+    overview: 'The final functions lesson. Students put if / else checks inside functions (looking left and right for tanks, checking pockets for crystals), call functions from repeat until at flag and if / else blocks, and use the steps box inside a function so each call goes a different distance.',
+    objectives: ['Put an if / else check inside a function and explain why each call can give a different result.', 'Call a function from repeat until at flag and from an if / else.', 'Use the steps box inside a function, changing it between calls.', 'Plan a program in stages: function first, then the main program.'],
+    standards: STD.function, before: ['Think of a quick yes/no question for the smart handshake (wearing blue, wearing glasses).'],
+    warmup: '"Smart handshake": the handshake checks something about the partner, so it can be different every call.',
+    direct: 'Model a crystal check inside a function (4 checks, 2 crystals), the look-both-ways tank function (puzzle 19.1), and a function that uses the steps box (puzzle 19.6).',
+    guided: 'Solve puzzle 19.1 (patrol two roads) together, then pairs plan the function for puzzle 19.7 (check both pockets) before the reveal.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part C plans what goes inside the function and what goes in the main program.',
+    code: 'Students solve puzzles 19.1 to 19.10: patrols with tank checks, double laps, row checks, tank corners, rock hurdles, growing pockets, pockets on both sides, tank stairs, crystal check stairs and a final challenge.',
+    closure: 'Exit ticket: function [ F if crystal here [ C ] ] repeat 5 [ call ], 6 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can explain why one function can do different things on different calls.',
+    misconceptions: ['Firing at every step without if tank ahead and running out of shells.', 'Putting the check in the main program, so it runs only once.', 'Forgetting to turn back to face the road at the end of the function.', 'Changing the steps box inside the function when it should change between calls.'],
+    support: 'build the function and test it with one call; give students the long program and ask them to circle the part that comes back.', extension: '3 stars on 19.5 and 19.10; design a patrol road with tanks on both sides for a partner.',
+    connections: ['<b>Everyday life:</b> a morning routine is a function with checks: if it is raining, take an umbrella.', '<b>Careers:</b> robot programmers write functions like "check for obstacles" and call them many times a second.'],
+    next: 'Congratulations! Students have finished the functions unit. More lessons (Destroy walls) are coming soon. Students can return to any lesson for 3 stars.',
   },
 },
 ];

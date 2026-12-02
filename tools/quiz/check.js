@@ -6,10 +6,11 @@ global.window = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'acad
 // Reuse the rover simulator from the teacher-resources build (without running that build).
 const src = fs.readFileSync(path.join(ROOT, 'tools/teacher-resources/build.js'), 'utf8');
 const simulate = new Function(src.slice(src.indexOf('const DX'), src.indexOf('// ---------- helpers')) + '; return simulate;')();
-const B = {F: 'forward', L: 'left', R: 'right', C: 'collect', X: 'fire'};
+const B = {F: 'forward', L: 'left', R: 'right', C: 'collect', X: 'fire', call: 'call'};
 const conv = p => p.map(n => typeof n === 'string' ? {type: B[n]}
   : n.set != null ? {type: 'set', n: n.set} : n.change != null ? {type: 'change', d: n.change}
   : n.iftank ? {type: 'iftank', body: conv(n.body)}
+  : n.func ? {type: 'func', body: conv(n.body)}
   : n.cond ? {type: 'ifelse', cond: n.cond, body: conv(n.body), elseBody: conv(n.els)}
   : n.until ? {type: n.until === 'flag' ? 'until' : 'untilclear', body: conv(n.body)}
   : n.n === 'steps' ? {type: 'repeatvar', body: conv(n.body)} : {type: 'repeat', n: +n.n, body: conv(n.body)});

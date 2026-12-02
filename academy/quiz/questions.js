@@ -2,9 +2,9 @@
 // Programs are written in classwork letters and drawn as blocks: F forward, L left, R right, C collect, X fire,
 // "repeat 3 [ F C ]". Maps use the game legend (# rock, . sand, S rover, * crystal, G flag) with dir 0 up, 1 right, 2 down, 3 left.
 (function(){
-  const NAMES = {F: ['move', 'move forward'], L: ['move', 'turn left'], R: ['move', 'turn right'], C: ['act', 'collect crystal'], X: ['act', 'fire cannon']};
+  const NAMES = {F: ['move', 'move forward'], L: ['move', 'turn left'], R: ['move', 'turn right'], C: ['act', 'collect crystal'], X: ['act', 'fire cannon'], call: ['func', 'call my function']};
   // Parses "F C repeat 2 [ F C ]" into nested lists. Also: "until tanks [ ]", "iftank [ ]", "if ahead [ ] else [ ]"
-  // (ahead, left, right, crystal, tank), "set 3", "change +1" and "repeat steps [ ]".
+  // (ahead, left, right, crystal, tank), "set 3", "change +1", "repeat steps [ ]", "function [ ]" (define my function) and "call".
   function parse(src){
     const t = src.replace(/\[/g, ' [ ').replace(/\]/g, ' ] ').trim().split(/\s+/); let i = 0;
     const sub = () => { i++; const b = list(); i++; return b };
@@ -14,6 +14,7 @@
         if(w === 'repeat'){ const n = t[i++]; out.push({n, body: sub()}) }
         else if(w === 'until'){ const c = t[i++]; out.push({until: c, body: sub()}) }
         else if(w === 'iftank') out.push({iftank: true, body: sub()});
+        else if(w === 'function') out.push({func: true, body: sub()});
         else if(w === 'if'){ const cond = t[i++], body = sub(); let els = [];
           if(t[i] === 'else'){ i++; els = sub() } out.push({cond, body, els}) }
         else if(w === 'set') out.push({set: +t[i++]});
@@ -29,6 +30,7 @@
     : n.set != null ? `<span class="blk var">set steps to ${n.set}</span>`
     : n.change != null ? `<span class="blk var">change steps by ${n.change > 0 ? '+' : ''}${n.change}</span>`
     : n.iftank ? box(' logic', 'if tank ahead', n.body)
+    : n.func ? box(' func', 'define my function', n.body)
     : n.cond ? box(' logic', 'if ' + COND[n.cond], n.body, `<div class="elsel">else</div><div class="inner">${html(n.els) || '&nbsp;'}</div>`)
     : n.until ? box('', 'repeat until ' + (n.until === 'flag' ? 'at flag' : 'no tanks left'), n.body)
     : box('', n.n === 'steps' ? 'repeat steps times' : 'repeat ' + n.n + ' times', n.body)).join('');
@@ -396,6 +398,72 @@
         ['set 2 repeat 4 [ repeat steps [ F ] if tank [ X ] R change +2 ]', 'set 2 repeat 4 [ repeat steps [ F ] if tank [ X ] L change +2 ]', 'set 2 repeat 4 [ repeat steps [ F ] R change +2 ]', 'set 1 repeat 4 [ repeat steps [ F ] if tank [ X ] R change +2 ]'], 0, 45),
       { q: 'How many squares does the rover move in all?', time: 30,
         pic: P('set 1 repeat 2 [ repeat steps [ F ] R repeat steps [ F ] R change +2 ]'), opts: ['4', '6', '8', '10'], a: 2 },
+    ] },
+    17: { title: 'Functions', questions: [
+      { q: 'What is a function?', time: 20,
+        opts: ['A group of steps with a name', 'A kind of crystal', 'A loop that never stops', 'An enemy tank'], a: 0 },
+      { q: 'Which block runs the steps inside the function?', time: 20,
+        opts: [P('call'), '<span class="blk func">define my function</span>', blk('F'), blk('C')], a: 0 },
+      { q: 'A program has only "define my function" with blocks inside. What does the rover do?', time: 20,
+        opts: ['Nothing, because the function is never called', 'It runs the function once', 'It runs the function forever', 'It crashes'], a: 0 },
+      MQ('Which program collects all 3 crystals?', ['#########', '#S.*.*.*#', '#########'], 1,
+        ['function [ F F C ] call call call', 'function [ F F C ] call call', 'function [ F C ] call call call', 'function [ F F C ]'], 0),
+      { q: 'How many blocks is this program? (The define block counts 1, plus the blocks inside it, plus every call.)', time: 30,
+        pic: P('function [ F F C ] call call call'), opts: ['4', '6', '7', '9'], a: 2 },
+      MQ('The turns between the road parts change. Which program collects every crystal?', ['#########', '#S*.*####', '####*####', '####.####', '####**.*#', '#########'], 1,
+        ['function [ F C F F C ] call R call L call', 'function [ F C F F C ] call L call R call', 'function [ F C F F C ] call R call R call', 'function [ F C F C ] call R call L call'], 0, 45),
+      { q: 'When is a function better than a repeat?', time: 20,
+        opts: ['When the same steps come back with other blocks in between', 'When the steps come right after each other', 'When there is only one crystal', 'Never'], a: 0 },
+      MQ('Each crystal is in a pocket. Which program collects both?', ['######', '##*#*#', '#S...#', '######'], 1,
+        ['function [ L F C R R F L ] F call F F call', 'function [ R F C L L F R ] F call F F call', 'function [ L F C R R F L ] F call F call', 'function [ L F C R F L ] F call F F call'], 0, 45),
+      { q: 'How many times does the rover move forward?', time: 30,
+        pic: P('function [ F F ] call R call call'), opts: ['2', '4', '5', '6'], a: 3 },
+      { q: 'Which word means "use the same thing again"?', time: 20,
+        opts: ['reuse', 'debug', 'decrease', 'fire'], a: 0 },
+    ] },
+    18: { title: 'Function practice', questions: [
+      { q: 'A call is inside repeat 4. How many times does the function run?', time: 20,
+        opts: ['1', '2', '4', '8'], a: 2 },
+      { q: 'Which blocks can go inside a function?', time: 20,
+        opts: ['Any blocks, even a repeat', 'Only move blocks', 'Only one block', 'Only call blocks'], a: 0 },
+      MQ('Which program collects both pocket crystals?', ['#######', '###*#*#', '#S....#', '#######'], 1,
+        ['function [ L F C R R F L ] repeat 2 [ F F call ]', 'function [ L F C R R F L ] repeat 2 [ F call ]', 'function [ L F C R R F L ] repeat 2 [ F F ] call', 'function [ R F C L L F R ] repeat 2 [ F F call ]'], 0, 45),
+      { q: 'How many blocks is this program?', time: 30,
+        pic: P('function [ L F C R R F L ] repeat 3 [ F call ]'), opts: ['10', '11', '12', '24'], a: 1 },
+      MQ('A repeat inside the function. Which program collects both crystals?', ['######', '#S..*#', '####.#', '####.#', '####*#', '######'], 1,
+        ['function [ repeat 3 [ F ] C ] call R call', 'function [ repeat 3 [ F ] C ] call L call', 'function [ repeat 2 [ F ] C ] call R call', 'function [ repeat 3 [ F C ] ] call R call'], 0, 45),
+      { q: 'Pockets are 1 square apart 3 times, then 2 squares apart 2 times. What is the best plan?', time: 20,
+        opts: ['One function, called from two repeats', 'Two different functions', 'One repeat and no function', 'No loops at all'], a: 0 },
+      { q: 'How many times does "collect crystal" run?', time: 30,
+        pic: P('function [ F C ] repeat 2 [ call call R ]'), opts: ['2', '3', '4', '6'], a: 2 },
+      MQ('Both rows have the same crystal pattern. Which program collects every crystal?', ['######', '#S*.*#', '#*.*.#', '######'], 1,
+        ['function [ F C F F C ] call R F R call', 'function [ F C F F C ] call L F L call', 'function [ F C F F C ] call R F L call', 'function [ F C F C ] call R F R call'], 0, 45),
+      { q: 'Pockets are at different distances. Where do the moves between the pockets go?', time: 20,
+        opts: ['In the main program, between the calls', 'Inside the function', 'Before the define block', 'Nowhere'], a: 0 },
+      { q: 'Which word means "break a big problem into smaller parts"?', time: 20,
+        opts: ['decompose', 'repeat', 'collect', 'fire'], a: 0 },
+    ] },
+    19: { title: 'Function challenges', questions: [
+      { q: 'Crystals are on some squares only. What goes inside the function?', time: 20,
+        opts: [P('F if crystal [ C ]'), P('F C'), P('C F'), P('repeat 2 [ C ]')], a: 0 },
+      MQ('Which program collects both crystals?', ['#######', '#S.*.*#', '#######'], 1,
+        ['function [ F if crystal [ C ] ] repeat 4 [ call ]', 'function [ F C ] repeat 4 [ call ]', 'function [ F if crystal [ C ] ] repeat 3 [ call ]', 'function [ if crystal [ C ] ] repeat 4 [ call ]'], 0, 45),
+      { q: 'How many times does the rover check for a crystal?', time: 30,
+        pic: P('function [ F if crystal [ C ] ] repeat 3 [ call ] call'), opts: ['1', '3', '4', '5'], a: 2 },
+      MQ('Which program destroys the tank and reaches the flag?', ['######', '##^###', '##.###', '#S..G#', '######'], 1,
+        ['function [ L if tank [ X ] R ] F call F call F', 'function [ L if tank [ X ] R ] F F F', 'function [ R if tank [ X ] L ] F call F call F', 'function [ L if tank [ X ] R ] F F call F'], 0, 45),
+      { q: 'Why put "if tank ahead" inside the patrol function?', time: 20,
+        opts: ['Shells are limited, so only fire when a tank is there', 'It makes the rover move faster', 'It collects crystals', 'It changes the steps box'], a: 0 },
+      { q: 'You do not know how many steps it is to the flag. Which loop should call the function?', time: 20,
+        opts: ['repeat until at flag', 'repeat 3 times', 'repeat steps times', 'define my function'], a: 0 },
+      { q: 'The function uses repeat steps times (F). The main program is: set 1, repeat 3 [ call, change +1 ]. How many squares does the third call move?', time: 30,
+        opts: ['1', '2', '3', '4'], a: 2 },
+      MQ('Each pocket is one square deeper. Which program collects every crystal?', ['######', '####*#', '###*.#', '##*..#', '#S...#', '######'], 1,
+        ['function [ L repeat steps [ F ] C R R repeat steps [ F ] L ] set 1 repeat 3 [ F call change +1 ]', 'function [ L repeat steps [ F ] C R R repeat steps [ F ] L ] set 1 repeat 3 [ F call ]', 'function [ L repeat steps [ F ] C R R repeat steps [ F ] L ] set 2 repeat 3 [ F call change +1 ]', 'function [ L repeat steps [ F ] C R R repeat steps [ F ] L ] set 1 repeat 3 [ F call change +2 ]'], 0, 45),
+      { q: 'Why can one function do different things on different calls?', time: 20,
+        opts: ['Its check looks at the map again on every call', 'It is copied each time', 'The rover forgets the program', 'Functions are random'], a: 0 },
+      { q: 'Which word means "look to see if something is true"?', time: 20,
+        opts: ['check', 'define', 'reuse', 'collect'], a: 0 },
     ] },
   };
   // ---------- Python Quest (keys py1, py2, …). A set shows on the host page and the Python teacher tab only

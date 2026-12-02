@@ -6,7 +6,12 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const ctx = {};
 new Function('ctx', fs.readFileSync(path.join(ROOT, 'academy/course.js'), 'utf8') + ';ctx.UNITS=UNITS;ctx.LEVELS=LEVELS;ctx.ORDER=ORDER;ctx.LEVEL_NAMES=LEVEL_NAMES;ctx.LEVEL_COLORS=LEVEL_COLORS;')(ctx);
-const KEY = require('../answer-key/crypt.js').load();   // needs ANSWER_KEY_SECRET or tools/answer-key/.secret
+// The answer key: the encrypted academy/answer-key.js (needs ANSWER_KEY_SECRET or tools/answer-key/.secret), plus any solutions in the
+// git-ignored tools/answer-key/answer-key.json (plain, for puzzles not encrypted yet). Building one lesson only needs its own solutions.
+let KEY = {};
+try { KEY = require('../answer-key/crypt.js').load() } catch (e) { console.warn('Encrypted answer key not loaded (' + e.message.split('\n')[0] + '); using answer-key.json only') }
+const PLAIN_KEY = path.join(ROOT, 'tools/answer-key/answer-key.json');
+if (fs.existsSync(PLAIN_KEY)) KEY = { ...KEY, ...JSON.parse(fs.readFileSync(PLAIN_KEY, 'utf8')) };
 const { UNITS, LEVELS, ORDER, LEVEL_NAMES, LEVEL_COLORS } = ctx;
 const LESSONS = require('./lessons.js');
 const EASY = require('./lessons-easy.js'), MEDIUM = require('./lessons-medium.js');
@@ -36,6 +41,8 @@ function txt(p) {
     if (n.type === 'repeatvar') return `repeat steps [ ${txt(n.body)} ]`;
     if (n.type === 'iftank') return `if tank [ ${txt(n.body)} ]`;
     if (n.type === 'ifelse') return `if ${COND[n.cond]} [ ${txt(n.body)} ]` + (n.elseBody && n.elseBody.length ? ` else [ ${txt(n.elseBody)} ]` : '');
+    if (n.type === 'func') return `function [ ${txt(n.body)} ]`;
+    if (n.type === 'call') return 'call';
     throw new Error('unknown block ' + n.type);
   }).join(' ');
 }
@@ -52,6 +59,8 @@ function blocks(p) {
     if (n.type === 'repeatvar') return box('', 'repeat <span class="num">steps</span> times', n.body);
     if (n.type === 'iftank') return box('logic', 'if tank ahead', n.body);
     if (n.type === 'ifelse') return box('logic', `if ${COND[n.cond]}`, n.body, `<div class="elsel">else</div><div class="inner">${blocks(n.elseBody || []) || '&nbsp;'}</div>`);
+    if (n.type === 'func') return box('func', 'define my function', n.body);
+    if (n.type === 'call') return '<span class="blk func">call my function</span>';
   }).join('');
 }
 
@@ -78,8 +87,12 @@ function simulate(map, dir, prog) {
     else if (t === 'fire') { const k = ahead(); if (k) { tanks.delete(k); destroyed++ } }
     if (won()) throw new Stop;
   }
+  const findDef = p => { for (const n of p) { if (n.type === 'func') return n; for (const k of ['body', 'elseBody']) if (n[k]) { const r = findDef(n[k]); if (r) return r } } return null };
+  const def = findDef(prog); let depth = 0;
   function run(p) { for (const n of p) {
-    if (n.type === 'repeat') { for (let i = 0; i < n.n; i++) run(n.body) }
+    if (n.type === 'func') {}
+    else if (n.type === 'call') { if (!def || ++depth > 20) { fail = def ? 'stuck in a loop' : 'no function'; throw new Stop } run(def.body); depth-- }
+    else if (n.type === 'repeat') { for (let i = 0; i < n.n; i++) run(n.body) }
     else if (n.type === 'repeatvar') { const k = v; for (let i = 0; i < k; i++) run(n.body) }
     else if (n.type === 'set') v = n.n; else if (n.type === 'change') v = Math.max(0, v + n.d);
     else if (n.type === 'until') { while (!atFlag()) { if (++steps > 2000) { fail = 'stuck in a loop'; throw new Stop } run(n.body) } }
@@ -438,9 +451,9 @@ ${P.connections.map(c => `        <li>${c}</li>`).join('\n')}
 `;
 }
 // California CTE Model Curriculum Standards, ICT sector (anchor standards + Software and Systems Development pathway C).
-// Short summaries in our own words; the codes match the CDE document. Lessons 1-6 loops, 7-10 tank, 11-13 if/else, 14-16 variables.
-const cteType = n => n <= 6 ? 'repeat' : n <= 10 ? 'tank' : n <= 13 ? 'ifelse' : 'variable';
-const CTE = { repeat: ['5.8', '5.9', 'C4.9', 'C5.6'], tank: ['5.7', '5.8', 'C4.9', 'C9.1'], ifelse: ['5.2', '5.12', 'C4.9', 'C5.4'], variable: ['5.8', '5.10', 'C4.4', 'C4.9'] };
+// Short summaries in our own words; the codes match the CDE document. Lessons 1-6 loops, 7-10 tank, 11-13 if/else, 14-16 variables, 17-19 functions.
+const cteType = n => n <= 6 ? 'repeat' : n <= 10 ? 'tank' : n <= 13 ? 'ifelse' : n <= 16 ? 'variable' : 'function';
+const CTE = { repeat: ['5.8', '5.9', 'C4.9', 'C5.6'], tank: ['5.7', '5.8', 'C4.9', 'C9.1'], ifelse: ['5.2', '5.12', 'C4.9', 'C5.4'], variable: ['5.8', '5.10', 'C4.4', 'C4.9'], function: ['5.9', '5.10', 'C4.9', 'C5.6'] };
 const CTE_TEXT = {
   '5.2': 'Solve predictable and unpredictable problems using inductive and deductive reasoning.',
   '5.7': 'Use iterative and recursive problem-solving techniques.',
@@ -459,6 +472,7 @@ const STANDARDS = {
   '2-AP-11': 'Create clearly named variables that represent different data types and perform operations on their values.',
   '2-AP-12': 'Design and iteratively develop programs that combine control structures, including nested loops and compound conditionals.',
   '2-AP-13': 'Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.',
+  '2-AP-14': 'Create procedures with parameters to organize code and make it easier to reuse.',
   '2-AP-17': 'Systematically test and refine programs using a range of test cases.',
   '2-AP-19': 'Document programs in order to make them easier to follow, test, and debug.',
 };
