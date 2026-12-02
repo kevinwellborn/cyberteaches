@@ -283,6 +283,34 @@ service cloud.firestore {
         allow delete: if signedIn() && teacherOf(code);
       }
 
+      // ---- Class Tournament (academy/tourney.js): the teacher opens a knockout tournament for one lesson. ----
+      // Only the class's teacher writes the tournament and creates the matches; students join (their own entry) and
+      // claim a match win for themselves, once, when they solve the puzzle first. Nothing here touches stars or grades.
+      match /tourneys/{tid} {
+        function tourney() { return get(/databases/$(database)/documents/classes/$(code)/tourneys/$(tid)).data; }
+        allow read: if signedIn() && (classMember() || teacherOf(code));
+        allow write: if signedIn() && teacherOf(code);
+        match /entries/{uid} {
+          allow read: if signedIn() && (request.auth.uid == uid || teacherOf(code));
+          allow create: if signedIn() && request.auth.uid == uid && classMember() && tourney().state == 'lobby'
+            && request.resource.data.keys().hasOnly(['name', 'at'])
+            && request.resource.data.name is string && request.resource.data.name.size() <= 40
+            && request.resource.data.at == request.time;
+          allow delete: if signedIn() && (teacherOf(code) || (request.auth.uid == uid && tourney().state == 'lobby'));
+        }
+        match /matches/{mid} {
+          allow read: if signedIn() && (classMember() || teacherOf(code));
+          allow create, update, delete: if signedIn() && teacherOf(code);
+          // A player of this match who solved the puzzle first records the win for themselves.
+          allow update: if signedIn() && classMember() && resource.data.w == ''
+            && request.auth.uid in [resource.data.a, resource.data.b]
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['w', 'blocks', 'ms'])
+            && request.resource.data.w == request.auth.uid
+            && request.resource.data.blocks is int && request.resource.data.blocks >= 1 && request.resource.data.blocks <= 60
+            && request.resource.data.ms is int && request.resource.data.ms >= 0 && request.resource.data.ms <= 3600000;
+        }
+      }
+
       // Student logins the teacher made (name, username, password). Only the class's teacher can see or change them.
       match /logins/{uid} {
         allow read, write: if signedIn() && teacherOf(code);
