@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 19 Slides · Function challenges</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../resources.css">
+<link rel="stylesheet" href="../slides.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-hard" style="--lv:#C8402F;--lv-ink:#FFFFFF;--lv-soft:#F9DFDA">
+<div class="lvlrib"><b>Hard level</b> · made for the Hard puzzles · <a href="../#hard">all Hard resources</a></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">CyberTeaches Academy · Lesson 19</span>
+  <h1 style="margin:18px 0 22px">Function <em>challenges</em></h1>
+  <p style="font-size:32px;max-width:900px">Put checks and variables inside your functions.</p>
+  <div class="foot"><span>cyberteaches.com/academy</span><span>Press → to start</span></div>
+  <div class="note">The last functions lesson: checks, repeat until at flag and the steps box inside functions. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:34px"><li>Put an <b>if / else check</b> inside a function</li><li>Call a function from <b>repeat until at flag</b></li><li>Use the <b>steps box</b> with a function</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket at the end.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Warm-up · 3 minutes</span>
+  <h2>Smart handshake</h2>
+  <div class="row"><div class="grow"><p>New handshake: <b>if your partner is wearing blue, high five, else fist bump</b>.</p><p class="big">Call "handshake!" with 3 different partners.</p><p class="muted">Is the handshake the same every time?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">The steps are the same, but the <b>check</b> gives a different result for each partner. A function with an if / else can do different things each call.</p></div></div>
+  <div class="note">A function can hold a decision. Every call checks again.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Quick review</span>
+  <h2>Blocks you know</h2>
+  <div class="row"><div class="grow"><p><span class="blk func">define my function</span> <span class="blk func">call my function</span></p><p><div class="rep logic" style="display:inline-block"><div class="head">if crystal here</div><div class="inner"><span class="blk act">collect crystal</span></div></div> <div class="rep logic" style="display:inline-block"><div class="head">if tank ahead</div><div class="inner"><span class="blk act">fire cannon</span></div></div></p><p><div class="rep " style="display:inline-block"><div class="head">repeat until at flag</div><div class="inner"><span class="blk move">move forward</span></div></div> <span class="blk var">set steps to <span class="num">1</span></span> <div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">steps</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div></p></div></div>
+  <div class="note">Every block in this lesson is one students already know. The challenge is putting them inside a function.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>A check <em>inside</em> the function</h2>
+  <div class="row"><div class="board" data-map="#######|#S.*.*#|#######" data-dir="1" style="--cell:56px"></div><div class="grow"><p>Some squares have crystals. The function moves and checks.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function</div><div class="inner"><span class="blk move">move forward</span><div class="rep logic" style="display:inline-block"><div class="head">if crystal here</div><div class="inner"><span class="blk act">collect crystal</span></div></div></div></div><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">4</span> times</div><div class="inner"><span class="blk func">call my function</span></div></div></div><p class="reveal" style="margin-top:14px">4 checks, 2 crystals</p></div></div>
+  <div class="note">Every call runs the check again, so the rover only collects where there is a crystal.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Look <em>both ways</em></h2>
+  <div class="row"><div class="grow"><p>Turn left and check for a tank, turn around and check again, then face the road.</p><div class="prog reveal" style="font-size:20px"><div class="rep func" style="display:inline-block"><div class="head">define my function</div><div class="inner"><span class="blk move">turn left</span><div class="rep logic" style="display:inline-block"><div class="head">if tank ahead</div><div class="inner"><span class="blk act">fire cannon</span></div></div><span class="blk move">turn right</span><span class="blk move">turn right</span><div class="rep logic" style="display:inline-block"><div class="head">if tank ahead</div><div class="inner"><span class="blk act">fire cannon</span></div></div><span class="blk move">turn left</span></div></div></div><p class="reveal">Call it at every step of both roads: <span class="code">repeat 3 [ F call ] R until flag [ F call ]</span></p></div></div>
+  <div class="note">Puzzle 19.1 (Patrol two roads). Only fire when a tank is there: shells are limited.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>The <em>box</em> and the function</h2>
+  <div class="row"><div class="grow"><p>The function uses <div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">steps</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div> to go into a pocket.</p><p class="reveal">Change the box between calls: <span class="code">set 1 repeat 3 [ F call change +1 ]</span>. Each pocket is one square deeper.</p></div></div>
+  <div class="note">Puzzle 19.6 (Growing pockets). The function is the same every time, but the box makes it go deeper.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Let's try together · Puzzle 19.1</span>
+  <h2>Patrol two roads</h2>
+  <div class="row">
+      <div class="board" data-map="########|##^#####|##.#####|#S...###|##&lt;..###|###v.###|####..&gt;#|##&lt;.G.&gt;#|########" data-dir="1" data-cell="48px"></div>
+      <div class="grow"><p>Tanks may be on either side. What does the function check, and how do you keep going until the flag?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function</div><div class="inner"><span class="blk move">turn left</span><div class="rep logic"><div class="head">if tank ahead</div><div class="inner"><span class="blk act">fire cannon</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">turn right</span><span class="blk move">turn right</span><div class="rep logic"><div class="head">if tank ahead</div><div class="inner"><span class="blk act">fire cannon</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">turn left</span></div></div><div class="rep "><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk move">move forward</span><span class="blk func">call my function</span></div></div><span class="blk move">turn right</span><div class="rep "><div class="head">repeat until at flag</div><div class="inner"><span class="blk move">move forward</span><span class="blk func">call my function</span></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">16 blocks</span></p></div></div>
+  <div class="note">Puzzle 19.1: the function looks left and right with if tank ahead. Main: repeat 3 (forward, call), turn, repeat until at flag (forward, call). Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Think, pair, share · Puzzle 19.7</span>
+  <h2>Check both pockets</h2>
+  <div class="row">
+      <div class="board" data-map="#######|##*.*##|#S...##|##.**##|###*..#|####.##|####.*#|#######" data-dir="1" data-cell="55px"></div>
+      <div class="grow"><p>There is a pocket on each side, but not every pocket has a crystal. What is in the function?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function</div><div class="inner"><span class="blk move">turn left</span><span class="blk move">move forward</span><div class="rep logic"><div class="head">if crystal here</div><div class="inner"><span class="blk act">collect crystal</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">turn right</span><span class="blk move">turn right</span><span class="blk move">move forward</span><span class="blk move">move forward</span><div class="rep logic"><div class="head">if crystal here</div><div class="inner"><span class="blk act">collect crystal</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">turn left</span><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div><div class="rep "><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk move">move forward</span><span class="blk func">call my function</span></div></div><span class="blk move">turn right</span><div class="rep "><div class="head">repeat <span class="num">2</span> times</div><div class="inner"><span class="blk move">move forward</span><span class="blk move">move forward</span><span class="blk func">call my function</span></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">23 blocks</span></p></div></div>
+  <div class="note">Puzzle 19.7: peek into the left pocket, check for a crystal, cross to the right pocket, check again, come back. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">When it doesn't work</span>
+  <h2>Debugging tips</h2>
+  <ul style="font-size:30px"><li><b>Put the check in the function.</b> An if / else inside the function runs every time you call it.</li><li><b>Test one call.</b> Call the function once and watch it decide.</li><li><b>The box still works.</b> A function can use the steps box. Change the box between calls.</li><li><b>Build in stages.</b> Get the function right first, then build the main program around it.</li></ul>
+  <div class="note">Encourage students to test the function with one call. Celebrate finishing the functions unit!</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Classwork · 12 minutes</span>
+  <h2>Unplugged practice</h2>
+  <div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right<br>C = collect crystal<br>X = fire cannon</p>
+    <p class="code" style="font-size:26px;margin:0 0 6px">function [ … ]</p><p class="code" style="font-size:26px;margin:0 0 6px">call</p><p class="code" style="font-size:26px;margin:0 0 6px">if crystal here [ C ]</p><p class="code" style="font-size:26px;margin:0 0 6px">if tank ahead [ X ]</p><p class="code" style="font-size:26px;margin:0 0 6px">until flag [ … ]</p></div>
+    <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. What goes in the function?<br>D. Design your own</p></div></div>
+  <div class="note">Hand out the Lesson 19 classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.</div>
+</section>
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">Your turn</span>
+  <h1 style="margin:18px 0 22px">Now <em>code</em> it!</h1>
+  <p style="font-size:34px">Go to <b>cyberteaches.com/academy</b>, sign in, and solve puzzles <b>19.1 to 19.10</b>.</p>
+  <p style="font-size:28px;opacity:.85">Get the function working with one call first, then build the main program around it.</p>
+  <div class="note">Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <p>Write a function that moves forward and collects a crystal only if there is one. Then call it 5 times with one block.</p>
+    <p class="reveal" style="margin-top:20px"><span class="code">function [ F if crystal here [ C ] ] repeat 5 [ call ]</span> · 6 blocks</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal the answer with → after students have written theirs.</div>
+</section>
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../resources.js"></script>
+<script src="../slides.js"></script>
+</body></html>

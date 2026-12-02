@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 17 Slides · Functions · Easy level</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-easy" style="--lv:#2E9363;--lv-ink:#FFFFFF;--lv-soft:#DDF2E6">
+<div class="lvlrib"><b>Easy level</b> · made for the Easy puzzles · <a href="../../../#easy">all Easy resources</a></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">CyberTeaches Academy · Lesson 17 · Easy level</span>
+  <h1 style="margin:18px 0 22px">Functions</h1>
+  <p style="font-size:32px;max-width:900px">Build the steps once. Call them again and again.</p>
+  <div class="foot"><span>cyberteaches.com/academy</span><span>Press → to start</span></div>
+  <div class="note">Students meet functions: a named group of steps that is defined once and called many times. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:34px"><li>Explain what a <b>function</b> is: a group of steps with a name</li><li><b>Define</b> a function once and <b>call</b> it many times</li><li>Use a function when the same steps come back with other blocks in between</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket at the end.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Warm-up · 3 minutes</span>
+  <h2>The secret handshake</h2>
+  <div class="row"><div class="grow"><p>Our handshake is: <b>clap, snap, high five</b>.</p><p class="big">When I say "handshake!", do all three steps.</p><p class="muted">How many words did I need to say to get three steps?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">One word: "handshake". Giving the steps a name is a <b>function</b>. Saying the name is a <b>call</b>.</p></div></div>
+  <div class="note">Teach the handshake once (define it). Then call it a few times, with other moves between: "handshake, turn around, handshake". The steps were taught once, used many times.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Quick review</span>
+  <h2>When repeat is not enough</h2>
+  <div class="row"><div class="board" data-map="#########|#S*.*####|####*####|####.####|####**.*#|#########" data-dir="1" style="--cell:52px"></div><div class="grow"><p>Each part of the road has the same crystals, but there is a <b>turn</b> between the parts, and the turns change: right, then left.</p><p class="reveal">A repeat only works when the same steps come <b>right after each other</b>. Here we need something new.</p></div></div>
+  <div class="note">This is Snake road (Easy puzzle 17.3). Let students try to use a repeat. They find the turn in between gets in the way.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Define once, <em>call</em> many times</h2>
+  <div class="row"><div class="board" data-map="#########|#S.*.*.*#|#########" data-dir="1" style="--cell:52px"></div><div class="grow"><p>The steps for one crystal: forward, forward, collect. Put them in <b>define my function</b>.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function</div><div class="inner"><span class="blk move">move forward</span><span class="blk move">move forward</span><span class="blk act">collect crystal</span></div></div><span class="blk func">call my function</span><span class="blk func">call my function</span><span class="blk func">call my function</span></div><p class="reveal" style="margin-top:14px"><span class="count">9 blocks</span> → <span class="count" style="background:var(--accent)">7 blocks</span></p></div></div>
+  <div class="note">Puzzle 17.1. The define block, the 3 blocks inside and the 3 calls make 7 blocks. Without a function it is 9.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Calls with <em>other blocks</em> between</h2>
+  <div class="row"><div class="board" data-map="#########|#S*.*####|####*####|####.####|####**.*#|#########" data-dir="1" style="--cell:52px"></div><div class="grow"><p>Write the road part once. The main program calls it and turns in between.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function</div><div class="inner"><span class="blk move">move forward</span><span class="blk act">collect crystal</span><span class="blk move">move forward</span><span class="blk move">move forward</span><span class="blk act">collect crystal</span></div></div><span class="blk func">call my function</span><span class="blk move">turn right</span><span class="blk func">call my function</span><span class="blk move">turn left</span><span class="blk func">call my function</span></div><p class="reveal" style="margin-top:14px"><span class="count">17 blocks</span> → <span class="count" style="background:var(--accent)">11 blocks</span></p></div></div>
+  <div class="note">Snake road. A repeat cannot do this, because the turns between the parts are different. A function can.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Careful</span>
+  <h2>Defining does not <em>move</em></h2>
+  <div class="row"><div class="grow"><p>A program with only <span class="blk func">define my function</span> does nothing. The rover moves when you <b>call</b> it.</p><p class="reveal">Think of a recipe card: writing the recipe does not make dinner. Cooking it does.</p><p class="reveal"><span class="blk func">call my function</span> runs every block inside the function, then the program goes on with the next block.</p></div></div>
+  <div class="note">A common mistake: students build the function but forget to call it, then wonder why nothing happens.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Let's try together · Puzzle 17.4</span>
+  <h2>Side pockets</h2>
+  <div class="row">
+      <div class="board" data-map="#######|##*#**#|#S....#|#######" data-dir="1" data-cell="80px"></div>
+      <div class="grow"><p>Each crystal sits in a pocket. What are the steps for one pocket?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function</div><div class="inner"><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk act">collect crystal</span><span class="blk move">turn right</span><span class="blk move">turn right</span><span class="blk move">move forward</span><span class="blk move">turn left</span></div></div><span class="blk move">move forward</span><span class="blk func">call my function</span><span class="blk move">move forward</span><span class="blk move">move forward</span><span class="blk func">call my function</span><span class="blk move">move forward</span><span class="blk func">call my function</span></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">15 blocks</span></p></div></div>
+  <div class="note">Puzzle 17.4: the function is L F C R R F L. Drive to each of the 3 pockets, then call. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Think, pair, share · Puzzle 17.5</span>
+  <h2>Tank alleys</h2>
+  <div class="row">
+      <div class="board" data-map="######|#S...#|##...#|##vvv#|######" data-dir="1" data-cell="88px"></div>
+      <div class="grow"><p>Every tank is in an alley. What goes in the function?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function</div><div class="inner"><span class="blk move">move forward</span><span class="blk move">turn right</span><span class="blk act">fire cannon</span><span class="blk move">turn left</span></div></div><span class="blk func">call my function</span><span class="blk func">call my function</span><span class="blk func">call my function</span></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">8 blocks</span></p></div></div>
+  <div class="note">Puzzle 17.5: forward, turn right, fire, turn left. Call it 3 times. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">When it doesn't work</span>
+  <h2>Debugging tips</h2>
+  <ul style="font-size:30px"><li><b>Find the part that comes back.</b> Circle the steps that happen again and again. That is your function.</li><li><b>Define, then call.</b> Defining does not move the rover. Nothing happens until you call it.</li><li><b>Test the function first.</b> Call it once and watch where the rover stops and which way it faces.</li><li><b>Count both parts.</b> The define block, the blocks inside it, and every call all count.</li></ul>
+  <div class="note">Ask: which tip helped you most? Many students forget to call the function at first.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Classwork · 12 minutes</span>
+  <h2>Unplugged practice</h2>
+  <div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right<br>C = collect crystal<br>X = fire cannon</p>
+    <p class="code" style="font-size:26px;margin:0 0 6px">function [ F F C ]</p><p class="code" style="font-size:26px;margin:0 0 6px">call</p></div>
+    <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. Find the function<br>D. Design your own</p></div></div>
+  <div class="note">Hand out the Lesson 17 classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.</div>
+</section>
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">Your turn</span>
+  <h1 style="margin:18px 0 22px">Now <em>code</em> it!</h1>
+  <p style="font-size:34px">Go to <b>cyberteaches.com/academy</b>, sign in, and solve puzzles <b>17.1 to 17.10</b>.</p>
+  <p style="font-size:28px;opacity:.85">Find the part that comes back, build it once in the function, then call it.</p>
+  <div class="note">Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <p>The same 5 steps happen 3 times, with a turn between each time. How many blocks with a function? (Count the define block, the steps inside, the calls and the turns.)</p>
+    <p class="reveal" style="margin-top:20px">1 + 5 + 3 + 2 = <b>11 blocks</b> (instead of 17).</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal the answer with → after students have written theirs.</div>
+</section>
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

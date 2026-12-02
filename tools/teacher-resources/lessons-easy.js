@@ -232,4 +232,24 @@ module.exports = {
     code: 'Students solve puzzles 16.1 to 16.10: small spirals with repeat until, double laps, crystal and tank checks, up-and-down gaps, crystal stairs, two-sided tank alleys and a final mission.',
   },
 },
+17: {
+  together: [{ k: 4, ask: 'Each crystal sits in a pocket. What are the steps for one pocket?', note: 'Puzzle 17.4: the function is L F C R R F L. Drive to each of the 3 pockets, then call.' }, { k: 5, ask: 'Every tank is in an alley. What goes in the function?', note: 'Puzzle 17.5: forward, turn right, fire, turn left. Call it 3 times.' }],
+  write: [{ k: 1, q: 'Collect both crystals. Use a function and call it 2 times.' }, { k: 2, q: 'Climb the stairs. The function climbs one step and collects a crystal.' }],
+  plan: {
+    code: 'Students solve puzzles 17.1 to 17.10: crystal hops, small stairs, a snake road, side pockets, tank alleys, deeper pockets, two loops with one function, tanks on both sides, crystal hooks and a short mission.',
+  },
+},
+18: {
+  together: [{ k: 4, ask: 'Every row has the same crystals. What is the function?', note: 'Puzzle 18.4: the function drives one row (F C F F C). Between rows: turn right, forward, turn right, then turn left, forward, turn left.' }, { k: 7, ask: 'A repeat inside the function, and the function inside a repeat. Where does each go?', note: 'Puzzle 18.7: the function is repeat 2 (forward, collect), turn left, forward, turn right. Main: repeat 2 (call), turn left, call.' }],
+  write: [{ k: 1, q: 'Grab every pocket crystal. Call the function inside a repeat, then once more.' }, { k: 5, q: 'The same crystal hop comes back with turns. Write the function and the main program.' }],
+  plan: {
+    code: 'Students solve puzzles 18.1 to 18.10: pocket loops, big steps, a tank sweep, crystal rows, hops and turns, crystal guards, loops in and out, double pockets, stairs and a practice mission, all a little smaller than the other levels.',
+  },
+},
+19: {
+  together: [{ k: 1, ask: 'Tanks may be on either side. What does the function check?', note: 'Puzzle 19.1: the function looks left and right with if tank ahead. Main: repeat 3 (forward, call), turn right, repeat until at flag (forward, call).' }, { k: 7, ask: 'There is a pocket on each side, but not every pocket has a crystal. What is in the function?', note: 'Puzzle 19.7: peek into the left pocket, check for a crystal, cross to the right pocket, check again, come back. Main: repeat 2 (forward, call), turn right, forward, call.' }],
+  plan: {
+    code: 'Students solve puzzles 19.1 to 19.10: a short patrol, small double laps, row checks, tank corners, rock hurdles, growing pockets, pockets on both sides, tank stairs, crystal check stairs and a final challenge.',
+  },
+},
 };

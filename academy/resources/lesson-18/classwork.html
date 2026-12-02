@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 18 Classwork · Function practice</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../resources.css">
+<link rel="stylesheet" href="../classwork.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-hard" style="--lv:#C8402F;--lv-ink:#FFFFFF;--lv-soft:#F9DFDA">
+<div class="lvlrib"><b>Hard level</b> · made for the Hard puzzles · <a href="../#hard">all Hard resources</a></div>
+<div class="toolbar">
+  <a class="btn" href="../">← All lessons</a><span class="label">Teacher resources · Lesson 18</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="lesson-plan.html">Lesson plan</a>
+  <a class="btn" href="classwork-digital.docx" download title="Student-only version to type in. Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">Google Classroom (digital)</a>
+  <button class="btn" id="pKeyDoc" title="Answer key for the Google Classroom copy: the same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button>
+  <button class="btn" id="pStudents">Print student pages</button>
+  <button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">CyberTeaches Academy · Lesson 18 classwork</span><h1>Function practice</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>F</b> = move forward</span><span><b>L</b> = turn left</span><span><b>R</b> = turn right</span><span><b>C</b> = collect crystal</span><span><b>X</b> = fire cannon</span><span><b>function [ F F C ]</b> = define my function</span><span><b>call</b> = call my function</span><span><b>repeat 2 [ F call ]</b> = a call inside a repeat</span></div>
+  <h2>Part A · Trace the rover <span class="pts">Follow the program one block at a time.</span></h2>
+  <p class="instr">Draw the rover's path with a pencil.</p>
+  <div class="q"><span class="num">1</span><div class="task">
+    <div class="board" data-map="#######|###*#*#|#S....#|#######" data-dir="1"></div>
+    <div class="lines"><p style="margin:0 0 6px">Program: <span class="code">function [ L F C R R F L ] repeat 2 [ F F call ]</span></p>
+      <p style="margin:0">How many times does the function run? Where does the rover stop?</p><div class="ln"></div><div class="ln"></div></div>
+  </div></div>
+<div class="q"><span class="num">2</span><div class="task">
+    <div class="board" data-map="######|#S..*#|####.#|####.#|####*#|######" data-dir="1"></div>
+    <div class="lines"><p style="margin:0 0 6px">Program: <span class="code">function [ repeat 3 [ F ] C ] call R call</span></p>
+      <p style="margin:0">How many squares does the rover move in all? How many crystals does it collect?</p><div class="ln"></div><div class="ln"></div></div>
+  </div></div>
+  <h2>Part B · Write the program <span class="pts">Use the letters above.</span></h2>
+  <p class="instr">Use a function and repeat together. Write the function first, then the main program.</p>
+  <div class="q"><span class="num">3</span><div class="task">
+    <div class="board" data-map="##########|##***#*#*#|#S.......#|##########" data-dir="1"></div>
+    <div class="lines"><p style="margin:0 0 6px">Grab every pocket crystal. Call the function inside two repeat loops.</p><div class="ln"></div><div class="ln"></div><p style="margin:6px 0 0">How many blocks? ______</p></div>
+  </div></div>
+<div class="q"><span class="num">4</span><div class="task">
+    <div class="board" data-map="######|#*.**#|#*####|#.####|#**.*#|####*#|####.#|#S.**#|######" data-dir="1"></div>
+    <div class="lines"><p style="margin:0 0 6px">The same crystal hop comes back with turns. Write the function and the main program.</p><div class="ln"></div><div class="ln"></div><p style="margin:6px 0 0">How many blocks? ______</p></div>
+  </div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part C · Function or repeat? <span class="pts">Pick the best tool.</span></h2>
+  <p class="instr">Read each job. Write <b>repeat</b>, <b>function</b> or <b>both</b>, and say why.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:46%">The job</th><th>Repeat, function or both? Why?</th></tr></thead>
+    <tbody>
+      <tr><td>5</td><td>Collect 6 crystals in a row, right next to each other.</td><td class="blank"></td></tr>
+      <tr><td>6</td><td>Grab crystals from pockets that are 1, 2, then 4 squares apart.</td><td class="blank"></td></tr>
+      <tr><td>7</td><td>Grab pockets that are 1 apart, 1 apart, 1 apart, then 2 apart, 2 apart.</td><td class="blank"></td></tr>
+      <tr><td>8</td><td>The same hook of crystals comes back after a left turn, then after a right turn.</td><td class="blank"></td></tr>
+    </tbody>
+  </table>
+  <h2>Part D · Design your own <span class="pts">Challenge</span></h2>
+  <p class="instr">Draw a road with pockets or alleys beside it, some close together and some farther apart. Write a program that calls one function inside repeat loops, then swap with a partner.</p>
+  <div class="task">
+    <div class="board blank" data-map="........|........|........|........|........" data-cell="40px"></div>
+    <div class="lines"><p style="margin:0 0 6px">My program:</p><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+      <p style="margin:8px 0 0">Blocks: ______ &nbsp; Partner checked: ______</p></div>
+  </div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">When is a repeat enough, and when do you need a function?</p>
+  <div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>function</b> <span class="es" lang="es">(función)</span></li><li><b>call</b> <span class="es" lang="es">(llamar)</span></li><li><b>loop</b> <span class="es" lang="es">(bucle)</span></li><li><b>reuse</b> <span class="es" lang="es">(reutilizar)</span></li><li><b>decompose</b> <span class="es" lang="es">(descomponer)</span></li></ol>
+    <ol class="mm" type="a"><li>a block that repeats the blocks inside it</li><li>break a big problem into smaller parts</li><li>a group of steps with a name</li><li>use the same thing again</li><li>tell the program to run the function now</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>9.</b> A call is inside repeat 4. How many times does the function run?</p><div class="opts"><span><b>a)</b> 1</span><span><b>b)</b> 4</span><span><b>c)</b> 8</span></div></div>
+  <div class="mc"><p><b>10.</b> Which can go inside a function?</p><div class="opts"><span><b>a)</b> Only move blocks</span><span><b>b)</b> Any blocks, even a repeat</span><span><b>c)</b> Only call blocks</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>function</span><span>lap</span><span>repeat</span></div>
+  <p class="frame"><b>11.</b> The call is inside the repeat, so the function runs on every <span class="gap"></span>.</p>
+  <p class="frame"><b>12.</b> I use a <span class="gap"></span> when the same steps come right after each other.</p>
+  <p class="frame"><b>13.</b> I use a <span class="gap"></span> when other blocks come between the same steps.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../resources.js"></script>
+<script src="../key-lock.js"></script>
+<script>
+// The answer key page and the Word answer key are encrypted (answer-key.enc.json); KeyLock opens them for approved teachers.
+const keyName=location.pathname.replace(/.*\/lesson-(\d+)\/(?:(easy|medium)\/)?[^/]*$/,(m,n,l)=>'lesson-'+n+'-'+(l||'hard')+'-answer-key.docx');
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./',keyName));
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot) slot.outerHTML=await KeyLock.html('./'); document.body.classList.remove('no-key'); print() });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 17 Classwork · Functions · Medium level</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-medium" style="--lv:#D9A013;--lv-ink:#2A2000;--lv-soft:#FBF0CC">
+<div class="lvlrib"><b>Medium level</b> · made for the Medium puzzles · <a href="../../../#medium">all Medium resources</a></div>
+<div class="toolbar">
+  <a class="btn" href="../../">← All lessons</a><span class="label">Teacher resources · Lesson 17 · Medium level</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="lesson-plan.html">Lesson plan</a>
+  <a class="btn" href="classwork-digital.docx" download title="Student-only version to type in. Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">Google Classroom (digital)</a>
+  <button class="btn" id="pKeyDoc" title="Answer key for the Google Classroom copy: the same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button>
+  <button class="btn" id="pStudents">Print student pages</button>
+  <button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">CyberTeaches Academy · Lesson 17 classwork · Medium level</span><h1>Functions</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>F</b> = move forward</span><span><b>L</b> = turn left</span><span><b>R</b> = turn right</span><span><b>C</b> = collect crystal</span><span><b>X</b> = fire cannon</span><span><b>function [ F F C ]</b> = define my function</span><span><b>call</b> = call my function</span></div>
+  <h2>Part A · Trace the rover <span class="pts">Follow the program one block at a time.</span></h2>
+  <p class="instr">Draw the rover's path with a pencil. <b>function [ … ]</b> only defines the steps; <b>call</b> runs them.</p>
+  <div class="q"><span class="num">1</span><div class="task">
+    <div class="board" data-map="#######|#S.*.*#|#######" data-dir="1"></div>
+    <div class="lines"><p style="margin:0 0 6px">Program: <span class="code">function [ F F C ] call call</span></p>
+      <p style="margin:0">How many times does the rover move forward? How many crystals does it collect?</p><div class="ln"></div><div class="ln"></div></div>
+  </div></div>
+<div class="q"><span class="num">2</span><div class="task">
+    <div class="board" data-map="#####|#S.*#|#####" data-dir="1"></div>
+    <div class="lines"><p style="margin:0 0 6px">Program: <span class="code">function [ F F C ]</span></p>
+      <p style="margin:0">What does the rover do? Why?</p><div class="ln"></div><div class="ln"></div></div>
+  </div></div>
+  <h2>Part B · Write the program <span class="pts">Use the letters above.</span></h2>
+  <p class="instr">Write the function first: <span class="code">function [ … ]</span>. Then write the main program with <span class="code">call</span>.</p>
+  <div class="q"><span class="num">3</span><div class="task">
+    <div class="board" data-map="###|#S#|#.#|#*#|#.#|#*#|#.#|#*#|###" data-dir="2"></div>
+    <div class="lines"><p style="margin:0 0 6px">Collect the 3 crystals. Use a function and call it 3 times.</p><div class="ln"></div><div class="ln"></div><p style="margin:6px 0 0">How many blocks? ______</p></div>
+  </div></div>
+<div class="q"><span class="num">4</span><div class="task">
+    <div class="board" data-map="######|#S.###|##*.##|###*.#|####*#|######" data-dir="1"></div>
+    <div class="lines"><p style="margin:0 0 6px">Climb the stairs. The function climbs one step and collects a crystal.</p><div class="ln"></div><div class="ln"></div><p style="margin:6px 0 0">How many blocks? ______</p></div>
+  </div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part C · Find the function <span class="pts">Make each program shorter with a function.</span></h2>
+  <p class="instr">Circle the steps that come back. Write them once as a function, then write the main program with calls. Count the blocks: the define block counts 1, plus the blocks inside it, plus every call.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:46%">Long program</th><th>Function + main program</th><th style="width:15%">Blocks before → after</th></tr></thead>
+    <tbody>
+      <tr><td>5</td><td><span class="code">F F C R F F C L F F C</span></td><td class="blank"></td><td>11 → ____</td></tr>
+      <tr><td>6</td><td><span class="code">L F C R R F L F L F C R R F L</span></td><td class="blank"></td><td>15 → ____</td></tr>
+      <tr><td>7</td><td><span class="code">F C F F C R F C F F C L F C F F C</span></td><td class="blank"></td><td>17 → ____</td></tr>
+      <tr><td>8</td><td><span class="code">F R X L F F C F R X L</span></td><td class="blank"></td><td>11 → ____</td></tr>
+    </tbody>
+  </table>
+  <h2>Part D · Design your own <span class="pts">Challenge</span></h2>
+  <p class="instr">Draw a map where the same shape of crystals (◆) comes back 2 or 3 times, with a turn or a move in between. Write one function and the main program that calls it, then swap with a partner.</p>
+  <div class="task">
+    <div class="board blank" data-map="........|........|........|........|........" data-cell="40px"></div>
+    <div class="lines"><p style="margin:0 0 6px">My program:</p><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+      <p style="margin:8px 0 0">Blocks: ______ &nbsp; Partner checked: ______</p></div>
+  </div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Why is a function useful even when other blocks come between the times you use it?</p>
+  <div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>function</b> <span class="es" lang="es">(función)</span></li><li><b>define</b> <span class="es" lang="es">(definir)</span></li><li><b>call</b> <span class="es" lang="es">(llamar)</span></li><li><b>reuse</b> <span class="es" lang="es">(reutilizar)</span></li><li><b>program</b> <span class="es" lang="es">(programa)</span></li></ol>
+    <ol class="mm" type="a"><li>tell the program to run the function now</li><li>a list of steps for a computer</li><li>a group of steps with a name</li><li>use the same thing again</li><li>say what steps are inside a function</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>9.</b> Which block runs the steps inside the function?</p><div class="opts"><span><b>a)</b> <span class="blk func">define my function</span></span><span><b>b)</b> <span class="blk func">call my function</span></span><span><b>c)</b> <span class="blk move">move forward</span></span></div></div>
+  <div class="mc"><p><b>10.</b> A program has only "define my function". What does the rover do?</p><div class="opts"><span><b>a)</b> It runs the function</span><span><b>b)</b> Nothing</span><span><b>c)</b> It repeats forever</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>call</span><span>define</span><span>function</span><span>three</span></div>
+  <p class="frame"><b>11.</b> First I <span class="gap"></span> the function. Then I <span class="gap"></span> it.</p>
+  <p class="frame"><b>12.</b> The same steps come back, so I put them in a <span class="gap"></span>.</p>
+  <p class="frame"><b>13.</b> There are three crystals, so I call the function <span class="gap"></span> times.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js"></script>
+<script>
+// The answer key page and the Word answer key are encrypted (answer-key.enc.json); KeyLock opens them for approved teachers.
+const keyName=location.pathname.replace(/.*\/lesson-(\d+)\/(?:(easy|medium)\/)?[^/]*$/,(m,n,l)=>'lesson-'+n+'-'+(l||'hard')+'-answer-key.docx');
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./',keyName));
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot) slot.outerHTML=await KeyLock.html('./'); document.body.classList.remove('no-key'); print() });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

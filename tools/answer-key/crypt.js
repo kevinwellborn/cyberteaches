@@ -3,13 +3,14 @@
 // where only approved teachers can read it, and the Teacher Dashboard decrypts the key in the browser.
 //   ANSWER_KEY_SECRET=... node tools/answer-key/crypt.js encrypt   (answer-key.json -> academy/answer-key.js)
 //   ANSWER_KEY_SECRET=... node tools/answer-key/crypt.js decrypt   (academy/answer-key.js -> answer-key.json)
+//   ANSWER_KEY_SECRET=... node tools/answer-key/crypt.js add FILE  (adds the solutions in FILE to academy/answer-key.js)
 // The secret is also read from tools/answer-key/.secret (git-ignored) when the variable is not set.
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const ROOT = path.join(__dirname, '../..');
 const PLAIN = path.join(__dirname, 'answer-key.json'), SITE = path.join(ROOT, 'academy/answer-key.js');
 const secret = process.env.ANSWER_KEY_SECRET || (fs.existsSync(path.join(__dirname, '.secret')) ? fs.readFileSync(path.join(__dirname, '.secret'), 'utf8').trim() : '');
-if (!secret) { console.error('Set ANSWER_KEY_SECRET or write tools/answer-key/.secret'); process.exit(1) }
-const keyFor = salt => crypto.pbkdf2Sync(secret, salt, 100000, 32, 'sha256');
+if (!secret && require.main === module) { console.error('Set ANSWER_KEY_SECRET or write tools/answer-key/.secret'); process.exit(1) }
+const keyFor = salt => { if (!secret) throw new Error('Set ANSWER_KEY_SECRET or write tools/answer-key/.secret'); return crypto.pbkdf2Sync(secret, salt, 100000, 32, 'sha256') };
 function encrypt(text) {
   const salt = crypto.randomBytes(16), iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', keyFor(salt), iv);
   const data = Buffer.concat([c.update(text, 'utf8'), c.final(), c.getAuthTag()]);
@@ -34,6 +35,13 @@ if (!cmd) {} else if (cmd === 'encrypt') {
 window.ANSWER_KEY_ENC=${JSON.stringify(encrypt(JSON.stringify(key)))};
 `);
   console.log('academy/answer-key.js written,', Object.keys(key).length, 'solutions');
+} else if (cmd === 'add') {   // node tools/answer-key/crypt.js add new-solutions.json  (adds or replaces solutions, keeps the rest)
+  const key = { ...JSON.parse(decrypt(readSite())), ...JSON.parse(fs.readFileSync(process.argv[3], 'utf8')) };
+  fs.writeFileSync(SITE, `// Teacher answer key for the academy puzzles, encrypted (AES-256-GCM). The Teacher Dashboard decrypts it with a secret
+// that only approved teachers can read from Firestore. To edit it, see tools/answer-key/crypt.js.
+window.ANSWER_KEY_ENC=${JSON.stringify(encrypt(JSON.stringify(key)))};
+`);
+  console.log('academy/answer-key.js written,', Object.keys(key).length, 'solutions');
 } else if (cmd === 'decrypt') {
   fs.writeFileSync(PLAIN, JSON.stringify(JSON.parse(decrypt(readSite())), null, 0) + '\n'); console.log('answer-key.json written');
-} else { console.error('usage: crypt.js encrypt|decrypt'); process.exit(1) }
+} else { console.error('usage: crypt.js encrypt|decrypt|add FILE'); process.exit(1) }
