@@ -25,7 +25,7 @@ function readSite() {
   if (!m) throw new Error('academy/answer-key.js has no ANSWER_KEY_ENC');
   return JSON.parse(m[1]);
 }
-module.exports = { load: () => JSON.parse(decrypt(readSite())) };   // used by tools/teacher-resources/build.js
+module.exports = { load: () => JSON.parse(decrypt(readSite())), encrypt, decrypt };   // load is used by tools/teacher-resources/build.js, encrypt/decrypt by lock-keys.js
 const cmd = require.main === module ? process.argv[2] : null;
 if (!cmd) {} else if (cmd === 'encrypt') {
   const key = JSON.parse(fs.readFileSync(PLAIN, 'utf8'));

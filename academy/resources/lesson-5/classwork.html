@@ -15,8 +15,8 @@
 <div class="toolbar">
   <a class="btn" href="../">← All lessons</a><span class="label">Teacher resources · Lesson 5</span><span class="spacer"></span>
   <a class="btn" href="slides.html">Slides</a><a class="btn" href="lesson-plan.html">Lesson plan</a>
-  <a class="btn" href="classwork.docx" download>Word (.docx)</a>
   <a class="btn" href="classwork-digital.docx" download title="Student-only version to type in. Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">Google Classroom (digital)</a>
+  <button class="btn" id="pKeyDoc" title="Answer key for the Google Classroom copy: the same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button>
   <button class="btn" id="pStudents">Print student pages</button>
   <button class="btn primary" id="pAll">Print with answer key</button>
 </div>
@@ -92,45 +92,15 @@
   <p class="frame"><b>13.</b> The loop <span class="gap"></span> when the rover is on the flag.</p>
 </section>
 
-<section class="page key">
-  <div class="head">
-    <div><span class="label">Lesson 5 classwork</span><h1>Answer key</h1></div>
-    <span class="teacher-tag">Teacher only</span>
-  </div>
-  <h2 style="margin-top:0">Lesson timing (50 minutes)</h2>
-  <div class="plan"><b>5 min</b><span>Warm-up: Until you hear stop (slide 3)</span><b>10 min</b><span>Direct instruction: slides 4 to 6</span><b>5 min</b><span>Guided practice: think, pair, share and debugging tips (slides 7 to 8)</span><b>12 min</b><span>Unplugged practice: this classwork, in pairs. Part D for early finishers</span><b>15 min</b><span>Independent practice: code puzzles 5.1 to 5.10 at cyberteaches.com/academy</span><b>3 min</b><span>Closure: exit ticket (last slide)</span></div>
-  <h2>Part A</h2>
-  <p><b>1.</b> <span class="answer">All 4 crystals, and it reaches the flag.</span> Each repeat moves and collects. It stops on the flag.</p>
-  <p><b>2.</b> <span class="answer">3 times.</span> Each time it goes down one step. After the third step it is on the flag.</p>
-  <h2>Part B</h2>
-  <p><b>3.</b> <span class="answer code">until flag [ F L F R ]</span> · 5 blocks</p>
-  <p><b>4.</b> <span class="answer code">repeat 3 [ F C ] L until flag [ F ]</span> · 6 blocks</p>
-  <h2>Part C</h2>
-  <table class="pat">
-    <thead><tr><th>#</th><th>Answer</th></tr></thead>
-    <tbody>
-      <tr><td>5</td><td class="answer"><span class="code">until flag [ F ]</span> (it needs to move)</td></tr>
-      <tr><td>6</td><td class="answer"><span class="code">R until flag [ F ]</span></td></tr>
-      <tr><td>7</td><td class="answer"><span class="code">until flag [ F C ]</span></td></tr>
-      <tr><td>8</td><td class="answer"><span class="code">until flag [ F ]</span> (or repeat 8 [ F ])</td></tr>
-    </tbody>
-  </table>
-  <h2>Part E</h2>
-  <p><b>Matching:</b> 1–c, 2–e, 3–a, 4–d, 5–b</p>
-  <p><b>9.</b> <span class="answer">b) turn right</span></p>
-  <p><b>10.</b> <span class="answer">b) until flag [ F C ]</span></p>
-  <p><b>11.</b> <span class="answer">right / flag</span></p>
-  <p><b>12.</b> <span class="answer">fix</span></p>
-  <p><b>13.</b> <span class="answer">stops</span></p>
-  <h2>Part D and Reflect</h2>
-  <p>Answers vary. Look for a correct start direction, a program a partner can follow, and repeat until at flag. Reflection: keep doing something, and stop at the moment something happens (the rover reaches the flag).</p>
-  <h2>Exit ticket</h2>
-  <p><span class="code">R until flag [ F ]</span> · 3 blocks (facing down, a right turn faces left on the page)</p>
-</section>
+<div id="key-slot"></div>
 
 <script src="../resources.js"></script>
+<script src="../key-lock.js"></script>
 <script>
-document.getElementById('pAll').onclick=()=>{ document.body.classList.remove('no-key'); print() };
+// The answer key page and the Word answer key are encrypted (answer-key.enc.json); KeyLock opens them for approved teachers.
+const keyName=location.pathname.replace(/.*\/lesson-(\d+)\/(?:(easy|medium)\/)?[^/]*$/,(m,n,l)=>'lesson-'+n+'-'+(l||'hard')+'-answer-key.docx');
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./',keyName));
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot) slot.outerHTML=await KeyLock.html('./'); document.body.classList.remove('no-key'); print() });
 document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
 </script>
 </body></html>
