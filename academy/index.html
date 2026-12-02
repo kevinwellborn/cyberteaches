@@ -267,15 +267,28 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:center;margin:4px 0 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px}
 .demo .board{max-width:260px;justify-self:center;width:100%}
 .demo .dprog{font-size:13px;display:flex;flex-direction:column;gap:4px}
-.demo .dprog .db{border-radius:7px;color:#fff;padding:3px 8px;font-weight:700;transition:outline-color .15s}
-.demo .dprog .db.on{outline:3px solid var(--ink);outline-offset:1px}
-.demo .dprog .dfn{border-radius:9px;background:var(--b-func);color:#fff;padding:4px 6px 6px}
-.demo .dprog .dfn > b{display:block;padding:0 2px 4px}
-.demo .dprog .dfn .in{background:var(--panel);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:4px}
-.demo .dprog .dfn.live{animation:fnglow 1s ease-in-out infinite}
+.demo .dboard{display:flex;flex-direction:column;gap:6px;align-items:center}
+.demo .dboard .hud{font-size:12px;margin:0;justify-content:center}
+.demo .dprog .db,.demo .dprog .dc{border-radius:7px;color:#fff;font-weight:700;transition:outline-color .15s}
+.demo .dprog .row{display:flex;align-items:center;gap:6px;padding:3px 8px;min-height:0}
+.demo .dprog .on{outline:3px solid var(--ink);outline-offset:1px}
+.demo .dprog .dc{border-radius:9px;padding:0 6px 6px}
+.demo .dprog .dc > .row{padding:4px 2px}
+.demo .dprog .dc > b{display:block;padding:4px 2px}
+.demo .dprog .dc .in{background:var(--panel);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:4px;min-height:10px}
+.demo .dprog .dc.live{animation:fnglow 1s ease-in-out infinite}
 .demo .cap{grid-column:1/-1;margin:0;color:var(--muted);font-size:13px;text-align:center}
 @media (max-width:520px){ .demo{grid-template-columns:minmax(0,1fr)} }
-@media (prefers-reduced-motion:reduce){ .wb.b-func.live,.rover.infn::before,.sprite.trail i,.demo .dprog .dfn.live{animation:none} }
+.sprite.trail.step i{background:var(--muted);opacity:.4;width:22%;height:22%}
+.lap{margin-left:auto;font-size:11px;font-weight:800;line-height:1.5;background:rgba(255,255,255,.92);color:#1d2a2c;border-radius:999px;padding:0 8px;white-space:nowrap;animation:chipbump .35s ease}
+.lap.yes{background:#DDF5E3;color:#146C2E} .lap.no{background:#FBE1DE;color:#A3271B}
+.wb > .row{position:relative} .wb > .row > .lap{position:absolute;top:-9px;left:30px;margin:0;z-index:2;box-shadow:0 1px 3px rgba(0,0,0,.25)}   /* on the block's top edge, so it never pushes the buttons */
+.sprite.spark{pointer-events:none;transition:none}
+.sprite.spark::before{content:'';position:absolute;inset:-25%;background:repeating-conic-gradient(var(--gem-hi) 0 9deg,transparent 9deg 45deg);-webkit-mask:radial-gradient(circle,transparent 28%,#000 30% 58%,transparent 60%);mask:radial-gradient(circle,transparent 28%,#000 30% 58%,transparent 60%);animation:spark .65s ease-out forwards}
+@keyframes spark{from{transform:scale(.4) rotate(0);opacity:1}to{transform:scale(1.35) rotate(25deg);opacity:0}}
+.rover.cheer .rover-in{animation:cheer .5s ease 2}
+@keyframes cheer{40%{translate:0 -22%}70%{translate:0 4%}}
+@media (prefers-reduced-motion:reduce){ .wb.b-func.live,.rover.infn::before,.sprite.trail i,.demo .dprog .dc.live,.lap,.sprite.spark::before,.rover.cheer .rover-in{animation:none} .sprite.spark{display:none} }
 .wb .x{margin-left:auto;background:rgba(0,0,0,.18);border:0;color:#fff;width:26px;height:26px;border-radius:6px;font-size:16px;line-height:1;flex:none;display:grid;place-items:center}
 .wb .x:hover{background:rgba(0,0,0,.35)}
 .wb .mv{background:rgba(0,0,0,.12);border:0;color:#fff;width:26px;height:26px;border-radius:6px;font-size:12px;line-height:1;flex:none;display:grid;place-items:center;padding:0}
@@ -367,7 +380,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=20"></script>
+<script src="course.js?v=21"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=23"></script>
 <script src="sound.js?v=1"></script>
@@ -375,7 +388,8 @@ body{border-top:8px solid var(--lv,var(--accent))}
 <script src="race.js?v=3"></script>
 <script src="tourney.js?v=1"></script>
 <script>
-const sfx=n=>{ if(window.Sfx) Sfx.play(n) };
+let demoQuiet=false;   // lesson intro demos play without sound
+const sfx=n=>{ if(window.Sfx && !demoQuiet) Sfx.play(n) };
 if(window.Sfx) document.getElementById('soundSlot').replaceWith(Sfx.button());
 const ICON = {
   forward:'<svg class="ico" viewBox="0 0 20 20"><path d="M10 2 L17 10 H12 V18 H8 V10 H3Z" fill="currentColor"/></svg>',
@@ -618,7 +632,7 @@ function buildBoard(level){
     Object.values(tankEls).forEach(e=>e.classList.remove('dead','spotted'));
     board.querySelectorAll('.shell').forEach(b=>b.remove());
     for(let y=0;y<m.H;y++) for(let x=0;x<m.W;x++) paintCell(x,y);
-    board.querySelectorAll('.boom,.trail').forEach(b=>b.remove()); rover.classList.remove('infn');
+    board.querySelectorAll('.boom,.trail,.spark').forEach(b=>b.remove()); rover.classList.remove('infn','cheer');
     rover.style.transition='none'; inner.style.transition='none';
     place(rover,world.x,world.y); inner.style.transform='rotate('+(world.turns*90)+'deg)';
     rover.classList.remove('crash');
@@ -866,38 +880,43 @@ function showIntro(unit){
 // Lesson intro demo: a small board plays a program on a loop, highlighting each block as it runs.
 // The define block glows while the function runs, so students see the call jump into the function and back.
 function playDemo(box, demo){
-  const dw=buildBoard({map:demo.map, dir:demo.dir, blocks:[]});
-  const steps=[]; let key=0;
-  const label=n=> n.type==='repeat' ? `repeat ${n.n} times` : BLOCKS[n.type].label;
-  const view=(list,inFn)=>list.map(n=>{ n._k='d'+(key++);
-    if(n.type==='func') return `<div class="dfn" data-k="${n._k}"><b>define my function</b><div class="in">${view(n.body,true)}</div></div>`;
-    return `<div class="db ${BLOCKS[n.type].cls}" data-k="${n._k}">${label(n)}</div>` }).join('');
-  const prog=JSON.parse(JSON.stringify(demo.prog));
-  box.innerHTML=`<div class="dprog">${view(prog)}</div>`; box.prepend(dw.board);
+  const dw=buildBoard({map:demo.map, dir:demo.dir, blocks:demo.blocks||[], shells:demo.shells});
+  const prog=JSON.parse(JSON.stringify(demo.prog)); let key=0;
+  const COND={ahead:'path ahead',left:'path to the left',right:'path to the right',crystal:'crystal here',tank:'tank ahead',cracked:'cracked wall ahead'};
+  const label=n=> n.type==='repeat' ? `repeat ${n.n} times` : n.type==='set' ? `set steps to ${n.n}` : n.type==='change' ? `change steps by ${n.d>0?'+':''}${n.d}`
+    : n.type==='ifelse' ? `if ${COND[n.cond]}` : BLOCKS[n.type].label;
+  const view=list=>list.map(n=>{ n.id='d'+(key++);
+    if(n.body) return `<div class="dc ${BLOCKS[n.type].cls}" data-k="${n.id}"><div class="row"><b>${label(n)}</b></div><div class="in">${view(n.body)}</div>`
+      +(n.type==='ifelse'?`<b>else</b><div class="in">${view(n.elseBody||[])}</div>`:'')+'</div>';
+    return `<div class="db ${BLOCKS[n.type].cls}" data-k="${n.id}"><div class="row">${label(n)}</div></div>` }).join('');
+  box.innerHTML=`<div class="dboard"></div><div class="dprog">${view(prog)}</div>`;
+  if(dw.hud) box.firstChild.appendChild(dw.hud); box.firstChild.appendChild(dw.board);
   if(demo.cap) box.insertAdjacentHTML('beforeend',`<p class="cap">${demo.cap}</p>`);
-  const def=prog.find(n=>n.type==='func');
-  const walk=list=>list.forEach(n=>{ if(n.type==='func') return;
-    if(n.type==='call'){ steps.push({k:n._k}); steps.push({live:true}); walk(def.body); steps.push({live:false}); return }
-    if(n.type==='repeat'){ for(let i=0;i<n.n;i++){ steps.push({k:n._k}); walk(n.body) } return }
-    steps.push({k:n._k, act:n.type}) });
-  walk(prog);
-  const reduce=typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let i=0, x, y, dir, turns;
-  const restart=()=>{ dw.reset(); x=dw.m.start.x; y=dw.m.start.y; dir=demo.dir; turns=demo.dir; i=0; box.querySelectorAll('.on,.live').forEach(e=>e.classList.remove('on','live')); dw.rover.classList.remove('infn'); dw.board.querySelectorAll('.trail').forEach(t=>t.remove()) };
-  let inFn=false;
+  dw.speed=520; dw.board.style.setProperty('--spd','.42s');
+  // The real engine runs the demo: swap in the demo board and program for each step, then put the puzzle's back.
+  const inDemo=f=>{ const W=world, P=program, Q=demoQuiet; world=dw; program=prog; demoQuiet=true; try{ return f() } finally{ world=W; program=P; demoQuiet=Q } };
+  let gen, inFn=0;
+  const restart=()=>{ inDemo(()=>dw.reset()); gen=exec(prog,{loops:0}); inFn=0; clearMarks(box);
+    box.querySelectorAll('.on,.live').forEach(e=>e.classList.remove('on','live')) };
+  const again=()=>setTimeout(()=>{ if(!box.isConnected) return; restart(); setTimeout(tick,600) }, 1800);
   const tick=()=>{
     if(!box.isConnected) return;
-    if(i>=steps.length){ setTimeout(()=>{ restart(); setTimeout(tick,500) }, 1400); return }
-    const st=steps[i++];
-    if(st.live!=null){ inFn=st.live; const d=box.querySelector('.dfn'); if(d) d.classList.toggle('live',inFn); dw.rover.classList.toggle('infn',inFn); return setTimeout(tick,250) }
-    box.querySelectorAll('.db.on').forEach(e=>e.classList.remove('on')); const el=box.querySelector(`[data-k="${st.k}"]`); if(el&&el.classList.contains('db')) el.classList.add('on');
-    if(st.act==='forward'){ if(inFn){ const t=h('div','sprite trail','<i></i>'); dw.place(t,x,y); dw.board.insertBefore(t,dw.rover) } x+=DX[dir]; y+=DY[dir]; dw.place(dw.rover,x,y) }
-    else if(st.act==='left'){ dir=(dir+3)%4; turns--; dw.inner.style.transform='rotate('+(turns*90)+'deg)' }
-    else if(st.act==='right'){ dir=(dir+1)%4; turns++; dw.inner.style.transform='rotate('+(turns*90)+'deg)' }
-    else if(st.act==='collect'){ const g=dw.gemEls[x+','+y]; if(g) g.classList.add('got') }
-    setTimeout(tick, st.act ? 520 : 300);
+    let r; try{ r=inDemo(()=>gen.next()) }catch(e){ return again() }
+    box.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+    if(r.done) return again();
+    const st=r.value, el=box.querySelector(`[data-k="${st.id}"]`); if(el) el.classList.add('on');
+    if(st.act==='mark'){ markFx(el, st); return setTimeout(tick,420) }
+    if(st.act==='var'){ dw.updateHud('steps'); return setTimeout(tick,480) }
+    if(st.act==='call'){ inFn++; const d=box.querySelector(`[data-k="${st.def}"]`); if(d) d.classList.add('live'); dw.rover.classList.add('infn'); return setTimeout(tick,260) }
+    if(st.act==='ret'){ if(--inFn<=0){ inFn=0; box.querySelectorAll('.live').forEach(e=>e.classList.remove('live')); dw.rover.classList.remove('infn') } return setTimeout(tick,260) }
+    const fx=dw.x, fy=dw.y, res=inDemo(()=>doAct(st.act));
+    actFx(dw, st.act, fx, fy, inFn>0, res);
+    if(res.fail || res.win) return again();
+    setTimeout(tick, st.act==='fire' ? 760 : 540);
   };
-  restart(); if(!reduce) setTimeout(tick,700);
+  restart();
+  const reduce=typeof matchMedia==='function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce) setTimeout(tick,700);
 }
 
 // ---------- drive mode ----------
@@ -1058,17 +1077,17 @@ const atFlag=()=>!!world.m.goal && world.x===world.m.goal.x && world.y===world.m
 const won=()=>world.gems.size===0 && world.tanks.size===0 && (!world.m.goal || atFlag());
 function* exec(list, ctx){
   for(const n of list){
-    if(n.type==='repeat'){ for(let i=0;i<n.n;i++){ guard(ctx); yield {id:n.id, act:'mark'}; yield* exec(n.body,ctx) } }
-    else if(n.type==='until'){ while(!atFlag()){ guard(ctx); yield {id:n.id, act:'mark'}; yield* exec(n.body,ctx) } }
-    else if(n.type==='untilclear'){ while(world.tanks.size){ guard(ctx); yield {id:n.id, act:'mark'}; yield* exec(n.body,ctx) } }
-    else if(n.type==='repeatvar'){ const k=world.vars.steps; for(let i=0;i<k;i++){ guard(ctx); yield {id:n.id, act:'mark'}; yield* exec(n.body,ctx) } }
+    if(n.type==='repeat'){ for(let i=0;i<n.n;i++){ guard(ctx); yield {id:n.id, act:'mark', lap:i+1, of:n.n}; yield* exec(n.body,ctx) } }
+    else if(n.type==='until'){ let lap=0; while(!atFlag()){ guard(ctx); yield {id:n.id, act:'mark', lap:++lap}; yield* exec(n.body,ctx) } }
+    else if(n.type==='untilclear'){ let lap=0; while(world.tanks.size){ guard(ctx); yield {id:n.id, act:'mark', lap:++lap}; yield* exec(n.body,ctx) } }
+    else if(n.type==='repeatvar'){ const k=world.vars.steps; for(let i=0;i<k;i++){ guard(ctx); yield {id:n.id, act:'mark', lap:i+1, of:k}; yield* exec(n.body,ctx) } }
     else if(n.type==='func'){}   // a definition does nothing until it is called
     else if(n.type==='call'){ guard(ctx); const def=findDef(program); if(!def) throw new Error('nodef'); if((ctx.depth||0)>=20) throw new Error('loop');
       yield {id:n.id, act:'call', def:def.id}; ctx.depth=(ctx.depth||0)+1; yield* exec(def.body,ctx); ctx.depth--; yield {id:def.id, act:'ret'} }
     else if(n.type==='set'){ world.vars.steps=n.n; yield {id:n.id, act:'var'} }
     else if(n.type==='change'){ world.vars.steps=Math.max(0,Math.min(99,world.vars.steps+n.d)); yield {id:n.id, act:'var'} }
-    else if(n.type==='iftank'){ guard(ctx); yield {id:n.id, act:'mark'}; if(world.tankAhead()) yield* exec(n.body,ctx) }
-    else if(n.type==='ifelse'){ guard(ctx); yield {id:n.id, act:'mark'}; const ok= n.cond==='crystal' ? world.gems.has(world.x+','+world.y) : n.cond==='cracked' ? crackedAhead() : n.cond==='tank' ? world.tankAhead() : pathOpen({ahead:0,left:-1,right:1}[n.cond]); yield* exec(ok?n.body:n.elseBody, ctx) }
+    else if(n.type==='iftank'){ guard(ctx); const ok=world.tankAhead(); yield {id:n.id, act:'mark', ok}; if(ok) yield* exec(n.body,ctx) }
+    else if(n.type==='ifelse'){ guard(ctx); const ok= n.cond==='crystal' ? world.gems.has(world.x+','+world.y) : n.cond==='cracked' ? crackedAhead() : n.cond==='tank' ? world.tankAhead() : pathOpen({ahead:0,left:-1,right:1}[n.cond]); yield {id:n.id, act:'mark', ok}; yield* exec(ok?n.body:n.elseBody, ctx) }
     else yield {id:n.id, act:n.type};
   }
 }
@@ -1116,7 +1135,7 @@ function run(){
   if(L.maxBlocks && countBlocks()>L.maxBlocks){ setFb('bad',`Too many blocks: this mission allows ${L.maxBlocks}. Remove some, or use a repeat.`); return }
   if(countType('func')>1){ setFb('bad','Use only one “define my function” block. Put all the steps of your function inside it.'); return }
   if(countType('call') && !findDef()){ setFb('bad','“call my function” needs a “define my function” block. Add one and put the steps inside it.'); return }
-  world.reset(); running=true; fnDepth=0;
+  world.reset(); running=true; fnDepth=0; clearMarks();
   const btn=$('#runBtn'); btn.textContent='■ Stop';
   setFb('info','Running…');
   const delay=+$('#spd').value;
@@ -1129,7 +1148,7 @@ function run(){
     document.querySelectorAll('.wb.running').forEach(e=>e.classList.remove('running'));
     if(r.done) return endCheck();
     const st=r.value; const el=document.querySelector(`.wb[data-id="${st.id}"]`); if(el) el.classList.add('running');
-    if(st.act==='mark'){ runTimer=setTimeout(tick, delay*0.35); return }
+    if(st.act==='mark'){ markFx(el, st); runTimer=setTimeout(tick, delay*0.35); return }
     if(st.act==='var'){ world.updateHud('steps'); sfx('click'); runTimer=setTimeout(tick, delay*0.7); return }
     if(st.act==='call'){ fnDepth++; const d=document.querySelector(`.wb[data-id="${st.def}"]`); if(d) d.classList.add('live');
       world.rover.classList.add('infn'); const bd=h('span','fn-badge','f( )'); world.rover.appendChild(bd); setTimeout(()=>bd.remove(),900);
@@ -1138,7 +1157,7 @@ function run(){
     if(++steps>300) return finish(false,'That program ran for too long. Try a shorter one.');
     const fx=world.x, fy=world.y;
     const res=doAct(st.act);
-    if(fnDepth && (world.x!==fx || world.y!==fy)){ const t=h('div','sprite trail','<i></i>'); world.place(t,fx,fy); world.board.insertBefore(t, world.rover) }
+    actFx(world, st.act, fx, fy, fnDepth>0, res);
     if(res.fail) return finish(false,res.fail);
     if(res.win){ runTimer=setTimeout(()=>finish(true), delay); return }
     runTimer=setTimeout(tick, delay);
@@ -1153,6 +1172,22 @@ function run(){
   runTimer=setTimeout(tick, 150);
 }
 let fnDepth=0;
+// Motion while a program runs: a lap counter or yes/no on the block that is checking, a fading path behind the rover
+// (teal inside a function), a sparkle on each crystal, and a hop when the puzzle is solved. Shared with the intro demos.
+function clearMarks(root=document){ root.querySelectorAll('.lap').forEach(b=>b.remove()) }
+function markFx(el, st){
+  if(!el || (st.lap==null && st.ok==null)) return;
+  const row=el.querySelector(':scope > .row')||el; let b=row.querySelector(':scope > .lap');
+  if(!b){ b=h('span','lap'); const mv=row.querySelector(':scope > .mv'); row.insertBefore(b, mv||null) }
+  b.className='lap'+(st.ok===true?' yes':st.ok===false?' no':'');
+  b.textContent= st.ok!=null ? (st.ok?'yes':'no') : st.of!=null ? st.lap+' of '+st.of : 'lap '+st.lap;
+  b.style.animation='none'; b.offsetWidth; b.style.animation='';
+}
+function actFx(w, act, fx, fy, inFn, res){
+  if(w.x!==fx || w.y!==fy){ const t=h('div','sprite trail'+(inFn?'':' step'),'<i></i>'); w.place(t,fx,fy); w.board.insertBefore(t, w.rover) }
+  if(act==='collect' && !res.fail){ const s=h('div','sprite spark'); w.place(s,w.x,w.y); w.board.appendChild(s); setTimeout(()=>s.remove(),700) }
+  if(res.win){ w.rover.classList.remove('cheer'); w.rover.offsetWidth; w.rover.classList.add('cheer') }
+}
 function fnOff(){ document.querySelectorAll('.wb.live').forEach(e=>e.classList.remove('live')); if(world) world.rover.classList.remove('infn') }
 function stopRun(manual){
   if(runTimer) clearTimeout(runTimer); runTimer=null; fnDepth=0; fnOff();
