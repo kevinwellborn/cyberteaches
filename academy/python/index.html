@@ -65,6 +65,21 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .gitem[disabled]{opacity:.55;cursor:default}
 .gitem canvas{width:56px;height:75px;background:#1F4B36;border-radius:10px}
 .gitem b{font-size:13px}.gitem small{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.unit-head{display:flex;align-items:center;gap:10px;margin:18px 0 -4px;font-family:var(--f-display);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.unit-head .ub{color:#fff;border-radius:999px;padding:4px 12px;font-size:13px}
+.unit-head .line{flex:1;height:2px;background:var(--line)}
+.quest{background:linear-gradient(135deg,#10251C,#1F4B36);color:#EAF4EE;border-radius:18px;padding:16px 18px;margin:0 0 18px;display:grid;grid-template-columns:1fr 260px;gap:16px;align-items:center}
+.quest h2{margin:0 0 4px;font-size:21px;color:#fff}.quest p{margin:0 0 10px;font-size:14px;color:#CFE0D6}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.qdoor{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:92px;padding:8px 10px;border-radius:14px;border:2px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer;text-align:center}
+.qdoor .ic{font-size:26px;line-height:1.1;filter:grayscale(1) opacity(.55)}.qdoor.got{border-style:solid;border-color:#F2C14A;background:rgba(242,193,74,.14)}.qdoor.got .ic{filter:none;animation:qbob 2.4s ease-in-out infinite}
+.qdoor b{font-size:13px}.qdoor small{font-size:11px;color:#B7CCC0;line-height:1.2}.qdoor[disabled]{cursor:default}
+.qarrow{align-self:center;color:#8FB5A2;font-size:18px}
+@keyframes qbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.quest canvas{width:100%;border-radius:12px;background:#0E2A22;cursor:pointer}
+@media (max-width:760px){.quest{grid-template-columns:1fr}}
+.story-list{list-style:none;padding:0;margin:10px 0;text-align:left}.story-list li{padding:6px 10px;border-radius:10px;margin:4px 0;background:rgba(127,127,127,.12)}
+.story-list li.got{background:rgba(46,147,99,.15)}
 .lesson{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
 .lesson-head{display:flex;gap:14px;align-items:center}
 .lesson-num{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:15px;flex:none}
@@ -241,6 +256,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
     <canvas id="heroArt" width="480" height="300" aria-label="The explorer in the jungle temple"></canvas>
   </section>
   <p class="lock-note" id="lockNote" hidden></p>
+  <section class="quest" id="questBox"></section>
   <div class="lessons" id="lessons"></div>
   <section class="gear" id="gearBox"></section>
 </main>
@@ -325,8 +341,8 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
 
 <script src="pyrun.js?v=3"></script>
-<script src="levels.js?v=17"></script>
-<script src="game.js?v=9"></script>
+<script src="levels.js?v=20"></script>
+<script src="game.js?v=11"></script>
 <script src="sound.js?v=2"></script>
 <script src="../firebase-config.js"></script>
 <script src="../cloud.js?v=23"></script>
@@ -367,7 +383,12 @@ $('#soundBtn').onclick = () => { muted = !muted; try { localStorage.setItem('aca
 // ---------- home ----------
 function render(){
   const box = $('#lessons'); box.innerHTML = '';
+  let lastUnit = null;
   PQ_LESSONS.forEach(ls => {
+    if(ls.unit && ls.unit !== lastUnit){
+      lastUnit = ls.unit; const u = (window.PQ_UNITS || []).find(x => x.u === ls.unit);
+      if(u){ const uh = h('div', 'unit-head'), ub = h('span', 'ub', 'Unit ' + u.u); ub.style.background = u.color; uh.append(ub, h('span', '', esc(u.title)), h('span', 'line')); const mat = (window.PQ_MATERIALS || []).find(m => m.unit === u.u); if(mat) uh.append(h('span', '', mat.icon + ' ' + esc(mat.name))); box.append(uh) }
+    }
     const lv = LEVELS.filter(l => l.lesson === ls.n);
     const locked = !ls.soon && isLocked(ls.n);
     const card = h('div', 'lesson' + (ls.soon ? ' soon' : '') + (locked ? ' locked' : ''));
@@ -399,9 +420,50 @@ function render(){
     }
     box.append(card);
     (window.PQ_REVIEWS || []).filter(r => r.after === ls.n).forEach(r => { const c = reviewCard(r); if(c) box.append(c) });
+    Object.values(window.PQ_STORY || {}).filter(st => st.after === ls.n).forEach(st => box.append(storyCard(st)));
   });
   if(cur) drawDots();
-  renderGear();
+  renderGear(); renderQuest();
+}
+// ---------- the Temple Blade quest: Gate Keeper, materials, forge ----------
+const MATS = window.PQ_MATERIALS || [];
+const hasMat = m => !m.soon && !!data.stars[m.level];
+const matWhere = m => { if(m.soon) return 'Coming in Unit ' + m.unit; const l = LEVELS.find(x => x.id === m.level); return l ? 'Beat ' + PQ_NAME(l.lesson) + ', level ' + l.num : '' };
+function storyCard(st){
+  const card = h('div', 'lesson revcard'), head = h('div', 'lesson-head'), seen = data.story && data.story[st.id];
+  const num = h('div', 'lesson-num', '🏰'); num.style.background = '#4B5563';
+  head.append(num, h('div', '', `<h2>Story: ${esc(st.name)}</h2><div class="topic">A guard blocks the exit. Can your sword beat it?</div>`), h('span', 'spacer'), h('span', 'crumb', seen ? 'Seen ✓' : 'New story'));
+  const stops = h('div', 'stops'), b = h('button', 'stop learnstop' + (seen ? ' done' : ''), '🏰 Visit the gate');
+  b.onclick = () => go(st.id); stops.append(b); card.append(head, stops); return card;
+}
+let questArt = null;
+function renderQuest(){
+  const box = $('#questBox'); if(!box || !MATS.length) return; box.innerHTML = '';
+  const got = MATS.filter(hasMat).length, left = h('div', '');
+  left.append(h('h2', '', '🗺️ Quest Map: the Temple Blade'), h('p', '', 'The Gate Keeper guards the exit, and a normal sword cannot beat it. Win a material at the end of each unit (' + got + ' of ' + MATS.length + ' found), forge the Temple Blade in Unit 5, then go back to the gate.'));
+  const row = h('div', 'qrow');
+  MATS.forEach(m => {
+    const ok = hasMat(m), b = h('button', 'qdoor' + (ok ? ' got' : ''), `<span class="ic">${m.icon}</span><b>${esc(m.name)}</b><small>${ok ? 'Found ✓' : esc(matWhere(m))}</small>`);
+    b.title = m.name + ': ' + m.why; if(m.soon) b.disabled = true; else b.onclick = () => { const l = LEVELS.find(x => x.id === m.level); if(l) goGated(l) };
+    row.append(b, h('span', 'qarrow', '›'));
+  });
+  row.append(h('button', 'qdoor', '<span class="ic">⚒️</span><b>Forge</b><small>Coming in Unit 5</small>'));
+  row.lastChild.disabled = true;
+  left.append(row);
+  const cv = document.createElement('canvas'); cv.title = 'Visit the Gate Keeper'; cv.onclick = () => go('gate');
+  box.append(left, cv);
+  if(questArt) questArt.destroy();
+  questArt = new PQ.Player(cv); questArt.setLevel({...PQ_STORY.gate, map: ['.......', '.......', '..S.K.D', '#######']}); questArt.gear = wear();
+}
+function storyModal(res){
+  data.story = data.story || {}; data.story[cur.id] = 1; saveLocal();
+  $('#winStars').innerHTML = '🏰';
+  $('#winTitle').textContent = 'Too strong... for now!';
+  $('#winText').innerHTML = '<b>' + esc(res.msg) + '</b><br>The Gate Keeper says: <i>"Come back with a stronger blade!"</i><br>To forge the <b>Temple Blade</b> you need:' +
+    '<ul class="story-list">' + MATS.map(m => '<li class="' + (hasMat(m) ? 'got' : '') + '">' + m.icon + ' <b>' + esc(m.name) + '</b> ' + esc(m.why) + ': ' + (hasMat(m) ? '✓ you have it' : esc(matWhere(m))) + '</li>').join('') + '</ul>Then use a <code>while</code> loop at the forge in Unit 5 and come back here.';
+  $('#winNext').hidden = true; $('#winHome').hidden = false; $('#winAgain').textContent = 'Watch again';
+  $('#winModal').classList.add('show');
+  showMsg('fail', '<b>📜 Story:</b> the Gate Keeper is too strong for a normal sword. Collect the materials to forge the Temple Blade.');
 }
 // Study guide + quiz after a lesson (PQ_REVIEWS in levels.js). The guide is open unless the teacher locked it; the quiz
 // stays hidden until the teacher opens it (teachers and the admin always see it).
@@ -500,7 +562,7 @@ function refresh(){
   let g = ''; for(let i = 1; i <= n; i++) g += `<div class="${i === errLine ? 'err' : i === runLine ? 'run' : ''}">${i}</div>`;
   gutter.innerHTML = g;
   const lines = PyRun.countLines(src);
-  $('#lineCount').textContent = lines + ' line' + (lines === 1 ? '' : 's') + ' · ★★★ at ' + cur.par + ' or fewer';
+  $('#lineCount').textContent = lines + ' line' + (lines === 1 ? '' : 's') + (cur.story ? ' · story level (no stars)' : ' · ★★★ at ' + cur.par + ' or fewer');
 }
 function markRun(line){ runLine = line || 0; refresh() }
 ta.addEventListener('input', () => {
@@ -546,20 +608,20 @@ function showOut(text){ const o = $('#out'); o.classList.add('show'); o.textCont
 
 function drawDots(){
   const box = $('#dots'); box.innerHTML = '';
-  LEVELS.filter(l => l.lesson === cur.lesson).forEach(l => {
+  (cur.story ? [cur] : LEVELS.filter(l => l.lesson === cur.lesson)).forEach(l => {
     const d = h('button', 'dot' + (data.stars[l.id] ? ' done' : '') + (l.id === cur.id ? ' cur' : ''), l.num);
     d.title = l.name; d.onclick = () => goGated(l); box.append(d);
   });
 }
 function openLevel(id){
-  cur = LEVELS.find(l => l.id === id) || LEVELS[0];
+  cur = LEVELS.find(l => l.id === id) || (window.PQ_STORY || {})[id] || LEVELS[0];
   PQSound.music(cur.theme || 'jungle');
   running = false; errLine = runLine = 0;
-  $('#lvlTag').textContent = PQ_NAME(cur.lesson) + ' · Level ' + cur.num + (cur.review ? ' · Review' : '');
+  $('#lvlTag').textContent = cur.story ? '📜 Story' : PQ_NAME(cur.lesson) + ' · Level ' + cur.num + (cur.review ? ' · Review' : '');
   $('#lvlName').textContent = cur.name;
   $('#goalText').textContent = cur.goal + (cur.variants ? '  🔀 This temple changes every time you press Run (' + (cur.variants.length + 1) + ' versions). Your code must work on all of them.' : '');
   $('#tipText').textContent = cur.tip; $('#tipBox').open = false;
-  const ls = PQ_LESSONS.find(x => x.n === cur.lesson);
+  const ls = PQ_LESSONS.find(x => x.n === cur.lesson) || {};
   const intro = $('#introBox');
   if(cur.k === 1 && ls.intro){
     intro.hidden = false;
@@ -570,7 +632,8 @@ function openLevel(id){
   hideMsg(); $('#out').className = 'out'; $('#out').textContent = '';
   const cmds = $('#cmds'); cmds.innerHTML = '<div class="crumb">Commands (click to add a line)</div>';
   const lsNow = PQ_LESSONS.find(x => x.n === cur.lesson) || {}, effL = lsNow.practiceOf || cur.lesson, effK = lsNow.practiceOf ? 99 : cur.k;
-  PQ_COMMANDS.filter(c => (c.lesson || 1) < effL || ((c.lesson || 1) === effL && c.from <= effK)).forEach(c => {
+  const ord = n => window.PQ_ORDER ? PQ_ORDER(n) : n;
+  PQ_COMMANDS.filter(c => cur.story ? /^(hero\.run|sword\.attack)/.test(c.code) : ord(c.lesson || 1) < ord(effL) || ((c.lesson || 1) === effL && c.from <= effK)).forEach(c => {
     const b = h('button', 'cmd' + (c.from === cur.k && (c.lesson || 1) === cur.lesson ? ' new' : ''), `<code>${esc(c.code)}</code><span>${esc(c.say)}</span>`);
     b.onclick = () => insertCommand(c.insert || c.code); cmds.append(b);
   });
@@ -602,13 +665,16 @@ function runCode(){
 function finish(r){
   setRunning(false); runLine = 0;
   const res = r.result;
+  $('#winAgain').textContent = 'Try for more stars';
+  if(res.result === 'story'){ storyModal(res); return }
   if(res.result === 'win'){
     const stars = PQ.starsFor(cur, r.lines), before = data.stars[cur.id] || 0;
     if(stars > before){ data.stars[cur.id] = stars; saveLocal(); cloudSave() }
     const newGear = before ? [] : GEAR.filter(g => g.level === cur.id);
+    const newMat = before ? null : MATS.find(m => m.level === cur.id), base = (PQ_LESSONS.find(x => x.n === cur.lesson) || {}).practiceOf || cur.lesson;
     refresh(); drawDots(); render();
     $('#winStars').innerHTML = '★'.repeat(stars) + '<span class="off">' + '★'.repeat(3 - stars) + '</span>';
-    $('#winText').innerHTML = (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (cur.lesson >= 2 && (cur.lesson === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : cur.lesson === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
+    $('#winText').innerHTML = (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
     const next = LEVELS[LEVELS.indexOf(cur) + 1];
     $('#winNext').hidden = !next; $('#winHome').hidden = !!next;
     $('#winTitle').textContent = next ? 'Level complete!' : 'Lesson complete!';
@@ -617,7 +683,9 @@ function finish(r){
     return;
   }
   errLine = res.line || 0; refresh();
-  showMsg(res.result === 'error' ? 'error' : 'fail', (res.result === 'error' ? '<b>🐍 Python says:</b> ' : '<b>Not yet!</b> ') + esc(res.msg) + ' Press <b>Reset</b>, fix your code and try again.');
+  const mat = MATS.find(m => m.level === cur.id && !hasMat(m));
+  const hint = mat ? ' <br>📜 <b>Story:</b> the ' + mat.icon + ' ' + esc(mat.name) + ' waits behind this door. You need it ' + esc(mat.why) + ' when you forge the Temple Blade.' : cur.story ? ' <br>📜 <b>Story:</b> walk up to the Gate Keeper and try your sword on it.' : '';
+  showMsg(res.result === 'error' ? 'error' : 'fail', (res.result === 'error' ? '<b>🐍 Python says:</b> ' : '<b>Not yet!</b> ') + esc(res.msg) + ' Press <b>Reset</b>, fix your code and try again.' + hint);
 }
 $('#winHome').onclick = () => { $('#winModal').classList.remove('show'); location.hash = '' };
 $('#winAgain').onclick = () => { $('#winModal').classList.remove('show'); $('#resetBtn').onclick() };
@@ -799,16 +867,16 @@ try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {} } 
 // ---------- routes: #level-1-3 opens a level, no hash = lesson list ----------
 function go(id){ location.hash = 'level-' + id }
 function route(){
-  const m = location.hash.match(/^#level-(\d+-r?\d+)$/);
+  const m = location.hash.match(/^#level-(\d+-r?\d+|gate)$/);
   $('#winModal').classList.remove('show');
   const ln = location.hash.match(/^#learn-(\d+)$/), vn = location.hash.match(/^#video-(\d+)$/);
   demoPlayers.forEach(p => p.destroy()); demoPlayers.length = 0;
   $('#learn').hidden = true; stopVideo(); $('#video').hidden = true;
   if(!m) PQSound.music(null);
-  const lockedLesson = m ? Number(m[1].split('-')[0]) : ln ? Number(ln[1]) : vn ? Number(vn[1]) : 0;
+  const lockedLesson = m ? (Number(m[1].split('-')[0]) || 0) : ln ? Number(ln[1]) : vn ? Number(vn[1]) : 0;
   if(lockedLesson && isLocked(lockedLesson)){ history.replaceState(null, '', location.pathname); player.stop(); $('#play').hidden = true; $('#home').hidden = false; cur = null; render(); startArt(); $('#lockNote').hidden = false; $('#lockNote').textContent = '🔒 Your teacher has locked ' + PQ_NAME(lockedLesson) + ' for now. Pick a lesson that is open.'; return }
   $('#lockNote').hidden = true;
-  if(m && LEVELS.some(l => l.id === m[1])){ $('#home').hidden = true; $('#play').hidden = false; openLevel(m[1]); window.scrollTo(0, 0) }
+  if(m && (LEVELS.some(l => l.id === m[1]) || (window.PQ_STORY || {})[m[1]])){ $('#home').hidden = true; $('#play').hidden = false; openLevel(m[1]); window.scrollTo(0, 0) }
   else if(vn && PQ_VIDEO[vn[1]]){ player.stop(); $('#home').hidden = true; $('#play').hidden = true; $('#video').hidden = false; cur = null; openVideo(Number(vn[1])); window.scrollTo(0, 0) }
   else if(ln && PQ_LEARN[ln[1]]){ player.stop(); $('#home').hidden = true; $('#play').hidden = true; $('#learn').hidden = false; cur = null; openLearn(Number(ln[1])) }
   else { player.stop(); $('#play').hidden = true; $('#home').hidden = false; cur = null; render(); startArt() }
@@ -834,7 +902,7 @@ if(Cloud) Cloud.onChange(c => {
   const u = c.user, who = $('#who');
   if(u && c.profile && lastUid !== u.uid){
     lastUid = u.uid;
-    if(data.owner && data.owner !== u.uid) data = {stars: {}, code: {}, learned: {}};
+    if(data.owner && data.owner !== u.uid) data = {stars: {}, code: {}, learned: {}, watched: {}};
     const py = c.profile.py || {};
     Object.entries(py.stars || {}).forEach(([id, s]) => { data.stars[id] = Math.max(data.stars[id] || 0, s) });
     Object.entries(py.code || {}).forEach(([id, src]) => { if(!data.code[id]) data.code[id] = src });
@@ -844,7 +912,7 @@ if(Cloud) Cloud.onChange(c => {
     staff = Cloud.isAdmin(u);
     if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet) Cloud.restGet('teachers/' + u.uid).then(t => { if(t && t.status === 'approved' && lastUid === u.uid){ staff = true; if(!cur) render() } }, () => {});
   }
-  if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); staff = false; render() }
+  if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}, watched: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); staff = false; render() }
   who.innerHTML = '';
   if(u) who.append(h('span', '', '👤 ' + esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))));
   else if(c.ready){ const a = h('a', 'btn small', 'Sign in to save'); a.href = '../?next=python'; a.title = 'Sign in with Google or your student login, join your class, and come back here'; who.append(a) }
