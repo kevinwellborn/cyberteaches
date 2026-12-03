@@ -394,7 +394,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
 
 <script src="pyrun.js?v=4"></script>
-<script src="levels.js?v=25"></script>
+<script src="levels.js?v=26"></script>
 <script src="game.js?v=14"></script>
 <script src="sound.js?v=3"></script>
 <script src="../firebase-config.js"></script>
@@ -721,7 +721,7 @@ function openLevel(id, lv){
   cur = lv || LEVELS.find(l => l.id === id) || (window.PQ_STORY || {})[id] || LEVELS[0];
   PQSound.music(cur.theme || 'jungle');
   running = false; errLine = runLine = 0;
-  $('#lvlTag').textContent = cur.duel ? '⚔ Duel' : cur.story ? '📜 Story' : PQ_NAME(cur.lesson) + ' · Level ' + cur.num + (cur.review ? ' · Review' : '');
+  $('#lvlTag').textContent = cur.duel ? '⚔ Duel' : cur.story ? '📜 Story' : PQ_NAME(cur.lesson) + ' · Level ' + cur.num + (cur.review ? ' · Review' : '') + (cur.fix ? ' · 🐞 Bug hunt' : '');
   $('#lvlName').textContent = cur.name;
   $('#goalText').textContent = cur.goal + (cur.variants ? '  🔀 This temple changes every time you press Run (' + (cur.variants.length + 1) + ' versions). Your code must work on all of them.' : '');
   $('#tipText').textContent = cur.tip; $('#tipBox').open = false;
@@ -782,7 +782,7 @@ function finish(r){
     refresh(); drawDots(); render();
     $('#winStars').innerHTML = '★'.repeat(stars) + '<span class="off">' + '★'.repeat(3 - stars) + '</span>';
     const unitNow = curUnit && !unitWas && PQ_UNIT_DONE(data.stars, curUnit);
-    $('#winText').innerHTML = (unitNow ? '🎓 <b>You finished Unit ' + curUnit + '!</b> <a href="certificate.html?unit=' + curUnit + '" target="_blank" rel="noopener">Get your certificate</a><br>' : '') + (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + (gained ? '⭐ <b>+' + gained + ' points</b> (' + myPoints().toLocaleString('en-US') + ' in all)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
+    $('#winText').innerHTML = (unitNow ? '🎓 <b>You finished Unit ' + curUnit + '!</b> <a href="certificate.html?unit=' + curUnit + '" target="_blank" rel="noopener">Get your certificate</a><br>' : '') + (cur.gateNext ? '🏰 <b>The temple exit is just ahead... but a giant stone knight blocks it!</b> <a href="#level-gate">Meet the Gate Keeper</a><br>' : '') + (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + (gained ? '⭐ <b>+' + gained + ' points</b> (' + myPoints().toLocaleString('en-US') + ' in all)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
     const next = LEVELS[LEVELS.indexOf(cur) + 1];
     $('#winNext').hidden = !next; $('#winHome').hidden = !!next;
     $('#winTitle').textContent = next ? 'Level complete!' : 'Lesson complete!';
