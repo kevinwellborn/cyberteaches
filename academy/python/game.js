@@ -34,7 +34,7 @@
           if(c === 'Y'){ Object.assign(w.guards[k], {duel: true, moves: f.moves || ['shield'], mi: 0}); if(!w.guards[k].power) w.guards[k].power = level.power || 1; if(!w.shieldMax && !w.gadgets) w.shieldMax = level.shield || 2 }
         }
         if(c === 'K'){   // the Gate Keeper: stone armor that only the Temple Blade (level.blade) can break
-          const hp = level.keeperHp || 9; w.guards[k] = {hp, max: hp, power: 2, warrior: true, keeper: true}; w.armed = true;
+          const hp = level.keeperHp || 9; w.guards[k] = {hp, max: hp, power: 2, warrior: true, keeper: true, name: level.bossName || null}; w.armed = true;
           // Lesson 15: with level.keeperMoves it fights like a duel guard (swings its great sword or raises its stone shield)
           if(level.keeperMoves) Object.assign(w.guards[k], {duel: true, moves: level.keeperMoves, mi: 0});
         }
@@ -120,7 +120,7 @@
           if(nx < 0 || nx >= w.W){ ev('bump', line, {what: 'edge'}); end('fail', 'Line ' + line + ': the explorer reached the edge of the map.', line) }
           if(w.cracked[k]){ ev('bump', line, {what: 'wall'}); end('fail', 'Line ' + line + ': a cracked block is in the way. ' + (w.bag.includes('pickaxe') ? 'Mine it with pickaxe.mine().' : 'Find the pickaxe ⛏️ to mine it.'), line) }
           if(S(nx, h.y)){ ev('bump', line, {what: 'wall'}); end('fail', 'Line ' + line + ': bonk! A stone block is in the way. Try hero.climb().', line) }
-          if(w.guards[k] && w.guards[k].keeper){ ev('bump', line, {what: 'guard'}); end('fail', 'Line ' + line + ': the Gate Keeper blocks the exit and will not move. ' + (w.blade ? 'Stand in front of it and fight with the Temple Blade: sword.attack(' + w.sword + ').' : 'Stand in front of it and try your sword: sword.attack(3).'), line) }
+          if(w.guards[k] && w.guards[k].keeper){ ev('bump', line, {what: 'guard'}); end('fail', 'Line ' + line + ': ' + (level.bossName ? 'the ' + level.bossName.toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) + ' blocks the way' : 'the Gate Keeper blocks the exit') + ' and will not move. ' + (w.blade ? 'Stand in front of it and fight with the Temple Blade: sword.attack(' + w.sword + ').' : 'Stand in front of it and try your sword: sword.attack(3).'), line) }
           if(w.guards[k]){ const g = w.guards[k]; ev('bump', line, {what: 'guard'}); end('fail', g.warrior ? 'Line ' + line + ': a temple guard blocks the way. It has ' + g.hp + ' hit point' + (g.hp === 1 ? '' : 's') + ', so use sword.attack(' + Math.min(g.hp, w.sword) + ').' : 'Line ' + line + ': a stone guardian blocks the way. Use hero.attack() to defeat it.', line) }
           if(w.vaults[k]){ ev('bump', line, {what: 'gate'}); end('fail', 'Line ' + line + ': the vault door is locked. Stand in front of it and use hero.unlock( ) with the right code number.', line) }
           if(w.gates[k]){
@@ -389,6 +389,13 @@
       if(!defs.length) result = {result: 'fail', msg: 'The explorer made it, but this level is about functions! Make your own command with def, like  def hop():  and then call it.'};
       else if(!defs.some(d => called[d])) result = {result: 'fail', msg: 'You made the function ' + defs[0] + '(), but never called it. Write ' + defs[0] + '() on its own line (not pushed in) to run it.'};
       else if(needArgs) result = {result: 'fail', msg: 'The explorer made it! Now give your function a parameter, like  def dash(steps):  so one function works for every distance.'};
+    }
+    // level.need = 'return': the level must be solved with your own function that gives back a value with return (Lesson 21).
+    if(level.need === 'return' && result.result === 'win'){
+      const defs = [...source.matchAll(/^\s*def\s+([A-Za-z_]\w*)/gm)].map(m => m[1]);
+      if(!defs.length) result = {result: 'fail', msg: 'The explorer made it, but this level is about return! Make a function that gives back an answer, like  def double(n):  with  return n * 2  inside.'};
+      else if(!/^\s+return\b/m.test(source)) result = {result: 'fail', msg: 'Your function ' + defs[0] + '() does its job, but it never gives back an answer. Add a return line inside it, like  return n * 2.'};
+      else if(!defs.some(d => called[d])) result = {result: 'fail', msg: 'You made the function ' + defs[0] + '(), but never called it. Use it where you need the answer, like hero.unlock(' + defs[0] + '(n)).'};
     }
     // level.need = 'var': the level must store a value in a variable and use it (Unit 6).
     if(level.need === 'var' && result.result === 'win'){
@@ -809,7 +816,7 @@
     g.fillStyle = '#4B4F57'; g.fillRect(-10, -18, 8, 18); g.fillRect(2, -18, 8, 18);
     g.fillStyle = '#2E3138'; g.fillRect(-11, -4, 10, 4); g.fillRect(1, -4, 10, 4);
     g.translate(0, -breathe);
-    g.fillStyle = hitFlash ? '#E6EEF5' : '#6B7280'; g.beginPath(); g.moveTo(-14, -16); g.lineTo(14, -16); g.lineTo(12, -44); g.lineTo(-12, -44); g.closePath(); g.fill();
+    g.fillStyle = hitFlash ? '#E6EEF5' : gd.name ? '#2F7F7A' : '#6B7280'; g.beginPath(); g.moveTo(-14, -16); g.lineTo(14, -16); g.lineTo(12, -44); g.lineTo(-12, -44); g.closePath(); g.fill();
     g.strokeStyle = '#3F444D'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-12, -30); g.lineTo(12, -30); g.moveTo(0, -44); g.lineTo(0, -16); g.stroke();
     g.fillStyle = C.gold; g.fillRect(-14, -20, 28, 3);
     g.fillStyle = '#8B95A3'; g.beginPath(); g.arc(-13, -42, 6, 0, Math.PI * 2); g.arc(13, -42, 6, 0, Math.PI * 2); g.fill();   // shoulder plates
@@ -834,8 +841,8 @@
     if(stance){ const lab = stance === 'sword' ? '⚔ sword' : '🛡 shield', col = stance === 'sword' ? '#C53030' : '#2B6CB0';
       g.font = 'bold 12px system-ui, sans-serif'; const tw = g.measureText(lab).width + 12; g.fillStyle = col; g.fillRect(px - tw / 2, by - 146, tw, 18); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(lab, px - tw / 2 + 6, by - 133) }
     g.font = 'bold 11px system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(11,26,20,.85)';
-    const lw = g.measureText('GATE KEEPER').width + 10; g.fillRect(px - lw / 2, by - 104, lw, 15);
-    g.fillStyle = '#FFD3A0'; g.fillText('GATE KEEPER', px, by - 93); g.textAlign = 'left';
+    const nm = gd.name || 'GATE KEEPER', lw = g.measureText(nm).width + 10; g.fillRect(px - lw / 2, by - 104, lw, 15);
+    g.fillStyle = '#FFD3A0'; g.fillText(nm, px, by - 93); g.textAlign = 'left';
   }
   // A friend waiting in a bamboo cage. who: monkey | parrot | brother | kids | cub | turtle | dragon
   function drawCaptive(g, cp, freed, t){
