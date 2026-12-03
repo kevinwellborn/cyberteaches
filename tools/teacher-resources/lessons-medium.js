@@ -207,4 +207,22 @@ module.exports = {
     code: 'Students solve puzzles 25.1 to 25.10: a growing spiral, growing stairs, crystals farther apart, shrinking stairs, walls farther apart, spiral corners, big growing steps, crystals closer together, a wall spiral and a final mission (turning the other way from the Hard set).',
   },
 },
+26: {
+  together: [{ k: 4, ask: 'Every step is as tall as it is long. Where does item go?', note: 'Puzzle 26.4: item goes in two places: repeat item times (forward), turn right, repeat item times (forward), turn left. The list is 2, 3, 1.' }, { k: 5, ask: 'Each part ends at a cracked wall, except the last. What is in the list?', note: 'Puzzle 26.5: the list is 1, 2, 3, 1, 2. The loop: repeat item times (forward), blast, forward. The last part reaches the flag before the blast.' }],
+  plan: {
+    code: 'Students solve puzzles 26.1 to 26.10: list stairs, a crystal list, a list spiral, big list steps, a wall list, crystal groups, stairs down, corner crystals, middle crystals and a final mission (turning the other way from the Hard set).',
+  },
+},
+27: {
+  together: [{ k: 3, ask: 'The steps down are the same lengths as the steps up. How many lists do you need?', note: 'Puzzle 27.3: one list (2, 1, 3) and two loops: up with right, forward, left; down with left, forward, right.' }, { k: 7, ask: 'The rover starts with 1 charge. Where does it get the others?', note: 'Puzzle 27.7: it drives over charges inside the loop. The list is 2, 3, 2; the loop is repeat item times (forward), blast, forward. Then forward to the flag.' }],
+  plan: {
+    code: 'Students solve puzzles 27.1 to 27.10: crystal rows, wall groups, up and down, landing crystals, stairs with walls, square steps down, charges on the way, a repeated list, crystal steps down and a final mission (turning the other way from the Hard set).',
+  },
+},
+28: {
+  together: [{ k: 1, ask: 'Each pocket is a different depth. What goes in the list, and what goes in the loop?', note: 'Puzzle 28.1: the list is the depths (2, 1, 3). The loop: forward 2, turn right, repeat item times (forward), collect, turn around, repeat item times (forward), turn right. Then forward to the flag.' }, { k: 10, ask: 'Crystals, cracked walls and corners. What is the plan?', note: 'Puzzle 28.10: the list is the length of each part (3, 3, 4, 2, 4, 2). The loop: repeat item times (forward, if crystal here collect), then if cracked wall ahead blast, else turn left.' }],
+  plan: {
+    code: 'Students solve puzzles 28.1 to 28.10: pockets, checks on every square, a function with item, crack or rock, a corner function, crystal check stairs, a wall function, wall or crystal, a landing function and the final mission (turning the other way from the Hard set).',
+  },
+},
 };

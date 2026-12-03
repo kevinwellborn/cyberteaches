@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 27 Slides · List practice · Medium level</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-medium" style="--lv:#D9A013;--lv-ink:#2A2000;--lv-soft:#FBF0CC">
+<div class="lvlrib"><b>Medium level</b> · made for the Medium puzzles · <a href="../../../#medium">all Medium resources</a></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">CyberTeaches Academy · Lesson 27 · Medium level</span>
+  <h1 style="margin:18px 0 22px">List <em>practice</em></h1>
+  <p style="font-size:32px;max-width:900px">Count anything with item, use one list twice, and repeat a list.</p>
+  <div class="foot"><span>cyberteaches.com/academy</span><span>Press → to start</span></div>
+  <div class="note">Practice with lists: item counting crystals and walls, one list in two loops, and a list loop inside a repeat. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:34px"><li>Let item count <b>crystals</b> or <b>cracked walls</b>, not only squares</li><li>Use <b>one list in two loops</b></li><li>Put a <b>list loop inside a repeat</b></li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket at the end.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Warm-up · 3 minutes</span>
+  <h2>Up and down</h2>
+  <div class="row"><div class="grow"><p>Our list: <b>2, 1, 3</b>.</p><p class="big">For each item: take that many steps forward. Now use the same list again: take that many steps back.</p><p class="muted">Did we need to write the list twice?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">No. Make the list <b>once</b> and use it in <b>two loops</b>: forward, then back.</p></div></div>
+  <div class="note">Have students stand. Call out the items for the first loop, then for the second loop.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Quick review</span>
+  <h2>Lesson 26 in one picture</h2>
+  <div class="row"><div class="grow"><p><span class="blk list">add <span class="num">2</span> to list</span><span class="blk list">add <span class="num">1</span> to list</span><span class="blk list">add <span class="num">3</span> to list</span><div class="rep list" style="display:inline-block"><div class="head">for each item in list</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div></p><p class="reveal">The list holds the numbers. The loop runs once for each item.</p></div></div>
+  <div class="note">Ask: what is item on lap 3? (3)</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>item can count <em>anything</em></h2>
+  <div class="row"><div class="board" data-map="########|#S%.%%G#|########" data-dir="1" style="--cell:52px"></div><div class="grow"><p>Here item is the number of cracked walls in a group. The rover has 3 charges.</p><div class="prog reveal"><span class="blk list">add <span class="num">1</span> to list</span><span class="blk list">add <span class="num">2</span> to list</span><div class="rep list" style="display:inline-block"><div class="head">for each item in list</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk act">blast wall ahead</span><span class="blk move">move forward</span></div></div><span class="blk move">move forward</span></div></div></div></div></div>
+  <div class="note">Easy puzzle 27.2. Repeat item times (blast, forward), then one more move over the sand.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>One list, <em>two loops</em></h2>
+  <div class="row"><div class="board" data-map="#########|####...##|###..#.G#|#S..#####|#########" data-dir="1" style="--cell:50px"></div><div class="grow"><p>The steps down are the same as the steps up: 2, 1.</p><div class="prog reveal" style="font-size:20px"><span class="blk list">add <span class="num">2</span> to list</span><span class="blk list">add <span class="num">1</span> to list</span><div class="rep list" style="display:inline-block"><div class="head">for each item in list</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div><div class="rep list" style="display:inline-block"><div class="head">for each item in list</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn right</span><span class="blk move">move forward</span><span class="blk move">turn left</span></div></div></div></div></div>
+  <div class="note">Easy puzzle 27.3. The list is made once. Both loops read it from first to last.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>A list loop in a <em>repeat</em></h2>
+  <div class="row"><div class="board" data-map="#########|######.G#|####...##|###..####|#S..#####|#########" data-dir="1" style="--cell:46px"></div><div class="grow"><p>The steps are 2, 1, then 2, 1 again.</p><div class="prog reveal"><span class="blk list">add <span class="num">2</span> to list</span><span class="blk list">add <span class="num">1</span> to list</span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">2</span> times</div><div class="inner"><div class="rep list" style="display:inline-block"><div class="head">for each item in list</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div></div></div></div></div></div>
+  <div class="note">Easy puzzle 27.8. The repeat runs the whole list loop twice.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Let's try together · Puzzle 27.3</span>
+  <h2>Up and down</h2>
+  <div class="row">
+      <div class="board" data-map="###############|#####...#######|####..#....####|#G...#####..###|###########..S#|###############" data-dir="3" data-cell="48px"></div>
+      <div class="grow"><p>The steps down are the same lengths as the steps up. How many lists do you need?</p>
+        <div class="prog reveal" style="font-size:21px"><span class="blk list">add <span class="num">2</span> to list</span><span class="blk list">add <span class="num">1</span> to list</span><span class="blk list">add <span class="num">3</span> to list</span><div class="rep list"><div class="head">for each item in list</div><div class="inner"><div class="rep "><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn right</span><span class="blk move">move forward</span><span class="blk move">turn left</span></div></div><div class="rep list"><div class="head">for each item in list</div><div class="inner"><div class="rep "><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">15 blocks</span></p></div></div>
+  <div class="note">Puzzle 27.3: one list (2, 1, 3) and two loops: up with right, forward, left; down with left, forward, right. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Think, pair, share · Puzzle 27.7</span>
+  <h2>Charge up</h2>
+  <div class="row">
+      <div class="board" data-map="##############|#G%.b%...%.bS#|##############" data-dir="3" data-cell="48px"></div>
+      <div class="grow"><p>The rover starts with 1 charge. Where does it get the others?</p>
+        <div class="prog reveal" style="font-size:21px"><span class="blk list">add <span class="num">2</span> to list</span><span class="blk list">add <span class="num">3</span> to list</span><span class="blk list">add <span class="num">2</span> to list</span><div class="rep list"><div class="head">for each item in list</div><div class="inner"><div class="rep "><div class="head">repeat <span class="num">item</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk act">blast wall ahead</span><span class="blk move">move forward</span></div></div><span class="blk move">move forward</span></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">9 blocks</span></p></div></div>
+  <div class="note">Puzzle 27.7: it drives over charges inside the loop. The list is 2, 3, 2; the loop is repeat item times (forward), blast, forward. Then forward to the flag. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">When it doesn't work</span>
+  <h2>Debugging tips</h2>
+  <ul style="font-size:30px"><li><b>Write the list from the map.</b> One number for each part, in order.</li><li><b>item changes every lap.</b> Lap 1 uses the first number, lap 2 the second, and so on.</li><li><b>Use repeat item times</b> inside the loop, not repeat 3 times, so every lap can be different.</li><li><b>Order matters.</b> If the rover stops too early or too late, check the order of your list.</li></ul>
+  <div class="note">Ask students what item counts in each puzzle before they build.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Classwork · 12 minutes</span>
+  <h2>Unplugged practice</h2>
+  <div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right<br>C = collect crystal<br>B = blast wall ahead</p>
+    <p class="code" style="font-size:26px;margin:0 0 6px">add 3</p><p class="code" style="font-size:26px;margin:0 0 6px">for each [ … ]</p><p class="code" style="font-size:26px;margin:0 0 6px">repeat item [ F ]</p><p class="code" style="font-size:26px;margin:0 0 6px">repeat 2 [ for each [ … ] ]</p></div>
+    <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. What does the loop do?<br>D. Design your own</p></div></div>
+  <div class="note">Hand out the Lesson 27 classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.</div>
+</section>
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">Your turn</span>
+  <h1 style="margin:18px 0 22px">Now <em>code</em> it!</h1>
+  <p style="font-size:34px">Go to <b>cyberteaches.com/academy</b>, sign in, and solve puzzles <b>27.1 to 27.10</b>.</p>
+  <p style="font-size:28px;opacity:.85">Say what item counts in this puzzle: squares, crystals or walls?</p>
+  <div class="note">Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <p>The list is [3, 1]. The program is: repeat 2 [ for each [ repeat item [ F ] C ] ]. How many times does the rover collect? How many squares does it move?</p>
+    <p class="reveal" style="margin-top:20px"><b>4 collects</b> and <b>8 squares</b> (3 + 1 + 3 + 1).</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal the answer with → after students have written theirs.</div>
+</section>
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

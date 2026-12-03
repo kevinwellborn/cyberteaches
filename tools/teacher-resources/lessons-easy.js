@@ -288,4 +288,22 @@ module.exports = {
     code: 'Students solve puzzles 25.1 to 25.10: a growing spiral, growing stairs, crystals farther apart, shrinking stairs, walls farther apart, spiral corners, growing steps, crystals closer together, a wall spiral and a final mission (small maps).',
   },
 },
+26: {
+  together: [{ k: 4, ask: 'Every step is as tall as it is long. Where does item go?', note: 'Puzzle 26.4: item goes in two places: repeat item times (forward), turn left, repeat item times (forward), turn right. The list is 2, 1.' }, { k: 5, ask: 'Each part ends at a cracked wall, except the last. What is in the list?', note: 'Puzzle 26.5: the list is 1, 2, 1. The loop: repeat item times (forward), blast, forward. The rover has 2 charges.' }],
+  plan: {
+    code: 'Students solve puzzles 26.1 to 26.10: list stairs, a crystal list, a list spiral, big list steps, a wall list, crystal groups, stairs down, corner crystals, middle crystals and a final mission (small maps).',
+  },
+},
+27: {
+  together: [{ k: 3, ask: 'The steps down are the same lengths as the steps up. How many lists do you need?', note: 'Puzzle 27.3: one list (2, 1) and two loops: up with left, forward, right; down with right, forward, left.' }, { k: 7, ask: 'The rover starts with no charges. Where does it get them?', note: 'Puzzle 27.7: it drives over charges inside the loop. The list is 2, 2; the loop is repeat item times (forward), blast, forward. Then forward to the flag.' }],
+  plan: {
+    code: 'Students solve puzzles 27.1 to 27.10: crystal rows, wall groups, up and down, landing crystals, stairs with walls, square steps down, charges on the way, a repeated list, crystal steps down and a final mission (small maps).',
+  },
+},
+28: {
+  together: [{ k: 1, ask: 'Each pocket is a different depth. What goes in the list, and what goes in the loop?', note: 'Puzzle 28.1: the list is the depths (2, 1). The loop: forward 2, turn left, repeat item times (forward), collect, turn around, repeat item times (forward), turn left. Then forward to the flag.' }, { k: 10, ask: 'Crystals, a cracked wall and a corner. What is the plan?', note: 'Puzzle 28.10: the list is 2, 2, 2. The loop: repeat item times (forward, if crystal here collect), then if cracked wall ahead blast, else turn right. The rover has 1 charge.' }],
+  plan: {
+    code: 'Students solve puzzles 28.1 to 28.10: pockets, checks on every square, a function with item, crack or rock, a corner function, crystal check stairs, a wall function, wall or crystal, a landing function and the final mission (small maps).',
+  },
+},
 };

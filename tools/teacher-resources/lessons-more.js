@@ -56,6 +56,23 @@ LEG.inputs = [['function (n) [ repeat n [ F ] R ]', 'define my function (n)'], [
 LEG.inputs2 = [...LEG.inputs, ['repeat 3 [ call 2 ]', 'a call inside a repeat']];
 LEG.inputs3 = [['call steps', 'call my function with steps'], ['set 1', 'set steps to 1'], ['change +1', 'change steps by +1'], ['repeat n [ F ]', 'repeat n times']];
 
+// ----- Unit 6 (Lessons 26-28): lists -----
+const AD = n => ({ type: 'listadd', n }), FE = body => ({ type: 'foreach', body }), RI = body => ({ type: 'repeatitem', body });
+const adb = b('list', 'add <span class="num">3</span> to list'), feb = b('list', 'for each item in list');
+Object.assign(VX, {
+  list: ['list', 'many numbers kept in order', 'lista'],
+  item: ['item', 'the number in the list that the loop is on now', 'elemento'],
+  element: ['add to list', 'put a number at the end of the list', 'agregar a la lista'],
+});
+STD.lists = ['2-AP-11', '2-AP-12', '2-AP-13', '2-AP-17'];
+TIPS.lists = ['<b>Write the list from the map.</b> One number for each part, in order.', '<b>item changes every lap.</b> Lap 1 uses the first number, lap 2 the second, and so on.', '<b>Use repeat item times</b> inside the loop, not repeat 3 times, so every lap can be different.', '<b>Order matters.</b> If the rover stops too early or too late, check the order of your list.'];
+TIPS.lists3 = ['<b>List first.</b> Write the numbers from the map before you build the loop.', '<b>Check inside.</b> A check inside repeat item times runs on every square; after it, once per part.', '<b>A blast does not move.</b> After a blast, the hole is the first square of the next part.', '<b>call my function with item</b> gives the function the number the loop is on.'];
+DESIGN.lists = 'Draw stairs, gaps or a spiral where each part is a different size. Write the list and the loop, then swap with a partner and check.';
+DESIGN.lists3 = 'Draw a final mission with parts of different lengths, some crystals and one cracked wall. Write the list and the loop with a check, then swap with a partner.';
+LEG.lists = [['add 3', 'add 3 to list'], ['for each [ … ]', 'for each item in list'], ['repeat item [ F ]', 'repeat item times']];
+LEG.lists2 = [...LEG.lists, ['repeat 2 [ for each [ … ] ]', 'a list loop inside a repeat']];
+LEG.lists3 = [...LEG.lists, ['if crystal [ C ]', 'check inside the loop'], ['call item', 'call my function with item']];
+
 module.exports = [
 
 // ===== Lesson 20: Destroy walls =====
@@ -396,6 +413,177 @@ module.exports = [
     support: 'write the numbers for every call on the map first, then find the start and the change; start with puzzles 25.2 and 25.3.', extension: '3 stars on 25.9 and 25.10; design a pattern with a change of +2 or −2.',
     connections: ['<b>Everyday life:</b> training plans grow a little each week: run 1 lap, then 2, then 3.', '<b>Careers:</b> artists who code draw spirals and patterns by calling one drawing function with a growing size.'],
     next: 'lists: keep many numbers in one list and let "for each item in list" call the function with each one.',
+  },
+},
+
+// ===== Lesson 26: Lists =====
+{
+  n: 26, unitName: 'Lists', notation: 'CB', legend: LEG.lists,
+  titleHtml: '<em>Lists</em>', tagline: 'Keep many numbers in one list. One loop uses them all.',
+  goals: ['Explain what a <b>list</b> is: many numbers kept in order', 'Use <b>add … to list</b> to build a list', 'Use <b>for each item in list</b> and <b>repeat item times</b> so every lap can be a different length'],
+  warmup: { time: '3 minutes', title: 'The shopping list', body: `<div class="row"><div class="grow"><p>Your list says: <b>2 apples, 1 bread, 3 bananas</b>.</p><p class="big">For each thing on the list: walk to the shelf and pick up that many.</p><p class="muted">How many times do you walk to a shelf? How many things do you pick up each time?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">One walk for <b>each item</b> on the list (3 walks). Each time you pick up the <b>number on the list</b>: 2, then 1, then 3.</p></div></div>`, note: 'Write the list on the board as 2, 1, 3. Act it out with three volunteers.' },
+  review: { title: 'Lesson 23: calls with numbers', body: `<div class="row"><div class="grow"><p>${blocksOf([DN([RN([F]), L, F, R]), CN(2), CN(1), CN(3)])}</p><p class="reveal">The numbers 2, 1, 3 are spread over three calls. Today we keep them together in a <b>list</b> and let one loop use them.</p></div></div>`, note: 'Ask: where are the numbers in this program? (in the calls)' },
+  concepts: [
+    { kicker: 'Big idea', title: 'Make a <em>list</em>', body: `<div class="row">${bd(['#########', '####...G#', '###..####', '#S..#####', '#########'], 1, 52)}<div class="grow"><p>${adb} puts a number at the end of the list. The list for these stairs is <b>[2, 1, 3]</b>.</p><div class="prog reveal">${blocksOf([AD(2), AD(1), AD(3), FE([RI([F]), L, F, R])])}</div></div></div>`, note: 'Easy puzzle 26.1. The adds run first and build the list. Then the loop climbs the stairs.' },
+    { kicker: 'Big idea', title: 'One lap for <em>each item</em>', body: `<div class="row"><div class="grow"><p>${feb} runs its blocks once for every number in the list, first to last. The number it is on is called <b>item</b>.</p><table style="border-collapse:collapse;font-size:24px;margin-top:10px"><tr><th style="padding:4px 14px">lap</th><th style="padding:4px 14px">item</th><th style="padding:4px 14px">repeat item times</th></tr>${[[1, 2], [2, 1], [3, 3]].map(([a, i]) => `<tr><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">${a}</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">${i}</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">moves ${i}</td></tr>`).join('')}</table></div></div>`, note: 'Read the table aloud with the class while the demo runs. Watch the item box change.' },
+    { kicker: 'Big idea', title: 'Gaps in a <em>list</em>', body: `<div class="row">${bd(['#########', '#S.**..*#', '#########'], 1, 52)}<div class="grow"><p>The crystals are 2, 1 and 3 squares apart. The list holds the gaps.</p><div class="prog reveal">${blocksOf([AD(2), AD(1), AD(3), FE([RI([F]), C])])}</div><p class="reveal" style="margin-top:14px">${cnt(9)} → ${cntA(7)}</p></div></div>`, note: 'Easy puzzle 26.2. Without a list: F F C F C F F F C = 9 blocks.' },
+  ],
+  together: [{ k: 4, ask: 'Every step is as tall as it is long. Where does item go?', note: 'Puzzle 26.4: item goes in two places: repeat item times (forward), turn left, repeat item times (forward), turn right. The list is 2, 3, 1.' }, { k: 5, ask: 'Each part ends at a cracked wall, except the last. What is in the list?', note: 'Puzzle 26.5: the list is 1, 2, 3, 1, 2. The loop: repeat item times (forward), blast, forward. The last part reaches the flag before the blast.' }],
+  tips: TIPS.lists, codeTip: 'Write the numbers from the map first. That is your list.',
+  exit: { q: 'Crystals are 3, 1 and 2 squares apart (no flag). Write the program with a list. How many blocks?', a: `${code('add 3 add 1 add 2 for each [ repeat item [ F ] C ]')} · 7 blocks` },
+  notes: { title: 'Students meet lists: add … to list builds a list of numbers, for each item in list runs once per number, and repeat item times uses the number. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Ask students to say the list out loud before they build it: "two, one, three".', code: CODE_NOTE },
+  trace: [
+    { map: ['#########', '#S..*.*.#', '#########'], dir: 1, prog: [AD(3), AD(2), FE([RI([F]), C])], q: 'What is in the list? How many crystals does the rover collect?', answer: 'The list is [3, 2]. It collects 2 crystals.', why: 'Lap 1: item is 3, move 3, collect. Lap 2: item is 2, move 2, collect.', expect: { won: true, collected: 2 } },
+    { map: ['#########', '#S..*.*.#', '#########'], dir: 1, prog: [AD(2), AD(3), FE([RI([F]), C])], q: 'The numbers are added in the other order. What happens? Why?', answer: 'It stops after 2 moves.', why: 'The first item is 2, and there is no crystal 2 squares away. The order of a list matters.', expectFail: true },
+  ],
+  traceInstr: "Draw the rover's path with a pencil. Write the list, then the item for each lap.",
+  writeInstr: 'Write the adds first, like <span class="code">add 2 add 1</span>. Then <span class="code">for each [ repeat item [ … ] … ]</span>.',
+  write: [{ k: 1, q: 'Climb stairs where every step is a different length. Use a list.' }, { k: 3, q: 'Drive the growing spiral. Put the side lengths in a list.' }],
+  partC: { title: 'Find the list', pts: 'Write the list for each map.', instr: 'Read each description. Write the list and the loop.', colA: 'The map', colB: 'List + loop',
+    rows: [
+      { a: 'Crystals 1, 4 and 2 squares apart', key: `${code('add 1 add 4 add 2 for each [ repeat item [ F ] C ]')}` },
+      { a: 'Spiral sides of 3, 3, 5, 5', key: `${code('add 3 add 3 add 5 add 5 for each [ repeat item [ F ] R ]')}` },
+      { a: 'Stairs up with steps of 2, 2 and 4', key: `${code('add 2 add 2 add 4 for each [ repeat item [ F ] L F R ]')}` },
+      { a: 'A list is [5, 1]. How many laps does for each run? What is item on lap 2?', key: '<b>2 laps</b>. On lap 2, item is <b>1</b>.' },
+    ] },
+  design: DESIGN.lists,
+  reflect: { q: 'Why does the order of the numbers in a list matter?', look: 'the list used first to last', key: 'for each item in list goes from the first number to the last, so the numbers must be in the order the rover needs them.' },
+  vocab: [VX.list, VX.item, VX.element, V.loop, V.pattern],
+  ell: { eld: [ELD.SI, ELD.MA, ELD.SC],
+    frames: [['The list has ____ numbers in it.', 'three'], ['On each lap, item is the ____ number in the list.', 'next'], ['First I add the numbers, then the loop runs once for each ____.', 'item']],
+    choices: [
+      { text: 'The list is [4, 2]. What is item on the first lap?', opts: ['2', '4', '6'], a: 1 },
+      { text: 'Which block runs once for every number in the list?', opts: [adb, feb, fwd], a: 1 },
+    ] },
+  plan: {
+    overview: 'The first lesson of Unit 6. Students learn <b>lists</b>: <i>add … to list</i> keeps numbers in order, <i>for each item in list</i> runs once for every number, and <i>repeat item times</i> uses the number the loop is on. One loop can now drive stairs, gaps and spirals of every size.',
+    objectives: ['Explain that a list keeps many numbers in order.', 'Build a list with add … to list.', 'Use for each item in list with repeat item times.', 'Explain why the order of the list matters.'],
+    standards: STD.lists, before: ['Write a shopping list (2 apples, 1 bread, 3 bananas) on the board.'],
+    warmup: '"The shopping list": for each thing on the list, walk to the shelf and pick up that many.',
+    direct: 'Compare the Lesson 23 calls with a list. Introduce add … to list, for each item in list and repeat item times on Easy puzzle 26.1, read the lap table, and count the blocks on Easy puzzle 26.2 (9 → 7).',
+    guided: 'Solve puzzle 26.4 (big list steps) together, then pairs plan puzzle 26.5 (wall list) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part A question 2 shows a list in the wrong order. Part D is for early finishers.',
+    code: 'Students solve puzzles 26.1 to 26.10: list stairs, a crystal list, a list spiral, big list steps, a wall list, crystal groups, stairs down, corner crystals, middle crystals and a final mission.',
+    closure: 'Exit ticket: add 3 add 1 add 2 for each [ repeat item [ F ] C ], 7 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can say what item is on each lap.',
+    misconceptions: ['Adding the numbers in the wrong order.', 'Using repeat 3 times instead of repeat item times inside the loop.', 'Thinking for each runs a fixed number of times instead of once per number.', 'Putting the add blocks inside the loop.'],
+    support: 'have students write the list on the map first (one number per part); start with puzzles 26.1 and 26.2.', extension: '3 stars on 26.9 and 26.10; design a map whose list has at least 5 numbers.',
+    connections: ['<b>Everyday life:</b> shopping lists, playlists and class lists keep many things in order.', '<b>Careers:</b> apps keep lists of messages, scores and orders, and loop over them to show each one.'],
+    next: 'more list practice: item counting crystals and walls, one list in two loops, and a list loop inside a repeat.',
+  },
+},
+
+// ===== Lesson 27: List practice =====
+{
+  n: 27, unitName: 'Lists', notation: 'CB', legend: LEG.lists2,
+  titleHtml: 'List <em>practice</em>', tagline: 'Count anything with item, use one list twice, and repeat a list.',
+  goals: ['Let item count <b>crystals</b> or <b>cracked walls</b>, not only squares', 'Use <b>one list in two loops</b>', 'Put a <b>list loop inside a repeat</b>'],
+  warmup: { time: '3 minutes', title: 'Up and down', body: `<div class="row"><div class="grow"><p>Our list: <b>2, 1, 3</b>.</p><p class="big">For each item: take that many steps forward. Now use the same list again: take that many steps back.</p><p class="muted">Did we need to write the list twice?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">No. Make the list <b>once</b> and use it in <b>two loops</b>: forward, then back.</p></div></div>`, note: 'Have students stand. Call out the items for the first loop, then for the second loop.' },
+  review: { title: 'Lesson 26 in one picture', body: `<div class="row"><div class="grow"><p>${blocksOf([AD(2), AD(1), AD(3), FE([RI([F]), L, F, R])])}</p><p class="reveal">The list holds the numbers. The loop runs once for each item.</p></div></div>`, note: 'Ask: what is item on lap 3? (3)' },
+  concepts: [
+    { kicker: 'Big idea', title: 'item can count <em>anything</em>', body: `<div class="row">${bd(['########', '#S%.%%G#', '########'], 1, 52)}<div class="grow"><p>Here item is the number of cracked walls in a group. The rover has 3 charges.</p><div class="prog reveal">${blocksOf([AD(1), AD(2), FE([RI([Bl, F]), F])])}</div></div></div>`, note: 'Easy puzzle 27.2. Repeat item times (blast, forward), then one more move over the sand.' },
+    { kicker: 'Big idea', title: 'One list, <em>two loops</em>', body: `<div class="row">${bd(['#########', '####...##', '###..#.G#', '#S..#####', '#########'], 1, 50)}<div class="grow"><p>The steps down are the same as the steps up: 2, 1.</p><div class="prog reveal" style="font-size:20px">${blocksOf([AD(2), AD(1), FE([RI([F]), L, F, R]), FE([RI([F]), R, F, L])])}</div></div></div>`, note: 'Easy puzzle 27.3. The list is made once. Both loops read it from first to last.' },
+    { kicker: 'Big idea', title: 'A list loop in a <em>repeat</em>', body: `<div class="row">${bd(['#########', '######.G#', '####...##', '###..####', '#S..#####', '#########'], 1, 46)}<div class="grow"><p>The steps are 2, 1, then 2, 1 again.</p><div class="prog reveal">${blocksOf([AD(2), AD(1), Rp(2, [FE([RI([F]), L, F, R])])])}</div></div></div>`, note: 'Easy puzzle 27.8. The repeat runs the whole list loop twice.' },
+  ],
+  together: [{ k: 3, ask: 'The steps down are the same lengths as the steps up. How many lists do you need?', note: 'Puzzle 27.3: one list (2, 1, 3) and two loops: up with left, forward, right; down with right, forward, left.' }, { k: 7, ask: 'The rover starts with 1 charge. Where does it get the others?', note: 'Puzzle 27.7: it drives over charges inside the loop. The list is 2, 3, 2; the loop is repeat item times (forward), blast, forward. Then forward to the flag.' }],
+  tips: TIPS.lists, codeTip: 'Say what item counts in this puzzle: squares, crystals or walls?',
+  exit: { q: 'The list is [3, 1]. The program is: repeat 2 [ for each [ repeat item [ F ] C ] ]. How many times does the rover collect? How many squares does it move?', a: '<b>4 collects</b> and <b>8 squares</b> (3 + 1 + 3 + 1).' },
+  notes: { title: 'Practice with lists: item counting crystals and walls, one list in two loops, and a list loop inside a repeat. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Ask students what item counts in each puzzle before they build.', code: CODE_NOTE },
+  trace: [
+    { map: ['#######', '###S**#', '#####*#', '#*****#', '#######'], dir: 1, prog: [AD(2), AD(2), AD(4), FE([RI([F, C]), R])], q: 'How many crystals does the rover collect? What does item count here?', answer: '8 crystals. item is the number of crystals on each side.', why: 'Every square has a crystal: 2 + 2 + 4 = 8.', expect: { won: true, collected: 8 } },
+    { map: ['#########', '#S.*.*.*#', '#########'], dir: 1, prog: [AD(2), Rp(3, [FE([RI([F]), C])])], q: 'The list has only one number. How many times does the rover collect?', answer: '3 times.', why: 'The repeat runs the list loop 3 times, and the list has one item (2): move 2, collect, three times.', expect: { won: true, collected: 3 } },
+  ],
+  traceInstr: "Draw the rover's path with a pencil. Write the list, then the item for each lap.",
+  writeInstr: 'Write the list first. One list can be used by two loops: <span class="code">for each [ … ] for each [ … ]</span>.',
+  write: [{ k: 1, q: 'Every square of the spiral has a crystal. item is how many crystals on each side.' }, { k: 6, q: 'Steps down that are as tall as they are long. Use item twice.' }],
+  partC: { title: 'What does the loop do?', pts: 'Read the code', instr: 'Read the list and the loop. Write what the rover does.', colA: 'The program', colB: 'What does the rover do?',
+    rows: [
+      { a: code('add 2 add 3 for each [ repeat item [ F C ] ]'), key: 'It moves and collects 2 times, then 3 times: 5 crystals in a row.' },
+      { a: code('add 1 add 2 for each [ repeat item [ B F ] F ]'), key: 'It blasts 1 wall and steps over the sand, then blasts 2 walls in a row and steps over the sand (3 charges).' },
+      { a: code('add 2 for each [ repeat item [ F ] R repeat item [ F ] ]'), key: 'It moves 2, turns right and moves 2 again.' },
+      { a: code('add 1 add 1 repeat 2 [ for each [ F C ] ]'), key: 'The loop runs 4 laps in all: move and collect 4 times.' },
+    ] },
+  design: DESIGN.lists,
+  reflect: { q: 'Why make a list once and use it in two loops?', look: 'one list read by two loops', key: 'the numbers are the same, so writing them once saves blocks, and if a number changes I only fix it in one place.' },
+  vocab: [VX.list, VX.item, V.reuse, V.pattern, V.decompose],
+  ell: { eld: [ELD.SI, ELD.MA, ELD.SCA],
+    frames: [['In this puzzle, item is the number of ____.', 'walls'], ['I use the same list in ____ loops.', 'two'], ['The list loop is inside a repeat, so it runs ____ times.', 'two']],
+    choices: [
+      { text: 'add 2 add 3, then for each [ repeat item [ F C ] ]. How many crystals?', opts: ['2', '5', '6'], a: 1 },
+      { text: 'Which program goes through the list two times?', opts: ['for each [ repeat item [ F ] ]', 'repeat 2 [ for each [ repeat item [ F ] ] ]', 'add 2'], a: 1 },
+    ] },
+  plan: {
+    overview: 'Practice with lists. Students let item count crystals and cracked walls as well as squares, use repeat item times twice, use one list in two loops (up and down the same stairs), and put a list loop inside a repeat.',
+    objectives: ['Use item to count squares, crystals or cracked walls.', 'Use one list in two different loops.', 'Put a list loop inside a repeat.', 'Write the list for a map.'],
+    standards: STD.lists, before: ['Clear space for students to step forward and back in the warm-up.'],
+    warmup: '"Up and down": one list (2, 1, 3) used for steps forward, then for steps back.',
+    direct: 'Model item counting walls (Easy puzzle 27.2), one list in two loops (Easy puzzle 27.3) and a list loop inside a repeat (Easy puzzle 27.8).',
+    guided: 'Solve puzzle 27.3 (up and down) together, then pairs plan puzzle 27.7 (charge up) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part C asks students to read lists and loops and say what the rover does.',
+    code: 'Students solve puzzles 27.1 to 27.10: crystal rows, wall groups, up and down, landing crystals, stairs with walls, square steps down, charges on the way, a repeated list, crystal steps down and a final mission.',
+    closure: 'Exit ticket: 4 collects and 8 squares.',
+    success: 'the student solves at least 7 of 10 puzzles and can say what item counts in a puzzle.',
+    misconceptions: ['Making the list twice when two loops can share it.', 'Putting the extra move for a gap inside repeat item times.', 'Thinking the list is empty after the first loop (it is not).', 'Forgetting that every blast needs a charge.'],
+    support: 'label each part of the map with its number before building; start with puzzles 27.1 and 27.2.', extension: '3 stars on 27.3 and 27.10; design a map that uses one list in two loops.',
+    connections: ['<b>Everyday life:</b> the same playlist can be played in the car and at home.', '<b>Careers:</b> a game keeps one list of levels and uses it for the menu, the map and the save file.'],
+    next: 'mix lists with if / else checks and with functions: call my function with item.',
+  },
+},
+
+// ===== Lesson 28: List challenges =====
+{
+  n: 28, unitName: 'Lists', notation: 'CB', legend: LEG.lists3,
+  titleHtml: 'List <em>challenges</em>', tagline: 'Lists with checks and functions: the last lesson of Rover Coding.',
+  goals: ['Put an <b>if … else</b> inside a list loop', 'Use <b>call my function with item</b>', 'Plan big programs: list first, then the loop'],
+  warmup: { time: '3 minutes', title: 'Check every stop', body: `<div class="row"><div class="grow"><p>Our bus route list: <b>3 stops, 1 stop, 2 stops</b> between turns.</p><p class="big">At every stop, check: is someone waiting? If yes, open the door.</p><p class="muted">Which part is the list, and which part is the check?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">The list tells <b>how far</b> to drive. The <b>if</b> check happens at every stop. Lists and checks work together.</p></div></div>`, note: 'Draw the route with stops. Mark some stops with a stick figure waiting.' },
+  review: { title: 'Everything you know', body: `<div class="row"><div class="grow"><p>${blocksOf([AD(2), AD(1), FE([RI([F]), L, F, R])])} ${blocksOf([IE('crystal', [C])])}</p><p class="reveal">Today: put checks <b>inside</b> the list loop, and call a function with item.</p></div></div>`, note: 'Ask: where would a check for crystals go: inside or outside repeat item times?' },
+  concepts: [
+    { kicker: 'Big idea', title: 'Check <em>every</em> square', body: `<div class="row">${bd(['#######', '###S..#', '#####*#', '#G*.*.#', '#######'], 1, 52)}<div class="grow"><p>Some squares have a crystal. Check after every move.</p><div class="prog reveal" style="font-size:20px">${blocksOf([AD(2), AD(2), AD(4), FE([RI([F, IE('crystal', [C])]), R])])}</div></div></div>`, note: 'Easy puzzle 28.2. The check goes inside repeat item times, so it runs on every square.' },
+    { kicker: 'Big idea', title: 'Crack or <em>rock</em>?', body: `<div class="row">${bd(['########', '#S..%..#', '######.#', '###G%..#', '########'], 1, 52)}<div class="grow"><p>At the end of each part: a cracked wall (blast it) or rock (turn right). The rover has 2 charges.</p><div class="prog reveal" style="font-size:20px">${blocksOf([AD(2), AD(3), AD(2), AD(1), AD(2), FE([RI([F]), IE('cracked', [Bl], [R])])])}</div></div></div>`, note: 'Easy puzzle 28.4. After a blast the rover has not moved yet, so the next item counts the hole too.' },
+    { kicker: 'Big idea', title: 'Call with <em>item</em>', body: `<div class="row">${bd(['#######', '###S.*#', '#####.#', '#*...*#', '#######'], 1, 52)}<div class="grow"><p>No repeat item times this time. The function gets the item as its input.</p><div class="prog reveal">${blocksOf([DN([RN([F]), C, R]), AD(2), AD(2), AD(4), FE([CN('item')])])}</div></div></div>`, note: 'Easy puzzle 28.5. call my function with item: on each lap, n is the item.' },
+  ],
+  together: [{ k: 1, ask: 'Each pocket is a different depth. What goes in the list, and what goes in the loop?', note: 'Puzzle 28.1: the list is the depths (2, 1, 3). The loop: forward 2, turn left, repeat item times (forward), collect, turn around, repeat item times (forward), turn left. Then forward to the flag.' }, { k: 10, ask: 'Crystals, cracked walls and corners. What is the plan?', note: 'Puzzle 28.10: the list is the length of each part (3, 3, 4, 2, 4, 2). The loop: repeat item times (forward, if crystal here collect), then if cracked wall ahead blast, else turn right.' }],
+  tips: TIPS.lists3, codeTip: 'List first, loop second, checks inside.',
+  exit: { q: 'A function climbs one step of n squares. The steps are 2, 3 and 1 long. Write the main program with a list and call my function with item.', a: `${code('add 2 add 3 add 1 for each [ call item ]')} · 5 blocks` },
+  notes: { title: 'The last lesson of Rover Coding: lists with if / else checks inside the loop and functions called with item. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Celebrate: students have now used every block in the course.', code: CODE_NOTE },
+  trace: [
+    { map: ['#######', '###S..#', '#####*#', '#G*.*.#', '#######'], dir: 1, prog: [AD(2), AD(2), AD(4), FE([RI([F, IE('crystal', [C])]), R])], q: 'How many crystals does the rover collect? Does it reach the flag?', answer: 'It collects 3 crystals and reaches the flag.', why: 'The check runs after every move, so it collects only where there is a crystal.', expect: { won: true, collected: 3 } },
+    { map: ['#######', '###S..#', '#####*#', '#G*.*.#', '#######'], dir: 1, prog: [AD(2), AD(2), AD(4), FE([RI([F]), IE('crystal', [C]), R])], q: 'The check is outside repeat item times. What happens?', answer: 'It misses crystals and does not finish the job.', why: 'The check runs only once per lap, at the corner, so crystals in the middle of a side are left behind.', expect: { won: false } },
+  ],
+  traceInstr: "Draw the rover's path with a pencil. Write the item for each lap, and circle every square where a check says yes.",
+  writeInstr: 'Write the list first. Then the loop, with checks inside it: <span class="code">for each [ repeat item [ F if crystal [ C ] ] … ]</span>.',
+  write: [{ k: 3, q: 'Climb the stairs with a function: call my function with item.' }, { k: 6, q: 'Stairs with crystals on some squares. Check every square.' }],
+  partC: { title: 'Plan the program', pts: 'Plan it', instr: 'For each map, write the list and say what goes inside the loop.', colA: 'The map', colB: 'List · inside the loop',
+    rows: [
+      { a: 'Spiral sides of 2, 2, 4, 4 with crystals on some squares', key: 'list <b>2, 2, 4, 4</b> · repeat item times (forward, if crystal here collect), then turn right' },
+      { a: 'Parts of 3, 2, 4 squares; each ends at a cracked wall or rock', key: 'list <b>3, 2, 4</b> (count the hole after a blast too) · repeat item times (forward), then if cracked wall ahead blast, else turn right' },
+      { a: 'Pockets 1, 3 and 2 deep, 2 squares apart', key: 'list <b>1, 3, 2</b> · forward 2, left, repeat item times (forward), collect, turn around, repeat item times (forward), left' },
+      { a: 'A function climbs one step of n squares; steps of 4, 2, 1', key: 'list <b>4, 2, 1</b> · call my function with item' },
+    ] },
+  design: DESIGN.lists3,
+  reflect: { q: 'You have learned every block in Rover Coding. Which block or idea helps you most, and why?', look: 'a block named and a reason', key: 'any block with a clear reason, for example: lists, because one loop can do a different job on every lap.' },
+  vocab: [VX.list, VX.item, V.ifelse, V.func, V.algorithm],
+  ell: { eld: [ELD.SCC, ELD.SC, ELD.SCA],
+    frames: [['The list tells the rover how ____ to drive.', 'far'], ['If there is a crystal here, then the rover ____.', 'collects'], ['The function gets the ____ as its input.', 'item']],
+    choices: [
+      { text: 'Where does "if crystal here" go to check every square?', opts: ['Inside repeat item times', 'Before the list', 'After the loop'], a: 0 },
+      { text: 'The list is [3, 1]. What does call my function with item give the function on lap 2?', opts: ['n = 3', 'n = 1', 'n = 4'], a: 1 },
+    ] },
+  plan: {
+    overview: 'The last lesson of Unit 6 and of Rover Coding. Students mix lists with everything they know: an <i>if … else</i> inside the list loop checks every square or decides between a cracked wall and rock, and <i>call my function with item</i> gives a function the number the loop is on.',
+    objectives: ['Put an if … else inside a list loop.', 'Decide where a check goes: inside or outside repeat item times.', 'Call a function with item.', 'Plan a big program: the list first, then the loop, then the checks.'],
+    standards: STD.lists, before: ['Draw a bus route with stops on the board for the warm-up.'],
+    warmup: '"Check every stop": the list says how far, the check happens at every stop.',
+    direct: 'Model a check inside the list loop (Easy puzzle 28.2), crack or rock (Easy puzzle 28.4) and call my function with item (Easy puzzle 28.5).',
+    guided: 'Solve puzzle 28.1 (pockets) together, then pairs plan puzzle 28.10 (final mission) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part A question 2 shows a check in the wrong place.',
+    code: 'Students solve puzzles 28.1 to 28.10: pockets, checks on every square, a function with item, crack or rock, a corner function, crystal check stairs, a wall function, wall or crystal, a landing function and the final mission.',
+    closure: 'Exit ticket: add 2 add 3 add 1 for each [ call item ], 5 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can explain where a check goes in a list loop.',
+    misconceptions: ['Putting the check outside repeat item times, so it runs once per lap.', 'Forgetting that a blast does not move the rover, so the next part counts the hole too.', 'Calling the function with a number instead of item.', 'Building the loop before writing the list.'],
+    support: 'write the list on the map first and test the loop with one item; start with puzzles 28.2 and 28.3.', extension: '3 stars on 28.1 and 28.10; design a final mission for a partner that uses a list and a check.',
+    connections: ['<b>Everyday life:</b> a delivery driver has a list of stops and checks at each one if someone is home.', '<b>Careers:</b> programs loop over lists of data and check each item, like finding every unread message.'],
+    next: 'Rover Coding is complete. Try Python Quest to write the same ideas as real code.',
   },
 },
 ];
