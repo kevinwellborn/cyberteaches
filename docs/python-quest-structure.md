@@ -174,4 +174,5 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 | L15 Until (n 36): `while not`, Flooding temple floodgates, Shelly the sea turtle, forge (pickaxe, sword, Temple Blade), Gate Keeper return as a duel (`keeperMoves`, `blade: true`, `sword: 5`); new `flood` theme, game.js v16, video + Learn, Quiz Battle py36, lesson plan + classwork | Live (this PR) |
 | L16 Store a number (n 37): variables on the Sky Bridges (new `sky` theme): clue stones `?` + `hero.read()` (`signs`), broken bridges + `hero.build(n)` (planks, `b` plank piles, `planks`), vault doors `$` + `hero.unlock(code)` (`code`/`codes`, `codeHint`), `need: 'var'` check; `mine` theme ready for L18; video + Learn, Quiz Battle py37, lesson plan + classwork | Live (this PR) |
 | L17 Change it (n 38): counters with += and -=, running totals; plank piles to collect and count, crystals in the Crystal Mine (`mine` theme), steps back; video + Learn, Quiz Battle py38, lesson plan + classwork | Live (this PR) |
-| L18 Crafter, L21 return | To do |
+| L18 Crafter (n 39): variables in range( ), compare with > and <, logs `l` crafted into 2 planks (`planks += 2`), two counters; last level opens the great vault for the Vault Key (`vaultKey: true`, Unit 6 treasure); video + Learn, Quiz Battle py39, lesson plan + classwork | Live (this PR) |
+| L21 return, Unit 5 + 6 reviews | To do |

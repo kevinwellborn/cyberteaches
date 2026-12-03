@@ -47,6 +47,7 @@
         // b = a plank to pick up with hero.take() (hero.build(n) lays n planks over a gap), $ = vault door (hero.unlock(code), level.codes or level.code).
         if(c === '?') w.signs[k] = (level.signs || [])[si++] != null ? level.signs[si - 1] : 3;
         if(c === 'b'){ w.items[k] = 'plank'; if(w.planks == null) w.planks = 0 }
+        if(c === 'l'){ w.items[k] = 'log'; if(w.planks == null) w.planks = 0 }   // a log: crafted into 2 planks when you take it
         if(c === '$') w.vaults[k] = {code: (level.codes || [])[vi++] != null ? level.codes[vi - 1] : level.code};
         if(c === 'A') w.forge = {x, y, heat: 0, heatNeed: level.heat != null ? level.heat : 3, hits: 0, need: level.forge || 4, makes: level.makes || 'blade', done: false};
         if(c === 'c') w.captive = {x, y, who: (level.rescue && level.rescue.who) || 'monkey'};
@@ -158,6 +159,7 @@
         const h = w.hero, k = key(h.x, h.y), it = w.items[k];
         if(it === 'chest'){ delete w.items[k]; w.chests--; w.opened.push(k); ev('take', line, {item: it, reward: level.chest || null}) }
         else if(it === 'plank'){ delete w.items[k]; w.planks++; ev('take', line, {item: it}) }
+        else if(it === 'log'){ delete w.items[k]; w.planks += 2; ev('take', line, {item: it, crafted: 2}) }
         else if(it === 'gem' || it === 'key'){
           delete w.items[k]; if(it === 'gem') w.gems++; else w.keys++;
           ev('take', line, {item: it});
@@ -245,7 +247,7 @@
         if(n === undefined) end('error', 'Line ' + line + ': put the number of planks inside ( ), like hero.build(3).', line);
         if(n < 1) end('error', 'Line ' + line + ': build at least 1 plank, like hero.build(1).', line);
         const h = w.hero, gy = h.y + 1;
-        if(w.planks != null && n > w.planks){ ev('shrug', line, {say: 'Not enough planks'}); end('fail', 'Line ' + line + ': you have only ' + w.planks + ' plank' + (w.planks === 1 ? '' : 's') + ', not ' + n + '. ' + (Object.values(w.items).includes('plank') ? 'Pick up every plank 🪵 with hero.take() and count them.' : 'Some planks are used up already: take them away with -=.'), line) }
+        if(w.planks != null && n > w.planks){ ev('shrug', line, {say: 'Not enough planks'}); end('fail', 'Line ' + line + ': you have only ' + w.planks + ' plank' + (w.planks === 1 ? '' : 's') + ', not ' + n + '. ' + (Object.values(w.items).some(v => v === 'plank' || v === 'log') ? 'Pick up every plank 🪵 with hero.take() and count them.' : 'Some planks are used up already: take them away with -=.'), line) }
         if(S(h.x + h.dir, gy)){ ev('shrug', line, {say: 'No gap here'}); end('fail', 'Line ' + line + ': there is no gap right in front of you. Walk to the edge first, then build.', line) }
         const cells = [];
         for(let i = 1; i <= n; i++){
@@ -397,7 +399,7 @@
     }
     // A misspelled sensor word ('Pit', 'gaurd') is never equal, so the if silently does nothing. Point it out.
     if(result.result === 'fail' || result.result === 'lose'){
-      const WORDS = ['pit', 'drop', 'wall', 'cracked', 'spikes', 'guard', 'guardian', 'gate', 'door', 'floor', 'edge', 'gem', 'key', 'potion', 'sword', 'shield', 'pickaxe', 'rope', 'chest', 'none', 'wheel', 'forge', 'blade', 'sign', 'vault', 'plank'];
+      const WORDS = ['pit', 'drop', 'wall', 'cracked', 'spikes', 'guard', 'guardian', 'gate', 'door', 'floor', 'edge', 'gem', 'key', 'potion', 'sword', 'shield', 'pickaxe', 'rope', 'chest', 'none', 'wheel', 'forge', 'blade', 'sign', 'vault', 'plank', 'log'];
       const bad = [...source.matchAll(/(?:==|!=)\s*(['"])([^'"\n]*)\1|(['"])([^'"\n]*)\3\s*(?:==|!=)/g)].map(m => m[2] != null ? m[2] : m[4]).find(q => q && !WORDS.includes(q) && /^[A-Za-z ]+$/.test(q));
       if(bad){ const c = PyRun.closest && PyRun.closest(bad.toLowerCase().trim(), WORDS); result.msg += ' Check the word \'' + bad + '\': hero.ahead() and hero.here() never say that.' + (c ? ' Did you mean \'' + c + '\'?' : ' They say words like \'pit\', \'wall\', \'guard\' or \'gem\'.') }
     }
@@ -644,6 +646,12 @@
       for(let i = 0; i < 3; i++){ g.beginPath(); g.ellipse(cx, by - 12 - i * 3, 13 - i * 2, 7 - i, 0, 0, Math.PI * 2); g.stroke() }
       g.strokeStyle = '#8C6A3C'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(cx, by - 12, 13, 7, 0, 0, Math.PI * 2); g.stroke();
       g.strokeStyle = '#C79A5B'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx + 11, by - 9); g.quadraticCurveTo(cx + 18, by - 2, cx + 14, by + 3); g.stroke();
+    } else if(kind === 'log'){
+      // a log: each one is crafted into 2 planks
+      g.fillStyle = C.woodLo; g.beginPath(); g.ellipse(cx + 13, by - 9, 5, 8, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = C.wood; g.fillRect(cx - 14, by - 17, 27, 16);
+      g.fillStyle = '#E8C99A'; g.beginPath(); g.ellipse(cx - 14, by - 9, 5, 8, 0, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = C.woodLo; g.lineWidth = 1; g.beginPath(); g.arc(cx - 14, by - 9, 3, 0, Math.PI * 2); g.stroke();
     } else if(kind === 'plank'){
       // a small stack of wooden planks
       for(let i = 0; i < 3; i++){ g.fillStyle = i % 2 ? C.woodLo : C.wood; g.fillRect(cx - 16 + i * 2, by - 6 - i * 6, 30, 5); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(cx - 12 + i * 2, by - 5 - i * 6, 2, 3); g.fillRect(cx + 8 + i * 2, by - 5 - i * 6, 2, 3) }
@@ -1041,6 +1049,7 @@
       this.effects(e, prev);
       if(e.a === 'win' && this.level && this.level.material){ const m = (root.PQ_MATERIALS || []).find(x => x.id === this.level.material); if(m) this.say = {text: m.icon + ' ' + m.name + ' found!', until: performance.now() + 2600 / this.speed, x: prev.hero.x, y: prev.hero.y, big: true} }
       if(e.a === 'hammer' && e.made){ const nm = {blade: '⚔️ The Temple Blade is ready!', pickaxe: '⛏️ A new pickaxe!', sword: '🗡️ A new sword!'}; this.say = {text: nm[e.made] || 'Ready!', until: performance.now() + 2200 / this.speed, x: prev.hero.x, y: prev.hero.y, big: e.made === 'blade'} }
+      if(e.a === 'take' && e.crafted) this.say = {text: '🪵 +' + e.crafted + ' planks', until: performance.now() + 1100 / this.speed, x: prev.hero.x, y: prev.hero.y};
       if(e.a === 'read') this.say = {text: '❓ It says ' + e.n, until: performance.now() + 1300 / this.speed, x: prev.hero.x, y: prev.hero.y};
       if(e.a === 'wheel' && e.shut) this.say = {text: '💧 Floodgate shut!', until: performance.now() + 1400 / this.speed, x: prev.hero.x, y: prev.hero.y};
       if(e.a === 'take' && e.reward){ const gi = (root.PQ_GEAR || []).find(x => x.id === e.reward); this.say = {text: '🎁 ' + (gi ? gi.name : 'Treasure') + '!', until: performance.now() + 1800 / this.speed, x: prev.hero.x, y: prev.hero.y} }
