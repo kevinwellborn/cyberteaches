@@ -54,6 +54,20 @@ service cloud.firestore {
         allow delete: if signedIn() && (request.auth.uid == uid || teacherOf(code));
       }
 
+      // Python Quest leaderboard: a short name, points, levels solved and today's starting points. Same readers and writers as board.
+      match /pyBoard/{uid} {
+        allow read: if signedIn() && (teacherOf(code)
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('classCode', '') == code);
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/classes/$(code))
+          && request.resource.data.keys().hasOnly(['name', 'points', 'solved', 'updatedAt', 'day', 'dayBase'])
+          && request.resource.data.day is string && request.resource.data.day.size() <= 10
+          && request.resource.data.dayBase is int && request.resource.data.dayBase >= 0 && request.resource.data.dayBase <= request.resource.data.points
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.points is int && request.resource.data.points >= 0 && request.resource.data.points <= 500000
+          && request.resource.data.solved is int && request.resource.data.solved >= 0 && request.resource.data.solved <= 2000;
+        allow delete: if signedIn() && (request.auth.uid == uid || teacherOf(code));
+      }
       // Leaderboard: a short name, total stars, puzzles solved and today's starting total. Students in the class (and its teacher) can read it;
       // each student writes only their own row.
       match /board/{uid} {

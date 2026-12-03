@@ -185,14 +185,37 @@
 
   // Python Quest progress: its own field (py), so the rover course's stars and leaderboard are unchanged.
   // Written only when a level gets more stars (at most a few writes per level), never while typing.
-  Cloud.savePy = async ({stars, code}) => {
+  Cloud.savePy = async ({stars, code, points, pointsBefore}) => {
     if(!Cloud.user) return;
     const uid = Cloud.user.uid, base = who();
     await db.collection('users').doc(uid).set({...base, py: {stars, code}}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
     if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, py: {stars}}, {merge: true});
+    const before = ((Cloud.profile || {}).py || {}).stars;
     Cloud.profile = {...Cloud.profile, py: {stars, code}};
+    if(cc && points != null) await Cloud.savePyBoard(cc, stars, points, before, pointsBefore).catch(e => console.error('Could not update the Python leaderboard', e));
   };
+  // Python Quest class leaderboard (classes/{code}/pyBoard/{uid}): short name, points, levels solved, and today's starting
+  // points (dayBase), like the rover board. Written together with the stars, so it adds one write per better score.
+  let pyDay = null;
+  Cloud.savePyBoard = async (code, stars, points, before, pointsBefore) => {
+    const uid = Cloud.user.uid, ref = db.collection('classes').doc(code).collection('pyBoard').doc(uid), key = code + '/' + uid;
+    if(!pyDay || pyDay.key !== key){
+      pyDay = {key};
+      try { const s = await ref.get(); if(s.exists){ pyDay.day = s.data().day; pyDay.dayBase = s.data().dayBase } } catch(e){ console.error(e) }
+    }
+    const day = Cloud.today();
+    if(pyDay.day !== day || !(pyDay.dayBase >= 0)){ pyDay.day = day; pyDay.dayBase = Math.min(points, pointsBefore != null ? pointsBefore : points) }
+    const dayBase = Math.min(points, pyDay.dayBase);
+    return ref.set({name: shortName(who().name), points, solved: Object.values(stars || {}).filter(v => v > 0).length, day, dayBase,
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+  };
+  Cloud.ensurePyBoard = async (code, stars, points) => {
+    const s = await db.collection('classes').doc(code).collection('pyBoard').doc(Cloud.user.uid).get();
+    if(!s.exists) return Cloud.savePyBoard(code, stars, points, null, points);
+  };
+  Cloud.watchPyBoard = (code, cb) => db.collection('classes').doc(code).collection('pyBoard')
+    .onSnapshot(s => cb(s.docs.map(d => ({uid: d.id, ...d.data()}))), e => { console.error(e); cb(null, e) });
 
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
@@ -310,6 +333,7 @@
     });
     await db.collection('classes').doc(code).collection('students').doc(login.uid).delete();
     await db.collection('classes').doc(code).collection('board').doc(login.uid).delete().catch(() => {});
+    await db.collection('classes').doc(code).collection('pyBoard').doc(login.uid).delete().catch(() => {});
     await db.collection('classes').doc(code).collection('logins').doc(login.uid).delete();
   };
 

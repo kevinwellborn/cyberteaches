@@ -115,6 +115,14 @@ window.PQ_MATERIALS = [
   {id: 'fire', name: 'Fire crystal', icon: '🔥', unit: 3, soon: true, why: 'to heat the forge'},
   {id: 'wood', name: 'Hard wood', icon: '🪵', unit: 4, level: '24-10', why: 'for the handle'},
 ];
+// Points: 100 per star on every level, plus 250 for each Temple Blade material found. They drive the rank and the class leaderboard.
+window.PQ_POINTS = stars => { stars = stars || {}; let p = 0; Object.values(stars).forEach(v => { if(v > 0) p += 100 * Math.min(3, v) });
+  window.PQ_MATERIALS.forEach(m => { if(!m.soon && stars[m.level]) p += 250 }); return p };
+// Explorer ranks by points (own titles, not the rover course's army ranks).
+window.PQ_RANKS = [[0, 'Rookie Explorer', '🧭'], [1000, 'Trail Finder', '🥾'], [3000, 'Temple Scout', '🔦'], [6000, 'Relic Hunter', '💎'],
+  [10000, 'Jungle Ranger', '🌿'], [16000, 'Temple Guardian', '🛡️'], [24000, 'Blade Master', '⚔️'], [35000, 'Legend of the Temple', '👑']];
+window.PQ_RANK = points => { let i = 0; window.PQ_RANKS.forEach((r, k) => { if(points >= r[0]) i = k }); const r = window.PQ_RANKS[i], n = window.PQ_RANKS[i + 1];
+  return {i, min: r[0], title: r[1], icon: r[2], next: n ? {at: n[0], title: n[1]} : null} };
 // Story stops (not scored): the Gate Keeper scene at the end of Unit 1. Opened from the Quest Map and after Lesson 2.
 window.PQ_STORY = {
   gate: {id: 'gate', story: true, lesson: 0, k: 1, num: '🏰', name: 'The Gate Keeper', par: 2, after: 21, sword: 3,
