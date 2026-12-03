@@ -616,7 +616,7 @@
     const lw = g.measureText('GATE KEEPER').width + 10; g.fillRect(px - lw / 2, by - 104, lw, 15);
     g.fillStyle = '#FFD3A0'; g.fillText('GATE KEEPER', px, by - 93); g.textAlign = 'left';
   }
-  // A friend waiting in a bamboo cage. who: monkey | parrot | brother | kids | cub | turtle
+  // A friend waiting in a bamboo cage. who: monkey | parrot | brother | kids | cub | turtle | dragon
   function drawCaptive(g, cp, freed, t){
     const px = cp.x * T + T / 2, by = cp.y * T + T, hop = freed ? Math.abs(Math.sin(t / 160)) * 6 : 0;
     g.save(); g.translate(px, by - hop);
@@ -630,6 +630,19 @@
       g.fillStyle = face; g.beginPath(); g.ellipse(0, -22, 5, 4, 0, 0, Math.PI * 2); g.fill();
       if(who === 'cub'){ g.fillStyle = '#5A3A10'; [[-6, -12], [5, -8], [0, -14], [-3, -6]].forEach(([a, b]) => { g.beginPath(); g.arc(a, b, 1.6, 0, Math.PI * 2); g.fill() }) }
       g.fillStyle = '#1C1410'; g.fillRect(-3, -26, 2, 2); g.fillRect(2, -26, 2, 2);
+    } else if(who === 'dragon'){
+      // Ember, the baby dragon (Lesson 12): red-orange body, little wings that flap when freed, a curly tail.
+      const body = '#E2553A', belly = '#FFC48A', wing = '#F08A4B', flap = freed ? Math.sin(t / 90) * 0.5 : 0;
+      g.strokeStyle = body; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(7, -7); g.quadraticCurveTo(18, -6, 16, -15); g.stroke();
+      g.fillStyle = '#FFB020'; g.beginPath(); g.moveTo(16, -15); g.lineTo(20, -19); g.lineTo(14, -18); g.fill();
+      g.fillStyle = wing; [-1, 1].forEach(sd => { g.save(); g.translate(sd * 4, -16); g.rotate(sd * (0.5 + flap)); g.beginPath(); g.moveTo(0, 0); g.lineTo(sd * 13, -9); g.lineTo(sd * 10, 1); g.lineTo(sd * 6, -2); g.closePath(); g.fill(); g.restore() });
+      g.fillStyle = body; g.beginPath(); g.ellipse(0, -10, 8, 9, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = belly; g.beginPath(); g.ellipse(-1, -8, 4.5, 6, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = body; g.beginPath(); g.ellipse(-3, -24, 8, 7, 0, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.ellipse(-10, -22, 5, 3.5, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#FFE08A'; g.beginPath(); g.moveTo(-6, -30); g.lineTo(-8, -36); g.lineTo(-3, -31); g.moveTo(0, -30); g.lineTo(1, -36); g.lineTo(3, -30); g.fill();
+      g.fillStyle = '#1C1410'; g.beginPath(); g.arc(-5, -25, 1.6, 0, Math.PI * 2); g.fill(); g.fillRect(-13, -23, 1.5, 1.5);
+      if(freed && Math.sin(t / 300) > 0.6){ g.fillStyle = 'rgba(255,170,40,.8)'; g.beginPath(); g.moveTo(-15, -22); g.lineTo(-24, -26); g.lineTo(-22, -20); g.lineTo(-25, -17); g.closePath(); g.fill() }
     } else if(who === 'turtle'){
       const sh = '#2F855A', shHi = '#68D391', skin = '#A3D9A5';
       g.fillStyle = skin; g.beginPath(); g.ellipse(-13, -7, 5, 3, -0.4, 0, Math.PI * 2); g.ellipse(12, -5, 5, 3, 0.4, 0, Math.PI * 2); g.fill();
