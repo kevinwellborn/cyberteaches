@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 24 Slides · Input practice · Easy level</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-easy" style="--lv:#2E9363;--lv-ink:#FFFFFF;--lv-soft:#DDF2E6">
+<div class="lvlrib"><b>Easy level</b> · made for the Easy puzzles · <a href="../../../#easy">all Easy resources</a></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">CyberTeaches Academy · Lesson 24 · Easy level</span>
+  <h1 style="margin:18px 0 22px">Input <em>practice</em></h1>
+  <p style="font-size:32px;max-width:900px">Use n twice, count crystals and walls with n, and call inside a repeat.</p>
+  <div class="foot"><span>cyberteaches.com/academy</span><span>Press → to start</span></div>
+  <div class="note">Practice with functions that have inputs: n used twice, n counting crystals and walls, and calls inside repeat loops. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:34px"><li>Use <b>n twice</b> in one function</li><li>Let n count <b>crystals</b> or <b>cracked walls</b>, not only squares</li><li>Put a <b>call inside a repeat</b> when the same number comes again</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket at the end.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Warm-up · 3 minutes</span>
+  <h2>Order up</h2>
+  <div class="row"><div class="grow"><p>The recipe: <b>bread, n slices of cheese, bread</b>.</p><p class="big">Make a sandwich with 1 slice. Now 3 slices. Now 1, 1, 1 for three friends.</p><p class="muted">How can you say "1, 1, 1" faster?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">"Repeat 3 times: make a sandwich with 1." A <b>call</b> can go inside a <b>repeat</b> when the same number comes again.</p></div></div>
+  <div class="note">Draw the sandwich on the board with n slices. The recipe is the function, the number of slices is the input.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Quick review</span>
+  <h2>Lesson 23 in one picture</h2>
+  <div class="row"><div class="grow"><p><div class="rep func" style="display:inline-block"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div><span class="blk func">call my function with <span class="num">2</span></span><span class="blk func">call my function with <span class="num">1</span></span><span class="blk func">call my function with <span class="num">3</span></span></p><p class="reveal">The shape goes in the function. The number that changes goes in the call.</p></div></div>
+  <div class="note">Ask: what is n during the second call? (1)</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Use <em>n</em> twice</h2>
+  <div class="row"><div class="board" data-map="#####|#S*.#|###.#|###*#|###.#|###G#|#####" data-dir="1" style="--cell:46px"></div><div class="grow"><p>Each side has a crystal right in the middle: move n, collect, move n again, turn.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk act">collect crystal</span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn right</span></div></div><span class="blk func">call my function with <span class="num">1</span></span><span class="blk func">call my function with <span class="num">2</span></span></div></div></div>
+  <div class="note">Easy puzzle 24.5. Both repeats use the same n, so the crystal is always in the middle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>A call <em>inside</em> a repeat</h2>
+  <div class="row"><div class="board" data-map="###########|#S.*.*..*G#|###########" data-dir="1" style="--cell:46px"></div><div class="grow"><p>The first two crystals are both 2 apart. The last one is 3 away.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk act">collect crystal</span></div></div><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">2</span> times</div><div class="inner"><span class="blk func">call my function with <span class="num">2</span></span></div></div><span class="blk func">call my function with <span class="num">3</span></span><span class="blk move">move forward</span></div></div></div>
+  <div class="note">Easy puzzle 24.6. When the same number comes again and again, a repeat around the call saves blocks.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>n can count <em>anything</em></h2>
+  <div class="row"><div class="board" data-map="########|#S%.%%G#|########" data-dir="1" style="--cell:52px"></div><div class="grow"><p>Here n is the number of cracked walls in a group. The rover has 3 charges.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk act">blast wall ahead</span><span class="blk move">move forward</span></div></div><span class="blk move">move forward</span></div></div><span class="blk func">call my function with <span class="num">1</span></span><span class="blk func">call my function with <span class="num">2</span></span></div><p class="reveal" style="margin-top:14px">n can be squares, crystals, walls or laps.</p></div></div>
+  <div class="note">Easy puzzle 24.2. Repeat n times (blast, forward), then one more move over the sand.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Let's try together · Puzzle 24.4</span>
+  <h2>Blast the stairs</h2>
+  <div class="row">
+      <div class="board" data-map="#######|####%G#|###%.##|#S..###|#######" data-dir="1" data-cell="80px"></div>
+      <div class="grow"><p>A cracked wall blocks the way up at every step. What goes in the function?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep "><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn left</span><span class="blk act">blast wall ahead</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div><span class="blk func">call my function with <span class="num">2</span></span><span class="blk func">call my function with <span class="num">1</span></span><span class="blk func">call my function with <span class="num">1</span></span></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">10 blocks</span></p></div></div>
+  <div class="note">Puzzle 24.4: repeat n times (forward), turn left, blast, forward, turn right. Call it with 2, 1 and 1. The rover has 2 charges. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Think, pair, share · Puzzle 24.9</span>
+  <h2>Charge up</h2>
+  <div class="row">
+      <div class="board" data-map="##########|#Sb.%.b%G#|##########" data-dir="1" data-cell="56px"></div>
+      <div class="grow"><p>The rover starts with no charges. Where does it get them?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep "><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk act">blast wall ahead</span><span class="blk move">move forward</span></div></div><span class="blk func">call my function with <span class="num">2</span></span><span class="blk func">call my function with <span class="num">2</span></span><span class="blk move">move forward</span></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">8 blocks</span></p></div></div>
+  <div class="note">Puzzle 24.9: it drives over the charges inside the repeat. The function is repeat n times (forward), blast, forward. Call it with 2 and 2, then forward. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">When it doesn't work</span>
+  <h2>Debugging tips</h2>
+  <ul style="font-size:30px"><li><b>Find the number that changes.</b> The shape stays the same; the number that changes is the input.</li><li><b>n is the input.</b> Inside the function, repeat n times uses whatever number the call gave.</li><li><b>Test one call.</b> Call the function once with a small number and watch where the rover stops and which way it faces.</li><li><b>Count the blocks.</b> The define block, the blocks inside it and every call all count.</li></ul>
+  <div class="note">Ask students what n counts in each puzzle before they build.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Classwork · 12 minutes</span>
+  <h2>Unplugged practice</h2>
+  <div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right<br>C = collect crystal<br>B = blast wall ahead</p>
+    <p class="code" style="font-size:26px;margin:0 0 6px">function (n) [ repeat n [ F ] R ]</p><p class="code" style="font-size:26px;margin:0 0 6px">repeat n [ F ]</p><p class="code" style="font-size:26px;margin:0 0 6px">call 3</p><p class="code" style="font-size:26px;margin:0 0 6px">repeat 3 [ call 2 ]</p></div>
+    <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. What does the call do?<br>D. Design your own</p></div></div>
+  <div class="note">Hand out the Lesson 24 classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.</div>
+</section>
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">Your turn</span>
+  <h1 style="margin:18px 0 22px">Now <em>code</em> it!</h1>
+  <p style="font-size:34px">Go to <b>cyberteaches.com/academy</b>, sign in, and solve puzzles <b>24.1 to 24.10</b>.</p>
+  <p style="font-size:28px;opacity:.85">Say what n counts in this puzzle: squares, crystals or walls?</p>
+  <div class="note">Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <p>Crystals are 2, 2, 2 and then 4 squares apart. Write it with a function, a repeat and a call. How many blocks?</p>
+    <p class="reveal" style="margin-top:20px"><span class="code">function (n) [ repeat n [ F ] C ] repeat 3 [ call 2 ] call 4</span> · 7 blocks</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal the answer with → after students have written theirs.</div>
+</section>
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

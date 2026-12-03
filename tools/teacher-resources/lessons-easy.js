@@ -270,4 +270,22 @@ module.exports = {
     code: 'Students solve puzzles 22.1 to 22.10: drive to the wall, a crystal hunt, a wall run, spiral crystals, corner crystals, a crack spiral, a zigzag, while and if, ledges and a final mission (small maps).',
   },
 },
+23: {
+  together: [{ k: 4, ask: 'Every step is as tall as it is long. Where does n go?', note: 'Puzzle 23.4: n goes in two places: repeat n times (forward), turn left, repeat n times (forward), turn right. Call it with 2, then 1, then one move to the flag.' }, { k: 6, ask: 'The cracked walls are 1 and 2 squares away. What goes in the function?', note: 'Puzzle 23.6: repeat n times (forward), blast, forward. Call it with 1, then 2, then forward to the flag. The rover has 2 charges.' }],
+  plan: {
+    code: 'Students solve puzzles 23.1 to 23.10: stairs of every size, a crystal line, a spiral, big steps, crystal groups, a wall breaker, stairs down, crystal stairs, corner crystals and a final mission (small maps).',
+  },
+},
+24: {
+  together: [{ k: 4, ask: 'A cracked wall blocks the way up at every step. What goes in the function?', note: 'Puzzle 24.4: repeat n times (forward), turn left, blast, forward, turn right. Call it with 2, 1 and 1. The rover has 2 charges.' }, { k: 9, ask: 'The rover starts with no charges. Where does it get them?', note: 'Puzzle 24.9: it drives over the charges inside the repeat. The function is repeat n times (forward), blast, forward. Call it with 2 and 2, then forward.' }],
+  plan: {
+    code: 'Students solve puzzles 24.1 to 24.10: a crystal spiral, wall groups, crystal landings, stairs with walls, middle crystals, a call inside a repeat, crystal steps down, square steps down, charges on the way and a final mission (small maps).',
+  },
+},
+25: {
+  together: [{ k: 1, ask: 'The spiral sides are 2, 2, 4, 4. What is the start, and what is the change?', note: 'Puzzle 25.1: set steps to 2. Repeat 2 times: call with steps, call with steps, change steps by +2. The function is repeat n times (forward), turn right.' }, { k: 10, ask: 'Growing stairs with a crystal and a cracked wall on each step. What goes in the function, and what goes in the loop?', note: 'Puzzle 25.10: function: repeat n times (forward), collect, turn left, blast, forward, turn right. Main: set steps to 1, repeat 3 times (call with steps, change steps by +1). The rover has 2 charges.' }],
+  plan: {
+    code: 'Students solve puzzles 25.1 to 25.10: a growing spiral, growing stairs, crystals farther apart, shrinking stairs, walls farther apart, spiral corners, growing steps, crystals closer together, a wall spiral and a final mission (small maps).',
+  },
+},
 };
