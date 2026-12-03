@@ -23,7 +23,7 @@
   --accent:#0F7B78; --accent-ink:#FFFFFF; --accent-soft:#D6EEEA;
   --sand:#E8D9B8; --sand-2:#E1D0AA; --rock:#8C7F69; --rock-2:#6F6453;
   --rover:#F2A93B; --wheel:#2E3A3D; --eye:#1C292C; --gem:#2BB3C9; --gem-hi:#8FE3EF; --flag:#D9443C;
-  --b-move:#2F6FDE; --b-act:#C2417A; --b-loop:#D97E16; --b-logic:#2E9363; --b-var:#7A4BD6; --b-func:#0B8A9C;
+  --b-move:#2F6FDE; --b-act:#C2417A; --b-loop:#D97E16; --b-logic:#2E9363; --b-var:#7A4BD6; --b-func:#0B8A9C; --b-list:#A0522D;
   --good:#2E9363; --bad:#C8402F; --coin:#E9B21B; --coin-edge:#9A6F06; --crack:#A99A80; --enemy:#B54A3A; --enemy-2:#8E3326;
   --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
@@ -34,7 +34,7 @@
   --accent:#3FC1B8; --accent-ink:#0B1A1A; --accent-soft:#1D3A38;
   --sand:#4A4232; --sand-2:#433B2C; --rock:#26221C; --rock-2:#1A1713;
   --rover:#F5B24E; --wheel:#0E1415; --eye:#0E1415; --gem:#45C9DD; --gem-hi:#A6EEF7; --flag:#EF5B50;
-  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA; --b-func:#22B2C4;
+  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA; --b-func:#22B2C4; --b-list:#C8743F;
   --good:#4CC28A; --bad:#EF6B57; --coin:#F2C14A; --coin-edge:#7A5604; --crack:#3D362B; --enemy:#D0604C; --enemy-2:#A9442F; color-scheme:dark }
 }
 :root[data-theme="dark"]{
@@ -42,7 +42,7 @@
   --accent:#3FC1B8; --accent-ink:#0B1A1A; --accent-soft:#1D3A38;
   --sand:#4A4232; --sand-2:#433B2C; --rock:#26221C; --rock-2:#1A1713;
   --rover:#F5B24E; --wheel:#0E1415; --eye:#0E1415; --gem:#45C9DD; --gem-hi:#A6EEF7; --flag:#EF5B50;
-  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA; --b-func:#22B2C4;
+  --b-move:#4B86EC; --b-act:#D85A92; --b-loop:#E39232; --b-logic:#3BA877; --b-var:#9A72EA; --b-func:#22B2C4; --b-list:#C8743F;
   --good:#4CC28A; --bad:#EF6B57; --coin:#F2C14A; --coin-edge:#7A5604; --crack:#3D362B; --enemy:#D0604C; --enemy-2:#A9442F; color-scheme:dark
 }
 *{box-sizing:border-box}
@@ -238,8 +238,10 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .block .row{display:flex;align-items:center;gap:8px;padding:8px 10px;min-height:42px}
 .block .ico{width:18px;height:18px;flex:none}
 .block select{background:rgba(255,255,255,.92);color:#1C292C;border:0;border-radius:6px;padding:2px 4px;font-weight:700}
-.b-move{background:var(--b-move)} .b-act{background:var(--b-act)} .b-loop{background:var(--b-loop)} .b-logic{background:var(--b-logic)} .b-var{background:var(--b-var)} .b-func{background:var(--b-func)}
+.b-move{background:var(--b-move)} .b-act{background:var(--b-act)} .b-loop{background:var(--b-loop)} .b-logic{background:var(--b-logic)} .b-var{background:var(--b-var)} .b-func{background:var(--b-func)} .b-list{background:var(--b-list)}
+.chip.var.fn{background:var(--b-func)} .chip.var.lst{background:var(--b-list)} .chip.var.lst b i{font-style:normal;background:rgba(255,255,255,.3);border-radius:4px;padding:0 3px}
 .chip.var{background:var(--b-var);color:#fff;border-color:transparent} .chip.var b{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:15px}
+.row.wrap{flex-wrap:wrap;row-gap:4px}
 .pal{border:0;text-align:left;width:100%;padding:0;box-shadow:0 3px 0 rgba(0,0,0,.18);transition:transform .1s}
 .pal:hover{transform:translateX(3px)}
 .pal:active{transform:translateY(2px);box-shadow:none}
@@ -381,7 +383,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=26"></script>
+<script src="course.js?v=27"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
 <script src="sound.js?v=1"></script>
@@ -406,9 +408,13 @@ const ICON = {
 ICON.iftank=ICON.ifelse; ICON.untilclear=ICON.repeat;
 ICON.set='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 10h8M11 7l3 3-3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 ICON.change='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 7v6M7 10h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
-ICON.repeatvar=ICON.repeat;
+ICON.repeatvar=ICON.repeat; ICON.repeatn=ICON.repeat; ICON.repeatitem=ICON.repeat; ICON.iflogic=ICON.ifelse;
+ICON.while='<svg class="ico" viewBox="0 0 20 20"><path d="M4 10a6 6 0 0 1 10.2-4.2L12 8h6V2l-2.3 2.3A8 8 0 0 0 2 10z" fill="currentColor"/><text x="10" y="18.5" text-anchor="middle" font-size="9" font-weight="800" fill="currentColor">?</text></svg>';
+ICON.listadd='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="3" width="11" height="3.2" rx="1" fill="currentColor"/><rect x="2" y="8.4" width="11" height="3.2" rx="1" fill="currentColor"/><path d="M15.5 12v6M12.5 15h6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="2" y="13.8" width="8" height="3.2" rx="1" fill="currentColor"/></svg>';
+ICON.foreach='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="3" width="4" height="4" rx="1" fill="currentColor"/><rect x="2" y="8" width="4" height="4" rx="1" fill="currentColor"/><rect x="2" y="13" width="4" height="4" rx="1" fill="currentColor"/><path d="M9 10h8M14 6.5l3.5 3.5-3.5 3.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 ICON.func='<svg class="ico" viewBox="0 0 20 20"><rect x="2" y="3" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.5 6.5c-1.6-.6-2.8 0-3 1.6L8.6 13c-.3 1.6-1.4 2.1-3 1.5M7 9.5h5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
-ICON.call='<svg class="ico" viewBox="0 0 20 20"><path d="M3 10h9M9 6l4 4-4 4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="5" width="4" height="10" rx="1.5" fill="currentColor"/></svg>';
+ICON.funcn=ICON.func; ICON.call='<svg class="ico" viewBox="0 0 20 20"><path d="M3 10h9M9 6l4 4-4 4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="5" width="4" height="10" rx="1.5" fill="currentColor"/></svg>';
+ICON.calln=ICON.call;
 const VAR_SVG='<svg viewBox="0 0 24 24" aria-label="variable"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-width="1.8"/><text x="12" y="16.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="#fff" font-family="Atkinson Hyperlegible,sans-serif">x</text></svg>';
 const ROVER_SVG = '<svg viewBox="0 0 40 40" aria-label="rover"><rect x="6" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="27" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="10.5" y="10" width="19" height="22" rx="5.5" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5"/><circle cx="20" cy="16" r="4.4" fill="#fff"/><circle cx="20" cy="15" r="2.2" fill="var(--eye)"/><path d="M20 2.5 25 8.5H15z" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5" stroke-linejoin="round"/></svg>';
 const GEM_SVG = '<svg viewBox="0 0 24 24" aria-label="crystal"><path d="M12 2 L20 9 L12 22 L4 9Z" fill="var(--gem)"/><path d="M12 2 L15.5 9 L12 22 L8.5 9Z" fill="var(--gem-hi)"/></svg>';
@@ -440,8 +446,33 @@ const BLOCKS = {
   change:{cls:'b-var', label:'change steps by …'},
   repeatvar:{cls:'b-loop', label:'repeat steps times', container:true},
   func:{cls:'b-func', label:'define my function', container:true},
-  call:{cls:'b-func', label:'call my function', text:'myFunction();'}
+  call:{cls:'b-func', label:'call my function', text:'myFunction();'},
+  // Unit 4 (Lessons 20-22): logic. iflogic joins two checks with and / or; while repeats as long as a check is true.
+  iflogic:{cls:'b-logic', label:'if … and / or …', container:true},
+  while:{cls:'b-loop', label:'repeat while …', container:true},
+  // Unit 5 (Lessons 23-25): a function with an input n. "repeat n times" goes inside it and uses the number from the call.
+  funcn:{cls:'b-func', label:'define my function (n)', container:true},
+  calln:{cls:'b-func', label:'call my function with …'},
+  repeatn:{cls:'b-loop', label:'repeat n times', container:true},
+  // Unit 6 (Lessons 26-28): a list of numbers. "for each item in list" runs once per number; "repeat item times" uses it.
+  listadd:{cls:'b-list', label:'add … to list'},
+  foreach:{cls:'b-list', label:'for each item in list', container:true},
+  repeatitem:{cls:'b-loop', label:'repeat item times', container:true}
 };
+// Checks for if / else, if … and / or … and repeat while. A check that starts with ! is the opposite ("no path ahead").
+const COND_LABEL={ahead:'path ahead',left:'path to the left',right:'path to the right',crystal:'crystal here',tank:'tank ahead',cracked:'cracked wall ahead'};
+const NOT_LABEL={ahead:'no path ahead',left:'no path to the left',right:'no path to the right',crystal:'no crystal here',tank:'no tank ahead',cracked:'no cracked wall ahead'};
+const COND_CODE={ahead:'isPathAhead()',left:'isPathLeft()',right:'isPathRight()',crystal:'isCrystalHere()',cracked:'isCrackedWallAhead()',tank:'isTankAhead()'};
+const condLabel=c=> c&&c[0]==='!' ? NOT_LABEL[c.slice(1)] : COND_LABEL[c];
+const condCode=c=> c&&c[0]==='!' ? '!'+COND_CODE[c.slice(1)] : COND_CODE[c];
+// The checks a puzzle offers: paths always, crystal / cracked wall / tank when the toolbox has collect / blast / fire.
+// The logic lessons (toolbox has iflogic or while) also offer the "no …" checks.
+function condOptions(lv){
+  const b=lv.blocks||[], base=['ahead','left','right',...(b.includes('collect')?['crystal']:[]),...(b.includes('blast')?['cracked']:[]),...(b.includes('fire')||/[\^>v<]/.test((lv.map||[]).join(''))?['tank']:[])];
+  return b.includes('iflogic')||b.includes('while') ? [...base, ...base.map(c=>'!'+c)] : base;
+}
+const ARG_LABEL=v=> v==='steps'||v==='item' ? v : String(v);
+function argOptions(lv){ const b=lv.blocks||[]; return [1,2,3,4,5,6,7,8,9,10,...(b.includes('set')?['steps']:[]),...(b.includes('foreach')?['item']:[])] }
 const CHANGE_BY=[1,2,3,-1,-2,-3];
 const DRIVE_KEYS = {ArrowUp:'forward', w:'forward', W:'forward', ArrowLeft:'left', a:'left', A:'left', ArrowRight:'right', d:'right', D:'right', ' ':'fire', f:'fire', F:'fire'};
 
@@ -540,7 +571,7 @@ function parseMap(level){
     if(c==='b') items[k]='charge'; if(c==='k') items[k]='key'; if(c==='$') items[k]='coin';
     const td='^>v<'.indexOf(c); if(td>=0) tanks[k]=td }));
   const coins=Object.values(items).filter(t=>t==='coin').length;
-  return {W,H,start,goal,gems,cracks,items,gate,coins,tanks,tankCount:Object.keys(tanks).length,rock:(x,y)=> x<0||y<0||x>=W||y>=H||rows[y][x]==='#'};
+  return {W,H,start,goal,gems,cracks,items,gate,coins,tanks,keepTanks:!!level.keepTanks,tankCount:level.keepTanks?0:Object.keys(tanks).length,rock:(x,y)=> x<0||y<0||x>=W||y>=H||rows[y][x]==='#'};
 }
 function buildBoard(level){
   const m=parseMap(level);
@@ -567,22 +598,28 @@ function buildBoard(level){
 
   // inventory bar, only for levels that use charges, keys or coins
   let hud=null;
-  const usesVar = level.blocks.includes('set');
-  const usesKit = level.blocks.includes('blast') || m.gate || m.coins || armed || usesVar;
+  const usesVar = level.blocks.includes('set'), usesN = level.blocks.includes('funcn'), usesList = level.blocks.includes('listadd');
+  const usesBlast = level.blocks.includes('blast') && (m.cracks.size>0 || !!level.charges || Object.values(m.items).includes('charge'));
+  const usesKit = usesBlast || m.gate || m.coins || armed || usesVar || usesN || usesList;
   if(usesKit){
     hud=h('div','hud');
     hud.innerHTML=(usesVar?`<span class="chip var" data-k="steps" title="The variable steps">${VAR_SVG}<b></b></span>`:'')
+      +(usesN?`<span class="chip var fn" data-k="n" title="The input n of my function">${VAR_SVG}<b></b></span>`:'')
+      +(usesList?`<span class="chip var lst" data-k="list" title="The list">${VAR_SVG}<b></b></span><span class="chip var lst" data-k="item" title="The item the loop is on">${VAR_SVG}<b></b></span>`:'')
       +(armed?`<span class="chip" data-k="shells">${SHELL_SVG}<span></span></span>`:'')
       +(m.tankCount?`<span class="chip" data-k="tanks">${ENEMY_SVG}<span></span></span>`:'')
-      +(level.blocks.includes('blast')?`<span class="chip" data-k="charges">${CHARGE_SVG}<span></span></span>`:'')
+      +(usesBlast?`<span class="chip" data-k="charges">${CHARGE_SVG}<span></span></span>`:'')
       +(m.gate?`<span class="chip" data-k="key">${KEY_SVG}<span></span></span>`:'')
       +(m.coins?`<span class="chip" data-k="coins">${COIN_SVG}<span></span></span>`:'');
   }
-  const world={m, board, hud, gemEls, rover, inner, place, x:0,y:0,dir:0,turns:0,vars:{steps:0},gems:new Set(), blasted:new Set(), items:new Set(), charges:0, hasKey:false, coins:0, tanks:new Map(), shells:0, over:false};
+  const world={m, board, hud, gemEls, rover, inner, place, x:0,y:0,dir:0,turns:0,vars:{steps:0,n:null,item:null}, list:[], listAt:-1,gems:new Set(), blasted:new Set(), items:new Set(), charges:0, hasKey:false, coins:0, tanks:new Map(), shells:0, over:false};
   world.updateHud=(bump)=>{
     if(!hud) return;
     const set=(k,txt,off)=>{ const c=hud.querySelector(`[data-k="${k}"]`); if(!c) return; c.lastElementChild.textContent=txt; c.classList.toggle('off',!!off); if(bump===k){ c.classList.remove('bump'); c.offsetWidth; c.classList.add('bump') } };
     set('steps', 'steps = '+world.vars.steps, false);
+    set('n', 'n = '+(world.vars.n==null?'–':world.vars.n), world.vars.n==null);
+    set('item', 'item = '+(world.vars.item==null?'–':world.vars.item), world.vars.item==null);
+    const lc=hud.querySelector('[data-k="list"]'); if(lc){ lc.lastElementChild.innerHTML='list = ['+world.list.map((v,i)=>i===world.listAt?`<i>${v}</i>`:v).join(', ')+']'; lc.classList.toggle('off',!world.list.length); if(bump==='list'){ lc.classList.remove('bump'); lc.offsetWidth; lc.classList.add('bump') } }
     set('charges', world.charges+' charge'+(world.charges===1?'':'s'), !world.charges);
     set('key', world.hasKey?'Key found':'No key', !world.hasKey);
     set('coins', world.coins+' of '+m.coins+' coins', !world.coins);
@@ -638,7 +675,7 @@ function buildBoard(level){
     setTimeout(()=>paintCell(x,y),120); setTimeout(()=>b.remove(),650);
   };
   world.reset=()=>{
-    world.x=m.start.x; world.y=m.start.y; world.dir=level.dir; world.turns=level.dir; world.gems=new Set(m.gems); world.vars={steps:0};
+    world.x=m.start.x; world.y=m.start.y; world.dir=level.dir; world.turns=level.dir; world.gems=new Set(m.gems); world.vars={steps:0,n:null,item:null}; world.list=[]; world.listAt=-1;
     world.blasted=new Set(); world.items=new Set(Object.keys(m.items)); world.charges=level.charges||0; world.hasKey=false; world.coins=0;
     world.tanks=new Map(Object.entries(m.tanks).map(([k,d])=>[k,{dir:d,alert:false}])); world.shells=level.shells!=null?level.shells:m.tankCount; world.over=false;
     Object.values(tankEls).forEach(e=>e.classList.remove('dead','spotted'));
@@ -695,7 +732,7 @@ function openBoard(){
   const draw=()=>{
     const box=$('#lbBox'); if(!box){ if(boardStop){ boardStop(); boardStop=null } return }
     document.querySelectorAll('.lbtabs .lvlbtn').forEach(b=>{ const on=b.dataset.tab===boardTab; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)) });
-    $('#lbNote').textContent = boardTab==='today' ? 'Stars earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn stars to climb the board and get promoted. General needs every lesson finished and 520 stars; Field Marshal also needs 100 Duel or Flag Race wins. 3 stars on every puzzle is the top score.';
+    $('#lbNote').textContent = boardTab==='today' ? 'Stars earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn stars to climb the board and get promoted. General needs every lesson finished and '+GENERAL_STARS+' stars; Field Marshal also needs 100 Duel or Flag Race wins. 3 stars on every puzzle is the top score.';
     if(err||!rows){ box.innerHTML=err?'<p>The leaderboard is not available right now. Try again in a moment.</p>':'<p>Loading…</p>'; return }
     const today=Cloud.today(), stars=totalStars(progress), old=rows.find(r=>r.uid===me)||{};
     // Show this student's live stars even before their latest save reaches the board.
@@ -796,7 +833,7 @@ function showHome(){
 
 // ---------- puzzle ----------
 let L, world, program, selKey, runTimer=null, running=false, uid=1, dragId=null, dragNew=null;
-const newNode=type=>{ const n={id:'b'+(uid++), type}; if(type==='repeat'){n.n=3;n.body=[]} if(type==='until'||type==='iftank'||type==='untilclear'||type==='repeatvar'||type==='func') n.body=[]; if(type==='set') n.n=1; if(type==='change') n.d=1; if(type==='ifelse'){n.cond='ahead';n.body=[];n.elseBody=[]} return n };
+const newNode=type=>{ const n={id:'b'+(uid++), type}; if(type==='repeat'){n.n=3;n.body=[]} if(type==='until'||type==='iftank'||type==='untilclear'||type==='repeatvar'||type==='func') n.body=[]; if(type==='set') n.n=1; if(type==='change') n.d=1; if(type==='ifelse'){n.cond='ahead';n.body=[];n.elseBody=[]} if(type==='iflogic'){ const o=condOptions(L||{blocks:[]}); n.cond='ahead';n.op='and';n.cond2=o.includes('!tank')?'!tank':o.includes('crystal')?'crystal':'left';n.body=[];n.elseBody=[]} if(type==='while'){n.cond='ahead';n.body=[]} if(type==='funcn'||type==='repeatn'||type==='foreach'||type==='repeatitem') n.body=[]; if(type==='calln') n.n=2; if(type==='listadd') n.n=1; return n };
 function reid(list){ list.forEach(n=>{ n.id='b'+(uid++); if(n.body) reid(n.body); if(n.elseBody) reid(n.elseBody) }); return list }
 
 // t: a Class Tournament match (tourney.js): {tourney:true, head, maxBlocks}. It starts empty, saves nothing and shows its own header.
@@ -855,7 +892,7 @@ function showPuzzle(n, t){
   const list=h('div','shelf-list');
   L.blocks.forEach(t=>{
     const B=BLOCKS[t];
-    const lbl = t==='repeat'?'repeat 3 times': t==='ifelse'?'if … else': t==='set'?'set steps to 1': t==='change'?'change steps by +1': B.label;
+    const lbl = t==='repeat'?'repeat 3 times': t==='ifelse'?'if … else': t==='set'?'set steps to 1': t==='change'?'change steps by +1': t==='calln'?'call my function with 2': t==='listadd'?'add 1 to list': t==='iflogic'?'if … and … else': t==='while'?'repeat while path ahead': B.label;
     const isNew=UNITS[L.unit-1].newBlocks.includes(t);
     const b=h('button','block pal '+B.cls, `<div class="row">${ICON[t]}<span>${lbl}</span>${isNew?'<span class="newtag">New</span>':''}</div>`);
     b.draggable=true;
@@ -891,7 +928,7 @@ function videoEmbed(url){ const id=youtubeId(url); return id?`<div class="video"
 function showIntro(unit){
   const seen=store.get('introSeen',{}); seen[unit.n]=true; store.set('introSeen',seen);
   const m=$('#modal');
-  const blocks=unit.newBlocks.map(t=>`<div class="block ${BLOCKS[t].cls}"><div class="row">${ICON[t]}<span>${t==='repeat'?'repeat 3 times':BLOCKS[t].label}</span></div></div>`).join('');
+  const blocks=unit.newBlocks.map(t=>`<div class="block ${BLOCKS[t].cls}"><div class="row">${ICON[t]}<span>${t==='repeat'?'repeat 3 times':t==='calln'?'call my function with 2':t==='listadd'?'add 1 to list':BLOCKS[t].label}</span></div></div>`).join('');
   m.innerHTML=`<div class="scrim"><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="it">
     <span class="label" style="color:${unit.color}">Lesson ${unit.n}</span>
     <h2 id="it" style="margin-top:6px">${unit.title}</h2>
@@ -908,14 +945,14 @@ function showIntro(unit){
 // Lesson intro demo: a small board plays a program on a loop, highlighting each block as it runs.
 // The define block glows while the function runs, so students see the call jump into the function and back.
 function playDemo(box, demo){
-  const dw=buildBoard({map:demo.map, dir:demo.dir, blocks:demo.blocks||[], shells:demo.shells});
+  const dw=buildBoard({map:demo.map, dir:demo.dir, blocks:demo.blocks||[], shells:demo.shells, charges:demo.charges});
   const prog=JSON.parse(JSON.stringify(demo.prog)); let key=0;
-  const COND={ahead:'path ahead',left:'path to the left',right:'path to the right',crystal:'crystal here',tank:'tank ahead',cracked:'cracked wall ahead'};
   const label=n=> n.type==='repeat' ? `repeat ${n.n} times` : n.type==='set' ? `set steps to ${n.n}` : n.type==='change' ? `change steps by ${n.d>0?'+':''}${n.d}`
-    : n.type==='ifelse' ? `if ${COND[n.cond]}` : BLOCKS[n.type].label;
+    : n.type==='ifelse' ? `if ${condLabel(n.cond)}` : n.type==='iflogic' ? `if ${condLabel(n.cond)} ${n.op} ${condLabel(n.cond2)}` : n.type==='while' ? `repeat while ${condLabel(n.cond)}`
+    : n.type==='calln' ? `call my function with ${n.n}` : n.type==='listadd' ? `add ${n.n} to list` : BLOCKS[n.type].label;
   const view=list=>list.map(n=>{ n.id='d'+(key++);
     if(n.body) return `<div class="dc ${BLOCKS[n.type].cls}" data-k="${n.id}"><div class="row"><b>${label(n)}</b></div><div class="in">${view(n.body)}</div>`
-      +(n.type==='ifelse'?`<b>else</b><div class="in">${view(n.elseBody||[])}</div>`:'')+'</div>';
+      +(n.elseBody?`<b>else</b><div class="in">${view(n.elseBody||[])}</div>`:'')+'</div>';
     return `<div class="db ${BLOCKS[n.type].cls}" data-k="${n.id}"><div class="row">${label(n)}</div></div>` }).join('');
   box.innerHTML=`<div class="dboard"></div><div class="dprog">${view(prog)}</div>`;
   if(dw.hud) box.firstChild.appendChild(dw.hud); box.firstChild.appendChild(dw.board);
@@ -933,10 +970,10 @@ function playDemo(box, demo){
     box.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
     if(r.done) return again();
     const st=r.value, el=box.querySelector(`[data-k="${st.id}"]`); if(el) el.classList.add('on');
-    if(st.act==='mark'){ markFx(el, st); return setTimeout(tick,420) }
-    if(st.act==='var'){ dw.updateHud('steps'); return setTimeout(tick,480) }
-    if(st.act==='call'){ inFn++; const d=box.querySelector(`[data-k="${st.def}"]`); if(d) d.classList.add('live'); dw.rover.classList.add('infn'); return setTimeout(tick,260) }
-    if(st.act==='ret'){ if(--inFn<=0){ inFn=0; box.querySelectorAll('.live').forEach(e=>e.classList.remove('live')); dw.rover.classList.remove('infn') } return setTimeout(tick,260) }
+    if(st.act==='mark'){ markFx(el, st); if(st.hud) dw.updateHud(st.hud); return setTimeout(tick,420) }
+    if(st.act==='var'){ dw.updateHud(st.k||'steps'); return setTimeout(tick,480) }
+    if(st.act==='call'){ inFn++; if(st.k) dw.updateHud(st.k); const d=box.querySelector(`[data-k="${st.def}"]`); if(d) d.classList.add('live'); dw.rover.classList.add('infn'); return setTimeout(tick,260) }
+    if(st.act==='ret'){ if(st.k) dw.updateHud(st.k); if(--inFn<=0){ inFn=0; box.querySelectorAll('.live').forEach(e=>e.classList.remove('live')); dw.rover.classList.remove('infn') } return setTimeout(tick,260) }
     const fx=dw.x, fy=dw.y, res=inDemo(()=>doAct(st.act));
     actFx(dw, st.act, fx, fy, inFn>0, res);
     if(res.fail || res.win) return again();
@@ -976,7 +1013,7 @@ function findParent(id, list=program){ for(let i=0;i<list.length;i++){ const n=l
 function getList(key){ if(key==='root') return program; const [id,which]=key.split(':'); const n=findNode(id); return n ? n[which] : (selKey='root', program) }
 function contains(node,id){ if(node.id===id) return true; return [...(node.body||[]),...(node.elseBody||[])].some(c=>contains(c,id)) }
 // Functions: one "define my function" block per program. "call my function" runs the blocks inside it.
-function findDef(list=program){ for(const n of list){ if(n.type==='func') return n; for(const k of ['body','elseBody']) if(n[k]){ const r=findDef(n[k]); if(r) return r } } return null }
+function findDef(list=program){ for(const n of list){ if(n.type==='func'||n.type==='funcn') return n; for(const k of ['body','elseBody']) if(n[k]){ const r=findDef(n[k]); if(r) return r } } return null }
 const countType=(t,list=program)=>list.reduce((s,n)=>s+(n.type===t?1:0)+countType(t,n.body||[])+countType(t,n.elseBody||[]),0);
 function countBlocks(list=program){ return list.reduce((s,n)=>s+1+countBlocks(n.body||[])+countBlocks(n.elseBody||[]),0) }
 // Puzzles with maxBlocks only let the program grow to that many blocks, so students have to use repeat.
@@ -1035,10 +1072,20 @@ function renderBlock(n){
     row.appendChild(h('span',null,'change steps by'));
     const s=h('select'); s.setAttribute('aria-label','amount'); CHANGE_BY.forEach(v=>s.appendChild(new Option((v>0?'+':'')+v,v,false,v===n.d)));
     s.onchange=()=>{ n.d=+s.value; changed() }; s.onclick=e=>e.stopPropagation(); row.appendChild(s);
-  } else if(n.type==='ifelse'){
-    row.appendChild(h('span',null,'if'));
-    const s=h('select'); s.setAttribute('aria-label','direction'); [['ahead','path ahead'],['left','path to the left'],['right','path to the right'],...(L.blocks.includes('collect')?[['crystal','crystal here']]:[]),...(L.blocks.includes('blast')?[['cracked','cracked wall ahead']]:[]),...(L.blocks.includes('fire')?[['tank','tank ahead']]:[])].forEach(([v,t])=>s.appendChild(new Option(t,v,false,v===n.cond)));
-    s.onchange=()=>{ n.cond=s.value; changed() }; s.onclick=e=>e.stopPropagation(); row.appendChild(s);
+  } else if(n.type==='ifelse'||n.type==='iflogic'||n.type==='while'){
+    row.appendChild(h('span',null,n.type==='while'?'repeat while':'if'));
+    const pick=(key,lbl)=>{ const s=h('select'); s.setAttribute('aria-label',lbl); const opts=condOptions(L); if(!opts.includes(n[key])) opts.push(n[key]);
+      opts.forEach(v=>s.appendChild(new Option(condLabel(v),v,false,v===n[key])));
+      s.onchange=()=>{ n[key]=s.value; changed() }; s.onclick=e=>e.stopPropagation(); row.appendChild(s) };
+    pick('cond','check');
+    if(n.type==='iflogic'){ row.classList.add('wrap'); const s=h('select'); s.setAttribute('aria-label','and or'); s.className='op'; [['and','and'],['or','or']].forEach(([v,t])=>s.appendChild(new Option(t,v,false,v===n.op)));
+      s.onchange=()=>{ n.op=s.value; changed() }; s.onclick=e=>e.stopPropagation(); row.appendChild(s); pick('cond2','second check') }
+  } else if(n.type==='calln'||n.type==='listadd'){
+    row.appendChild(h('span',null,n.type==='calln'?'call my function with':'add'));
+    const s=h('select'); s.setAttribute('aria-label',n.type==='calln'?'input':'number'); const opts=n.type==='calln'?argOptions(L):[1,2,3,4,5,6,7,8,9,10];
+    opts.forEach(v=>s.appendChild(new Option(ARG_LABEL(v),v,false,String(v)===String(n.n))));
+    s.onchange=()=>{ n.n=/^\d+$/.test(s.value)?+s.value:s.value; changed() }; s.onclick=e=>e.stopPropagation(); row.appendChild(s);
+    if(n.type==='listadd') row.appendChild(h('span',null,'to list'));
   } else row.appendChild(h('span',null,B.label));
   [['first','▲',true,'Move block up'],['second','▼',false,'Move block down']].forEach(([c,t,up,lbl])=>{
     const b=h('button','mv '+c,t); b.setAttribute('aria-label',lbl); b.title=lbl; b.disabled=!canMove(n.id,up);
@@ -1071,14 +1118,13 @@ function renderProgram(){
   const c=countBlocks();
   $('#count').textContent=c+' block'+(c===1?'':'s')+(L.duel?'':(L.maxBlocks?' of '+L.maxBlocks+' max':'')+' · goal '+L.ideal); $('#count').classList.toggle('full',!!L.maxBlocks&&c>=L.maxBlocks);
   let where='the main program';
-  if(selKey!=='root'){ const [id,which]=selKey.split(':'); const n=findNode(id); if(n) where = n.type==='repeat'?'inside “repeat”': n.type==='until'?'inside “repeat until at flag”': n.type==='iftank'?'inside “if tank ahead”': n.type==='untilclear'?'inside “repeat until no tanks left”': n.type==='repeatvar'?'inside “repeat steps times”': n.type==='func'?'inside “define my function”': which==='elseBody'?'the “else” part':'the “if” part' }
+  if(selKey!=='root'){ const [id,which]=selKey.split(':'); const n=findNode(id); if(n) where = n.type==='repeat'?'inside “repeat”': n.type==='until'?'inside “repeat until at flag”': n.type==='iftank'?'inside “if tank ahead”': n.type==='untilclear'?'inside “repeat until no tanks left”': n.type==='repeatvar'?'inside “repeat steps times”': n.type==='func'?'inside “define my function”': n.type==='funcn'?'inside “define my function (n)”': n.type==='repeatn'?'inside “repeat n times”': n.type==='foreach'?'inside “for each item in list”': n.type==='repeatitem'?'inside “repeat item times”': n.type==='while'?'inside “repeat while”': which==='elseBody'?'the “else” part':'the “if” part' }
   $('#target').innerHTML='New blocks go into <b>'+where+'</b>.'+(selKey!=='root'?' Tap the grey area to go back to the main program.':'');
   renderCode();
 }
 function renderCode(){
   const c=$('#code'); if(!c||c.hidden) return;
-  const cond={ahead:'isPathAhead()',left:'isPathLeft()',right:'isPathRight()',crystal:'isCrystalHere()',cracked:'isCrackedWallAhead()',tank:'isTankAhead()'};
-  let seen=false;
+  let seen=false, seenList=false;
   const lines=(list,ind)=>list.flatMap(n=>{
     const p='  '.repeat(ind);
     if(n.type==='repeat') return [p+`for (let i = 0; i < ${n.n}; i++) {`,...lines(n.body,ind+1),p+'}'];
@@ -1088,13 +1134,20 @@ function renderCode(){
     if(n.type==='repeatvar') return [p+'for (let i = 0; i < steps; i++) {',...lines(n.body,ind+1),p+'}'];
     if(n.type==='iftank') return [p+'if (isTankAhead()) {',...lines(n.body,ind+1),p+'}'];
     if(n.type==='untilclear') return [p+'while (tanksLeft() > 0) {',...lines(n.body,ind+1),p+'}'];
-    if(n.type==='ifelse') return [p+`if (${cond[n.cond]}) {`,...lines(n.body,ind+1),p+'} else {',...lines(n.elseBody,ind+1),p+'}'];
-    if(n.type==='func') return [];   // shown at the top (see below)
+    if(n.type==='ifelse') return [p+`if (${condCode(n.cond)}) {`,...lines(n.body,ind+1),p+'} else {',...lines(n.elseBody,ind+1),p+'}'];
+    if(n.type==='iflogic') return [p+`if (${condCode(n.cond)} ${n.op==='or'?'||':'&&'} ${condCode(n.cond2)}) {`,...lines(n.body,ind+1),p+'} else {',...lines(n.elseBody,ind+1),p+'}'];
+    if(n.type==='while') return [p+`while (${condCode(n.cond)}) {`,...lines(n.body,ind+1),p+'}'];
+    if(n.type==='repeatn') return [p+'for (let i = 0; i < n; i++) {',...lines(n.body,ind+1),p+'}'];
+    if(n.type==='calln') return [p+`myFunction(${n.n});`];
+    if(n.type==='listadd') return [p+(seenList?'':'')+`list.push(${n.n});`];
+    if(n.type==='foreach') return [p+'for (const item of list) {',...lines(n.body,ind+1),p+'}'];
+    if(n.type==='repeatitem') return [p+'for (let i = 0; i < item; i++) {',...lines(n.body,ind+1),p+'}'];
+    if(n.type==='func'||n.type==='funcn') return [];   // shown at the top (see below)
     return [p+BLOCKS[n.type].text];
   });
-  const def=findDef(program), main=program.filter(n=>n.type!=='func');
+  const def=findDef(program), main=program.filter(n=>n.type!=='func'&&n.type!=='funcn');
   c.textContent = !program.length ? '// Your program is empty'
-    : (def ? ['function myFunction() {',...lines(def.body,1),'}',''] : []).concat(lines(main,0)).join('\n');
+    : (countType('listadd') ? ['let list = [];'] : []).concat(def ? [`function myFunction(${def.type==='funcn'?'n':''}) {`,...lines(def.body,1),'}',''] : []).concat(lines(main,0)).join('\n');
 }
 
 // ---------- interpreter ----------
@@ -1102,7 +1155,7 @@ const DX=[0,1,0,-1], DY=[-1,0,1,0];
 function pathOpen(rel){ const d=(world.dir+rel+4)%4; return !world.blocked(world.x+DX[d], world.y+DY[d]) }
 function crackedAhead(){ const k=(world.x+DX[world.dir])+','+(world.y+DY[world.dir]); return world.m.cracks.has(k) && !world.blasted.has(k) }
 const atFlag=()=>!!world.m.goal && world.x===world.m.goal.x && world.y===world.m.goal.y;
-const won=()=>world.gems.size===0 && world.tanks.size===0 && (!world.m.goal || atFlag());
+const won=()=>world.gems.size===0 && (world.tanks.size===0 || world.m.keepTanks) && (!world.m.goal || atFlag());   // keepTanks: guard tanks the rover drives around (no need to destroy them)
 function* exec(list, ctx){
   for(const n of list){
     if(n.type==='repeat'){ for(let i=0;i<n.n;i++){ guard(ctx); yield {id:n.id, act:'mark', lap:i+1, of:n.n}; yield* exec(n.body,ctx) } }
@@ -1115,11 +1168,30 @@ function* exec(list, ctx){
     else if(n.type==='set'){ world.vars.steps=n.n; yield {id:n.id, act:'var'} }
     else if(n.type==='change'){ world.vars.steps=Math.max(0,Math.min(99,world.vars.steps+n.d)); yield {id:n.id, act:'var'} }
     else if(n.type==='iftank'){ guard(ctx); const ok=world.tankAhead(); yield {id:n.id, act:'mark', ok}; if(ok) yield* exec(n.body,ctx) }
-    else if(n.type==='ifelse'){ guard(ctx); const ok= n.cond==='crystal' ? world.gems.has(world.x+','+world.y) : n.cond==='cracked' ? crackedAhead() : n.cond==='tank' ? world.tankAhead() : pathOpen({ahead:0,left:-1,right:1}[n.cond]); yield {id:n.id, act:'mark', ok}; yield* exec(ok?n.body:n.elseBody, ctx) }
+    else if(n.type==='ifelse'){ guard(ctx); const ok=evalCond(n.cond); yield {id:n.id, act:'mark', ok}; yield* exec(ok?n.body:n.elseBody, ctx) }
+    else if(n.type==='iflogic'){ guard(ctx); const a=evalCond(n.cond), b=evalCond(n.cond2), ok= n.op==='or' ? a||b : a&&b; yield {id:n.id, act:'mark', ok}; yield* exec(ok?n.body:n.elseBody, ctx) }
+    else if(n.type==='while'){ let lap=0; while(evalCond(n.cond)){ guard(ctx); yield {id:n.id, act:'mark', lap:++lap}; yield* exec(n.body,ctx) } yield {id:n.id, act:'mark', ok:false} }
+    else if(n.type==='calln'){ guard(ctx); const def=findDef(program); if(!def) throw new Error('nodef'); if((ctx.depth||0)>=20) throw new Error('loop');
+      const v= n.n==='steps' ? world.vars.steps : n.n==='item' ? (world.vars.item||0) : +n.n;
+      ctx.args=ctx.args||[]; ctx.args.push(v); world.vars.n=v;
+      yield {id:n.id, act:'call', def:def.id, k:'n'}; ctx.depth=(ctx.depth||0)+1; yield* exec(def.body,ctx); ctx.depth--;
+      ctx.args.pop(); world.vars.n=ctx.args.length?ctx.args[ctx.args.length-1]:null; yield {id:def.id, act:'ret', k:'n'} }
+    else if(n.type==='repeatn'){ const k=ctx.args&&ctx.args.length?ctx.args[ctx.args.length-1]:0; for(let i=0;i<k;i++){ guard(ctx); yield {id:n.id, act:'mark', lap:i+1, of:k}; yield* exec(n.body,ctx) } }
+    else if(n.type==='listadd'){ world.list.push(n.n); yield {id:n.id, act:'var', k:'list'} }
+    else if(n.type==='foreach'){ const items=[...world.list], was=[world.vars.item, world.listAt];
+      for(let i=0;i<items.length;i++){ guard(ctx); world.vars.item=items[i]; world.listAt=i; yield {id:n.id, act:'mark', lap:i+1, of:items.length, hud:'item'}; yield* exec(n.body,ctx) }
+      [world.vars.item, world.listAt]=was; yield {id:n.id, act:'var', k:'item'} }
+    else if(n.type==='repeatitem'){ const k=world.vars.item||0; for(let i=0;i<k;i++){ guard(ctx); yield {id:n.id, act:'mark', lap:i+1, of:k}; yield* exec(n.body,ctx) } }
     else yield {id:n.id, act:n.type};
   }
 }
 function guard(ctx){ if(++ctx.loops>400) throw new Error('loop') }
+function evalCond(c){
+  if(c && c[0]==='!') return !evalCond(c.slice(1));
+  return c==='crystal' ? world.gems.has(world.x+','+world.y) : c==='cracked' ? crackedAhead() : c==='tank' ? world.tankAhead() : pathOpen({ahead:0,left:-1,right:1}[c]);
+}
+// True when a block of this type sits outside every container of type box ("repeat n times" outside the function).
+function strayType(type, box, list=program, inside=false){ return list.some(n=>(n.type===type && !inside) || [n.body,n.elseBody].some(b=>b && strayType(type, box, b, inside||n.type===box))) }
 
 // Runs one rover action, then lets enemy tanks respond. Returns {fail}, {win} or {} (with an optional note).
 function doAct(a){
@@ -1161,8 +1233,11 @@ function doAct(a){
 function run(){
   if(!program.length){ setFb('bad','Your program is empty. Add some blocks first.'); return }
   if(L.maxBlocks && countBlocks()>L.maxBlocks){ setFb('bad',`Too many blocks: this mission allows ${L.maxBlocks}. Remove some, or use a repeat.`); return }
-  if(countType('func')>1){ setFb('bad','Use only one “define my function” block. Put all the steps of your function inside it.'); return }
-  if(countType('call') && !findDef()){ setFb('bad','“call my function” needs a “define my function” block. Add one and put the steps inside it.'); return }
+  if(countType('func')+countType('funcn')>1){ setFb('bad','Use only one “define my function” block. Put all the steps of your function inside it.'); return }
+  if(countType('call') && !countType('func')){ setFb('bad','“call my function” needs a “define my function” block. Add one and put the steps inside it.'); return }
+  if(countType('calln') && !countType('funcn')){ setFb('bad','“call my function with” needs a “define my function (n)” block. Add one and put the steps inside it.'); return }
+  if(strayType('repeatn','funcn')){ setFb('bad','“repeat n times” only works inside “define my function (n)”. n is the number the call gives the function.'); return }
+  if(strayType('repeatitem','foreach')){ setFb('bad','“repeat item times” only works inside “for each item in list”. item is the number the loop is on.'); return }
   world.reset(); running=true; fnDepth=0; clearMarks();
   const btn=$('#runBtn'); btn.textContent='■ Stop';
   setFb('info','Running…');
@@ -1176,12 +1251,12 @@ function run(){
     document.querySelectorAll('.wb.running').forEach(e=>e.classList.remove('running'));
     if(r.done) return endCheck();
     const st=r.value; const el=document.querySelector(`.wb[data-id="${st.id}"]`); if(el) el.classList.add('running');
-    if(st.act==='mark'){ markFx(el, st); runTimer=setTimeout(tick, delay*0.35); return }
-    if(st.act==='var'){ world.updateHud('steps'); sfx('click'); runTimer=setTimeout(tick, delay*0.7); return }
-    if(st.act==='call'){ fnDepth++; const d=document.querySelector(`.wb[data-id="${st.def}"]`); if(d) d.classList.add('live');
-      world.rover.classList.add('infn'); const bd=h('span','fn-badge','f( )'); world.rover.appendChild(bd); setTimeout(()=>bd.remove(),900);
+    if(st.act==='mark'){ markFx(el, st); if(st.hud) world.updateHud(st.hud); runTimer=setTimeout(tick, delay*0.35); return }
+    if(st.act==='var'){ world.updateHud(st.k||'steps'); sfx('click'); runTimer=setTimeout(tick, delay*0.7); return }
+    if(st.act==='call'){ fnDepth++; if(st.k) world.updateHud(st.k); const d=document.querySelector(`.wb[data-id="${st.def}"]`); if(d) d.classList.add('live');
+      world.rover.classList.add('infn'); const bd=h('span','fn-badge',st.k?`f(${world.vars.n})`:'f( )'); world.rover.appendChild(bd); setTimeout(()=>bd.remove(),900);
       sfx('click'); runTimer=setTimeout(tick, delay*0.6); return }
-    if(st.act==='ret'){ fnDepth=Math.max(0,fnDepth-1); if(!fnDepth) fnOff(); runTimer=setTimeout(tick, delay*0.25); return }
+    if(st.act==='ret'){ fnDepth=Math.max(0,fnDepth-1); if(st.k) world.updateHud(st.k); if(!fnDepth) fnOff(); runTimer=setTimeout(tick, delay*0.25); return }
     if(++steps>300) return finish(false,'That program ran for too long. Try a shorter one.');
     const fx=world.x, fy=world.y;
     const res=doAct(st.act);
@@ -1192,7 +1267,7 @@ function run(){
   };
   const endCheck=()=>{
     if(won()) return finish(true);
-    if(world.tanks.size) return finish(false, `The program finished, but ${world.tanks.size} enemy tank${world.tanks.size>1?'s are':' is'} still left.`);
+    if(world.tanks.size && !world.m.keepTanks) return finish(false, `The program finished, but ${world.tanks.size} enemy tank${world.tanks.size>1?'s are':' is'} still left.`);
     if(!world.m.goal) return finish(false, `The program finished, but ${world.gems.size} crystal${world.gems.size>1?'s are':' is'} still left. Add more steps.`);
     if(world.gems.size) return finish(false, atFlag() ? `You reached the flag, but ${world.gems.size} crystal${world.gems.size>1?'s are':' is'} still out there.` : 'The program finished before the rover collected every crystal and reached the flag.');
     finish(false,'The program finished, but the rover is not on the flag yet. Add more steps.');
@@ -1253,7 +1328,7 @@ function showWin(stars, used, target, promoted){
             : `You solved it with ${used} blocks. Can you do it in ${target}? Match the goal for 3 stars${stars===1?` (${target+STAR2_SLACK} blocks gets 2)`:''}.`;
   const mc=world.m.coins;
   if(mc) msg += world.coins===mc ? (mc>1?` Bonus: you grabbed all ${mc} coins!`:' Bonus: you grabbed the coin!') : ` Bonus coins: ${world.coins} of ${mc}. Go back for the rest if you like a challenge.`;
-  const extra = last ? ` Lesson ${L.unit} complete! More lessons are coming soon: ${UPCOMING.map(u=>u.title).join(', ')}.` : unitEnd ? ` Lesson ${L.unit} complete. Next up: Lesson ${L.unit+1}, ${UNITS[L.unit].title}.` : '';
+  const extra = last ? ` Lesson ${L.unit} complete!${UPCOMING.length?` More lessons are coming soon: ${UPCOMING.map(u=>u.title).join(', ')}.`:' You finished the whole course!'}` : unitEnd ? ` Lesson ${L.unit} complete. Next up: Lesson ${L.unit+1}, ${UNITS[L.unit].title}.` : '';
   const cu=justCert; justCert=null;
   const certLine = cu ? `<p class="promo" style="display:block">🎓 <b>You finished Unit ${cu.u}!</b> <a href="certificate.html?unit=${cu.u}&level=${L.level}" target="_blank" rel="noopener">Get your certificate</a></p>` : '';
   const m=$('#modal');

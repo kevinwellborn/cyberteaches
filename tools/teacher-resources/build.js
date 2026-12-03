@@ -13,7 +13,7 @@ try { KEY = require('../answer-key/crypt.js').load() } catch (e) { console.warn(
 const PLAIN_KEY = path.join(ROOT, 'tools/answer-key/answer-key.json');
 if (fs.existsSync(PLAIN_KEY)) KEY = { ...KEY, ...JSON.parse(fs.readFileSync(PLAIN_KEY, 'utf8')) };
 const { UNITS, LEVELS, ORDER, LEVEL_NAMES, LEVEL_COLORS } = ctx;
-const LESSONS = require('./lessons.js');
+const LESSONS = [...require('./lessons.js'), ...require('./lessons-more.js')];
 const EASY = require('./lessons-easy.js'), MEDIUM = require('./lessons-medium.js');
 const OVERRIDES = { easy: EASY, medium: MEDIUM };   // per-level overrides of the shared lesson content
 // Difficulty level being built: 'hard' pages go in lesson-N/, other levels in lesson-N/<level>/ with the same file names.
@@ -26,9 +26,11 @@ const LVBODY = () => { const c = LEVEL_COLORS[CUR_LEVEL]; return `<body class="l
 const withLevel = (L, o) => !o ? L : { ...L, ...o, plan: { ...L.plan, ...(o.plan || {}) }, partC: { ...L.partC, ...(o.partC || {}) } };
 
 // ---------- programs ----------
-const NAMES = { forward: 'F', left: 'L', right: 'R', collect: 'C', fire: 'X' };
-const COND = { ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead' };
-const LABEL = { forward: ['move', 'move forward'], left: ['move', 'turn left'], right: ['move', 'turn right'], collect: ['act', 'collect crystal'], fire: ['act', 'fire cannon'] };
+const NAMES = { forward: 'F', left: 'L', right: 'R', collect: 'C', fire: 'X', blast: 'B' };
+const COND0 = { ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead', cracked: 'cracked wall ahead' };
+const NOT0 = { ahead: 'no path ahead', left: 'no path left', right: 'no path right', crystal: 'no crystal here', tank: 'no tank ahead', cracked: 'no cracked wall ahead' };
+const COND = new Proxy({}, { get: (o, c) => typeof c === 'string' && c[0] === '!' ? NOT0[c.slice(1)] : COND0[c] });   // "!ahead" = no path ahead
+const LABEL = { forward: ['move', 'move forward'], left: ['move', 'turn left'], right: ['move', 'turn right'], collect: ['act', 'collect crystal'], fire: ['act', 'fire cannon'], blast: ['act', 'blast wall ahead'] };
 const signed = d => (d > 0 ? '+' : '') + d;
 function txt(p) {
   return p.map(n => {
@@ -43,6 +45,14 @@ function txt(p) {
     if (n.type === 'ifelse') return `if ${COND[n.cond]} [ ${txt(n.body)} ]` + (n.elseBody && n.elseBody.length ? ` else [ ${txt(n.elseBody)} ]` : '');
     if (n.type === 'func') return `function [ ${txt(n.body)} ]`;
     if (n.type === 'call') return 'call';
+    if (n.type === 'iflogic') return `if ${COND[n.cond]} ${n.op} ${COND[n.cond2]} [ ${txt(n.body)} ]` + (n.elseBody && n.elseBody.length ? ` else [ ${txt(n.elseBody)} ]` : '');
+    if (n.type === 'while') return `while ${COND[n.cond]} [ ${txt(n.body)} ]`;
+    if (n.type === 'funcn') return `function (n) [ ${txt(n.body)} ]`;
+    if (n.type === 'calln') return `call ${n.n}`;
+    if (n.type === 'repeatn') return `repeat n [ ${txt(n.body)} ]`;
+    if (n.type === 'listadd') return `add ${n.n}`;
+    if (n.type === 'foreach') return `for each [ ${txt(n.body)} ]`;
+    if (n.type === 'repeatitem') return `repeat item [ ${txt(n.body)} ]`;
     throw new Error('unknown block ' + n.type);
   }).join(' ');
 }
@@ -61,48 +71,73 @@ function blocks(p) {
     if (n.type === 'ifelse') return box('logic', `if ${COND[n.cond]}`, n.body, `<div class="elsel">else</div><div class="inner">${blocks(n.elseBody || []) || '&nbsp;'}</div>`);
     if (n.type === 'func') return box('func', 'define my function', n.body);
     if (n.type === 'call') return '<span class="blk func">call my function</span>';
+    if (n.type === 'iflogic') return box('logic', `if ${COND[n.cond]} <b>${n.op}</b> ${COND[n.cond2]}`, n.body, `<div class="elsel">else</div><div class="inner">${blocks(n.elseBody || []) || '&nbsp;'}</div>`);
+    if (n.type === 'while') return box('', `repeat while ${COND[n.cond]}`, n.body);
+    if (n.type === 'funcn') return box('func', 'define my function (<span class="num">n</span>)', n.body);
+    if (n.type === 'calln') return `<span class="blk func">call my function with <span class="num">${n.n}</span></span>`;
+    if (n.type === 'repeatn') return box('', 'repeat <span class="num">n</span> times', n.body);
+    if (n.type === 'listadd') return `<span class="blk list">add <span class="num">${n.n}</span> to list</span>`;
+    if (n.type === 'foreach') return box('list', 'for each item in list', n.body);
+    if (n.type === 'repeatitem') return box('', 'repeat <span class="num">item</span> times', n.body);
+    throw new Error('blocks: ' + n.type);
   }).join('');
 }
 
 // ---------- simulator (same rules as the game, without enemy fire) ----------
+// opts: {charges, keepTanks}. Map legend as in the game: % cracked wall, b charge, k key, D gate, $ coin.
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], TD = { '^': 0, '>': 1, 'v': 2, '<': 3 };
-function simulate(map, dir, prog) {
-  const g = map.map(r => [...r]); let x, y; const gems = new Set(), tanks = new Map(); let goal = null;
+function simulate(map, dir, prog, opts = {}) {
+  const g = map.map(r => [...r]); let x, y; const gems = new Set(), tanks = new Map(), cracks = new Set(), items = new Map(); let goal = null, gate = null;
   g.forEach((r, yy) => r.forEach((c, xx) => { const k = xx + ',' + yy;
-    if (c === 'S') { x = xx; y = yy } if (c === '*') gems.add(k); if (c === 'G') goal = k; if (c in TD) tanks.set(k, TD[c]); }));
-  let fail = null, steps = 0, collected = 0, destroyed = 0, v = 0;   // v: the variable steps
+    if (c === 'S') { x = xx; y = yy } if (c === '*') gems.add(k); if (c === 'G') goal = k; if (c in TD) tanks.set(k, TD[c]);
+    if (c === '%') cracks.add(k); if (c === 'D') gate = k; if (c === 'b') items.set(k, 'charge'); if (c === 'k') items.set(k, 'key'); }));
+  let fail = null, steps = 0, collected = 0, destroyed = 0, v = 0, charges = opts.charges || 0, hasKey = false, blasted = 0;   // v: the variable steps
+  const list = [], args = []; let item = null; const ran = {};   // ran: how many times each action block ran
   const rock = (a, b) => !g[b] || g[b][a] === undefined || g[b][a] === '#';
-  const blocked = (a, b) => rock(a, b) || tanks.has(a + ',' + b);
+  const wall = (a, b) => rock(a, b) || cracks.has(a + ',' + b) || (gate === a + ',' + b && !hasKey);
+  const blocked = (a, b) => wall(a, b) || tanks.has(a + ',' + b);
   const atFlag = () => goal === x + ',' + y;
   const hasGoal = gems.size > 0 || tanks.size > 0 || !!goal;
-  const won = () => hasGoal && gems.size === 0 && tanks.size === 0 && (!goal || atFlag());
-  const ahead = () => { let a = x, b = y; for (;;) { a += DX[dir]; b += DY[dir]; if (rock(a, b)) return null; if (tanks.has(a + ',' + b)) return a + ',' + b } };
-  const cond = c => c === 'crystal' ? gems.has(x + ',' + y) : c === 'tank' ? !!ahead() : !blocked(x + DX[(dir + { ahead: 0, left: 3, right: 1 }[c]) % 4], y + DY[(dir + { ahead: 0, left: 3, right: 1 }[c]) % 4]);
+  const won = () => hasGoal && gems.size === 0 && (tanks.size === 0 || !!opts.keepTanks) && (!goal || atFlag());
+  const ahead = () => { let a = x, b = y; for (;;) { a += DX[dir]; b += DY[dir]; if (wall(a, b)) return null; if (tanks.has(a + ',' + b)) return a + ',' + b } };
+  const crackAhead = () => cracks.has((x + DX[dir]) + ',' + (y + DY[dir]));
+  const cond = c => c[0] === '!' ? !cond(c.slice(1)) : c === 'crystal' ? gems.has(x + ',' + y) : c === 'tank' ? !!ahead() : c === 'cracked' ? crackAhead()
+    : !blocked(x + DX[(dir + { ahead: 0, left: 3, right: 1 }[c]) % 4], y + DY[(dir + { ahead: 0, left: 3, right: 1 }[c]) % 4]);
   class Stop {}
+  const tick = () => { if (++steps > 2000) { fail = 'stuck in a loop'; throw new Stop } };
   function act(t) {
-    if (++steps > 2000) { fail = 'stuck in a loop'; throw new Stop }
-    if (t === 'forward') { const a = x + DX[dir], b = y + DY[dir]; if (blocked(a, b)) { fail = 'crashes'; throw new Stop } x = a; y = b }
+    tick(); ran[t] = (ran[t] || 0) + 1;
+    if (t === 'forward') { const a = x + DX[dir], b = y + DY[dir]; if (blocked(a, b)) { fail = 'crashes'; throw new Stop } x = a; y = b;
+      const k = x + ',' + y, it = items.get(k); if (it) { items.delete(k); if (it === 'charge') charges++; else hasKey = true } }
     else if (t === 'left') dir = (dir + 3) % 4; else if (t === 'right') dir = (dir + 1) % 4;
     else if (t === 'collect') { const k = x + ',' + y; if (!gems.has(k)) { fail = 'nothing to collect'; throw new Stop } gems.delete(k); collected++ }
     else if (t === 'fire') { const k = ahead(); if (k) { tanks.delete(k); destroyed++ } }
+    else if (t === 'blast') { if (!charges) { fail = 'no charges'; throw new Stop } if (!crackAhead()) { fail = 'nothing to blast'; throw new Stop } cracks.delete((x + DX[dir]) + ',' + (y + DY[dir])); charges--; blasted++ }
     if (won()) throw new Stop;
   }
-  const findDef = p => { for (const n of p) { if (n.type === 'func') return n; for (const k of ['body', 'elseBody']) if (n[k]) { const r = findDef(n[k]); if (r) return r } } return null };
+  const findDef = p => { for (const n of p) { if (n.type === 'func' || n.type === 'funcn') return n; for (const k of ['body', 'elseBody']) if (n[k]) { const r = findDef(n[k]); if (r) return r } } return null };
   const def = findDef(prog); let depth = 0;
   function run(p) { for (const n of p) {
-    if (n.type === 'func') {}
-    else if (n.type === 'call') { if (!def || ++depth > 20) { fail = def ? 'stuck in a loop' : 'no function'; throw new Stop } run(def.body); depth-- }
+    if (n.type === 'func' || n.type === 'funcn') {}
+    else if (n.type === 'call' || n.type === 'calln') { if (!def || ++depth > 20) { fail = def ? 'stuck in a loop' : 'no function'; throw new Stop }
+      if (n.type === 'calln') args.push(n.n === 'steps' ? v : n.n === 'item' ? (item || 0) : +n.n); run(def.body); if (n.type === 'calln') args.pop(); depth-- }
     else if (n.type === 'repeat') { for (let i = 0; i < n.n; i++) run(n.body) }
     else if (n.type === 'repeatvar') { const k = v; for (let i = 0; i < k; i++) run(n.body) }
+    else if (n.type === 'repeatn') { const k = args.length ? args[args.length - 1] : 0; for (let i = 0; i < k; i++) run(n.body) }
+    else if (n.type === 'repeatitem') { const k = item || 0; for (let i = 0; i < k; i++) run(n.body) }
+    else if (n.type === 'listadd') list.push(n.n);
+    else if (n.type === 'foreach') { const was = item; for (const it of [...list]) { tick(); item = it; run(n.body) } item = was }
     else if (n.type === 'set') v = n.n; else if (n.type === 'change') v = Math.max(0, v + n.d);
-    else if (n.type === 'until') { while (!atFlag()) { if (++steps > 2000) { fail = 'stuck in a loop'; throw new Stop } run(n.body) } }
-    else if (n.type === 'untilclear') { while (tanks.size) { if (++steps > 2000) { fail = 'stuck in a loop'; throw new Stop } run(n.body) } }
+    else if (n.type === 'until') { while (!atFlag()) { tick(); run(n.body) } }
+    else if (n.type === 'untilclear') { while (tanks.size) { tick(); run(n.body) } }
+    else if (n.type === 'while') { while (cond(n.cond)) { tick(); run(n.body) } }
     else if (n.type === 'iftank') { if (ahead()) run(n.body) }
     else if (n.type === 'ifelse') run(cond(n.cond) ? n.body : (n.elseBody || []));
+    else if (n.type === 'iflogic') { const a = cond(n.cond), b = cond(n.cond2); run((n.op === 'or' ? a || b : a && b) ? n.body : (n.elseBody || [])) }
     else act(n.type);
   } }
   try { run(prog) } catch (e) { if (!(e instanceof Stop)) throw e }
-  return { x, y, dir, fail, won: !fail && won(), collected, left: gems.size, destroyed, tanksLeft: tanks.size, atFlag: atFlag(), steps: v };
+  return { x, y, dir, fail, won: !fail && won(), collected, left: gems.size, destroyed, tanksLeft: tanks.size, atFlag: atFlag(), steps: v, blasted, charges, hasKey, list: list.join(','), ran };
 }
 
 // ---------- helpers for page templates ----------
@@ -124,7 +159,7 @@ const HEAD = (title, css) => `<!doctype html>
 </head>
 ${LVBODY()}
 `;
-const NOTATION = L => `<span><b>F</b> = move forward</span><span><b>L</b> = turn left</span><span><b>R</b> = turn right</span>${L.notation.includes('C') ? '<span><b>C</b> = collect crystal</span>' : ''}${L.notation.includes('X') ? '<span><b>X</b> = fire cannon</span>' : ''}${L.legend.map(t => `<span><b>${esc(t[0])}</b> = ${esc(t[1])}</span>`).join('')}`;
+const NOTATION = L => `<span><b>F</b> = move forward</span><span><b>L</b> = turn left</span><span><b>R</b> = turn right</span>${L.notation.includes('C') ? '<span><b>C</b> = collect crystal</span>' : ''}${L.notation.includes('X') ? '<span><b>X</b> = fire cannon</span>' : ''}${L.notation.includes('B') ? '<span><b>B</b> = blast wall ahead</span>' : ''}${L.legend.map(t => `<span><b>${esc(t[0])}</b> = ${esc(t[1])}</span>`).join('')}`;
 
 // ---------- slides ----------
 function slidesPage(L, u) {
@@ -153,7 +188,7 @@ function slidesPage(L, u) {
   });
   add('When it doesn\'t work', 'Debugging tips', `<ul style="font-size:30px">${L.tips.map(t => `<li>${t}</li>`).join('')}</ul>`, L.notes.tips);
   add('Classwork · 12 minutes', 'Unplugged practice', `<div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
-    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right${L.notation.includes('C') ? '<br>C = collect crystal' : ''}${L.notation.includes('X') ? '<br>X = fire cannon' : ''}</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right${L.notation.includes('C') ? '<br>C = collect crystal' : ''}${L.notation.includes('X') ? '<br>X = fire cannon' : ''}${L.notation.includes('B') ? '<br>B = blast wall ahead' : ''}</p>
     ${L.legend.map(t => `<p class="code" style="font-size:26px;margin:0 0 6px">${esc(t[0])}</p>`).join('')}</div>
     <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. ${L.partC.title}<br>D. Design your own</p></div></div>`,
     `Hand out the Lesson ${u.n} classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.`);
@@ -186,7 +221,7 @@ function check(cond, msg) { if (!cond) throw new Error(msg) }
 function classworkPage(L, u) {
   let q = 0; const keyA = [], keyB = [];
   const partA = L.trace.map(t => {
-    q++; const r = simulate(t.map, t.dir, t.prog);
+    q++; const r = simulate(t.map, t.dir, t.prog, { charges: t.charges, keepTanks: t.keepTanks });
     check(!r.fail === !t.expectFail && (!t.expect || Object.entries(t.expect).every(([k, v]) => r[k] === v)),
       `Lesson ${u.n} trace ${q}: simulator says ${JSON.stringify(r)}, expected ${JSON.stringify(t.expect)} fail=${!!t.expectFail}`);
     keyA.push(`<p><b>${q}.</b> <span class="answer">${t.answer}</span>${t.why ? ' ' + t.why : ''}</p>`);
@@ -198,7 +233,7 @@ function classworkPage(L, u) {
   }).join('\n');
   const partB = L.write.map(w => {
     q++; const map = w.map || lvl(u.n, w.k).map, dir = w.dir != null ? w.dir : lvl(u.n, w.k).dir, sol = w.sol || solOf(lvl(u.n, w.k));
-    const r = simulate(map, dir, sol); check(r.won, `Lesson ${u.n} write ${q}: answer does not solve the map ${JSON.stringify(r)}`);
+    const wl = w.map ? w : lvl(u.n, w.k), r = simulate(map, dir, sol, { charges: wl.charges, keepTanks: wl.keepTanks }); check(r.won, `Lesson ${u.n} write ${q}: answer does not solve the map ${JSON.stringify(r)}`);
     keyB.push(`<p><b>${q}.</b> <span class="answer code">${esc(txt(sol))}</span> · ${count(sol)} blocks${w.alt ? ` <span style="color:var(--muted)">${w.alt}</span>` : ''}</p>`);
     return `<div class="q"><span class="num">${q}</span><div class="task">
     ${board(map, dir)}
@@ -206,7 +241,7 @@ function classworkPage(L, u) {
   </div></div>`;
   }).join('\n');
   const rowsC = L.partC.rows.map(r => { q++; return { q, ...r } });
-  rowsC.forEach(r => { if (r.check) { const s = simulate(r.check.map, r.check.dir, r.check.prog); check(s.won, `Lesson ${u.n} part C ${r.q}: answer does not solve ${JSON.stringify(s)}`) } });
+  rowsC.forEach(r => { if (r.check) { const s = simulate(r.check.map, r.check.dir, r.check.prog, r.check); check(s.won, `Lesson ${u.n} part C ${r.q}: answer does not solve ${JSON.stringify(s)}`) } });
   const page1 = `<section class="page">
   <div class="head">
     <div><span class="label">CyberTeaches Academy · Lesson ${u.n} classwork${LV()}</span><h1>${esc(u.title)}</h1></div>
@@ -452,8 +487,10 @@ ${P.connections.map(c => `        <li>${c}</li>`).join('\n')}
 }
 // California CTE Model Curriculum Standards, ICT sector (anchor standards + Software and Systems Development pathway C).
 // Short summaries in our own words; the codes match the CDE document. Lessons 1-6 loops, 7-10 tank, 11-13 if/else, 14-16 variables, 17-19 functions.
-const cteType = n => n <= 6 ? 'repeat' : n <= 10 ? 'tank' : n <= 13 ? 'ifelse' : n <= 16 ? 'variable' : 'function';
-const CTE = { repeat: ['5.8', '5.9', 'C4.9', 'C5.6'], tank: ['5.7', '5.8', 'C4.9', 'C9.1'], ifelse: ['5.2', '5.12', 'C4.9', 'C5.4'], variable: ['5.8', '5.10', 'C4.4', 'C4.9'], function: ['5.9', '5.10', 'C4.9', 'C5.6'] };
+// Lessons 20-22 logic, 23-25 functions with inputs, 26-28 lists.
+const cteType = n => n <= 6 ? 'repeat' : n <= 10 ? 'tank' : n <= 13 ? 'ifelse' : n <= 16 ? 'variable' : n <= 19 ? 'function' : n <= 22 ? 'logic' : n <= 25 ? 'function' : 'list';
+const CTE = { repeat: ['5.8', '5.9', 'C4.9', 'C5.6'], tank: ['5.7', '5.8', 'C4.9', 'C9.1'], ifelse: ['5.2', '5.12', 'C4.9', 'C5.4'], variable: ['5.8', '5.10', 'C4.4', 'C4.9'], function: ['5.9', '5.10', 'C4.9', 'C5.6'],
+  logic: ['5.2', '5.12', 'C4.9', 'C5.6'], list: ['5.8', 'C4.4', 'C4.9', 'C5.6'] };
 const CTE_TEXT = {
   '5.2': 'Solve predictable and unpredictable problems using inductive and deductive reasoning.',
   '5.7': 'Use iterative and recursive problem-solving techniques.',

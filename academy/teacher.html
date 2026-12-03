@@ -182,11 +182,11 @@ body{border-top:6px solid var(--lv,var(--accent))}
   </header>
   <main id="app"><p class="muted">Loading…</p></main>
 </div>
-<script src="course.js?v=26"></script>
+<script src="course.js?v=27"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
 <script src="python/levels.js?v=34"></script>
-<script src="quiz/questions.js?v=18"></script>
+<script src="quiz/questions.js?v=19"></script>
 <script src="tourney.js?v=1"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
@@ -627,7 +627,7 @@ function renderClass(err){
       <p class="muted" style="margin:0 0 8px">Students sign in with Google and enter this code. Or share this link, which fills in the code for them:</p>
       <div class="linkrow"><code id="jl">${esc(joinLink(c.code))}</code><button class="btn" id="copy">Copy link</button></div>
       <p class="muted" style="margin:10px 0 0">No Google accounts for students? <a href="#loginsview">Make student logins</a> with a username and password instead.</p>
-      <p class="muted" style="margin:10px 0 0">🎓 Students get a printable certificate when they finish a unit (Lessons 1-6, 7-13, 14-19) at their level. Preview: ${CERT_UNITS.map(u=>`<a href="certificate.html?unit=${u.u}&level=${cl}&preview=1" target="_blank" rel="noopener">Unit ${u.u}</a>`).join(' · ')}</p></section>
+      <p class="muted" style="margin:10px 0 0">🎓 Students get a printable certificate when they finish a unit (Lessons ${CERT_UNITS.map(u=>u.from+'-'+u.to).join(', ')}) at their level. Preview: ${CERT_UNITS.map(u=>`<a href="certificate.html?unit=${u.u}&level=${cl}&preview=1" target="_blank" rel="noopener">Unit ${u.u}</a>`).join(' · ')}</p></section>
     <section class="panel"><span class="label">Class summary</span>
       <div class="stats"><div class="stat"><b>${n}</b><span class="muted">students joined</span></div>
       <div class="stat"><b>${avg.toFixed(1)}</b><span class="muted">puzzles solved on average, of ${levelsOf(cl).length}</span></div>

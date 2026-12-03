@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 20 Slides · Destroy walls · Medium level</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-medium" style="--lv:#D9A013;--lv-ink:#2A2000;--lv-soft:#FBF0CC">
+<div class="lvlrib"><b>Medium level</b> · made for the Medium puzzles · <a href="../../../#medium">all Medium resources</a></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">CyberTeaches Academy · Lesson 20 · Medium level</span>
+  <h1 style="margin:18px 0 22px">Destroy <em>walls</em></h1>
+  <p style="font-size:32px;max-width:900px">Pick up charges, blast cracked walls and open the gate.</p>
+  <div class="foot"><span>cyberteaches.com/academy</span><span>Press → to start</span></div>
+  <div class="note">The first lesson of Unit 4 (logic and walls): charges, cracked walls, keys and gates. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:34px"><li>Use a <b>charge</b> to blast a <b>cracked wall</b></li><li>Pick up a <b>key</b> to open a locked gate</li><li>Use <b>if cracked wall ahead</b> to blast only when a wall is there</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket at the end.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Warm-up · 3 minutes</span>
+  <h2>Tickets please</h2>
+  <div class="row"><div class="grow"><p>Every student gets <b>2 paper tickets</b>. Three doors (chairs) block the walk to the board. Each door costs one ticket.</p><p class="big">Can you reach the board?</p><p class="muted">What do you need to plan before you start walking?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">You need <b>3 tickets</b> but have 2. You must <b>pick up</b> another ticket on the way. Charges in the game work the same: count them before you blast.</p></div></div>
+  <div class="note">Hide a spare ticket on the route. Students discover they must collect a resource before they can use it.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Quick review</span>
+  <h2>Blocks you know</h2>
+  <div class="row"><div class="grow"><p><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div> <div class="rep " style="display:inline-block"><div class="head">repeat until at flag</div><div class="inner"><span class="blk move">move forward</span></div></div></p><p><div class="rep logic" style="display:inline-block"><div class="head">if path ahead</div><div class="inner"><span class="blk move">move forward</span></div></div></p><p>New today: <span class="blk act">blast wall ahead</span> and a new check: <b>cracked wall ahead</b>.</p></div></div>
+  <div class="note">Everything from Lessons 1 to 19 still works. Today adds one block and one check.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Blast the <em>cracked</em> wall</h2>
+  <div class="row"><div class="board" data-map="#######|#Sb%.G#|#######" data-dir="1" style="--cell:60px"></div><div class="grow"><p>Drive onto the orange <b>charge</b> to pick it up. Facing the cracked wall, blast it. Then drive through.</p><div class="prog reveal"><span class="blk move">move forward</span><span class="blk act">blast wall ahead</span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div></div><p class="reveal" style="margin-top:14px"><span class="count">4 blocks</span></p></div></div>
+  <div class="note">Easy puzzle 20.1. One charge breaks one cracked wall. Solid rock never breaks.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Keys open <em>gates</em></h2>
+  <div class="row"><div class="board" data-map="#####|#k###|#SDG#|#####" data-dir="1" style="--cell:70px"></div><div class="grow"><p>The gold gate is locked. Drive over the <b>key</b> first. Then the gate opens like a road.</p><div class="prog reveal"><span class="blk move">turn left</span><span class="blk move">move forward</span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">2</span> times</div><div class="inner"><span class="blk move">turn left</span></div></div><span class="blk move">move forward</span><span class="blk move">turn left</span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">2</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div></div></div></div>
+  <div class="note">Easy puzzle 20.3. There is no "use key" block: picking it up is enough.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Check <em>before</em> you blast</h2>
+  <div class="row"><div class="board" data-map="#########|#S.%.%.G#|#########" data-dir="1" style="--cell:52px"></div><div class="grow"><p>You start with 2 charges. Only some squares have a wall. Blasting where there is no wall is a mistake.</p><div class="prog reveal"><div class="rep " style="display:inline-block"><div class="head">repeat until at flag</div><div class="inner"><div class="rep logic" style="display:inline-block"><div class="head">if cracked wall ahead</div><div class="inner"><span class="blk act">blast wall ahead</span></div></div><span class="blk move">move forward</span></div></div></div><p class="reveal" style="margin-top:14px"><span class="count">4 blocks</span>: check, maybe blast, then move</p></div></div>
+  <div class="note">Easy puzzle 20.6. The new check "cracked wall ahead" is in the if … else menu.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Let's try together · Puzzle 20.4</span>
+  <h2>Crystal vaults</h2>
+  <div class="row">
+      <div class="board" data-map="##########|##*#*#*###|##%#%#%###|#G.b.b.bS#|##########" data-dir="3" data-cell="56px"></div>
+      <div class="grow"><p>Each vault has a cracked door. What are the steps for one vault?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep "><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk move">move forward</span><span class="blk move">move forward</span><span class="blk move">turn right</span><span class="blk act">blast wall ahead</span><span class="blk move">move forward</span><span class="blk move">move forward</span><span class="blk act">collect crystal</span><span class="blk move">turn right</span><span class="blk move">turn right</span><span class="blk move">move forward</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div><span class="blk move">move forward</span></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">14 blocks</span></p></div></div>
+  <div class="note">Puzzle 20.4: forward 2 (pick up a charge), turn right, blast, forward 2, collect, turn around, forward 2, turn right. Repeat it 3 times, then forward. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Think, pair, share · Puzzle 20.8</span>
+  <h2>Crack maze</h2>
+  <div class="row">
+      <div class="board" data-map="##########|#....%..S#|#.########|#%##G..%##|#.#####.##|#....%..##|##########" data-dir="3" data-cell="56px"></div>
+      <div class="grow"><p>Walls, roads and corners. In which order do you check?</p>
+        <div class="prog reveal" style="font-size:26px"><div class="rep "><div class="head">repeat until at flag</div><div class="inner"><div class="rep logic"><div class="head">if cracked wall ahead</div><div class="inner"><span class="blk act">blast wall ahead</span></div><div class="elsel">else</div><div class="inner"><div class="rep logic"><div class="head">if path ahead</div><div class="inner"><span class="blk move">move forward</span></div><div class="elsel">else</div><div class="inner"><span class="blk move">turn left</span></div></div></div></div></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">6 blocks</span></p></div></div>
+  <div class="note">Puzzle 20.8: cracked wall ahead? Blast. Else path ahead? Forward. Else turn left. All inside repeat until at flag. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">When it doesn't work</span>
+  <h2>Debugging tips</h2>
+  <ul style="font-size:30px"><li><b>Charge first.</b> Drive onto an orange charge before you blast. The box above the board counts your charges.</li><li><b>Face the wall.</b> Blast breaks the cracked wall straight ahead. Solid rock never breaks.</li><li><b>Blast, then drive.</b> After the blast, move forward into the hole.</li><li><b>Key, then gate.</b> The gold gate stays shut until the rover has the key.</li></ul>
+  <div class="note">The most common mistake is blasting without a charge, or blasting rock.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Classwork · 12 minutes</span>
+  <h2>Unplugged practice</h2>
+  <div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right<br>C = collect crystal<br>B = blast wall ahead</p>
+    <p class="code" style="font-size:26px;margin:0 0 6px">B</p><p class="code" style="font-size:26px;margin:0 0 6px">if cracked wall ahead [ B ]</p></div>
+    <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. Blast or not?<br>D. Design your own</p></div></div>
+  <div class="note">Hand out the Lesson 20 classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.</div>
+</section>
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">Your turn</span>
+  <h1 style="margin:18px 0 22px">Now <em>code</em> it!</h1>
+  <p style="font-size:34px">Go to <b>cyberteaches.com/academy</b>, sign in, and solve puzzles <b>20.1 to 20.10</b>.</p>
+  <p style="font-size:28px;opacity:.85">Count the walls and the charges before you run.</p>
+  <div class="note">Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <p>The rover has 1 charge. A cracked wall is right in front of it, and the flag is on the square just past the wall. Write the program.</p>
+    <p class="reveal" style="margin-top:20px"><span class="code">B F F</span> · 3 blocks</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal the answer with → after students have written theirs.</div>
+</section>
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

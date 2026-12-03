@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 21 Slides · And, or, not · Easy level</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-easy" style="--lv:#2E9363;--lv-ink:#FFFFFF;--lv-soft:#DDF2E6">
+<div class="lvlrib"><b>Easy level</b> · made for the Easy puzzles · <a href="../../../#easy">all Easy resources</a></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">CyberTeaches Academy · Lesson 21 · Easy level</span>
+  <h1 style="margin:18px 0 22px">And, or, <em>not</em></h1>
+  <p style="font-size:32px;max-width:900px">Join two checks into one smart decision.</p>
+  <div class="foot"><span>cyberteaches.com/academy</span><span>Press → to start</span></div>
+  <div class="note">Students join two checks with and / or, and use not (the "no …" checks). Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:34px"><li>Use <b>and</b>: yes only when both checks are yes</li><li>Use <b>or</b>: yes when at least one check is yes</li><li>Use <b>not</b> (the "no …" checks) to flip an answer</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket at the end.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Warm-up · 3 minutes</span>
+  <h2>Stand up if …</h2>
+  <div class="row"><div class="grow"><p class="big">Stand up if you are wearing <b>black</b> AND you have a <b>pet</b>.</p><p class="big">Now: stand up if you are wearing black OR you have a pet.</p><p class="muted">Which question made more people stand?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0"><b>or</b> makes more people stand: one yes is enough. <b>and</b> needs both answers to be yes.</p></div></div>
+  <div class="note">Add a third round: "Stand up if you are NOT wearing black." Not flips the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2><em>and</em>: both must be yes</h2>
+  <div class="row"><div class="board" data-map="######|##.#G#|#S...#|####.#|######" data-dir="1" style="--cell:60px"></div><div class="grow"><p>Turn left only at the <b>crossroads</b>, where the road is open on both sides.</p><div class="prog reveal" style="font-size:22px"><div class="rep " style="display:inline-block"><div class="head">repeat until at flag</div><div class="inner"><div class="rep logic" style="display:inline-block"><div class="head">if path left <b>and</b> path right</div><div class="inner"><span class="blk move">turn left</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">move forward</span></div></div></div><p class="reveal" style="margin-top:14px">The side road on the left alone does not count.</p></div></div>
+  <div class="note">Easy puzzle 21.1. "Path left" alone would turn into the dead-end side road.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2><em>or</em>: one yes is enough</h2>
+  <div class="row"><div class="board" data-map="#######|##.####|#S*.*G#|####.##|#######" data-dir="1" style="--cell:60px"></div><div class="grow"><p>A crystal waits wherever a side road starts, on the left <b>or</b> on the right.</p><div class="prog reveal" style="font-size:22px"><div class="rep " style="display:inline-block"><div class="head">repeat until at flag</div><div class="inner"><div class="rep logic" style="display:inline-block"><div class="head">if path left <b>or</b> path right</div><div class="inner"><span class="blk act">collect crystal</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">move forward</span></div></div></div></div></div>
+  <div class="note">Easy puzzle 21.3. One check for both sides.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Yes and no <em>table</em></h2>
+  <div class="row"><div class="grow"><p>Every check answers <b>yes</b> (true) or <b>no</b> (false).</p><table style="border-collapse:collapse;font-size:24px;margin-top:10px"><tr><th style="padding:4px 14px">path left</th><th style="padding:4px 14px">path right</th><th style="padding:4px 14px">and</th><th style="padding:4px 14px">or</th></tr>
+  <tr><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">yes</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">yes</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">yes</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">yes</td></tr><tr><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">yes</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">no</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">no</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">yes</td></tr><tr><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">no</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">yes</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">no</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">yes</td></tr><tr><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">no</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc">no</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">no</td><td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc;font-weight:700">no</td></tr></table></div><div class="box" style="width:380px"><p class="big" style="margin:0 0 8px">Not</p><p style="margin:0">"no path ahead" is the opposite of "path ahead". If the road is blocked, it says yes.</p></div></div>
+  <div class="note">Read each row aloud: "path left yes, path right no: and says no, or says yes."</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2><em>Not</em>: rock or crack?</h2>
+  <div class="row"><div class="board" data-map="######|#S.%.#|####.#|####G#|######" data-dir="1" style="--cell:60px"></div><div class="grow"><p>A cracked wall and rock both block the road. Turn only at <b>rock</b>: no path ahead <b>and</b> no cracked wall ahead.</p><div class="prog reveal" style="font-size:20px"><div class="rep " style="display:inline-block"><div class="head">repeat until at flag</div><div class="inner"><div class="rep logic" style="display:inline-block"><div class="head">if no path ahead <b>and</b> no cracked wall ahead</div><div class="inner"><span class="blk move">turn right</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><div class="rep logic" style="display:inline-block"><div class="head">if cracked wall ahead</div><div class="inner"><span class="blk act">blast wall ahead</span></div></div><span class="blk move">move forward</span></div></div></div></div></div>
+  <div class="note">Easy puzzle 21.4 (you start with 1 charge). The "no …" checks are in every check menu in this lesson.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Let's try together · Puzzle 21.1</span>
+  <h2>Crossroads</h2>
+  <div class="row">
+      <div class="board" data-map="######|##.#G#|#S...#|####.#|######" data-dir="1" data-cell="88px"></div>
+      <div class="grow"><p>Only one square is a crossroads. Which check is only yes there?</p>
+        <div class="prog reveal" style="font-size:26px"><div class="rep "><div class="head">repeat until at flag</div><div class="inner"><div class="rep logic"><div class="head">if path left <b>and</b> path right</div><div class="inner"><span class="blk move">turn left</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">move forward</span></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">4 blocks</span></p></div></div>
+  <div class="note">Puzzle 21.1: if path left and path right, turn left. Then forward. Repeat until at flag. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Think, pair, share · Puzzle 21.4</span>
+  <h2>Crack or rock</h2>
+  <div class="row">
+      <div class="board" data-map="######|#S.%.#|####.#|####G#|######" data-dir="1" data-cell="88px"></div>
+      <div class="grow"><p>Rock means turn, a cracked wall means blast. How can the rover tell them apart?</p>
+        <div class="prog reveal" style="font-size:26px"><div class="rep "><div class="head">repeat until at flag</div><div class="inner"><div class="rep logic"><div class="head">if no path ahead <b>and</b> no cracked wall ahead</div><div class="inner"><span class="blk move">turn right</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><div class="rep logic"><div class="head">if cracked wall ahead</div><div class="inner"><span class="blk act">blast wall ahead</span></div><div class="elsel">else</div><div class="inner">&nbsp;</div></div><span class="blk move">move forward</span></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">6 blocks</span></p></div></div>
+  <div class="note">Puzzle 21.4: if no path ahead and no cracked wall ahead, turn right. If cracked wall ahead, blast. Then forward. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">When it doesn't work</span>
+  <h2>Debugging tips</h2>
+  <ul style="font-size:30px"><li><b>Say it as a sentence:</b> "If there is a path left <b>and</b> a path right, turn left."</li><li><b>and</b> needs both answers to be yes. <b>or</b> needs only one.</li><li><b>Not flips it.</b> "No path ahead" is yes when the road is blocked.</li><li><b>Test on paper.</b> Point at a square and answer both checks before you run.</li></ul>
+  <div class="note">Use the yes and no table whenever students are unsure.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Classwork · 12 minutes</span>
+  <h2>Unplugged practice</h2>
+  <div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right<br>C = collect crystal<br>B = blast wall ahead</p>
+    <p class="code" style="font-size:26px;margin:0 0 6px">if path left and path right [ L ]</p><p class="code" style="font-size:26px;margin:0 0 6px">if path left or path right [ C ]</p><p class="code" style="font-size:26px;margin:0 0 6px">if no path ahead [ … ]</p></div>
+    <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. And or or?<br>D. Design your own</p></div></div>
+  <div class="note">Hand out the Lesson 21 classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.</div>
+</section>
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">Your turn</span>
+  <h1 style="margin:18px 0 22px">Now <em>code</em> it!</h1>
+  <p style="font-size:34px">Go to <b>cyberteaches.com/academy</b>, sign in, and solve puzzles <b>21.1 to 21.10</b>.</p>
+  <p style="font-size:28px;opacity:.85">Say the check as a sentence before you run it.</p>
+  <div class="note">Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <p>Which check is only yes at a crossroads (open on both sides)? Which check is yes at every side road?</p>
+    <p class="reveal" style="margin-top:20px"><b>path left and path right</b> · <b>path left or path right</b></p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal the answer with → after students have written theirs.</div>
+</section>
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

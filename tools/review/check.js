@@ -6,7 +6,13 @@
 const unit = +(process.argv[2] || 1);
 const R = require(`../../academy/review/unit-${unit}/data.js`);
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], TD = { '^': 0, '>': 1, 'v': 2, '<': 3 };
-const T = { F: 'forward', L: 'left', R: 'right', C: 'collect', X: 'fire' };
+const T = { F: 'forward', L: 'left', R: 'right', C: 'collect', X: 'fire', B: 'blast', call: 'call' };
+const CONDS = ['ahead', 'left', 'right', 'crystal', 'tank', 'cracked'];
+const okCond = c => { const b = c[0] === '!' ? c.slice(1) : c; if (!CONDS.includes(b)) throw new Error('bad condition ' + c); return c };
+// Unit 4 on (walls, charges, keys, gates, and / or / not, while, functions with inputs, lists) uses the
+// teacher-resources simulator (tools/teacher-resources/build.js), which knows those rules.
+const bsrc = require('fs').readFileSync(require('path').join(__dirname, '../teacher-resources/build.js'), 'utf8');
+const simulateNew = new Function(bsrc.slice(bsrc.indexOf('const DX'), bsrc.indexOf('// ---------- helpers')) + '; return simulate;')();
 function parse(src) {
   const t = src.replace(/\[/g, ' [ ').replace(/\]/g, ' ] ').trim().split(/\s+/); let i = 0;
   const body = () => { if (t[i++] !== '[') throw new Error('expected [ in ' + src); const b = list(); i++; return b };
@@ -15,12 +21,25 @@ function parse(src) {
     else if (w === 'until') { i++; out.push({ type: 'until', body: body() }) }
     else if (w === 'untilclear') out.push({ type: 'untilclear', body: body() });
     else if (w === 'iftank') out.push({ type: 'iftank', body: body() });
-    else if (w === 'if') { const cond = t[i++]; if (!['ahead', 'left', 'right', 'crystal', 'tank'].includes(cond)) throw new Error('bad condition ' + cond);
+    else if (w === 'if') { const cond = okCond(t[i++]);
       const n = { type: 'ifelse', cond, body: body(), elseBody: [] }; if (t[i] === 'else') { i++; n.elseBody = body() } out.push(n) }
+    else if (w === 'ifl') { const cond = okCond(t[i++]), op = t[i++], cond2 = okCond(t[i++]); if (!['and', 'or'].includes(op)) throw new Error('bad op ' + op);
+      const n = { type: 'iflogic', cond, op, cond2, body: body(), elseBody: [] }; if (t[i] === 'else') { i++; n.elseBody = body() } out.push(n) }
+    else if (w === 'while') out.push({ type: 'while', cond: okCond(t[i++]), body: body() });
+    else if (w === 'function') out.push({ type: 'func', body: body() });
+    else if (w === 'defn') out.push({ type: 'funcn', body: body() });
+    else if (w === 'repn') out.push({ type: 'repeatn', body: body() });
+    else if (w === 'each') out.push({ type: 'foreach', body: body() });
+    else if (w === 'repi') out.push({ type: 'repeatitem', body: body() });
+    else if (w === 'calln') { const v = t[i++]; out.push({ type: 'calln', n: /^\d+$/.test(v) ? +v : v }) }
+    else if (w === 'add') out.push({ type: 'listadd', n: +t[i++] });
+    else if (w === 'set') out.push({ type: 'set', n: +t[i++] });
+    else if (w === 'change') out.push({ type: 'change', d: +t[i++] });
     else { if (!T[w]) throw new Error('bad block ' + w + ' in ' + src); out.push({ type: T[w] }) } } return out };
   return list();
 }
-function simulate(map, dir, prog, shells) {
+function simulate(map, dir, prog, shells, q) {
+  if (unit >= 4) return simulateNew(map, dir, prog, { charges: q && q.charges || 0 });
   const g = map.map(r => [...r]); let x, y; const gems = new Set(), tanks = new Map(); let goal = null;
   g.forEach((r, yy) => r.forEach((c, xx) => { const k = xx + ',' + yy;
     if (c === 'S') { x = xx; y = yy } if (c === '*') gems.add(k); if (c === 'G') goal = k; if (c in TD) tanks.set(k, { dir: TD[c], alert: false }) }));
@@ -67,21 +86,21 @@ for (const [id, q] of all) {
   if (q.map) { const w = q.map[0].length; if (q.map.some(r => r.length !== w)) fail(id + ': map rows differ in length') }
   if (q.kind !== 'num' && !(q.a >= 0 && q.a < q.opts.length)) fail(id + ': answer index out of range');
   if (q.map && q.opts && q.opts.every(o => o.p)) {
-    const res = q.opts.map(o => { const p = parse(o.p), r = simulate(q.map, q.dir, p, q.shells); return { ...r, won: r.won && (!q.maxBlocks || blocks(p) <= q.maxBlocks), n: blocks(p) } });
+    const res = q.opts.map(o => { const p = parse(o.p), r = simulate(q.map, q.dir, p, q.shells, q); return { ...r, won: r.won && (!q.maxBlocks || blocks(p) <= q.maxBlocks), n: blocks(p) } });
     const wins = res.map(r => r.won);
     if (!wins[q.a] || wins.filter(Boolean).length !== 1) fail(`${id}: wins ${JSON.stringify(wins)}, answer ${q.a} ` + JSON.stringify(res.map(r => r.fail || (r.won ? 'won' : `left ${r.left} tanks ${r.tanksLeft} flag ${r.atFlag} blocks ${r.n}`))));
   }
   if (q.kind === 'num' && q.map) {
-    const r = simulate(q.map, q.dir, parse(q.prog), q.shells); console.log(id, q.prog, '=>', q.a, JSON.stringify({ ...r, ran: undefined }), JSON.stringify(r.ran));
+    const r = simulate(q.map, q.dir, parse(q.prog), q.shells, q); console.log(id, q.prog, '=>', q.a, JSON.stringify({ ...r, ran: undefined }), JSON.stringify(r.ran || {}));
     if (r.fail) fail(id + ': program fails: ' + r.fail);
     const m = q.q.match(/<b>(move forward|turn left|turn right|collect crystal|fire cannon)<\/b>/), key = m && { 'move forward': 'forward', 'turn left': 'left', 'turn right': 'right', 'collect crystal': 'collect', 'fire cannon': 'fire' }[m[1]];
-    const got = key ? r.ran[key] : /destroy/.test(q.q) ? r.destroyed : /left<\/b>/.test(q.q) ? r.left : null;
+    const got = unit >= 4 ? (/blast/.test(q.q) ? r.blasted : /charges? (are )?left/.test(q.q) ? r.charges : /crystals?.*left/.test(q.q) ? r.left : /collect/.test(q.q) ? r.collected : /steps<\/b>/.test(q.q) ? r.steps : /list/.test(q.q) ? r.list : key ? r.ran[key] || 0 : null) : key ? r.ran[key] : /destroy/.test(q.q) ? r.destroyed : /left<\/b>/.test(q.q) ? r.left : null;
     if (got === null) console.log('  (checked by eye)'); else if (got !== q.a) fail(`${id}: simulator says ${got}, answer says ${q.a}`);
   }
   if (q.kind === 'num' && !q.map) { const p = parse(q.prog), want = /blocks/.test(q.q) ? blocks(p) : count(p, 'collect');
     if (want !== q.a) fail(`${id}: computed ${want}, answer says ${q.a}`) }
 }
-for (const [i, d] of R.ideas.entries()) if (d.map) { const r = simulate(d.map, d.dir, parse(d.p)); if (!r.won) fail('idea ' + (i + 1) + ' ' + JSON.stringify(r)) }
+for (const [i, d] of R.ideas.entries()) if (d.map) { const r = simulate(d.map, d.dir, parse(d.p), null, d); if (!r.won) fail('idea ' + (i + 1) + ' ' + JSON.stringify(r)) }
 for (const s of R.recap) parse(s.p);
 for (const b of R.blocks || []) parse(b[1]);
 console.log(bad ? bad + ' problem(s)' : `All unit ${unit} review questions check out.`); process.exit(bad ? 1 : 0);

@@ -252,4 +252,22 @@ module.exports = {
     code: 'Students solve puzzles 19.1 to 19.10: a short patrol, small double laps, row checks, tank corners, rock hurdles, growing pockets, pockets on both sides, tank stairs, crystal check stairs and a final challenge.',
   },
 },
+20: {
+  together: [{ k: 4, ask: 'Cracked walls guard the crystals in the road. What is the pattern?', note: 'Puzzle 20.4: forward onto the charge, blast, forward 2, collect. Repeat it 2 times, then forward to the flag.' }, { k: 8, ask: 'Walls, roads and corners. In which order do you check?', note: 'Puzzle 20.8: cracked wall ahead? Blast. Else path ahead? Forward. Else turn right. All inside repeat until at flag.' }],
+  plan: {
+    code: 'Students solve puzzles 20.1 to 20.10: a first blast, two walls in a row, a key and gate, crystals behind walls, stairs with walls, checks for cracks, crack stairs, a small crack maze, a key mission and a demolition mission.',
+  },
+},
+21: {
+  together: [{ k: 1, ask: 'Only one square is a crossroads. Which check is only yes there?', note: 'Puzzle 21.1: if path left and path right, turn left. Then forward. Repeat until at flag.' }, { k: 4, ask: 'Rock means turn, a cracked wall means blast. How can the rover tell them apart?', note: 'Puzzle 21.4: if no path ahead and no cracked wall ahead, turn right. If cracked wall ahead, blast. Then forward.' }],
+  plan: {
+    code: 'Students solve puzzles 21.1 to 21.10: a crossroads, two crossroads, side roads, crack or rock, crystal crossroads, a gate crossroads, a crack crossroads, crack or rock with crystals, side roads with a wall and a logic mission (small maps).',
+  },
+},
+22: {
+  together: [{ k: 3, ask: 'Cracked walls come in a group. Which two while loops do you need?', note: 'Puzzle 22.3: repeat while path ahead (forward), then repeat while cracked wall ahead (blast, forward). Repeat until at flag.' }, { k: 8, ask: 'When the rover stops, is it rock or a cracked wall?', note: 'Puzzle 22.8: repeat while path ahead (forward, if crystal here collect). Then if cracked wall ahead blast, else turn right.' }],
+  plan: {
+    code: 'Students solve puzzles 22.1 to 22.10: drive to the wall, a crystal hunt, a wall run, spiral crystals, corner crystals, a crack spiral, a zigzag, while and if, ledges and a final mission (small maps).',
+  },
+},
 };
