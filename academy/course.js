@@ -2547,34 +2547,55 @@ const ORDER = [...LEVELS].sort((a,b)=>a.unit-b.unit || LEVEL_ORDER.indexOf(a.lev
 const LEVELS_AVAILABLE = LEVEL_ORDER.filter(v=>LEVELS.some(l=>l.level===v));   // levels that have puzzles
 const levelsOf = (level, unit) => ORDER.filter(l=>l.level===level && (unit==null || l.unit===unit));   // puzzles of one level, in play order
 
-// Ranks: students are promoted as they solve puzzles (Kevin 2026-12-03: General only after finishing every lesson).
-// The number is puzzles solved; General = the whole course at one level (19 lessons x 10 = 190). Shared by the student site,
-// the teacher dashboard and the certificates. Leaderboards still sort by stars.
-const RANKS = [[0,'Recruit'],[10,'Private'],[25,'Corporal'],[45,'Sergeant'],[65,'Staff Sergeant'],[90,'Lieutenant'],
-  [110,'Captain'],[135,'Major'],[160,'Colonel'],[190,'General']];
-RANKS[RANKS.length-1][0] = Math.min(...LEVELS_AVAILABLE.map(v=>levelsOf(v).length));
+// Ranks (Kevin 2026-12-03): 20 army ranks earned with stars. General is only for finishing every lesson at one level;
+// stars alone go up to Lieutenant General. Shared by the student site, the teacher dashboard and the certificates.
+const RANKS = [[0,'Private'],[15,'Corporal'],[30,'Specialist Corporal'],[50,'Specialist Sergeant'],[70,'Sergeant'],
+  [95,'Staff Sergeant'],[120,'Sergeant First Class'],[150,'Master Sergeant'],[180,'Sergeant Major'],[210,'Third Lieutenant'],
+  [240,'Second Lieutenant'],[270,'First Lieutenant'],[300,'Captain'],[330,'Major'],[360,'Lieutenant Colonel'],[390,'Colonel'],
+  [420,'Brigadier General'],[450,'Major General'],[490,'Lieutenant General'],[Infinity,'General'],[Infinity,'Field Marshal']];
+const GENERAL = 19, FIELD_MARSHAL = 20;
+// Field Marshal (Kevin 2026-12-03): a General who has also won at least 100 battles, Duels and Flag Races together.
+const MARSHAL_WINS = 100;
 // Army-style insignia for each rank, as an inline SVG (height follows font-size via the .insig class):
-// Recruit plain disc · Private 1 chevron · Corporal 2 · Sergeant 3 · Staff Sergeant 3 + rocker · Lieutenant 1 bar ·
-// Captain 2 bars · Major gold oak leaf · Colonel silver eagle · General 4 stars.
+// enlisted = gold chevrons (on top) and rockers (below), Specialists add rockers to 2 chevrons, Sergeant Major adds a star;
+// officers = bronze/gold/silver bars, gold/silver oak leaf, silver eagle, then 1 to 4 silver stars for the generals.
 function insigniaSvg(i, size=22){
-  const gold='#C9971A', silver='#9AA3AD', chev=(n,rocker)=>{ let d=''; for(let k=0;k<n;k++){ const y=12+k*7; d+=`<path d="M8 ${y+7} 20 ${y} 32 ${y+7}" fill="none" stroke="${gold}" stroke-width="3.5" stroke-linejoin="round"/>` }
-    if(rocker) d+=`<path d="M9 36q11 7 22 0" fill="none" stroke="${gold}" stroke-width="3.5" stroke-linecap="round"/>`; return d };
-  const bar=n=> n===1 ? `<rect x="14" y="8" width="12" height="24" rx="2" fill="${gold}"/>` : `<rect x="8" y="8" width="10" height="24" rx="2" fill="${silver}"/><rect x="22" y="8" width="10" height="24" rx="2" fill="${silver}"/>`;
-  const star=(x,y,r=5)=>{ let pts=[]; for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=k%2?r*0.45:r; pts.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1)) } return `<polygon points="${pts.join(' ')}" fill="${silver}"/>` };
+  const gold='#C9971A', silver='#9AA3AD', bronze='#A9693A';
+  const chev=(n,rockers=0,top=6)=>{ let d=''; for(let k=0;k<n;k++){ const y=top+k*6.5; d+=`<path d="M8 ${y+7} 20 ${y} 32 ${y+7}" fill="none" stroke="${gold}" stroke-width="3.4" stroke-linejoin="round"/>` }
+    for(let k=0;k<rockers;k++){ const y=top+n*6.5+3.5+k*4.8; d+=`<path d="M8 ${y}q12 7 24 0" fill="none" stroke="${gold}" stroke-width="3.2" stroke-linecap="round"/>` } return d };
+  const bar=(c,x=14,w=12)=>`<rect x="${x}" y="8" width="${w}" height="24" rx="2" fill="${c}"/>`;
+  const star=(x,y,r=5,c=silver)=>{ let pts=[]; for(let k=0;k<10;k++){ const a=-Math.PI/2+k*Math.PI/5, rr=k%2?r*0.45:r; pts.push((x+rr*Math.cos(a)).toFixed(1)+','+(y+rr*Math.sin(a)).toFixed(1)) } return `<polygon points="${pts.join(' ')}" fill="${c}"/>` };
+  const leaf=(c,ink)=>`<path d="M20 5c7 3 11 9 10 17-1 6-5 10-10 12-5-2-9-6-10-12-1-8 3-14 10-17z" fill="${c}"/><path d="M20 10v22M20 18l-5-4M20 18l5-4M20 25l-5-3M20 25l5-3" stroke="${ink}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
   const art=[
-    `<circle cx="20" cy="20" r="9" fill="none" stroke="${silver}" stroke-width="3"/>`,
-    chev(1), chev(2), chev(3), chev(3,true), bar(1), bar(2),
-    `<path d="M20 5c7 3 11 9 10 17-1 6-5 10-10 12-5-2-9-6-10-12-1-8 3-14 10-17z" fill="${gold}"/><path d="M20 10v22M20 18l-5-4M20 18l5-4M20 25l-5-3M20 25l5-3" stroke="#7A5A08" stroke-width="1.5" fill="none" stroke-linecap="round"/>`,
+    chev(1,0,14), chev(2,0,11), chev(2,1,8), chev(2,2,6), chev(3,0,8),
+    chev(3,1,4), chev(3,2,2), chev(3,3,0), chev(3,2,1)+star(20,35,4.5,gold),
+    bar(bronze), bar(gold), bar(silver), bar(silver,8,10)+bar(silver,22,10),
+    leaf(gold,'#7A5A08'), leaf(silver,'#5F6872'),
     `<path d="M20 9c-2 4-6 6-11 6 2 4 5 6 9 7-1 3-2 5-2 8l4-3 4 3c0-3-1-5-2-8 4-1 7-3 9-7-5 0-9-2-11-6z" fill="${silver}"/><circle cx="20" cy="8" r="2.5" fill="${silver}"/>`,
+    star(20,20,12), star(11,20,8)+star(29,20,8), star(20,11,7.5)+star(11,28,7.5)+star(29,28,7.5),
     star(11,11,8)+star(29,11,8)+star(11,29,8)+star(29,29,8),
+    `<circle cx="20" cy="20" r="18" fill="none" stroke="${gold}" stroke-width="2.2"/>`+[0,1,2,3,4].map(k=>{ const a=-Math.PI/2+k*2*Math.PI/5; return star(20+10*Math.cos(a),20+10*Math.sin(a),5.6,gold) }).join(''),
   ];
   return `<svg class="insig" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">${art[Math.max(0,Math.min(i,art.length-1))]}</svg>`;
 }
 const totalStars = progress => LEVELS.reduce((s,l)=>s+((progress||{})[l.n]||0),0);
 const totalSolved = progress => LEVELS.filter(l=>(progress||{})[l.n]>0).length;   // puzzles solved, every level
-function rankFor(solved){
-  let i=0; while(i+1<RANKS.length && solved>=RANKS[i+1][0]) i++;
-  return {i, title:RANKS[i][1], min:RANKS[i][0], next:RANKS[i+1]||null};
+const COURSE_PUZZLES = Math.min(...LEVELS_AVAILABLE.map(v=>levelsOf(v).length));   // one level's whole course (190)
+const courseDone = progress => LEVELS_AVAILABLE.some(v=>levelsOf(v).every(l=>(progress||{})[l.n]>0));
+// done: every lesson finished (General). Without it the top is Lieutenant General, and next points at General.
+// wins: Duel + Flag Race wins; a General with MARSHAL_WINS of them is Field Marshal.
+function rankFor(stars, done, wins=0){
+  if(done && wins>=MARSHAL_WINS) return {i:FIELD_MARSHAL, title:RANKS[FIELD_MARSHAL][1], min:RANKS[GENERAL-1][0], next:null};
+  if(done) return {i:GENERAL, title:RANKS[GENERAL][1], min:RANKS[GENERAL-1][0], next:RANKS[FIELD_MARSHAL]};
+  let i=0; while(i+1<GENERAL && stars>=RANKS[i+1][0]) i++;
+  return {i, title:RANKS[i][1], min:RANKS[i][0], next:RANKS[i+1]};
+}
+const rankOf = (progress, wins=0) => rankFor(totalStars(progress), courseDone(progress), wins);
+// Duel + Flag Race wins per student in a class: {uid: wins}, from classes/{code}/duelBoard and raceBoard.
+async function classBattleWins(db, code){
+  const out={}, add=s=>s.docs.forEach(d=>{ out[d.id]=(out[d.id]||0)+(Number(d.data().wins)||0) });
+  const [a,b]=await Promise.all(['duelBoard','raceBoard'].map(k=>db.collection('classes').doc(code).collection(k).get().catch(e=>{ console.error(e); return {docs:[]} })));
+  add(a); add(b); return out;
 }
 // Lesson score out of 100 for the teacher dashboard: each puzzle counts 3 stars = 100, 2 stars = 90, 1 star = 80, unsolved = 0.
 const STAR_SCORE = [0,80,90,100];
