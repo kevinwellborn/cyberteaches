@@ -30,7 +30,7 @@ Rules:
 - **Gate Keeper:** a stone knight with a great sword stands in front of the temple exit. At the end of Unit 1 the explorer meets it, and the normal short sword bounces off ("Clang!"). It says: *come back with a stronger blade*.
 - **Quest Map:** on the Python home page. It shows the gate, the 4 material doors (one per unit) and the forge. It marks what the student already has.
 - **Materials:** 🔨 hammer (Unit 1 boss), 🪨 iron ore (Unit 2 boss), 🔥 fire crystal (Unit 3 boss) and 🪵 hard wood (Unit 4 boss). The win screen shows "🎁 New material".
-- **Forge:** in Unit 5 the student uses a `while` loop to hammer the blade until it is ready (`hero.hammer()`, `sword_ready()`).
+- **Forge:** in Unit 5 (L15, level 9) the student uses `while not` loops at the forge tile `A`: `hero.pump()` until `hero.forge_hot()`, then `hero.hammer()` until `hero.ready()` (level fields `heat`, `forge`, `makes`). Floodgate wheels `V`: `hero.turn_wheel()` until `hero.water_off()` (`wheels: [turns...]`); the door stays shut until every wheel is shut and the forge is done. Too many turns, pumps or hits fails, so counting with `for` breaks on the variants. `PQ_BLADE = {forge: '36-9', gate: '36-10'}` drives the Quest Map, the story card and the win messages.
 - **Return:** with the Temple Blade, the student goes back to the gate level and beats the Gate Keeper.
 - **Game action per concept:**
   - Unit 2 (loops): earn the shield.
@@ -171,4 +171,5 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 | Python Duel (⚔ on the home page, `#duel`, academy/python/pyduel.js): same new temple for both players, 2 minutes, fewest lines wins, faster breaks a tie. Shares the Rover Duel rules, trophies and teacher on/off switch; Python duels use a negative seed so Rover and Python players never meet | Live (PR #139) |
 | L3 Commands challenge (n 31): bug hunt, 12 levels with broken start code (`fix: true`), video + Learn, Quiz Battle py31, lesson plan + classwork; last level (`gateNext`) leads to the Gate Keeper (PQ_STORY.gate now after L3) | Live (PR #143 + answer key) |
 | L12 if / else challenge (n 35): `or` (pit or spikes, gem or key, guard or guardian) + master duels, 12 levels with variants, Ember the baby dragon rescue (new `dragon` captive art, game.js v15), video + Learn, Quiz Battle py35, lesson plan + classwork | Live (PR #145 + answer key) |
-| L15-L18, L21, Gate Keeper return | To do |
+| L15 Until (n 36): `while not`, Flooding temple floodgates, Shelly the sea turtle, forge (pickaxe, sword, Temple Blade), Gate Keeper return as a duel (`keeperMoves`, `blade: true`, `sword: 5`); new `flood` theme, game.js v16, video + Learn, Quiz Battle py36, lesson plan + classwork | Live (this PR) |
+| L16-L18 variables, L21 return | To do |
