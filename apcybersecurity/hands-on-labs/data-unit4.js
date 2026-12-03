@@ -182,7 +182,7 @@
         parts: [
           { p: '(a) Identify the two attacks shown, and quote the log entry that is evidence for each. (3.5.E)', model: 'MAC flooding: \'port 23 learned 214 MAC addresses in 30 s\'; ARP poisoning: \'10.0.4.1 (router) now maps to 9E:1F:03:77:AB:C4 (baseline 3C:84:6A:00:00:01)\' and 380 unrequested ARP replies.' },
           { p: '(b) Explain how a SIEM would help the school\'s security team with events like these. (3.5.A)', model: 'It collects switch and NIDS logs in one place and correlates them into one alert, so analysts see one attack story instead of separate minor events.' },
-          { p: '(c) Recommend a NIDS or a NIPS for the school\'s server segment, and justify your choice with one trade-off. (3.5.C, 3.5.D)', model: 'A NIDS: a NIPS acting on a false positive could block staff from the grade server; a NIDS alerts without blocking (a NIPS fits better at the internet edge where speed matters).' }
+          { p: '(c) Recommend a NIDS or a NIPS for the school\'s server segment, and justify your choice with one trade-off. (3.5.C, 3.5.D)', model: 'A NIDS: a NIPS acting on a false positive could block teachers from the server that holds grades; a NIDS alerts without blocking (a NIPS fits better at the internet edge where speed matters).' }
         ] }
     },
     worksheet: {
