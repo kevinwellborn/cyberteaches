@@ -53,7 +53,7 @@ const UNITS = [
    concept:'Real missions with limits: only so many shells and only so many blocks. Too many tanks to fire one by one, so find the pattern and use repeat.',
    intro:['No new blocks, but bigger missions with <b>limits</b>. Each puzzle shows how many shells you have and the most blocks your program can use.',
           'There are too many tanks to drag in one fire block for each. Find the pattern and put it inside a <b>repeat</b>.',
-          'You get a few extra blocks, so you do not need the shortest program to win. Match the goal for 3 stars, stay close for 2, and any working program inside the limit earns 1.']},
+          'You get a few extra blocks, so you do not need the shortest program to win. Match the goal for 3 stars, use just 1 block more for 2, and any working program inside the limit earns 1.']},
   {n:11, title:'If / else', color:'var(--b-move)', newBlocks:['ifelse'], video:'',
    concept:'Teach the rover to decide. "If / else" checks something about the world, runs one plan when it is true and the other plan when it is false, so one program can handle paths it has never seen.',
    intro:['The <b>if … else</b> block asks a question, like "is there a path ahead?". If the answer is yes, the rover runs the blocks in the top part. If not, it runs the blocks under <b>else</b>.',
@@ -2541,6 +2541,7 @@ LEVELS.forEach((l,i)=>{ l.level=l.level||'hard'; l.n=i+1; l.k=LEVELS.slice(0,i).
 // students cannot win by dragging in lots of blocks. Drive mode records moves instead, so it has no limit.
 // Lesson 10 (Tank missions) sets its own maxBlocks on each puzzle.
 const TANK_SLACK = 3;
+const STAR2_SLACK = 1;   // 2 stars: at most this many blocks over the goal (it was 3, or half the block limit's slack)
 LEVELS.forEach(l=>{ if(l.unit>=7 && l.unit<=9 && !l.drive && !l.maxBlocks) l.maxBlocks = l.ideal + TANK_SLACK });
 const ORDER = [...LEVELS].sort((a,b)=>a.unit-b.unit || LEVEL_ORDER.indexOf(a.level)-LEVEL_ORDER.indexOf(b.level) || a.k-b.k);
 const LEVELS_AVAILABLE = LEVEL_ORDER.filter(v=>LEVELS.some(l=>l.level===v));   // levels that have puzzles

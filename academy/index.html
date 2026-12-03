@@ -381,7 +381,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=23"></script>
+<script src="course.js?v=24"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
 <script src="sound.js?v=1"></script>
@@ -1219,7 +1219,8 @@ function finish(ok,msg){
   if(L.tourney){ tourneySolved(countBlocks()); return }   // Class Tournament: first to solve wins the match (see tourney.js)   // (the rover's spot is shared in the same save)   // Flag Race: first to the flag wins race stars (see race.js)
   const allCoins = world.m.coins>0 && world.coins===world.m.coins;
   const target = allCoins && L.idealBonus ? L.idealBonus : L.ideal;
-  const used=countBlocks(), stars = used<=target ? 3 : used<=target+(L.maxBlocks?Math.ceil((L.maxBlocks-target)/2):3) ? 2 : 1;
+  // Stars (Kevin 2026-12-03: harder, they drive the leaderboard): 3 = at or under the block goal, 2 = just 1 block over, 1 = any other working program.
+  const used=countBlocks(), stars = used<=target ? 3 : used<=target+STAR2_SLACK ? 2 : 1;
   const before=rankFor(totalSolved(progress));
   const certBefore=new Set(CERT_UNITS.filter(x=>certDone(progress, x.u, L.level)).map(x=>x.u));
   progress[L.n]=Math.max(progress[L.n]||0, stars); store.set('progress',progress);
@@ -1234,7 +1235,7 @@ function showWin(stars, used, target, promoted){
   const track=levelsOf(L.level), at=track.indexOf(L), nextL=track[at+1], last=!nextL, unitEnd = !last && nextL.unit!==L.unit;
   let msg = L.drive ? `You won in ${used} moves${stars<3?`. Can you do it in ${target}?`:'!'} Every button you pressed became a block, so your moves are now a program. Next, you write the program first and the rover drives itself.`
             : stars===3 ? `You solved it with ${used} blocks. That matches the goal of ${target}.`
-            : `You solved it with ${used} blocks. Can you do it in ${target}? Try again for 3 stars.`;
+            : `You solved it with ${used} blocks. Can you do it in ${target}? Match the goal for 3 stars${stars===1?` (${target+STAR2_SLACK} blocks gets 2)`:''}.`;
   const mc=world.m.coins;
   if(mc) msg += world.coins===mc ? (mc>1?` Bonus: you grabbed all ${mc} coins!`:' Bonus: you grabbed the coin!') : ` Bonus coins: ${world.coins} of ${mc}. Go back for the rest if you like a challenge.`;
   const extra = last ? ` Lesson ${L.unit} complete! More lessons are coming soon: ${UPCOMING.map(u=>u.title).join(', ')}.` : unitEnd ? ` Lesson ${L.unit} complete. Next up: Lesson ${L.unit+1}, ${UNITS[L.unit].title}.` : '';
