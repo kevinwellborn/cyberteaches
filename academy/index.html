@@ -177,6 +177,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .chip.bump{animation:chipbump .35s}
 @keyframes chipbump{50%{transform:scale(1.15)}}
 .unit.review{border-left:8px solid #7A4BD6;background:linear-gradient(90deg,#F1ECFB,var(--panel) 40%)}
+.unit.review.cert{border-left-color:#C99A2E;background:linear-gradient(90deg,#FBF3DC,var(--panel) 40%)}
 .unit.locked{background:transparent;border-style:dashed}
 .unit.locked .unit-num{background:var(--line);color:var(--muted)}
 .unit.locked h2{color:var(--muted)}
@@ -380,7 +381,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=21"></script>
+<script src="course.js?v=22"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
 <script src="sound.js?v=1"></script>
@@ -490,6 +491,17 @@ function reviewCards(r){
     one(r.guideId, '📖', base+' study guide', 'Study guide', r.guideBlurb, r.path, `<a class="btn primary" href="${r.path}">📖 Open the study guide</a>`, 'Study guide'),
     // Quizzes are hidden, not just locked, until the teacher opens them.
     ...(isLocked(r.quizId) ? [] : [one(r.quizId, '✏️', base+' quiz', sc?'Turned in ✓':'Not taken yet', r.quizBlurb, r.path+'quiz.html', `<a class="btn primary" href="${r.path}quiz.html">✏️ ${sc?'See my quiz':'Take the quiz'}</a>`, 'Quiz')]) ];
+}
+// Unit certificate card, after the unit's last lesson (and its review): progress at the student's level, or the button once earned.
+let justCert=null;
+function certCard(cu){
+  const p=certProgress(progress, cu.u, curLevel), got=certLevel(progress, cu.u), card=h('article','unit review cert');
+  const href=`certificate.html?unit=${cu.u}&level=${got||curLevel}`;
+  card.innerHTML=`<div class="unit-num" style="background:${got?'#C99A2E':'var(--line)'}">🎓</div>
+    <div><span class="label">Lessons ${cu.from}-${cu.to} · ${got?'Earned at the '+LEVEL_NAMES[got]+' level ✓':p.solved+'/'+p.total+' puzzles solved'}</span><h2 style="margin-top:4px">Unit ${cu.u} certificate: ${esc(cu.title)}</h2>
+    <p class="concept">${got?'You finished every puzzle in Lessons '+cu.from+' to '+cu.to+'. Print your certificate or save it as a PDF.':'Solve every puzzle in Lessons '+cu.from+' to '+cu.to+' to earn a printable certificate with your name.'}</p>
+    ${got?`<div class="hero-actions" style="margin:0"><a class="btn primary" href="${href}" target="_blank" rel="noopener">🎓 Get my certificate</a></div>`:''}</div>`;
+  return card;
 }
 function lockedMsg(unit){ if(guestLocked(unit)) return signInMsg(unit); showMsg('Lesson locked', `<p>${LOCK_ICO} Your teacher has locked <b>Lesson ${unit}</b> for now. Pick a lesson that is open, or ask your teacher.</p>`) }
 
@@ -751,6 +763,7 @@ function showHome(){
     if(guestU){ card.style.cursor='pointer'; card.title='Sign in to unlock'; card.onclick=()=>signInMsg(u.n) }
     units.appendChild(card);
     REVIEWS.filter(r=>r.after===u.n).forEach(r=>reviewCards(r).forEach(c=>units.appendChild(c)));
+    CERT_UNITS.filter(cu=>cu.to===u.n && !guestLocked(cu.from+1)).forEach(cu=>units.appendChild(certCard(cu)));
   });
   UPCOMING.forEach((u,i)=>{
     const card=h('article','unit locked');
@@ -1208,7 +1221,9 @@ function finish(ok,msg){
   const target = allCoins && L.idealBonus ? L.idealBonus : L.ideal;
   const used=countBlocks(), stars = used<=target ? 3 : used<=target+(L.maxBlocks?Math.ceil((L.maxBlocks-target)/2):3) ? 2 : 1;
   const before=rankFor(totalStars(progress));
+  const certBefore=new Set(CERT_UNITS.filter(x=>certDone(progress, x.u, L.level)).map(x=>x.u));
   progress[L.n]=Math.max(progress[L.n]||0, stars); store.set('progress',progress);
+  justCert=CERT_UNITS.find(x=>!certBefore.has(x.u) && certDone(progress, x.u, L.level))||null;   // this puzzle finished a unit: offer the certificate
   const after=rankFor(totalStars(progress)), promoted = after.i>before.i ? after : null;
   if(allCoins){ bonus[L.n]=true; store.set('bonus',bonus) }
   setFb('info','Solved! Press Run again to watch it, or move on to the next puzzle.');
@@ -1223,12 +1238,15 @@ function showWin(stars, used, target, promoted){
   const mc=world.m.coins;
   if(mc) msg += world.coins===mc ? (mc>1?` Bonus: you grabbed all ${mc} coins!`:' Bonus: you grabbed the coin!') : ` Bonus coins: ${world.coins} of ${mc}. Go back for the rest if you like a challenge.`;
   const extra = last ? ` Lesson ${L.unit} complete! More lessons are coming soon: ${UPCOMING.map(u=>u.title).join(', ')}.` : unitEnd ? ` Lesson ${L.unit} complete. Next up: Lesson ${L.unit+1}, ${UNITS[L.unit].title}.` : '';
+  const cu=justCert; justCert=null;
+  const certLine = cu ? `<p class="promo" style="display:block">🎓 <b>You finished Unit ${cu.u}!</b> <a href="certificate.html?unit=${cu.u}&level=${L.level}" target="_blank" rel="noopener">Get your certificate</a></p>` : '';
   const m=$('#modal');
   m.innerHTML=`<div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wt">
     <h2 id="wt">${last||unitEnd?'Lesson complete!':'Puzzle solved!'}</h2>
     <div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div>
     ${promoted?`<div class="promo">${badgeSvg(promoted)}<div><b>Promoted to ${promoted.title}!</b><br><span style="color:var(--muted)">You now have ${totalStars(progress)} stars.</span></div></div>`:''}
     <p>${msg}${extra}</p>
+    ${certLine}
     <div class="acts"><button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
   const close=()=>{ m.innerHTML='' };
   $('#again').onclick=()=>{ close(); world.reset(); if(L.drive){ program=[]; changed() } };
