@@ -176,4 +176,4 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 | L17 Change it (n 38): counters with += and -=, running totals; plank piles to collect and count, crystals in the Crystal Mine (`mine` theme), steps back; video + Learn, Quiz Battle py38, lesson plan + classwork | Live (this PR) |
 | L18 Crafter (n 39): variables in range( ), compare with > and <, logs `l` crafted into 2 planks (`planks += 2`), two counters; last level opens the great vault for the Vault Key (`vaultKey: true`, Unit 6 treasure); video + Learn, Quiz Battle py39, lesson plan + classwork | Live (this PR) |
 | L21 Give back an answer (n 40): return values (numbers and True / False), functions that do a job and return (bridge, count_pearls), `need: 'return'` check; Throne Room boss `bossName: 'CORAL TITAN'` (keeper duel), the Prince and Princess, the Spellbook (`spellbook: true`); video + Learn, Quiz Battle py40, lesson plan + classwork | Live (this PR) |
-| Unit 5 + 6 reviews | To do |
+| Reviews for Lesson 15 (review/lesson-8), Unit 6 Lessons 16-18 (review/lesson-9) and Lesson 21 (review/lesson-10): study guide + quiz, checked with pycheck | Live (this PR) |
