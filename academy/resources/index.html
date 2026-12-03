@@ -115,7 +115,7 @@ const quizBtn = n => window.QUIZZES && QUIZZES[n]
   : '<span class="btn off" title="Coming soon">⚡ Quiz Battle · soon</span>';
 // Difficulty level: each level has its own puzzles, so its own classwork, slides and lesson plan (lesson-N/ is Hard, lesson-N/easy/ is Easy).
 const LEVEL_NOTE = {easy:'Smaller maps and shorter programs. Set the level for your class on the Teacher Dashboard.', medium:'Mid-size maps and programs, between Easy and Hard. Set the level for your class on the Teacher Dashboard.', hard:'The full challenge. Set the level for your class on the Teacher Dashboard.'};
-let level = LEVELS_AVAILABLE.includes(location.hash.slice(1)) ? location.hash.slice(1) : DEFAULT_LEVEL;
+let level = LEVELS_AVAILABLE.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'easy';   // Easy is the starting level on this page (Kevin, 2026-12-03)
 function renderLevels(){
   document.getElementById('lvlpick').innerHTML = LEVELS_AVAILABLE.map(v=>`<button class="${v===level?'on':''}" data-level="${v}" aria-pressed="${v===level}">${LEVEL_NAMES[v]}</button>`).join('');
   document.getElementById('lvlnote').textContent = LEVEL_NOTE[level];
