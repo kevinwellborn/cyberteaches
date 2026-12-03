@@ -25,9 +25,12 @@
         if(c === 'p') w.items[k] = 'potion';
         if(c === '|') w.gates[k] = true;
         if(c === 'G') w.guards[k] = {hp: level.hp || 2, max: level.hp || 2, power: 1};
-        if(c === 'W'){   // temple guard with a sword: level.foes = [{hp, power}, ...] in reading order
+        if(c === 'W' || c === 'Y'){   // temple guard with a sword: level.foes = [{hp, power}, ...] in reading order
           const f = (level.foes || [])[fi++] || {}, hp = f.hp || level.hp || 3;
           w.guards[k] = {hp, max: hp, power: f.power != null ? f.power : (level.power || 0), warrior: true}; w.armed = true;
+          // Y = duel guard with a sword AND a shield. Each round it either swings its sword or raises its shield (f.moves, in order).
+          // Swing: block it with shield.defend(). Shield up: smash it with sword.attack(). After a swing always comes a shield.
+          if(c === 'Y'){ Object.assign(w.guards[k], {duel: true, moves: f.moves || ['shield'], mi: 0}); if(!w.guards[k].power) w.guards[k].power = level.power || 1; if(!w.shieldMax && !w.gadgets) w.shieldMax = level.shield || 2 }
         }
         if(c === 'c') w.captive = {x, y, who: (level.rescue && level.rescue.who) || 'monkey'};
         if(c === '^') w.spikes[k] = true;
@@ -170,20 +173,32 @@
       has_key(line){ return w.keys > 0 },
       has(line, what){ return what === 'key' ? w.keys > 0 : w.bag.includes(what) },
       gems_left(line){ return w.gemsTotal - w.gems },
+      // What the duel guard in front is about to do: 'sword' (it will swing) or 'shield' (it hides behind its shield). 'none' if no duel guard is ahead.
+      guard_move(line){ const g = w.guards[key(w.hero.x + w.hero.dir, w.hero.y)]; return g && g.duel ? duelMove(g) : 'none' },
     };
+    function duelMove(g){ return g.moves[g.mi % g.moves.length] }
     // One attack of n sword swings at whatever stands in front. A guard that is still standing strikes back.
     function hit(line, n, how){
       act(line);
       const h = w.hero, k = key(h.x + h.dir, h.y), g = w.guards[k];
       if(!g){ ev('attack', line, {miss: true, swings: n}); return null }
+      if(g.duel && duelMove(g) === 'sword'){
+        // the guard was swinging: it strikes first and your attack bounces off its blade
+        g.mi++; ev('attack', line, {swings: n, parried: true});
+        const dmg = g.power - Math.min(w.block, g.power); w.block = 0;
+        if(dmg){ w.hearts -= dmg; ev('hurt', line, {dmg, from: k}) }
+        if(w.hearts <= 0){ ev('die', line, {why: 'guard'}); end('lose', 'Line ' + line + ': the guard was swinging its sword (hero.guard_move() said \'sword\'), so it struck first. When it swings, raise your shield: shield.defend(' + Math.min(g.power, w.shieldMax || 2) + ').', line) }
+        return null;
+      }
       if(n > g.hp){
         ev('shrug', line, {say: 'Too many swings!'});
         end('fail', 'Line ' + line + ': too many swings! That guard has only ' + g.hp + ' hit point' + (g.hp === 1 ? '' : 's') + ' left, so use sword.attack(' + g.hp + '). Count the red marks above the guard.', line);
       }
       g.hp -= n;
+      if(g.duel) g.mi++;
       if(g.hp <= 0){ delete w.guards[k]; ev('attack', line, {hit: k, ko: true, swings: n}); return null }
       ev('attack', line, {hit: k, swings: n});
-      if(g.power){
+      if(g.power && !g.duel){
         const blocked = Math.min(w.block, g.power), dmg = g.power - blocked; w.block = 0;
         if(blocked) ev('block', line, {n: blocked, from: k});
         if(dmg){ w.hearts -= dmg; ev('hurt', line, {dmg, from: k}) }
@@ -213,7 +228,18 @@
         if(!w.shieldMax) end('error', 'Line ' + line + (w.gadgets ? ': you don\'t have a shield yet! Find the shield 🛡️ and pick it up with hero.take().' : ': you don\'t have a shield yet. You will find one in a later level.'), line);
         if(n < 1) end('error', 'Line ' + line + ': block at least 1, like shield.defend(1).', line);
         if(n > w.shieldMax) end('error', 'Line ' + line + ': your shield can block at most ' + w.shieldMax + '. Use shield.defend(' + w.shieldMax + ').', line);
-        w.block = n; ev('defend', line, {n}); return null;
+        w.block = n; ev('defend', line, {n});
+        const dk = key(w.hero.x + w.hero.dir, w.hero.y), dg = w.guards[dk];
+        if(dg && dg.duel){
+          // a duel guard takes its turn: a swing hits the shield; a raised shield just waits
+          const mv = duelMove(dg); dg.mi++;
+          if(mv === 'sword'){
+            const blocked = Math.min(w.block, dg.power), dmg = dg.power - blocked; w.block = 0;
+            if(blocked) ev('block', line, {n: blocked, from: dk});
+            if(dmg){ w.hearts -= dmg; ev('hurt', line, {dmg, from: dk}); if(w.hearts <= 0){ ev('die', line, {why: 'guard'}); end('lose', 'Line ' + line + ': that swing was too strong for your shield.', line) } }
+          } else { w.block = 0; ev('shrug', line, {say: 'It is hiding behind its shield: attack!'}) }
+        }
+        return null;
       }
     };
     const pickaxe = {
@@ -256,7 +282,7 @@
     }
     // A misspelled sensor word ('Pit', 'gaurd') is never equal, so the if silently does nothing. Point it out.
     if(result.result === 'fail' || result.result === 'lose'){
-      const WORDS = ['pit', 'drop', 'wall', 'cracked', 'spikes', 'guard', 'guardian', 'gate', 'door', 'floor', 'edge', 'gem', 'key', 'potion', 'sword', 'shield', 'pickaxe', 'rope', 'chest'];
+      const WORDS = ['pit', 'drop', 'wall', 'cracked', 'spikes', 'guard', 'guardian', 'gate', 'door', 'floor', 'edge', 'gem', 'key', 'potion', 'sword', 'shield', 'pickaxe', 'rope', 'chest', 'none'];
       const bad = [...source.matchAll(/(?:==|!=)\s*(['"])([^'"\n]*)\1|(['"])([^'"\n]*)\3\s*(?:==|!=)/g)].map(m => m[2] != null ? m[2] : m[4]).find(q => q && !WORDS.includes(q) && /^[A-Za-z ]+$/.test(q));
       if(bad){ const c = PyRun.closest && PyRun.closest(bad.toLowerCase().trim(), WORDS); result.msg += ' Check the word \'' + bad + '\': hero.ahead() and hero.here() never say that.' + (c ? ' Did you mean \'' + c + '\'?' : ' They say words like \'pit\', \'wall\', \'guard\' or \'gem\'.') }
     }
@@ -507,11 +533,23 @@
     g.fillStyle = C.goldLo; g.fillRect(-8, -54, 16, 16);
     g.fillStyle = C.gold; g.fillRect(-8, -54, 16, 4); g.fillRect(-8, -42, 16, 2);
     g.fillStyle = '#1A0E08'; g.fillRect(1, -48, 5, 3); g.fillRect(-5, -48, 4, 3);
-    const ang = lunge ? -0.2 + lunge * 1.2 : -0.6 + Math.sin(t / 500) * 0.08;
+    const stance = gd.duel ? duelMove(gd) : null;
+    const ang = lunge ? -0.2 + lunge * 1.2 : stance === 'sword' ? -1.5 + Math.sin(t / 120) * 0.12 : -0.6 + Math.sin(t / 500) * 0.08;
     g.strokeStyle = '#7A2420'; g.beginPath(); g.moveTo(6, -35); const hx = 6 + Math.cos(ang) * 11, hy = -35 + Math.sin(ang) * 11 + 8; g.lineTo(hx, hy); g.stroke();
     g.strokeStyle = C.blade; g.lineWidth = 3.5; g.beginPath(); g.moveTo(hx, hy); g.quadraticCurveTo(hx + 10, hy - 6, hx + 14, hy - 20); g.stroke();
     g.fillStyle = C.gold; g.fillRect(hx - 3, hy - 2, 6, 3);
+    if(stance === 'shield'){
+      // big round shield held up in front
+      g.fillStyle = '#2B6CB0'; g.strokeStyle = C.gold; g.lineWidth = 3; g.beginPath(); g.arc(9, -30, 12, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = C.gold; g.beginPath(); g.arc(9, -30, 3.5, 0, Math.PI * 2); g.fill();
+    } else if(stance === 'sword'){ g.fillStyle = '#5B7FA6'; g.beginPath(); g.ellipse(-12, -28, 4, 9, 0, 0, Math.PI * 2); g.fill() }   // shield lowered on its back
     g.restore();
+    if(stance){
+      // what it is about to do, in words a student can read before coding
+      const lab = stance === 'sword' ? '⚔ sword' : '🛡 shield', col = stance === 'sword' ? '#C53030' : '#2B6CB0';
+      g.font = 'bold 12px system-ui, sans-serif'; const tw = g.measureText(lab).width + 12, bx = px - tw / 2, byy = by - 104 - (Math.ceil(gd.max / 6) - 1) * 7;
+      g.fillStyle = col; g.fillRect(bx, byy, tw, 18); g.fillStyle = '#fff'; g.textAlign = 'left'; g.fillText(lab, bx + 6, byy + 13);
+    }
     const per = Math.min(gd.max, 6), rows = Math.ceil(gd.max / 6);
     for(let i = 0; i < gd.max; i++){ const r = Math.floor(i / 6), c = i % 6; g.fillStyle = i < gd.hp ? '#EF5B50' : 'rgba(0,0,0,.35)'; g.fillRect(px - per * 4.5 + c * 9, by - 78 - (rows - 1 - r) * 7, 7, 5) }
     if(gd.power){

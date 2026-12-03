@@ -570,7 +570,8 @@ function openLevel(id){
   hideMsg(); $('#out').className = 'out'; $('#out').textContent = '';
   const cmds = $('#cmds'); cmds.innerHTML = '<div class="crumb">Commands (click to add a line)</div>';
   const lsNow = PQ_LESSONS.find(x => x.n === cur.lesson) || {}, effL = lsNow.practiceOf || cur.lesson, effK = lsNow.practiceOf ? 99 : cur.k;
-  PQ_COMMANDS.filter(c => (c.lesson || 1) < effL || ((c.lesson || 1) === effL && c.from <= effK)).forEach(c => {
+  const ord = n => PQ_ORDER ? PQ_ORDER(n) : n;   // lessons are in course order, not number order
+  PQ_COMMANDS.filter(c => ord(c.lesson || 1) < ord(effL) || ((c.lesson || 1) === effL && c.from <= effK)).forEach(c => {
     const b = h('button', 'cmd' + (c.from === cur.k && (c.lesson || 1) === cur.lesson ? ' new' : ''), `<code>${esc(c.code)}</code><span>${esc(c.say)}</span>`);
     b.onclick = () => insertCommand(c.insert || c.code); cmds.append(b);
   });
