@@ -245,7 +245,7 @@
         if(n === undefined) end('error', 'Line ' + line + ': put the number of planks inside ( ), like hero.build(3).', line);
         if(n < 1) end('error', 'Line ' + line + ': build at least 1 plank, like hero.build(1).', line);
         const h = w.hero, gy = h.y + 1;
-        if(w.planks != null && n > w.planks){ ev('shrug', line, {say: 'Not enough planks'}); end('fail', 'Line ' + line + ': you have only ' + w.planks + ' plank' + (w.planks === 1 ? '' : 's') + ', not ' + n + '. Pick up every plank 🪵 with hero.take() and count them.', line) }
+        if(w.planks != null && n > w.planks){ ev('shrug', line, {say: 'Not enough planks'}); end('fail', 'Line ' + line + ': you have only ' + w.planks + ' plank' + (w.planks === 1 ? '' : 's') + ', not ' + n + '. ' + (Object.values(w.items).includes('plank') ? 'Pick up every plank 🪵 with hero.take() and count them.' : 'Some planks are used up already: take them away with -=.'), line) }
         if(S(h.x + h.dir, gy)){ ev('shrug', line, {say: 'No gap here'}); end('fail', 'Line ' + line + ': there is no gap right in front of you. Walk to the edge first, then build.', line) }
         const cells = [];
         for(let i = 1; i <= n; i++){
@@ -429,7 +429,7 @@
   };
   PQ.colors = C;
   // World themes: each one swaps some colors and the background details. level.theme = 'jungle' (default) | 'lava' | 'river' | 'sea'
-  const BASE = {...C};
+  const BASE = {...C, skyPit: false, riverHigh: false};   // flags a theme sets must be reset when the next level uses another theme
   const THEMES = {
     jungle: {},
     river: {water: '#2A86A8', waterHi: '#8FD8EE', pit: '#0D2A33', riverHigh: true},
