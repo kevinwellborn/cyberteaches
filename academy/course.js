@@ -2546,9 +2546,12 @@ const ORDER = [...LEVELS].sort((a,b)=>a.unit-b.unit || LEVEL_ORDER.indexOf(a.lev
 const LEVELS_AVAILABLE = LEVEL_ORDER.filter(v=>LEVELS.some(l=>l.level===v));   // levels that have puzzles
 const levelsOf = (level, unit) => ORDER.filter(l=>l.level===level && (unit==null || l.unit===unit));   // puzzles of one level, in play order
 
-// Ranks: students are promoted as they earn stars (3 per puzzle). Shared by the student site and the teacher dashboard.
-const RANKS = [[0,'Recruit'],[10,'Private'],[30,'Corporal'],[60,'Sergeant'],[100,'Staff Sergeant'],[150,'Lieutenant'],
-  [200,'Captain'],[260,'Major'],[320,'Colonel'],[380,'General']];
+// Ranks: students are promoted as they solve puzzles (Kevin 2026-12-03: General only after finishing every lesson).
+// The number is puzzles solved; General = the whole course at one level (19 lessons x 10 = 190). Shared by the student site,
+// the teacher dashboard and the certificates. Leaderboards still sort by stars.
+const RANKS = [[0,'Recruit'],[10,'Private'],[25,'Corporal'],[45,'Sergeant'],[65,'Staff Sergeant'],[90,'Lieutenant'],
+  [110,'Captain'],[135,'Major'],[160,'Colonel'],[190,'General']];
+RANKS[RANKS.length-1][0] = Math.min(...LEVELS_AVAILABLE.map(v=>levelsOf(v).length));
 // Army-style insignia for each rank, as an inline SVG (height follows font-size via the .insig class):
 // Recruit plain disc · Private 1 chevron · Corporal 2 · Sergeant 3 · Staff Sergeant 3 + rocker · Lieutenant 1 bar ·
 // Captain 2 bars · Major gold oak leaf · Colonel silver eagle · General 4 stars.
@@ -2567,8 +2570,9 @@ function insigniaSvg(i, size=22){
   return `<svg class="insig" viewBox="0 0 40 40" width="${size}" height="${size}" aria-hidden="true">${art[Math.max(0,Math.min(i,art.length-1))]}</svg>`;
 }
 const totalStars = progress => LEVELS.reduce((s,l)=>s+((progress||{})[l.n]||0),0);
-function rankFor(stars){
-  let i=0; while(i+1<RANKS.length && stars>=RANKS[i+1][0]) i++;
+const totalSolved = progress => LEVELS.filter(l=>(progress||{})[l.n]>0).length;   // puzzles solved, every level
+function rankFor(solved){
+  let i=0; while(i+1<RANKS.length && solved>=RANKS[i+1][0]) i++;
   return {i, title:RANKS[i][1], min:RANKS[i][0], next:RANKS[i+1]||null};
 }
 // Lesson score out of 100 for the teacher dashboard: each puzzle counts 3 stars = 100, 2 stars = 90, 1 star = 80, unsolved = 0.
