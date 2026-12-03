@@ -201,6 +201,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
       <a href="#/" data-nav="home">Units</a>
       <a href="#/labs" data-nav="labs">Labs</a>
       <a href="exam/">Practice exams</a>
+      <a href="cyber-range/" style="white-space:nowrap">Cyber range</a>
       <a href="resources/" style="white-space:nowrap">For teachers</a>
       <a href="#/book" data-nav="book" id="bookNav" hidden>The Book</a>
       <a href="#" id="videoNav" target="_blank" rel="noopener" hidden>Videos</a>
@@ -299,6 +300,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
             <a class="btn primary" href="#/topic/${next.id}">${d ? 'Continue' : 'Start'} with ${next.id} ${esc(next.title)}</a>
             <a class="btn" href="#/labs">Try a lab</a>
             <a class="btn gold" href="exam/">Practice Exams</a>
+            <a class="btn" href="cyber-range/">Practice on a cyber range</a>
           </div>
           <div class="meter"><span class="label">${d} of ${ALL.length} topics complete</span><div class="meter-bar"><i style="width:${Math.round(d / ALL.length * 100)}%"></i></div></div>
         </div>
