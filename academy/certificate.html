@@ -57,7 +57,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperl
 .qr span{color:var(--muted);font-size:12px;line-height:1.3;max-width:170px}
 .shared{max-width:1056px;margin:0 auto 12px;background:#FFF6DA;border:1px solid #E8D48F;border-radius:12px;padding:10px 14px;font-size:15px}
 .sample{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:150px;color:rgba(200,64,47,.12);transform:rotate(-18deg)}
+/* Teacher print: one certificate per page. */
+.cert + .cert{margin-top:16px}
 @media print{
+  .cert{break-after:page;page-break-after:always}
+  .cert:last-child{break-after:auto;page-break-after:auto}
+  .cert + .cert{margin-top:0}
   @page{size:11in 8.5in;margin:0}
   body{background:#fff}
   .bar,.msg,.noprint{display:none!important}
@@ -84,8 +89,10 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperl
 (function(){
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-const qs = new URLSearchParams(location.search), U = Number(qs.get('unit')) || 1, preview = qs.get('preview') === '1', view = qs.get('view') === '1';
-const unit = CERT_UNITS.find(x => x.u === U) || CERT_UNITS[0];
+const qs = new URLSearchParams(location.search), batch = qs.get('batch') === '1';
+let U = Number(qs.get('unit')) || 1;
+const preview = qs.get('preview') === '1', view = qs.get('view') === '1';
+let unit = CERT_UNITS.find(x => x.u === U) || CERT_UNITS[0];
 const asked = LEVEL_ORDER.includes(qs.get('level')) ? qs.get('level') : null;
 document.documentElement.style.setProperty('--c', unit.color);
 
@@ -131,31 +138,51 @@ function draw(){
   const lc = LEVEL_COLORS[level];
   document.documentElement.style.setProperty('--lv', lc.main); document.documentElement.style.setProperty('--lvi', lc.ink);
   $('#msg').hidden = true; $('#bar').hidden = view; $('#wrap').hidden = false; $('#shared').hidden = !view;
-  const r = rankFor(totalStars(progress)), showRank = !view && !preview && r.i > 0;
+  const r = rankFor(totalStars(progress));
+  $('#cert').innerHTML = inner(level, !view && !preview && r.i > 0 ? r.i : -1, preview && !done);
+  if(!shown){ shown = true; $('#nameIn').value = name }
+  fit();
+}
+// One certificate's content, for the current U, unit, name and day. rankI < 0 hides the rank.
+function inner(level, rankI, sample){
   const shownName = name.trim() || (preview ? 'Student Name' : 'Your Name');
-  $('#cert').innerHTML = `<div class="frame"></div><div class="in">
+  return `<div class="frame"></div><div class="in">
     <div class="head"><div class="kicker">CyberTeaches · Rover Coding</div><div class="title">Certificate of Achievement</div>
       <p class="certifies">This certifies that</p><div class="name">${esc(shownName)}</div>
       <p class="did">has completed <b>Unit ${U} · ${esc(unit.title)}</b> of Rover Coding at the <span class="lvchip">${LEVEL_NAMES[level]}</span> level, solving all ${certProgress(progress, U, level).total} puzzles with code blocks.</p></div>
     <div class="body"><div><h3>Lessons completed</h3><ul>${certLessons(unit).map(l => `<li><b>Lesson ${l.n}:</b> ${esc(l.title)}</li>`).join('')}</ul></div>
       <div><h3>Skills achieved</h3><ul>${unit.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></div>
-    <div class="item"><div class="disc">${ART[unit.art]}</div><div class="isub">Unit ${U} badge</div><div class="iname">${esc(unit.title)}</div>${showRank ? `<div class="rank">${insigniaSvg(r.i, 30)}<span>Rank: ${esc(r.title)}</span></div>` : ''}${qrBlock(level)}</div>
+    <div class="item"><div class="disc">${ART[unit.art]}</div><div class="isub">Unit ${U} badge</div><div class="iname">${esc(unit.title)}</div>${rankI >= 0 ? `<div class="rank">${insigniaSvg(rankI, 30)}<span>Rank: ${esc(RANKS[rankI][1])}</span></div>` : ''}${qrBlock(level)}</div>
     <div class="foot"><div class="date"><b>${esc(today)}</b><span>Date</span></div>
       <div class="sign"><span class="sig">CyberTeaches</span><img src="../logo.png" alt="CyberTeaches logo"></div></div>
-  </div>${preview && !done ? '<div class="sample">SAMPLE</div>' : ''}`;
-  if(!shown){ shown = true; $('#nameIn').value = name }
-  fit();
+  </div>${sample ? '<div class="sample">SAMPLE</div>' : ''}`;
 }
-function fit(){ const c = $('#cert'), w = $('#wrap').clientWidth - 32, s = Math.min(1, w / 1056); c.style.transform = s < 1 ? `scale(${s})` : ''; c.style.transformOrigin = 'top left'; $('#wrap').style.height = s < 1 ? (816 * s + 40) + 'px' : '' }
+function fit(){
+  if(batch){ const w = $('#wrap').clientWidth - 32, s = Math.min(1, w / 1056); document.querySelectorAll('.cert').forEach(c => { c.style.transform = s < 1 ? `scale(${s})` : ''; c.style.transformOrigin = 'top left'; c.style.marginBottom = s < 1 ? (16 - 816 * (1 - s)) + 'px' : '' }); return }
+  const c = $('#cert'), w = $('#wrap').clientWidth - 32, s = Math.min(1, w / 1056); c.style.transform = s < 1 ? `scale(${s})` : ''; c.style.transformOrigin = 'top left'; $('#wrap').style.height = s < 1 ? (816 * s + 40) + 'px' : '' }
 window.addEventListener('resize', () => { if(!$('#wrap').hidden) fit() });
-window.addEventListener('beforeprint', () => { $('#cert').style.transform = '' });
+window.addEventListener('beforeprint', () => { document.querySelectorAll('.cert').forEach(c => { c.style.transform = ''; c.style.marginBottom = '' }) });
 window.addEventListener('afterprint', fit);
 $('#nameIn').oninput = e => { name = e.target.value; try { localStorage.setItem('rover.certName', name) } catch(x){} draw() };
 $('#printBtn').onclick = () => window.print();
-draw();
+// Teacher print (batch=1): the Teacher Dashboard saves the list of certificates to print, [{u, level, name, rank}], one per page.
+if(batch){
+  let jobs = []; try { jobs = JSON.parse(localStorage.getItem('cyberteaches:certBatch')) || [] } catch(e){}
+  jobs = jobs.filter(j => CERT_UNITS.some(x => x.u === j.u) && LEVEL_ORDER.includes(j.level));
+  $('#bar').hidden = false; $('#bar').querySelector('label').hidden = true; $('#bar').querySelector('a').href = 'teacher.html'; $('#bar').querySelector('a').textContent = '← Teacher dashboard';
+  $('#printBtn').textContent = '🖨 Print ' + jobs.length + ' certificate' + (jobs.length === 1 ? '' : 's');
+  if(!jobs.length){ $('#bar').hidden = true; const m = $('#msg'); m.hidden = false; m.innerHTML = '<h1>🎓 No certificates to print</h1><p>Pick the certificates to print on the Teacher Dashboard.</p><a class="btn primary" href="teacher.html">← Teacher dashboard</a>' }
+  else {
+    $('#wrap').hidden = false; $('#cert').remove();
+    $('#wrap').insertAdjacentHTML('beforeend', jobs.map(j => { U = j.u; unit = CERT_UNITS.find(x => x.u === U); name = String(j.name || 'Student').slice(0, 40); const lc = LEVEL_COLORS[j.level];
+      return `<div class="cert" style="--c:${unit.color};--lv:${lc.main};--lvi:${lc.ink}">${inner(j.level, j.rank > 0 ? Math.min(j.rank, RANKS.length - 1) : -1, false)}</div>` }).join(''));
+    fit();
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => window.print(), 300));
+  }
+} else draw();
 // Signed in: use the student's name and the stars saved in their account (they may have played on another computer).
 const Cloud = window.Cloud;
-if(Cloud && Cloud.onChange && !view) Cloud.onChange(c => {
+if(Cloud && Cloud.onChange && !view && !batch) Cloud.onChange(c => {
   if(!c.user) return;
   Object.entries((c.profile && c.profile.progress) || {}).forEach(([n, s]) => { progress[n] = Math.max(progress[n] || 0, s) });
   if(!name.trim() && c.user.displayName && !(Cloud.isStudentLogin && Cloud.isStudentLogin(c.user) && /@/.test(c.user.displayName))){ name = c.user.displayName; $('#nameIn').value = name }

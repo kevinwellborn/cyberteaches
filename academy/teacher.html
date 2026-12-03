@@ -138,6 +138,15 @@ body{border-top:6px solid var(--lv,var(--accent))}
 .auth .field:focus{border-color:var(--accent);outline:none}
 .auth .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .linkbtn{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-decoration:underline}
+.certtbl td,.certtbl th{text-align:center;vertical-align:middle}
+.certtbl .l{text-align:left}
+.certtbl th small{font-weight:400;color:var(--muted)}
+.certcell{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+.certcell label{display:flex;gap:5px;align-items:center;font-weight:700;color:#8A6A12;cursor:pointer}
+.certcell input{width:18px;height:18px;accent-color:#C99A2E}
+.certprog{min-width:110px}
+.certprog .bar{margin:0 auto 2px;max-width:120px}
+.certprog small{color:var(--muted)}
 .or{display:flex;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:14px}
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .okmsg{color:var(--good);font-weight:700}
@@ -477,6 +486,45 @@ function pyTable(){
   return `<table><thead><tr><th class="name" rowspan="2">Student</th>${head1}<th rowspan="2">Solved</th><th rowspan="2">Stars</th><th rowspan="2">Last active</th></tr><tr>${head2}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 const pyScore=(s,n)=>{ const lv=PY_LEVELS.filter(l=>l.lesson===n); if(!lv.length) return 0; return Math.round(lv.reduce((t,l)=>{ const st=pyStars(s)[l.id]||0; return t+(st===3?100:st===2?90:st===1?80:0) },0)/lv.length) };
+// Certificates on the dashboard: who earned each unit certificate, with Print for one, a unit, the ticked ones or all earned.
+// The list goes to the certificate page through localStorage (no names in the URL), which prints one per landscape page.
+const certPick=new Set();   // ticked certificates, 'kind:uid:unit', kept while the roster updates live
+function certInfo(kind, c, s, u){
+  if(kind==='python'){ const st=pyStars(s), p=PQ_UNIT_PROGRESS(st, u.u); return {done:PQ_UNIT_DONE(st, u.u), solved:p.solved, total:p.total} }
+  const lv=certLevel(s.progress, u.u); if(lv) return {done:true, level:lv};
+  const p=certProgress(s.progress, u.u, studentLevel(c,s)); return {done:false, solved:p.solved, total:p.total};
+}
+function certSection(kind, c){
+  const units=kind==='python' ? (window.PQ_UNITS||[]).filter(u=>PQ_UNIT_PROGRESS({}, u.u).total) : CERT_UNITS;
+  if(!roster.length || !units.length) return '';
+  const earned=units.map(u=>roster.filter(s=>certInfo(kind,c,s,u).done).length), all=earned.reduce((a,b)=>a+b,0);
+  const picked=[...certPick].filter(k=>k.startsWith(kind+':')).length;
+  return `<div class="toolbar"><h2>🎓 Certificates</h2><div class="spacer"></div><button class="btn" data-certsel ${picked?'':'disabled'}>🖨 Print ticked (${picked})</button><button class="btn primary" data-certall ${all?'':'disabled'}>🖨 Print all earned (${all})</button></div>
+    <p class="muted" style="margin:0 0 8px">A student earns a unit certificate by solving every ${kind==='python'?'level':'puzzle'} in the unit${kind==='python'?'':' at one level (it names the hardest level finished)'}. Click 🖨 Print for one student, Print all under a unit, or tick the ones you need and Print ticked. Each certificate prints on its own landscape page with the student's name and today's date.</p>
+    <div class="tablewrap" data-certbox="${kind}"><table class="certtbl"><thead><tr><th class="l">Student</th>${units.map((u,i)=>`<th>Unit ${u.u}<br><small>${esc(u.title)}</small><br><button class="linkbtn" data-certunit="${u.u}" ${earned[i]?'':'disabled'} style="font-size:13px">${earned[i]?'Print all '+earned[i]:'None yet'}</button></th>`).join('')}</tr></thead>
+    <tbody>${roster.map(s=>`<tr><td class="l">${esc(s.name||s.username||'Student')}</td>${units.map(u=>{ const x=certInfo(kind,c,s,u), k=kind+':'+s.uid+':'+u.u;
+      return `<td>${x.done?`<div class="certcell"><label title="Tick to print with others"><input type="checkbox" data-pick="${esc(k)}" ${certPick.has(k)?'checked':''}>🎓${x.level?' '+LEVEL_NAMES[x.level]:' Earned'}</label><button class="btn small" data-print="${esc(k)}">🖨 Print</button></div>`
+        :`<div class="certprog"><div class="bar"><i style="width:${x.total?x.solved/x.total*100:0}%;background:#C99A2E"></i></div><small>${x.solved}/${x.total}</small></div>`}</td>` }).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function wireCerts(kind, c){
+  const box=document.querySelector(`[data-certbox="${kind}"]`); if(!box) return;
+  const units=kind==='python' ? (window.PQ_UNITS||[]) : CERT_UNITS;
+  const job=k=>{ const [,id,u]=k.split(':'), s=roster.find(x=>x.uid===id), unit=units.find(x=>x.u===+u); if(!s||!unit) return null;
+    const x=certInfo(kind,c,s,unit); if(!x.done) return null; const name=s.name||s.username||'Student';
+    return kind==='python' ? {u:+u, name, stars:pyStars(s)} : {u:+u, name, level:x.level, rank:rankFor(totalStars(s.progress)).i} };
+  const print=keys=>{ const jobs=keys.map(job).filter(Boolean); if(!jobs.length) return;
+    jobs.sort((a,b)=>a.u-b.u);
+    try{ localStorage.setItem(kind==='python'?'cyberteaches:pyCertBatch':'cyberteaches:certBatch', JSON.stringify(jobs)) }catch(e){ alert('Could not prepare the certificates in this browser.'); return }
+    window.open(kind==='python'?'python/certificate.html?batch=1':'certificate.html?batch=1','_blank') };
+  const earnedKeys=u=>roster.flatMap(s=>units.filter(x=>u==null||x.u===u).filter(x=>certInfo(kind,c,s,x).done).map(x=>kind+':'+s.uid+':'+x.u));
+  const sel=box.previousElementSibling.previousElementSibling.querySelector('[data-certsel]'), allB=box.previousElementSibling.previousElementSibling.querySelector('[data-certall]');
+  const count=()=>{ const n=[...certPick].filter(k=>k.startsWith(kind+':')).length; sel.textContent='🖨 Print ticked ('+n+')'; sel.disabled=!n };
+  box.onchange=e=>{ const k=e.target.dataset.pick; if(!k) return; e.target.checked?certPick.add(k):certPick.delete(k); count() };
+  box.onclick=e=>{ const b=e.target.closest('[data-print],[data-certunit]'); if(!b) return;
+    if(b.dataset.print) print([b.dataset.print]); else print(earnedKeys(+b.dataset.certunit)) };
+  sel.onclick=()=>print([...certPick].filter(k=>k.startsWith(kind+':')));
+  allB.onclick=()=>print(earnedKeys(null));
+}
 function renderPython(err){
   const view=$('#classview'); if(!view) return;
   const short=n=>{ const w=String(n||'Student').trim().split(/\s+/); return w.length>1 ? w[0]+' '+w[w.length-1][0]+'.' : w[0] };
@@ -515,8 +563,10 @@ function renderPython(err){
     <div class="toolbar"><h2>🐍 Python Quest progress</h2><div class="spacer"></div><button class="btn" id="csv" ${n?'':'disabled'}>Download CSV</button></div>
     <div class="legend"><span><i class="cell s3">★★★</i> 3 stars (fewest lines of code)</span><span><i class="cell s2">★★</i> 2 stars</span><span><i class="cell s1">★</i> 1 star</span><span><i class="cell s0">·</i> not solved</span><span>Click a lesson to show or hide each level.</span><span><b>Score</b> per lesson out of 100: 3 stars = 100, 2 stars = 90, 1 star = 80 per level, unsolved = 0</span><span>Each lesson starts with a 📖 Learn step, then 10 practice levels.</span></div>
     <div class="tablewrap" id="pyTable">${err?'<div class="empty err">Could not load students.</div>':n?pyTable():'<div class="empty">No students yet. Share the class code from the Coding Academy tab.</div>'}</div>
+    ${err?'':certSection('python', c)}
     ${board.length?`<div class="toolbar"><h2>Python Quest leaderboard</h2></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Student</th><th>Stars</th><th>Levels</th></tr></thead><tbody>${board.map((r,i)=>{ if(r.stars!==prev){ place=i+1; prev=r.stars } return `<tr><td><b>${place===1?'👑':place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${r.solved}</td></tr>` }).join('')}</tbody></table></div></section>`:''}`;
   $('#copy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#jl').textContent); $('#copy').textContent='Copied' }catch(e){} };
+  wireCerts('python', c);
   const tw=$('#pyTable'); tw.onclick=e=>{
     const rd=e.target.closest('.redobtn');
     if(rd){ const st=roster.find(x=>rd.dataset.key.startsWith(x.uid+'_')), what=/_gp?\d+$/.test(rd.dataset.key)?'study guide':'quiz', keep=rd.dataset.mode==='keep';
@@ -593,6 +643,7 @@ function renderClass(err){
     <div class="toolbar"><h2>Progress</h2><div class="spacer"></div><button class="btn" id="csv" ${n?'':'disabled'}>Download CSV</button></div>
     <div class="legend"><span><i class="cell s3">★★★</i> 3 stars</span><span><i class="cell s2">★★</i> 2 stars</span><span><i class="cell s1">★</i> 1 star</span><span><i class="cell s0">·</i> not solved</span><span>Click a lesson to show or hide each puzzle.</span><span><b>Score</b> per lesson out of 100: 3 stars = 100, 2 stars = 90, 1 star = 80 for each puzzle, unsolved = 0</span><span>Updates live as students play.</span></div>
     <div class="tablewrap" id="progressTable">${err?'<div class="empty err">Could not load students. Check that the Firestore rules are published.</div>': n?table():'<div class="empty">No students yet. Share the code or link above.</div>'}</div>
+    ${err?'':certSection('rover', c)}
     ${n&&!err?`<div class="toolbar"><h2>Leaderboard</h2><div class="spacer"></div><button class="btn" id="lbFull">Show full screen</button></div>
     <section class="panel lbpanel" id="lbPanel"><h2 class="lbtitle">${esc(c.name||c.code)} leaderboard</h2>
     <div class="lbtabs" role="tablist"><button class="tab" role="tab" data-tab="all" aria-pressed="${lbTab==='all'}">All time</button><button class="tab" role="tab" data-tab="today" aria-pressed="${lbTab==='today'}">⭐ Today</button></div>
@@ -613,6 +664,7 @@ function renderClass(err){
     <p class="err" id="setErr" role="alert"></p>`;
   $('#copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(joinLink(c.code)); $('#copy').textContent='Copied' }catch(e){ const r=document.createRange(); r.selectNodeContents($('#jl')); getSelection().removeAllRanges(); getSelection().addRange(r) } };
   $('#csv').onclick=()=>downloadCsv(c);
+  wireCerts('rover', c);
   $('#archiveBtn').onclick=async()=>{ $('#setErr').textContent=''; keepArchived=showArchived; try{ await Cloud.archiveClass(c.code,!c.archived) }catch(e){ console.error(e); $('#setErr').textContent='Could not save. Check your connection and try again.' } };
   $('#deleteBtn').onclick=async()=>{
     const typed=prompt(`This deletes "${c.name||c.code}" and all of its student logins for good. Type the class name to confirm:`);
