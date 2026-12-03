@@ -1,0 +1,20 @@
+/* Python Quest teacher resources: code blocks, temple pictures and a few extras on top of classwork.css / plan.css. */
+body.pyres{background:var(--lv-soft)}
+.page{border-color:var(--lv)}
+pre.py{font-family:var(--f-mono);font-size:13.5px;line-height:1.45;background:#14231D;color:#E8F5EC;border-radius:8px;padding:8px 12px;margin:0 0 8px;white-space:pre;overflow-x:auto;max-width:100%}
+.pqpic{width:3.1in;max-width:100%;flex:none}
+.pqpic canvas{width:100%;height:auto;display:block;border-radius:8px;border:1.5px solid var(--line)}
+.ask{margin:0 0 4px}
+.small{font-size:13px;color:var(--muted);margin:6px 0 0}
+.key-ref code{font-family:var(--f-mono);font-weight:600}
+.key-ref span{display:inline-flex;gap:6px;align-items:baseline}
+.talk{margin:0 0 6px;padding-left:1.2em} .talk li{margin:0 0 6px;font-size:15px}
+table.voc{border-collapse:collapse;width:100%;font-size:13.5px;margin:0 0 6px}
+table.voc th,table.voc td{border:1.5px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.voc th{background:var(--panel-2);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.page.key pre.py{font-size:12px;padding:6px 10px;margin:0 0 6px}
+h2{color:var(--lv)}
+@media print{
+  pre.py{background:#F2F5F3;color:#14231D;border:1px solid #C9D3CE}
+  .pqpic{width:2.7in}
+}

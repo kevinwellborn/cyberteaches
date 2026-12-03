@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Quest Teacher Resources · CyberTeaches</title>
+<meta name="description" content="Lesson plans and ELL-friendly classwork with answer keys for every Python Quest lesson: CSTA, WIDA and California CTE standards.">
+<link rel="icon" href="../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../resources.css">
+<style>
+body{background:#EEF4EF}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+.topbar{display:flex;align-items:center;gap:12px;padding-block:16px;flex-wrap:wrap}
+.topbar .spacer{flex:1}
+.brand{font-family:var(--f-display);font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.btn{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:#2E9363;border-color:#2E9363;color:#fff}
+.btn.quiz{background:#E9A21B;border-color:#E9A21B;color:#1C292C}
+.hero{padding:10px 0 18px}
+.hero h1{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.hero p{color:var(--muted);font-size:17px;max-width:68ch;margin:0}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:0 0 22px}
+.how div{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.how b{display:block;font-family:var(--f-display);font-size:17px;margin-bottom:2px}
+.unit{margin:22px 0 10px;display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:22px}
+.unit i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:10px solid var(--c);border-radius:16px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.num{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:16px;background:var(--c)}
+.card h2{font-size:19px;margin:2px 0 4px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.soon{font-size:13px;color:var(--muted);font-weight:700}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head><body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../../python/">🐍 Python Quest <small style="font-family:var(--f-body);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#2E9363">Teacher</small></a>
+    <div class="spacer"></div>
+    <a class="btn" href="../">Block coding resources</a>
+    <a class="btn" href="../../teacher.html">Teacher Dashboard</a>
+  </header>
+  <section class="hero">
+    <span class="label">Teacher resources · Python Quest</span>
+    <h1>Python lessons, ready to teach</h1>
+    <p>Every Python Quest lesson has a 50-minute lesson plan (objectives, vocabulary in English and Spanish, CSTA, WIDA and California CTE standards, misconceptions and ELL supports) and a printable classwork with pictures of the real temples, sentence frames and a word bank. Every program on the classwork was run in the game. Answer keys are for approved teachers.</p>
+  </section>
+  <div class="how">
+    <div><b>1. Plan</b>Read the lesson plan. Unlock the lesson for your class on the Teacher Dashboard.</div>
+    <div><b>2. Watch and learn</b>Play the narrated video and the 📖 Learn slides from the game on the projector.</div>
+    <div><b>3. Classwork</b>Print it. "Print student pages" leaves out the answer key.</div>
+    <div><b>4. Code</b>Students play the levels. Watch stars and the class leaderboard live.</div>
+  </div>
+  <div id="units"></div>
+</div>
+<script src="../../python/levels.js?v=23"></script>
+<script src="../../quiz/questions.js?v=11"></script>
+<script src="lessons.js?v=1"></script>
+<script>
+const ready = Object.fromEntries((window.PY_RES || []).map(r => [r.n, r]));
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+document.getElementById('units').innerHTML = PQ_UNITS.map(u => {
+  const ls = PQ_LESSONS.filter(l => l.unit === u.u);
+  const reviews = (PQ_REVIEWS || []).filter(r => ls.some(l => l.n === r.after));
+  return `<div class="unit"><i style="background:${u.color}"></i>Unit ${u.u} · ${esc(u.title)}</div><div class="grid">` + ls.map(l => {
+    const r = ready[l.n], quiz = window.QUIZZES && QUIZZES['py' + l.n];
+    return `<article class="card" style="--c:${l.color || u.color}"><div class="num">${l.tag}</div><div>
+      <span class="label">${esc(l.label)}</span><h2>${esc(l.title)}</h2><p>${esc(l.topic)}</p>
+      <div class="acts">${r ? `<a class="btn primary" href="${r.folder}/lesson-plan.html" target="_blank" rel="noopener">Lesson plan</a><a class="btn" href="${r.folder}/classwork.html" target="_blank" rel="noopener">Classwork + key</a>`
+        : `<span class="soon">${l.soon ? 'Lesson coming soon' : 'Lesson plan and classwork coming soon'}</span>`}
+        ${quiz ? `<a class="btn quiz" href="../../quiz/host.html?lesson=py${l.n}" target="_blank" rel="noopener">⚡ Quiz Battle</a>` : ''}</div></div></article>`;
+  }).join('') + reviews.map(q => `<article class="card" style="--c:#7A4BD6"><div class="num">📘</div><div><span class="label">Review</span><h2>${esc(q.name)}</h2><p>Study guide (scored out of 100) and a quiz you open from the Teacher Dashboard.</p>
+      <div class="acts"><a class="btn primary" href="../../python/${q.path}" target="_blank" rel="noopener">Study guide</a></div></div></article>`).join('') + '</div>';
+}).join('');
+</script>
+</body></html>

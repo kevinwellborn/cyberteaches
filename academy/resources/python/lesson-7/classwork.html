@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 7: Look first · Python Quest classwork</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<link rel="stylesheet" href="../python.css?v=1">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="pyres" style="--lv:#7C3AED;--lv-soft:#F4F7F5">
+<div class="toolbar">
+  <a class="btn" href="../">← Python lessons</a><span class="label">Python Quest · Lesson 7</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a>
+  <button class="btn" id="pStudents">Print student pages</button>
+  <button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">CyberTeaches · Python Quest · Lesson 7 classwork</span><h1>Look first</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><b>Commands</b><span><code>if hero.here() == 'gem':</code> only when on a gem</span><span><code>if hero.ahead() == 'pit':</code> only when a pit is ahead</span><span><code>hero.guard_move()</code> 'sword' or 'shield'</span></div>
+  <h2>Part A · Words to know <span class="pts">Draw a line from each word to its meaning.</span></h2>
+  <div class="match">
+    <ol class="mw"><li><b>if</b> <span class="es" lang="es">(si)</span></li><li><b>condition</b> <span class="es" lang="es">(condición)</span></li><li><b>True / False</b> <span class="es" lang="es">(verdadero / falso)</span></li><li><b>==</b> <span class="es" lang="es">(igual a)</span></li><li><b>sensor</b> <span class="es" lang="es">(sensor)</span></li><li><b>duel guard</b> <span class="es" lang="es">(guardia de duelo)</span></li></ol>
+    <ol class="mm" type="a"><li>the two answers a condition can have</li><li>a command that looks and answers, like hero.ahead()</li><li>do the lines under it only when something is True</li><li>a guard that switches between ⚔ sword and 🛡 shield</li><li>two equal signs: "is it the same as?"</li><li>the question after if, like hero.here() == 'gem'</li></ol>
+  </div>
+  <h2>Part B · Read the code <span class="pts">Look at the temple. Follow the code one line at a time.</span></h2>
+  <div class="q"><span class="num">1</span><div class="task"><div class="pqpic" data-lv="{&quot;map&quot;:[&quot;.........&quot;,&quot;.........&quot;,&quot;S.*..*.*D&quot;,&quot;#########&quot;],&quot;variants&quot;:[[&quot;.........&quot;,&quot;.........&quot;,&quot;S*...*..D&quot;,&quot;#########&quot;],[&quot;.........&quot;,&quot;.........&quot;,&quot;S...**.*D&quot;,&quot;#########&quot;]]}"></div><div class="lines"><pre class="py">for i in range(7):
+    hero.run(1)
+    if hero.here() == 'gem':
+        hero.take()
+hero.run(1)</pre>
+      <p class="ask">Does the explorer reach the door? Circle one: <b>Yes</b> / <b>No</b>. If no, what goes wrong?</p><div class="ln"></div></div></div></div>
+<div class="q"><span class="num">2</span><div class="task"><div class="pqpic" data-lv="{&quot;map&quot;:[&quot;.......&quot;,&quot;.......&quot;,&quot;S.Y...D&quot;,&quot;#######&quot;],&quot;hearts&quot;:2,&quot;shield&quot;:2,&quot;foes&quot;:[{&quot;hp&quot;:3,&quot;power&quot;:2,&quot;moves&quot;:[&quot;shield&quot;,&quot;sword&quot;,&quot;shield&quot;,&quot;shield&quot;]}]}"></div><div class="lines"><pre class="py">hero.run(1)
+for i in range(3):
+    sword.attack(1)
+hero.run(5)</pre>
+      <p class="ask">Does the explorer reach the door? Circle one: <b>Yes</b> / <b>No</b>. If no, what goes wrong?</p><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part C · Fix the bug <span class="pts">Each program has one mistake.</span></h2>
+  <div class="q"><span class="num">3</span><div class="task"><div class="pqpic" data-lv="{&quot;map&quot;:[&quot;.......&quot;,&quot;.......&quot;,&quot;S.Y...D&quot;,&quot;#######&quot;],&quot;hearts&quot;:2,&quot;shield&quot;:2,&quot;foes&quot;:[{&quot;hp&quot;:3,&quot;power&quot;:2,&quot;moves&quot;:[&quot;shield&quot;,&quot;sword&quot;,&quot;shield&quot;,&quot;shield&quot;]}]}"></div><div class="lines"><pre class="py">hero.run(1)
+for i in range(3):
+    if hero.guard_move() == 'shield':
+        shield.defend(2)
+    sword.attack(1)
+hero.run(5)</pre>
+      <p class="ask">The explorer gets hit. Which word is wrong? Fix it.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part D · Write the code <span class="pts">Write a Python program for the temple.</span></h2>
+  <div class="q"><span class="num">4</span><div class="task"><div class="pqpic" data-lv="{&quot;map&quot;:[&quot;...........&quot;,&quot;...........&quot;,&quot;S.........D&quot;,&quot;##.####.###&quot;],&quot;variants&quot;:[[&quot;...........&quot;,&quot;...........&quot;,&quot;S.........D&quot;,&quot;####.######&quot;],[&quot;...........&quot;,&quot;...........&quot;,&quot;S.........D&quot;,&quot;#.###.###.#&quot;]]}"></div><div class="lines">
+      <p class="ask">The pits move every Run. Look ahead before each step.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><p class="small">Lines: ______ (goal: 4 or fewer)</p></div></div></div>
+<div class="q"><span class="num">5</span><div class="task"><div class="pqpic" data-lv="{&quot;map&quot;:[&quot;.......&quot;,&quot;.......&quot;,&quot;S.Y...D&quot;,&quot;#######&quot;],&quot;hearts&quot;:2,&quot;shield&quot;:2,&quot;foes&quot;:[{&quot;hp&quot;:3,&quot;power&quot;:2,&quot;moves&quot;:[&quot;sword&quot;,&quot;shield&quot;,&quot;sword&quot;,&quot;shield&quot;,&quot;sword&quot;,&quot;shield&quot;]}],&quot;variants&quot;:[{&quot;foes&quot;:[{&quot;hp&quot;:3,&quot;power&quot;:2,&quot;moves&quot;:[&quot;shield&quot;,&quot;shield&quot;,&quot;sword&quot;,&quot;shield&quot;]}]}]}"></div><div class="lines">
+      <p class="ask">Beat the duel guard (3 hit points). Its moves change every Run.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><p class="small">Lines: ______ (goal: 6 or fewer)</p></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and sentences <span class="pts">Language practice</span></h2>
+  <p class="instr">Circle the best answer.</p>
+  <div class="mc"><p><b>6.</b> What does <code>==</code> mean?</p><div class="opts"><span><b>a)</b> add</span><span><b>b)</b> is it the same as?</span><span><b>c)</b> store a value</span></div></div>
+  <div class="mc"><p><b>7.</b> The guard's move is 'sword'. What should you do?</p><div class="opts"><span><b>a)</b> attack</span><span><b>b)</b> jump</span><span><b>c)</b> raise your shield</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>False</span><span>sensor</span><span>then</span></div>
+  <p class="frame"><b>8.</b> If there is a pit, <span class="gap"></span> the explorer jumps.</p>
+  <p class="frame"><b>9.</b> A condition is True or <span class="gap"></span> .</p>
+  <p class="frame"><b>10.</b> hero.ahead() is a <span class="gap"></span> : it looks and answers.</p>
+  <h2>Talk with a partner</h2>
+  <p class="instr">Take turns. Use the sentence frames.</p>
+  <ul class="talk"><li>“If ___, then the explorer ___.”</li><li>“The condition is ___. It is (True / False) here.”</li><li>“I check first because the temple ___.”</li></ul>
+  <h2>Exit ticket</h2>
+  <p>Write an if that takes a gem only when the explorer stands on one.</p>
+  <div class="ln"></div><div class="ln"></div>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../../python/pyrun.js?v=4"></script>
+<script src="../../../python/levels.js?v=23"></script>
+<script src="../../../python/game.js?v=14"></script>
+<script src="../../../python/review/pyreview.js?v=1"></script>
+<script>PQR.draw()</script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./'); PQR.draw() } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

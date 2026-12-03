@@ -2,7 +2,7 @@
 
 This is the standard every Python Quest unit, lesson and level follows. When Kevin and Claude agree on a new idea, it is added here first. Then it is applied to new lessons and backfilled into the old ones.
 
-Last updated: 2026-12-03
+Last updated: 2026-12-03 (teacher materials)
 
 ---
 
@@ -133,6 +133,7 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 - **Lesson plan:** objectives, vocabulary, **CSTA + WIDA** standards (California CTE ICT next), steps, and ELL supports.
 - **Classwork:** ELL-friendly, with a word bank, sentence frames and pictures. There is a Google Classroom digital version.
 - **Answer key:** teacher-only and encrypted, the same way as Rover's (lock-keys.js).
+- **How Python materials are built:** add the lesson to `tools/teacher-resources/python-lessons.js` (vocab with Spanish, read / fix / write programs, choices, frames, plan text), run `node tools/teacher-resources/python-build.js` (every program runs in the game, so a wrong answer stops the build), then `node tools/answer-key/lock-keys.js lock python` (needs the answer-key secret) before committing. Teachers find them at academy/resources/python/.
 - **Quiz Battle** questions (Kahoot-style). Run `node tools/quiz/check.js`.
 - **Duel** support: two students play the same level. The winner uses the fewest lines, then is fastest. It is off by default, like Rover's Duel.
 - **Teacher Dashboard:**
@@ -161,6 +162,7 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 | Regroup into 7 units + story + motion (existing lessons) | Live (PR #134) |
 | Points, ranks, toolbox HUD, class leaderboard | Live (PR #135); Firestore rules deploy from Kevin's Mac needed |
 | L19 functions + L20 practice | Live (PR #136) |
-| Unit 3 if (L7-L9) + duel guard + fire crystal + review + Quiz Battle | This PR |
-| Python Duel, lesson plans, classwork, answer keys | To do |
+| Unit 3 if (L7-L9) + duel guard + fire crystal + review + Quiz Battle | Live (PR #137) |
+| Lesson plans + ELL classwork + encrypted answer keys for all 15 live lessons (academy/resources/python/, built by tools/teacher-resources/python-build.js) | This PR |
+| Python Duel | To do |
 | L3, L12, L15-L18, L21, Gate Keeper return | To do |
