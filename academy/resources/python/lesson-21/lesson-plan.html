@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 21: Give back an answer · Python Quest lesson plan</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+<link rel="stylesheet" href="../python.css?v=1">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="pyres" style="--lv:#0E7490;--lv-soft:#F4F7F5">
+<div class="toolbar">
+  <a class="btn" href="../">← Python lessons</a><span class="label">Python Quest · Lesson 21</span><span class="spacer"></span>
+  <a class="btn" href="classwork.html">Classwork</a>
+  <a class="btn" href="../../../python/#video-40" target="_blank" rel="noopener">Open in the game</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · Python Quest · Grades 6 to 12</span><h1>Lesson 21: Give back an answer</h1></div>
+    <div class="meta"><b>Time</b> 50 minutes<br><b>Unit 7</b> Functions<br><b>Topic</b> return values · the Throne Room · win the Spellbook<br><b>Game</b> 2 warm-ups + 10 levels</div>
+  </header>
+
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>The final lesson. Students write functions that give back values with return: numbers (double, code, bigger) and True / False (danger, safe_to_strike). Functions can also do a job and return a result (bridge, count_pearls). The last level beats the Coral Titan, frees the Prince and Princess and wins the Spellbook.</p>
+      <h2>The story</h2>
+      <p>The Prince and Princess of the temple kingdom are trapped in the Throne Room of the Sunken Temple. Every function students write becomes a spell in their Spellbook. The Coral Titan guards the throne.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol>
+        <li>write a function that returns a number and use the call inside another command</li>
+        <li>write a function that returns True or False and use it in an if</li>
+        <li>explain that return ends the function and that no return gives back None</li>
+      </ol>
+      <h2>Key code</h2>
+      <pre class="py">def double(n):
+    return n * 2
+hero.unlock(double(n))</pre>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std">
+        <li><b>2-AP-13</b> Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.</li>
+        <li><b>2-AP-14</b> Create procedures with parameters to organize code and make it easier to reuse.</li>
+        <li><b>3A-AP-17</b> Decompose problems into smaller components through systematic analysis, using constructs such as procedures, modules, and/or objects.</li>
+        <li><b>3A-AP-18</b> Create artifacts by using procedures within a program, combinations of data and procedures, or independent but interrelated programs.</li>
+      </ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, ICT sector: anchor standards and the Software and Systems Development pathway (C). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std">
+        <li><b>ICT 5.9</b> Break large problems into smaller parts (decomposition).</li>
+        <li><b>ICT 5.10</b> Use multiple layers of abstraction.</li>
+        <li><b>ICT C4.9</b> Use control structures, functions and variables in programs.</li>
+        <li><b>ICT C5.6</b> Debug programs as part of quality assurance.</li>
+      </ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6 to 8 band; the matching 9 to 12 standards apply in high school</p>
+      <ul class="std">
+        <li><b>ELD-SC.6-8.Explain</b> Language for Science: explain cause and effect with if … then sentences ("If there is a pit, then the explorer jumps").</li>
+        <li><b>ELD-MA.6-8.Explain</b> Language for Mathematics: explain counting and "how many times" with numbers and words.</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>Vocabulary</h2>
+  <table class="voc">
+    <thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody>
+      <tr><td><b>return</b></td><td>give back an answer from a function</td><td lang="es">devolver</td></tr>
+      <tr><td><b>return value</b></td><td>the answer a function gives back</td><td lang="es">valor de retorno</td></tr>
+      <tr><td><b>call</b></td><td>run a function by writing its name and ( )</td><td lang="es">llamar</td></tr>
+      <tr><td><b>None</b></td><td>what a function gives back when it has no return</td><td lang="es">None (nada)</td></tr>
+      <tr><td><b>spell</b></td><td>in this game: a function you wrote</td><td lang="es">hechizo</td></tr>
+      <tr><td><b>royal</b></td><td>about a king, queen, prince or princess</td><td lang="es">real</td></tr>
+    </tbody>
+  </table>
+
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector, for the video and the 📖 Learn slides in the game</li>
+        <li>Printed <a href="classwork.html">Lesson 21 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices with a web browser: cyberteaches.com/academy/python</li>
+        <li>A class on the Teacher Dashboard, so you can watch stars and the class leaderboard live</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Play the warm-ups and a few levels yourself. Unlock Lesson 21 for your class on the Teacher Dashboard (Python Quest tab).</li>
+
+      </ul>
+    </div>
+  </section>
+
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:12%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td>5 min</td><td><b>Warm-up</b><br><span class="sl">2 review levels in the game</span></td><td>Two warm-up levels review def (Lesson 19) and clue variables (Lesson 16).</td></tr>
+      <tr><td>5 min</td><td><b>Watch</b><br><span class="sl">Narrated video</span></td><td>Play the Lesson 21 video (▶ in the game, with voice and captions). It shows the idea, a code sample, and how to pass the levels and what you need. Stop after each scene and ask: "What does this line do?"</td></tr>
+      <tr><td>8 min</td><td><b>Learn</b><br><span class="sl">📖 Learn slides and quiz</span></td><td>A "function machine" on the board: a number goes in, the rule runs, an answer comes out. Write double(3) and cross it out with 6. Then show a True / False function inside an if.</td></tr>
+      <tr><td>12 min</td><td><b>Classwork</b><br><span class="sl">In pairs</span></td><td>Hand out this classwork. Partners read the code aloud, line by line, before they answer. Part E is language practice: read the word bank together first. Early finishers try Part D without the game.</td></tr>
+      <tr><td>17 min</td><td><b>Code</b><br><span class="sl">Game levels 1 to 10</span></td><td>Students solve levels 1 to 10 in Python Quest. Walk around and ask "What will this line do?" before they press Run. Remind them that failure messages are hints: read them, fix one thing, run again.</td></tr>
+      <tr><td>3 min</td><td><b>Closure</b><br><span class="sl">Exit ticket</span></td><td>Students answer the exit ticket on the classwork. </td></tr>
+    </tbody>
+  </table>
+
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> classwork Parts A to E, listening to partners read code, and the exit ticket.</li>
+        <li><b>Progress:</b> the Teacher Dashboard (Python Quest tab) shows stars per level and a score out of 100 (3 stars = 100, 2 stars = 90, 1 star = 80). Stars come from lines of code: 3 stars at par or fewer.</li>
+        <li><b>Success criteria:</b> students finish levels 1 to 6 and can say what a function call gives back.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul>
+        <li>Working out n * 2 without return gives back None.</li>
+        <li>Lines after return inside the function never run.</li>
+        <li>print shows a value; return gives it back to the program.</li>
+        <li>Python is case-sensitive: <code>Hero.run(3)</code> does not work; write <code>hero</code> in small letters.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> Function machine cards: students write the input on one side and the returned answer on the other.</li>
+        <li><b>Extension:</b> Write a function with two returns (like bigger) and test it with three different pairs of numbers.</li>
+        <li><b>In the game:</b> the 💡 tip on every level, failure messages that say what is missing and why, and kid-friendly Python errors that point to the line.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Video:</b> recorded voice with captions; replay a scene as often as needed.</li>
+        <li><b>Visuals:</b> post the vocabulary and the key code on a word wall. Point to each part of a line while you read it aloud.</li>
+        <li><b>Partners:</b> one partner reads the code, the other acts it out; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “My function gives back ___.” “I call it here because I need ___.” “This function answers the question ___.”</li>
+        <li><b>Classwork Parts A and E</b> use a word bank, Spanish words, pictures and fill-in sentences.</li>
+      </ul>
+      <h2>Next</h2>
+      <p>The end of the course. </p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · Python Quest · cyberteaches.com/academy/python · Free to use and adapt for your classes.</footer>
+</article>
+</body></html>
