@@ -282,7 +282,7 @@
     ],
     questions: {
       mc: { lo: '5.2.D',
-        stim: 'ls -l shows: -rw-rw-rw- 1 mchen teachers grades.csv',
+        stim: 'ls -l shows: -rw-rw-rw- 1 mchen teachers grades.csv.',
         q: 'The teacher (owner) should read and write, the teachers group should only read, and nobody else should have access. Which command?',
         a: ['chmod 777 grades.csv', 'chmod 640 grades.csv', 'chmod 644 grades.csv', 'chmod 600 grades.csv'], c: 1,
         why: '6 = rw for the owner, 4 = r for the group, 0 = nothing for others. 644 lets others read; 600 blocks the group; 777 gives everyone everything.' },
