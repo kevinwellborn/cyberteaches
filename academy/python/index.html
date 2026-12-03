@@ -68,6 +68,16 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .unit-head{display:flex;align-items:center;gap:10px;margin:18px 0 -4px;font-family:var(--f-display);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .unit-head .ub{color:#fff;border-radius:999px;padding:4px 12px;font-size:13px}
 .unit-head .line{flex:1;height:2px;background:var(--line)}
+.pyrank{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin:18px 0}
+.pyrank .ricon{font-size:34px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#F2C14A,#E08A1E);flex:none}
+.pyrank .rk{flex:1;min-width:220px}.pyrank .rk h2{margin:2px 0 6px;font-size:21px}.pyrank .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pyrank .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:4px}.pyrank .bar i{display:block;height:100%;background:linear-gradient(90deg,#F2C14A,#E08A1E)}
+.pyrank .pts{font-family:var(--f-display);font-weight:800;font-size:26px;color:#B7791F}
+.lbtabs{display:flex;gap:8px;margin:4px 0 10px}.lbtabs button{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;color:inherit}.lbtabs button.on{border-color:var(--good);background:rgba(46,147,99,.12)}
+.lbwrap{max-height:52vh;overflow:auto;text-align:left}
+.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.lb th,.lb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.lb th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.lb td.n,.lb th.n{text-align:right}.lb tr.me td{background:rgba(46,147,99,.14);font-weight:700}.lb small{display:block;color:var(--muted);font-weight:400}
 .quest{background:linear-gradient(135deg,#10251C,#1F4B36);color:#EAF4EE;border-radius:18px;padding:16px 18px;margin:0 0 18px;display:grid;grid-template-columns:1fr 260px;gap:16px;align-items:center}
 .quest h2{margin:0 0 4px;font-size:21px;color:#fff}.quest p{margin:0 0 10px;font-size:14px;color:#CFE0D6}
 .qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
@@ -256,6 +266,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
     <canvas id="heroArt" width="480" height="300" aria-label="The explorer in the jungle temple"></canvas>
   </section>
   <p class="lock-note" id="lockNote" hidden></p>
+  <section class="pyrank" id="rankBox"></section>
   <section class="quest" id="questBox"></section>
   <div class="lessons" id="lessons"></div>
   <section class="gear" id="gearBox"></section>
@@ -341,11 +352,11 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
 
 <script src="pyrun.js?v=3"></script>
-<script src="levels.js?v=20"></script>
-<script src="game.js?v=11"></script>
+<script src="levels.js?v=21"></script>
+<script src="game.js?v=12"></script>
 <script src="sound.js?v=2"></script>
 <script src="../firebase-config.js"></script>
-<script src="../cloud.js?v=23"></script>
+<script src="../cloud.js?v=24"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s);
@@ -367,9 +378,10 @@ const wear = () => {
 };
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch(e){} };
 let lastUid = null;
-function cloudSave(){
+const myPoints = () => PQ_POINTS(data.stars);
+function cloudSave(pointsBefore){
   if(!Cloud || !Cloud.user || !Cloud.savePy) return;
-  Cloud.savePy({stars: data.stars, code: data.code}).catch(e => console.error('Could not save Python Quest progress', e));
+  Cloud.savePy({stars: data.stars, code: data.code, points: myPoints(), pointsBefore}).catch(e => console.error('Could not save Python Quest progress', e));
 }
 // ---------- sound: see sound.js (action sounds + music per world) ----------
 let muted = false; try { muted = localStorage.getItem('academy.muted') === '1' } catch(e){}
@@ -423,7 +435,7 @@ function render(){
     Object.values(window.PQ_STORY || {}).filter(st => st.after === ls.n).forEach(st => box.append(storyCard(st)));
   });
   if(cur) drawDots();
-  renderGear(); renderQuest();
+  renderGear(); renderQuest(); renderRank();
 }
 // ---------- the Temple Blade quest: Gate Keeper, materials, forge ----------
 const MATS = window.PQ_MATERIALS || [];
@@ -435,6 +447,50 @@ function storyCard(st){
   head.append(num, h('div', '', `<h2>Story: ${esc(st.name)}</h2><div class="topic">A guard blocks the exit. Can your sword beat it?</div>`), h('span', 'spacer'), h('span', 'crumb', seen ? 'Seen ✓' : 'New story'));
   const stops = h('div', 'stops'), b = h('button', 'stop learnstop' + (seen ? ' done' : ''), '🏰 Visit the gate');
   b.onclick = () => go(st.id); stops.append(b); card.append(head, stops); return card;
+}
+// ---------- points, explorer rank and the class leaderboard (classes/{code}/pyBoard) ----------
+function renderRank(){
+  const box = $('#rankBox'); if(!box) return;
+  const pts = myPoints(), r = PQ_RANK(pts), pct = r.next ? (pts - r.min) / (r.next.at - r.min) * 100 : 100;
+  const toNext = r.next ? (r.next.at - pts).toLocaleString('en-US') + ' more points to ' + r.next.title : 'Top rank. Amazing work!';
+  box.innerHTML = `<div class="ricon">${r.icon}</div><div class="rk"><span class="lbl">Your explorer rank</span><h2>${esc(r.title)}</h2><div class="bar"><i style="width:${pct}%"></i></div><span class="lbl" style="text-transform:none;letter-spacing:0">${esc(toNext)} · 100 points per star, 250 per material</span></div><div class="pts">⭐ ${pts.toLocaleString('en-US')}</div>`;
+  const p = Cloud && Cloud.user && Cloud.profile;
+  if(p && p.classCode && Cloud.watchPyBoard){ const b = h('button', 'btn primary', '🏆 Class leaderboard'); b.onclick = openBoard; box.append(b) }
+  else if(Cloud && Cloud.ready) box.append(h('span', 'lbl', Cloud.user ? 'Join a class to see the leaderboard' : 'Sign in and join a class to see the leaderboard'));
+}
+let boardStop = null, boardTab = 'all';
+function openBoard(){
+  const p = Cloud.profile || {}, me = Cloud.user.uid;
+  $('#winStars').innerHTML = '🏆'; $('#winTitle').textContent = 'Leaderboard: ' + (p.className || p.classCode);
+  $('#winText').innerHTML = '<div class="lbtabs"><button data-tab="all">All time</button><button data-tab="today">⭐ Today</button></div><div class="lbwrap" id="lbBox"><p>Loading…</p></div><p style="font-size:14px;margin:8px 0 0" id="lbNote"></p>';
+  $('#winAgain').hidden = $('#winNext').hidden = true; $('#winHome').hidden = false; $('#winHome').textContent = 'Close';
+  $('#winModal').classList.add('show'); $('#winModal').dataset.board = '1';
+  let rows = null, err = null;
+  const draw = () => {
+    const box = $('#lbBox'); if(!box || !$('#winModal').classList.contains('show')){ if(boardStop){ boardStop(); boardStop = null } return }
+    document.querySelectorAll('.lbtabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === boardTab));
+    $('#lbNote').textContent = boardTab === 'today' ? 'Points earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn points to climb the board: 100 per star, 250 per Temple Blade material.';
+    if(err || !rows){ box.innerHTML = err ? '<p>The leaderboard is not available right now. Try again in a moment.</p>' : '<p>Loading…</p>'; return }
+    const today = Cloud.today(), pts = myPoints(), old = rows.find(r => r.uid === me) || {};
+    const mine = {...old, uid: me, points: pts, solved: Object.values(data.stars).filter(v => v > 0).length, todayPts: Math.max(0, old.day === today ? pts - (old.dayBase || 0) : 0)};
+    let list = rows.filter(r => r.uid !== me).map(r => ({...r, todayPts: r.day === today ? Math.max(0, (r.points || 0) - (r.dayBase || 0)) : 0})).concat([mine]);
+    let place = 0, prev = null;
+    if(boardTab === 'today'){
+      list = list.filter(r => r.todayPts > 0 || r.uid === me).sort((a, b) => b.todayPts - a.todayPts || String(a.name).localeCompare(b.name));
+      if(!list.some(r => r.todayPts > 0)){ box.innerHTML = '<p>No points yet today. Solve a level to be first on today\'s board!</p>'; return }
+      box.innerHTML = '<table class="lb"><thead><tr><th>#</th><th>Explorer</th><th class="n">Today</th></tr></thead><tbody>' + list.map((r, i) => { if(r.todayPts !== prev){ place = i + 1; prev = r.todayPts }
+        return '<tr class="' + (r.uid === me ? 'me' : '') + '"><td>' + (place === 1 && r.todayPts ? '👑' : place) + '</td><td>' + esc(r.uid === me ? 'You' : r.name) + '</td><td class="n">+' + r.todayPts.toLocaleString('en-US') + ' ⭐</td></tr>' }).join('') + '</tbody></table>';
+    } else {
+      list.sort((a, b) => (b.points || 0) - (a.points || 0) || (b.solved || 0) - (a.solved || 0) || String(a.name).localeCompare(b.name));
+      box.innerHTML = '<table class="lb"><thead><tr><th>#</th><th>Explorer</th><th class="n">Points</th><th class="n">Levels</th></tr></thead><tbody>' + list.map((r, i) => { if(r.points !== prev){ place = i + 1; prev = r.points } const rk = PQ_RANK(r.points || 0);
+        return '<tr class="' + (r.uid === me ? 'me' : '') + '"><td>' + place + '</td><td>' + esc(r.uid === me ? 'You' : r.name) + '<small>' + rk.icon + ' ' + esc(rk.title) + '</small></td><td class="n">' + (r.points || 0).toLocaleString('en-US') + ' ⭐</td><td class="n">' + (r.solved || 0) + '</td></tr>' }).join('') + '</tbody></table>';
+    }
+    const mr = box.querySelector('tr.me'); if(mr) mr.scrollIntoView({block: 'nearest'});
+  };
+  document.querySelectorAll('.lbtabs button').forEach(b => b.onclick = () => { boardTab = b.dataset.tab; draw() });
+  draw();
+  if(boardStop) boardStop();
+  boardStop = Cloud.watchPyBoard(p.classCode, (r, e) => { rows = r; err = e || (!r); draw() });
 }
 let questArt = null;
 function renderQuest(){
@@ -628,7 +684,7 @@ function openLevel(id){
     intro.innerHTML = '<b>New to Python?</b> ' + esc(ls.intro) + ' Example: <code>hero.run(3)</code> makes the explorer run 3 squares. Type your code on the right and press <b>Run</b>.' + (PQ_LEARN[ls.n] ? ' <a href="#learn-' + ls.n + '">📖 Review the lesson</a>' : '');
   } else intro.hidden = true;
   ta.value = data.code[cur.id] != null ? data.code[cur.id] : cur.start;
-  player.setLevel(cur); player.speed = speed; player.gear = wear();
+  player.setLevel(cur); player.speed = speed; player.gear = wear(); player.points = myPoints(); player.gain = null;
   hideMsg(); $('#out').className = 'out'; $('#out').textContent = '';
   const cmds = $('#cmds'); cmds.innerHTML = '<div class="crumb">Commands (click to add a line)</div>';
   const lsNow = PQ_LESSONS.find(x => x.n === cur.lesson) || {}, effL = lsNow.practiceOf || cur.lesson, effK = lsNow.practiceOf ? 99 : cur.k;
@@ -665,16 +721,18 @@ function runCode(){
 function finish(r){
   setRunning(false); runLine = 0;
   const res = r.result;
-  $('#winAgain').textContent = 'Try for more stars';
+  $('#winAgain').textContent = 'Try for more stars'; $('#winAgain').hidden = false;
   if(res.result === 'story'){ storyModal(res); return }
   if(res.result === 'win'){
     const stars = PQ.starsFor(cur, r.lines), before = data.stars[cur.id] || 0;
-    if(stars > before){ data.stars[cur.id] = stars; saveLocal(); cloudSave() }
+    const ptsBefore = myPoints();
+    if(stars > before){ data.stars[cur.id] = stars; saveLocal(); cloudSave(ptsBefore) }
+    const gained = myPoints() - ptsBefore; player.points = myPoints(); if(gained) player.gain = {n: gained, until: performance.now() + 1600};
     const newGear = before ? [] : GEAR.filter(g => g.level === cur.id);
     const newMat = before ? null : MATS.find(m => m.level === cur.id), base = (PQ_LESSONS.find(x => x.n === cur.lesson) || {}).practiceOf || cur.lesson;
     refresh(); drawDots(); render();
     $('#winStars').innerHTML = '★'.repeat(stars) + '<span class="off">' + '★'.repeat(3 - stars) + '</span>';
-    $('#winText').innerHTML = (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
+    $('#winText').innerHTML = (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + (gained ? '⭐ <b>+' + gained + ' points</b> (' + myPoints().toLocaleString('en-US') + ' in all)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
     const next = LEVELS[LEVELS.indexOf(cur) + 1];
     $('#winNext').hidden = !next; $('#winHome').hidden = !!next;
     $('#winTitle').textContent = next ? 'Level complete!' : 'Lesson complete!';
@@ -687,7 +745,8 @@ function finish(r){
   const hint = mat ? ' <br>📜 <b>Story:</b> the ' + mat.icon + ' ' + esc(mat.name) + ' waits behind this door. You need it ' + esc(mat.why) + ' when you forge the Temple Blade.' : cur.story ? ' <br>📜 <b>Story:</b> walk up to the Gate Keeper and try your sword on it.' : '';
   showMsg(res.result === 'error' ? 'error' : 'fail', (res.result === 'error' ? '<b>🐍 Python says:</b> ' : '<b>Not yet!</b> ') + esc(res.msg) + ' Press <b>Reset</b>, fix your code and try again.' + hint);
 }
-$('#winHome').onclick = () => { $('#winModal').classList.remove('show'); location.hash = '' };
+const closeBoard = () => { if(boardStop){ boardStop(); boardStop = null } delete $('#winModal').dataset.board; $('#winHome').textContent = 'Back to lessons'; $('#winAgain').hidden = false };
+$('#winHome').onclick = () => { const wasBoard = $('#winModal').dataset.board; $('#winModal').classList.remove('show'); closeBoard(); if(!wasBoard) location.hash = '' };
 $('#winAgain').onclick = () => { $('#winModal').classList.remove('show'); $('#resetBtn').onclick() };
 $('#winNext').onclick = () => { $('#winModal').classList.remove('show'); const next = LEVELS[LEVELS.indexOf(cur) + 1]; if(next) goGated(next) };
 
@@ -907,6 +966,8 @@ if(Cloud) Cloud.onChange(c => {
     Object.entries(py.stars || {}).forEach(([id, s]) => { data.stars[id] = Math.max(data.stars[id] || 0, s) });
     Object.entries(py.code || {}).forEach(([id, src]) => { if(!data.code[id]) data.code[id] = src });
     data.owner = u.uid; saveLocal(); render();
+    // Put students who already have points on the class leaderboard (one read, and one write only if their row is missing).
+    if(c.profile.classCode && Cloud.ensurePyBoard && myPoints() > 0) Cloud.ensurePyBoard(c.profile.classCode, data.stars, myPoints()).catch(e => console.error(e));
     watchLocks();
     // Teachers and the admin always see the review quizzes (as a preview).
     staff = Cloud.isAdmin(u);

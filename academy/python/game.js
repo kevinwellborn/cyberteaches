@@ -868,20 +868,26 @@
       for(let i = 0; i < Math.max(st.hearts, 0); i++) heart(g, 18 + i * 22, 17, 6);
       g.fillStyle = 'rgba(255,255,255,.18)';
       for(let i = Math.max(st.hearts, 0); i < 3; i++) heart(g, 18 + i * 22, 17, 6);
-      if(w.gadgets){
-        // hotbar: the gadgets in the explorer's bag
-        const bag = (st.bag || []).concat(Array(st.keys || 0).fill('key')), x0 = 18 + Math.max(3, st.hearts) * 22 + 8, n = Math.max(5, bag.length);
+      {
+        // toolbox (hotbar), always on screen: the gadgets in the bag, or the sword and shield this level gives, plus keys
+        const tools = w.gadgets ? (st.bag || []) : [w.armed && 'sword', w.shieldMax && 'shield'].filter(Boolean);
+        const bag = tools.concat(Array(st.keys || 0).fill('key')), x0 = 18 + Math.max(3, st.hearts) * 22 + 8, n = Math.max(w.gadgets ? 5 : 3, bag.length);
         for(let i = 0; i < n; i++){
           const sx = x0 + i * 30;
           g.fillStyle = 'rgba(255,255,255,.10)'; g.fillRect(sx, 3, 28, 28); g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1.5; g.strokeRect(sx + 0.5, 3.5, 27, 27);
           if(bag[i]){ g.save(); g.translate(sx + 14 - T * 0.29, 3 + 26 - T * 0.58); g.scale(0.58, 0.58); drawItem(g, bag[i], 0, 0, 0); g.restore() }
+          const badge = bag[i] === 'sword' && w.armed ? w.sword : bag[i] === 'shield' ? st.shieldMax : 0;
+          if(badge){ g.fillStyle = '#F2C14A'; g.beginPath(); g.arc(sx + 24, 27, 6.5, 0, Math.PI * 2); g.fill(); g.font = 'bold 10px system-ui, sans-serif'; g.fillStyle = '#1C1408'; g.textAlign = 'center'; g.fillText(badge, sx + 24, 30.5); g.textAlign = 'left' }
         }
-      } else if(w.armed){
-        g.font = 'bold 13px system-ui, sans-serif'; g.fillStyle = '#CFE0DA'; g.textAlign = 'left';
-        g.fillText('Sword: ' + w.sword + (w.shieldMax ? '   Shield: ' + w.shieldMax : ''), 18 + Math.max(3, st.hearts) * 22 + 6, 22);
       }
       g.font = 'bold 15px system-ui, sans-serif'; g.fillStyle = '#E6EEEC'; g.textAlign = 'right';
       let rx = w.W * T - 12;
+      if(this.points != null){
+        const txt = (this.points + (this.gain && t < this.gain.until ? 0 : 0)).toLocaleString('en-US');
+        g.fillStyle = '#FFE08A'; g.fillText(txt, rx, 23); rx -= g.measureText(txt).width + 4;
+        g.font = '14px system-ui, sans-serif'; g.fillText('⭐', rx, 23); rx -= 26; g.font = 'bold 15px system-ui, sans-serif'; g.fillStyle = '#E6EEEC';
+        if(this.gain && t < this.gain.until){ const p = 1 - (this.gain.until - t) / 1600; g.globalAlpha = Math.max(0, 1 - p); g.fillStyle = '#FFE08A'; g.textAlign = 'right'; g.fillText('+' + this.gain.n, w.W * T - 12, 52 + p * 20); g.globalAlpha = 1; g.fillStyle = '#E6EEEC' }
+      }
       if(w.gemsTotal){ g.fillText(st.gems + ' / ' + w.gemsTotal, rx, 23); rx -= g.measureText(st.gems + ' / ' + w.gemsTotal).width + 8; g.fillStyle = C.jade; g.beginPath(); g.moveTo(rx - 7, 8); g.lineTo(rx, 17); g.lineTo(rx - 7, 26); g.lineTo(rx - 14, 17); g.fill(); rx -= 28; g.fillStyle = '#E6EEEC' }
       if(st.keys){ g.fillText('key', rx, 23) }
       g.textAlign = 'left';
