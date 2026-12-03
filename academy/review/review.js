@@ -1,10 +1,16 @@
 // Shared code for the unit review pages (study guide and quiz), Rover Coding and Python Quest. Content comes from unit-N/data.js (window.REVIEW).
 // Draws programs as blocks and maps as boards (resources.js draws the boards).
 (function(){
-  const NAMES = {F: ['move', 'move forward'], L: ['move', 'turn left'], R: ['move', 'turn right'], C: ['act', 'collect crystal'], X: ['act', 'fire cannon']};
-  const COND = {ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead'};
+  const NAMES = {F: ['move', 'move forward'], L: ['move', 'turn left'], R: ['move', 'turn right'], C: ['act', 'collect crystal'], X: ['act', 'fire cannon'], B: ['act', 'blast wall ahead'], call: ['func', 'call my function']};
+  const COND0 = {ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead', cracked: 'cracked wall ahead'};
+  // "!ahead" means no path ahead (and so on).
+  const COND = new Proxy({}, {get: (o, c) => typeof c === 'string' && c[0] === '!' ? 'no ' + COND0[c.slice(1)] : COND0[c]});
   // Program text: letters, "repeat 3 [ … ]", "until flag [ … ]", "untilclear [ … ]" (repeat until no tanks left),
-  // "iftank [ … ]" (if tank ahead) and "if ahead [ … ] else [ … ]" (if / else; ahead, left, right, crystal, tank).
+  // "iftank [ … ]" (if tank ahead) and "if ahead [ … ] else [ … ]" (if / else; ahead, left, right, crystal, tank, cracked).
+  // Unit 3 on: "set 3", "change 1", "function [ … ]" (define my function) and "call".
+  // Unit 4 on: "B" blast, "ifl left and !right [ … ] else [ … ]", "while ahead [ … ]".
+  // Unit 5 on: "defn [ … ]" define my function (n), "calln 3", "repn [ … ]" repeat n times.
+  // Unit 6 on: "add 3" add 3 to list, "each [ … ]" for each item in list, "repi [ … ]" repeat item times.
   function parse(src){
     const t = src.replace(/\[/g, ' [ ').replace(/\]/g, ' ] ').trim().split(/\s+/); let i = 0;
     const body = () => { i++; const b = list(); i++; return b };
@@ -14,17 +20,40 @@
       else if(w === 'untilclear') out.push({clear: true, body: body()});
       else if(w === 'iftank') out.push({iftank: true, body: body()});
       else if(w === 'if'){ const n = {cond: t[i++], body: body()}; if(t[i] === 'else'){ i++; n.elseBody = body() } out.push(n) }
+      else if(w === 'ifl'){ const n = {cond: t[i++], op: t[i++], cond2: t[i++], body: body()}; if(t[i] === 'else'){ i++; n.elseBody = body() } out.push(n) }
+      else if(w === 'while') out.push({wh: t[i++], body: body()});
+      else if(w === 'function') out.push({func: true, body: body()});
+      else if(w === 'defn') out.push({funcn: true, body: body()});
+      else if(w === 'repn') out.push({repn: true, body: body()});
+      else if(w === 'each') out.push({each: true, body: body()});
+      else if(w === 'repi') out.push({repi: true, body: body()});
+      else if(w === 'calln') out.push({calln: t[i++]});
+      else if(w === 'add') out.push({add: t[i++]});
+      else if(w === 'set') out.push({set: t[i++]});
+      else if(w === 'change') out.push({change: +t[i++]});
       else out.push(w) } return out };
     return list();
   }
   const blk = w => `<span class="blk ${NAMES[w][0]}">${NAMES[w][1]}</span>`;
   const box = (cls, head, body, extra) => `<div class="rep${cls}"><div class="head">${head}</div><div class="inner">${html(body) || '&nbsp;'}</div>${extra || ''}</div>`;
+  const elsePart = n => n.elseBody ? `<div class="elsel">else</div><div class="inner">${html(n.elseBody) || '&nbsp;'}</div>` : '';
   const html = p => p.map(n => typeof n === 'string' ? blk(n)
+    : n.set != null ? `<span class="blk var">set steps to ${n.set}</span>`
+    : n.change != null ? `<span class="blk var">change steps by ${n.change > 0 ? '+' : ''}${n.change}</span>`
+    : n.add != null ? `<span class="blk list">add ${n.add} to list</span>`
+    : n.calln != null ? `<span class="blk func">call my function with ${n.calln}</span>`
+    : n.func ? box(' func', 'define my function', n.body)
+    : n.funcn ? box(' func', 'define my function (n)', n.body)
+    : n.repn ? box('', 'repeat n times', n.body)
+    : n.each ? box(' list', 'for each item in list', n.body)
+    : n.repi ? box('', 'repeat item times', n.body)
+    : n.wh ? box('', 'repeat while ' + COND[n.wh], n.body)
+    : n.op ? box(' logic', `if ${COND[n.cond]} <b>${n.op}</b> ${COND[n.cond2]}`, n.body, elsePart(n))
     : n.cond ? box(' logic', 'if ' + COND[n.cond], n.body, n.elseBody ? `<div class="elsel">else</div><div class="inner">${html(n.elseBody) || '&nbsp;'}</div>` : '')
     : n.iftank ? box(' logic', 'if tank ahead', n.body)
     : n.clear ? box('', 'repeat until no tanks left', n.body)
     : box(n.until ? ' until' : '', n.until ? 'repeat until at flag' : `repeat <span class="num">${n.n}</span> times`, n.body)).join('');
-  const prog = src => `<div class="prog" aria-label="Program: ${src.replace(/untilclear/g, 'until no tanks').replace(/iftank/g, 'if tank')}">${html(parse(src))}</div>`;
+  const prog = src => `<div class="prog" aria-label="Program: ${src.replace(/untilclear/g, 'until no tanks').replace(/iftank/g, 'if tank').replace(/!/g, 'no ').replace(/"/g, '')}">${html(parse(src))}</div>`;
   const board = (rows, dir, cell) => `<div class="board" data-map="${rows.join('|')}" data-dir="${dir}" style="--cell:${cell || 40}px"></div>`;
   // Python Quest pages: o.c is Python code, q.code shows code, q.lv draws a temple (academy/python/review/pyreview.js draws it).
   const escH = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');

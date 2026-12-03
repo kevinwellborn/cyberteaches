@@ -6,8 +6,13 @@ global.window = {}; new Function('window', fs.readFileSync(path.join(ROOT, 'acad
 // Reuse the rover simulator from the teacher-resources build (without running that build).
 const src = fs.readFileSync(path.join(ROOT, 'tools/teacher-resources/build.js'), 'utf8');
 const simulate = new Function(src.slice(src.indexOf('const DX'), src.indexOf('// ---------- helpers')) + '; return simulate;')();
-const B = {F: 'forward', L: 'left', R: 'right', C: 'collect', X: 'fire', call: 'call'};
+const B = {F: 'forward', L: 'left', R: 'right', C: 'collect', X: 'fire', B: 'blast', call: 'call'};
 const conv = p => p.map(n => typeof n === 'string' ? {type: B[n]}
+  : n.add != null ? {type: 'listadd', n: n.add} : n.calln != null ? {type: 'calln', n: /^\d+$/.test(n.calln) ? +n.calln : n.calln}
+  : n.funcn ? {type: 'funcn', body: conv(n.body)} : n.repn ? {type: 'repeatn', body: conv(n.body)}
+  : n.each ? {type: 'foreach', body: conv(n.body)} : n.repi ? {type: 'repeatitem', body: conv(n.body)}
+  : n.wh ? {type: 'while', cond: n.wh, body: conv(n.body)}
+  : n.op ? {type: 'iflogic', cond: n.cond, op: n.op, cond2: n.cond2, body: conv(n.body), elseBody: conv(n.els)}
   : n.set != null ? {type: 'set', n: n.set} : n.change != null ? {type: 'change', d: n.change}
   : n.iftank ? {type: 'iftank', body: conv(n.body)}
   : n.func ? {type: 'func', body: conv(n.body)}
@@ -19,7 +24,7 @@ for(const [n, set] of Object.entries(window.QUIZZES)) set.questions.forEach((Q, 
   if(!(Q.a >= 0 && Q.a < Q.opts.length)) { bad++; console.log(`L${n} Q${i + 1}: answer index out of range`) }
   if(!Q.sim) return; checked++;
   Q.sim.progs.forEach((src, k) => {
-    const r = simulate(Q.sim.rows, Q.sim.dir, conv(window.QUIZ.parse(src)));
+    const r = simulate(Q.sim.rows, Q.sim.dir, conv(window.QUIZ.parse(src)), {charges: Q.sim.charges});
     const ok = Q.sim.fail ? r.fail === Q.sim.fail : (k === Q.sim.a) === r.won;
     if(!ok){ bad++; console.log(`L${n} Q${i + 1} option "${src}": ${JSON.stringify(r)}`) }
   });

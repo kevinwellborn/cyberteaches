@@ -13,10 +13,10 @@ const KEY = !!process.env.KEY, OUT = KEY ? 'classwork-key.docx' : 'classwork-dig
 const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cwd-'));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1000, height: 1300}, deviceScaleFactor: 2});
-  for (let n = 1; n <= 19; n++) for (const sub of ['', 'easy/', 'medium/']) {   // lesson-N/ is the Hard level, lesson-N/easy/ and lesson-N/medium/ the other levels
+  for (let n = 1; n <= 40; n++) for (const sub of ['', 'easy/', 'medium/']) {   // lesson-N/ is the Hard level, lesson-N/easy/ and lesson-N/medium/ the other levels
     if (only && n !== only) continue;
     if (process.env.LEVEL && sub !== (process.env.LEVEL === 'hard' ? '' : process.env.LEVEL + '/')) continue;   // LEVEL=medium builds one level only
-    if (sub && !fs.existsSync(path.join(ROOT, `academy/resources/lesson-${n}/${sub}classwork.html`))) continue;
+    if (!fs.existsSync(path.join(ROOT, `academy/resources/lesson-${n}/${sub}classwork.html`))) continue;
     await p.goto('http://localhost:8123/academy/resources/lesson-' + n + '/' + sub + 'classwork.html'); await p.waitForTimeout(700);
     // Answers from the answer key page, by question number (only used with KEY=1).
     const ans = await p.evaluate(() => {

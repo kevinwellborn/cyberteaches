@@ -2,9 +2,11 @@
 // Programs are written in classwork letters and drawn as blocks: F forward, L left, R right, C collect, X fire,
 // "repeat 3 [ F C ]". Maps use the game legend (# rock, . sand, S rover, * crystal, G flag) with dir 0 up, 1 right, 2 down, 3 left.
 (function(){
-  const NAMES = {F: ['move', 'move forward'], L: ['move', 'turn left'], R: ['move', 'turn right'], C: ['act', 'collect crystal'], X: ['act', 'fire cannon'], call: ['func', 'call my function']};
+  const NAMES = {F: ['move', 'move forward'], L: ['move', 'turn left'], R: ['move', 'turn right'], C: ['act', 'collect crystal'], X: ['act', 'fire cannon'], B: ['act', 'blast wall ahead'], call: ['func', 'call my function']};
   // Parses "F C repeat 2 [ F C ]" into nested lists. Also: "until tanks [ ]", "iftank [ ]", "if ahead [ ] else [ ]"
-  // (ahead, left, right, crystal, tank), "set 3", "change +1", "repeat steps [ ]", "function [ ]" (define my function) and "call".
+  // (ahead, left, right, crystal, tank, cracked; "!ahead" = no path ahead), "set 3", "change +1", "repeat steps [ ]", "function [ ]" (define my function) and "call".
+  // Lessons 20 on: "B" blast, "while ahead [ ]", "ifl left and right [ ] else [ ]", "defn [ ]" define my function (n), "calln 3",
+  // "repn [ ]" repeat n times, "add 3" add 3 to list, "each [ ]" for each item in list, "repi [ ]" repeat item times.
   function parse(src){
     const t = src.replace(/\[/g, ' [ ').replace(/\]/g, ' ] ').trim().split(/\s+/); let i = 0;
     const sub = () => { i++; const b = list(); i++; return b };
@@ -17,6 +19,15 @@
         else if(w === 'function') out.push({func: true, body: sub()});
         else if(w === 'if'){ const cond = t[i++], body = sub(); let els = [];
           if(t[i] === 'else'){ i++; els = sub() } out.push({cond, body, els}) }
+        else if(w === 'ifl'){ const cond = t[i++], op = t[i++], cond2 = t[i++], body = sub(); let els = [];
+          if(t[i] === 'else'){ i++; els = sub() } out.push({cond, op, cond2, body, els}) }
+        else if(w === 'while'){ const c = t[i++]; out.push({wh: c, body: sub()}) }
+        else if(w === 'defn') out.push({funcn: true, body: sub()});
+        else if(w === 'calln') out.push({calln: t[i++]});
+        else if(w === 'repn') out.push({repn: true, body: sub()});
+        else if(w === 'add') out.push({add: +t[i++]});
+        else if(w === 'each') out.push({each: true, body: sub()});
+        else if(w === 'repi') out.push({repi: true, body: sub()});
         else if(w === 'set') out.push({set: +t[i++]});
         else if(w === 'change') out.push({change: +t[i++]});
         else out.push(w);
@@ -24,11 +35,20 @@
       return out }
     return list();
   }
-  const COND = {ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead'};
+  const COND0 = {ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead', cracked: 'cracked wall ahead'};
+  const COND = new Proxy({}, {get: (o, c) => typeof c === 'string' && c[0] === '!' ? 'no ' + COND0[c.slice(1)] : COND0[c]});
   const box = (cls, head, body, extra) => `<div class="rep${cls}"><div class="head">${head}</div><div class="inner">${html(body) || '&nbsp;'}</div>${extra || ''}</div>`;
   const html = p => p.map(n => typeof n === 'string' ? `<span class="blk ${NAMES[n][0]}">${NAMES[n][1]}</span>`
     : n.set != null ? `<span class="blk var">set steps to ${n.set}</span>`
     : n.change != null ? `<span class="blk var">change steps by ${n.change > 0 ? '+' : ''}${n.change}</span>`
+    : n.add != null ? `<span class="blk list">add ${n.add} to list</span>`
+    : n.calln != null ? `<span class="blk func">call my function with ${n.calln}</span>`
+    : n.funcn ? box(' func', 'define my function (n)', n.body)
+    : n.repn ? box('', 'repeat n times', n.body)
+    : n.each ? box(' list', 'for each item in list', n.body)
+    : n.repi ? box('', 'repeat item times', n.body)
+    : n.wh ? box('', 'repeat while ' + COND[n.wh], n.body)
+    : n.op ? box(' logic', `if ${COND[n.cond]} <b>${n.op}</b> ${COND[n.cond2]}`, n.body, `<div class="elsel">else</div><div class="inner">${html(n.els) || '&nbsp;'}</div>`)
     : n.iftank ? box(' logic', 'if tank ahead', n.body)
     : n.func ? box(' func', 'define my function', n.body)
     : n.cond ? box(' logic', 'if ' + COND[n.cond], n.body, `<div class="elsel">else</div><div class="inner">${html(n.els) || '&nbsp;'}</div>`)
@@ -41,6 +61,8 @@
   // A map question whose options are programs. The build check (tools/quiz-check.js) runs every option on the map
   // and makes sure only the right one wins.
   const MQ = (q, rows, dir, progs, a, time, extra) => ({ q, time: time || 30, pic: map(rows, dir) + (extra || ''), opts: progs.map(P), a, sim: {rows, dir, progs} });
+  // The same with charges at the start (Lesson 20 on): the picture says how many.
+  const MQc = (charges, q, rows, dir, progs, a, time) => { const Q = MQ(q, rows, dir, progs, a, time, `<p style="margin:6px 0 0;font-weight:700">The rover starts with ${charges} charge${charges === 1 ? '' : 's'}.</p>`); Q.sim.charges = charges; return Q };
   window.QUIZ = {P, map, blk, parse, MQ};
   window.QUIZZES = {
     1: { title: 'Repeat and collect', questions: [
@@ -464,6 +486,72 @@
         opts: ['Its check looks at the map again on every call', 'It is copied each time', 'The rover forgets the program', 'Functions are random'], a: 0 },
       { q: 'Which word means "look to see if something is true"?', time: 20,
         opts: ['check', 'define', 'reuse', 'collect'], a: 0 },
+    ] },
+    20: { title: 'Destroy walls', questions: [
+      { q: 'Which block breaks a cracked wall?', time: 20,
+        opts: [blk('B'), blk('X'), blk('C'), blk('F')], a: 0 },
+      { q: 'How does the rover get a charge?', time: 20,
+        opts: ['It drives onto the orange charge', 'It collects a crystal', 'It fires the cannon', 'It turns around'], a: 0 },
+      MQ('Which program reaches the flag?', ['#######', '#Sb%.G#', '#######'], 1,
+        ['F B F F F', 'B F F F F', 'F F F F', 'F B F F'], 0),
+      { q: 'Can the rover blast solid rock?', time: 20,
+        opts: ['No, only cracked walls break', 'Yes, with one charge', 'Yes, with two charges', 'Only with a key'], a: 0 },
+      MQ('Find the pattern. Which program reaches the flag?', ['##########', '#Sb%b%b%G#', '##########'], 1,
+        ['repeat 3 [ F B F ] F', 'repeat 3 [ B F ] F', 'repeat 3 [ F F B ] F', 'repeat 2 [ F B F ] F'], 0, 40),
+      { q: 'What opens the gold gate?', time: 20,
+        opts: ['Picking up the key', 'Blasting it', 'Firing at it', 'Collecting a crystal'], a: 0 },
+      MQc(2, 'Which program reaches the flag?', ['#########', '#S.%.%.G#', '#########'], 1,
+        ['until flag [ if cracked [ B ] F ]', 'until flag [ B F ]', 'until flag [ F B ]', 'until flag [ if ahead [ B ] F ]'], 0, 40),
+      { q: 'The rover has 1 charge and there are 2 cracked walls. What must it do?', time: 25,
+        opts: ['Pick up another charge on the way', 'Blast twice', 'Blast the rock instead', 'Nothing, 1 charge is enough'], a: 0 },
+      MQ('Get the key first. Which program reaches the flag?', ['#####', '#k###', '#SDG#', '#####'], 1,
+        ['L F repeat 2 [ L ] F L repeat 2 [ F ]', 'repeat 2 [ F ]', 'L F L F repeat 2 [ F ]', 'L F repeat 2 [ R ] F R repeat 2 [ F ]'], 0, 45),
+      { q: 'What is a resource in the game?', time: 20,
+        opts: ['Something you only have a few of, like charges', 'A kind of rock', 'The flag', 'A loop'], a: 0 },
+    ] },
+    21: { title: 'And, or, not', questions: [
+      { q: 'path left is yes and path right is yes. What does "path left and path right" say?', time: 20,
+        opts: ['yes', 'no'], a: 0 },
+      { q: 'path left is yes and path right is no. What does "path left and path right" say?', time: 20,
+        opts: ['yes', 'no'], a: 1 },
+      { q: 'path left is no and path right is yes. What does "path left or path right" say?', time: 20,
+        opts: ['yes', 'no'], a: 0 },
+      { q: 'There is a rock right in front of the rover. What does "no path ahead" say?', time: 20,
+        opts: ['yes', 'no'], a: 0 },
+      MQ('Turn only at the crossroads. Which program reaches the flag?', ['######', '##.#G#', '#S...#', '####.#', '######'], 1,
+        ['until flag [ ifl left and right [ L ] else [ ] F ]', 'until flag [ if left [ L ] F ]', 'until flag [ ifl left or right [ L ] else [ ] F ]', 'until flag [ ifl left and right [ R ] else [ ] F ]'], 0, 45),
+      MQ('A crystal waits at every side road. Which program collects them all?', ['#######', '##.####', '#S*.*G#', '####.##', '#######'], 1,
+        ['until flag [ ifl left or right [ C ] else [ ] F ]', 'until flag [ ifl left and right [ C ] else [ ] F ]', 'until flag [ if left [ C ] F ]', 'until flag [ if right [ C ] F ]'], 0, 45),
+      { q: 'Which word means "yes only when both checks are yes"?', time: 20,
+        opts: ['and', 'or', 'not', 'else'], a: 0 },
+      { q: 'Which check is yes at more squares?', time: 25,
+        opts: ['path left or path right', 'path left and path right', 'They are always the same', 'Neither'], a: 0 },
+      MQc(1, 'Rock means turn, a cracked wall means blast. Which program reaches the flag?', ['######', '#S.%.#', '####.#', '####G#', '######'], 1,
+        ['until flag [ ifl !ahead and !cracked [ R ] else [ ] if cracked [ B ] F ]', 'until flag [ if !ahead [ R ] F ]', 'until flag [ if cracked [ R ] F ]', 'until flag [ ifl !ahead or cracked [ R ] else [ ] F ]'], 0, 50),
+      { q: 'A Boolean value can only be …', time: 20,
+        opts: ['true or false (yes or no)', 'a number', 'a direction', 'a crystal'], a: 0 },
+    ] },
+    22: { title: 'Repeat while', questions: [
+      { q: 'When does "repeat while path ahead" stop?', time: 20,
+        opts: ['When there is no path ahead', 'When there is a path ahead', 'After 3 laps', 'Never'], a: 0 },
+      MQ('Every side is a different length. Which program reaches the flag?', ['#######', '#S....#', '#####.#', '##G...#', '#######'], 1,
+        ['until flag [ while ahead [ F ] R ]', 'until flag [ while ahead [ F ] L ]', 'until flag [ F R ]', 'repeat 2 [ repeat 4 [ F ] R ]'], 0, 40),
+      MQ('Which program collects both crystals?', ['###########', '#S..*.*..G#', '###########'], 1,
+        ['until flag [ while !crystal [ F ] C ]', 'until flag [ while crystal [ F ] C ]', 'until flag [ while ahead [ F ] C ]', 'while !crystal [ F ] C'], 0, 40),
+      { q: 'Which loop never stops?', time: 25,
+        opts: [P('while !crystal [ L ]') + '<span style="font-size:15px">(no crystal under the rover)</span>', P('while ahead [ F ]'), P('repeat 3 [ L ]'), P('until flag [ F ]') + '<span style="font-size:15px">(the flag is straight ahead)</span>'], a: 0 },
+      { q: 'Repeat until stops when the answer becomes yes. Repeat while stops when the answer becomes …', time: 20,
+        opts: ['no', 'yes', 'a number', 'the flag'], a: 0 },
+      MQc(3, 'Which program reaches the flag?', ['#########', '#S.%%.%G#', '#########'], 1,
+        ['until flag [ while ahead [ F ] while cracked [ B F ] ]', 'until flag [ while cracked [ B F ] ]', 'while cracked [ B F ]', 'until flag [ while cracked [ F ] B ]'], 0, 50),
+      { q: 'The rover is 2 squares from a rock. How many times does "while ahead [ F ]" move it?', time: 20,
+        opts: ['2', '1', '3', 'It never stops'], a: 0 },
+      MQ('A crystal waits at every corner. Which program collects them and reaches the flag?', ['######', '#S..*#', '####.#', '##G.*#', '######'], 1,
+        ['until flag [ while ahead [ F ] C R ]', 'until flag [ while ahead [ F ] R ]', 'until flag [ F C R ]', 'until flag [ while ahead [ F ] C L ]'], 0, 45),
+      { q: 'Why use repeat while instead of repeat 5 times?', time: 20,
+        opts: ['You do not need to count: it stops when the check says no', 'It is always shorter', 'It moves faster', 'It collects crystals'], a: 0 },
+      { q: 'Which word means "the answer yes"?', time: 15,
+        opts: ['true', 'false', 'while', 'not'], a: 0 },
     ] },
   };
   // ---------- Python Quest (keys py1, py2, …). A set shows on the host page and the Python teacher tab only

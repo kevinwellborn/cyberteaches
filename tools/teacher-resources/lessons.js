@@ -19,6 +19,10 @@ const callb = b('func', 'call my function'), defb = b('func', 'define my functio
 const vb = (label, n) => `<span class="blk var">${label} <span class="num">${n}</span></span>`;
 const set3 = vb('set steps to', 3), chg1 = vb('change steps by', '+1'), chgm1 = vb('change steps by', '-1');
 // Renders a program as block pictures (same markup as build.js blocks()).
+// Check names for if / else, if … and / or … and repeat while. "!ahead" is the opposite check ("no path ahead").
+const CONDN = { ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead', cracked: 'cracked wall ahead' };
+const condName = c => c[0] === '!' ? 'no ' + CONDN[c.slice(1)] : CONDN[c];
+const blb = b('act', 'blast wall ahead');
 const blocksOf = p => p.map(n => {
   if (n.type === 'forward') return fwd; if (n.type === 'left') return tl; if (n.type === 'right') return tr; if (n.type === 'collect') return col; if (n.type === 'fire') return fire;
   if (n.type === 'set') return vb('set steps to', n.n); if (n.type === 'change') return vb('change steps by', (n.d > 0 ? '+' : '') + n.d);
@@ -27,7 +31,17 @@ const blocksOf = p => p.map(n => {
   if (n.type === 'until') return rep('repeat until at flag', blocksOf(n.body));
   if (n.type === 'func') return rep('define my function', blocksOf(n.body), 'func');
   if (n.type === 'call') return callb;
-  if (n.type === 'ifelse') { const head = `if ${{ ahead: 'path ahead', left: 'path left', right: 'path right', crystal: 'crystal here', tank: 'tank ahead' }[n.cond]}`;
+  if (n.type === 'blast') return blb;
+  if (n.type === 'while') return rep(`repeat while ${condName(n.cond)}`, blocksOf(n.body));
+  if (n.type === 'funcn') return rep('define my function (<span class="num">n</span>)', blocksOf(n.body), 'func');
+  if (n.type === 'calln') return b('func', `call my function with <span class="num">${n.n}</span>`);
+  if (n.type === 'repeatn') return rep('repeat <span class="num">n</span> times', blocksOf(n.body));
+  if (n.type === 'listadd') return b('list', `add <span class="num">${n.n}</span> to list`);
+  if (n.type === 'foreach') return rep('for each item in list', blocksOf(n.body), 'list');
+  if (n.type === 'repeatitem') return rep('repeat <span class="num">item</span> times', blocksOf(n.body));
+  if (n.type === 'iflogic') { const head = `if ${condName(n.cond)} <b>${n.op}</b> ${condName(n.cond2)}`;
+    return rep(head, blocksOf(n.body), 'logic').replace(/<\/div><\/div>$/, `</div><div class="elsel">else</div><div class="inner">${blocksOf(n.elseBody || []) || '&nbsp;'}</div></div>`) }
+  if (n.type === 'ifelse') { const head = `if ${condName(n.cond)}`;
     return n.elseBody && n.elseBody.length ? rep(head, blocksOf(n.body), 'logic').replace(/<\/div><\/div>$/, `</div><div class="elsel">else</div><div class="inner">${blocksOf(n.elseBody)}</div></div>`) : rep(head, blocksOf(n.body), 'logic') }
   throw new Error('blocksOf: ' + n.type) }).join('');
 const cntA = n => `<span class="count" style="background:var(--accent)">${n} blocks</span>`;
@@ -1169,3 +1183,5 @@ module.exports = [
   },
 },
 ];
+// Shared helpers for the lessons in lessons-more.js (Lessons 20 onward).
+module.exports.helpers = { B, F, L, R, C, X, Rp, U, UC, IT, IE, Sv, Ch, RV, D, K, b, fwd, tl, tr, col, fire, rep, cnt, cntA, callb, defb, vb, blocksOf, code, bd, ELD, V, TIPS, CODE_NOTE, condName, blb };
