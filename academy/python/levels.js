@@ -86,7 +86,10 @@ window.PQ_REVIEWS = [
   {n: 4, unit: 'p4', after: 24, guideId: 104, quizId: 204, name: 'Review: Lessons 10-11', covers: 'Lessons 10 and 11', color: '#6D4BC2', path: 'review/lesson-4/'},
   {n: 5, unit: 'p5', after: 25, guideId: 105, quizId: 205, name: 'Review: Lessons 13-14', covers: 'Lessons 13 and 14', color: '#6D4BC2', path: 'review/lesson-5/'},
   {n: 7, unit: 'p7', after: 34, guideId: 107, quizId: 207, name: 'Review: Unit 3 (Lessons 7-9)', covers: 'Lessons 7, 8 and 9', color: '#6D4BC2', path: 'review/lesson-7/'},
+  {n: 8, unit: 'p8', after: 36, guideId: 108, quizId: 208, name: 'Review: Lesson 15', covers: 'Lesson 15', color: '#6D4BC2', path: 'review/lesson-8/'},
+  {n: 9, unit: 'p9', after: 39, guideId: 109, quizId: 209, name: 'Review: Unit 6 (Lessons 16-18)', covers: 'Lessons 16, 17 and 18', color: '#6D4BC2', path: 'review/lesson-9/'},
   {n: 6, unit: 'p6', after: 26, guideId: 106, quizId: 206, name: 'Review: Lessons 19-20', covers: 'Lessons 19 and 20', color: '#6D4BC2', path: 'review/lesson-6/'},
+  {n: 10, unit: 'p10', after: 40, guideId: 110, quizId: 210, name: 'Review: Lesson 21', covers: 'Lesson 21', color: '#6D4BC2', path: 'review/lesson-10/'},
 ];
 
 // The commands the hero knows, shown in the command list. `from` = first lesson/level where it appears.
