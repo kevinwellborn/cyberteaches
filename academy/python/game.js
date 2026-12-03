@@ -29,6 +29,9 @@
           const f = (level.foes || [])[fi++] || {}, hp = f.hp || level.hp || 3;
           w.guards[k] = {hp, max: hp, power: f.power != null ? f.power : (level.power || 0), warrior: true}; w.armed = true;
         }
+        if(c === 'K'){   // the Gate Keeper: stone armor that only the Temple Blade (level.blade) can break
+          const hp = level.keeperHp || 9; w.guards[k] = {hp, max: hp, power: 2, warrior: true, keeper: true}; w.armed = true;
+        }
         if(c === 'c') w.captive = {x, y, who: (level.rescue && level.rescue.who) || 'monkey'};
         if(c === '^') w.spikes[k] = true;
         // gadgets: picked up with hero.take() into the bag (hotbar)
@@ -92,6 +95,7 @@
           if(nx < 0 || nx >= w.W){ ev('bump', line, {what: 'edge'}); end('fail', 'Line ' + line + ': the explorer reached the edge of the map.', line) }
           if(w.cracked[k]){ ev('bump', line, {what: 'wall'}); end('fail', 'Line ' + line + ': a cracked block is in the way. ' + (w.bag.includes('pickaxe') ? 'Mine it with pickaxe.mine().' : 'Find the pickaxe ⛏️ to mine it.'), line) }
           if(S(nx, h.y)){ ev('bump', line, {what: 'wall'}); end('fail', 'Line ' + line + ': bonk! A stone block is in the way. Try hero.climb().', line) }
+          if(w.guards[k] && w.guards[k].keeper){ ev('bump', line, {what: 'guard'}); end('fail', 'Line ' + line + ': the Gate Keeper blocks the exit and will not move. Stand in front of it and try your sword: sword.attack(3).', line) }
           if(w.guards[k]){ const g = w.guards[k]; ev('bump', line, {what: 'guard'}); end('fail', g.warrior ? 'Line ' + line + ': a temple guard blocks the way. It has ' + g.hp + ' hit point' + (g.hp === 1 ? '' : 's') + ', so use sword.attack(' + Math.min(g.hp, w.sword) + ').' : 'Line ' + line + ': a stone guardian blocks the way. Use hero.attack() to defeat it.', line) }
           if(w.gates[k]){
             if(!w.keys){ ev('bump', line, {what: 'gate'}); end('fail', 'Line ' + line + ': the gate is locked. Take the key first with hero.take().', line) }
@@ -149,7 +153,7 @@
         return null;
       },
       attack(line){
-        if(w.gadgets && !w.bag.includes('sword')) end('error', 'Line ' + line + ': you don\'t have a sword yet! Find the sword 🗡️, stand on it and pick it up with hero.take().', line);
+        if(w.gadgets && !w.bag.includes('sword')) end('error', 'Line ' + line + ': you don\'t have a sword yet! You need a sword to fight a guard. Find the sword 🗡️ in this temple, stand on it and pick it up with hero.take(), then attack.', line);
         return hit(line, 1, 'hero.attack()');
       },
       // Sensors for later lessons (if / while)
@@ -176,6 +180,10 @@
       act(line);
       const h = w.hero, k = key(h.x + h.dir, h.y), g = w.guards[k];
       if(!g){ ev('attack', line, {miss: true, swings: n}); return null }
+      if(g.keeper && !level.blade){
+        ev('attack', line, {hit: k, swings: n, bounce: true}); ev('shrug', line, {say: 'Clang! It didn\'t even scratch it!'});
+        end('story', 'Clang! Your short sword just bounces off the Gate Keeper\'s stone armor. A normal sword is too weak for this guard.', line);
+      }
       if(n > g.hp){
         ev('shrug', line, {say: 'Too many swings!'});
         end('fail', 'Line ' + line + ': too many swings! That guard has only ' + g.hp + ' hit point' + (g.hp === 1 ? '' : 's') + ' left, so use sword.attack(' + g.hp + '). Count the red marks above the guard.', line);
@@ -198,7 +206,7 @@
     const sword = {
       __methods: true, __name: 'sword',
       attack(line, n){
-        if(w.gadgets && !w.bag.includes('sword')) end('error', 'Line ' + line + ': you don\'t have a sword yet! Find the sword 🗡️, stand on it and pick it up with hero.take().', line);
+        if(w.gadgets && !w.bag.includes('sword')) end('error', 'Line ' + line + ': you don\'t have a sword yet! You need a sword to fight a guard. Find the sword 🗡️ in this temple, stand on it and pick it up with hero.take(), then attack.', line);
         n = num(n, line, 1, 'sword.attack(3)');
         if(n < 1) end('error', 'Line ' + line + ': swing at least 1 time, like sword.attack(1).', line);
         if(n > w.sword) end('error', 'Line ' + line + ': your sword can swing at most ' + w.sword + ' times in one attack. Split it up: sword.attack(' + w.sword + ') and then sword.attack(' + (n - w.sword) + ').', line);
@@ -236,7 +244,10 @@
       if(w.door && h.x === w.door.x && h.y === w.door.y && !doorOpen(w))
         result = {result: 'fail', msg: w.chests ? 'The door is still shut: open the treasure chest first with hero.take().' : 'The door is still shut: take every gem first (' + (w.gemsTotal - w.gems) + ' left).'};
       else if(w.shutSeen) result = {result: 'fail', msg: w.chests ? 'The explorer passed the door, but it was shut: open the treasure chest first with hero.take().' : 'The explorer passed the door, but it was shut: take every gem first.'};
-      else result = {result: 'fail', msg: events.length <= 1 ? 'Write some commands, then press Run.' : 'The program ended before the explorer reached the door.'};
+      else {
+        const dx = w.door ? w.door.x - h.x : 0, far = Math.abs(dx);
+        result = {result: 'fail', msg: events.length <= 1 ? 'Write some commands, then press Run.' : 'The program ended before the explorer reached the door' + (w.door && far && w.door.y === h.y ? ': it is ' + far + ' square' + (far === 1 ? '' : 's') + ' ' + (dx > 0 ? 'to the right' : 'to the left') + '.' : '.') + (w.captive && !w.freed ? ' Your friend is still waiting in the cage by the door.' : '')};
+      }
     } catch(e){
       if(e instanceof PyRun.Stop) result = e.reason;
       else if(e && e.py) result = {result: 'error', msg: e.message, line: e.line};
@@ -326,6 +337,12 @@
       for(let i = 0; i < W * 1.5; i++){ const x = (i * 131) % (W * T) + Math.sin(t / 300 + i) * 4, y = H * T - ((t / 10 + i * 71) % (H * T)); g.beginPath(); g.arc(x, y, 2 + (i % 3), 0, Math.PI * 2); g.fill() }
       return;
     }
+    // fireflies drifting between the pillars
+    for(let i = 0; i < W; i++){
+      const fx = (i * 173 + Math.sin(t / 1300 + i) * 30) % (W * T), fy = T * (0.6 + (i * 37 % (H * 10)) / 10 * 0.8) + Math.sin(t / 900 + i * 2) * 10, a = 0.5 + 0.5 * Math.sin(t / 380 + i * 1.7);
+      g.fillStyle = 'rgba(220,255,140,' + (0.12 * a) + ')'; g.beginPath(); g.arc(fx, fy, 6, 0, Math.PI * 2); g.fill();
+      g.fillStyle = 'rgba(235,255,170,' + (0.8 * a) + ')'; g.beginPath(); g.arc(fx, fy, 1.6, 0, Math.PI * 2); g.fill();
+    }
     // hanging vines from the top
     g.strokeStyle = C.vine; g.lineWidth = 2;
     for(let x = T * 0.5; x < W * T; x += T * 2.3){
@@ -376,14 +393,25 @@
     g.fillStyle = '#B9C2B4'; g.strokeStyle = '#5E665A'; g.lineWidth = 1.5;
     for(let i = 0; i < 4; i++){ g.beginPath(); g.moveTo(px + 3 + i * 11, py); g.lineTo(px + 8.5 + i * 11, py - 20); g.lineTo(px + 14 + i * 11, py); g.closePath(); g.fill(); g.stroke() }
   }
-  function drawDoor(g, x, y, open, t){
+  function drawDoor(g, x, y, open, t, op = 1){
     const px = x * T, py = y * T;
     g.fillStyle = C.stoneLo; g.fillRect(px - 6, py - T * 0.9, T + 12, T * 1.9);
     g.fillStyle = C.stoneHi; g.fillRect(px - 10, py - T * 1.0, T + 20, 10);
     const gl = g.createLinearGradient(0, py - T * 0.7, 0, py + T);
     gl.addColorStop(0, open ? '#FFE9A0' : '#2A3A30'); gl.addColorStop(1, open ? '#F2A93B' : '#16221B');
     g.fillStyle = gl; g.beginPath(); g.moveTo(px + 4, py + T); g.lineTo(px + 4, py - T * 0.35); g.arc(px + T / 2, py - T * 0.35, T / 2 - 4, Math.PI, 0); g.lineTo(px + T - 4, py + T); g.fill();
-    if(open){ g.save(); g.globalAlpha = 0.25 + 0.15 * Math.sin(t / 300); g.fillStyle = '#FFE9A0'; g.beginPath(); g.arc(px + T / 2, py + T * 0.1, T * 0.9, 0, Math.PI * 2); g.fill(); g.restore() }
+    if(open){
+      g.save(); g.globalAlpha = (0.25 + 0.15 * Math.sin(t / 300)) * op; g.fillStyle = '#FFE9A0'; g.beginPath(); g.arc(px + T / 2, py + T * 0.1, T * 0.9, 0, Math.PI * 2); g.fill();
+      // light rays spinning slowly out of the doorway
+      g.globalAlpha = 0.12 * op; g.translate(px + T / 2, py + T * 0.1); g.rotate(t / 4000);
+      for(let i = 0; i < 8; i++){ g.rotate(Math.PI / 4); g.beginPath(); g.moveTo(0, 0); g.lineTo(T * 1.5, -6); g.lineTo(T * 1.5, 6); g.fill() }
+      g.restore();
+      if(op < 1){   // the stone slab is still sliding up
+        g.save(); g.beginPath(); g.rect(px - 6, py - T * 0.9, T + 12, T * 1.9); g.clip();
+        const sy = -op * T * 1.9; g.fillStyle = '#2A3A30'; g.fillRect(px + 4, py - T * 0.8 + sy, T - 8, T * 1.8);
+        g.fillStyle = C.jade; g.beginPath(); g.arc(px + T / 2, py + T * 0.15 + sy, 6, 0, Math.PI * 2); g.fill(); g.restore();
+      }
+    }
     else { g.fillStyle = C.jade; g.beginPath(); g.arc(px + T / 2, py + T * 0.15, 6, 0, Math.PI * 2); g.fill(); g.fillStyle = '#0B1A12'; g.fillRect(px + T / 2 - 1.5, py + T * 0.12, 3, 7) }
     // carved sun on the lintel
     g.fillStyle = C.gold; g.beginPath(); g.arc(px + T / 2, py - T * 0.95, 5, 0, Math.PI * 2); g.fill();
@@ -502,6 +530,35 @@
       g.strokeStyle = C.blade; g.lineWidth = 2; g.beginPath(); g.moveTo(bx + 4, byy + 12); g.lineTo(bx + 11, byy + 4); g.stroke();
       g.font = 'bold 12px system-ui, sans-serif'; g.fillStyle = '#FFD3CF'; g.textAlign = 'left'; g.fillText(gd.power, bx + 14, byy + 12);
     }
+  }
+  // The Gate Keeper: a tall stone knight with a great sword who stands in front of the exit. Only the Temple Blade can break its armor.
+  function drawKeeper(g, x, y, gd, t, hitFlash, face, lunge){
+    const px = x * T + T / 2, by = y * T + T, breathe = Math.sin(t / 700) * 1.2;
+    g.save(); g.translate(px + (hitFlash ? Math.sin(t / 18) * 2 : 0) + lunge * face * 8, by); g.scale(face * 1.25, 1.25);
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.ellipse(0, 0, 16, 3, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#4B4F57'; g.fillRect(-10, -18, 8, 18); g.fillRect(2, -18, 8, 18);
+    g.fillStyle = '#2E3138'; g.fillRect(-11, -4, 10, 4); g.fillRect(1, -4, 10, 4);
+    g.translate(0, -breathe);
+    g.fillStyle = hitFlash ? '#E6EEF5' : '#6B7280'; g.beginPath(); g.moveTo(-14, -16); g.lineTo(14, -16); g.lineTo(12, -44); g.lineTo(-12, -44); g.closePath(); g.fill();
+    g.strokeStyle = '#3F444D'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-12, -30); g.lineTo(12, -30); g.moveTo(0, -44); g.lineTo(0, -16); g.stroke();
+    g.fillStyle = C.gold; g.fillRect(-14, -20, 28, 3);
+    g.fillStyle = '#8B95A3'; g.beginPath(); g.arc(-13, -42, 6, 0, Math.PI * 2); g.arc(13, -42, 6, 0, Math.PI * 2); g.fill();   // shoulder plates
+    // helmet with a glowing visor and a red crest
+    g.fillStyle = '#7C8593'; g.fillRect(-9, -62, 18, 18); g.beginPath(); g.arc(0, -62, 9, Math.PI, 0); g.fill();
+    g.fillStyle = '#B91C1C'; for(let i = 0; i < 5; i++){ g.beginPath(); g.ellipse(-6 + i * 3, -73 + Math.abs(i - 2), 2, 5, -0.4 + i * 0.2, 0, Math.PI * 2); g.fill() }
+    const glow = 0.6 + 0.4 * Math.sin(t / 260);
+    g.fillStyle = 'rgba(255,90,40,' + glow + ')'; g.fillRect(-6, -56, 12, 3);
+    g.fillStyle = 'rgba(255,140,60,' + glow * 0.3 + ')'; g.beginPath(); g.arc(0, -55, 9, 0, Math.PI * 2); g.fill();
+    // great sword planted in front
+    const ang = lunge ? -1.2 + lunge * 1.6 : 0;
+    g.save(); g.translate(10, -30); g.rotate(ang);
+    g.fillStyle = '#4A3020'; g.fillRect(-2, -8, 4, 10); g.fillStyle = C.gold; g.fillRect(-8, 2, 16, 3);
+    g.fillStyle = '#C7D2DB'; g.beginPath(); g.moveTo(-3, 5); g.lineTo(3, 5); g.lineTo(2, 34); g.lineTo(0, 38); g.lineTo(-2, 34); g.closePath(); g.fill();
+    g.restore();
+    g.restore();
+    g.font = 'bold 11px system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(11,26,20,.85)';
+    const lw = g.measureText('GATE KEEPER').width + 10; g.fillRect(px - lw / 2, by - 104, lw, 15);
+    g.fillStyle = '#FFD3A0'; g.fillText('GATE KEEPER', px, by - 93); g.textAlign = 'left';
   }
   // A friend waiting in a bamboo cage. who: monkey | parrot | brother | kids | cub
   function drawCaptive(g, cp, freed, t){
@@ -627,7 +684,7 @@
   PQ.Player = class {
     constructor(canvas, hooks = {}){ this.cv = canvas; this.g = canvas.getContext('2d'); this.hooks = hooks; this.speed = 1; this.t0 = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop) }
     setLevel(level){
-      this.level = level; this.world = load(level); this.events = null; this.i = 0; this.state = snap(this.world); this.cur = null; this.say = null; this.done = null;
+      this.level = level; this.world = load(level); this.fx = []; this.shake = this.flash = this.land = null; this.doorWas = undefined; this.doorAt = 0; this.events = null; this.i = 0; this.state = snap(this.world); this.cur = null; this.say = null; this.done = null;
       this.cv.width = this.world.W * T; this.cv.height = this.world.H * T + 34;
       if(this.hooks.onState) this.hooks.onState(this.state, this.world);
     }
@@ -635,12 +692,60 @@
     play(events, onDone){ this.events = events; this.i = 0; this.state = events[0].s; this.cur = null; this.done = onDone; this.say = null; this.next() }
     stop(){ this.events = null; this.cur = null }
     destroy(){ this.stop(); this.dead = true }
+    // Little effects: dust, sparks, coins, confetti. Each one flies, falls and fades on its own.
+    spawn(x, y, o = {}){ (this.fx = this.fx || []).push({x, y, vx: o.vx || 0, vy: o.vy || 0, g: o.g != null ? o.g : 300, life: o.life || 600, age: -(o.delay || 0), r: o.r || 3, c: o.c || '#fff', shape: o.shape || 'dot', spin: Math.random() * 6}); if(this.fx.length > 220) this.fx.splice(0, this.fx.length - 220) }
+    puff(x, y, c, n = 4){ for(let i = 0; i < n; i++) this.spawn(x + (Math.random() - 0.5) * 10, y - 2, {vx: (Math.random() - 0.5) * 50, vy: -12 - Math.random() * 22, g: -10, life: 450 + Math.random() * 250, r: 2.5 + Math.random() * 2.5, c: c || 'rgba(214,200,160,.8)', shape: 'puff'}) }
+    burst(x, y, colors, n = 10, sp = 120, o = {}){ for(let i = 0; i < n; i++){ const a = Math.random() * Math.PI * 2, v = sp * (0.4 + Math.random() * 0.6); this.spawn(x, y, {vx: Math.cos(a) * v, vy: Math.sin(a) * v - sp * 0.4, life: 500 + Math.random() * 400, r: 2 + Math.random() * 2, c: colors[i % colors.length], ...o}) } }
+    effects(e, prev){
+      const hx = prev.hero.x * T + T / 2, hy = (prev.hero.y + 1) * T, to = e.s.hero, sp = this.speed || 1, dust = theme === 'sea' ? 'rgba(200,240,255,.6)' : theme === 'lava' ? 'rgba(120,90,80,.7)' : 'rgba(214,200,160,.8)';
+      if(e.a === 'step') this.puff(hx - prev.hero.dir * 12, hy, dust, 3);
+      else if(e.a === 'jump'){ this.puff(hx, hy, dust, 6); for(let i = 0; i < 6; i++) this.spawn(to.x * T + T / 2 + (Math.random() - 0.5) * 16, (to.y + 1) * T - 2, {vx: (Math.random() - 0.5) * 70, vy: -20 - Math.random() * 20, g: -10, life: 500, r: 3, c: dust, shape: 'puff', delay: 500 / sp}); this.land = {at: performance.now() + 500 / sp} }
+      else if(e.a === 'climb') this.puff(hx + prev.hero.dir * 18, hy - T * 0.6, dust, 4);
+      else if(e.a === 'fall'){ this.land = {at: performance.now() + 160 / sp}; for(let i = 0; i < 6; i++) this.spawn(to.x * T + T / 2 + (Math.random() - 0.5) * 16, (to.y + 1) * T - 2, {vx: (Math.random() - 0.5) * 80, vy: -20, g: -10, life: 500, r: 3, c: dust, shape: 'puff', delay: 150 / sp}) }
+      else if(e.a === 'take'){
+        if(e.item === 'chest') this.burst(hx, hy - 24, ['#F2C14A', '#FFE08A', '#B8860B'], 16, 150, {shape: 'coin'});
+        else if(e.item === 'gem') this.burst(hx, hy - 20, [C.jadeHi, '#fff', C.jade], 10, 90, {shape: 'star', g: 40});
+        else this.burst(hx, hy - 20, ['#fff', C.gold], 8, 80, {shape: 'star', g: 40});
+      }
+      else if(e.a === 'attack' && e.hit){
+        const [gx, gy] = e.hit.split(',').map(Number), sx = gx * T + T / 2 - prev.hero.dir * 14, sy = gy * T + T * 0.35, d = 380 / sp;
+        for(let k = 0; k < (e.swings || 1); k++) this.burst(sx, sy, e.bounce ? ['#FFE08A', '#fff', '#FFB347'] : ['#fff', '#FFE08A'], e.bounce ? 14 : 7, e.bounce ? 160 : 110, {delay: d * (0.45 + k), g: 200, life: 380});
+        this.shake = {at: performance.now() + d * 0.45, until: performance.now() + d * 0.45 + (e.bounce ? 380 : 200), mag: e.bounce ? 5 : e.ko ? 4 : 2.5};
+        if(e.bounce) this.say = {text: 'CLANG!', until: performance.now() + 1200 / sp, x: gx, y: gy - 0.4, big: true};
+        if(e.ko) for(let i = 0; i < 12; i++) this.spawn(gx * T + T / 2 + (Math.random() - 0.5) * 30, gy * T + T * 0.6, {vx: (Math.random() - 0.5) * 60, vy: -30 - Math.random() * 40, g: -20, life: 700, r: 5 + Math.random() * 4, c: 'rgba(230,230,220,.75)', shape: 'puff', delay: d * (e.swings || 1) * 0.8});
+      }
+      else if(e.a === 'mine') this.shake = {at: performance.now() + 120 / sp, until: performance.now() + 320 / sp, mag: 2.5};
+      else if(e.a === 'hurt' && e.dmg){ this.shake = {at: performance.now(), until: performance.now() + 300 / sp, mag: 4}; this.flash = {until: performance.now() + 260 / sp} }
+      else if(e.a === 'drink') this.burst(hx, hy - 30, ['#FF8FA3', '#fff', C.potion], 10, 70, {shape: 'heart', g: -40});
+      else if(e.a === 'open') this.burst(hx + prev.hero.dir * T, hy - 30, ['#FFE08A', '#fff'], 10, 100, {shape: 'star'});
+      else if(e.a === 'win'){ const cols = ['#F2C14A', '#38C98A', '#EF5B50', '#7DD3FC', '#C084FC', '#fff']; for(let i = 0; i < 40; i++) this.spawn(Math.random() * this.world.W * T, -10 - Math.random() * 40, {vx: (Math.random() - 0.5) * 40, vy: 40 + Math.random() * 60, g: 30, life: 2200, r: 3 + Math.random() * 2, c: cols[i % cols.length], shape: 'confetti', delay: Math.random() * 400}) }
+    }
+    drawFx(g, dt){
+      if(!this.fx || !this.fx.length) return;
+      const s = dt / 1000;
+      this.fx = this.fx.filter(p => (p.age += dt) < p.life);
+      this.fx.forEach(p => {
+        if(p.age < 0) return;
+        p.vy += p.g * s; p.x += p.vx * s; p.y += p.vy * s; p.spin += s * 8;
+        const a = Math.max(0, 1 - p.age / p.life);
+        g.globalAlpha = p.shape === 'puff' ? a * 0.8 : a; g.fillStyle = p.c;
+        if(p.shape === 'puff'){ g.beginPath(); g.arc(p.x, p.y, p.r * (1 + (1 - a) * 1.4), 0, Math.PI * 2); g.fill() }
+        else if(p.shape === 'star'){ g.save(); g.translate(p.x, p.y); g.rotate(p.spin); g.fillRect(-p.r * 1.6, -0.8, p.r * 3.2, 1.6); g.fillRect(-0.8, -p.r * 1.6, 1.6, p.r * 3.2); g.restore() }
+        else if(p.shape === 'coin'){ g.beginPath(); g.ellipse(p.x, p.y, p.r * Math.abs(Math.cos(p.spin)) + 0.6, p.r, 0, 0, Math.PI * 2); g.fill() }
+        else if(p.shape === 'confetti'){ g.save(); g.translate(p.x, p.y); g.rotate(p.spin); g.fillRect(-p.r, -p.r / 2.5, p.r * 2, p.r / 1.25); g.restore() }
+        else if(p.shape === 'heart') heart(g, p.x, p.y, p.r * 0.9);
+        else { g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill() }
+      });
+      g.globalAlpha = 1;
+    }
     next(){
       if(!this.events) return;
       if(this.i >= this.events.length){ const d = this.done; this.done = null; this.events = null; if(d) d(); return }
       const e = this.events[this.i++], prev = this.state;
       const base = e.a === 'attack' ? DUR.attack * (0.6 + 0.4 * (e.swings || 1)) : e.a === 'hurt' && e.from ? 520 : (DUR[e.a] || 250);
       this.cur = {e, prev, start: performance.now(), dur: base / this.speed};
+      this.effects(e, prev);
+      if(e.a === 'win' && this.level && this.level.material){ const m = (root.PQ_MATERIALS || []).find(x => x.id === this.level.material); if(m) this.say = {text: m.icon + ' ' + m.name + ' found!', until: performance.now() + 2600 / this.speed, x: prev.hero.x, y: prev.hero.y, big: true} }
       if(e.a === 'take' && e.reward){ const gi = (root.PQ_GEAR || []).find(x => x.id === e.reward); this.say = {text: '🎁 ' + (gi ? gi.name : 'Treasure') + '!', until: performance.now() + 1800 / this.speed, x: prev.hero.x, y: prev.hero.y} }
       if(e.a === 'shrug' && e.say) this.say = {text: e.say, until: performance.now() + 1400 / this.speed, x: prev.hero.x, y: prev.hero.y};
       if(this.hooks.onEvent) this.hooks.onEvent(e);
@@ -654,14 +759,23 @@
     draw(t){
       const g = this.g, w = this.world; if(!w) return;
       const s = this.cur ? this.cur.prev : this.state;
+      const dt = Math.min(50, t - (this.lastT || t)); this.lastT = t;
       g.save(); g.translate(0, 34);
+      if(this.shake && t >= this.shake.at && t < this.shake.until){ const m = this.shake.mag * (1 - (t - this.shake.at) / (this.shake.until - this.shake.at)); g.translate((Math.random() - 0.5) * 2 * m, (Math.random() - 0.5) * 2 * m) }
       useTheme(this.level && this.level.theme);
       drawBackground(g, w.W, w.H, t);
       for(let x = 0; x < w.W; x++) if(!w.solid[w.H - 1][x]) drawPit(g, w, x, t);
       for(let y = 0; y < w.H; y++) for(let x = 0; x < w.W; x++) if(w.solid[y][x]) drawStone(g, w, x, y);
       Object.keys(s.cracked || {}).forEach(k => { const [x, y] = k.split(',').map(Number); drawCracked(g, w, x, y) });
       Object.keys(w.spikes).forEach(k => { const [x, y] = k.split(',').map(Number); drawSpikes(g, x, y) });
-      if(w.door) drawDoor(g, w.door.x, w.door.y, s.gems === w.gemsTotal && !s.chests, t);
+      if(w.door){
+        const open = s.gems === w.gemsTotal && !s.chests;
+        if(open && this.doorWas === false) this.doorAt = t;   // it just opened: slide the slab up
+        this.doorWas = open;
+        const op = this.doorAt ? Math.min(1, (t - this.doorAt) / 700) : 1;
+        drawDoor(g, w.door.x, w.door.y, open, t, op);
+        if(op < 1) for(let i = 0; i < 2; i++) this.puff(w.door.x * T + T * Math.random(), w.door.y * T + T, '#B9B39A', 1);
+      }
       (s.opened || []).forEach(k => { const [x, y] = k.split(',').map(Number); drawItem(g, 'open', x, y, t) });
       Object.keys(s.gates).forEach(k => { const [x, y] = k.split(',').map(Number); drawGate(g, x, y) });
       Object.entries(s.items).forEach(([k, it]) => { const [x, y] = k.split(',').map(Number); drawItem(g, it, x, y, t) });
@@ -670,7 +784,8 @@
       const pNow = this.cur ? Math.min(1, (t - this.cur.start) / this.cur.dur) : 0;
       Object.entries(s.guards).forEach(([k, gd]) => {
         const [x, y] = k.split(',').map(Number), flash = hitKey === k && (t - this.cur.start) > this.cur.dur * 0.4;
-        if(gd.warrior) drawWarrior(g, x, y, gd, t, flash, s.hero.x < x ? -1 : 1, strikeKey === k ? Math.sin(pNow * Math.PI) : 0);
+        if(gd.keeper) drawKeeper(g, x, y, gd, t, flash, s.hero.x < x ? -1 : 1, strikeKey === k ? Math.sin(pNow * Math.PI) : 0);
+        else if(gd.warrior) drawWarrior(g, x, y, gd, t, flash, s.hero.x < x ? -1 : 1, strikeKey === k ? Math.sin(pNow * Math.PI) : 0);
         else drawGuard(g, x, y, gd, t, flash);
       });
       if(w.captive) drawCaptive(g, w.captive, s.freed || (this.cur && this.cur.e.a === 'win') || (!this.cur && this.state.freed), t);
@@ -694,7 +809,21 @@
         else if(e.a === 'take'){ pose = 'idle'; hy = s.hero.y + Math.sin(p * Math.PI) * 0.12 }
       } else if(this.events === null && this.lastPose) pose = this.lastPose;
       const shieldUp = (this.cur ? this.cur.e.s.block : this.state.block) > 0;
+      if(!(this.cur && this.cur.e.a === 'die' && this.cur.e.why === 'pit')){
+        // soft shadow on the ground under the explorer (smaller while in the air)
+        let gy = Math.ceil(hy - 0.001); while(gy < w.H - 1 && !w.solid[gy + 1][Math.round(hx)]) gy++;
+        const air = Math.max(0, gy - hy);
+        if(gy < w.H - 1){ g.fillStyle = 'rgba(0,0,0,' + (0.28 - Math.min(0.2, air * 0.15)) + ')'; g.beginPath(); g.ellipse(hx * T + T / 2, (gy + 1) * T - 1, 13 - Math.min(7, air * 6), 3, 0, 0, Math.PI * 2); g.fill() }
+      }
+      // squash a little when landing, stretch when taking off
+      let sq = 0; if(this.land && t >= this.land.at && t < this.land.at + 180) sq = Math.sin((t - this.land.at) / 180 * Math.PI) * 0.12;
+      if(pose === 'jump' && this.cur && this.cur.e.a === 'jump' && ph < 0.2) sq = -Math.sin(ph / 0.2 * Math.PI) * 0.1;
+      if(sq){ g.save(); g.translate(hx * T + T / 2, (hy + 1) * T); g.scale(1 + sq, 1 - sq); g.translate(-(hx * T + T / 2), -(hy + 1) * T) }
+      if(pose === 'run'){ g.save(); g.translate(hx * T + T / 2, (hy + 1) * T); g.transform(1, 0, -0.08 * dir, 1, 0, 0); g.translate(-(hx * T + T / 2), -(hy + 1) * T) }
       if(!(this.cur && this.cur.e.a === 'die' && this.cur.e.why === 'pit')) drawHero(g, hx, hy, dir, pose, ph, t, shieldUp, w.gadgets && !((this.cur ? this.cur.e.s : this.state).bag || []).includes('sword') ? {...(this.gear || {}), noWeapon: true} : this.gear);
+      if(pose === 'run') g.restore();
+      if(sq) g.restore();
+      this.drawFx(g, dt);
       if(this.cur && this.cur.e.a === 'mine'){
         const p = Math.min(1, (t - this.cur.start) / this.cur.dur), mx = this.cur.e.x * T + T / 2, my = this.cur.e.y * T + T / 2;
         if(p < 0.5){ g.globalAlpha = 1 - p * 2; drawCracked(g, w, this.cur.e.x, this.cur.e.y); g.globalAlpha = 1 }
@@ -725,11 +854,13 @@
         g.globalAlpha = 1;
       }
       if(this.say && t < this.say.until){
-        g.font = 'bold 13px system-ui, sans-serif'; const tw = g.measureText(this.say.text).width + 16;
+        const pop = Math.min(1, (this.say.until - t) / 200, 1); g.font = (this.say.big ? 'bold 16px' : 'bold 13px') + ' system-ui, sans-serif'; const tw = g.measureText(this.say.text).width + 16;
+        if(this.say.big) g.globalAlpha = Math.max(0, pop);
         const bx = Math.max(4, Math.min(w.W * T - tw - 4, this.say.x * T + T / 2 - tw / 2)), byy = this.say.y * T - 72;
-        g.fillStyle = 'rgba(255,255,255,.95)'; g.fillRect(bx, byy, tw, 24); g.fillStyle = '#1C292C'; g.fillText(this.say.text, bx + 8, byy + 16);
+        g.fillStyle = this.say.big ? '#FFE9A0' : 'rgba(255,255,255,.95)'; g.fillRect(bx, byy, tw, this.say.big ? 28 : 24); g.fillStyle = '#1C292C'; g.fillText(this.say.text, bx + 8, byy + (this.say.big ? 19 : 16)); g.globalAlpha = 1;
       }
       g.restore();
+      if(this.flash && t < this.flash.until){ g.fillStyle = 'rgba(239,91,80,' + (0.25 * (this.flash.until - t) / 260) + ')'; g.fillRect(0, 34, w.W * T, w.H * T) }
       // status bar: hearts, keys, gems
       const st = (this.cur && this.cur.e.a !== 'hurt' && this.cur.e.a !== 'drink') ? s : (this.cur ? this.cur.e.s : s);
       g.fillStyle = '#0B1A14'; g.fillRect(0, 0, w.W * T, 34);

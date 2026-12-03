@@ -539,7 +539,7 @@
       { q: 'Three guards with 3 hit points each stand in a row. Which line goes inside the loop to beat each one?', time: 30,
         opts: [c('sword.attack(3)'), c('sword.attack(9)'), c('shield.defend(3)'), c('sword.attack(1)')], a: 0 },
     ] },
-    py4: { course: 'python', n: 4, title: 'Look before you leap', questions: [
+    py4: { course: 'python', n: 4, title: 'if / else', questions: [
       { q: 'When does the body of an if run?', time: 20,
         opts: ['Only when the condition is True', 'Always', 'Only when the condition is False', 'Never'], a: 0 },
       { q: 'What does hero.ahead() tell you?', time: 20,
@@ -593,5 +593,5 @@
     Q.opts = Q.opts.slice(r).concat(Q.opts.slice(0, r)); Q.a = (Q.a - r + Q.opts.length) % Q.opts.length;
   }));
   // Name shown for a set: "Lesson 4" or "Python Quest · Lesson 2".
-  Object.entries(window.QUIZZES).forEach(([k, set]) => { set.label = set.course === 'python' ? 'Python Quest · Lesson ' + set.n : 'Lesson ' + k });
+  Object.entries(window.QUIZZES).forEach(([k, set]) => { set.label = set.course === 'python' ? 'Python Quest · ' + (window.PQ_NAME ? window.PQ_NAME(set.n) : 'Lesson ' + set.n) : 'Lesson ' + k });
 })();

@@ -8,39 +8,66 @@
 window.PQ_GAME_NAME = 'Python Quest';
 window.PQ_WORLD = 'The Jungle Temple';
 
-window.PQ_LESSONS = [
-  {n: 1, title: 'First steps', topic: 'Commands in order (sequences)', color: '#2E9363',
-   intro: 'A Python program is a list of commands. Python runs them from top to bottom, one line at a time. Each command starts with hero, a dot, the action, and ( ).'},
-  {n: 21, practiceOf: 1, tag: 'P1', label: 'Practice 1', title: 'Gadget hunt', topic: 'Practice: commands + collecting gadgets', color: '#1F7A55',
-   intro: 'Practice the Lesson 1 commands. Collect gadgets with hero.take(): they go into your bag (the hotbar). A sword lets you fight, a potion gives an extra heart, a rope climbs 2 blocks, a key opens a gate.'},
-  {n: 2, title: 'Loops', topic: 'for i in range(n):', color: '#D97E16',
-   intro: 'A for loop repeats the lines indented under it. for i in range(4): runs its body 4 times.'},
-  {n: 22, practiceOf: 2, tag: 'P2', label: 'Practice 2', title: 'Loop hunt', topic: 'Practice: for loops + gadgets', color: '#B8650F',
-   intro: 'Practice for loops. Find the part that repeats, collect your gadgets, and let a loop do the work: rows of gems, chests, keys and guardians.'},
-  {n: 3, title: 'Sword & shield', topic: 'Objects and methods: sword.attack(3)', color: '#B23A48',
-   intro: 'Your program can use more than one object. hero moves, sword attacks, shield blocks. Each one is object.method(value).'},
-  {n: 23, practiceOf: 3, tag: 'P3', label: 'Practice 3', title: 'Battle practice', topic: 'Practice: sword.attack(n), shield.defend(n) + gadgets', color: '#8E2C3A',
-   intro: 'Practice objects and methods. Read each guard: red marks are hit points, the blade number is its strike. Pick the right object, the right method, and the right number.'},
-  {n: 4, title: 'Look before you leap', topic: 'if / elif / else', color: '#2F6FDE',
-   intro: 'An if statement lets your program make a decision. if hero.ahead() == \'pit\': runs its body only when that is True.'},
-  {n: 24, practiceOf: 4, tag: 'P4', label: 'Practice 4', title: 'Decision practice', topic: 'Practice: if / elif / else + gadgets', color: '#2459B8',
-   intro: 'Practice making decisions. The temples change every time you press Run, so look with hero.here() and hero.ahead(), then decide what to do.'},
-  {n: 5, title: 'Keep going', topic: 'while loops · Lava Caves', color: '#D9480F',
-   intro: 'A while loop repeats as long as its condition is True. These lava caves change every time, so keep going while something is true instead of counting.'},
-  {n: 25, practiceOf: 5, tag: 'P5', label: 'Practice 5', title: 'While practice', topic: 'Practice: while loops + gadgets · Lava Caves', color: '#B03A0C',
-   intro: 'Practice while loops. Walls, captains and tools change every time you press Run, so keep going while something is true instead of counting.'},
-  {n: 6, title: 'Your own commands', topic: 'def functions · Sunken Temple', soon: true, color: '#0E7490'},
+// The course: 7 units in Rover Coding's order, 3 lessons each. Lessons keep their n (saved stars, level ids and teacher locks use it);
+// the number students see (Lesson 1, 2, 3...) comes from the order below. bonus: true = an extra lesson with no number.
+// material: what the unit's boss level drops for the forge (see PQ_MATERIALS).
+window.PQ_UNITS = [
+  {u: 1, title: 'Commands', color: '#2E9363'},
+  {u: 2, title: 'Loops', color: '#D97E16'},
+  {u: 3, title: 'if', color: '#7C3AED'},
+  {u: 4, title: 'if / else', color: '#2F6FDE'},
+  {u: 5, title: 'while (until)', color: '#D9480F'},
+  {u: 6, title: 'Variables', color: '#0F766E'},
+  {u: 7, title: 'Functions', color: '#0E7490'},
 ];
+window.PQ_LESSONS = [
+  {unit: 1, n: 1, title: 'First steps', topic: 'Commands in order (sequences)', color: '#2E9363',
+   intro: 'A Python program is a list of commands. Python runs them from top to bottom, one line at a time. Each command starts with hero, a dot, the action, and ( ).'},
+  {unit: 1, n: 21, practiceOf: 1, title: 'Gadget hunt', topic: 'Practice: commands + collecting gadgets', color: '#1F7A55',
+   intro: 'Practice the commands from Lesson 1. Collect gadgets with hero.take(): they go into your bag (the hotbar). A sword lets you fight, a potion gives an extra heart, a rope climbs 2 blocks, a key opens a gate.'},
+  {unit: 1, n: 31, title: 'Commands challenge', topic: 'Every command, plus fixing broken code', soon: true, color: '#24774F'},
+  {unit: 2, n: 2, title: 'Loops', topic: 'for i in range(n):', color: '#D97E16',
+   intro: 'A for loop repeats the lines indented under it. for i in range(4): runs its body 4 times.'},
+  {unit: 2, n: 22, practiceOf: 2, title: 'Loop hunt', topic: 'Practice: for loops + gadgets', color: '#B8650F',
+   intro: 'Practice for loops. Find the part that repeats, collect your gadgets, and let a loop do the work: rows of gems, chests, keys and guardians.'},
+  {unit: 2, n: 3, title: 'Sword & shield', topic: 'Objects and methods: sword.attack(3)', color: '#B23A48',
+   intro: 'Your program can use more than one object. hero moves, sword attacks, shield blocks. Each one is object.method(value).'},
+  {unit: 2, bonus: true, n: 23, practiceOf: 3, title: 'Battle practice', topic: 'Practice: sword.attack(n), shield.defend(n) + gadgets', color: '#8E2C3A',
+   intro: 'Practice objects and methods. Read each guard: red marks are hit points, the blade number is its strike. Pick the right object, the right method, and the right number.'},
+  {unit: 3, n: 32, title: 'Look first', topic: 'if: check before you act · duel guards', soon: true, color: '#7C3AED'},
+  {unit: 3, n: 33, title: 'Many ifs', topic: 'Two or more ifs in one loop', soon: true, color: '#6D28D9'},
+  {unit: 3, n: 34, title: 'Duel practice', topic: 'if + gadgets · the fire crystal', soon: true, color: '#5B21B6'},
+  {unit: 4, n: 4, title: 'if / else', topic: 'if / elif / else: two ways to go', color: '#2F6FDE',
+   intro: 'An if lets your program decide: if hero.ahead() == \'pit\': runs its lines only when that is True. else gives a second choice, and elif checks one more thing in between.'},
+  {unit: 4, n: 24, practiceOf: 4, title: 'Decision practice', topic: 'Practice: if / elif / else + gadgets', color: '#2459B8',
+   intro: 'Practice making decisions. The temples change every time you press Run, so look with hero.here() and hero.ahead(), then decide what to do.'},
+  {unit: 4, n: 35, title: 'if / else challenge', topic: 'and / or · the master duel', soon: true, color: '#1E4FA8'},
+  {unit: 5, n: 5, title: 'Keep going', topic: 'while loops · Lava Caves', color: '#D9480F',
+   intro: 'A while loop repeats as long as its condition is True. These lava caves change every time, so keep going while something is true instead of counting.'},
+  {unit: 5, n: 25, practiceOf: 5, title: 'While practice', topic: 'Practice: while loops + gadgets · Lava Caves', color: '#B03A0C',
+   intro: 'Practice while loops. Walls, captains and tools change every time you press Run, so keep going while something is true instead of counting.'},
+  {unit: 5, n: 36, title: 'Until', topic: 'while not ...: repeat until · the forge', soon: true, color: '#9A3412'},
+  {unit: 6, n: 37, title: 'Store a number', topic: 'Variables: steps = 3', soon: true, color: '#0F766E'},
+  {unit: 6, n: 38, title: 'Change it', topic: 'Counters with +=', soon: true, color: '#0D5F59'},
+  {unit: 6, n: 39, title: 'Crafter', topic: 'Variables with loops and sensors', soon: true, color: '#0B4F4A'},
+  {unit: 7, n: 6, title: 'Your own commands', topic: 'def functions · Sunken Temple', soon: true, color: '#0E7490'},
+  {unit: 7, n: 26, title: 'Function practice', topic: 'def functions + gadgets', soon: true, color: '#0B5F75'},
+  {unit: 7, n: 40, title: 'Give back an answer', topic: 'return values', soon: true, color: '#0B4F5F'},
+];
+// Students see Lesson 1, 2, 3... in course order; PQ_ORDER(n) is a lesson's place in the course.
+(function(){ let k = 0; window.PQ_LESSONS.forEach((l, i) => { l.order = i; if(l.bonus){ l.tag = '★'; l.label = 'Bonus' } else { k++; l.tag = 'L' + k; l.label = 'Lesson ' + k } }) })();
+window.PQ_ORDER = n => { const l = window.PQ_LESSONS.find(x => x.n === n); return l ? l.order : n };
 
 // Lesson reviews (study guide + quiz, like Rover Coding's unit reviews), shown after the lesson in `after`.
 // Pages: review/lesson-N/. Locks live with the Python locks: the guide is open unless guideId is in classes/{code}.pyLocked;
 // the quiz is hidden until quizId is in pyUnlocked; students see right and wrong after quizId is in pyPublished.
 // Scores: users/{uid}.review.g{unit} (study guide) and review.u{unit} (quiz), like Rover (unit 'p1' -> review.gp1 / review.up1).
 window.PQ_REVIEWS = [
-  {n: 1, unit: 'p1', after: 21, guideId: 101, quizId: 201, name: 'Lesson 1 review', covers: 'Lesson 1 + Practice 1', color: '#6D4BC2', path: 'review/lesson-1/'},
-  {n: 2, unit: 'p2', after: 22, guideId: 102, quizId: 202, name: 'Lesson 2 review', covers: 'Lesson 2 + Practice 2', color: '#6D4BC2', path: 'review/lesson-2/'},
-  {n: 3, unit: 'p3', after: 23, guideId: 103, quizId: 203, name: 'Lesson 3 review', covers: 'Lesson 3 + Practice 3', color: '#6D4BC2', path: 'review/lesson-3/'},
-  {n: 4, unit: 'p4', after: 24, guideId: 104, quizId: 204, name: 'Lesson 4 review', covers: 'Lesson 4 + Practice 4', color: '#6D4BC2', path: 'review/lesson-4/'},
+  {n: 1, unit: 'p1', after: 21, guideId: 101, quizId: 201, name: 'Review: Lessons 1-2', covers: 'Lessons 1 and 2', color: '#6D4BC2', path: 'review/lesson-1/'},
+  {n: 2, unit: 'p2', after: 22, guideId: 102, quizId: 202, name: 'Review: Lessons 4-5', covers: 'Lessons 4 and 5', color: '#6D4BC2', path: 'review/lesson-2/'},
+  {n: 3, unit: 'p3', after: 23, guideId: 103, quizId: 203, name: 'Review: Lesson 6', covers: 'Lesson 6 and the Bonus lesson', color: '#6D4BC2', path: 'review/lesson-3/'},
+  {n: 4, unit: 'p4', after: 24, guideId: 104, quizId: 204, name: 'Review: Lessons 10-11', covers: 'Lessons 10 and 11', color: '#6D4BC2', path: 'review/lesson-4/'},
+  {n: 5, unit: 'p5', after: 25, guideId: 105, quizId: 205, name: 'Review: Lessons 13-14', covers: 'Lessons 13 and 14', color: '#6D4BC2', path: 'review/lesson-5/'},
 ];
 
 // The commands the hero knows, shown in the command list. `from` = first lesson/level where it appears.
@@ -71,14 +98,34 @@ window.PQ_COMMANDS = [
 window.PQ_GEAR = [
   {id: 'explorer', kind: 'outfit', name: 'Explorer', how: 'Ready from the start'},
   {id: 'sword', kind: 'weapon', name: 'Short sword', how: 'Ready from the start'},
-  {id: 'ranger', kind: 'outfit', name: 'Ranger outfit', level: '3-10', how: 'Rescue Niko (Lesson 3, level 10)'},
-  {id: 'golden', kind: 'weapon', name: 'Golden sword', level: '4-10', how: 'Finish Lesson 4 (level 10)'},
-  {id: 'flame', kind: 'weapon', name: 'Flame sword', level: '5-3', how: 'Chest in Lesson 5, level 5'},
-  {id: 'fire', kind: 'outfit', name: 'Fire suit', level: '5-7', how: 'Chest in Lesson 5, level 9'},
-  {id: 'axe', kind: 'weapon', name: 'Volcano axe', level: '5-10', how: 'Chest in Lesson 5, level 12'},
-  {id: 'diver', kind: 'outfit', name: 'Diver helmet', soon: true, how: 'Coming in Lesson 6'},
-  {id: 'trident', kind: 'weapon', name: 'Trident', soon: true, how: 'Coming in Lesson 6'},
+  {id: 'ranger', kind: 'outfit', name: 'Ranger outfit', level: '3-10', how: 'Rescue Niko (Lesson 6, level 10)'},
+  {id: 'golden', kind: 'weapon', name: 'Golden sword', level: '4-10', how: 'Finish Lesson 10 (level 10)'},
+  {id: 'flame', kind: 'weapon', name: 'Flame sword', level: '5-3', how: 'Chest in Lesson 13, level 5'},
+  {id: 'fire', kind: 'outfit', name: 'Fire suit', level: '5-7', how: 'Chest in Lesson 13, level 9'},
+  {id: 'axe', kind: 'weapon', name: 'Volcano axe', level: '5-10', how: 'Chest in Lesson 13, level 12'},
+  {id: 'diver', kind: 'outfit', name: 'Diver helmet', soon: true, how: 'Coming in Lesson 19'},
+  {id: 'trident', kind: 'weapon', name: 'Trident', soon: true, how: 'Coming in Lesson 19'},
 ];
+
+// The Temple Blade quest: the Gate Keeper blocks the exit and only the Temple Blade can beat it. Each unit's boss level
+// (level.material) drops one material; the blade is forged in Unit 5 (while) and the student goes back to the gate.
+window.PQ_MATERIALS = [
+  {id: 'hammer', name: 'Hammer', icon: '🔨', unit: 1, level: '21-10', why: 'to shape the hot metal'},
+  {id: 'iron', name: 'Iron ore', icon: '🪨', unit: 2, level: '3-10', why: 'for a strong blade'},
+  {id: 'fire', name: 'Fire crystal', icon: '🔥', unit: 3, soon: true, why: 'to heat the forge'},
+  {id: 'wood', name: 'Hard wood', icon: '🪵', unit: 4, level: '24-10', why: 'for the handle'},
+];
+// Story stops (not scored): the Gate Keeper scene at the end of Unit 1. Opened from the Quest Map and after Lesson 2.
+window.PQ_STORY = {
+  gate: {id: 'gate', story: true, lesson: 0, k: 1, num: '🏰', name: 'The Gate Keeper', par: 2, after: 21, sword: 3,
+    goal: 'The exit is right there... but the Gate Keeper stands in front of it. Walk up to it and try your sword.',
+    tip: 'hero.run(5) takes you right in front of the Gate Keeper. Then try sword.attack(3).',
+    start: 'hero.run(5)\nsword.attack(3)\n',
+    map: ['..........',
+          '..........',
+          'S.....K.D.',
+          '##########']},
+};
 
 window.PQ_LEVELS = [
   // ---------- Lesson 1: First steps (sequences) ----------
@@ -162,7 +209,7 @@ window.PQ_LEVELS = [
          '................',
          '.k.S..|.^..#.GD.',
          '################']},
-  // ---------- Practice 1: Gadget hunt (Lesson 1 commands + collecting gadgets) ----------
+  // ---------- Lesson 2: Gadget hunt (Lesson 1 commands + collecting gadgets) ----------
   {id: '21-r1', lesson: 21, k: 0, review: true, gadgets: true, bag: [], name: 'Warm-up: run and jump', par: 3,
    goal: 'Warm-up from Lesson 1: run to the edge, jump the pit, and reach the door.',
    tip: 'Run 2 squares to the edge, hero.jump(), then run the rest.',
@@ -251,7 +298,7 @@ window.PQ_LEVELS = [
          '.......#.......',
          'S.r.w..#k.|G.Dc',
          '###############']},
-  {id: '21-10', lesson: 21, k: 10, gadgets: true, bag: [], theme: 'lava', hearts: 1, hp: 2, name: 'Temple heist', par: 18, rescue: {who: 'brother', name: 'your brother Niko'},
+  {id: '21-10', material: 'hammer', lesson: 21, k: 10, gadgets: true, bag: [], theme: 'lava', hearts: 1, hp: 2, name: 'Temple heist', par: 18, rescue: {who: 'brother', name: 'your brother Niko'},
    goal: 'Everything at once: sword, potion, gems, key, rope and a guardian. Free Niko!',
    tip: 'Plan it step by step. Collect each thing when you stand on it.',
    start: '',
@@ -259,7 +306,7 @@ window.PQ_LEVELS = [
          '.......#........',
          'S.wrp.*#*k.|G.Dc',
          '#####.##########']},
-  // ---------- Lesson 2: Loops (for i in range(n):) ----------
+  // ---------- Lesson 4: Loops (for i in range(n):) ----------
   {id: '2-1', lesson: 2, k: 1, name: 'Pit after pit', par: 3,
    goal: 'Four pits in a row. Use a for loop so you only write run and jump once.',
    tip: 'Each pit needs hero.run(1) then hero.jump(). Put both lines inside  for i in range(4):  pushed in 4 spaces.',
@@ -345,9 +392,9 @@ window.PQ_LEVELS = [
          '...........####',
          'S.........#####',
          '##.##.##.######']},
-  // ---------- Practice 2: Loop hunt (Lesson 2 loops + gadgets) ----------
+  // ---------- Lesson 5: Loop hunt (Lesson 4 loops + gadgets) ----------
   {id: '22-r1', lesson: 22, k: 0, review: true, gadgets: true, bag: [], name: 'Warm-up: pit after pit', par: 3,
-   goal: 'Warm-up from Lesson 2: three pits in a row. Use a for loop.',
+   goal: 'Warm-up from Lesson 4: three pits in a row. Use a for loop.',
    tip: 'Each pit is run 1, jump. Repeat it 3 times.',
    start: '',
    map: ['..........',
@@ -443,7 +490,7 @@ window.PQ_LEVELS = [
    map: ['................',
          '.....#..........',
          'S.rw.#.k|Gk|G.Dc',
-         '################']},  // ---------- Lesson 3: Sword & shield (objects and methods) ----------
+         '################']},  // ---------- Lesson 6: Sword & shield (objects and methods) ----------
   // W = temple guard. foes = [{hp, power}] in reading order (top row first, left to right): hp = hit points (red marks), power = how hard it strikes back.
   // sword = most swings in one sword.attack(n) (default 3). shield = most a shield.defend(n) can block (0 = no shield yet).
   // c = a friend in a cage next to the door; reaching the door rescues them (rescue: {who, name}).
@@ -519,7 +566,7 @@ window.PQ_LEVELS = [
          '......W..Dc.',
          'S..W.#######',
          '############']},
-  {id: '3-10', lesson: 3, k: 10, name: 'Rescue Niko', par: 7, hearts: 2, shield: 2, foes: [{hp: 9, power: 2}], rescue: {who: 'brother', name: 'your little brother Niko'},
+  {id: '3-10', material: 'iron', lesson: 3, k: 10, name: 'Rescue Niko', par: 7, hearts: 2, shield: 2, foes: [{hp: 9, power: 2}], rescue: {who: 'brother', name: 'your little brother Niko'},
    goal: 'The temple captain has 9 hit points. Take the gem, then defeat the captain with a loop to free your little brother.',
    tip: 'Each round: shield.defend(2), then sword.attack(3). How many rounds take away 9 hit points?',
    start: '',
@@ -527,7 +574,7 @@ window.PQ_LEVELS = [
          '.............',
          'S..*..W....Dc',
          '#############']},
-  // ---------- Lesson 3 Gadget practice: collect gadgets (bag / hotbar) and use them on missions ----------
+  // ---------- Lesson 6 Gadget practice: collect gadgets (bag / hotbar) and use them on missions ----------
   {id: "3-11", lesson: 3, k: 11, pack: "gadget", gadgets: true, bag: [], name: "Find your sword", foes: [{hp: 2,power: 1}], rescue: {who: "parrot",name: "Pepper the parrot"}, par: 5,
    goal: "You lost your sword! Pick it up, then defeat the guard and rescue Pepper.",
    tip: "Stand on the sword and use hero.take(). It goes into your bag (the hotbar at the top). Now sword.attack() works.",
@@ -608,9 +655,9 @@ window.PQ_LEVELS = [
          "..w...........",
          "S.#.p..h..W.Dc",
          "#####.########"]},
-  // ---------- Practice 3: Battle practice (Lesson 3 objects + gadgets) ----------
+  // ---------- the Bonus lesson: Battle practice (Lesson 6 objects + gadgets) ----------
   {id: '23-r1', lesson: 23, k: 0, review: true, gadgets: true, bag: ['sword'], foes: [{hp: 2,power: 1}], name: 'Warm-up: one guard', par: 3, rescue: {who: 'parrot', name: 'Dot the parrot'},
-   goal: 'Warm-up from Lesson 3: count the red marks and match them with sword.attack().',
+   goal: 'Warm-up from Lesson 6: count the red marks and match them with sword.attack().',
    tip: '2 red marks = sword.attack(2).',
    start: '',
    map: ['.........',
@@ -705,7 +752,7 @@ window.PQ_LEVELS = [
    map: ['...............',
          '...............',
          'S.w.h.W.W..W.Dc',
-         '###############']},  // ---------- Lesson 4: Look before you leap (if / elif / else) ----------
+         '###############']},  // ---------- Lesson 10: Look before you leap (if / elif / else) ----------
   // The dangers are placed unevenly, so a plain loop can't solve it: look with hero.ahead() / hero.here() and decide.
   // A big range( ) is fine: the program stops as soon as the explorer reaches the door.
   {id: '4-1', theme: 'river', lesson: 4, k: 1, name: 'Look before you jump', par: 5, rescue: {who: 'parrot', name: 'Zuri the parrot'},
@@ -789,9 +836,9 @@ window.PQ_LEVELS = [
          '....................',
          'S.*.W...#.*..W.*..Dc',
          '######.#########.###']},
-  // ---------- Practice 4: Decision practice (Lesson 4 if / elif / else + gadgets) ----------
+  // ---------- Lesson 11: Decision practice (Lesson 10 if / elif / else + gadgets) ----------
   {id: '24-r1', lesson: 24, k: 0, review: true, gadgets: true, bag: [], theme: 'river', name: 'Warm-up: look before you jump', par: 5, rescue: {who: 'parrot', name: 'Wave the parrot'},
-   goal: 'Warm-up from Lesson 4: the pits are in odd places. Look ahead every step.',
+   goal: 'Warm-up from Lesson 10: the pits are in odd places. Look ahead every step.',
    tip: 'if hero.ahead() == \'pit\': jump, else: run 1.',
    start: '',
    map: ['............',
@@ -878,19 +925,19 @@ window.PQ_LEVELS = [
          '..............',
          'S..G..#...G.Dc',
          '####.###.#####']},
-  {id: '24-10', lesson: 24, k: 10, gadgets: true, bag: [], hp: 1, variants: [['..............','..............','S.w.*.G..*G.Dc','###.##########'],['..............','..............','Sw..G.*.*G..Dc','#######.######']], name: 'Smart explorer', par: 9, rescue: {who: 'brother', name: 'your brother Niko'},
+  {id: '24-10', material: 'wood', lesson: 24, k: 10, gadgets: true, bag: [], hp: 1, variants: [['..............','..............','S.w.*.G..*G.Dc','###.##########'],['..............','..............','Sw..G.*.*G..Dc','#######.######']], name: 'Smart explorer', par: 9, rescue: {who: 'brother', name: 'your brother Niko'},
    goal: 'Everything changes every time: the sword, gems, pits and guardians. Write one smart program for every version.',
    tip: 'Take anything you stand on. Then decide: pit, guardian, or run.',
    start: '',
    map: ['..............',
          '..............',
          'Sw.*...G*..GDc',
-         '#####.########']},  // ---------- Lesson 5: Keep going (while loops) in the Lava Caves ----------
+         '#####.########']},  // ---------- Lesson 13: Keep going (while loops) in the Lava Caves ----------
   // variants: these temples change every time you press Run, and the program must work on every version,
   // so counting squares won't do: keep going WHILE something is true. T = treasure chest (unlocks gear, see PQ_GEAR).
   // Review levels (review: true, k: 0) open a lesson with earlier skills before the new idea; the explainer video comes after them.
   {id: '5-r1', lesson: 5, k: 0, review: true, name: 'Warm-up: look before you leap', par: 5, theme: 'lava', rescue: {who: 'parrot', name: 'Flint the parrot'},
-   goal: 'Review from Lesson 4: the lava pits are uneven. Look ahead each step: jump if there is lava, otherwise run 1.',
+   goal: 'Review from Lesson 10: the lava pits are uneven. Look ahead each step: jump if there is lava, otherwise run 1.',
    tip: 'for i in range(20):  then  if hero.ahead() == \'pit\': hero.jump()  else: hero.run(1)',
    start: '',
    map: ['.............',
@@ -898,7 +945,7 @@ window.PQ_LEVELS = [
          'S..........Dc',
          '###.##.#.#.##']},
   {id: '5-r2', lesson: 5, k: 0, review: true, name: 'Warm-up: walls and guards', par: 7, theme: 'lava', hp: 2, rescue: {who: 'monkey', name: 'Ash the monkey'},
-   goal: 'Review from Lessons 3 and 4: climb the walls and defeat the guards (2 hit points each), all in one loop.',
+   goal: 'Review from Lessons 6 and 10: climb the walls and defeat the guards (2 hit points each), all in one loop.',
    tip: 'Inside a for loop: if wall, climb. elif guard, sword.attack(2). else, run 1.',
    start: '',
    map: ['..............',
@@ -977,9 +1024,9 @@ window.PQ_LEVELS = [
    start: '',
    map: ['..............', '..............', 'S.W..#..T...Dc', '#######.##.###'],
    variants: [['.............', '.............', 'S...T.W..#.Dc', '##.##########']]},
-  // ---------- Practice 5: While practice (Lesson 5 while loops + gadgets) ----------
+  // ---------- Lesson 14: While practice (Lesson 13 while loops + gadgets) ----------
   {id: '25-r1', lesson: 25, k: 0, review: true, gadgets: true, bag: [], theme: 'lava', variants: [['............','............','S......D.c..','######.#####'],['........','........','S..Dc...','##.#####']], name: 'Warm-up: run to the lava', par: 3, rescue: {who: 'parrot', name: 'Ember the parrot'},
-   goal: 'Warm-up from Lesson 5: the cave is a different length every time. Run until the lava, then jump.',
+   goal: 'Warm-up from Lesson 13: the cave is a different length every time. Run until the lava, then jump.',
    tip: 'while hero.ahead() != \'pit\': run 1. Then jump.',
    start: '',
    map: ['..........',
@@ -1078,6 +1125,8 @@ window.PQ_LEVELS = [
          'S.w.*...G.#*.Dc',
          '######.########']},
 ];
+// Play order follows the course order (PQ_LESSONS), so "Next level" goes on to the next lesson in the course.
+window.PQ_LEVELS.sort((a, b) => window.PQ_ORDER(a.lesson) - window.PQ_ORDER(b.lesson));
 
 // Level numbers shown to students: 1, 2, 3... inside each lesson, in the order above (review levels first).
 (function(){ const seen = {}; window.PQ_LEVELS.forEach(l => { seen[l.lesson] = (seen[l.lesson] || 0) + 1; l.num = seen[l.lesson] }) })();
