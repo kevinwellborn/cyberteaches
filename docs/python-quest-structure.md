@@ -158,8 +158,9 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 
 | Item | State |
 |---|---|
-| Regroup into 7 units + story + motion (existing lessons) | In progress (branch python-updates) |
-| Unit 3 if (L7-L9) + duel guard | Built on branch python-unit-3-if, waiting for updates PR |
-| L19 functions + L20 practice | PR #133, on hold |
-| Points, leaderboard, Duel, lesson plans, classwork, answer keys for Python | To do, after the updates PR |
-| L3, L12, L15-L18, L21 | To do |
+| Regroup into 7 units + story + motion (existing lessons) | Live (PR #134) |
+| Points, ranks, toolbox HUD, class leaderboard | Live (PR #135); Firestore rules deploy from Kevin's Mac needed |
+| L19 functions + L20 practice | Live (PR #136) |
+| Unit 3 if (L7-L9) + duel guard + fire crystal + review + Quiz Battle | This PR |
+| Python Duel, lesson plans, classwork, answer keys | To do |
+| L3, L12, L15-L18, L21, Gate Keeper return | To do |
