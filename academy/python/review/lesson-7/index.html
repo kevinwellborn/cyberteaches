@@ -54,7 +54,7 @@
 <script src="../../../firebase-config.js"></script>
 <script src="../../../cloud.js?v=24"></script>
 <script src="../../pyrun.js?v=4"></script>
-<script src="../../levels.js?v=23"></script>
+<script src="../../levels.js?v=24"></script>
 <script src="../../game.js?v=14"></script>
 <script src="../pyreview.js?v=1"></script>
 <script src="data.js?v=1"></script>
@@ -137,13 +137,19 @@ function startScoring(cls){
 }
 if (window.Cloud && Cloud.enabled) { let checked = false; Cloud.onChange(C => {
   if (!C.ready || checked) return; checked = true;
-  const code = C.user && C.profile && C.profile.classCode; if (!code) { openGuide(); return }
-  const isLocked = c => (c.pyLocked || []).map(Number).includes(R.guideId);
+  const code = C.user && C.profile && C.profile.classCode;
+  // Units 2 to 7 open only for students in a teacher's class once the teacher unlocks the unit (classes/{code}.pyUnits).
+  const unitOpen = c => !window.PQ_UNIT_OPEN || PQ_UNIT_OPEN(c, R.guideId);
+  const lockMsg = t => { document.querySelectorAll('.sheet > section:not(.cover), #printBtn, #printKey').forEach(e => e.remove());
+    document.querySelector('.cover').insertAdjacentHTML('beforeend', `<div class="signin warn2">🔒 ${t} <a href="../../">Back to Python Quest</a></div>`); document.body.classList.remove('gate') };
+  if (!code) {
+    if (unitOpen(null)) { openGuide(); return }
+    const u = C.user, teacher = u && (C.isAdmin(u) ? Promise.resolve(true) : C.isStudentLogin(u) ? Promise.resolve(false) : C.restGet('teachers/' + u.uid).then(t => !!t && t.status === 'approved', () => false));
+    Promise.resolve(teacher).then(ok => ok ? openGuide() : lockMsg('This study guide opens for students in a teacher\'s class. Sign in and join your class first.')); return }
+  const isLocked = c => (c.pyLocked || []).map(Number).includes(R.guideId) || !unitOpen(c);
   C.findClass(code).catch(() => C.restGet('classes/' + code)).then(c => {
     if (!c || !isLocked(c)) { openGuide(c); return }
-    document.querySelectorAll('.sheet > section:not(.cover), #printBtn, #printKey').forEach(e => e.remove());
-    document.querySelector('.cover').insertAdjacentHTML('beforeend', `<div class="signin warn2">🔒 Your teacher has locked the <b>study guide</b> of the ${R.name} for your class for now. Ask your teacher when it opens. <a href="../../">Back to Python Quest</a></div>`);
-    document.body.classList.remove('gate');   // locked: no questions, so nothing to score
+    lockMsg(unitOpen(c) ? `Your teacher has locked the <b>study guide</b> of the ${R.name} for your class for now. Ask your teacher when it opens.` : 'Your teacher has not opened this unit for your class yet. Ask your teacher when it opens.');   // locked: no questions, so nothing to score
   }).catch(e => { console.error(e); openGuide() }) }) }
 else openGuide();
 </script>

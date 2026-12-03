@@ -176,7 +176,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="course.js?v=21"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
-<script src="python/levels.js?v=23"></script>
+<script src="python/levels.js?v=24"></script>
 <script src="quiz/questions.js?v=11"></script>
 <script src="tourney.js?v=1"></script>
 <script>
@@ -271,7 +271,7 @@ function dashboard(admin){
   });
   if(stopClasses) stopClasses();
   stopClasses=Cloud.watchClasses((list,err)=>{
-    const snap=c=>JSON.stringify([c.locked||[], c.unlocked||[], c.published||[], c.redo||{}, c.level||'', c.levels||{}, !!c.duels, !!c.races, (c.tourney&&c.tourney.id)||'', c.pyLocked||[], c.pyUnlocked||[], c.pyPublished||[]]);
+    const snap=c=>JSON.stringify([c.locked||[], c.unlocked||[], c.published||[], c.redo||{}, c.level||'', c.levels||{}, !!c.duels, !!c.races, (c.tourney&&c.tourney.id)||'', c.pyLocked||[], c.pyUnlocked||[], c.pyPublished||[], c.pyUnits||[]]);
     const was=snap(classes.find(c=>c.code===current)||{});
     classes=list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
     const now=classes.find(c=>c.code===current); if(now && snap(now)!==was && ($('#locks')||$('#pyLocks'))) renderClass();
@@ -496,8 +496,12 @@ function renderPython(err){
       <div class="stats"><div class="stat"><b>${started}</b><span class="muted">of ${n} students started</span></div>
       <div class="stat"><b>${avg.toFixed(1)}</b><span class="muted">levels solved on average, of ${PY_LEVELS.length}</span></div>
       ${lessonDone.map(x=>`<div class="stat"><b>${x.done}</b><span class="muted">finished ${esc(x.u.label||('Lesson '+x.u.n))}</span><div class="bar"><i style="width:${n?x.done/n*100:0}%;background:${x.u.color}"></i></div></div>`).join('')}</div></section></div>
+    <div class="toolbar"><h2>Python units open to students</h2></div>
+    <p class="muted" style="margin:0 0 8px">Unit 1 is open to everyone. Units 2 to 7 start locked: tap a unit to open it for this class. Only students in your class can play an open unit. Their stars are kept when you lock it again.</p>
+    <div class="locks" id="pyUnits">${(window.PQ_UNITS||[]).map(u=>{ const always=u.u===1, on=always||(c.pyUnits||[]).map(Number).includes(u.u);
+      return `<button class="lockbtn${on?'':' off'}" data-u="${u.u}" data-color="${u.color}" aria-pressed="${on}" ${always?'disabled title="Unit 1 is always open"':''}><span class="lnum" style="background:${on?u.color:'var(--line)'}">U${u.u}</span><span class="ltitle">Unit ${u.u} · ${esc(u.title)}</span><span class="lstate">${always?'Always open':on?'Open':'🔒 Locked'}</span></button>` }).join('')}</div>
     <div class="toolbar"><h2>Python lessons open to students</h2><div class="spacer"></div><button class="btn" id="pyUnlockAll">Unlock all</button><button class="btn" id="pyLockAll">Lock all</button></div>
-    <p class="muted" style="margin:0 0 8px">Tap a lesson to lock or unlock it for this class. Students see a lock and can't open its Learn step or levels. Their stars are kept.</p>
+    <p class="muted" style="margin:0 0 8px">Tap a lesson to lock or unlock it for this class. Students see a lock and can't open its Learn step or levels. Their stars are kept. A lesson in a locked unit stays locked.</p>
     <div class="locks" id="pyLocks">${PY_LESSONS.map(u=>{ const off=(c.pyLocked||[]).map(Number).includes(u.n); return `<button class="lockbtn${off?' off':''}" data-unit="${u.n}" aria-pressed="${!off}"><span class="lnum" style="background:${off?'var(--line)':u.color}">${pyTag(u.n)}</span><span class="ltitle">${esc(u.title)}</span><span class="lstate">${off?'🔒 Locked':'Open'}</span></button>`
       + PY_REVIEWS.filter(q=>q.after===u.n).map(q=>{ const short=esc(q.name.replace(/ review$/,'')), has=(k,id)=>(c[k]||[]).map(Number).includes(id), gOff=has('pyLocked',q.guideId), qOn=has('pyUnlocked',q.quizId), pub=has('pyPublished',q.quizId);
           return `<button class="lockbtn${gOff?' off':''}" data-unit="${q.guideId}" data-color="${q.color}" aria-pressed="${!gOff}" title="${esc(q.name)}: study guide"><span class="lnum" style="background:${gOff?'var(--line)':q.color}">📖</span><span class="ltitle">${short} study guide</span><span class="lstate">${gOff?'🔒 Locked':'Open'}</span></button>`
@@ -539,9 +543,14 @@ function renderPython(err){
       save({[k]: off ? FV.arrayUnion(id) : FV.arrayRemove(id)}, {[k]: onNow(k)}); return }
     const u=+b.dataset.unit; b.querySelector('.lstate').textContent=nowOff?'🔒 Locked':'Open';
     save({pyLocked: off ? FV.arrayRemove(u) : FV.arrayUnion(u)}, {pyLocked: lockedNow()}) };
+  // Units 2 to 7: classes/{code}.pyUnits = [unit numbers the teacher opened]. Unit 1 is always open.
+  const unitsNow=()=>[...document.querySelectorAll('#pyUnits .lockbtn[data-u]:not(.off):not([disabled])')].map(b=>+b.dataset.u);
+  $('#pyUnits').onclick=e=>{ const b=e.target.closest('.lockbtn'); if(!b||b.disabled) return; const off=b.classList.contains('off'), u=+b.dataset.u;
+    b.classList.toggle('off'); b.setAttribute('aria-pressed',String(off)); b.querySelector('.lnum').style.background=off?b.dataset.color:'var(--line)'; b.querySelector('.lstate').textContent=off?'Open':'🔒 Locked';
+    save({pyUnits: off ? FV.arrayUnion(u) : FV.arrayRemove(u)}, {pyUnits: unitsNow()}) };
   // Unlock all also opens the review quizzes; Lock all locks the lessons and study guides and hides the quizzes (like the Rover tab).
-  $('#pyUnlockAll').onclick=()=>{ const q=PY_REVIEWS.map(r=>r.quizId); save({pyLocked: [], pyUnlocked: q}, {pyLocked: [], pyUnlocked: q}) };
-  $('#pyLockAll').onclick=()=>{ const all=[...PY_LESSONS.map(u=>u.n), ...PY_REVIEWS.map(r=>r.guideId)]; save({pyLocked: all, pyUnlocked: []}, {pyLocked: all, pyUnlocked: []}) };
+  $('#pyUnlockAll').onclick=()=>{ const q=PY_REVIEWS.map(r=>r.quizId), un=(window.PQ_UNITS||[]).map(u=>u.u).filter(u=>u>1); save({pyLocked: [], pyUnlocked: q, pyUnits: un}, {pyLocked: [], pyUnlocked: q, pyUnits: un}) };
+  $('#pyLockAll').onclick=()=>{ const all=[...PY_LESSONS.map(u=>u.n), ...PY_REVIEWS.map(r=>r.guideId)]; save({pyLocked: all, pyUnlocked: [], pyUnits: []}, {pyLocked: all, pyUnlocked: [], pyUnits: []}) };
   $('#csv').onclick=()=>{
     const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
     const lines=[['Student','Email or username',...PY_LEVELS.map(l=>pyTag(l.lesson)+'.'+(l.num||l.k)+' '+l.name),...PY_LESSONS.map(u=>pyName(u.n)+' score'),'Solved','Stars',...PY_REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',u.name+' quiz',u.name+' quiz out of'])].map(q).join(',')];
