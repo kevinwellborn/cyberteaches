@@ -175,6 +175,25 @@ const REVIEWS = [
    guideBlurb:'Review Lessons 7 to 13 (tanks, patrols, block limits and if / else): big ideas, vocabulary and 17 sample questions with answers. Study it before the quiz.',
    quizBlurb:'29 questions on Lessons 7 to 13 for 100 points: vocabulary, sentences and programs, like the study guide. Turn it in once; you see right and wrong answers after your teacher shares them. Your teacher opens it when it is time.'}
 ];
+// Unit certificates: a unit is finished when every puzzle of its lessons is solved at one difficulty level.
+// The certificate (certificate.html?unit=N) names the highest level finished. Units match the reviews: 1-6, 7-13, then 14-19.
+const CERT_UNITS = [
+  {u:1, title:'Repeat loops', from:1, to:6, art:'rover', color:'#D97E16',
+   skills:['Plan a path one step at a time (a sequence)','Use repeat to run steps again and again','Put a loop inside a loop','Use repeat until to stop at the right place','Find patterns and make programs shorter']},
+  {u:2, title:'Tank battles and if / else', from:7, to:13, art:'tank', color:'#C2417A',
+   skills:['Aim and fire with blocks (events and actions)','Check a sensor before acting (if tank ahead)','Choose between two paths with if / else','Write programs inside a block limit','Debug a program that does not work yet']},
+  {u:3, title:'Variables and functions', from:14, to:19, art:'robot', color:'#0B8A9C',
+   skills:['Store a number in a variable','Change a variable while a loop runs','Repeat a variable number of times','Define a function and call it','Reuse a function to solve bigger problems']},
+];
+const certLessons = cu => UNITS.filter(x=>x.n>=cu.from && x.n<=cu.to);
+function certProgress(progress, u, level){
+  const cu=CERT_UNITS.find(x=>x.u===u); if(!cu) return {solved:0,total:0};
+  const lv=levelsOf(level).filter(l=>l.unit>=cu.from && l.unit<=cu.to);
+  return {solved:lv.filter(l=>(progress||{})[l.n]).length, total:lv.length};
+}
+const certDone = (progress, u, level) => { const p=certProgress(progress,u,level); return p.total>0 && p.solved===p.total };
+// The hardest level at which the unit is finished, or null.
+const certLevel = (progress, u) => [...LEVEL_ORDER].reverse().find(v=>certDone(progress,u,v)) || null;
 const UPCOMING = [
   {title:'Destroy walls', blurb:'Blast cracked walls, collect charges, and find keys to locked gates.'}
 ];

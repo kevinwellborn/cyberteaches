@@ -173,7 +173,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
   </header>
   <main id="app"><p class="muted">Loading…</p></main>
 </div>
-<script src="course.js?v=21"></script>
+<script src="course.js?v=22"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
 <script src="python/levels.js?v=34"></script>
@@ -575,11 +575,13 @@ function renderClass(err){
     <section class="panel"><span class="label">${esc(c.name)} · class code</span><span class="lvtag" style="${levelStyle(cl)}">${LEVEL_NAMES[cl]} level</span><div class="code">${esc(c.code)}</div>
       <p class="muted" style="margin:0 0 8px">Students sign in with Google and enter this code. Or share this link, which fills in the code for them:</p>
       <div class="linkrow"><code id="jl">${esc(joinLink(c.code))}</code><button class="btn" id="copy">Copy link</button></div>
-      <p class="muted" style="margin:10px 0 0">No Google accounts for students? <a href="#loginsview">Make student logins</a> with a username and password instead.</p></section>
+      <p class="muted" style="margin:10px 0 0">No Google accounts for students? <a href="#loginsview">Make student logins</a> with a username and password instead.</p>
+      <p class="muted" style="margin:10px 0 0">🎓 Students get a printable certificate when they finish a unit (Lessons 1-6, 7-13, 14-19) at their level. Preview: ${CERT_UNITS.map(u=>`<a href="certificate.html?unit=${u.u}&level=${cl}&preview=1" target="_blank" rel="noopener">Unit ${u.u}</a>`).join(' · ')}</p></section>
     <section class="panel"><span class="label">Class summary</span>
       <div class="stats"><div class="stat"><b>${n}</b><span class="muted">students joined</span></div>
       <div class="stat"><b>${avg.toFixed(1)}</b><span class="muted">puzzles solved on average, of ${levelsOf(cl).length}</span></div>
-      ${lessonDone.map(x=>`<div class="stat"><b>${x.done}</b><span class="muted">finished ${esc(x.u.label||('Lesson '+x.u.n))}</span><div class="bar"><i style="width:${n?x.done/n*100:0}%;background:${x.u.color}"></i></div></div>`).join('')}</div></section></div>
+      ${lessonDone.map(x=>`<div class="stat"><b>${x.done}</b><span class="muted">finished ${esc(x.u.label||('Lesson '+x.u.n))}</span><div class="bar"><i style="width:${n?x.done/n*100:0}%;background:${x.u.color}"></i></div></div>`).join('')}
+      ${CERT_UNITS.map(cu=>{ const d=roster.filter(s=>certDone(s.progress, cu.u, studentLevel(c,s))).length; return `<div class="stat"><b>${d}</b><span class="muted">🎓 earned the Unit ${cu.u} certificate</span><div class="bar"><i style="width:${n?d/n*100:0}%;background:#C99A2E"></i></div></div>` }).join('')}</div></section></div>
     <div class="toolbar"><h2>Difficulty level</h2></div>
     <p class="muted" style="margin:0 0 8px">Every lesson has its own set of 10 puzzles at each level. Pick the level that fits this class: different levels for different grades, ages or experience. You can move single students to another level in the Progress table. Stars earned at each level are kept.</p>
     <div class="levels" id="levels" role="group" aria-label="Class difficulty level">${LEVELS_AVAILABLE.map(v=>`<button class="lvlbtn${v===cl?' on':''}" data-level="${v}" aria-pressed="${v===cl}" style="${levelStyle(v)}"><b>${LEVEL_NAMES[v]}</b><small>${LEVEL_HELP[v]}</small></button>`).join('')}</div>
