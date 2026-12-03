@@ -12,13 +12,13 @@ window.PQ_WORLD = 'The Jungle Temple';
 // the number students see (Lesson 1, 2, 3...) comes from the order below. bonus: true = an extra lesson with no number.
 // material: what the unit's boss level drops for the forge (see PQ_MATERIALS).
 window.PQ_UNITS = [
-  {u: 1, title: 'Commands', color: '#2E9363'},
-  {u: 2, title: 'Loops', color: '#D97E16'},
-  {u: 3, title: 'if', color: '#7C3AED'},
-  {u: 4, title: 'if / else', color: '#2F6FDE'},
-  {u: 5, title: 'while (until)', color: '#D9480F'},
-  {u: 6, title: 'Variables', color: '#0F766E'},
-  {u: 7, title: 'Functions', color: '#0E7490'},
+  {u: 1, title: 'Commands', color: '#2E9363', item: 'hammer', itemName: 'The Hammer', skills: ['Write a program as Python commands that run in order, top to bottom', 'Use numbers in commands, like hero.run(3)', 'Run, jump, climb and pick up gadgets to reach the door']},
+  {u: 2, title: 'Loops', color: '#D97E16', item: 'iron', itemName: 'The Iron Ore', skills: ['Repeat lines with a for loop: for i in range(n):', 'Push the repeated lines in (indent) under the loop', 'Use objects and methods: sword.attack(3), shield.defend(2)']},
+  {u: 3, title: 'if', color: '#7C3AED', item: 'fire', itemName: 'The Fire Crystal', skills: ['Check before you act with an if statement', 'Use sensors that give back a value: hero.ahead(), hero.here()', 'Compare values with ==']},
+  {u: 4, title: 'if / else', color: '#2F6FDE', item: 'wood', itemName: 'The Hard Wood', skills: ['Choose between two ways with if / else', 'Check more than two cases with elif', 'Read a program and predict which path runs']},
+  {u: 5, title: 'while (until)', color: '#D9480F', item: 'blade', itemName: 'The Temple Blade', skills: ['Repeat as long as something is True with a while loop', 'Stop a loop at the right moment with != and a sensor', 'Choose between a for loop and a while loop']},
+  {u: 6, title: 'Variables', color: '#0F766E', item: 'key', itemName: 'The Vault Key', skills: ['Store a value in a variable', 'Change a counter with +=', 'Use variables inside loops and ifs']},
+  {u: 7, title: 'Functions', color: '#0E7490', item: 'book', itemName: 'The Spellbook', skills: ['Make your own command with def', 'Give a function parameters, like dash(3)', 'Call a function many times instead of copying code']},
 ];
 // Unit locks: Unit 1 is open to everyone. Units 2 to 7 open only for students in a teacher's class, after the teacher
 // unlocks them (classes/{code}.pyUnits = [unit numbers]). n = a lesson number, or a review's guideId / quizId.
@@ -132,6 +132,11 @@ window.PQ_MATERIALS = [
   {id: 'fire', name: 'Fire crystal', icon: '🔥', unit: 3, level: '34-10', why: 'to heat the forge'},
   {id: 'wood', name: 'Hard wood', icon: '🪵', unit: 4, level: '24-10', why: 'for the handle'},
 ];
+// Unit certificates: a unit is finished when every level of its lessons is solved (Bonus and coming-soon lessons don't count).
+window.PQ_UNIT_LESSONS = u => (window.PQ_LESSONS || []).filter(l => l.unit === u && !l.soon && !l.bonus && (window.PQ_LEVELS || []).some(v => v.lesson === l.n));
+window.PQ_UNIT_PROGRESS = (stars, u) => { stars = stars || {}; const lv = (window.PQ_LEVELS || []).filter(v => window.PQ_UNIT_LESSONS(u).some(l => l.n === v.lesson));
+  return {solved: lv.filter(v => stars[v.id]).length, total: lv.length} };
+window.PQ_UNIT_DONE = (stars, u) => { const p = window.PQ_UNIT_PROGRESS(stars, u); return p.total > 0 && p.solved === p.total };
 // Points: 100 per star on every level, plus 250 for each Temple Blade material found. They drive the rank and the class leaderboard.
 window.PQ_POINTS = stars => { stars = stars || {}; let p = 0; Object.values(stars).forEach(v => { if(v > 0) p += 100 * Math.min(3, v) });
   window.PQ_MATERIALS.forEach(m => { if(!m.soon && stars[m.level]) p += 250 }); return p };
