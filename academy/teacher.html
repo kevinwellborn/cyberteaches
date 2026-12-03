@@ -197,7 +197,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=29"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=25"></script>
+<script src="cloud.js?v=26"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=21"></script>
 <script src="tourney.js?v=1"></script>
@@ -915,14 +915,16 @@ function requestView(user){
       <label class="label" for="rSchool">School</label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
       <label class="label" for="rSite">School website</label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
       <p class="muted" style="margin:4px 0 10px;font-size:14px">We use it to confirm your school. Signing in with your school email helps us approve you faster.</p>
+      <label class="label" for="rNotes">Anything else? <span class="muted" style="font-weight:normal">(optional)</span></label><textarea class="field" id="rNotes" rows="4" maxlength="1000" style="resize:vertical;font:inherit" placeholder="Special requests, questions, or anything you want us to know"></textarea>
+      <p class="muted" style="margin:4px 0 10px;font-size:14px">For example: the courses you plan to use, how many students you have, or a question for us.</p>
       <div class="row"><button class="btn primary" id="reqGo">Send request</button><button type="button" class="linkbtn" id="so">Sign out</button></div>
       <p id="reqMsg" role="alert" class="err" style="margin:10px 0 0"></p></form></section>`;
   $('#reqForm').addEventListener('submit',async e=>{ e.preventDefault();
-    const name=$('#rName').value.trim(), school=$('#rSchool').value.trim(), site=Cloud.normalizeSite($('#rSite').value), msg=$('#reqMsg');
+    const name=$('#rName').value.trim(), school=$('#rSchool').value.trim(), site=Cloud.normalizeSite($('#rSite').value), notes=$('#rNotes').value.trim(), msg=$('#reqMsg');
     if(!name) return msg.textContent='Type your name.'; if(!school) return msg.textContent='Type your school.';
     if(!site) return msg.textContent='Type your school website, for example lincolnhigh.org.';
     $('#reqGo').disabled=true; msg.textContent='';
-    try{ await Cloud.requestTeacher(name,school,site) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
+    try{ await Cloud.requestTeacher(name,school,site,notes) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
   });
 }
 function waitView(t){
@@ -983,7 +985,7 @@ function adminPanel(){
     const order={pending:0,approved:1,rejected:2};
     list.sort((a,b)=>(order[a.status]??3)-(order[b.status]??3) || (a.name||'').localeCompare(b.name||''));
     el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Teacher</th><th>School</th><th>Status</th><th>Asked</th><th></th></tr></thead><tbody>${list.map(t=>`<tr>
-      <td class="name"><b>${esc(t.name)}</b><small>${esc(t.email)}</small></td><td>${esc(t.school)}${schoolCheck(t)}</td>
+      <td class="name"><b>${esc(t.name)}</b><small>${esc(t.email)}</small>${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
       <td><span class="tstat ${esc(t.status)}">${t.status==='pending'?'Waiting':t.status==='approved'?'Approved':'Rejected'}</span></td><td>${ago(t.requestedAt)}</td>
       <td style="white-space:nowrap">${t.status!=='approved'?`<button class="btn" data-act="approved" data-uid="${esc(t.uid)}">Approve</button> `:''}${t.status!=='rejected'?`<button class="btn" data-act="rejected" data-uid="${esc(t.uid)}">Reject</button> `:''}<button class="btn" data-act="remove" data-uid="${esc(t.uid)}" title="Delete the request; the teacher can ask again">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
     el.onclick=async e=>{ const b=e.target.closest('button[data-act]'); if(!b) return; b.disabled=true;

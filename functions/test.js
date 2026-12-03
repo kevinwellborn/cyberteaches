@@ -42,6 +42,10 @@ assert.strictEqual(norm('lincolnhigh.org'), 'https://lincolnhigh.org/'); assert.
 // Alert email shows the checks
 const b = requestAlert({name: 'Pat', email: 'pat@gmail.com', website: 'https://lincolnhigh.org/'}, {reachable: true, title: 'Lincoln High School'});
 assert(b.text.includes('[ok] Website found: "Lincoln High School"') && b.text.includes('[!]  Email address does not match'));
+// Teacher's optional note goes in both versions, escaped in HTML, and is left out when empty
+const nb = requestAlert({name: 'Pat', email: 'pat@x.org', notes: 'Can I get <b>Python</b> too?\r\nThanks'}, null);
+assert(nb.text.includes('Their note:\nCan I get <b>Python</b> too?\nThanks') && nb.html.includes('Can I get &lt;b&gt;Python&lt;/b&gt; too?'));
+assert(!b.text.includes('Their note') && !b.html.includes('Their note'));
 assert(requestAlert({name: 'Pat', website: 'https://nope.org'}, {reachable: false, reason: 'no such website'}).text.includes('Website not found (no such website)'));
 
 // Site check safety

@@ -122,10 +122,16 @@
   Cloud.isAdmin = u => !!(u && u.email && u.email.toLowerCase() === ADMIN_EMAIL);
   Cloud.watchTeacherStatus = cb => db.collection('teachers').doc(Cloud.user.uid)
     .onSnapshot(s => cb(s.exists ? s.data() : null), e => { console.error(e); cb(null, e) });
-  Cloud.requestTeacher = (name, school, website) => db.collection('teachers').doc(Cloud.user.uid).set({
-    name: String(name).trim().slice(0, 60), school: String(school).trim().slice(0, 80), website: String(website || '').trim().slice(0, 120),
-    email: Cloud.user.email || '', status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
-  });
+  // notes = the optional "Anything else?" box (special requests, questions). Only sent when filled in.
+  Cloud.requestTeacher = (name, school, website, notes) => {
+    const d = {
+      name: String(name).trim().slice(0, 60), school: String(school).trim().slice(0, 80), website: String(website || '').trim().slice(0, 120),
+      email: Cloud.user.email || '', status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    const n = String(notes || '').trim().slice(0, 1000);
+    if (n) d.notes = n;
+    return db.collection('teachers').doc(Cloud.user.uid).set(d);
+  };
   // School website typed on the request form: adds https:// when missing. Returns '' when it isn't a web address.
   Cloud.normalizeSite = v => {
     v = String(v || '').trim(); if(!v) return '';
