@@ -9,6 +9,7 @@ const duel = (row, moves, more) => ({ map: m(row), hearts: 2, shield: 2, foes: [
 const CSTA_SEQ = ['2-AP-10', '2-AP-17', '2-AP-19'], CSTA_LOOP = ['2-AP-12', '2-AP-13', '2-AP-17'], CSTA_IF = ['2-AP-12', '2-AP-17', '3A-AP-15'];
 const CSTA_OBJ = ['2-AP-13', '2-AP-17', '3A-AP-17'], CSTA_FN = ['2-AP-13', '2-AP-14', '3A-AP-17', '3A-AP-18'];
 const CTE_SEQ = ['5.8', 'C4.9', 'C5.6'], CTE_LOOP = ['5.7', '5.8', 'C4.9', 'C5.6'], CTE_IF = ['5.2', '5.12', 'C4.9', 'C5.4'], CTE_FN = ['5.9', '5.10', 'C4.9', 'C5.6'];
+const CSTA_VAR = ['2-AP-11', '2-AP-12', '2-AP-17'], CTE_VAR = ['5.8', '5.10', 'C4.4', 'C4.9'];
 const COMMON_MISS = 'Python is case-sensitive: <code>Hero.run(3)</code> does not work; write <code>hero</code> in small letters.';
 
 module.exports = [
@@ -588,6 +589,44 @@ module.exports = [
     misconceptions: ['not flips the answer: while not X keeps going while X is False.', 'Turning or hammering too many times fails, so counting with for does not work when the number changes.', 'Heat the forge before hammering: order matters.', COMMON_MISS],
     support: 'Act it out: one student turns an imaginary wheel while a partner says "not off yet... not off yet... off!"',
     extension: 'Rewrite a Lesson 13 level with while not instead of while ... !=, and explain why both work.',
+  } },
+// ======================= Unit 6: Variables =======================
+{ n: 37,
+  commands: [['steps = 3', 'store 3 in steps'], ['gap = hero.read()', 'read the clue stone'], ['hero.build(gap)', 'lay that many planks'], ['hero.run(gap + 1)', 'math with a variable'], ['hero.unlock(a + b)', 'open the vault with a code']],
+  vocab: [['variable', 'a name that stores a value, like a labeled box', 'variable'], ['value', 'what is stored, like the number 3', 'valor'],
+    ['store', 'put a value into a variable with =', 'guardar'], ['clue', 'a hint that helps you solve a problem', 'pista'],
+    ['bridge', 'a path over a gap', 'puente'], ['code', 'the secret number that opens a vault', 'código']],
+  read: [
+    { lv: { theme: 'sky', signs: [3], map: m('S?...D..', '##...###'), variants: [{ signs: [2], map: m('S?..D..', '##..###') }] }, code: "hero.run(1)\ngap = hero.read()\nhero.build(gap)\nhero.run(gap + 1)", wins: true, why: 'gap holds the number on the stone, so the bridge is always exactly as wide as the gap.' },
+    { lv: { theme: 'sky', signs: [3], map: m('S?...D..', '##...###'), variants: [{ signs: [2], map: m('S?..D..', '##..###') }] }, code: "hero.run(1)\nhero.build(3)\nhero.run(4)", wins: false, why: 'The numbers are typed in. When the gap is 2 wide, 3 planks hit the other side. Read the clue into a variable.' },
+  ],
+  fix: [
+    { lv: { theme: 'sky', signs: [2, 5], code: 7, map: m('S?.?.$.D..') }, bad: "hero.run(1)\na = hero.read()\nhero.run(2)\na = hero.read()\nhero.run(1)\nhero.unlock(a + a)\nhero.run(3)", good: "hero.run(1)\na = hero.read()\nhero.run(2)\nb = hero.read()\nhero.run(1)\nhero.unlock(a + b)\nhero.run(3)", q: 'The vault code is the first clue plus the second clue, but the vault says "wrong code". Fix the program.', answer: 'The second read replaces the first number in <code>a</code>. Store the second clue in a new variable <code>b</code> and unlock with <code>a + b</code>.' },
+  ],
+  write: [
+    { lv: { theme: 'sky', signs: [4], map: m('S?...D..'), variants: [{ signs: [2], map: m('S?.D..') }, { signs: [6], map: m('S?.....D..') }] }, sol: "hero.run(1)\nsteps = hero.read()\nhero.run(steps)", q: 'The clue stone says how many steps to the door. It changes every Run. Read it into a variable and use it.' },
+    { lv: { theme: 'sky', signs: [3], code: 6, map: m('S?....$.D..', '##...######'), variants: [{ signs: [2], code: 4, map: m('S?...$.D..', '##..######') }] }, sol: "hero.run(1)\nn = hero.read()\nhero.build(n)\nhero.run(n + 1)\nhero.unlock(n * 2)\nhero.run(3)", q: 'The clue is the gap width. Build the bridge and cross. The vault code is double the clue (n * 2).' },
+  ],
+  choices: [
+    { text: 'What does <code>steps = 4</code> do?', opts: ['stores 4 in steps', 'checks if steps is 4', 'runs 4 steps'], a: 0 },
+    { text: '<code>n = 2</code>, then <code>hero.run(n + 3)</code>. How many steps?', opts: ['5', '2', '23'], a: 0 },
+    { text: '<code>n = 3</code>, then <code>n = 7</code>. What is n now?', opts: ['7', '3', '10'], a: 0 },
+  ],
+  frames: [['A variable is a ____ that stores a value.', 'name'], ['One = means ____ the value.', 'store'], ['I read the clue into a variable because the number ____ every time.', 'changes']],
+  talk: ['I stored ___ in the variable ___.', 'The variable ___ holds the number ___.', 'I used a variable because ___.'],
+  exit: { q: 'What is a variable? Give an example from the Sky Bridges.', a: 'A variable is a name that stores a value. gap = hero.read() stores the number on the clue stone, and hero.build(gap) uses it.' },
+  plan: {
+    overview: 'Unit 6 starts. Students store values in variables (gap = hero.read()), use them more than once, change them, and do math with + - *. The clue numbers change every Run, so typing fixed numbers does not work.',
+    story: 'High above the clouds the bridge builders\' sky bridges are broken. Clue stones tell how wide each gap is. Students build the right number of planks and open the builders\' vault with codes made from the clues.',
+    objectives: ['store a value in a variable with =', 'use a variable inside a command and in math (gap + 1, a + b, n * 2)', 'explain that storing a new value replaces the old one'],
+    sample: "gap = hero.read()\nhero.build(gap)\nhero.run(gap + 1)",
+    csta: CSTA_VAR, cte: CTE_VAR, eld: ['SCC', 'MA'],
+    warmup: 'Two warm-up levels review while not and for loops.',
+    direct: 'Draw a box labeled gap on the board. "gap = hero.read()" puts the clue number in the box. Show that = means store, not "is equal". Then show gap + 1 and storing a new value.',
+    success: 'students finish levels 1 to 6 and can explain what is stored in each variable.',
+    misconceptions: ['One = stores a value; == compares (Unit 3).', 'Write the name without quotes: hero.build(gap), not hero.build(\'gap\').', 'Reading into the same name again replaces the first value: use a second name to keep both.', COMMON_MISS],
+    support: 'Use sticky notes as boxes: write the name on top and the value inside. Change the value with a new note.',
+    extension: 'Make a vault code from three clues with + and *, and explain it to a partner.',
   } },
 // ======================= Unit 7: Functions =======================
 { n: 6,
