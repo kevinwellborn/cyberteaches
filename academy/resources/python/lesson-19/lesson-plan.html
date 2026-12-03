@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 19: Your own commands · Python Quest lesson plan</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+<link rel="stylesheet" href="../python.css?v=1">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="pyres" style="--lv:#0E7490;--lv-soft:#F4F7F5">
+<div class="toolbar">
+  <a class="btn" href="../">← Python lessons</a><span class="label">Python Quest · Lesson 19</span><span class="spacer"></span>
+  <a class="btn" href="classwork.html">Classwork</a>
+  <a class="btn" href="../../../python/#video-6" target="_blank" rel="noopener">Open in the game</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · Python Quest · Grades 6 to 12</span><h1>Lesson 19: Your own commands</h1></div>
+    <div class="meta"><b>Time</b> 50 minutes<br><b>Unit 7</b> Functions<br><b>Topic</b> def functions · Sunken Temple<br><b>Game</b> 2 warm-ups + 10 levels</div>
+  </header>
+
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students make their own commands with def. A function gives a name to a group of lines; calling it runs them. Parameters like dash(steps) let one function work for many sizes.</p>
+      <h2>The story</h2>
+      <p>The Sunken Temple, under water: pearls, bubbles and the diver outfit. The explorer frees Shelly the sea turtle. In the final unit, each function becomes a spell in the Spellbook.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol>
+        <li>define a function with def and call it</li>
+        <li>explain the difference between defining and calling</li>
+        <li>use a parameter so one function works for different numbers</li>
+      </ol>
+      <h2>Key code</h2>
+      <pre class="py">def dash(steps):
+    hero.run(steps)
+    hero.climb()
+
+dash(1)
+dash(3)</pre>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std">
+        <li><b>2-AP-13</b> Decompose problems and subproblems into parts to facilitate the design, implementation, and review of programs.</li>
+        <li><b>2-AP-14</b> Create procedures with parameters to organize code and make it easier to reuse.</li>
+        <li><b>3A-AP-17</b> Decompose problems into smaller components through systematic analysis, using constructs such as procedures, modules, and/or objects.</li>
+        <li><b>3A-AP-18</b> Create artifacts by using procedures within a program, combinations of data and procedures, or independent but interrelated programs.</li>
+      </ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, ICT sector: anchor standards and the Software and Systems Development pathway (C). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std">
+        <li><b>ICT 5.9</b> Break large problems into smaller parts (decomposition).</li>
+        <li><b>ICT 5.10</b> Use multiple layers of abstraction.</li>
+        <li><b>ICT C4.9</b> Use control structures, functions and variables in programs.</li>
+        <li><b>ICT C5.6</b> Debug programs as part of quality assurance.</li>
+      </ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6 to 8 band; the matching 9 to 12 standards apply in high school</p>
+      <ul class="std">
+        <li><b>ELD-SC.6-8.Explain</b> Language for Science: explain how a program works, using sequence words such as first, next and then.</li>
+        <li><b>ELD-SC.6-8.Argue</b> Language for Science: give a reason for a choice ("I used ___ because ___") and respond to a partner's idea.</li>
+      </ul>
+    </div>
+  </section>
+
+  <h2>Vocabulary</h2>
+  <table class="voc">
+    <thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody>
+      <tr><td><b>function</b></td><td>a named group of lines; your own new command</td><td lang="es">función</td></tr>
+      <tr><td><b>def</b></td><td>the Python word that makes a function</td><td lang="es">def</td></tr>
+      <tr><td><b>call</b></td><td>run a function by writing its name and ( )</td><td lang="es">llamar</td></tr>
+      <tr><td><b>parameter</b></td><td>a name inside the ( ) of def, like steps</td><td lang="es">parámetro</td></tr>
+      <tr><td><b>argument</b></td><td>the value you give when you call, like the 3 in dash(3)</td><td lang="es">argumento</td></tr>
+      <tr><td><b>reuse</b></td><td>use the same lines again without typing them again</td><td lang="es">reutilizar</td></tr>
+    </tbody>
+  </table>
+
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector, for the video and the 📖 Learn slides in the game</li>
+        <li>Printed <a href="classwork.html">Lesson 19 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices with a web browser: cyberteaches.com/academy/python</li>
+        <li>A class on the Teacher Dashboard, so you can watch stars and the class leaderboard live</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Play the warm-ups and a few levels yourself. Unlock Lesson 19 for your class on the Teacher Dashboard (Python Quest tab).</li>
+
+      </ul>
+    </div>
+  </section>
+
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:12%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td>5 min</td><td><b>Warm-up</b><br><span class="sl">2 review levels in the game</span></td><td>Two warm-up levels review loops and if. Ask: "Which groups of lines did you type again and again?"</td></tr>
+      <tr><td>5 min</td><td><b>Watch</b><br><span class="sl">Narrated video</span></td><td>Play the Lesson 19 video (▶ in the game, with voice and captions). It shows the idea, a code sample, and how to pass the levels and what you need. Stop after each scene and ask: "What does this line do?"</td></tr>
+      <tr><td>8 min</td><td><b>Learn</b><br><span class="sl">📖 Learn slides and quiz</span></td><td>Open 📖 Learn: def, the name, ( ), colon and indented body. Show that nothing happens until the function is called.</td></tr>
+      <tr><td>12 min</td><td><b>Classwork</b><br><span class="sl">In pairs</span></td><td>Hand out this classwork. Partners read the code aloud, line by line, before they answer. Part E is language practice: read the word bank together first. Early finishers try Part D without the game.</td></tr>
+      <tr><td>17 min</td><td><b>Code</b><br><span class="sl">Game levels 1 to 10</span></td><td>Students solve levels 1 to 10 in Python Quest. Walk around and ask "What will this line do?" before they press Run. Remind them that failure messages are hints: read them, fix one thing, run again.</td></tr>
+      <tr><td>3 min</td><td><b>Closure</b><br><span class="sl">Exit ticket</span></td><td>Students answer the exit ticket on the classwork. </td></tr>
+    </tbody>
+  </table>
+
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> classwork Parts A to E, listening to partners read code, and the exit ticket.</li>
+        <li><b>Progress:</b> the Teacher Dashboard (Python Quest tab) shows stars per level and a score out of 100 (3 stars = 100, 2 stars = 90, 1 star = 80). Stars come from lines of code: 3 stars at par or fewer.</li>
+        <li><b>Success criteria:</b> students solve the levels with a function (the levels check that you used def) and can explain define vs call.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul>
+        <li>Defining a function does not run it; you must call it.</li>
+        <li>The call is not pushed in (unless it is inside a loop or another block).</li>
+        <li>The parameter is a name; the argument is the value given in the call.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> Compare a function to a recipe card: writing the card (def) and cooking it (call) are different steps.</li>
+        <li><b>Extension:</b> Use two parameters: def go(steps, hits).</li>
+        <li><b>In the game:</b> the 💡 tip on every level, failure messages that say what is missing and why, and kid-friendly Python errors that point to the line.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Video:</b> recorded voice with captions; replay a scene as often as needed.</li>
+        <li><b>Visuals:</b> post the vocabulary and the key code on a word wall. Point to each part of a line while you read it aloud.</li>
+        <li><b>Partners:</b> one partner reads the code, the other acts it out; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “My function ___ does ___.” “I call it ___ times because ___.” “The parameter ___ holds the number ___.”</li>
+        <li><b>Classwork Parts A and E</b> use a word bank, Spanish words, pictures and fill-in sentences.</li>
+      </ul>
+      <h2>Next</h2>
+      <p>Lesson 20, Function practice: Practice: def functions + gadgets · Sunken Temple. </p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · Python Quest · cyberteaches.com/academy/python · Free to use and adapt for your classes.</footer>
+</article>
+</body></html>
