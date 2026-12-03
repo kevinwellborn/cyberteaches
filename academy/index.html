@@ -381,7 +381,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=22"></script>
+<script src="course.js?v=23"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
 <script src="sound.js?v=1"></script>
@@ -659,10 +659,10 @@ function buildBoard(level){
 // ---------- ranks and leaderboard ----------
 function badgeSvg(r){ return `<svg class="badge" viewBox="0 0 52 58" aria-hidden="true"><path d="M26 2 48 10v18c0 14-9.5 23.5-22 28C13.5 51.5 4 42 4 28V10z" fill="${r.i>=9?'var(--coin)':'var(--accent)'}" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><path d="M15 36l11-7 11 7M15 43l11-7 11 7" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="26" y="25" text-anchor="middle">${r.i+1}</text></svg>` }
 function rankBar(){
-  const stars=totalStars(progress), r=rankFor(stars), bar=h('section','rankbar');
-  const toNext = r.next ? `${r.next[0]-stars} more star${r.next[0]-stars===1?'':'s'} to ${r.next[1]}` : 'Top rank. Amazing work!';
-  const pct = r.next ? (stars-r.min)/(r.next[0]-r.min)*100 : 100;
-  bar.innerHTML=`${badgeSvg(r)}<div class="rk"><span class="label">Your rank · ${stars} star${stars===1?'':'s'}</span><h2>${insigniaSvg(r.i,26)} ${r.title}</h2>
+  const stars=totalStars(progress), solved=totalSolved(progress), r=rankFor(solved), bar=h('section','rankbar');
+  const toNext = r.next ? `Solve ${r.next[0]-solved} more puzzle${r.next[0]-solved===1?'':'s'} to become ${r.next[1]}${r.next===RANKS[RANKS.length-1]?' (finish every lesson)':''}` : 'General: you finished every lesson. Amazing work!';
+  const pct = r.next ? (solved-r.min)/(r.next[0]-r.min)*100 : 100;
+  bar.innerHTML=`${badgeSvg(r)}<div class="rk"><span class="label">Your rank · ${solved} puzzle${solved===1?'':'s'} solved · ${stars} star${stars===1?'':'s'}</span><h2>${insigniaSvg(r.i,26)} ${r.title}</h2>
     <div class="meter-bar" title="${toNext}"><i style="width:${pct}%"></i></div><span class="label" style="text-transform:none;letter-spacing:0">${toNext}</span></div>`;
   const p=Cloud&&Cloud.user&&Cloud.profile||{};
   if(Cloud&&Cloud.user&&p.classCode){ const b=h('button','btn primary','Class leaderboard'); b.onclick=openBoard; bar.appendChild(b) }
@@ -680,7 +680,7 @@ function openBoard(){
   const draw=()=>{
     const box=$('#lbBox'); if(!box){ if(boardStop){ boardStop(); boardStop=null } return }
     document.querySelectorAll('.lbtabs .lvlbtn').forEach(b=>{ const on=b.dataset.tab===boardTab; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)) });
-    $('#lbNote').textContent = boardTab==='today' ? 'Stars earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn stars to climb the board and get promoted. 3 stars on every puzzle is the top score.';
+    $('#lbNote').textContent = boardTab==='today' ? 'Stars earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn stars to climb the board. Solve puzzles to get promoted: General means every lesson is finished. 3 stars on every puzzle is the top score.';
     if(err||!rows){ box.innerHTML=err?'<p>The leaderboard is not available right now. Try again in a moment.</p>':'<p>Loading…</p>'; return }
     const today=Cloud.today(), stars=totalStars(progress), old=rows.find(r=>r.uid===me)||{};
     // Show this student's live stars even before their latest save reaches the board.
@@ -699,7 +699,7 @@ function openBoard(){
       let place=0, prev=null;
       box.innerHTML=`<table class="lb"><thead><tr><th>#</th><th>Student</th><th class="n">Stars</th><th class="n">Solved</th></tr></thead><tbody>${list.map((r,i)=>{
         if(r.stars!==prev){ place=i+1; prev=r.stars }
-        return `<tr class="${r.uid===me?'me':''}"><td>${place}</td><td>${esc(r.uid===me?'You':r.name)}<small>${insigniaSvg(rankFor(r.stars).i,18)} ${rankFor(r.stars).title}</small></td><td class="n">${r.stars} ★</td><td class="n">${r.solved}</td></tr>` }).join('')}</tbody></table>`;
+        return `<tr class="${r.uid===me?'me':''}"><td>${place}</td><td>${esc(r.uid===me?'You':r.name)}<small>${insigniaSvg(rankFor(r.solved||0).i,18)} ${rankFor(r.solved||0).title}</small></td><td class="n">${r.stars} ★</td><td class="n">${r.solved}</td></tr>` }).join('')}</tbody></table>`;
     }
     const mineRow=$('tr.me',box); if(mineRow) mineRow.scrollIntoView({block:'nearest'});
   };
@@ -1220,11 +1220,11 @@ function finish(ok,msg){
   const allCoins = world.m.coins>0 && world.coins===world.m.coins;
   const target = allCoins && L.idealBonus ? L.idealBonus : L.ideal;
   const used=countBlocks(), stars = used<=target ? 3 : used<=target+(L.maxBlocks?Math.ceil((L.maxBlocks-target)/2):3) ? 2 : 1;
-  const before=rankFor(totalStars(progress));
+  const before=rankFor(totalSolved(progress));
   const certBefore=new Set(CERT_UNITS.filter(x=>certDone(progress, x.u, L.level)).map(x=>x.u));
   progress[L.n]=Math.max(progress[L.n]||0, stars); store.set('progress',progress);
   justCert=CERT_UNITS.find(x=>!certBefore.has(x.u) && certDone(progress, x.u, L.level))||null;   // this puzzle finished a unit: offer the certificate
-  const after=rankFor(totalStars(progress)), promoted = after.i>before.i ? after : null;
+  const after=rankFor(totalSolved(progress)), promoted = after.i>before.i ? after : null;
   if(allCoins){ bonus[L.n]=true; store.set('bonus',bonus) }
   setFb('info','Solved! Press Run again to watch it, or move on to the next puzzle.');
   document.querySelectorAll('.dot').forEach(d=>{ if(+d.dataset.n===L.n) d.classList.add('done') });
@@ -1244,7 +1244,7 @@ function showWin(stars, used, target, promoted){
   m.innerHTML=`<div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wt">
     <h2 id="wt">${last||unitEnd?'Lesson complete!':'Puzzle solved!'}</h2>
     <div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div>
-    ${promoted?`<div class="promo">${badgeSvg(promoted)}<div><b>Promoted to ${promoted.title}!</b><br><span style="color:var(--muted)">You now have ${totalStars(progress)} stars.</span></div></div>`:''}
+    ${promoted?`<div class="promo">${badgeSvg(promoted)}<div><b>Promoted to ${promoted.title}!</b><br><span style="color:var(--muted)">You have solved ${totalSolved(progress)} puzzles.</span></div></div>`:''}
     <p>${msg}${extra}</p>
     ${certLine}
     <div class="acts"><button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
