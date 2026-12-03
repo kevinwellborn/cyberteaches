@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 25 Slides · Input challenges</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../resources.css">
+<link rel="stylesheet" href="../slides.css">
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body class="lv-hard" style="--lv:#C8402F;--lv-ink:#FFFFFF;--lv-soft:#F9DFDA">
+<div class="lvlrib"><b>Hard level</b> · made for the Hard puzzles · <a href="../#hard">all Hard resources</a></div>
+<div class="deck" id="deck">
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">CyberTeaches Academy · Lesson 25</span>
+  <h1 style="margin:18px 0 22px">Input <em>challenges</em></h1>
+  <p style="font-size:32px;max-width:900px">Call your function with steps and let the number grow or shrink.</p>
+  <div class="foot"><span>cyberteaches.com/academy</span><span>Press → to start</span></div>
+  <div class="note">Students call a function with the variable steps and change it in a loop, to grow or shrink spirals, stairs and gaps. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:34px"><li>Call a function with the variable: <b>call my function with steps</b></li><li>Find the <b>start</b> and the <b>change</b> in a growing or shrinking pattern</li><li>Build growing spirals and stairs with only a few blocks</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket at the end.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Warm-up · 3 minutes</span>
+  <h2>Growing claps</h2>
+  <div class="row"><div class="grow"><p>Clap 1 time. Then 2 times. Then 3. Then 4.</p><p class="big">What number do you start with? How much does it grow each time?</p><p class="muted">Now try: 5, 4, 3, 2, 1.</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">Start at <b>1</b>, change by <b>+1</b>. Then start at <b>5</b>, change by <b>−1</b>. The steps box holds the number, and the function gets it as its input.</p></div></div>
+  <div class="note">Write "set steps to 1" and "change steps by +1" on the board as students clap.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Quick review</span>
+  <h2>The steps box (Lessons 14 to 16)</h2>
+  <div class="row"><div class="grow"><p><span class="blk var">set steps to <span class="num">1</span></span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">steps</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk act">collect crystal</span><span class="blk var">change steps by <span class="num">+1</span></span></div></div></p><p class="reveal"><b>set</b> puts a number in the box. <b>change</b> adds to it or takes from it. Today the box goes into a <b>call</b>.</p></div></div>
+  <div class="note">Ask: what is in the box after the loop? (4)</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Call with <em>steps</em></h2>
+  <div class="row"><div class="board" data-map="#########|####...G#|##...####|#S.######|#########" data-dir="1" style="--cell:50px"></div><div class="grow"><p>Each step is one longer: 1, 2, 3. The function climbs one step of n squares.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn left</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div><span class="blk var">set steps to <span class="num">1</span></span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk func">call my function with <span class="num">steps</span></span><span class="blk var">change steps by <span class="num">+1</span></span></div></div></div><p class="reveal" style="margin-top:14px">steps is 1, 2, 3, so n is 1, 2, 3.</p></div></div>
+  <div class="note">Easy puzzle 25.2. In the call menu, pick "steps": the function gets whatever number is in the box.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Count <em>down</em></h2>
+  <div class="row"><div class="board" data-map="#########|#S..*.**#|#########" data-dir="1" style="--cell:50px"></div><div class="grow"><p>The crystals get closer: 3, 2, 1 squares apart.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk act">collect crystal</span></div></div><span class="blk var">set steps to <span class="num">3</span></span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk func">call my function with <span class="num">steps</span></span><span class="blk var">change steps by <span class="num">-1</span></span></div></div></div></div></div>
+  <div class="note">Easy puzzle 25.8. Start at 3, change by −1.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Big idea</span>
+  <h2>Two calls <em>per lap</em></h2>
+  <div class="row"><div class="board" data-map="#######|#G#####|#.#####|#.#S..#|#.###.#|#.....#|#######" data-dir="1" style="--cell:44px"></div><div class="grow"><p>The spiral sides are 2, 2, 4, 4. Each size comes twice.</p><div class="prog reveal"><div class="rep func" style="display:inline-block"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn right</span></div></div><span class="blk var">set steps to <span class="num">2</span></span><div class="rep " style="display:inline-block"><div class="head">repeat <span class="num">2</span> times</div><div class="inner"><span class="blk func">call my function with <span class="num">steps</span></span><span class="blk func">call my function with <span class="num">steps</span></span><span class="blk var">change steps by <span class="num">+2</span></span></div></div></div></div></div>
+  <div class="note">Easy puzzle 25.1. Two calls with the same number, then change steps by +2.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Let's try together · Puzzle 25.1</span>
+  <h2>Growing spiral</h2>
+  <div class="row">
+      <div class="board" data-map="#########|#.......#|#.#####.#|#.#S..#.#|#.###.#.#|#.....#.#|#######.#|#######G#|#########" data-dir="1" data-cell="48px"></div>
+      <div class="grow"><p>The spiral sides are 2, 2, 4, 4, 6, 6. What is the start, and what is the change?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep "><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk move">turn right</span></div></div><span class="blk var">set steps to <span class="num">2</span></span><div class="rep "><div class="head">repeat <span class="num">3</span> times</div><div class="inner"><span class="blk func">call my function with <span class="num">steps</span></span><span class="blk func">call my function with <span class="num">steps</span></span><span class="blk var">change steps by <span class="num">+2</span></span></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">9 blocks</span></p></div></div>
+  <div class="note">Puzzle 25.1: set steps to 2. Repeat 3 times: call with steps, call with steps, change steps by +2. The function is repeat n times (forward), turn right. Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Think, pair, share · Puzzle 25.10</span>
+  <h2>Final mission</h2>
+  <div class="row">
+      <div class="board" data-map="#############|#######%...*#|####%..*#####|##%.*########|#S*##########|#############" data-dir="1" data-cell="48px"></div>
+      <div class="grow"><p>Growing stairs with a crystal and a cracked wall on each step. What goes in the function, and what goes in the loop?</p>
+        <div class="prog reveal" style="font-size:21px"><div class="rep func"><div class="head">define my function (<span class="num">n</span>)</div><div class="inner"><div class="rep "><div class="head">repeat <span class="num">n</span> times</div><div class="inner"><span class="blk move">move forward</span></div></div><span class="blk act">collect crystal</span><span class="blk move">turn left</span><span class="blk act">blast wall ahead</span><span class="blk move">move forward</span><span class="blk move">turn right</span></div></div><span class="blk var">set steps to <span class="num">1</span></span><div class="rep "><div class="head">repeat <span class="num">4</span> times</div><div class="inner"><span class="blk func">call my function with <span class="num">steps</span></span><span class="blk var">change steps by <span class="num">+1</span></span></div></div></div>
+        <p class="reveal" style="margin-top:16px"><span class="count">12 blocks</span></p></div></div>
+  <div class="note">Puzzle 25.10: function: repeat n times (forward), collect, turn left, blast, forward, turn right. Main: set steps to 1, repeat 4 times (call with steps, change steps by +1). Press → to reveal the answer.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">When it doesn't work</span>
+  <h2>Debugging tips</h2>
+  <ul style="font-size:30px"><li><b>Find the start and the change.</b> 1, 2, 3 means set steps to 1 and change by +1.</li><li><b>Call with steps.</b> Pick "steps" in the call menu so the function gets the number in the box.</li><li><b>Call, then change.</b> Inside the repeat, call first, then change steps.</li><li><b>Watch both boxes.</b> steps is the box you change; n shows the number the function got.</li></ul>
+  <div class="note">Ask students to say the numbers for every call before they build: "1, 2, 3, 4".</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Classwork · 12 minutes</span>
+  <h2>Unplugged practice</h2>
+  <div class="row"><div class="grow"><p>Use the worksheet. Write programs with letters:</p>
+    <p class="code" style="font-size:28px;line-height:1.5">F = move forward &nbsp; L = turn left &nbsp; R = turn right<br>C = collect crystal<br>B = blast wall ahead</p>
+    <p class="code" style="font-size:26px;margin:0 0 6px">call steps</p><p class="code" style="font-size:26px;margin:0 0 6px">set 1</p><p class="code" style="font-size:26px;margin:0 0 6px">change +1</p><p class="code" style="font-size:26px;margin:0 0 6px">repeat n [ F ]</p></div>
+    <div class="box" style="width:400px"><p class="big" style="margin:0 0 8px">Parts</p><p style="margin:0">A. Trace the rover<br>B. Write the program<br>C. Start and change<br>D. Design your own</p></div></div>
+  <div class="note">Hand out the Lesson 25 classwork. Students can work in pairs. Part D is a challenge for early finishers. The answer key is on the last page.</div>
+</section>
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">Your turn</span>
+  <h1 style="margin:18px 0 22px">Now <em>code</em> it!</h1>
+  <p style="font-size:34px">Go to <b>cyberteaches.com/academy</b>, sign in, and solve puzzles <b>25.1 to 25.10</b>.</p>
+  <p style="font-size:28px;opacity:.85">Find the start and the change, then call with steps.</p>
+  <div class="note">Students sign in with Google or the username and password from the Teacher Dashboard. Watch their stars live on the dashboard and help anyone stuck on the same puzzle.</div>
+</section>
+
+<section class="slide ">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <p>Stairs with steps 1, 2, 3, 4 and 5 long. The function climbs one step of n squares. Write the main program. How many blocks is the main program?</p>
+    <p class="reveal" style="margin-top:20px"><span class="code">set 1 repeat 5 [ call steps change +1 ]</span> · 4 blocks</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal the answer with → after students have written theirs.</div>
+</section>
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../resources.js"></script>
+<script src="../slides.js"></script>
+</body></html>

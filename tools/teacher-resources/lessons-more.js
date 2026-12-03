@@ -39,6 +39,23 @@ const LEG = {
 const truth = `<table style="border-collapse:collapse;font-size:24px;margin-top:10px"><tr><th style="padding:4px 14px">path left</th><th style="padding:4px 14px">path right</th><th style="padding:4px 14px">and</th><th style="padding:4px 14px">or</th></tr>
   ${[['yes', 'yes', 'yes', 'yes'], ['yes', 'no', 'no', 'yes'], ['no', 'yes', 'no', 'yes'], ['no', 'no', 'no', 'no']].map(r => `<tr>${r.map((c, i) => `<td style="padding:4px 14px;text-align:center;border-top:1px solid #ccc${i > 1 ? ';font-weight:700' : ''}">${c}</td>`).join('')}</tr>`).join('')}</table>`;
 
+// ----- Unit 5 (Lessons 23-25): functions with inputs -----
+const DN = body => ({ type: 'funcn', body }), CN = n => ({ type: 'calln', n }), RN = body => ({ type: 'repeatn', body });
+const { Sv, Ch, RV } = H;
+const defnb = b('func', 'define my function (<span class="num">n</span>)'), repnb = b('loop', 'repeat <span class="num">n</span> times'), cnb = b('func', 'call my function with <span class="num">3</span>');
+Object.assign(VX, {
+  input: ['input', 'a number you give a function when you call it', 'entrada'],
+  parameter: ['parameter', 'the name of the input inside the function, like n', 'parámetro'],
+});
+STD.inputs = ['2-AP-13', '2-AP-14', '2-AP-17', '2-AP-19'];
+TIPS.inputs = ['<b>Find the number that changes.</b> The shape stays the same; the number that changes is the input.', '<b>n is the input.</b> Inside the function, repeat n times uses whatever number the call gave.', '<b>Test one call.</b> Call the function once with a small number and watch where the rover stops and which way it faces.', '<b>Count the blocks.</b> The define block, the blocks inside it and every call all count.'];
+TIPS.inputs3 = ['<b>Find the start and the change.</b> 1, 2, 3 means set steps to 1 and change by +1.', '<b>Call with steps.</b> Pick "steps" in the call menu so the function gets the number in the box.', '<b>Call, then change.</b> Inside the repeat, call first, then change steps.', '<b>Watch both boxes.</b> steps is the box you change; n shows the number the function got.'];
+DESIGN.inputs = 'Draw stairs or a spiral where every part has the same shape but a different size. Write one function with an input n and the calls, then swap with a partner and check.';
+DESIGN.inputs3 = 'Draw a pattern that grows or shrinks by the same amount each time (like 1, 2, 3, 4). Write the function, then set, call with steps and change. Swap with a partner and check.';
+LEG.inputs = [['function (n) [ repeat n [ F ] R ]', 'define my function (n)'], ['repeat n [ F ]', 'repeat n times'], ['call 3', 'call my function with 3']];
+LEG.inputs2 = [...LEG.inputs, ['repeat 3 [ call 2 ]', 'a call inside a repeat']];
+LEG.inputs3 = [['call steps', 'call my function with steps'], ['set 1', 'set steps to 1'], ['change +1', 'change steps by +1'], ['repeat n [ F ]', 'repeat n times']];
+
 module.exports = [
 
 // ===== Lesson 20: Destroy walls =====
@@ -208,6 +225,177 @@ module.exports = [
     support: 'act out a while loop: one student is the rover, the class answers the check before every step.', extension: '3 stars on 22.8 and 22.10; rewrite a Lesson 6 puzzle with repeat while and compare.',
     connections: ['<b>Everyday life:</b> "while the pot is boiling, stir" and "while it is raining, keep the umbrella open".', '<b>Careers:</b> game loops run "while the game is not over", checking the player\'s moves many times a second.'],
     next: 'functions with inputs: give your function a number so one function can do short and long jobs.',
+  },
+},
+
+// ===== Lesson 23: Functions with inputs =====
+{
+  n: 23, unitName: 'Functions with inputs', notation: 'CB', legend: LEG.inputs,
+  titleHtml: 'Functions with <em>inputs</em>', tagline: 'Give your function a number. One function, short and long jobs.',
+  goals: ['Explain what an <b>input</b> is: a number you give a function when you call it', 'Use <b>repeat n times</b> inside <b>define my function (n)</b>', 'Call the same function with <b>different numbers</b>'],
+  warmup: { time: '3 minutes', title: 'Clap n times', body: `<div class="row"><div class="grow"><p>Our action is: <b>clap n times</b>.</p><p class="big">Clap 3 times! Clap 1 time! Clap 5 times!</p><p class="muted">The action stayed the same. What changed each time?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">Only the <b>number</b> changed. The number we give an action is its <b>input</b>. In code we call it <b>n</b>.</p></div></div>`, note: 'Do one more round where a student calls out the number. Point out that you never had to explain "clap" again, only the number.' },
+  review: { title: 'When one function is not enough', body: `<div class="row">${bd(['##########', '#S.**..*G#', '##########'], 1, 52)}<div class="grow"><p>Lesson 17 function: ${code('function [ F F C ]')}. It always moves <b>2</b> squares.</p><p class="reveal">But these crystals are 2, then 1, then 3 squares apart. A function that always moves 2 does not fit. We need a function that can move <b>any</b> number of squares.</p></div></div>`, note: 'This is Easy puzzle 23.2. Let students try the Lesson 17 function first. They find each call needs a different distance.' },
+  concepts: [
+    { kicker: 'Big idea', title: 'The input <em>n</em>', body: `<div class="row">${bd(['##########', '#S.**..*G#', '##########'], 1, 52)}<div class="grow"><p>${defnb} gets a number called <b>n</b>. Inside it, ${repnb} uses that number.</p><div class="prog reveal">${blocksOf([DN([RN([F]), C]), CN(2), CN(1), CN(3), F])}</div><p class="reveal" style="margin-top:14px">${cnt(10)} → ${cntA(8)}</p></div></div>`, note: 'Easy puzzle 23.2. call my function with 2 means n = 2: move 2, collect. Then n = 1, then n = 3.' },
+    { kicker: 'Big idea', title: 'One function, <em>many sizes</em>', body: `<div class="row">${bd(['#########', '####...G#', '###..####', '#S..#####', '#########'], 1, 52)}<div class="grow"><p>Every step of these stairs has the same shape but a different length.</p><div class="prog reveal">${blocksOf([DN([RN([F]), L, F, R]), CN(2), CN(1), CN(3)])}</div><p class="reveal" style="margin-top:14px">The number in each call is the length of that step.</p></div></div>`, note: 'Easy puzzle 23.1. The shape (move, then step up) goes in the function. The number that changes is the input.' },
+    { kicker: 'Careful', title: 'Watch the <em>n</em> box', body: `<div class="row"><div class="grow"><p>While a call runs, the <b>n</b> box above the board shows the number the function got.</p><p class="reveal">${cnb} → n is 3 → ${repnb} repeats 3 times.</p><p class="reveal">When the call ends, n is empty again. The next call brings its own number.</p></div></div>`, note: 'A common mistake: students think n keeps the last number. Each call gives n a new number.' },
+  ],
+  together: [{ k: 4, ask: 'Every step is as tall as it is long. Where does n go?', note: 'Puzzle 23.4: n goes in two places: repeat n times (forward), turn left, repeat n times (forward), turn right. Call it with 2, 3 and 1, then one move to the flag.' }, { k: 6, ask: 'The cracked walls are 1, 2, 3 and 1 squares away. What goes in the function?', note: 'Puzzle 23.6: repeat n times (forward), blast, forward. Call it with 1, 2, 3, 1, then forward to the flag.' }],
+  tips: TIPS.inputs, codeTip: 'Find the number that changes. That number is the input.',
+  exit: { q: 'Write a function with an input that moves n squares and then turns right. Then call it to drive sides of 3, 3 and 5. How many blocks?', a: `${code('function (n) [ repeat n [ F ] R ] call 3 call 3 call 5')} · 7 blocks` },
+  notes: { title: 'Students give a function an input: define my function (n), repeat n times inside it, and call my function with a number. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Ask students to say each call as a sentence: "call with 3 means move 3".', code: CODE_NOTE },
+  trace: [
+    { map: ['########', '#S.*..*#', '########'], dir: 1, prog: [DN([RN([F]), C]), CN(2), CN(3)], q: 'How many squares does the rover move? How many crystals does it collect?', answer: '5 squares and 2 crystals.', why: 'call with 2 moves 2 and collects; call with 3 moves 3 more and collects.', expect: { won: true, collected: 2 } },
+    { map: ['########', '#S.*..*#', '########'], dir: 1, prog: [DN([RN([F]), C]), CN(3), CN(2)], q: 'The calls are swapped: call with 3, then call with 2. What happens? Why?', answer: 'The program stops after 3 moves.', why: 'There is no crystal 3 squares away, so the collect block fails.', expectFail: true },
+  ],
+  traceInstr: "Draw the rover's path with a pencil. For each call, write the number in n next to the path.",
+  writeInstr: 'Write the function first: <span class="code">function (n) [ repeat n [ … ] … ]</span>. Then the calls: <span class="code">call 3</span>.',
+  write: [{ k: 1, q: 'Climb stairs where every step is a different length. Use one function with an input.' }, { k: 3, q: 'Drive the growing spiral. Move n squares, then turn right.' }],
+  partC: { title: 'Find the input', pts: 'Make each program shorter with a function that has an input.', instr: 'Find the shape that comes back and the number that changes. Write the function and the calls. Count the blocks: the define block, the blocks inside it and every call.', colA: 'Long program', colB: 'Function (n) + calls', colC: 'Blocks before → after',
+    rows: [
+      { a: code('F F R F F F R F R'), c: '9 → ____', key: `${code('function (n) [ repeat n [ F ] R ] call 2 call 3 call 1')} · 9 → 7` },
+      { a: code('F C F F F C F F C'), c: '9 → ____', key: `${code('function (n) [ repeat n [ F ] C ] call 1 call 3 call 2')} · 9 → 7` },
+      { a: code('F F L F R F L F R F F F L F R'), c: '15 → ____', key: `${code('function (n) [ repeat n [ F ] L F R ] call 2 call 1 call 3')} · 15 → 9` },
+      { a: code('F B F F F B F'), c: '7 → ____', key: `${code('function (n) [ repeat n [ F ] B F ] call 1 call 2')} · 7 → 7: no shorter yet. A function helps more when the shape comes back more times.` },
+    ] },
+  design: DESIGN.inputs,
+  reflect: { q: 'Why is a function with an input better than a function that always moves the same number of squares?', look: 'one function called with different numbers', key: 'the same steps can be used for short and long jobs: the call gives the number, so one function fits every step, side or gap.' },
+  vocab: [VX.input, VX.parameter, V.func, V.call, V.reuse],
+  ell: { eld: [ELD.SI, ELD.MA, ELD.SC],
+    frames: [['I call the function with ____, so the rover moves 3 squares.', '3'], ['The number I give a function is its ____.', 'input'], ['repeat n times uses the number in ____.', 'n']],
+    choices: [
+      { text: 'call my function with 4 runs the function with n = ?', opts: ['1', '4', 'nothing'], a: 1 },
+      { text: 'n is 2. What does repeat n times do?', opts: ['It repeats 2 times', 'It repeats forever', 'Nothing'], a: 0 },
+    ] },
+  plan: {
+    overview: 'The first lesson of Unit 5. Students give a function an <b>input</b>. <i>define my function (n)</i> receives a number n each time it is called, <i>repeat n times</i> inside it uses that number, and <i>call my function with 3</i> runs it with n = 3. One function now fits stairs, gaps and spirals of every size.',
+    objectives: ['Explain that an input is a number given to a function when it is called.', 'Use repeat n times inside define my function (n).', 'Call one function with different numbers to solve a puzzle.', 'Count the blocks in a program with a function that has an input.'],
+    standards: STD.inputs, before: ['Practice the "clap n times" warm-up.'],
+    warmup: '"Clap n times": the action stays the same, only the number changes. That number is the input.',
+    direct: 'Show why the Lesson 17 function does not fit Easy puzzle 23.2 (different gaps). Introduce define my function (n), repeat n times and call my function with a number, and count the blocks (10 → 8). Model the stairs (Easy puzzle 23.1) and the n box.',
+    guided: 'Solve puzzle 23.4 (big steps, n used twice) together, then pairs plan puzzle 23.6 (wall breaker) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part A question 2 shows calls in the wrong order. Part D is for early finishers.',
+    code: 'Students solve puzzles 23.1 to 23.10: stairs of every size, a crystal line, a growing spiral, big steps, crystal groups, a wall breaker, stairs down, crystal stairs, corner crystals and a final mission.',
+    closure: 'Exit ticket: function (n) [ repeat n [ F ] R ] call 3 call 3 call 5, 7 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can explain what the number in a call does.',
+    misconceptions: ['Using repeat 3 times inside the function instead of repeat n times, so every call does the same thing.', 'Thinking n keeps its number after the call ends.', 'Putting the number in the define block instead of in the call.', 'Forgetting which way the rover faces after each call.'],
+    support: 'have students write the number of squares for each part on the map before coding; start with puzzles 23.1 and 23.2.', extension: '3 stars on 23.8 and 23.10; design a map where one function with an input is called at least 5 times.',
+    connections: ['<b>Everyday life:</b> a microwave has one "cook" button, and you give it the number of minutes.', '<b>Careers:</b> programmers write functions like drawCircle(size) so one function draws circles of every size.'],
+    next: 'more practice with inputs: using n twice, inputs for crystals and walls, and calls inside a repeat.',
+  },
+},
+
+// ===== Lesson 24: Input practice =====
+{
+  n: 24, unitName: 'Functions with inputs', notation: 'CB', legend: LEG.inputs2,
+  titleHtml: 'Input <em>practice</em>', tagline: 'Use n twice, count crystals and walls with n, and call inside a repeat.',
+  goals: ['Use <b>n twice</b> in one function', 'Let n count <b>crystals</b> or <b>cracked walls</b>, not only squares', 'Put a <b>call inside a repeat</b> when the same number comes again'],
+  warmup: { time: '3 minutes', title: 'Order up', body: `<div class="row"><div class="grow"><p>The recipe: <b>bread, n slices of cheese, bread</b>.</p><p class="big">Make a sandwich with 1 slice. Now 3 slices. Now 1, 1, 1 for three friends.</p><p class="muted">How can you say "1, 1, 1" faster?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">"Repeat 3 times: make a sandwich with 1." A <b>call</b> can go inside a <b>repeat</b> when the same number comes again.</p></div></div>`, note: 'Draw the sandwich on the board with n slices. The recipe is the function, the number of slices is the input.' },
+  review: { title: 'Lesson 23 in one picture', body: `<div class="row"><div class="grow"><p>${blocksOf([DN([RN([F]), L, F, R]), CN(2), CN(1), CN(3)])}</p><p class="reveal">The shape goes in the function. The number that changes goes in the call.</p></div></div>`, note: 'Ask: what is n during the second call? (1)' },
+  concepts: [
+    { kicker: 'Big idea', title: 'Use <em>n</em> twice', body: `<div class="row">${bd(['#####', '#S*.#', '###.#', '###*#', '###.#', '###G#', '#####'], 1, 46)}<div class="grow"><p>Each side has a crystal right in the middle: move n, collect, move n again, turn.</p><div class="prog reveal">${blocksOf([DN([RN([F]), C, RN([F]), R]), CN(1), CN(2)])}</div></div></div>`, note: 'Easy puzzle 24.5. Both repeats use the same n, so the crystal is always in the middle.' },
+    { kicker: 'Big idea', title: 'A call <em>inside</em> a repeat', body: `<div class="row">${bd(['###########', '#S.*.*..*G#', '###########'], 1, 46)}<div class="grow"><p>The first two crystals are both 2 apart. The last one is 3 away.</p><div class="prog reveal">${blocksOf([DN([RN([F]), C]), Rp(2, [CN(2)]), CN(3), F])}</div></div></div>`, note: 'Easy puzzle 24.6. When the same number comes again and again, a repeat around the call saves blocks.' },
+    { kicker: 'Big idea', title: 'n can count <em>anything</em>', body: `<div class="row">${bd(['########', '#S%.%%G#', '########'], 1, 52)}<div class="grow"><p>Here n is the number of cracked walls in a group. The rover has 3 charges.</p><div class="prog reveal">${blocksOf([DN([RN([Bl, F]), F]), CN(1), CN(2)])}</div><p class="reveal" style="margin-top:14px">n can be squares, crystals, walls or laps.</p></div></div>`, note: 'Easy puzzle 24.2. Repeat n times (blast, forward), then one more move over the sand.' },
+  ],
+  together: [{ k: 4, ask: 'A cracked wall blocks the way up at every step. What goes in the function?', note: 'Puzzle 24.4: repeat n times (forward), turn left, blast, forward, turn right. Call it with 2, 3, 1, 2 and 2. The rover has 4 charges.' }, { k: 9, ask: 'The rover starts with 1 charge. Where does it get the others?', note: 'Puzzle 24.9: it drives over charges inside the repeat. The function is repeat n times (forward), blast, forward. Call it with 2, 3, 2, then forward.' }],
+  tips: TIPS.inputs, codeTip: 'Say what n counts in this puzzle: squares, crystals or walls?',
+  exit: { q: 'Crystals are 2, 2, 2 and then 4 squares apart. Write it with a function, a repeat and a call. How many blocks?', a: `${code('function (n) [ repeat n [ F ] C ] repeat 3 [ call 2 ] call 4')} · 7 blocks` },
+  notes: { title: 'Practice with functions that have inputs: n used twice, n counting crystals and walls, and calls inside repeat loops. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Ask students what n counts in each puzzle before they build.', code: CODE_NOTE },
+  trace: [
+    { map: ['#####', '#S*.#', '###.#', '###*#', '###.#', '###G#', '#####'], dir: 1, prog: [DN([RN([F]), C, RN([F]), R]), CN(1), CN(2)], q: 'How many crystals does the rover collect? Where does it end?', answer: 'It collects 2 crystals and ends on the flag.', why: 'call with 1: move 1, collect, move 1, turn right. call with 2: move 2, collect, move 2 onto the flag.', expect: { won: true, collected: 2 } },
+    { map: ['#########', '#S.*.*.*#', '#########'], dir: 1, prog: [DN([RN([F]), C]), Rp(3, [CN(2)])], q: 'How many times does the function run? How many crystals?', answer: '3 times and 3 crystals.', why: 'The repeat runs the call 3 times, and each call moves 2 and collects.', expect: { won: true, collected: 3 } },
+  ],
+  traceInstr: "Draw the rover's path with a pencil. For each call, write the number in n next to the path.",
+  writeInstr: 'Write the function first, then the calls. A call can go inside a repeat: <span class="code">repeat 3 [ call 2 ]</span>.',
+  write: [{ k: 1, q: 'Every square of the spiral has a crystal. n is how many crystals on each side.' }, { k: 5, q: 'Each side has a crystal in the middle. Use n twice.' }],
+  partC: { title: 'What does the call do?', pts: 'Read the code', instr: 'Read the function and the call. Write what the rover does.', colA: 'The program', colB: 'What does the rover do?',
+    rows: [
+      { a: `${code('function (n) [ repeat n [ F ] C ]')} then ${code('call 3')}`, key: 'It moves forward 3 squares, then collects.' },
+      { a: `${code('function (n) [ repeat n [ B F ] ]')} then ${code('call 2')}`, key: 'It blasts and moves 2 times: it breaks 2 cracked walls in a row (it needs 2 charges).' },
+      { a: `${code('function (n) [ repeat n [ F ] R repeat n [ F ] ]')} then ${code('call 2')}`, key: 'It moves 2, turns right, and moves 2 again.' },
+      { a: `${code('function (n) [ repeat n [ F ] C ]')} then ${code('repeat 3 [ call 1 ]')}`, key: 'It calls the function 3 times with n = 1: move 1 and collect, three times.' },
+    ] },
+  design: DESIGN.inputs,
+  reflect: { q: 'When would you put a call inside a repeat?', look: 'the same number coming more than once in a row', key: 'when the same call with the same number happens again and again, the repeat runs it for me, so the program has fewer blocks.' },
+  vocab: [VX.input, VX.parameter, V.pattern, V.reuse, V.decompose],
+  ell: { eld: [ELD.SI, ELD.MA, ELD.SCA],
+    frames: [['In this puzzle, n is the number of ____.', 'crystals'], ['I use n ____ times inside the function.', 'two'], ['The same number comes again, so I put the call inside a ____.', 'repeat']],
+    choices: [
+      { text: 'function (n) [ repeat n [ F ] C ] and call 3. How many squares does the rover move?', opts: ['1', '3', '6'], a: 1 },
+      { text: 'Which program calls the function 4 times with n = 2?', opts: ['call 4', 'repeat 4 [ call 2 ]', 'repeat 2 [ call 4 ]'], a: 1 },
+    ] },
+  plan: {
+    overview: 'Practice with functions that have inputs. Students use n twice in one function (move n, collect, move n again), let n count crystals and cracked walls as well as squares, and put a call inside a repeat when the same number comes again and again.',
+    objectives: ['Use the input n more than once inside a function.', 'Use n to count squares, crystals or cracked walls.', 'Call a function inside a repeat.', 'Choose the numbers for each call from a map.'],
+    standards: STD.inputs, before: ['Draw a sandwich on the board for the warm-up.'],
+    warmup: '"Order up": a sandwich recipe with n slices of cheese, then "1, 1, 1" as a repeat.',
+    direct: 'Model n used twice (Easy puzzle 24.5), a call inside a repeat (Easy puzzle 24.6) and n counting cracked walls (Easy puzzle 24.2).',
+    guided: 'Solve puzzle 24.4 (blast the stairs) together, then pairs plan puzzle 24.9 (charge up) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part C asks students to read functions and calls and say what the rover does.',
+    code: 'Students solve puzzles 24.1 to 24.10: a crystal spiral, wall groups, crystal landings, stairs with walls, middle crystals, a call inside a repeat, crystal steps down, square steps down, charges on the way and a final mission.',
+    closure: 'Exit ticket: function (n) [ repeat n [ F ] C ] repeat 3 [ call 2 ] call 4, 7 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can say what n counts in a puzzle.',
+    misconceptions: ['Using a plain number inside the function where n belongs.', 'Putting the extra move for a gap inside the repeat n times.', 'Calling with the number of squares when n counts crystals.', 'Forgetting that every blast needs a charge.'],
+    support: 'have students label each part of the map with its number before building; start with puzzles 24.1 and 24.5.', extension: '3 stars on 24.4 and 24.10; rewrite a Lesson 23 puzzle with a repeat around the calls.',
+    connections: ['<b>Everyday life:</b> "add n scoops" on a recipe card works for one bowl or a party.', '<b>Careers:</b> in games, one function like spawnEnemies(n) makes small and big waves.'],
+    next: 'call a function with the steps box, so the number can grow or shrink inside a loop.',
+  },
+},
+
+// ===== Lesson 25: Input challenges =====
+{
+  n: 25, unitName: 'Functions with inputs', notation: 'CB', legend: LEG.inputs3,
+  titleHtml: 'Input <em>challenges</em>', tagline: 'Call your function with steps and let the number grow or shrink.',
+  goals: ['Call a function with the variable: <b>call my function with steps</b>', 'Find the <b>start</b> and the <b>change</b> in a growing or shrinking pattern', 'Build growing spirals and stairs with only a few blocks'],
+  warmup: { time: '3 minutes', title: 'Growing claps', body: `<div class="row"><div class="grow"><p>Clap 1 time. Then 2 times. Then 3. Then 4.</p><p class="big">What number do you start with? How much does it grow each time?</p><p class="muted">Now try: 5, 4, 3, 2, 1.</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">Start at <b>1</b>, change by <b>+1</b>. Then start at <b>5</b>, change by <b>−1</b>. The steps box holds the number, and the function gets it as its input.</p></div></div>`, note: 'Write "set steps to 1" and "change steps by +1" on the board as students clap.' },
+  review: { title: 'The steps box (Lessons 14 to 16)', body: `<div class="row"><div class="grow"><p>${blocksOf([Sv(1), Rp(3, [RV([F]), C, Ch(1)])])}</p><p class="reveal"><b>set</b> puts a number in the box. <b>change</b> adds to it or takes from it. Today the box goes into a <b>call</b>.</p></div></div>`, note: 'Ask: what is in the box after the loop? (4)' },
+  concepts: [
+    { kicker: 'Big idea', title: 'Call with <em>steps</em>', body: `<div class="row">${bd(['#########', '####...G#', '##...####', '#S.######', '#########'], 1, 50)}<div class="grow"><p>Each step is one longer: 1, 2, 3. The function climbs one step of n squares.</p><div class="prog reveal">${blocksOf([DN([RN([F]), L, F, R]), Sv(1), Rp(3, [CN('steps'), Ch(1)])])}</div><p class="reveal" style="margin-top:14px">steps is 1, 2, 3, so n is 1, 2, 3.</p></div></div>`, note: 'Easy puzzle 25.2. In the call menu, pick "steps": the function gets whatever number is in the box.' },
+    { kicker: 'Big idea', title: 'Count <em>down</em>', body: `<div class="row">${bd(['#########', '#S..*.**#', '#########'], 1, 50)}<div class="grow"><p>The crystals get closer: 3, 2, 1 squares apart.</p><div class="prog reveal">${blocksOf([DN([RN([F]), C]), Sv(3), Rp(3, [CN('steps'), Ch(-1)])])}</div></div></div>`, note: 'Easy puzzle 25.8. Start at 3, change by −1.' },
+    { kicker: 'Big idea', title: 'Two calls <em>per lap</em>', body: `<div class="row">${bd(['#######', '#G#####', '#.#####', '#.#S..#', '#.###.#', '#.....#', '#######'], 1, 44)}<div class="grow"><p>The spiral sides are 2, 2, 4, 4. Each size comes twice.</p><div class="prog reveal">${blocksOf([DN([RN([F]), R]), Sv(2), Rp(2, [CN('steps'), CN('steps'), Ch(2)])])}</div></div></div>`, note: 'Easy puzzle 25.1. Two calls with the same number, then change steps by +2.' },
+  ],
+  together: [{ k: 1, ask: 'The spiral sides are 2, 2, 4, 4, 6, 6. What is the start, and what is the change?', note: 'Puzzle 25.1: set steps to 2. Repeat 3 times: call with steps, call with steps, change steps by +2. The function is repeat n times (forward), turn right.' }, { k: 10, ask: 'Growing stairs with a crystal and a cracked wall on each step. What goes in the function, and what goes in the loop?', note: 'Puzzle 25.10: function: repeat n times (forward), collect, turn left, blast, forward, turn right. Main: set steps to 1, repeat 4 times (call with steps, change steps by +1).' }],
+  tips: TIPS.inputs3, codeTip: 'Find the start and the change, then call with steps.',
+  exit: { q: 'Stairs with steps 1, 2, 3, 4 and 5 long. The function climbs one step of n squares. Write the main program. How many blocks is the main program?', a: `${code('set 1 repeat 5 [ call steps change +1 ]')} · 4 blocks` },
+  notes: { title: 'Students call a function with the variable steps and change it in a loop, to grow or shrink spirals, stairs and gaps. Plan: warm-up 5 min, slides 15 min, classwork 12 min, coding 15 min, exit ticket 3 min.', tips: 'Ask students to say the numbers for every call before they build: "1, 2, 3, 4".', code: CODE_NOTE },
+  trace: [
+    { map: ['#########', '#S*.*..*#', '#########'], dir: 1, prog: [DN([RN([F]), C]), Sv(1), Rp(3, [CN('steps'), Ch(1)])], q: 'What number is in n at each call? How many crystals does the rover collect?', answer: '1, then 2, then 3. It collects 3 crystals.', why: 'steps starts at 1 and grows by 1 after every call, and each call gives the function the number in steps.', expect: { won: true, collected: 3 } },
+    { map: ['#########', '#S*.*..*#', '#########'], dir: 1, prog: [DN([RN([F]), C]), Sv(1), Rp(3, [CN('steps')])], q: 'This program forgot "change steps". What happens? Why?', answer: 'It collects the first crystal, then stops.', why: 'steps stays 1, so every call moves only 1 square, and there is no crystal on the next square.', expectFail: true },
+  ],
+  traceInstr: "Draw the rover's path with a pencil. Write the number in the steps box before every call.",
+  writeInstr: 'Write the function, then the main program with <span class="code">set</span>, <span class="code">call steps</span> and <span class="code">change</span>.',
+  write: [{ k: 2, q: 'Each step is one longer than the last. Call the function with steps.' }, { k: 8, q: 'The crystals get closer and closer. Count down with steps.' }],
+  partC: { title: 'Start and change', pts: 'Find the pattern', instr: 'For each pattern, write the start (set), the change, and how many times to repeat.', colA: 'The pattern', colB: 'set · change · repeat',
+    rows: [
+      { a: 'Sides of 1, 2, 3, 4', key: 'set steps to <b>1</b> · change by <b>+1</b> · repeat <b>4</b> times' },
+      { a: 'Gaps of 5, 4, 3, 2, 1', key: 'set steps to <b>5</b> · change by <b>−1</b> · repeat <b>5</b> times' },
+      { a: 'Sides of 2, 2, 4, 4, 6, 6', key: 'set steps to <b>2</b> · two calls, then change by <b>+2</b> · repeat <b>3</b> times' },
+      { a: 'Steps of 3, 5, 7', key: 'set steps to <b>3</b> · change by <b>+2</b> · repeat <b>3</b> times' },
+    ] },
+  design: DESIGN.inputs3,
+  reflect: { q: 'Why call the function with steps instead of typing a number in every call?', look: 'a loop that changes steps between calls', key: 'with steps the calls can go inside a loop, and change makes every call a little bigger or smaller, so a long pattern needs only a few blocks.' },
+  vocab: [VX.input, V.variable, V.increase, V.decrease, VX.parameter],
+  ell: { eld: [ELD.MA, ELD.SC, ELD.SI],
+    frames: [['The pattern starts at ____, so I set steps to it.', '1'], ['Each step is one longer, so I change steps by ____.', '+1'], ['I call the function with ____, so it gets the number in the box.', 'steps']],
+    choices: [
+      { text: 'steps is 3. What does "call my function with steps" give the function?', opts: ['n = 3', 'n = steps + 1', 'nothing'], a: 0 },
+      { text: 'Gaps of 4, 3, 2, 1. Which change?', opts: ['change steps by +1', 'change steps by −1', 'change steps by +4'], a: 1 },
+    ] },
+  plan: {
+    overview: 'The last lesson of Unit 5. Students join two big ideas: variables (Lessons 14 to 16) and functions with inputs. <i>call my function with steps</i> gives the function the number in the steps box, and <i>change steps by</i> between calls grows or shrinks the pattern. Growing spirals, stairs and gaps take only a few blocks.',
+    objectives: ['Call a function with the variable steps.', 'Find the start and the change in a growing or shrinking pattern.', 'Use two calls per lap when each size comes twice.', 'Explain how the number in steps becomes n inside the function.'],
+    standards: STD.inputs, before: ['Write "set steps to 1" and "change steps by +1" on the board for the warm-up.'],
+    warmup: '"Growing claps": 1, 2, 3, 4 claps (start 1, change +1), then 5, 4, 3, 2, 1 (start 5, change −1).',
+    direct: 'Model call with steps on growing stairs (Easy puzzle 25.2), counting down (Easy puzzle 25.8) and two calls per lap (Easy puzzle 25.1).',
+    guided: 'Solve puzzle 25.1 (growing spiral) together, then pairs plan puzzle 25.10 (final mission) before the reveal. Review the tips.',
+    classwork: 'Students complete Parts A to C and E in pairs. Part C asks for the start, the change and the number of laps for four patterns.',
+    code: 'Students solve puzzles 25.1 to 25.10: a growing spiral, growing stairs, crystals farther apart, shrinking stairs, walls farther apart, spiral corners, big growing steps, crystals closer together, a wall spiral and a final mission.',
+    closure: 'Exit ticket: set 1 repeat 5 [ call steps change +1 ], 4 blocks.',
+    success: 'the student solves at least 7 of 10 puzzles and can find the start and the change of a pattern.',
+    misconceptions: ['Choosing a number in the call menu instead of steps.', 'Changing steps before the first call, so the first call is already too big.', 'Forgetting change steps, so every call is the same size.', 'Mixing up the steps box and the n box.'],
+    support: 'write the numbers for every call on the map first, then find the start and the change; start with puzzles 25.2 and 25.3.', extension: '3 stars on 25.9 and 25.10; design a pattern with a change of +2 or −2.',
+    connections: ['<b>Everyday life:</b> training plans grow a little each week: run 1 lap, then 2, then 3.', '<b>Careers:</b> artists who code draw spirals and patterns by calling one drawing function with a growing size.'],
+    next: 'lists: keep many numbers in one list and let "for each item in list" call the function with each one.',
   },
 },
 ];
