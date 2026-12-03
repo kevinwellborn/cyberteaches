@@ -2552,10 +2552,12 @@ const levelsOf = (level, unit) => ORDER.filter(l=>l.level===level && (unit==null
 const RANKS = [[0,'Private'],[15,'Corporal'],[30,'Specialist Corporal'],[50,'Specialist Sergeant'],[70,'Sergeant'],
   [95,'Staff Sergeant'],[120,'Sergeant First Class'],[150,'Master Sergeant'],[180,'Sergeant Major'],[210,'Third Lieutenant'],
   [240,'Second Lieutenant'],[270,'First Lieutenant'],[300,'Captain'],[330,'Major'],[360,'Lieutenant Colonel'],[390,'Colonel'],
-  [420,'Brigadier General'],[450,'Major General'],[490,'Lieutenant General'],[Infinity,'General'],[Infinity,'Field Marshal']];
+  [430,'Brigadier General'],[460,'Major General'],[490,'Lieutenant General'],[Infinity,'General'],[Infinity,'Field Marshal']];
 const GENERAL = 19, FIELD_MARSHAL = 20;
 // Field Marshal (Kevin 2026-12-03): a General who has also won at least 100 battles, Duels and Flag Races together.
 const MARSHAL_WINS = 100;
+// General (Kevin 2026-12-03, harder): every lesson finished at one level AND at least GENERAL_STARS stars (most puzzles at 3 stars).
+const GENERAL_STARS = 520;
 // Army-style insignia for each rank, as an inline SVG (height follows font-size via the .insig class):
 // enlisted = gold chevrons (on top) and rockers (below), Specialists add rockers to 2 chevrons, Sergeant Major adds a star;
 // officers = bronze/gold/silver bars, gold/silver oak leaf, silver eagle, then 1 to 4 silver stars for the generals.
@@ -2585,6 +2587,7 @@ const courseDone = progress => LEVELS_AVAILABLE.some(v=>levelsOf(v).every(l=>(pr
 // done: every lesson finished (General). Without it the top is Lieutenant General, and next points at General.
 // wins: Duel + Flag Race wins; a General with MARSHAL_WINS of them is Field Marshal.
 function rankFor(stars, done, wins=0){
+  done = done && stars>=GENERAL_STARS;
   if(done && wins>=MARSHAL_WINS) return {i:FIELD_MARSHAL, title:RANKS[FIELD_MARSHAL][1], min:RANKS[GENERAL-1][0], next:null};
   if(done) return {i:GENERAL, title:RANKS[GENERAL][1], min:RANKS[GENERAL-1][0], next:RANKS[FIELD_MARSHAL]};
   let i=0; while(i+1<GENERAL && stars>=RANKS[i+1][0]) i++;

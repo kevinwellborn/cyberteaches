@@ -381,7 +381,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=25"></script>
+<script src="course.js?v=26"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
 <script src="sound.js?v=1"></script>
@@ -675,7 +675,7 @@ function rankBar(){
   let toNext, pct;
   if(!r.next){ toNext='Field Marshal: every lesson finished and '+wins+' battles won. The highest rank!'; pct=100 }
   else if(r.i===GENERAL){ toNext=`Win ${plural(MARSHAL_WINS-wins,'more Duel or Flag Race')} to become Field Marshal (${wins} of ${MARSHAL_WINS} won)`; pct=wins/MARSHAL_WINS*100 }
-  else if(r.next[1]==='General' && r.i===GENERAL-1){ toNext=`Finish every lesson to become General (${plural(left,'puzzle')} left)`; pct=(lv.length-left)/lv.length*100 }
+  else if(r.next[1]==='General' && r.i===GENERAL-1){ const need=Math.max(0,GENERAL_STARS-stars); toNext='To become General: '+[left?`finish every lesson (${plural(left,'puzzle')} left)`:'',need?`earn ${plural(need,'more star')} (${GENERAL_STARS} needed)`:''].filter(Boolean).join(' and '); pct=Math.min((lv.length-left)/lv.length, stars/GENERAL_STARS)*100 }
   else { toNext=`Earn ${plural(r.next[0]-stars,'more star')} to become ${r.next[1]}`; pct=(stars-r.min)/(r.next[0]-r.min)*100 }
   bar.innerHTML=`${badgeSvg(r)}<div class="rk"><span class="label">Your rank · ${plural(stars,'star')}${wins?' · '+plural(wins,'battle')+' won':''}</span><h2>${insigniaSvg(r.i,26)} ${r.title}</h2>
     <div class="meter-bar" title="${toNext}"><i style="width:${pct}%"></i></div><span class="label" style="text-transform:none;letter-spacing:0">${toNext}</span></div>`;
@@ -695,7 +695,7 @@ function openBoard(){
   const draw=()=>{
     const box=$('#lbBox'); if(!box){ if(boardStop){ boardStop(); boardStop=null } return }
     document.querySelectorAll('.lbtabs .lvlbtn').forEach(b=>{ const on=b.dataset.tab===boardTab; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)) });
-    $('#lbNote').textContent = boardTab==='today' ? 'Stars earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn stars to climb the board and get promoted. General means every lesson is finished; Field Marshal also needs 100 Duel or Flag Race wins. 3 stars on every puzzle is the top score.';
+    $('#lbNote').textContent = boardTab==='today' ? 'Stars earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn stars to climb the board and get promoted. General needs every lesson finished and 520 stars; Field Marshal also needs 100 Duel or Flag Race wins. 3 stars on every puzzle is the top score.';
     if(err||!rows){ box.innerHTML=err?'<p>The leaderboard is not available right now. Try again in a moment.</p>':'<p>Loading…</p>'; return }
     const today=Cloud.today(), stars=totalStars(progress), old=rows.find(r=>r.uid===me)||{};
     // Show this student's live stars even before their latest save reaches the board.
