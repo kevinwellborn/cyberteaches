@@ -75,6 +75,29 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .pyrank .pts{font-family:var(--f-display);font-weight:800;font-size:26px;color:#B7791F}
 .lbtabs{display:flex;gap:8px;margin:4px 0 10px}.lbtabs button{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;color:inherit}.lbtabs button.on{border-color:var(--good);background:rgba(46,147,99,.12)}
 .lbwrap{max-height:52vh;overflow:auto;text-align:left}
+/* ---------- Python Duel ---------- */
+.duel-lobby{max-width:640px;margin:24px auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.duel-lobby h1{font-size:clamp(26px,4vw,38px);margin:6px 0 12px}
+.duel-lobby .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.duel-tro{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border-radius:14px;padding:12px 16px}
+.duel-tro span{display:flex;flex-direction:column;font-weight:700}
+.duel-tro small{font-weight:400;color:var(--muted)}
+.duel-big{font-family:var(--f-display);font-size:34px!important;font-weight:800;flex-direction:row!important}
+.duel-list{padding-left:20px;line-height:1.5}
+.duel-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.duel-err{color:var(--bad);font-weight:700;min-height:1em}
+.duel-spin{width:46px;height:46px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--accent);animation:dspin 1s linear infinite;margin:10px 0}
+@keyframes dspin{to{transform:rotate(360deg)}}
+.duel-sol{font-family:var(--f-mono);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;font-size:14px;overflow:auto}
+.duelbar{background:var(--panel);border:2px solid var(--accent);border-radius:16px;padding:12px 16px;margin:12px 0 0}
+.duel-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.duel-head .who2{flex:1;min-width:200px}
+.duel-opp,.duel-best{margin:4px 0 0}
+.duel-clock{font-family:var(--f-mono);font-size:clamp(28px,5vw,44px);font-weight:600;border:3px solid var(--accent);border-radius:14px;padding:2px 14px;font-variant-numeric:tabular-nums}
+.duel-clock.low{border-color:var(--bad);color:var(--bad)}
+.duel-donetext{margin:8px 0 0;font-weight:700}
+#play.frozen .code-area,#play.frozen #runBtn,#play.frozen #startOverBtn,#play.frozen .cmds{opacity:.5;pointer-events:none}
+#duelModal .modal{text-align:left}
 .lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
 .lb th,.lb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.lb th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .lb td.n,.lb th.n{text-align:right}.lb tr.me td{background:rgba(46,147,99,.14);font-weight:700}.lb small{display:block;color:var(--muted);font-weight:400}
@@ -261,7 +284,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
       <div class="sample"><span class="h">hero</span>.run(<span class="n">2</span>)
 <span class="h">hero</span>.jump()
 <span class="h">hero</span>.take()   <span class="c"># grab the gem!</span></div>
-      <button class="btn primary" id="startBtn">▶ Start playing</button>
+      <button class="btn primary" id="startBtn">▶ Start playing</button> <a class="btn" href="#duel" id="duelBtn">⚔ Duel a classmate</a>
     </div>
     <canvas id="heroArt" width="480" height="300" aria-label="The explorer in the jungle temple"></canvas>
   </section>
@@ -300,7 +323,17 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
   </div>
 </main>
 
+<main id="duel" class="wrap" hidden><div class="duel-lobby" id="duelBox"></div></main>
+
 <main id="play" class="wrap" hidden>
+  <div class="duelbar" id="duelBar" hidden>
+    <div class="duel-head">
+      <div class="who2"><b>⚔ Python Duel</b> · fewest lines wins<p class="duel-opp" id="dOpp"></p><p class="duel-best" id="dBest"></p></div>
+      <div class="duel-clock" id="dClock">2:00</div>
+      <button class="btn primary" id="dDone">I'm done</button>
+    </div>
+    <p class="duel-donetext" id="dDoneText" hidden></p>
+  </div>
   <div class="play">
     <section>
       <div class="panel">
@@ -349,6 +382,12 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
   <div class="row"><button class="btn" id="winAgain">Try for more stars</button><button class="btn primary" id="winNext">Next level →</button><button class="btn primary" id="winHome" hidden>Back to lessons</button></div>
 </div></div>
 
+<div class="modal-back" id="duelModal"><div class="modal">
+  <h2 id="dmTitle"></h2>
+  <div id="dmBody"></div>
+  <div class="row"><button class="btn primary" id="dmClose">Close</button></div>
+</div></div>
+
 <p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
 
 <script src="pyrun.js?v=4"></script>
@@ -357,6 +396,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <script src="sound.js?v=3"></script>
 <script src="../firebase-config.js"></script>
 <script src="../cloud.js?v=24"></script>
+<script src="pyduel.js?v=1"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s);
@@ -618,11 +658,11 @@ function refresh(){
   let g = ''; for(let i = 1; i <= n; i++) g += `<div class="${i === errLine ? 'err' : i === runLine ? 'run' : ''}">${i}</div>`;
   gutter.innerHTML = g;
   const lines = PyRun.countLines(src);
-  $('#lineCount').textContent = lines + ' line' + (lines === 1 ? '' : 's') + (cur.story ? ' · story level (no stars)' : ' · ★★★ at ' + cur.par + ' or fewer');
+  $('#lineCount').textContent = lines + ' line' + (lines === 1 ? '' : 's') + (cur.duel ? ' · our solution: ' + cur.par : cur.story ? ' · story level (no stars)' : ' · ★★★ at ' + cur.par + ' or fewer');
 }
 function markRun(line){ runLine = line || 0; refresh() }
 ta.addEventListener('input', () => {
-  errLine = 0; data.code[cur.id] = ta.value; saveLocal(); refresh();
+  errLine = 0; if(!cur.duel){ data.code[cur.id] = ta.value; saveLocal() } refresh();
   if(!running){ hideMsg(); }
 });
 ta.addEventListener('scroll', () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft });
@@ -664,16 +704,17 @@ function showOut(text){ const o = $('#out'); o.classList.add('show'); o.textCont
 
 function drawDots(){
   const box = $('#dots'); box.innerHTML = '';
+  if(cur.duel) return;
   (cur.story ? [cur] : LEVELS.filter(l => l.lesson === cur.lesson)).forEach(l => {
     const d = h('button', 'dot' + (data.stars[l.id] ? ' done' : '') + (l.id === cur.id ? ' cur' : ''), l.num);
     d.title = l.name; d.onclick = () => goGated(l); box.append(d);
   });
 }
-function openLevel(id){
-  cur = LEVELS.find(l => l.id === id) || (window.PQ_STORY || {})[id] || LEVELS[0];
+function openLevel(id, lv){
+  cur = lv || LEVELS.find(l => l.id === id) || (window.PQ_STORY || {})[id] || LEVELS[0];
   PQSound.music(cur.theme || 'jungle');
   running = false; errLine = runLine = 0;
-  $('#lvlTag').textContent = cur.story ? '📜 Story' : PQ_NAME(cur.lesson) + ' · Level ' + cur.num + (cur.review ? ' · Review' : '');
+  $('#lvlTag').textContent = cur.duel ? '⚔ Duel' : cur.story ? '📜 Story' : PQ_NAME(cur.lesson) + ' · Level ' + cur.num + (cur.review ? ' · Review' : '');
   $('#lvlName').textContent = cur.name;
   $('#goalText').textContent = cur.goal + (cur.variants ? '  🔀 This temple changes every time you press Run (' + (cur.variants.length + 1) + ' versions). Your code must work on all of them.' : '');
   $('#tipText').textContent = cur.tip; $('#tipBox').open = false;
@@ -683,13 +724,13 @@ function openLevel(id){
     intro.hidden = false;
     intro.innerHTML = '<b>New to Python?</b> ' + esc(ls.intro) + ' Example: <code>hero.run(3)</code> makes the explorer run 3 squares. Type your code on the right and press <b>Run</b>.' + (PQ_LEARN[ls.n] ? ' <a href="#learn-' + ls.n + '">📖 Review the lesson</a>' : '');
   } else intro.hidden = true;
-  ta.value = data.code[cur.id] != null ? data.code[cur.id] : cur.start;
+  ta.value = cur.duel ? '' : data.code[cur.id] != null ? data.code[cur.id] : cur.start;
   player.setLevel(cur); player.speed = speed; player.gear = wear(); player.points = myPoints(); player.gain = null;
   hideMsg(); $('#out').className = 'out'; $('#out').textContent = '';
   const cmds = $('#cmds'); cmds.innerHTML = '<div class="crumb">Commands (click to add a line)</div>';
   const lsNow = PQ_LESSONS.find(x => x.n === cur.lesson) || {}, effL = lsNow.practiceOf || cur.lesson, effK = lsNow.practiceOf ? 99 : cur.k;
   const ord = n => window.PQ_ORDER ? PQ_ORDER(n) : n;
-  PQ_COMMANDS.filter(c => cur.story ? /^(hero\.run|sword\.attack)/.test(c.code) : ord(c.lesson || 1) < ord(effL) || ((c.lesson || 1) === effL && c.from <= effK)).forEach(c => {
+  PQ_COMMANDS.filter(c => cur.duel ? /^(hero\.(run|jump|climb|take|attack)\(|for )/.test(c.code) : cur.story ? /^(hero\.run|sword\.attack)/.test(c.code) : ord(c.lesson || 1) < ord(effL) || ((c.lesson || 1) === effL && c.from <= effK)).forEach(c => {
     const b = h('button', 'cmd' + (c.from === cur.k && (c.lesson || 1) === cur.lesson ? ' new' : ''), `<code>${esc(c.code)}</code><span>${esc(c.say)}</span>`);
     b.onclick = () => insertCommand(c.insert || c.code); cmds.append(b);
   });
@@ -708,7 +749,7 @@ $('#runBtn').onclick = () => running ? $('#resetBtn').onclick() : runCode();
 
 function runCode(){
   PQSound.music(cur.theme || 'jungle');
-  if(running) return;
+  if(running || (cur.duel && $('#play').classList.contains('frozen'))) return;
   hideMsg(); errLine = runLine = 0; $('#out').className = 'out'; $('#out').textContent = '';
   const src = ta.value, all = PQ.simulateAll(cur, src), r = all.run;
   if(r.result.result === 'error' && !r.result.partial){
@@ -723,6 +764,7 @@ function finish(r){
   const res = r.result;
   $('#winAgain').textContent = 'Try for more stars'; $('#winAgain').hidden = false;
   if(res.result === 'story'){ storyModal(res); return }
+  if(cur.duel && res.result === 'win'){ SFX.win(); const m = PQDuel.solved(r.lines); showMsg('win', '<b>⚔ ' + esc(m || 'Solved!') + '</b>'); return }
   if(res.result === 'win'){
     const stars = PQ.starsFor(cur, r.lines), before = data.stars[cur.id] || 0;
     const ptsBefore = myPoints();
@@ -929,6 +971,9 @@ function route(){
   const m = location.hash.match(/^#level-(\d+-r?\d+|gate)$/);
   $('#winModal').classList.remove('show');
   const ln = location.hash.match(/^#learn-(\d+)$/), vn = location.hash.match(/^#video-(\d+)$/);
+  if(location.hash === '#duel'){ routeDuel(); return }
+  if(PQDuel.active()) PQDuel.leave();
+  $('#duel').hidden = true; $('#duelModal').classList.remove('show'); duelBar(null);
   demoPlayers.forEach(p => p.destroy()); demoPlayers.length = 0;
   $('#learn').hidden = true; stopVideo(); $('#video').hidden = true;
   if(!m) PQSound.music(null);
@@ -940,6 +985,38 @@ function route(){
   else if(ln && PQ_LEARN[ln[1]]){ player.stop(); $('#home').hidden = true; $('#play').hidden = true; $('#learn').hidden = false; cur = null; openLearn(Number(ln[1])) }
   else { player.stop(); $('#play').hidden = true; $('#home').hidden = false; cur = null; render(); startArt() }
 }
+// ---------- Python Duel (pyduel.js): the lobby is #duel; a running duel uses the play screen with the duel bar on top ----------
+function routeDuel(){
+  if(PQDuel.active() && cur && cur.duel) return;
+  player.stop(); demoPlayers.forEach(p => p.destroy()); demoPlayers.length = 0;
+  ['#home', '#play', '#learn', '#video'].forEach(x => { $(x).hidden = true }); stopVideo(); PQSound.music(null);
+  cur = null; duelBar(null); $('#duel').hidden = false; window.scrollTo(0, 0); PQDuel.show();
+}
+function duelBar(o){
+  const bar = $('#duelBar');
+  if(!o){ bar.hidden = true; $('#play').classList.remove('frozen'); $('#dDoneText').hidden = true; $('#dClock').classList.remove('low'); return }
+  bar.hidden = false;
+  if(o.clock != null) $('#dClock').textContent = o.clock;
+  if(o.low != null) $('#dClock').classList.toggle('low', !!o.low);
+  if(o.opp != null) $('#dOpp').innerHTML = o.opp;
+  if(o.best != null) $('#dBest').innerHTML = o.best;
+  if(o.done) $('#dDone').onclick = o.done;
+  if(o.frozen != null){ $('#play').classList.toggle('frozen', !!o.frozen); $('#dDone').hidden = !!o.frozen; if(o.frozen && running) $('#resetBtn').onclick() }
+  if(o.doneText != null){ $('#dDoneText').hidden = false; $('#dDoneText').textContent = o.doneText }
+}
+let duelClose = null;
+function duelModal(title, html, sound, onClose){
+  $('#dmTitle').innerHTML = title; $('#dmBody').innerHTML = html; duelClose = onClose || null;
+  if(sound) PQSound.play(sound === 'win' ? 'win' : 'lose');
+  $('#duelModal').classList.add('show');
+}
+$('#dmClose').onclick = () => {
+  $('#duelModal').classList.remove('show'); const f = duelClose; duelClose = null; if(f) f();
+  if(location.hash === '#duel' && !PQDuel.active() && (!cur || cur.duel)) routeDuel();
+};
+PQDuel.init({esc, h, duelBar, modal: duelModal, say: showMsg,
+  openDuel(level){ ['#home', '#duel', '#learn', '#video'].forEach(x => { $(x).hidden = true }); $('#play').hidden = false; $('#dDoneText').hidden = true; openLevel(level.id, level); window.scrollTo(0, 0) }});
+
 // Sign-in and lesson locks are wired up last, so everything they draw already exists.
 // ---------- lesson locks: the teacher can lock Python lessons for the class (classes/{code}.pyLocked) ----------
 // Read with a plain HTTPS request (gets through school web filters), then again every 60 s while the page is open.
@@ -957,6 +1034,7 @@ function watchLocks(){
   check(); lockTimer = setInterval(() => { if(!document.hidden) check() }, 60000);
 }
 
+let lastDuelKey = '';
 if(Cloud) Cloud.onChange(c => {
   const u = c.user, who = $('#who');
   if(u && c.profile && lastUid !== u.uid){
@@ -974,6 +1052,8 @@ if(Cloud) Cloud.onChange(c => {
     if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet) Cloud.restGet('teachers/' + u.uid).then(t => { if(t && t.status === 'approved' && lastUid === u.uid){ staff = true; if(!cur) render() } }, () => {});
   }
   if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}, watched: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); staff = false; render() }
+  const dKey = (u ? u.uid : '-') + (c.ready ? 1 : 0) + ((c.profile && c.profile.classCode) || '');
+  if(location.hash === '#duel' && !PQDuel.active() && dKey !== lastDuelKey){ lastDuelKey = dKey; PQDuel.show() }
   who.innerHTML = '';
   if(u) who.append(h('span', '', '👤 ' + esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))));
   else if(c.ready){ const a = h('a', 'btn small', 'Sign in to save'); a.href = '../?next=python'; a.title = 'Sign in with Google or your student login, join your class, and come back here'; who.append(a) }

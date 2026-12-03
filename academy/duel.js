@@ -138,7 +138,7 @@ async function findOpponent(code){
 async function tryJoin(code, skipId){
   const me=Cloud.user.uid, snap=await duelCol(code).where('state','==','waiting').get();
   const now=Date.now();
-  const open=snap.docs.filter(d=>d.id!==skipId && d.data().players[0]!==me);
+  const open=snap.docs.filter(d=>(d.data().seed||0)>=0 && d.id!==skipId && d.data().players[0]!==me);   // negative seed = a Python Quest duel
   for(const d of open) if(now-tsMs(d.data().createdAt) > DUEL_STALE) d.ref.delete().catch(()=>{});   // left behind by someone who closed the page
   const fresh=open.filter(d=>now-tsMs(d.data().createdAt) <= DUEL_STALE).sort((a,b)=>a.id<b.id?-1:1);
   for(const d of fresh){
@@ -184,7 +184,7 @@ async function createWaiting(code){
   w.merge=setInterval(async()=>{
     if(duelWait!==w) return;
     const snap=await duelCol(code).where('state','==','waiting').get().catch(()=>null); if(!snap||duelWait!==w) return;
-    const other=snap.docs.find(d=>d.id<ref.id && d.data().players[0]!==me && Date.now()-tsMs(d.data().createdAt)<=DUEL_STALE);
+    const other=snap.docs.find(d=>(d.data().seed||0)>=0 && d.id<ref.id && d.data().players[0]!==me && Date.now()-tsMs(d.data().createdAt)<=DUEL_STALE);
     if(!other) return;
     try{ await ref.delete() }catch(e){ return }   // someone may have just joined mine
     stopWait(); duelPending.clear();
