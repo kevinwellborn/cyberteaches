@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python Quest Certificate · CyberTeaches</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Great+Vibes&display=swap">
+<style>
+:root{--ink:#1C292C;--muted:#5C6B6B;--line:#D5DCD4;--bg:#EEF1EC;--panel:#fff;--c:#2E9363;--gold:#C99A2E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:16px}
+.bar .sp{flex:1}
+.btn{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.primary{background:var(--c);border-color:var(--c);color:#fff}
+.bar label{font-weight:700;display:flex;gap:8px;align-items:center}
+.bar input{font:inherit;padding:7px 10px;border:2px solid var(--line);border-radius:10px;min-width:220px}
+.msg{max-width:720px;margin:30px auto;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px}
+.msg h1{font-family:'Bricolage Grotesque',sans-serif;margin:0 0 8px}
+.prog{height:12px;background:var(--line);border-radius:6px;overflow:hidden;margin:12px 0}.prog i{display:block;height:100%;background:var(--c)}
+.wrap{padding:0 16px 40px;overflow-x:auto}
+/* The certificate is a fixed 11 x 8.5 inch landscape page, scaled down on small screens. */
+.cert{width:1056px;height:816px;margin:0 auto;background:#FFFDF6;position:relative;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+.frame{position:absolute;inset:22px;border:10px solid var(--c);border-radius:6px}
+.frame::after{content:"";position:absolute;inset:8px;border:2px solid var(--gold);border-radius:2px}
+.in{position:relative;height:100%;padding:44px 56px 36px;display:grid;grid-template-columns:1fr 250px;grid-template-rows:auto 1fr auto;gap:0 28px}
+.head{grid-column:1/-1;text-align:center}
+.kicker{font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--c);font-size:14px}
+.title{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:46px;margin:4px 0 2px;letter-spacing:-.01em}
+.certifies{color:var(--muted);font-size:17px;margin:10px 0 0}
+.name{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:44px;margin:2px auto 0;padding:0 30px 4px;border-bottom:2px solid var(--gold);display:inline-block;min-width:420px}
+.did{font-size:18px;margin:12px 0 0}
+.did b{color:var(--c)}
+.body{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px;align-content:start}
+.body h3{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);margin:0 0 6px}
+.body ul{margin:0;padding:0;list-style:none;font-size:17px;line-height:1.45}
+.body li{padding-left:24px;position:relative;margin-bottom:8px}
+.body li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:700}
+.item{grid-row:2/4;grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:18px;text-align:center}
+.item .disc{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0,#FFF6DA 55%,#F3E3B5 100%);border:4px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 0 0 8px #fff}
+.item svg{width:160px;height:160px}
+.item .iname{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;margin-top:10px}
+.item .isub{color:var(--muted);font-size:13px}
+.foot{grid-column:1;display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
+.date{text-align:center;min-width:200px}
+.date b{display:block;font-size:18px;border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin-bottom:4px}
+.date span,.sign span{color:var(--muted);font-size:13px}
+.sign{text-align:center;min-width:240px}
+.sign .sig{font-family:'Great Vibes',cursive;font-size:58px;line-height:1.1;color:#1D2F6F;display:block;margin-bottom:-4px}
+.sign img{height:46px;display:block;margin:4px auto 2px}
+.sign .brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px}
+.sample{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:150px;color:rgba(200,64,47,.12);transform:rotate(-18deg)}
+@media print{
+  @page{size:11in 8.5in;margin:0}
+  body{background:#fff}
+  .bar,.msg,.noprint{display:none!important}
+  .wrap{padding:0;overflow:visible}
+  .cert{box-shadow:none;margin:0;width:11in;height:8.5in;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head><body>
+<div class="bar noprint" id="bar" hidden>
+  <a class="btn" href="./">← Python Quest</a>
+  <label>Name on the certificate <input id="nameIn" maxlength="40" autocomplete="name"></label>
+  <span class="sp"></span>
+  <button class="btn primary" id="printBtn">🖨 Print or save as PDF</button>
+</div>
+<div class="msg" id="msg" hidden></div>
+<div class="wrap" id="wrap" hidden><div class="cert" id="cert"></div></div>
+
+<script src="levels.js?v=25"></script>
+<script src="../firebase-config.js"></script>
+<script src="../cloud.js?v=24"></script>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const qs = new URLSearchParams(location.search), U = Number(qs.get('unit')) || 1, preview = qs.get('preview') === '1';
+const unit = PQ_UNITS.find(x => x.u === U) || PQ_UNITS[0];
+document.documentElement.style.setProperty('--c', unit.color);
+
+// The unit's special item, drawn here so it prints sharp at any size.
+const ITEMS = {
+  hammer: `<svg viewBox="0 0 200 200"><g transform="rotate(-35 100 100)"><rect x="90" y="70" width="20" height="120" rx="8" fill="#8B5A2B"/><rect x="94" y="74" width="5" height="112" rx="2" fill="#A97142"/><rect x="88" y="150" width="24" height="10" rx="3" fill="#5E3B1A"/><rect x="88" y="166" width="24" height="10" rx="3" fill="#5E3B1A"/><rect x="40" y="32" width="120" height="48" rx="8" fill="#6B7780"/><rect x="40" y="32" width="120" height="14" rx="7" fill="#9AA6AE"/><rect x="40" y="32" width="22" height="48" rx="6" fill="#56616A"/><rect x="138" y="32" width="22" height="48" rx="6" fill="#56616A"/></g></svg>`,
+  iron: `<svg viewBox="0 0 200 200"><polygon points="40,130 55,70 100,45 150,60 170,115 140,160 75,165" fill="#6E6A66"/><polygon points="55,70 100,45 150,60 120,85 75,90" fill="#8E8984"/><polygon points="120,85 150,60 170,115 135,120" fill="#5B5753"/><polygon points="40,130 55,70 75,90 70,140" fill="#57534F"/><g fill="#C4622D"><circle cx="95" cy="110" r="9"/><circle cx="125" cy="135" r="7"/><circle cx="80" cy="140" r="6"/><circle cx="140" cy="100" r="5"/></g><g fill="#E8894E"><circle cx="92" cy="107" r="3"/><circle cx="123" cy="132" r="2.5"/></g><g fill="#D9D4CF"><circle cx="105" cy="62" r="3"/><circle cx="70" cy="100" r="2"/></g></svg>`,
+  fire: `<svg viewBox="0 0 200 200"><circle cx="100" cy="105" r="70" fill="#FFB347" opacity=".25"/><polygon points="100,20 140,75 125,175 75,175 60,75" fill="#E8432E"/><polygon points="100,20 140,75 100,90" fill="#FF7A45"/><polygon points="100,20 60,75 100,90" fill="#F25C3B"/><polygon points="60,75 100,90 75,175" fill="#C9311F"/><polygon points="140,75 100,90 125,175" fill="#D93A25"/><polygon points="100,90 125,175 75,175" fill="#FF8F3F"/><polygon points="92,40 100,30 104,60" fill="#FFE1A8"/><circle cx="148" cy="48" r="4" fill="#FFD27A"/><circle cx="52" cy="58" r="3" fill="#FFD27A"/><circle cx="158" cy="120" r="3" fill="#FFD27A"/></svg>`,
+  wood: `<svg viewBox="0 0 200 200"><g transform="rotate(-18 100 100)"><rect x="30" y="70" width="130" height="64" rx="10" fill="#9C6A3C"/><rect x="30" y="78" width="130" height="7" fill="#7F5530" opacity=".6"/><rect x="30" y="100" width="130" height="5" fill="#7F5530" opacity=".5"/><rect x="30" y="118" width="130" height="6" fill="#7F5530" opacity=".6"/><ellipse cx="160" cy="102" rx="20" ry="32" fill="#E2B57E"/><ellipse cx="160" cy="102" rx="14" ry="23" fill="none" stroke="#B9844F" stroke-width="3"/><ellipse cx="160" cy="102" rx="7" ry="12" fill="none" stroke="#B9844F" stroke-width="3"/><ellipse cx="30" cy="102" rx="12" ry="32" fill="#7F5530"/><path d="M75 70 q8 -18 22 -14" stroke="#4E8B3A" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="54" rx="10" ry="6" fill="#5FA845"/></g></svg>`,
+  blade: `<svg viewBox="0 0 200 200"><g transform="rotate(-40 100 100)"><polygon points="100,8 114,30 114,128 86,128 86,30" fill="#7FE0D4"/><polygon points="100,8 114,30 114,128 100,128" fill="#4FBFB2"/><line x1="100" y1="22" x2="100" y2="122" stroke="#D9FFF9" stroke-width="3"/><rect x="62" y="126" width="76" height="14" rx="7" fill="#D9A520"/><circle cx="100" cy="133" r="7" fill="#E8432E"/><rect x="92" y="140" width="16" height="36" rx="5" fill="#7A4A23"/><rect x="92" y="148" width="16" height="4" fill="#5E3B1A"/><rect x="92" y="160" width="16" height="4" fill="#5E3B1A"/><circle cx="100" cy="182" r="9" fill="#D9A520"/></g><g fill="#FFE07A"><circle cx="48" cy="40" r="4"/><circle cx="160" cy="70" r="3"/><circle cx="150" cy="30" r="2.5"/></g></svg>`,
+  key: `<svg viewBox="0 0 200 200"><g transform="rotate(-30 100 100)"><circle cx="62" cy="100" r="38" fill="#D9A520"/><circle cx="62" cy="100" r="18" fill="#FFFDF6"/><circle cx="62" cy="100" r="38" fill="none" stroke="#B5851A" stroke-width="5"/><rect x="96" y="92" width="88" height="16" rx="5" fill="#D9A520"/><rect x="150" y="106" width="12" height="24" rx="3" fill="#D9A520"/><rect x="170" y="106" width="12" height="16" rx="3" fill="#D9A520"/><rect x="96" y="92" width="88" height="5" rx="2" fill="#F2C94C"/></g></svg>`,
+  book: `<svg viewBox="0 0 200 200"><rect x="45" y="35" width="115" height="140" rx="10" fill="#5B3A9E"/><rect x="45" y="35" width="20" height="140" rx="8" fill="#432A78"/><rect x="155" y="42" width="10" height="126" rx="3" fill="#F3E9D2"/><polygon points="112,70 120,92 143,92 125,106 132,128 112,115 92,128 99,106 81,92 104,92" fill="#F2C94C"/><rect x="70" y="145" width="80" height="6" rx="3" fill="#F2C94C" opacity=".8"/><circle cx="150" cy="30" r="5" fill="#B9A2F0"/><circle cx="40" cy="60" r="3.5" fill="#B9A2F0"/></svg>`,
+};
+
+const KEY = 'cyberteaches:py';
+let stars = {}; try { stars = (JSON.parse(localStorage.getItem(KEY)) || {}).stars || {} } catch(e){}
+let name = '', shown = false;
+try { name = localStorage.getItem('pq.certName') || '' } catch(e){}
+const today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+
+function draw(){
+  const done = PQ_UNIT_DONE(stars, U), prog = PQ_UNIT_PROGRESS(stars, U);
+  if(!done && !preview){
+    $('#bar').hidden = true; $('#wrap').hidden = true; const m = $('#msg'); m.hidden = false;
+    m.innerHTML = prog.total ? `<h1>🎓 Unit ${U} certificate</h1><p>Finish every level of <b>Unit ${U} · ${esc(unit.title)}</b> to get your certificate with ${esc(unit.itemName.replace(/^The /, 'the '))} on it.</p>
+      <div class="prog"><i style="width:${prog.solved / prog.total * 100}%"></i></div><p>${prog.solved} of ${prog.total} levels solved.</p><a class="btn primary" href="./">← Back to Python Quest</a>`
+      : `<h1>🎓 Unit ${U} certificate</h1><p>Unit ${U} is coming soon.</p><a class="btn primary" href="./">← Back to Python Quest</a>`;
+    return;
+  }
+  $('#msg').hidden = true; $('#bar').hidden = false; $('#wrap').hidden = false;
+  const lessons = PQ_LESSONS.filter(l => l.unit === U && !l.soon && (PQ_UNIT_LESSONS(U).includes(l) || PQ_LEVELS.filter(v => v.lesson === l.n).every(v => stars[v.id])));
+  const shownName = name.trim() || (preview ? 'Student Name' : 'Your Name');
+  $('#cert').innerHTML = `<div class="frame"></div><div class="in">
+    <div class="head"><div class="kicker">CyberTeaches · Python Quest</div><div class="title">Certificate of Achievement</div>
+      <p class="certifies">This certifies that</p><div class="name">${esc(shownName)}</div>
+      <p class="did">has completed <b>Unit ${U} · ${esc(unit.title)}</b> of Python Quest, writing real Python code.</p></div>
+    <div class="body"><div><h3>Lessons completed</h3><ul>${lessons.map(l => `<li><b>${esc(l.label)}:</b> ${esc(l.title)}<br><small style="color:var(--muted)">${esc(l.topic)}</small></li>`).join('')}</ul></div>
+      <div><h3>Skills achieved</h3><ul>${unit.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></div>
+    <div class="item"><div class="disc">${ITEMS[unit.item] || ''}</div><div class="iname">${esc(unit.itemName)}</div><div class="isub">Unit ${U} treasure</div></div>
+    <div class="foot"><div class="date"><b>${esc(today)}</b><span>Date</span></div>
+      <div class="sign"><span class="sig">K.Wellborn</span><img src="../../logo.png" alt="CyberTeaches logo"><span class="brand">CyberTeaches</span></div></div>
+  </div>${preview && !done ? '<div class="sample">SAMPLE</div>' : ''}`;
+  if(!shown){ shown = true; $('#nameIn').value = name }
+  fit();
+}
+function fit(){ const c = $('#cert'), w = $('#wrap').clientWidth - 32, s = Math.min(1, w / 1056); c.style.transform = s < 1 ? `scale(${s})` : ''; c.style.transformOrigin = 'top left'; $('#wrap').style.height = s < 1 ? (816 * s + 40) + 'px' : '' }
+window.addEventListener('resize', () => { if(!$('#wrap').hidden) fit() });
+window.addEventListener('beforeprint', () => { $('#cert').style.transform = '' });
+window.addEventListener('afterprint', fit);
+$('#nameIn').oninput = e => { name = e.target.value; try { localStorage.setItem('pq.certName', name) } catch(x){} draw() };
+$('#printBtn').onclick = () => window.print();
+draw();
+// Signed in: use the student's name and the stars saved in their account (they may have played on another computer).
+const Cloud = window.Cloud;
+if(Cloud && Cloud.onChange) Cloud.onChange(c => {
+  if(!c.user) return;
+  const py = (c.profile && c.profile.py) || {};
+  Object.entries(py.stars || {}).forEach(([id, s]) => { stars[id] = Math.max(stars[id] || 0, s) });
+  if(!name.trim() && c.user.displayName && !(Cloud.isStudentLogin && Cloud.isStudentLogin(c.user) && /@/.test(c.user.displayName))){ name = c.user.displayName; $('#nameIn').value = name }
+  draw();
+});
+})();
+</script>
+</body></html>

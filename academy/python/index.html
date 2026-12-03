@@ -125,6 +125,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .stop:hover{transform:translateY(-2px);border-color:var(--accent)}
 .stop.done{background:var(--accent-soft);border-color:var(--accent)}
 .unit-head .ulock{font-size:13px;font-weight:700;color:var(--muted);background:var(--panel-2);border:1px dashed var(--line);border-radius:8px;padding:2px 8px}
+.unit-head .cert{text-decoration:none;font-size:13px;padding:3px 10px}
 .unit-note{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
 .lesson.locked{background:transparent;border-style:dashed}
 .lesson.locked .lesson-num{background:var(--line)!important;color:var(--muted)}
@@ -393,7 +394,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
 
 <script src="pyrun.js?v=4"></script>
-<script src="levels.js?v=24"></script>
+<script src="levels.js?v=25"></script>
 <script src="game.js?v=14"></script>
 <script src="sound.js?v=3"></script>
 <script src="../firebase-config.js"></script>
@@ -442,7 +443,9 @@ function render(){
     if(ls.unit && ls.unit !== lastUnit){
       lastUnit = ls.unit; const u = (window.PQ_UNITS || []).find(x => x.u === ls.unit);
       if(u){ const uh = h('div', 'unit-head'), ub = h('span', 'ub', 'Unit ' + u.u); ub.style.background = u.color; uh.append(ub, h('span', '', esc(u.title)), h('span', 'line')); const mat = (window.PQ_MATERIALS || []).find(m => m.unit === u.u); if(mat) uh.append(h('span', '', mat.icon + ' ' + esc(mat.name)));
-        if(unitLocked(ls.n)) uh.append(h('span', 'ulock', '🔒 Locked')); box.append(uh);
+        if(unitLocked(ls.n)) uh.append(h('span', 'ulock', '🔒 Locked'));
+        if(PQ_UNIT_DONE(data.stars, u.u)){ const ca = h('a', 'btn small cert', '🎓 Certificate'); ca.href = 'certificate.html?unit=' + u.u; ca.target = '_blank'; ca.rel = 'noopener'; ca.title = 'You finished Unit ' + u.u + '! Print your certificate'; uh.append(ca) }
+        box.append(uh);
         if(unitLocked(ls.n) && !noteShown){ noteShown = true; box.append(h('div', 'unit-note', unitMsg())) } }
     }
     const lv = LEVELS.filter(l => l.lesson === ls.n);
@@ -770,7 +773,7 @@ function finish(r){
   if(res.result === 'story'){ storyModal(res); return }
   if(cur.duel && res.result === 'win'){ SFX.win(); const m = PQDuel.solved(r.lines); showMsg('win', '<b>⚔ ' + esc(m || 'Solved!') + '</b>'); return }
   if(res.result === 'win'){
-    const stars = PQ.starsFor(cur, r.lines), before = data.stars[cur.id] || 0;
+    const stars = PQ.starsFor(cur, r.lines), before = data.stars[cur.id] || 0, curUnit = (PQ_LESSONS.find(x => x.n === cur.lesson) || {}).unit, unitWas = curUnit && PQ_UNIT_DONE(data.stars, curUnit);
     const ptsBefore = myPoints();
     if(stars > before){ data.stars[cur.id] = stars; saveLocal(); cloudSave(ptsBefore) }
     const gained = myPoints() - ptsBefore; player.points = myPoints(); if(gained) player.gain = {n: gained, until: performance.now() + 1600};
@@ -778,7 +781,8 @@ function finish(r){
     const newMat = before ? null : MATS.find(m => m.level === cur.id), base = (PQ_LESSONS.find(x => x.n === cur.lesson) || {}).practiceOf || cur.lesson;
     refresh(); drawDots(); render();
     $('#winStars').innerHTML = '★'.repeat(stars) + '<span class="off">' + '★'.repeat(3 - stars) + '</span>';
-    $('#winText').innerHTML = (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + (gained ? '⭐ <b>+' + gained + ' points</b> (' + myPoints().toLocaleString('en-US') + ' in all)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
+    const unitNow = curUnit && !unitWas && PQ_UNIT_DONE(data.stars, curUnit);
+    $('#winText').innerHTML = (unitNow ? '🎓 <b>You finished Unit ' + curUnit + '!</b> <a href="certificate.html?unit=' + curUnit + '" target="_blank" rel="noopener">Get your certificate</a><br>' : '') + (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + (gained ? '⭐ <b>+' + gained + ' points</b> (' + myPoints().toLocaleString('en-US') + ' in all)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
     const next = LEVELS[LEVELS.indexOf(cur) + 1];
     $('#winNext').hidden = !next; $('#winHome').hidden = !!next;
     $('#winTitle').textContent = next ? 'Level complete!' : 'Lesson complete!';

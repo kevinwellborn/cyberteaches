@@ -166,7 +166,7 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 | L19 functions + L20 practice | Live (PR #136) |
 | Unit 3 if (L7-L9) + duel guard + fire crystal + review + Quiz Battle | Live (PR #137) |
 | Lesson plans + ELL classwork + encrypted answer keys for all 15 live lessons (academy/resources/python/, built by tools/teacher-resources/python-build.js) | This PR |
-| Unit locks: Unit 1 open, Units 2-7 opened per class by an approved teacher (game, reviews, Teacher Dashboard, rules) | This PR |
-| Unit certificates | To do |
+| Unit locks: Unit 1 open, Units 2-7 opened per class by an approved teacher (game, reviews, Teacher Dashboard, rules) | Live (PR #140), rules deploy pending |
+| Unit certificates (academy/python/certificate.html?unit=N, `PQ_UNITS` item + skills, `PQ_UNIT_DONE` in levels.js; 🎓 button on the unit header + win message; teacher previews with &preview=1 on the Teacher Dashboard). Every lesson of the unit except Bonus and coming-soon ones must be fully solved. New units: add their item drawing to ITEMS in certificate.html | This PR |
 | Python Duel (⚔ on the home page, `#duel`, academy/python/pyduel.js): same new temple for both players, 2 minutes, fewest lines wins, faster breaks a tie. Shares the Rover Duel rules, trophies and teacher on/off switch; Python duels use a negative seed so Rover and Python players never meet | Live (PR #139) |
 | L3, L12, L15-L18, L21, Gate Keeper return | To do |

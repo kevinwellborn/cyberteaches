@@ -176,7 +176,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="course.js?v=21"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=24"></script>
-<script src="python/levels.js?v=24"></script>
+<script src="python/levels.js?v=25"></script>
 <script src="quiz/questions.js?v=11"></script>
 <script src="tourney.js?v=1"></script>
 <script>
@@ -491,7 +491,8 @@ function renderPython(err){
     <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="code">${esc(c.code)}</div>
       <p class="muted" style="margin:0 0 8px">Same class and code as the Coding Academy. Students open <b>Python Quest</b> from the Academy home page (or this link) while signed in:</p>
       <div class="linkrow"><code id="jl">${esc(new URL('./python/', location.href).href)}</code><button class="btn" id="copy">Copy link</button></div>
-      <p style="margin:10px 0 0"><a class="btn" href="resources/python/" target="_blank" rel="noopener">📚 Python lesson plans and classwork</a></p></section>
+      <p style="margin:10px 0 0"><a class="btn" href="resources/python/" target="_blank" rel="noopener">📚 Python lesson plans and classwork</a></p>
+      <p class="muted" style="margin:10px 0 0">🎓 Students get a printable certificate when they finish a unit. Preview: ${(window.PQ_UNITS||[]).map(u=>`<a href="python/certificate.html?unit=${u.u}&preview=1" target="_blank" rel="noopener">Unit ${u.u}</a>`).join(' · ')}</p></section>
     <section class="panel"><span class="label">Python Quest summary</span>
       <div class="stats"><div class="stat"><b>${started}</b><span class="muted">of ${n} students started</span></div>
       <div class="stat"><b>${avg.toFixed(1)}</b><span class="muted">levels solved on average, of ${PY_LEVELS.length}</span></div>
