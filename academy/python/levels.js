@@ -20,6 +20,11 @@ window.PQ_UNITS = [
   {u: 6, title: 'Variables', color: '#0F766E'},
   {u: 7, title: 'Functions', color: '#0E7490'},
 ];
+// Unit locks: Unit 1 is open to everyone. Units 2 to 7 open only for students in a teacher's class, after the teacher
+// unlocks them (classes/{code}.pyUnits = [unit numbers]). n = a lesson number, or a review's guideId / quizId.
+window.PQ_UNIT_OF = n => { const r = (window.PQ_REVIEWS || []).find(x => x.guideId === n || x.quizId === n); if(r) n = r.after;
+  const l = (window.PQ_LESSONS || []).find(x => x.n === n); return l ? l.unit || 1 : 1 };
+window.PQ_UNIT_OPEN = (cls, n) => { const u = window.PQ_UNIT_OF(n); return u <= 1 || ((cls && cls.pyUnits) || []).map(Number).includes(u) };
 window.PQ_LESSONS = [
   {unit: 1, n: 1, title: 'First steps', topic: 'Commands in order (sequences)', color: '#2E9363',
    intro: 'A Python program is a list of commands. Python runs them from top to bottom, one line at a time. Each command starts with hero, a dot, the action, and ( ).'},

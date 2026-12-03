@@ -138,9 +138,11 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 - **Duel** support: two students play the same level. The winner uses the fewest lines, then is fastest. It is off by default, like Rover's Duel.
 - **Teacher Dashboard:**
   - a Python Quest tab with scores per lesson out of 100 (3★ = 100, 2★ = 90, 1★ = 80);
-  - lesson locks per class;
+  - **unit locks** (Kevin, 2026-12-03): Unit 1 is open to everyone, guests included. Units 2 to 7 start locked and open only for students in an approved teacher's class, after the teacher opens them (`classes/{code}.pyUnits`, Teacher Dashboard "Python units open to students"). Teachers and the admin see every unit. Reviews follow their unit. `PQ_UNIT_OF` / `PQ_UNIT_OPEN` in levels.js. Firestore rules: only an approved teacher can change pyUnits, and leaderboard points can't grow past 12,000 + 20,000 per open unit. New units and lessons need nothing extra as long as they have the right `unit`;
+  - lesson locks per class (inside an open unit);
   - study guide and quiz scores;
   - CSV export.
+- **Unit certificates** (Kevin, 2026-12-03): when a student finishes a unit, a printable certificate with their name and date, the lessons and skills of the unit, the unit's special item as the picture (hammer, iron ore, fire crystal, wood, Temple Blade...), "K.Wellborn" in a handwriting font just above the CyberTeaches logo. Each new unit adds its certificate.
 - **Class leaderboard** (important): **All time + Today**, with ranks and points, like Rover's.
 - **Difficulty:** Easy / Medium / Hard (green / yellow / red), set per class or student. Never show grade numbers; say "different levels for different grades, ages or experience". The audience is grades 6-12.
 - All questions and content are original and copyright-safe.
@@ -164,5 +166,7 @@ These are the ideas Kevin and Claude talked about since the first Python Quest b
 | L19 functions + L20 practice | Live (PR #136) |
 | Unit 3 if (L7-L9) + duel guard + fire crystal + review + Quiz Battle | Live (PR #137) |
 | Lesson plans + ELL classwork + encrypted answer keys for all 15 live lessons (academy/resources/python/, built by tools/teacher-resources/python-build.js) | This PR |
-| Python Duel (⚔ on the home page, `#duel`, academy/python/pyduel.js): same new temple for both players, 2 minutes, fewest lines wins, faster breaks a tie. Shares the Rover Duel rules, trophies and teacher on/off switch; Python duels use a negative seed so Rover and Python players never meet | Live (this PR) |
+| Unit locks: Unit 1 open, Units 2-7 opened per class by an approved teacher (game, reviews, Teacher Dashboard, rules) | This PR |
+| Unit certificates | To do |
+| Python Duel (⚔ on the home page, `#duel`, academy/python/pyduel.js): same new temple for both players, 2 minutes, fewest lines wins, faster breaks a tie. Shares the Rover Duel rules, trophies and teacher on/off switch; Python duels use a negative seed so Rover and Python players never meet | Live (PR #139) |
 | L3, L12, L15-L18, L21, Gate Keeper return | To do |

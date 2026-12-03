@@ -44,7 +44,13 @@ service cloud.firestore {
       allow create: if approvedTeacher()
         && request.resource.data.teacherUid == request.auth.uid
         && code.matches('^[A-Z0-9]{6}$');
-      allow update, delete: if signedIn() && resource.data.teacherUid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.teacherUid == request.auth.uid;
+      // pyUnits = the Python Quest units (2 to 7) the teacher opened for this class. Unit 1 is always open.
+      // Only an approved teacher (or the admin) can open units, so a student can't unlock them with their own class.
+      allow update: if signedIn() && resource.data.teacherUid == request.auth.uid
+        && (request.resource.data.get('pyUnits', []) == resource.data.get('pyUnits', [])
+            || (approvedTeacher() && request.resource.data.pyUnits is list && request.resource.data.pyUnits.size() <= 6
+                && request.resource.data.pyUnits.hasOnly([2, 3, 4, 5, 6, 7])));
 
       // Roster copy of each student's stars. The student writes it; the class's teacher reads it.
       match /students/{uid} {
@@ -56,9 +62,13 @@ service cloud.firestore {
 
       // Python Quest leaderboard: a short name, points, levels solved and today's starting points. Same readers and writers as board.
       match /pyBoard/{uid} {
+        // Points can only go up to what the open units allow: Unit 1 (up to 12,000) plus up to 20,000 per unit the teacher opened.
+        // A row that is already higher (points earned before the unit locks) can stay, but not grow past the cap.
+        function pyCap() { return 12000 + 20000 * get(/databases/$(database)/documents/classes/$(code)).data.get('pyUnits', []).size(); }
         allow read: if signedIn() && (teacherOf(code)
           || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('classCode', '') == code);
         allow create, update: if signedIn() && request.auth.uid == uid
+          && (request.resource.data.points <= pyCap() || (resource != null && request.resource.data.points <= resource.data.points))
           && exists(/databases/$(database)/documents/classes/$(code))
           && request.resource.data.keys().hasOnly(['name', 'points', 'solved', 'updatedAt', 'day', 'dayBase'])
           && request.resource.data.day is string && request.resource.data.day.size() <= 10

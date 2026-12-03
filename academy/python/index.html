@@ -124,6 +124,8 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .stop{width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-display);font-weight:800;font-size:18px;display:grid;place-items:center;position:relative;transition:transform .15s}
 .stop:hover{transform:translateY(-2px);border-color:var(--accent)}
 .stop.done{background:var(--accent-soft);border-color:var(--accent)}
+.unit-head .ulock{font-size:13px;font-weight:700;color:var(--muted);background:var(--panel-2);border:1px dashed var(--line);border-radius:8px;padding:2px 8px}
+.unit-note{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
 .lesson.locked{background:transparent;border-style:dashed}
 .lesson.locked .lesson-num{background:var(--line)!important;color:var(--muted)}
 .lesson.locked .stop{opacity:.5;cursor:not-allowed}
@@ -391,7 +393,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
 
 <script src="pyrun.js?v=4"></script>
-<script src="levels.js?v=23"></script>
+<script src="levels.js?v=24"></script>
 <script src="game.js?v=14"></script>
 <script src="sound.js?v=3"></script>
 <script src="../firebase-config.js"></script>
@@ -435,11 +437,13 @@ $('#soundBtn').onclick = () => { muted = !muted; try { localStorage.setItem('aca
 // ---------- home ----------
 function render(){
   const box = $('#lessons'); box.innerHTML = '';
-  let lastUnit = null;
+  let lastUnit = null, noteShown = false;
   PQ_LESSONS.forEach(ls => {
     if(ls.unit && ls.unit !== lastUnit){
       lastUnit = ls.unit; const u = (window.PQ_UNITS || []).find(x => x.u === ls.unit);
-      if(u){ const uh = h('div', 'unit-head'), ub = h('span', 'ub', 'Unit ' + u.u); ub.style.background = u.color; uh.append(ub, h('span', '', esc(u.title)), h('span', 'line')); const mat = (window.PQ_MATERIALS || []).find(m => m.unit === u.u); if(mat) uh.append(h('span', '', mat.icon + ' ' + esc(mat.name))); box.append(uh) }
+      if(u){ const uh = h('div', 'unit-head'), ub = h('span', 'ub', 'Unit ' + u.u); ub.style.background = u.color; uh.append(ub, h('span', '', esc(u.title)), h('span', 'line')); const mat = (window.PQ_MATERIALS || []).find(m => m.unit === u.u); if(mat) uh.append(h('span', '', mat.icon + ' ' + esc(mat.name)));
+        if(unitLocked(ls.n)) uh.append(h('span', 'ulock', '🔒 Locked')); box.append(uh);
+        if(unitLocked(ls.n) && !noteShown){ noteShown = true; box.append(h('div', 'unit-note', unitMsg())) } }
     }
     const lv = LEVELS.filter(l => l.lesson === ls.n);
     const locked = !ls.soon && isLocked(ls.n);
@@ -449,7 +453,7 @@ function render(){
     const solved = lv.filter(l => data.stars[l.id]).length;
     head.append(num, h('div', '', `<h2>${esc(ls.title)}</h2><div class="topic">${esc(ls.topic)}</div>`));
     head.append(h('span', 'spacer'));
-    head.append(h('span', 'crumb', ls.soon ? 'Coming soon' : locked ? '🔒 Locked by your teacher' : solved + ' / ' + lv.length + ' solved'));
+    head.append(h('span', 'crumb', ls.soon ? 'Coming soon' : locked ? (unitLocked(ls.n) ? '🔒 Unit locked' : '🔒 Locked by your teacher') : solved + ' / ' + lv.length + ' solved'));
     card.append(head);
     if(!ls.soon){
       const stops = h('div', 'stops');
@@ -565,7 +569,7 @@ function storyModal(res){
 // stays hidden until the teacher opens it (teachers and the admin always see it).
 function reviewCard(r){
   const rev = (Cloud && Cloud.profile && Cloud.profile.review) || {}, g = rev['g' + r.unit], q = rev['u' + r.unit];
-  const guideOff = isLocked(r.guideId), quizOn = staff || pyUnlocked.has(r.quizId);
+  const guideOff = isLocked(r.guideId), quizOn = staff || (pyUnlocked.has(r.quizId) && !unitLocked(r.guideId));
   if(guideOff && !quizOn) return null;
   const card = h('div', 'lesson revcard'), head = h('div', 'lesson-head');
   const num = h('div', 'lesson-num', '📝'); num.style.background = r.color;
@@ -978,7 +982,7 @@ function route(){
   $('#learn').hidden = true; stopVideo(); $('#video').hidden = true;
   if(!m) PQSound.music(null);
   const lockedLesson = m ? (Number(m[1].split('-')[0]) || 0) : ln ? Number(ln[1]) : vn ? Number(vn[1]) : 0;
-  if(lockedLesson && isLocked(lockedLesson)){ history.replaceState(null, '', location.pathname); player.stop(); $('#play').hidden = true; $('#home').hidden = false; cur = null; render(); startArt(); $('#lockNote').hidden = false; $('#lockNote').textContent = '🔒 Your teacher has locked ' + PQ_NAME(lockedLesson) + ' for now. Pick a lesson that is open.'; return }
+  if(lockedLesson && isLocked(lockedLesson)){ if(locksReady) history.replaceState(null, '', location.pathname); player.stop(); $('#play').hidden = true; $('#home').hidden = false; cur = null; render(); startArt(); $('#lockNote').hidden = false; $('#lockNote').textContent = !locksReady ? 'Checking your class…' : unitLocked(lockedLesson) ? '🔒 ' + unitMsg() : '🔒 Your teacher has locked ' + PQ_NAME(lockedLesson) + ' for now. Pick a lesson that is open.'; return }
   $('#lockNote').hidden = true;
   if(m && (LEVELS.some(l => l.id === m[1]) || (window.PQ_STORY || {})[m[1]])){ $('#home').hidden = true; $('#play').hidden = false; openLevel(m[1]); window.scrollTo(0, 0) }
   else if(vn && PQ_VIDEO[vn[1]]){ player.stop(); $('#home').hidden = true; $('#play').hidden = true; $('#video').hidden = false; cur = null; openVideo(Number(vn[1])); window.scrollTo(0, 0) }
@@ -1020,17 +1024,28 @@ PQDuel.init({esc, h, duelBar, modal: duelModal, say: showMsg,
 // Sign-in and lesson locks are wired up last, so everything they draw already exists.
 // ---------- lesson locks: the teacher can lock Python lessons for the class (classes/{code}.pyLocked) ----------
 // Read with a plain HTTPS request (gets through school web filters), then again every 60 s while the page is open.
-let pyLocked = new Set(), pyUnlocked = new Set(), staff = false, lockTimer = null;
-const isLocked = n => pyLocked.has(n);
+let pyLocked = new Set(), pyUnlocked = new Set(), pyUnits = new Set(), staff = false, lockTimer = null, inClass = false;
+// locksReady: we know who is signed in and their class settings, so a locked deep link can be sent back to the lessons page.
+let locksReady = !Cloud;
+// Units 2 to 7 open only when the class's teacher unlocks them (classes/{code}.pyUnits). Teachers and the admin see everything.
+const unitLocked = n => !staff && !PQ_UNIT_OPEN({pyUnits: [...pyUnits]}, n);
+const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: sign in and join your class.'
+  : !inClass ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: join your class with the code from your teacher.'
+  : 'Your teacher opens the locked units for your class when you are ready. Ask your teacher!';
+const isLocked = n => pyLocked.has(n) || unitLocked(n);
+let staffPending = false;
+const locksKnown = () => { if(!locksReady && !staffPending){ locksReady = true; route() } };
 function watchLocks(){
   clearInterval(lockTimer);
   const code = Cloud && Cloud.user && Cloud.profile && Cloud.profile.classCode;
-  if(!code || !Cloud.restGet){ pyLocked = new Set(); pyUnlocked = new Set(); return }
+  inClass = !!code;
+  if(!code || !Cloud.restGet){ pyLocked = new Set(); pyUnlocked = new Set(); pyUnits = new Set(); locksKnown(); return }
   const check = () => Cloud.restGet('classes/' + code).then(c => {
-    const next = new Set(((c && c.pyLocked) || []).map(Number)), open = new Set(((c && c.pyUnlocked) || []).map(Number));
-    const eq = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), same = eq(next, pyLocked) && eq(open, pyUnlocked);
-    pyLocked = next; pyUnlocked = open; if(!same) route();
-  }).catch(e => console.error('Could not check lesson locks', e));
+    const next = new Set(((c && c.pyLocked) || []).map(Number)), open = new Set(((c && c.pyUnlocked) || []).map(Number)), units = new Set(((c && c.pyUnits) || []).map(Number));
+    const eq = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), same = eq(next, pyLocked) && eq(open, pyUnlocked) && eq(units, pyUnits);
+    pyLocked = next; pyUnlocked = open; pyUnits = units;
+    if(!locksReady) locksKnown(); else if(!same) route();
+  }).catch(e => { console.error('Could not check lesson locks', e); locksKnown() });
   check(); lockTimer = setInterval(() => { if(!document.hidden) check() }, 60000);
 }
 
@@ -1046,12 +1061,14 @@ if(Cloud) Cloud.onChange(c => {
     data.owner = u.uid; saveLocal(); render();
     // Put students who already have points on the class leaderboard (one read, and one write only if their row is missing).
     if(c.profile.classCode && Cloud.ensurePyBoard && myPoints() > 0) Cloud.ensurePyBoard(c.profile.classCode, data.stars, myPoints()).catch(e => console.error(e));
+    // Teachers and the admin see every unit and the review quizzes (as a preview). Wait for the teacher check before
+    // sending a locked deep link back to the lessons page.
+    staff = Cloud.isAdmin(u); staffPending = false;
+    if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet){ staffPending = true; Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; if(!locksReady) locksKnown(); else if(!cur) route() }, () => { staffPending = false; locksKnown() }) }
     watchLocks();
-    // Teachers and the admin always see the review quizzes (as a preview).
-    staff = Cloud.isAdmin(u);
-    if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet) Cloud.restGet('teachers/' + u.uid).then(t => { if(t && t.status === 'approved' && lastUid === u.uid){ staff = true; if(!cur) render() } }, () => {});
   }
-  if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}, watched: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); staff = false; render() }
+  if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}, watched: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); pyUnits = new Set(); inClass = false; staff = false; render() }
+  if(c.ready && !u) locksKnown();
   const dKey = (u ? u.uid : '-') + (c.ready ? 1 : 0) + ((c.profile && c.profile.classCode) || '');
   if(location.hash === '#duel' && !PQDuel.active() && dKey !== lastDuelKey){ lastDuelKey = dKey; PQDuel.show() }
   who.innerHTML = '';
