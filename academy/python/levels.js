@@ -16,9 +16,9 @@ window.PQ_UNITS = [
   {u: 2, title: 'Loops', color: '#D97E16', item: 'iron', itemName: 'The Iron Ore', skills: ['Repeat lines with a for loop: for i in range(n):', 'Push the repeated lines in (indent) under the loop', 'Use objects and methods: sword.attack(3), shield.defend(2)']},
   {u: 3, title: 'if', color: '#7C3AED', item: 'fire', itemName: 'The Fire Crystal', skills: ['Check before you act with an if statement', 'Use sensors that give back a value: hero.ahead(), hero.here()', 'Compare values with ==']},
   {u: 4, title: 'if / else', color: '#2F6FDE', item: 'wood', itemName: 'The Hard Wood', skills: ['Choose between two ways with if / else', 'Check more than two cases with elif', 'Read a program and predict which path runs']},
-  {u: 5, title: 'while (until)', color: '#D9480F', item: 'blade', itemName: 'The Temple Blade', skills: ['Repeat as long as something is True with a while loop', 'Stop a loop at the right moment with != and a sensor', 'Choose between a for loop and a while loop']},
+  {u: 5, title: 'while (until)', color: '#D9480F', item: 'blade', itemName: 'The Temple Blade', skills: ['Repeat as long as something is True with a while loop', 'Stop a loop at the right moment with != and a sensor', 'Repeat until something happens with while not', 'Choose between a for loop and a while loop']},
   {u: 6, title: 'Variables', color: '#0F766E', item: 'key', itemName: 'The Vault Key', skills: ['Store a value in a variable', 'Change a counter with +=', 'Use variables inside loops and ifs']},
-  {u: 7, title: 'Functions', color: '#0E7490', item: 'book', itemName: 'The Spellbook', skills: ['Make your own command with def', 'Give a function parameters, like dash(3)', 'Call a function many times instead of copying code']},
+  {u: 7, title: 'Functions', color: '#0E7490', item: 'book', itemName: 'The Spellbook', skills: ['Make your own command with def', 'Give a function parameters, like dash(3)', 'Give back an answer with return', 'Call a function many times instead of copying code']},
 ];
 // Unit locks: Unit 1 is open to everyone. Units 2 to 7 open only for students in a teacher's class, after the teacher
 // unlocks them (classes/{code}.pyUnits = [unit numbers]). n = a lesson number, or a review's guideId / quizId.
@@ -1876,7 +1876,7 @@ window.PQ_LEVELS = [
    goal: 'You start with 1 heart. Take the sword. Each guard strikes back once, so drink the potion in front of it first. Write fight(rest): drink, attack 3, then attack the rest.',
    tip: 'def fight(rest): hero.drink(), sword.attack(3), sword.attack(rest). The guards have 4 and 5 hit points, so call fight(1) and fight(2).',
    start: '',
-   map: ['............', '............', 'S........Dc.', '##.##.##.###']},
+   map: ['............', '............', 'Sw.pW.pW..Dc', '############']},
   {id: '26-6', lesson: 26, k: 6, gadgets: true, theme: 'sea', bag: ['sword', 'shield'], need: 'def', hearts: 2, shield: 2, name: 'Shield wall', par: 11, rescue: {who: 'kids', name: 'the lighthouse kids'},
    foes: [{hp: 6, power: 2}, {hp: 6, power: 2}, {hp: 6, power: 2}],
    goal: 'Three shark guards: 6 hit points each, and they strike for 2. You have 2 hearts. Write fight() once, with your shield up first.',
@@ -1893,7 +1893,7 @@ window.PQ_LEVELS = [
    goal: 'Coral walls 2, 3 and 1 blocks thick, each with a pearl behind it. Write dig(n): mine and swim n times, then step to the pearl and take it.',
    tip: 'def dig(n): a for loop with range(n): pickaxe.mine() and hero.run(1). Then hero.run(1) and hero.take(). Call dig(2), dig(3), dig(1).',
    start: 'def dig(n):\n    for i in range(n):\n        \n',
-   map: ['............', '............', 'S........Dc.', '##.##.##.###']},
+   map: ['............', '............', 'S%%*%%%*%*Dc', '############']},
   {id: '26-9', lesson: 26, k: 9, gadgets: true, theme: 'sea', bag: ['sword', 'shield'], need: 'def', hearts: 2, shield: 2, name: 'Captain rounds', par: 7, rescue: {who: 'brother', name: 'the harbor master\'s son'},
    foes: [{hp: 9, power: 2}],
    goal: 'The shark captain\'s hit points change every time. Write round(): shield up, attack 3. Call it while the captain is still there.',
