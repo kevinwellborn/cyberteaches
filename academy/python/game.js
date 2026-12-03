@@ -10,9 +10,9 @@
     const w = {W, H, solid: [], items: {}, gates: {}, guards: {}, spikes: {}, door: null, hero: null,
       hearts: level.hearts || 3, maxHearts: 5, keys: 0, gems: 0, gemsTotal: 0, chests: 0, opened: [],
       sword: level.sword || 3, shieldMax: level.gadgets && !(level.bag || []).includes('shield') ? 0 : (level.shield || 0), block: 0, captive: null, freed: false, armed: false,
-      gadgets: !!level.gadgets, bag: (level.bag || []).slice(), cracked: {}, wheels: {}, forge: null, blade: !!level.blade};
+      gadgets: !!level.gadgets, bag: (level.bag || []).slice(), cracked: {}, wheels: {}, forge: null, blade: !!level.blade, signs: {}, vaults: {}, bridge: {}, planks: level.planks != null ? level.planks : null};
     if(level.blade) w.sword = level.sword || 5;   // the Temple Blade swings up to 5 times
-    let fi = 0, wi = 0;
+    let fi = 0, wi = 0, si = 0, vi = 0;
     for(let y = 0; y < H; y++){
       w.solid.push([]);
       for(let x = 0; x < W; x++){
@@ -43,6 +43,11 @@
         if(c === 'V'){ w.wheels[k] = {need: (level.wheels || [])[wi++] || level.wheel || 3, turns: 0} }
         // Lesson 15 (the forge): A = anvil and forge. hero.pump() heats it until hero.forge_hot(), then hero.hammer() until hero.ready().
         // level.heat = pumps needed, level.forge = hammer hits, level.makes = what comes out ('blade' = the Temple Blade, 'pickaxe', 'sword').
+        // Unit 6 (variables): ? = clue stone with a number (level.signs, reading order; hero.read() while standing on it),
+        // b = a plank to pick up with hero.take() (hero.build(n) lays n planks over a gap), $ = vault door (hero.unlock(code), level.codes or level.code).
+        if(c === '?') w.signs[k] = (level.signs || [])[si++] != null ? level.signs[si - 1] : 3;
+        if(c === 'b'){ w.items[k] = 'plank'; if(w.planks == null) w.planks = 0 }
+        if(c === '$') w.vaults[k] = {code: (level.codes || [])[vi++] != null ? level.codes[vi - 1] : level.code};
         if(c === 'A') w.forge = {x, y, heat: 0, heatNeed: level.heat != null ? level.heat : 3, hits: 0, need: level.forge || 4, makes: level.makes || 'blade', done: false};
         if(c === 'c') w.captive = {x, y, who: (level.rescue && level.rescue.who) || 'monkey'};
         if(c === '^') w.spikes[k] = true;
@@ -59,7 +64,7 @@
   }
   const snap = w => ({hero: {...w.hero}, items: {...w.items}, gates: {...w.gates}, guards: JSON.parse(JSON.stringify(w.guards)),
     hearts: w.hearts, keys: w.keys, gems: w.gems, block: w.block, freed: w.freed, chests: w.chests, opened: w.opened.slice(),
-    bag: w.bag.slice(), cracked: {...w.cracked}, shieldMax: w.shieldMax, wheels: JSON.parse(JSON.stringify(w.wheels)), forge: w.forge && {...w.forge}, blade: w.blade, fn: w.calls && w.calls.length ? w.calls[w.calls.length - 1] : null});
+    bag: w.bag.slice(), cracked: {...w.cracked}, shieldMax: w.shieldMax, wheels: JSON.parse(JSON.stringify(w.wheels)), forge: w.forge && {...w.forge}, blade: w.blade, vaults: {...w.vaults}, bridge: {...w.bridge}, planks: w.planks, fn: w.calls && w.calls.length ? w.calls[w.calls.length - 1] : null});
   const wheelsShut = w => Object.values(w.wheels || {}).every(v => v.turns >= v.need);
   const doorOpen = w => w.gems === w.gemsTotal && !w.chests && wheelsShut(w) && !(w.forge && !w.forge.done);
   // Why the door is still shut, as a story hint
@@ -87,7 +92,8 @@
       const h = w.hero; let n = 0;
       while(!S(h.x, h.y + 1) && h.y < w.H){ h.y++; n++ }
       if(n) ev('fall', line, {n});
-      if(h.y >= w.H){ ev('die', line, {why: 'pit'}); end('lose', (level.theme === 'lava' ? 'Too hot! The explorer fell into the lava.' : level.theme === 'sea' ? 'Whoosh! The explorer sank into a deep trench.' : 'Aaah! The explorer fell into a pit.') + ' Stop at the edge and use hero.jump().', line) }
+      if(h.y >= w.H && w.built){ ev('die', line, {why: 'pit'}); end('lose', 'Whoosh! The explorer fell through the gap: the bridge was too short. Build one plank for every square of the gap.', line) }
+      if(h.y >= w.H){ ev('die', line, {why: 'pit'}); end('lose', (level.theme === 'sky' ? 'Whoosh! The explorer fell off the sky bridge.' : level.theme === 'lava' ? 'Too hot! The explorer fell into the lava.' : level.theme === 'sea' ? 'Whoosh! The explorer sank into a deep trench.' : 'Aaah! The explorer fell into a pit.') + ' Stop at the edge and use hero.jump().', line) }
     };
     const arrive = line => {
       const h = w.hero, k = key(h.x, h.y);
@@ -115,6 +121,7 @@
           if(S(nx, h.y)){ ev('bump', line, {what: 'wall'}); end('fail', 'Line ' + line + ': bonk! A stone block is in the way. Try hero.climb().', line) }
           if(w.guards[k] && w.guards[k].keeper){ ev('bump', line, {what: 'guard'}); end('fail', 'Line ' + line + ': the Gate Keeper blocks the exit and will not move. ' + (w.blade ? 'Stand in front of it and fight with the Temple Blade: sword.attack(' + w.sword + ').' : 'Stand in front of it and try your sword: sword.attack(3).'), line) }
           if(w.guards[k]){ const g = w.guards[k]; ev('bump', line, {what: 'guard'}); end('fail', g.warrior ? 'Line ' + line + ': a temple guard blocks the way. It has ' + g.hp + ' hit point' + (g.hp === 1 ? '' : 's') + ', so use sword.attack(' + Math.min(g.hp, w.sword) + ').' : 'Line ' + line + ': a stone guardian blocks the way. Use hero.attack() to defeat it.', line) }
+          if(w.vaults[k]){ ev('bump', line, {what: 'gate'}); end('fail', 'Line ' + line + ': the vault door is locked. Stand in front of it and use hero.unlock( ) with the right code number.', line) }
           if(w.gates[k]){
             if(!w.keys){ ev('bump', line, {what: 'gate'}); end('fail', 'Line ' + line + ': the gate is locked. Take the key first with hero.take().', line) }
             w.keys--; delete w.gates[k]; ev('open', line, {x: nx, y: h.y});
@@ -127,7 +134,7 @@
       jump(line){
         act(line);
         const h = w.hero, mx = h.x + h.dir, nx = h.x + 2 * h.dir;
-        if(S(mx, h.y) || w.gates[key(mx, h.y)] || w.guards[key(mx, h.y)]){
+        if(S(mx, h.y) || w.gates[key(mx, h.y)] || w.vaults[key(mx, h.y)] || w.guards[key(mx, h.y)]){
           ev('bump', line, {what: 'wall'}); end('fail', 'Line ' + line + ': something tall is in the way, so the explorer can\'t jump over it.', line);
         }
         if(nx < 0 || nx >= w.W){ ev('bump', line, {what: 'edge'}); end('fail', 'Line ' + line + ': can\'t jump off the edge of the map.', line) }
@@ -150,6 +157,7 @@
         act(line);
         const h = w.hero, k = key(h.x, h.y), it = w.items[k];
         if(it === 'chest'){ delete w.items[k]; w.chests--; w.opened.push(k); ev('take', line, {item: it, reward: level.chest || null}) }
+        else if(it === 'plank'){ delete w.items[k]; w.planks++; ev('take', line, {item: it}) }
         else if(it === 'gem' || it === 'key'){
           delete w.items[k]; if(it === 'gem') w.gems++; else w.keys++;
           ev('take', line, {item: it});
@@ -186,10 +194,12 @@
         if(!S(nx, h.y + 1) && (h.y + 1 >= w.H || !S(nx, h.y + 2))) return h.y + 1 >= w.H || !anyBelow(nx, h.y) ? 'pit' : 'drop';
         if(w.door && w.door.x === nx && w.door.y === h.y) return 'door';
         if(w.wheels[k]) return 'wheel';
+        if(w.vaults[k]) return 'vault';
+        if(w.signs[k] != null && !w.items[k]) return 'sign';
         if(w.forge && w.forge.x === nx && w.forge.y === h.y) return 'forge';
         return w.items[k] || 'floor';
       },
-      here(line){ const k = key(w.hero.x, w.hero.y), it = w.items[k]; return it || (w.door && w.door.x === w.hero.x && w.door.y === w.hero.y ? 'door' : w.wheels[k] ? 'wheel' : w.forge && w.forge.x === w.hero.x && w.forge.y === w.hero.y ? 'forge' : 'floor') },
+      here(line){ const k = key(w.hero.x, w.hero.y), it = w.items[k]; return it || (w.door && w.door.x === w.hero.x && w.door.y === w.hero.y ? 'door' : w.wheels[k] ? 'wheel' : w.signs[k] != null ? 'sign' : w.forge && w.forge.x === w.hero.x && w.forge.y === w.hero.y ? 'forge' : 'floor') },
       // Lesson 15: floodgate wheels. water_off() is True when the wheel you stand on is shut (or there is no wheel under you).
       turn_wheel(line){
         act(line);
@@ -223,6 +233,38 @@
         return null;
       },
       ready(line){ return !!w.forge && w.forge.done },
+      // Unit 6 (variables)
+      read(line){
+        const k = key(w.hero.x, w.hero.y);
+        if(w.signs[k] == null){ ev('shrug', line, {say: 'No clue stone here'}); end('fail', 'Line ' + line + ': there is no clue stone here. Walk onto the stone with the number ❓ first, then read it.', line) }
+        ev('read', line, {n: w.signs[k]}); return w.signs[k];
+      },
+      build(line, n){
+        act(line);
+        n = num(n, line, undefined, 'hero.build(3)');
+        if(n === undefined) end('error', 'Line ' + line + ': put the number of planks inside ( ), like hero.build(3).', line);
+        if(n < 1) end('error', 'Line ' + line + ': build at least 1 plank, like hero.build(1).', line);
+        const h = w.hero, gy = h.y + 1;
+        if(w.planks != null && n > w.planks){ ev('shrug', line, {say: 'Not enough planks'}); end('fail', 'Line ' + line + ': you have only ' + w.planks + ' plank' + (w.planks === 1 ? '' : 's') + ', not ' + n + '. Pick up every plank 🪵 with hero.take() and count them.', line) }
+        if(S(h.x + h.dir, gy)){ ev('shrug', line, {say: 'No gap here'}); end('fail', 'Line ' + line + ': there is no gap right in front of you. Walk to the edge first, then build.', line) }
+        const cells = [];
+        for(let i = 1; i <= n; i++){
+          const x = h.x + i * h.dir;
+          if(x < 0 || x >= w.W || S(x, gy)){ ev('shrug', line, {say: 'Too many planks!'}); end('fail', 'Line ' + line + ': too many planks! The gap is only ' + (i - 1) + ' square' + (i === 2 ? '' : 's') + ' wide, so plank ' + i + ' hit the other side. Use hero.build(' + (i - 1) + ').', line) }
+          cells.push(x);
+        }
+        cells.forEach(x => { w.solid[gy][x] = true; w.bridge[key(x, gy)] = true });
+        if(w.planks != null) w.planks -= n;
+        w.built = true; ev('build', line, {n}); return null;
+      },
+      unlock(line, code){
+        act(line);
+        const h = w.hero, k = key(h.x + h.dir, h.y), v = w.vaults[k];
+        if(!v){ ev('shrug', line, {say: 'No vault here'}); end('fail', 'Line ' + line + ': there is no vault door right in front of you. Walk up to it first.', line) }
+        if(code === undefined) end('error', 'Line ' + line + ': put the code number inside ( ), like hero.unlock(code).', line);
+        if(code !== v.code){ ev('shrug', line, {say: 'Wrong code!'}); end('fail', 'Line ' + line + ': beep! ' + PyRun.repr(code) + ' is the wrong code. ' + (level.codeHint || 'Read the clue stones and store the numbers in variables.'), line) }
+        delete w.vaults[k]; ev('open', line, {x: h.x + h.dir, y: h.y, vault: true}); return null;
+      },
       health(line){ return w.hearts },
       has_key(line){ return w.keys > 0 },
       has(line, what){ return what === 'key' ? w.keys > 0 : w.bag.includes(what) },
@@ -346,9 +388,16 @@
       else if(!defs.some(d => called[d])) result = {result: 'fail', msg: 'You made the function ' + defs[0] + '(), but never called it. Write ' + defs[0] + '() on its own line (not pushed in) to run it.'};
       else if(needArgs) result = {result: 'fail', msg: 'The explorer made it! Now give your function a parameter, like  def dash(steps):  so one function works for every distance.'};
     }
+    // level.need = 'var': the level must store a value in a variable and use it (Unit 6).
+    if(level.need === 'var' && result.result === 'win'){
+      const names = [...source.matchAll(/^\s*([A-Za-z_]\w*)\s*(?:=(?!=)|\+=|-=)/gm)].map(m => m[1]).filter(n => n !== 'i');
+      const used = names.filter(n => (source.match(new RegExp('\\b' + n + '\\b', 'g')) || []).length > 1);
+      if(!names.length) result = {result: 'fail', msg: 'The explorer made it, but this level is about variables! Store the number in a variable first, like steps = ' + (level.varHint || '5') + ', then use the name: hero.run(steps).'};
+      else if(!used.length) result = {result: 'fail', msg: 'You stored a number in ' + names[0] + ', but never used it. Put the name inside ( ), like hero.run(' + names[0] + ').'};
+    }
     // A misspelled sensor word ('Pit', 'gaurd') is never equal, so the if silently does nothing. Point it out.
     if(result.result === 'fail' || result.result === 'lose'){
-      const WORDS = ['pit', 'drop', 'wall', 'cracked', 'spikes', 'guard', 'guardian', 'gate', 'door', 'floor', 'edge', 'gem', 'key', 'potion', 'sword', 'shield', 'pickaxe', 'rope', 'chest', 'none', 'wheel', 'forge', 'blade'];
+      const WORDS = ['pit', 'drop', 'wall', 'cracked', 'spikes', 'guard', 'guardian', 'gate', 'door', 'floor', 'edge', 'gem', 'key', 'potion', 'sword', 'shield', 'pickaxe', 'rope', 'chest', 'none', 'wheel', 'forge', 'blade', 'sign', 'vault', 'plank'];
       const bad = [...source.matchAll(/(?:==|!=)\s*(['"])([^'"\n]*)\1|(['"])([^'"\n]*)\3\s*(?:==|!=)/g)].map(m => m[2] != null ? m[2] : m[4]).find(q => q && !WORDS.includes(q) && /^[A-Za-z ]+$/.test(q));
       if(bad){ const c = PyRun.closest && PyRun.closest(bad.toLowerCase().trim(), WORDS); result.msg += ' Check the word \'' + bad + '\': hero.ahead() and hero.here() never say that.' + (c ? ' Did you mean \'' + c + '\'?' : ' They say words like \'pit\', \'wall\', \'guard\' or \'gem\'.') }
     }
@@ -362,7 +411,7 @@
     let i = runs.findIndex(r => r.result.result !== 'win');
     if(i < 0) i = pick != null ? pick % vs.length : Math.floor(Math.random() * vs.length);
     const run = runs[i];
-    if(vs.length > 1 && run.result.result !== 'win' && run.result.result !== 'error' && i > 0) run.result.msg = 'Version ' + (i + 1) + ' of this temple: ' + run.result.msg + ' Your code has to work on every version, so ' + (level.lesson === 36 ? 'repeat until it is done with while not ... instead of counting.' : 'let the explorer look with hero.ahead() instead of counting.');
+    if(vs.length > 1 && run.result.result !== 'win' && run.result.result !== 'error' && i > 0) run.result.msg = 'Version ' + (i + 1) + ' of this temple: ' + run.result.msg + ' Your code has to work on every version, so ' + (level.lesson === 36 ? 'repeat until it is done with while not ... instead of counting.' : [37, 38, 39].includes(level.lesson) ? 'read the clues into variables (and count with them) instead of typing fixed numbers.' : 'let the explorer look with hero.ahead() instead of counting.');
     return {run, level: vs[i], index: i, count: vs.length};
   };
   PQ.starsFor = (level, lines) => lines <= level.par ? 3 : lines <= level.par + 2 ? 2 : 1;
@@ -388,6 +437,10 @@
            moss: '#B9410E', moss2: '#F2702A', vine: '#6B2A12', leaf: '#C2410C', pit: '#2A0A04', water: '#F26B1D', waterHi: '#FFD54A', guard: '#6E6560', guardLo: '#4A423E'},
     flood: {sky1: '#0B2230', sky2: '#164257', far: '#123447', far2: '#1A4A60', stone: '#6E8790', stoneHi: '#93AEB5', stoneLo: '#4A5F66', mortar: '#3A4D53',
             moss: '#3E8E7E', moss2: '#5FB3A0', vine: '#2F6F63', leaf: '#4FA08C', pit: '#06202B', water: '#1F6F8B', waterHi: '#7FD0E6', riverHigh: true},
+    sky: {sky1: '#6FB8E6', sky2: '#CDEBFA', far: '#A9D8F2', far2: '#BFE3F7', stone: '#B8A27A', stoneHi: '#D6C49C', stoneLo: '#8C7854', mortar: '#7A6848',
+          moss: '#5FB043', moss2: '#7FCB5A', vine: '#4E9A3A', leaf: '#6DBB4B', pit: '#BFE6FA', water: '#E9F6FD', waterHi: '#FFFFFF', skyPit: true},
+    mine: {sky1: '#120E1F', sky2: '#2A1F45', far: '#1E1733', far2: '#2B2148', stone: '#5B5470', stoneHi: '#7A7294', stoneLo: '#3C3650', mortar: '#2E2940',
+           moss: '#7C5CC4', moss2: '#A78BFA', vine: '#4C3A80', leaf: '#8B6FD6', pit: '#07050D', water: '#1A1430', waterHi: '#6D5BB0', jade: '#C084FC', jadeLo: '#7E22CE', jadeHi: '#F3E8FF'},
     sea: {sky1: '#04263B', sky2: '#0B5470', far: '#0A3A52', far2: '#0E4B66', stone: '#5C8A8C', stoneHi: '#86B3B0', stoneLo: '#3E6466', mortar: '#2F5052',
           moss: '#D9705A', moss2: '#F29E7E', vine: '#2E8B57', leaf: '#3FAE6B', pit: '#021521', water: '#032336', waterHi: '#0C4A6E'},
   };
@@ -418,6 +471,19 @@
       g.fillStyle = glow; g.fillRect(0, 0, W * T, H * T);
       for(let i = 0; i < W * 2; i++){ const x = (i * 97) % (W * T), y = H * T - ((t / 14 + i * 53) % (H * T)); g.fillStyle = i % 3 ? '#FFB347' : '#FF6A2A'; g.globalAlpha = 0.5 + 0.5 * Math.sin(t / 200 + i); g.fillRect(x + Math.sin(t / 400 + i) * 6, y, 3, 3) }
       g.globalAlpha = 1; return;
+    }
+    if(theme === 'sky'){
+      // Sky Bridges: soft clouds drifting past, far below and far above
+      for(let i = 0; i < W + 2; i++){ const cx = ((i * 157 + t / 40) % ((W + 4) * T)) - 2 * T, cy = T * (0.5 + (i * 53 % (H * 10)) / 10 * 0.9);
+        g.fillStyle = 'rgba(255,255,255,' + (0.45 + (i % 3) * 0.12) + ')'; g.beginPath(); g.arc(cx, cy, 16, 0, Math.PI * 2); g.arc(cx + 18, cy - 6, 20, 0, Math.PI * 2); g.arc(cx + 38, cy, 15, 0, Math.PI * 2); g.fill() }
+      return;
+    }
+    if(theme === 'mine'){
+      // Crystal Mine: glowing crystals in the walls and wooden mine beams
+      g.fillStyle = '#3A2A18'; for(let x = T; x < W * T; x += T * 4){ g.fillRect(x, 0, 8, H * T); g.fillRect(x - 10, T * 0.3, T * 0.9, 7) }
+      for(let i = 0; i < W * 1.5; i++){ const x = (i * 113) % (W * T), y = T * (0.4 + (i * 41 % (H * 10)) / 10 * 0.8), a = 0.4 + 0.3 * Math.sin(t / 500 + i);
+        g.fillStyle = 'rgba(192,132,252,' + a + ')'; g.beginPath(); g.moveTo(x, y - 9); g.lineTo(x + 5, y); g.lineTo(x, y + 5); g.lineTo(x - 5, y); g.fill() }
+      return;
     }
     if(theme === 'flood'){
       // the Flooding temple: water drips from cracks in the ceiling and little streams run down the walls
@@ -483,6 +549,7 @@
   function drawPit(g, w, x, t){
     const px = x * T, py = (w.H - 1) * T;
     g.fillStyle = C.pit; g.fillRect(px, py, T, T);
+    if(C.skyPit){ g.fillStyle = 'rgba(255,255,255,.75)'; const cx = px + ((t / 30 + x * 19) % T); g.beginPath(); g.arc(cx, py + T * 0.75, 10, 0, Math.PI * 2); g.arc(cx + 12, py + T * 0.7, 12, 0, Math.PI * 2); g.fill(); return }
     const top = theme === 'lava' ? 0.45 : C.riverHigh ? 0.35 : 0.62;
     g.fillStyle = C.water; g.fillRect(px, py + T * top, T, T * (1 - top));
     g.strokeStyle = C.waterHi; g.lineWidth = 2; g.beginPath();
@@ -577,6 +644,9 @@
       for(let i = 0; i < 3; i++){ g.beginPath(); g.ellipse(cx, by - 12 - i * 3, 13 - i * 2, 7 - i, 0, 0, Math.PI * 2); g.stroke() }
       g.strokeStyle = '#8C6A3C'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(cx, by - 12, 13, 7, 0, 0, Math.PI * 2); g.stroke();
       g.strokeStyle = '#C79A5B'; g.lineWidth = 4; g.beginPath(); g.moveTo(cx + 11, by - 9); g.quadraticCurveTo(cx + 18, by - 2, cx + 14, by + 3); g.stroke();
+    } else if(kind === 'plank'){
+      // a small stack of wooden planks
+      for(let i = 0; i < 3; i++){ g.fillStyle = i % 2 ? C.woodLo : C.wood; g.fillRect(cx - 16 + i * 2, by - 6 - i * 6, 30, 5); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(cx - 12 + i * 2, by - 5 - i * 6, 2, 3); g.fillRect(cx + 8 + i * 2, by - 5 - i * 6, 2, 3) }
     } else if(kind === 'blade'){
       // the Temple Blade: a long silver-blue blade with a glowing fire crystal in the hilt
       g.save(); g.translate(cx, by - 14); g.rotate(-Math.PI / 4);
@@ -593,6 +663,30 @@
       g.fillStyle = 'rgba(255,255,255,.55)'; g.beginPath(); g.arc(cx - 4, by - 16, 3, 0, Math.PI * 2); g.fill();
       g.fillStyle = '#fff'; heart(g, cx, by - 11, 4);
     }
+  }
+  // Clue stone (Unit 6): a stone tablet with a number carved in it. hero.read() reads it.
+  function drawSign(g, x, y, n){
+    const px = x * T + T / 2, by = y * T + T;
+    g.fillStyle = '#7A6848'; g.fillRect(px - 3, by - 14, 6, 14);
+    g.fillStyle = '#9AA59A'; g.strokeStyle = '#5E665A'; g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(px - 13, by - 38, 26, 26, 5) : g.rect(px - 13, by - 38, 26, 26); g.fill(); g.stroke();
+    g.font = 'bold 16px system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#1C292C'; g.fillText(String(n), px, by - 19); g.textAlign = 'left';
+  }
+  // Vault door (Unit 6): a round steel door with a number dial. hero.unlock(code) opens it.
+  function drawVault(g, x, y, t){
+    const px = x * T + T / 2, py = y * T + T / 2;
+    g.fillStyle = '#4B5563'; g.fillRect(x * T + 2, y * T - 4, T - 4, T + 4);
+    g.fillStyle = '#9CA3AF'; g.strokeStyle = '#374151'; g.lineWidth = 3; g.beginPath(); g.arc(px, py, 18, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.save(); g.translate(px, py); g.rotate(Math.sin(t / 900) * 0.4); g.strokeStyle = '#1F2937'; g.lineWidth = 2;
+    for(let i = 0; i < 8; i++){ g.rotate(Math.PI / 4); g.beginPath(); g.moveTo(10, 0); g.lineTo(15, 0); g.stroke() }
+    g.fillStyle = C.gold; g.beginPath(); g.arc(0, 0, 6, 0, Math.PI * 2); g.fill(); g.restore();
+    g.font = 'bold 11px system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = '#FDE68A'; g.fillText('CODE ?', px, y * T - 8); g.textAlign = 'left';
+  }
+  // A plank of the bridge the explorer built over a gap
+  function drawPlank(g, x, y){
+    const px = x * T, py = y * T;
+    g.fillStyle = C.wood; g.fillRect(px - 1, py, T + 2, 10); g.fillStyle = C.woodLo; g.fillRect(px - 1, py + 8, T + 2, 3);
+    g.fillStyle = '#3A2A10'; g.fillRect(px + 5, py + 3, 3, 3); g.fillRect(px + T - 8, py + 3, 3, 3);
+    g.strokeStyle = '#C79A5B'; g.lineWidth = 2; g.beginPath(); g.moveTo(px, py - 14); g.lineTo(px + T, py - 14); g.stroke();   // rope rail
   }
   // Floodgate wheel (Lesson 15): a brass wheel on a post. Water pours from the pipe above until it is shut. Dots = turns done / turns needed.
   function drawWheel(g, x, y, v, t, spin, H){
@@ -876,7 +970,7 @@
   PQ.drawHero = drawHero;
 
   // ---------- player: animates the events ----------
-  const DUR = {mine: 480, start: 200, step: 260, jump: 520, climb: 520, fall: 160, turn: 180, take: 380, drink: 600, attack: 420, hurt: 420, bump: 380, shrug: 600, open: 300, die: 900, win: 1200, print: 120, defend: 380, block: 460, call: 460, wheel: 380, pump: 360, hammer: 440};
+  const DUR = {mine: 480, start: 200, step: 260, jump: 520, climb: 520, fall: 160, turn: 180, take: 380, drink: 600, attack: 420, hurt: 420, bump: 380, shrug: 600, open: 300, die: 900, win: 1200, print: 120, defend: 380, block: 460, call: 460, wheel: 380, pump: 360, hammer: 440, read: 520, build: 700};
   PQ.Player = class {
     constructor(canvas, hooks = {}){ this.cv = canvas; this.g = canvas.getContext('2d'); this.hooks = hooks; this.speed = 1; this.t0 = performance.now(); this.loop = this.loop.bind(this); requestAnimationFrame(this.loop) }
     setLevel(level){
@@ -911,6 +1005,7 @@
         if(e.ko) for(let i = 0; i < 12; i++) this.spawn(gx * T + T / 2 + (Math.random() - 0.5) * 30, gy * T + T * 0.6, {vx: (Math.random() - 0.5) * 60, vy: -30 - Math.random() * 40, g: -20, life: 700, r: 5 + Math.random() * 4, c: 'rgba(230,230,220,.75)', shape: 'puff', delay: d * (e.swings || 1) * 0.8});
       }
       else if(e.a === 'hammer'){ this.burst(hx + prev.hero.dir * 10, hy - 22, ['#FFE08A', '#FF8A3D', '#fff'], e.made ? 26 : 10, e.made ? 160 : 110, {shape: 'star'}); this.shake = {at: performance.now() + 150 / sp, until: performance.now() + 300 / sp, mag: e.made ? 4 : 2} }
+      else if(e.a === 'build') this.puff(hx + prev.hero.dir * T, hy + 6, 'rgba(214,190,140,.8)', 8);
       else if(e.a === 'pump') this.burst(hx - 9, hy - 30, ['#FF6A2A', '#FFB347'], 6, 60, {g: -60});
       else if(e.a === 'wheel'){ this.puff(hx, hy - 10, 'rgba(200,240,255,.7)', e.shut ? 10 : 3); if(e.shut) this.burst(hx, hy - 40, ['#7FD0E6', '#fff'], 12, 90, {shape: 'star'}) }
       else if(e.a === 'mine') this.shake = {at: performance.now() + 120 / sp, until: performance.now() + 320 / sp, mag: 2.5};
@@ -946,6 +1041,7 @@
       this.effects(e, prev);
       if(e.a === 'win' && this.level && this.level.material){ const m = (root.PQ_MATERIALS || []).find(x => x.id === this.level.material); if(m) this.say = {text: m.icon + ' ' + m.name + ' found!', until: performance.now() + 2600 / this.speed, x: prev.hero.x, y: prev.hero.y, big: true} }
       if(e.a === 'hammer' && e.made){ const nm = {blade: '⚔️ The Temple Blade is ready!', pickaxe: '⛏️ A new pickaxe!', sword: '🗡️ A new sword!'}; this.say = {text: nm[e.made] || 'Ready!', until: performance.now() + 2200 / this.speed, x: prev.hero.x, y: prev.hero.y, big: e.made === 'blade'} }
+      if(e.a === 'read') this.say = {text: '❓ It says ' + e.n, until: performance.now() + 1300 / this.speed, x: prev.hero.x, y: prev.hero.y};
       if(e.a === 'wheel' && e.shut) this.say = {text: '💧 Floodgate shut!', until: performance.now() + 1400 / this.speed, x: prev.hero.x, y: prev.hero.y};
       if(e.a === 'take' && e.reward){ const gi = (root.PQ_GEAR || []).find(x => x.id === e.reward); this.say = {text: '🎁 ' + (gi ? gi.name : 'Treasure') + '!', until: performance.now() + 1800 / this.speed, x: prev.hero.x, y: prev.hero.y} }
       if(e.a === 'shrug' && e.say) this.say = {text: e.say, until: performance.now() + 1400 / this.speed, x: prev.hero.x, y: prev.hero.y};
@@ -980,6 +1076,9 @@
       (s.opened || []).forEach(k => { const [x, y] = k.split(',').map(Number); drawItem(g, 'open', x, y, t) });
       Object.keys(s.gates).forEach(k => { const [x, y] = k.split(',').map(Number); drawGate(g, x, y) });
       Object.entries(s.wheels || {}).forEach(([k, v]) => { const [x, y] = k.split(',').map(Number), turning = this.cur && this.cur.e.a === 'wheel' && this.cur.e.s.hero.x === x && this.cur.e.s.hero.y === y; drawWheel(g, x, y, turning ? this.cur.e.s.wheels[k] : v, t, turning ? Math.min(1, (t - this.cur.start) / this.cur.dur) * Math.PI / 3 - Math.PI / 3 : 0, w.H) });
+      Object.entries(w.signs || {}).forEach(([k, n]) => { const [x, y] = k.split(',').map(Number); drawSign(g, x, y, n) });
+      Object.keys(s.vaults || {}).forEach(k => { const [x, y] = k.split(',').map(Number); drawVault(g, x, y, t) });
+      { const bnow = this.cur && this.cur.e.a === 'build' ? this.cur.e.s.bridge : s.bridge; Object.keys(bnow || {}).forEach(k => { const [x, y] = k.split(',').map(Number); drawPlank(g, x, y) }) }
       if(s.forge) drawForge(g, this.cur && (this.cur.e.a === 'pump' || this.cur.e.a === 'hammer') ? this.cur.e.s.forge : s.forge, t, this.cur && this.cur.e.a === 'hammer');
       Object.entries(s.items).forEach(([k, it]) => { const [x, y] = k.split(',').map(Number); drawItem(g, it, x, y, t) });
       const hitKey = this.cur && this.cur.e.a === 'attack' && this.cur.e.hit;
@@ -1001,6 +1100,7 @@
         else if(e.a === 'climb'){ const a = Math.min(1, p * 1.6), b = Math.max(0, p * 2 - 1); hy = s.hero.y - a * (s.hero.y - to.y); hx = s.hero.x + (to.x - s.hero.x) * b; pose = 'climb' }
         else if(e.a === 'fall'){ hy = s.hero.y + (to.y - s.hero.y) * p * p; pose = 'jump' }
         else if(e.a === 'mine' || e.a === 'hammer'){ pose = 'attack'; ph = p }
+        else if(e.a === 'build'){ pose = 'attack'; ph = (p * 3) % 1 }
         else if(e.a === 'wheel' || e.a === 'pump'){ pose = 'defend'; hy = s.hero.y + Math.sin(p * Math.PI) * 0.06 }
         else if(e.a === 'attack'){ pose = 'attack'; ph = (p * (e.swings || 1)) % 1 }
         else if(e.a === 'defend' || e.a === 'block') pose = e.a;
@@ -1127,6 +1227,7 @@
         if(this.gain && t < this.gain.until){ const p = 1 - (this.gain.until - t) / 1600; g.globalAlpha = Math.max(0, 1 - p); g.fillStyle = '#FFE08A'; g.textAlign = 'right'; g.fillText('+' + this.gain.n, w.W * T - 12, 52 + p * 20); g.globalAlpha = 1; g.fillStyle = '#E6EEEC' }
       }
       if(w.gemsTotal){ g.fillText(st.gems + ' / ' + w.gemsTotal, rx, 23); rx -= g.measureText(st.gems + ' / ' + w.gemsTotal).width + 8; g.fillStyle = C.jade; g.beginPath(); g.moveTo(rx - 7, 8); g.lineTo(rx, 17); g.lineTo(rx - 7, 26); g.lineTo(rx - 14, 17); g.fill(); rx -= 28; g.fillStyle = '#E6EEEC' }
+      if(st.planks != null){ const tx = '🪵 ' + st.planks; g.fillText(tx, rx, 23); rx -= g.measureText(tx).width + 10 }
       if(st.keys){ g.fillText('key', rx, 23) }
       g.textAlign = 'left';
     }

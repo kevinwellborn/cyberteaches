@@ -394,8 +394,8 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
 
 <script src="pyrun.js?v=4"></script>
-<script src="levels.js?v=28"></script>
-<script src="game.js?v=16"></script>
+<script src="levels.js?v=29"></script>
+<script src="game.js?v=17"></script>
 <script src="sound.js?v=4"></script>
 <script src="../firebase-config.js"></script>
 <script src="../cloud.js?v=24"></script>
@@ -642,7 +642,7 @@ const player = new PQ.Player($('#stage'), {
     else if(e.a === 'attack') S(e.miss ? 'swing' : e.ko ? 'ko' : 'clang');
     else if(e.a === 'hurt') S('hurt'); else if(e.a === 'open') S('gate'); else if(e.a === 'bump') S('bump');
     else if(e.a === 'defend') S('shield'); else if(e.a === 'block') S('block'); else if(e.a === 'call') S('call');
-    else if(e.a === 'wheel') S(e.shut ? 'gate' : 'key'); else if(e.a === 'pump') S('swing'); else if(e.a === 'hammer') S(e.made ? 'chest' : 'clang');
+    else if(e.a === 'wheel') S(e.shut ? 'gate' : 'key'); else if(e.a === 'build') S('climb'); else if(e.a === 'read') S('pickup'); else if(e.a === 'pump') S('swing'); else if(e.a === 'hammer') S(e.made ? 'chest' : 'clang');
     else if(e.a === 'win'){ S(e.rescue ? 'rescue' : 'win'); PQSound.music(null) }
     else if(e.a === 'die'){ S(e.why === 'pit' ? (th === 'lava' ? 'lava' : 'splash') : e.why === 'spikes' ? 'spikes' : 'hurt'); setTimeout(() => S('lose'), 650); PQSound.music(null) }
     else if(e.a === 'print') showOut(e.text);
