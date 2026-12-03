@@ -9,6 +9,7 @@
 <style>
 :root{--ink:#1C292C;--muted:#5C6B6B;--line:#D5DCD4;--bg:#EEF1EC;--panel:#fff;--c:#2E9363;--gold:#C99A2E}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1100px;margin:0 auto;padding:16px}
 .bar .sp{flex:1}
@@ -47,9 +48,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperl
 .date b{display:block;font-size:18px;border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin-bottom:4px}
 .date span,.sign span{color:var(--muted);font-size:13px}
 .sign{text-align:center;min-width:240px}
-.sign .sig{font-family:'Great Vibes',cursive;font-size:58px;line-height:1.1;color:#1D2F6F;display:block;margin-bottom:-4px}
-.sign img{height:46px;display:block;margin:4px auto 2px}
-.sign .brand{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:16px}
+.sign .sig{font-family:'Great Vibes',cursive;font-size:60px;line-height:1.1;color:#1D2F6F;display:block;margin-bottom:-2px}
+.sign img{height:54px;display:block;margin:4px auto 0}
+.qr{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qr svg{width:96px;height:96px;display:block}
+.qr span{color:var(--muted);font-size:12px;line-height:1.3;max-width:170px}
+.shared{max-width:1056px;margin:0 auto 12px;background:#FFF6DA;border:1px solid #E8D48F;border-radius:12px;padding:10px 14px;font-size:15px}
 .sample{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:150px;color:rgba(200,64,47,.12);transform:rotate(-18deg)}
 @media print{
   @page{size:11in 8.5in;margin:0}
@@ -68,16 +72,17 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperl
   <button class="btn primary" id="printBtn">🖨 Print or save as PDF</button>
 </div>
 <div class="msg" id="msg" hidden></div>
-<div class="wrap" id="wrap" hidden><div class="cert" id="cert"></div></div>
+<div class="wrap" id="wrap" hidden><div class="shared noprint" id="shared" hidden>🎓 A CyberTeaches Python Quest certificate, shared from its QR code. <a href="./">Play Python Quest</a></div><div class="cert" id="cert"></div></div>
 
-<script src="levels.js?v=33"></script>
+<script src="levels.js?v=34"></script>
+<script src="qrcode.js?v=1"></script>
 <script src="../firebase-config.js"></script>
 <script src="../cloud.js?v=24"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
-const qs = new URLSearchParams(location.search), U = Number(qs.get('unit')) || 1, preview = qs.get('preview') === '1';
+const qs = new URLSearchParams(location.search), U = Number(qs.get('unit')) || 1, preview = qs.get('preview') === '1', view = qs.get('view') === '1';
 const unit = PQ_UNITS.find(x => x.u === U) || PQ_UNITS[0];
 document.documentElement.style.setProperty('--c', unit.color);
 
@@ -96,19 +101,29 @@ const KEY = 'cyberteaches:py';
 let stars = {}; try { stars = (JSON.parse(localStorage.getItem(KEY)) || {}).stars || {} } catch(e){}
 let name = '', shown = false;
 try { name = localStorage.getItem('pq.certName') || '' } catch(e){}
-const today = new Date().toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+// Shared view (from the QR code): the name and date come from the link, nothing is saved.
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+let day = new Date();
+if(view){ name = (qs.get('n') || '').slice(0, 40); const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(qs.get('d') || ''); if(m) day = new Date(+m[1], m[2] - 1, +m[3]) }
+const today = day.toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'});
+// QR code in the corner: opens this certificate online (shared view) on cyberteaches.com.
+function qrBlock(){
+  if(!window.qrcode) return '';
+  const url = 'https://cyberteaches.com/academy/python/certificate.html?unit=' + U + '&view=1&n=' + encodeURIComponent(name.trim() || 'Student') + '&d=' + iso(day);
+  try { const q = qrcode(0, 'M'); q.addData(url); q.make(); return `<div class="qr">${q.createSvgTag({cellSize: 3, margin: 0, scalable: true})}<span>Scan to view this certificate online</span></div>` } catch(e){ return '' }
+}
 
 function draw(){
   const done = PQ_UNIT_DONE(stars, U), prog = PQ_UNIT_PROGRESS(stars, U);
-  if(!done && !preview){
+  if(!done && !preview && !view){
     $('#bar').hidden = true; $('#wrap').hidden = true; const m = $('#msg'); m.hidden = false;
     m.innerHTML = prog.total ? `<h1>🎓 Unit ${U} certificate</h1><p>Finish every level of <b>Unit ${U} · ${esc(unit.title)}</b> to get your certificate with ${esc(unit.itemName.replace(/^The /, 'the '))} on it.</p>
       <div class="prog"><i style="width:${prog.solved / prog.total * 100}%"></i></div><p>${prog.solved} of ${prog.total} levels solved.</p><a class="btn primary" href="./">← Back to Python Quest</a>`
       : `<h1>🎓 Unit ${U} certificate</h1><p>Unit ${U} is coming soon.</p><a class="btn primary" href="./">← Back to Python Quest</a>`;
     return;
   }
-  $('#msg').hidden = true; $('#bar').hidden = false; $('#wrap').hidden = false;
-  const lessons = PQ_LESSONS.filter(l => l.unit === U && !l.soon && (PQ_UNIT_LESSONS(U).includes(l) || PQ_LEVELS.filter(v => v.lesson === l.n).every(v => stars[v.id])));
+  $('#msg').hidden = true; $('#bar').hidden = view; $('#wrap').hidden = false; $('#shared').hidden = !view;
+  const lessons = PQ_LESSONS.filter(l => l.unit === U && !l.soon && (PQ_UNIT_LESSONS(U).includes(l) || !view && PQ_LEVELS.filter(v => v.lesson === l.n).every(v => stars[v.id])));
   const shownName = name.trim() || (preview ? 'Student Name' : 'Your Name');
   $('#cert').innerHTML = `<div class="frame"></div><div class="in">
     <div class="head"><div class="kicker">CyberTeaches · Python Quest</div><div class="title">Certificate of Achievement</div>
@@ -116,9 +131,9 @@ function draw(){
       <p class="did">has completed <b>Unit ${U} · ${esc(unit.title)}</b> of Python Quest, writing real Python code.</p></div>
     <div class="body"><div><h3>Lessons completed</h3><ul>${lessons.map(l => `<li><b>${esc(l.label)}:</b> ${esc(l.title)}<br><small style="color:var(--muted)">${esc(l.topic)}</small></li>`).join('')}</ul></div>
       <div><h3>Skills achieved</h3><ul>${unit.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></div>
-    <div class="item"><div class="disc">${ITEMS[unit.item] || ''}</div><div class="iname">${esc(unit.itemName)}</div><div class="isub">Unit ${U} treasure</div></div>
+    <div class="item"><div class="disc">${ITEMS[unit.item] || ''}</div><div class="iname">${esc(unit.itemName)}</div><div class="isub">Unit ${U} treasure</div>${qrBlock()}</div>
     <div class="foot"><div class="date"><b>${esc(today)}</b><span>Date</span></div>
-      <div class="sign"><span class="sig">K.Wellborn</span><img src="../../logo.png" alt="CyberTeaches logo"><span class="brand">CyberTeaches</span></div></div>
+      <div class="sign"><span class="sig">CyberTeaches</span><img src="../../logo.png" alt="CyberTeaches logo"></div></div>
   </div>${preview && !done ? '<div class="sample">SAMPLE</div>' : ''}`;
   if(!shown){ shown = true; $('#nameIn').value = name }
   fit();
@@ -132,7 +147,7 @@ $('#printBtn').onclick = () => window.print();
 draw();
 // Signed in: use the student's name and the stars saved in their account (they may have played on another computer).
 const Cloud = window.Cloud;
-if(Cloud && Cloud.onChange) Cloud.onChange(c => {
+if(Cloud && Cloud.onChange && !view) Cloud.onChange(c => {
   if(!c.user) return;
   const py = (c.profile && c.profile.py) || {};
   Object.entries(py.stars || {}).forEach(([id, s]) => { stars[id] = Math.max(stars[id] || 0, s) });
