@@ -40,9 +40,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperl
 .body li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:700}
 .item{grid-row:2/4;grid-column:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:18px;text-align:center}
 .item .disc{width:210px;height:210px;border-radius:50%;background:radial-gradient(circle at 50% 45%,#fff 0,#FFF6DA 55%,#F3E3B5 100%);border:4px solid var(--gold);display:grid;place-items:center;box-shadow:inset 0 0 0 8px #fff}
-.item svg{width:160px;height:160px}
-.item .iname{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:19px;margin-top:10px}
-.item .isub{color:var(--muted);font-size:13px}
+.item .disc svg{width:150px;height:150px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.item .iname{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px;line-height:1.15}
+.item .isub{color:var(--muted);font-size:13px;margin-top:10px;letter-spacing:.08em;text-transform:uppercase}
 .foot{grid-column:1;display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px}
 .date{text-align:center;min-width:200px}
 .date b{display:block;font-size:18px;border-bottom:1.5px solid var(--ink);padding-bottom:4px;margin-bottom:4px}
@@ -86,7 +86,23 @@ const qs = new URLSearchParams(location.search), U = Number(qs.get('unit')) || 1
 const unit = PQ_UNITS.find(x => x.u === U) || PQ_UNITS[0];
 document.documentElement.style.setProperty('--c', unit.color);
 
-// The unit's special item, drawn here so it prints sharp at any size.
+// Army rank earned with each unit (Unit 1 Lieutenant ... Unit 7 General), with its insignia drawn as SVG so it prints sharp.
+const RANKS = ['Lieutenant', 'Captain', 'Major', 'Lieutenant Colonel', 'Colonel', 'Brigadier General', 'General'];
+function insignia(u){
+  const gold = '#C9971A', silver = '#9AA3AD';
+  const star = (x, y, r) => { const p = []; for(let k = 0; k < 10; k++){ const a = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 ? r * .45 : r; p.push((x + rr * Math.cos(a)).toFixed(1) + ',' + (y + rr * Math.sin(a)).toFixed(1)) } return `<polygon points="${p.join(' ')}" fill="${silver}" stroke="#6F7883" stroke-width=".6"/>` };
+  const leaf = c => `<path d="M20 5c7 3 11 9 10 17-1 6-5 10-10 12-5-2-9-6-10-12-1-8 3-14 10-17z" fill="${c}"/><path d="M20 10v22M20 18l-5-4M20 18l5-4M20 25l-5-3M20 25l5-3" stroke="${c === gold ? '#7A5A08' : '#5F6872'}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+  const art = [
+    `<rect x="14" y="7" width="12" height="26" rx="2" fill="${gold}"/>`,
+    `<rect x="8" y="7" width="10" height="26" rx="2" fill="${silver}"/><rect x="22" y="7" width="10" height="26" rx="2" fill="${silver}"/>`,
+    leaf(gold), leaf(silver),
+    `<g fill="${silver}" stroke="#5F6872" stroke-width=".7" stroke-linejoin="round"><polygon points="17,17 2,8 4,13 1,14 5,18 3,20 8,22 6,24 12,24 16,25"/><polygon points="23,17 38,8 36,13 39,14 35,18 37,20 32,22 34,24 28,24 24,25"/><polygon points="16,29 24,29 26,36 20,33 14,36"/><ellipse cx="20" cy="22" rx="5" ry="8"/><circle cx="20" cy="12" r="3.6"/><polygon points="22.5,11 27,12.5 22.5,14"/></g><path d="M6 15l9 4M5 19l10 3M9 23l7 1M34 15l-9 4M35 19l-10 3M31 23l-7 1" stroke="#5F6872" stroke-width=".7"/>`,
+    star(20, 20, 13),
+    star(11, 11, 8) + star(29, 11, 8) + star(11, 29, 8) + star(29, 29, 8),
+  ];
+  return `<svg viewBox="0 0 40 40">${art[Math.max(0, Math.min(u - 1, art.length - 1))]}</svg>`;
+}
+// Older unit treasure drawings (kept for reference; the certificate now shows the rank).
 const ITEMS = {
   hammer: `<svg viewBox="0 0 200 200"><g transform="rotate(-35 100 100)"><rect x="90" y="70" width="20" height="120" rx="8" fill="#8B5A2B"/><rect x="94" y="74" width="5" height="112" rx="2" fill="#A97142"/><rect x="88" y="150" width="24" height="10" rx="3" fill="#5E3B1A"/><rect x="88" y="166" width="24" height="10" rx="3" fill="#5E3B1A"/><rect x="40" y="32" width="120" height="48" rx="8" fill="#6B7780"/><rect x="40" y="32" width="120" height="14" rx="7" fill="#9AA6AE"/><rect x="40" y="32" width="22" height="48" rx="6" fill="#56616A"/><rect x="138" y="32" width="22" height="48" rx="6" fill="#56616A"/></g></svg>`,
   iron: `<svg viewBox="0 0 200 200"><polygon points="40,130 55,70 100,45 150,60 170,115 140,160 75,165" fill="#6E6A66"/><polygon points="55,70 100,45 150,60 120,85 75,90" fill="#8E8984"/><polygon points="120,85 150,60 170,115 135,120" fill="#5B5753"/><polygon points="40,130 55,70 75,90 70,140" fill="#57534F"/><g fill="#C4622D"><circle cx="95" cy="110" r="9"/><circle cx="125" cy="135" r="7"/><circle cx="80" cy="140" r="6"/><circle cx="140" cy="100" r="5"/></g><g fill="#E8894E"><circle cx="92" cy="107" r="3"/><circle cx="123" cy="132" r="2.5"/></g><g fill="#D9D4CF"><circle cx="105" cy="62" r="3"/><circle cx="70" cy="100" r="2"/></g></svg>`,
@@ -117,7 +133,7 @@ function draw(){
   const done = PQ_UNIT_DONE(stars, U), prog = PQ_UNIT_PROGRESS(stars, U);
   if(!done && !preview && !view){
     $('#bar').hidden = true; $('#wrap').hidden = true; const m = $('#msg'); m.hidden = false;
-    m.innerHTML = prog.total ? `<h1>🎓 Unit ${U} certificate</h1><p>Finish every level of <b>Unit ${U} · ${esc(unit.title)}</b> to get your certificate with ${esc(unit.itemName.replace(/^The /, 'the '))} on it.</p>
+    m.innerHTML = prog.total ? `<h1>🎓 Unit ${U} certificate</h1><p>Finish every level of <b>Unit ${U} · ${esc(unit.title)}</b> to get your certificate and the rank of <b>${esc(RANKS[U - 1] || 'General')}</b>.</p>
       <div class="prog"><i style="width:${prog.solved / prog.total * 100}%"></i></div><p>${prog.solved} of ${prog.total} levels solved.</p><a class="btn primary" href="./">← Back to Python Quest</a>`
       : `<h1>🎓 Unit ${U} certificate</h1><p>Unit ${U} is coming soon.</p><a class="btn primary" href="./">← Back to Python Quest</a>`;
     return;
@@ -131,7 +147,7 @@ function draw(){
       <p class="did">has completed <b>Unit ${U} · ${esc(unit.title)}</b> of Python Quest, writing real Python code.</p></div>
     <div class="body"><div><h3>Lessons completed</h3><ul>${lessons.map(l => `<li><b>${esc(l.label)}:</b> ${esc(l.title)}<br><small style="color:var(--muted)">${esc(l.topic)}</small></li>`).join('')}</ul></div>
       <div><h3>Skills achieved</h3><ul>${unit.skills.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div></div>
-    <div class="item"><div class="disc">${ITEMS[unit.item] || ''}</div><div class="iname">${esc(unit.itemName)}</div><div class="isub">Unit ${U} treasure</div>${qrBlock()}</div>
+    <div class="item"><div class="disc">${insignia(U)}</div><div class="isub">Rank earned</div><div class="iname">${esc(RANKS[U - 1] || 'General')}</div>${qrBlock()}</div>
     <div class="foot"><div class="date"><b>${esc(today)}</b><span>Date</span></div>
       <div class="sign"><span class="sig">CyberTeaches</span><img src="../../logo.png" alt="CyberTeaches logo"></div></div>
   </div>${preview && !done ? '<div class="sample">SAMPLE</div>' : ''}`;
