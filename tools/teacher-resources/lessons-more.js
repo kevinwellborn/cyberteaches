@@ -241,7 +241,7 @@ module.exports = [
     misconceptions: ['Thinking repeat while runs at least once (it checks first).', 'Mixing up while (stops on no) and until (stops on yes).', 'Writing a loop where nothing inside changes the answer.', 'Forgetting to turn after the while loop stops at a rock.'],
     support: 'act out a while loop: one student is the rover, the class answers the check before every step.', extension: '3 stars on 22.8 and 22.10; rewrite a Lesson 6 puzzle with repeat while and compare.',
     connections: ['<b>Everyday life:</b> "while the pot is boiling, stir" and "while it is raining, keep the umbrella open".', '<b>Careers:</b> game loops run "while the game is not over", checking the player\'s moves many times a second.'],
-    next: 'functions with inputs: give your function a number so one function can do short and long jobs.',
+    next: 'give your function a number so one function can do short and long jobs.',
   },
 },
 
@@ -412,7 +412,7 @@ module.exports = [
     misconceptions: ['Choosing a number in the call menu instead of steps.', 'Changing steps before the first call, so the first call is already too big.', 'Forgetting change steps, so every call is the same size.', 'Mixing up the steps box and the n box.'],
     support: 'write the numbers for every call on the map first, then find the start and the change; start with puzzles 25.2 and 25.3.', extension: '3 stars on 25.9 and 25.10; design a pattern with a change of +2 or −2.',
     connections: ['<b>Everyday life:</b> training plans grow a little each week: run 1 lap, then 2, then 3.', '<b>Careers:</b> artists who code draw spirals and patterns by calling one drawing function with a growing size.'],
-    next: 'lists: keep many numbers in one list and let "for each item in list" call the function with each one.',
+    next: 'keep many numbers in one list and let "for each item in list" call the function with each one.',
   },
 },
 
