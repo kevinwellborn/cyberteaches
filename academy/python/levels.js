@@ -21,7 +21,7 @@ window.PQ_LESSONS = [
    intro: 'Your program can use more than one object. hero moves, sword attacks, shield blocks. Each one is object.method(value).'},
   {n: 23, practiceOf: 3, tag: 'P3', label: 'Practice 3', title: 'Battle practice', topic: 'Practice: sword.attack(n), shield.defend(n) + gadgets', color: '#8E2C3A',
    intro: 'Practice objects and methods. Read each guard: red marks are hit points, the blade number is its strike. Pick the right object, the right method, and the right number.'},
-  {n: 4, title: 'Look before you leap', topic: 'if / elif / else', color: '#2F6FDE',
+  {n: 4, title: 'Look before you leap (if / else)', topic: 'if / elif / else', color: '#2F6FDE',
    intro: 'An if statement lets your program make a decision. if hero.ahead() == \'pit\': runs its body only when that is True.'},
   {n: 24, practiceOf: 4, tag: 'P4', label: 'Practice 4', title: 'Decision practice', topic: 'Practice: if / elif / else + gadgets', color: '#2459B8',
    intro: 'Practice making decisions. The temples change every time you press Run, so look with hero.here() and hero.ahead(), then decide what to do.'},
