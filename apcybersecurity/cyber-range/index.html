@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice on a Cyber Range | Free Cyber Ranges for AP Cybersecurity | CyberTeaches</title>
+<meta name="description" content="What a cyber range is, the rules of the range, free cyber range and practice sites for AP Cybersecurity classes (CYBER.ORG Range, picoCTF, TryHackMe free rooms, NICE Challenge Project / XP Cyber), practice ideas for Labs 1-5, and setup tips for teachers.">
+<link rel="canonical" href="https://cyberteaches.com/apcybersecurity/cyber-range/">
+<meta property="og:title" content="Practice on a Cyber Range | CyberTeaches">
+<meta property="og:description" content="Free cyber range and practice sites for AP Cybersecurity students and teachers, with practice ideas matched to Labs 1-5.">
+<meta property="og:url" content="https://cyberteaches.com/apcybersecurity/cyber-range/">
+<meta property="og:image" content="https://cyberteaches.com/yt-banner.jpg">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../exam/exam.css?v=2">
+<style>
+.rules{list-style:none;padding:0;margin:0}
+.rules li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.rules li:last-child{border-bottom:0}
+.rules .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-family:var(--f-display)}
+.sites td:first-child{font-weight:700;min-width:150px}
+.sites td{min-width:120px}
+.sites small{display:block;font-weight:400;color:var(--muted);margin-top:4px}
+.unit{border-left:6px solid var(--u);padding-left:16px}
+.unit h3{margin-top:0}
+.unit .lab{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.unit ul{margin:8px 0 0;padding-left:20px}
+.syllabus{font-family:var(--f-mono);font-size:15px;background:var(--panel-2);border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;margin:10px 0}
+.book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--accent-soft);border-color:transparent;margin-top:28px}
+.book img{width:120px;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.book h2{margin:6px 0 4px;font-size:24px}
+@media (max-width:560px){.book{grid-template-columns:1fr}.book img{width:110px}}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head><body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="../"><img class="logo" src="../../logo.png" alt="" width="36" height="36">AP Cybersecurity</a>
+  <span class="spacer"></span>
+  <nav class="nav" aria-label="Main"><a href="../#/">Units</a><a href="../#/labs">Labs</a><a href="../exam/">Practice exams</a><a href="./" class="on">Cyber range</a><a href="../resources/">For teachers</a><a href="../../">All courses</a></nav>
+</header>
+<main>
+<div class="eyebrow">AP Cybersecurity &middot; Hands-on practice</div>
+<h1>Practice on a Cyber Range</h1>
+<p class="lead">Free places to practice the skills from the course and the book's labs, with rules for staying safe and ideas for every unit.</p>
+
+<h2>What a cyber range is</h2>
+<div class="card">
+  <p style="margin:0">A <b>cyber range</b> is a safe, practice-only environment that runs in your web browser. It gives you practice machines, logs, and tools, so you can practice attacking and defending systems <b>without touching real systems</b>. If something breaks, you reset it and try again. Nothing you do on a range reaches a real school, home, or business network.</p>
+</div>
+
+<h2>Rules of the range</h2>
+<div class="card">
+  <ol class="rules">
+    <li><span class="n">1</span><span><b>Only use the range your teacher gives you.</b> Practice on the range and accounts your class is set up with.</span></li>
+    <li><span class="n">2</span><span><b>Never try these techniques on a real network.</b> That includes your school network, your home network, and any other real system. Doing so can be against school rules and the law.</span></li>
+    <li><span class="n">3</span><span><b>Use practice data only.</b> Never type real passwords, names, or personal information into a practice machine.</span></li>
+    <li><span class="n">4</span><span><b>Report anything unexpected to your teacher.</b> If you see something odd, or think you reached something outside the range, stop and tell your teacher.</span></li>
+  </ol>
+</div>
+
+<h2>Free cyber range and practice sites</h2>
+<p class="muted">Checked on each site's official page in December 2026. Sites change their plans, so check the current page before you sign up a class.</p>
+<div class="tablewrap card" style="padding:0">
+<table class="sites">
+  <thead><tr><th>Site</th><th>Who it's for</th><th>Cost</th><th>Teacher account needed?</th><th>Best for (units)</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><a href="https://cyber.org/" target="_blank" rel="noopener">CYBER.ORG Range</a></td>
+      <td>K-12 classes in the United States and U.S. territories. Not open to colleges or other organizations.</td>
+      <td>Free for U.S. K-12 educators</td>
+      <td>Yes. Only K-12 educators can apply for an account. The teacher creates student logins.</td>
+      <td>Units 3, 4 and 5: practice machines for firewall rules, Linux hardening, and encryption</td>
+    </tr>
+    <tr>
+      <td><a href="https://picoctf.org/" target="_blank" rel="noopener">picoCTF</a><small>Carnegie Mellon University (now part of CyLab Security Academy)</small></td>
+      <td>Everyone. Aimed at middle and high school students age 13 and older.</td>
+      <td>Free</td>
+      <td>No. Students can register on their own (ages 13-17 need a parent's email). A teacher can create a classroom with an invite code, or batch-register students.</td>
+      <td>Units 1, 4 and 5: reading logs and files, Linux commands, hashing and cryptography puzzles</td>
+    </tr>
+    <tr>
+      <td><a href="https://tryhackme.com/free-rooms" target="_blank" rel="noopener">TryHackMe (free rooms)</a></td>
+      <td>Anyone with a free account. Hundreds of free rooms.</td>
+      <td>Free rooms are free (no credit card). Premium and classroom plans cost money.</td>
+      <td>No for free rooms. Each student makes a free account. Teacher classroom tools are a paid plan.</td>
+      <td>Units 1, 3 and 4: phishing and log analysis, networking and firewalls, Linux basics</td>
+    </tr>
+    <tr>
+      <td><a href="https://www.xpcyber.com/" target="_blank" rel="noopener">NICE Challenge Project</a><small>Now called XP Cyber</small></td>
+      <td>Educators at accredited U.S. schools and colleges, and their students.</td>
+      <td>Free (grant-funded, no range fees)</td>
+      <td>Yes. An educator requests a Curator account, completes verification and an onboarding webinar, then gives students access. Students can't sign up on their own.</td>
+      <td>Units 3 and 4: realistic network and device security challenges</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="small muted">These are outside sites, not CyberTeaches. Each has its own terms and age rules. CyberTeaches is not connected with any of them.</p>
+
+<h2>Practice ideas by unit</h2>
+<p>Each idea matches a lab in the book. Do the lab first, then practice the same skill on a range.</p>
+<div class="card unit" style="--u:#2F6FDE">
+  <div class="lab">Unit 1 &middot; Lab 1</div>
+  <h3>Phishing &amp; Suspicious Login Investigation</h3>
+  <ul><li>Read a login log and spot the attack: many failed logins, odd times, or logins from far-away places.</li><li>Look at practice emails and list the phishing signs: a fake sender domain, urgent wording, and links that go somewhere else.</li></ul>
+</div>
+<div class="card unit" style="--u:#2E9363">
+  <div class="lab">Unit 2 &middot; Lab 2</div>
+  <h3>Physical Security Walk-Through</h3>
+  <ul><li>Review a badge or camera log and find tailgating: two people entering on one badge swipe, or a door held open.</li><li>Write down which control (badge reader, camera, guard, mantrap) would stop it.</li></ul>
+</div>
+<div class="card unit" style="--u:#D97E16">
+  <div class="lab">Unit 3 &middot; Lab 3</div>
+  <h3>Firewall Rules</h3>
+  <ul><li>Write firewall rules that allow what a network needs and block the rest.</li><li>Test traffic against your rules, then read the firewall log to see what was allowed and what was dropped.</li></ul>
+</div>
+<div class="card unit" style="--u:#C2417A">
+  <div class="lab">Unit 4 &middot; Lab 4</div>
+  <h3>Harden and Monitor a Linux Device</h3>
+  <ul><li>Manage users and set file permissions (<code>useradd</code>, <code>chmod</code>, <code>chown</code>).</li><li>Turn on the firewall with <code>ufw</code> and allow only the services you need.</li><li>Read <code>/var/log/auth.log</code> and find a password attack.</li></ul>
+</div>
+<div class="card unit" style="--u:#7A4FD0">
+  <div class="lab">Unit 5 &middot; Lab 5</div>
+  <h3>Encrypt, Sign, and Protect Data</h3>
+  <ul><li>Hash a file with <code>sha256sum</code>, change one letter, and hash it again.</li><li>Encrypt and decrypt a file with OpenSSL.</li><li>Check a digital signature and explain what it proves.</li></ul>
+</div>
+<div class="box b">No range yet? Start with the free <a href="../#/labs">CyberTeaches labs</a> (Phishing Spotter, Firewall Rule Builder, Log Detective, and more). They run in the browser with nothing to install.</div>
+
+<h2>For teachers</h2>
+<div class="card">
+  <h3 style="margin-top:0">How to set up a class on a range</h3>
+  <ol>
+    <li><b>Pick one range</b> from the table that fits your school (for example, a U.S. K-12 class can use the CYBER.ORG Range at no cost).</li>
+    <li><b>Request your educator account</b> on the site's official page. Some sites verify that you are a teacher first, so allow a few days.</li>
+    <li><b>Check with your school</b> that the site is allowed on your network and fits your district's student data rules.</li>
+    <li><b>Create your class</b> and add students using the site's own tools (teacher-made logins, an invite code, or student sign-up).</li>
+    <li><b>Go over the Rules of the range</b> above on day one, and have students agree to them before the first lab.</li>
+    <li><b>Assign the matching lab</b> from the book, then the range practice for that unit.</li>
+  </ol>
+  <h3>Sample syllabus line</h3>
+  <div class="syllabus">Students use [range name] to complete Labs 1-5 and additional hands-on practice.</div>
+  <p class="muted small" style="margin:0">Replace [range name] with the range you chose. More lesson plans, slides, and classwork are in <a href="../resources/">For teachers</a>.</p>
+</div>
+
+<section class="card book">
+  <a href="https://www.amazon.com/dp/B0HMFKHXQ3" target="_blank" rel="noopener"><img src="../../book-cover.jpg" alt="Cover of Kevin Wellborn's AP® Cybersecurity Course Text &amp; Study Guide" width="120"></a>
+  <div>
+    <span class="label">The companion book</span>
+    <h2>Kevin Wellborn's AP® Cybersecurity Course Text &amp; Study Guide</h2>
+    <div class="muted" style="margin-bottom:8px">by Kevin Wellborn</div>
+    <p style="margin:0 0 10px">The book's Labs 1-5 match the practice ideas on this page.</p>
+    <div class="row"><a class="btn primary" href="https://www.amazon.com/dp/B0HMFKHXQ3" target="_blank" rel="noopener">Get the book</a><a class="btn" href="../#/book">About the book</a></div>
+  </div>
+</section>
+</main>
+<footer class="site">AP® is a trademark registered by the College Board, which is not affiliated with, and does not endorse, this website.</footer>
+</div>
+</body></html>
