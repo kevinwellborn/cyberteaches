@@ -1179,7 +1179,7 @@ module.exports = [
     misconceptions: ['Firing at every step without if tank ahead and running out of shells.', 'Putting the check in the main program, so it runs only once.', 'Forgetting to turn back to face the road at the end of the function.', 'Changing the steps box inside the function when it should change between calls.'],
     support: 'build the function and test it with one call; give students the long program and ask them to circle the part that comes back.', extension: '3 stars on 19.5 and 19.10; design a patrol road with tanks on both sides for a partner.',
     connections: ['<b>Everyday life:</b> a morning routine is a function with checks: if it is raining, take an umbrella.', '<b>Careers:</b> robot programmers write functions like "check for obstacles" and call them many times a second.'],
-    next: 'Congratulations! Students have finished the functions unit. More lessons (Destroy walls) are coming soon. Students can return to any lesson for 3 stars.',
+    next: 'Congratulations! Students have finished the functions unit. Next, they blast cracked walls with charges and open gates with keys.',
   },
 },
 ];
