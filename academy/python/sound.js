@@ -143,7 +143,7 @@
     });
   }
   // world = 'jungle' | 'river' | 'lava' | 'sea', or null to stop
-  function music(world){ want = world ? (SONGS[world] ? world : 'jungle') : null; if(ctx || !want) startMusic() }
+  function music(world){ want = world ? (SONGS[world] ? world : world === 'flood' ? 'river' : 'jungle') : null; if(ctx || !want) startMusic() }
   function setMuted(m){ muted = m; if(master) master.gain.value = m ? 0 : 1; startMusic() }
   function setMusicOff(off){ musicOff = off; try { localStorage.setItem('pq.music', off ? 'off' : 'on') } catch(e){} startMusic() }
   // quieter music while the narrator talks
