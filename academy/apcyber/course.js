@@ -34,7 +34,7 @@ function award(c, stars){
 // ---------- locks ----------
 // Signed out or not in a class: Unit 1 is open. In a class: only the lessons the teacher opened (classes/{code}.cyOpen,
 // Lesson 1.1 by default). Approved teachers and the admin see every lesson.
-let staff = false, inClass = false, classOpen = new Set([CY.FIRST]), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
+let staff = true, inClass = false, classOpen = new Set([CY.FIRST]), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
 const isLocked = id => {
   if(staff) return false;
   if(!inClass) return +id.split('.')[0] !== 1;
