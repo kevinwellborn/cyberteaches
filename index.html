@@ -52,6 +52,8 @@ h1,h2,h3{font-family:var(--f-h);margin:0;line-height:1.15;letter-spacing:-.02em;
 a{color:inherit;text-decoration:none}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--teal);color:var(--teal-ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
 .wrap{max-width:1160px;margin:0 auto;padding-left:max(24px, env(safe-area-inset-left, 0px));padding-right:max(24px, env(safe-area-inset-right, 0px))}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;padding:12px 20px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
 .btn.primary{background:var(--teal);color:var(--teal-ink)} .btn.primary:hover{filter:brightness(.92)}
@@ -198,6 +200,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 </style>
 <script async src="/analytics.js?v=1"></script>
 </head><body>
+<a class="skip" href="#main">Skip to main content</a>
 
 <div class="announce">New: free CTE pathway pilots for schools and districts. <a href="cte/">See the pathways</a></div>
 
@@ -215,7 +218,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
   <a class="btn primary sm" href="academy/teacher.html">Teacher Dashboard</a>
 </div></header>
 
-<main>
+<main id="main">
 <section class="hero"><div class="wrap">
   <div>
     <span class="pill"><i></i>Free CTE curriculum for schools and districts</span>
@@ -390,10 +393,15 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div><h2>Teachers</h2><ul><li><a href="cte/">CTE programs and districts</a></li><li><a href="teachers/">For teachers</a></li><li><a href="homeschool/">Homeschool</a></li><li><a href="academy/teacher.html">Teacher Dashboard</a></li><li><a href="academy/resources/">Teacher resources</a></li></ul></div>
     <div><h2>More</h2><ul><li><a href="vocabulary/">Vocabulary lists</a></li><li><a href="learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="#book">Books</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div>
   </div>
-  <div class="legal"><span>© CyberTeaches · Kevin Wellborn</span><span>AP® is a trademark of the College Board, which does not endorse this site.</span></div>
+  <div class="legal"><span>© CyberTeaches · Kevin Wellborn</span><span class="ct-legal-links"><a href="about/">About</a> · <a href="privacy/">Privacy</a> · <a href="terms/">Terms</a> · <a href="accessibility/">Accessibility</a> · <a href="about/#contact">Contact</a></span><span>AP® is a trademark of the College Board, which does not endorse this site.</span></div>
 </div></footer>
 <script>
 // The coding course used to live here. Send its old links (?class=CODE join links, #puzzle-3, #home) to academy/.
 (function(){ if (/[?&]class=/.test(location.search) || /^#(puzzle-\d+|home)$/.test(location.hash)) location.replace('academy/' + location.search + location.hash); })();
 </script>
+<!--ct-legal--><style>:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.ct-legal{clear:both;margin:28px auto 0;padding:14px 16px 18px;max-width:1100px;border-top:1px solid rgba(128,128,128,.3);font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;text-align:center}
+.ct-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px;margin:0 6px;display:inline-block;padding:2px 0}
+@media print{.ct-legal{display:none}}</style>
+<footer class="ct-legal" aria-label="Site information">© CyberTeaches · <a href="about/">About</a><a href="privacy/">Privacy</a><a href="terms/">Terms</a><a href="accessibility/">Accessibility</a><a href="about/#contact">Contact</a></footer><!--/ct-legal-->
 </body></html>

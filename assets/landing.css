@@ -137,6 +137,22 @@ form.pilot .hp{position:absolute;left:-9999px;width:1px;height:1px}
 .formmsg{margin:0;font-size:15px;min-height:1.4em}
 .formmsg.ok{color:#1F7A55;font-weight:600}
 .formmsg.err{color:#C0392B;font-weight:600}
+/* Skip link (keyboard users jump past the header) and plain-language policy pages (about, privacy, terms, accessibility). */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--teal);color:var(--teal-ink);padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.prose{max-width:74ch}
+.prose h2{font-size:clamp(22px,2.6vw,27px);margin:38px 0 10px}
+.prose h3{font-size:18px;margin:24px 0 6px}
+.prose p,.prose li{color:var(--ink-2)}
+.prose ul,.prose ol{padding-left:22px;display:grid;gap:6px}
+.prose table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+.prose th,.prose td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.prose th{background:var(--panel-2)}
+.tldr{background:var(--teal-soft);border:1px solid var(--line);border-left:5px solid var(--teal);border-radius:var(--r);padding:18px 22px;margin:0 0 8px}
+.tldr h2{margin:0 0 8px;font-size:20px}
+.tldr ul{margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px;margin:14px 0 0}
+.updated{font-size:14px;color:var(--muted);margin-top:10px}
 @media (max-width:900px){ .band .wrap{grid-template-columns:repeat(2,1fr)} form.pilot .two{grid-template-columns:minmax(0,1fr)} }
 
 @media (max-width:900px){
