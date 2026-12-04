@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 5.4 Classwork · Asymmetric Cryptography</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 5.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Cybersecurity · Lesson 5.4 classwork</span><h1>Asymmetric Cryptography</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> asymmetric encryption</span><span>public key</span><span>private key</span><span>digital signature</span><span>certificate</span><span>certificate authority</span><span>data in transit</span></div>
+  <h2>Part A · Which key? <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write which key is used (whose, and public or private).</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Task</th><th>Key used</th><th>Why</th></tr></thead>
+    <tbody><tr><td>1</td><td>Ana sends Leo a secret</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Leo reads Ana&#39;s secret</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Ana signs a message</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Leo checks Ana&#39;s signature</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>A website proves its identity</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Follow the HTTPS connection <span class="pts">Analyze risk · Detect attacks</span></h2>
+  <div class="mail" style=";white-space:pre-line">Maya connects to her bank at a coffee shop.
+1. The browser receives a certificate for &quot;bank-secure-login.co&quot;.
+2. It is signed by &quot;Free Cert Service&quot;, which the browser does not trust.
+3. The browser shows: &quot;Your connection is not private.&quot;
+4. Maya thinks: &quot;I&#39;ll just click Continue.&quot;</div>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What two clues show something is wrong?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What attack might be happening, and what should Maya do?</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Symmetric or asymmetric? <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write which kind of cryptography fits best, and why.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Encrypting a whole 500 GB disk</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Sharing a secret key with a website you have never visited</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Proving a software update came from the company</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> To send Ana a secret, encrypt with…</p><ol type="A"><li>Ana&#39;s public key</li><li>Ana&#39;s private key</li><li>Your public key</li><li>No key</li></ol></div>
+  <div class="mc"><p><b>12.</b> A digital signature is made with the sender&#39;s…</p><ol type="A"><li>Private key</li><li>Public key</li><li>Password hash</li><li>Certificate authority</li></ol></div>
+  <div class="mc"><p><b>13.</b> Who signs website certificates?</p><ol type="A"><li>A certificate authority</li><li>The user</li><li>The Wi-Fi router</li><li>The browser</li></ol></div>
+  <div class="mc"><p><b>14.</b> After the start, HTTPS encrypts the data with…</p><ol type="A"><li>A symmetric session key</li><li>The private key only</li><li>A Caesar cipher</li><li>Nothing</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Why must a private key never be shared?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>asymmetric encryption</b> <span class="es" lang="es">(cifrado asimétrico)</span></li><li><b>public key</b> <span class="es" lang="es">(clave pública)</span></li><li><b>private key</b> <span class="es" lang="es">(clave privada)</span></li><li><b>digital signature</b> <span class="es" lang="es">(firma digital)</span></li><li><b>certificate</b> <span class="es" lang="es">(certificado)</span></li></ol>
+    <ol class="mm" type="a"><li>a file that links a public key to an identity</li><li>the key only the owner keeps</li><li>proof of who sent a message and that it was not changed</li><li>encryption with a public and private key pair</li><li>the key you share with anyone</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 📬 Anyone can use my ___ key.</p><div class="opts"><span><b>a)</b> public</span><span><b>b)</b> private</span><span><b>c)</b> house</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔑 Only I keep my ___ key.</p><div class="opts"><span><b>a)</b> private</span><span><b>b)</b> public</span><span><b>c)</b> car</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>public</span><span>private</span><span>sign</span><span>certificate</span></div>
+  <p class="frame"><b>17.</b> I share my <span class="gap"></span> key.</p>
+  <p class="frame"><b>18.</b> I never share my <span class="gap"></span> key.</p>
+  <p class="frame"><b>19.</b> I <span class="gap"></span> the file to prove it is from me.</p>
+  <p class="frame"><b>20.</b> The website shows a <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

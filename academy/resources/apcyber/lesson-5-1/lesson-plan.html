@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 5.1 Lesson Plan · Application and Data Attacks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 5.1</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Cybersecurity Classroom Edition · Unit 5: Securing Applications and Data</span><h1>Lesson 5.1: Application and Data Attacks</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 5 · Securing Applications and Data<br><b>Online</b> Lesson 5.1: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn that many application attacks come from trusting user input. They recognize SQL injection, cross-site scripting, broken access control and directory traversal in inputs, URLs and logs, and connect each attack to the CIA triad and to data breaches.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Explain why apps must not trust user input.</li><li>Recognize SQL injection and XSS attempts in inputs and logs.</li><li>Identify broken access control and directory traversal.</li><li>Define a data breach and connect app attacks to the CIA triad.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Detect attacks:</b> spot injection attempts in inputs and logs.</li><li><b>Analyze risk:</b> explain what each attack harms.</li><li><b>Mitigate risk:</b> name the weakness behind each attack.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-05</b> Give examples to illustrate how sensitive data can be affected by malware and other attacks.</li><li><b>3B-NI-04</b> Compare ways software developers protect devices and information from unauthorized access.</li><li><b>3A-NI-06</b> Recommend security measures to address various scenarios based on factors such as efficiency, feasibility, and ethical impacts.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, Information and Communication Technologies (ICT) sector: anchor standards and the Information Support and Services pathway (A). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>ICT A5.2</b> Identify potential attack vectors and security threats.</li><li><b>ICT A5.3</b> Use preventive measures, such as strong passwords and avoiding social engineering.</li><li><b>ICT 8.8</b> Explain legal and ethical issues such as hacking, scamming and privacy breaches.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: explain cause and effect: what happens when an app trusts input.</li><li><b>ELD-SC.Explain</b> Compare two attacks using both and but.</li><li><b>ELD-SC.Argue</b> Describe evidence from a log using because</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>input</b></td><td>data a person types or sends into an app</td><td lang="es">entrada</td></tr><tr><td><b>SQL injection</b></td><td>typing database commands into an input box</td><td lang="es">inyección SQL</td></tr><tr><td><b>database</b></td><td>an organized place where an app stores data</td><td lang="es">base de datos</td></tr><tr><td><b>cross-site scripting (XSS)</b></td><td>putting a script into a page so it runs for other users</td><td lang="es">secuencia de comandos en sitios cruzados</td></tr><tr><td><b>access control</b></td><td>rules about who can see or change data</td><td lang="es">control de acceso</td></tr><tr><td><b>data breach</b></td><td>when private data is seen or stolen without permission</td><td lang="es">filtración de datos</td></tr><tr><td><b>directory traversal</b></td><td>using ../ to reach files outside the allowed folder</td><td lang="es">recorrido de directorios</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 5.1 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=CnPrMU_w0Yc" target="_blank" rel="noopener">short lesson video</a> (in class) and <a href="https://www.youtube.com/watch?v=-SzzS_6paAE" target="_blank" rel="noopener">the longer "explained" video</a> (homework)</li>
+        <li>Printed <a href="classwork.html">Lesson 5.1 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcyber</b>, Lesson 5.1 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 5.1 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Cybersecurity tab). New classes start with only Lesson 1.1 open.</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Remind students that all messages, links and logs in the lesson are safe practice copies. Never click real suspicious links.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Fill in the blank <span class="sl">Slide 3</span></td><td>What would happen if the guard followed the card exactly? Reveal: The guard trusted the input. Apps do the same thing in SQL injection: the attacker adds commands where the app expected only a name.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 5.1 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 7</span></td><td>Never trust input; SQL injection vs. XSS; Other weaknesses. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Name the attack <span class="sl">Slide 8</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 9</span></td><td>Students read the Learn step for Lesson 5.1 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. <b>Homework:</b> watch the longer CyberTeaches video and write one example from it.</td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Untrusted input is the root of many attacks. SQL injection targets the database, XSS targets other users&#39; browsers, and broken access control lets users see data that is not theirs.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 9</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 10</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 11</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 12</span></td><td>Which two lines are attacks? Name each one. What weakness did each attack use?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;HTTPS stops SQL injection.&quot; HTTPS encrypts traffic; it does not check what the input says.</li><li>&quot;XSS attacks the server.&quot; XSS runs in other users&#39; browsers.</li><li>&quot;Hiding a link keeps a page private.&quot; If the app does not check access, anyone who types the address gets in.</li></ul>
+      <h2>Career connection</h2>
+      <p>Application security engineers and web penetration testers look for injection and access control flaws before attackers do. Bug bounty hunters get paid for reporting them.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “This input is an attack because ___.” “The app trusted ___ when it should have ___.” “This attack harms ___ (confidentiality, integrity or availability).”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 5.2: Access Controls.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Cybersecurity Classroom Edition · cyberteaches.com/academy/apcyber · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

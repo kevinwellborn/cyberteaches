@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 5.3 Lesson Plan · Protecting Data with Cryptography</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 5.3</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Cybersecurity Classroom Edition · Unit 5: Securing Applications and Data</span><h1>Lesson 5.3: Protecting Data with Cryptography</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 5 · Securing Applications and Data<br><b>Online</b> Lesson 5.3: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn the vocabulary of encryption (plaintext, ciphertext, cipher, key), encrypt and decrypt with a Caesar cipher, explain why it is weak (brute force, frequency analysis), and connect symmetric encryption, AES and key space to protecting data at rest. They contrast encryption with hashing.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Define plaintext, ciphertext, cipher and key.</li><li>Encrypt and decrypt with a Caesar cipher.</li><li>Explain why small key spaces are easy to brute force.</li><li>Describe symmetric encryption and AES for data at rest.</li><li>Contrast encryption and hashing.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Mitigate risk:</b> choose encryption to protect stored data.</li><li><b>Analyze risk:</b> judge cipher strength by key space.</li><li><b>Detect attacks:</b> recognize brute force against weak ciphers.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-06</b> Recommend security measures to address various scenarios based on factors such as efficiency, feasibility, and ethical impacts.</li><li><b>3A-NI-07</b> Compare various security measures, considering tradeoffs between the usability and security of a computing system.</li><li><b>3B-NI-04</b> Compare ways software developers protect devices and information from unauthorized access.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, Information and Communication Technologies (ICT) sector: anchor standards and the Information Support and Services pathway (A). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>ICT A5.3</b> Use preventive measures, such as strong passwords and avoiding social engineering.</li><li><b>ICT A5.2</b> Identify potential attack vectors and security threats.</li><li><b>ICT 8.8</b> Explain legal and ethical issues such as hacking, scamming and privacy breaches.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: explain a process step by step with sequence words.</li><li><b>ELD-SC.Explain</b> Compare two methods using comparative words.</li><li><b>ELD-SC.Argue</b> Describe a pattern (letter shifts) in their own words</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>plaintext</b></td><td>readable data before encryption</td><td lang="es">texto plano</td></tr><tr><td><b>ciphertext</b></td><td>scrambled data after encryption</td><td lang="es">texto cifrado</td></tr><tr><td><b>key</b></td><td>the secret that locks and unlocks encrypted data</td><td lang="es">clave</td></tr><tr><td><b>symmetric encryption</b></td><td>one shared key to encrypt and decrypt</td><td lang="es">cifrado simétrico</td></tr><tr><td><b>AES</b></td><td>the modern standard for symmetric encryption</td><td lang="es">AES (estándar de cifrado avanzado)</td></tr><tr><td><b>key space</b></td><td>how many possible keys there are</td><td lang="es">espacio de claves</td></tr><tr><td><b>data at rest</b></td><td>stored data, like files on a drive</td><td lang="es">datos en reposo</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 5.3 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=XVhPSRG65ys" target="_blank" rel="noopener">short lesson video</a> (in class) and <a href="https://www.youtube.com/watch?v=674fCF6BnWE" target="_blank" rel="noopener">the longer "explained" video</a> (homework)</li>
+        <li>Printed <a href="classwork.html">Lesson 5.3 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcyber</b>, Lesson 5.3 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 5.3 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Cybersecurity tab). New classes start with only Lesson 1.1 open.</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Remind students that all messages, links and logs in the lesson are safe practice copies. Never click real suspicious links.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Secret message <span class="sl">Slide 3</span></td><td>What does it say? How did you figure it out? Reveal: I LIKE CYBER. You shifted each letter back 1. That is a Caesar cipher with a key of 1, and it shows why tiny key spaces are easy to break.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 5.3 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 7</span></td><td>How encryption works; Caesar: easy to break; Modern symmetric encryption. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Caesar practice (key 3) <span class="sl">Slide 8</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 9</span></td><td>Students read the Learn step for Lesson 5.3 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. <b>Homework:</b> watch the longer CyberTeaches video and write one example from it.</td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Plaintext + key + cipher = ciphertext. Symmetric = one shared key, fast, used for data at rest (AES). Longer keys mean a bigger key space. Hashing is one-way; encryption is two-way.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 9</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 10</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 11</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 12</span></td><td>Decrypt it. Why would AES be a better choice for real data?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;Encryption and hashing are the same.&quot; Encryption can be reversed with the key; hashing cannot.</li><li>&quot;A secret method is enough.&quot; Modern security keeps the key secret; the method (AES) is public and well tested.</li><li>&quot;Longer keys are only a little stronger.&quot; Each extra bit doubles the number of keys.</li></ul>
+      <h2>Career connection</h2>
+      <p>Cryptographers design and test ciphers. Security engineers choose encryption for databases, disks and backups and manage the keys.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “The plaintext ___ becomes the ciphertext ___.” “This is symmetric because ___.” “A longer key is safer because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 5.4: Asymmetric Cryptography.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Cybersecurity Classroom Edition · cyberteaches.com/academy/apcyber · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>
