@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 1.3 Lesson Plan · Best Practices for Public Networks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 1.3</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Cybersecurity Classroom Edition · Unit 1: Introduction to Security</span><h1>Lesson 1.3: Best Practices for Public Networks</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 1 · Introduction to Security<br><b>Online</b> Lesson 1.3: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students examine why shared networks are risky: open Wi-Fi without encryption, evil twin hotspots, on-path attacks, auto-join and shoulder surfing. They compare protections (VPN, phone hotspot, HTTPS, WPA3, device settings), practice deciding which tasks are safe on public Wi-Fi, and recommend a travel policy for an organization.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Describe eavesdropping, evil twin, on-path and shoulder surfing risks on public networks.</li><li>Explain how a VPN, HTTPS and WPA2/WPA3 each protect data.</li><li>Identify risky device settings and fix them.</li><li>Decide which activities are safe on public Wi-Fi.</li><li>Recommend a public network policy for an organization.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Detect attacks:</b> recognize an evil twin and a certificate warning.</li><li><b>Analyze risk:</b> decide which tasks are risky on a shared network.</li><li><b>Mitigate risk:</b> choose VPNs, hotspots and safe settings.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-05</b> Give examples to illustrate how sensitive data can be affected by malware and other attacks.</li><li><b>3A-NI-06</b> Recommend security measures to address various scenarios based on factors such as efficiency, feasibility, and ethical impacts.</li><li><b>3A-NI-07</b> Compare various security measures, considering tradeoffs between the usability and security of a computing system.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, Information and Communication Technologies (ICT) sector: anchor standards and the Information Support and Services pathway (A). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>ICT A5.2</b> Identify potential attack vectors and security threats.</li><li><b>ICT A5.3</b> Use preventive measures, such as strong passwords and avoiding social engineering.</li><li><b>ICT 2.6</b> Use digital media and technology safely, legally and responsibly.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: compare two networks using comparative language (safer, riskier).</li><li><b>ELD-SC.Explain</b> Explain how a VPN works with a cause-and-effect sentence.</li><li><b>ELD-SC.Argue</b> Give advice using modal verbs: &quot;You should ___ because ___.&quot;</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>public Wi-Fi</b></td><td>a wireless network shared with strangers, like at a cafe</td><td lang="es">Wi-Fi público</td></tr><tr><td><b>evil twin</b></td><td>a fake hotspot that copies the name of a real one</td><td lang="es">gemelo malvado (punto de acceso falso)</td></tr><tr><td><b>eavesdropping</b></td><td>secretly capturing data sent over a network</td><td lang="es">espionaje (escuchar a escondidas)</td></tr><tr><td><b>VPN</b></td><td>a virtual private network that encrypts all your traffic</td><td lang="es">red privada virtual</td></tr><tr><td><b>on-path attack</b></td><td>an attacker secretly sits between you and the site you use</td><td lang="es">ataque de intermediario</td></tr><tr><td><b>auto-join</b></td><td>a setting that connects to remembered networks by itself</td><td lang="es">conexión automática</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 1.3 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=bOFPI8XkjzM" target="_blank" rel="noopener">short lesson video</a> (in class) and <a href="https://www.youtube.com/watch?v=9Un8c3uMypw" target="_blank" rel="noopener">the longer "explained" video</a> (homework)</li>
+        <li>Printed <a href="classwork.html">Lesson 1.3 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcyber</b>, Lesson 1.3 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 1.3 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Cybersecurity tab). New classes start with only Lesson 1.1 open.</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Remind students that all messages, links and logs in the lesson are safe practice copies. Never click real suspicious links.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Which network would you join? <span class="sl">Slide 3</span></td><td>You are at the airport. Which network would you join? Why? Reveal: You cannot tell from the names alone. Any of them could be an evil twin. Check the airport signs or ask staff, or use your phone hotspot.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 1.3 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 7</span></td><td>Shared network, shared risk; Evil twins and on-path attacks; Your public Wi-Fi toolkit. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Safe or wait? <span class="sl">Slide 8</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 9</span></td><td>Students read the Learn step for Lesson 1.3 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. <b>Homework:</b> watch the longer CyberTeaches video and write one example from it.</td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Confirm the network name, use a VPN or hotspot, stick to HTTPS, and turn off auto-join and sharing.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 9</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 10</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 11</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 12</span></td><td>Name one risk. Name two things you would do before submitting.</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;A password on the Wi-Fi means it is private.&quot; Everyone at the cafe has the same password.</li><li>&quot;A VPN makes me anonymous and safe from everything.&quot; It encrypts traffic; it does not stop phishing, malware or shoulder surfing.</li><li>&quot;Certificate warnings are just glitches.&quot; On public Wi-Fi they can mean an on-path attack.</li></ul>
+      <h2>Career connection</h2>
+      <p>Network administrators design guest Wi-Fi with WPA3, client isolation and captive portals, and IT staff set VPN policies for employees who travel.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “Public Wi-Fi is risky because ___.” “A VPN protects me by ___.” “Before I connect, I ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 1.4: AI-Based Cyber Attacks.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Cybersecurity Classroom Edition · cyberteaches.com/academy/apcyber · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

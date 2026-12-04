@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 1.5 Lesson Plan · AI in Cyber Defense</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 1.5</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Cybersecurity Classroom Edition · Unit 1: Introduction to Security</span><h1>Lesson 1.5: AI in Cyber Defense</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 1 · Introduction to Security<br><b>Online</b> Lesson 1.5: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Defenders face more data than people can read. Students learn how AI helps with spam filtering, anomaly detection against a baseline, malware classification and alert summaries; classify outcomes as true or false positives and negatives; analyze a login log; and argue for keeping a human in the loop. They explore the tuning trade-off and how attackers try to fool or poison defensive AI.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Describe how defenders use AI to detect attacks.</li><li>Explain baselines and anomaly detection.</li><li>Classify detection outcomes as true/false positives/negatives.</li><li>Explain why false negatives are the most dangerous.</li><li>Justify keeping a human in the loop and describe the tuning trade-off.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Detect attacks:</b> find anomalies in a log.</li><li><b>Analyze risk:</b> compare false positives and false negatives.</li><li><b>Mitigate risk:</b> decide which decisions need a human.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-05</b> Give examples to illustrate how sensitive data can be affected by malware and other attacks.</li><li><b>3A-NI-08</b> Explain tradeoffs when selecting and implementing cybersecurity recommendations.</li><li><b>3A-IC-24</b> Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</li><li><b>3B-DA-05</b> Use data analysis tools and techniques to identify patterns in data representing complex systems.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, Information and Communication Technologies (ICT) sector: anchor standards and the Information Support and Services pathway (A). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>ICT A5.2</b> Identify potential attack vectors and security threats.</li><li><b>ICT A5.3</b> Use preventive measures, such as strong passwords and avoiding social engineering.</li><li><b>ICT 8.8</b> Explain legal and ethical issues such as hacking, scamming and privacy breaches.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: classify examples using category words (true positive, false negative).</li><li><b>ELD-SC.Explain</b> Compare two outcomes: &quot;A false negative is worse than a false positive because ___.&quot;.</li><li><b>ELD-SC.Argue</b> Justify an opinion: &quot;A human should decide because ___.&quot;</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>anomaly detection</b></td><td>finding activity that is different from normal</td><td lang="es">detección de anomalías</td></tr><tr><td><b>baseline</b></td><td>what normal activity looks like</td><td lang="es">línea base</td></tr><tr><td><b>false positive</b></td><td>an alert for something that is actually harmless</td><td lang="es">falso positivo</td></tr><tr><td><b>false negative</b></td><td>a real attack that the system misses</td><td lang="es">falso negativo</td></tr><tr><td><b>human in the loop</b></td><td>a person reviews and approves important AI decisions</td><td lang="es">humano en el proceso</td></tr><tr><td><b>alert</b></td><td>a warning from a security tool</td><td lang="es">alerta</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 1.5 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=WWfbUp8B-NI" target="_blank" rel="noopener">short lesson video</a> (in class) and <a href="https://www.youtube.com/watch?v=FfcYIwPeH5c" target="_blank" rel="noopener">the longer "explained" video</a> (homework)</li>
+        <li>Printed <a href="classwork.html">Lesson 1.5 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcyber</b>, Lesson 1.5 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 1.5 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Cybersecurity tab). New classes start with only Lesson 1.1 open.</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Remind students that all messages, links and logs in the lesson are safe practice copies. Never click real suspicious links.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>The smoke alarm <span class="sl">Slide 3</span></td><td>Which of these is the worst? Why? Reveal: Number 2 (a false negative) is the most dangerous. Number 1 is a false positive (annoying), number 3 is a true positive (working).</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 1.5 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 7</span></td><td>Too much data for humans alone; Four outcomes; Human in the loop. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>True or false, positive or negative? <span class="sl">Slide 8</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 9</span></td><td>Students read the Learn step for Lesson 1.5 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. <b>Homework:</b> watch the longer CyberTeaches video and write one example from it.</td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: AI finds the needle in the haystack; humans decide. False negatives are the most dangerous mistakes.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 9</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 10</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 11</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 12</span></td><td>Which outcome is this? Why is it dangerous? What could the team change?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;AI security means humans aren&#39;t needed.&quot; People review alerts and make high-impact decisions.</li><li>&quot;More alerts is always better.&quot; Too many false positives cause alert fatigue, and real attacks get missed.</li><li>&quot;A false positive is worse than a false negative.&quot; Missing a real attack is usually far worse.</li></ul>
+      <h2>Career connection</h2>
+      <p>SOC analysts triage AI-generated alerts every shift, and detection engineers tune the rules and models to balance false positives and false negatives.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “This is a false positive because ___.” “AI helps defenders by ___.” “A human should decide when ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 2.1: Cyber Foundations.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Cybersecurity Classroom Edition · cyberteaches.com/academy/apcyber · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

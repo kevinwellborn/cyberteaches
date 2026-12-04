@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 1.3 Slides · Best Practices for Public Networks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Cybersecurity · Unit 1 · Lesson 1.3</span>
+  <h1 style="margin:18px 0 22px">Best Practices for Public Networks</h1>
+  <p style="font-size:32px;max-width:940px">Evil twins, eavesdropping and how to stay safe on public Wi-Fi</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcyber</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Describe eavesdropping, evil twin, on-path and shoulder surfing risks on public networks.</li><li>Explain how a VPN, HTTPS and WPA2/WPA3 each protect data.</li><li>Identify risky device settings and fix them.</li><li>Decide which activities are safe on public Wi-Fi.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Which network would you join?</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line">📶 Airport_Free_WiFi
+📶 SFO Free WiFi
+📶 SFO_Free_WiFi_FAST
+📶 iPhone (Jordan)</div>
+  <p style="font-size:28px;margin:14px 0 0">You are at the airport. Which network would you join? Why?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">You cannot tell from the names alone. Any of them could be an evil twin. Check the airport signs or ask staff, or use your phone hotspot.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/bOFPI8XkjzM" title="CyberTeaches video: AP Cybersecurity 1.3" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/bOFPI8XkjzM</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Homework or review: the longer video youtu.be/9Un8c3uMypw. Unit review video before the unit test: youtu.be/DwZiTmwjmOQ.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Big idea</span>
+  <h2>Shared network, shared risk</h2>
+  <div style="font-size:30px"><p>On public Wi-Fi you share the network with strangers. An <b>open network</b> sends data through the air without Wi-Fi encryption.</p><p>Anyone nearby could try <b>eavesdropping</b>: capturing that traffic.</p></div>
+  <div class="note">Ask how many students joined a free network this week. Most will say yes.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Know the attacks</span>
+  <h2>Evil twins and on-path attacks</h2>
+  <div class="types"><div><b>Evil twin</b>A fake hotspot with a trusted name</div><div><b>On-path</b>The attacker sits between you and the internet</div><div><b>Auto-join</b>Devices reconnect to any remembered name</div><div><b>Shoulder surfing</b>Reading your screen in person</div></div>
+  <div class="note">Draw the path: laptop → evil twin → internet. The attacker sees and can change everything in between.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Mitigate risk</span>
+  <h2>Your public Wi-Fi toolkit</h2>
+  <div class="types"><div><b>Confirm</b>Ask staff for the exact name</div><div><b>Encrypt</b>VPN, or your phone hotspot</div><div><b>HTTPS</b>Never click past certificate warnings</div><div><b>Settings</b>Auto-join, file sharing off; firewall on</div></div>
+  <div class="note">A VPN protects traffic, not your screen. Pair it with a privacy screen in crowded places.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Safe or wait?</h2>
+  <p class="sc"><b>1.</b> Checking sports scores on cafe Wi-Fi <span class="reveal"><span class="tag">Safe</span></span></p>
+  <p class="sc"><b>2.</b> Paying rent on hotel Wi-Fi without a VPN <span class="reveal"><span class="tag">Wait (or use VPN/hotspot)</span></span></p>
+  <p class="sc"><b>3.</b> Ignoring a certificate warning to reach your email <span class="reveal"><span class="tag">Never</span></span></p>
+  <p class="sc"><b>4.</b> Joining &quot;Starbucks_Free_2&quot; because the real one is slow <span class="reveal"><span class="tag">Risky: possible evil twin</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcyber</b> → Lesson <b>1.3</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Name the risk and the fix</li><li><b>Part B</b> Fix the settings</li><li><b>Part C</b> Give advice</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">An attacker sets up a wireless access point named &quot;Airport_WiFi&quot; next to the real one. Which attack is this?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>Evil twin</li><li>Brute force</li><li>SQL injection</li><li>Tailgating</li></ol>
+  <p class="reveal" style="font-size:28px"><b>A.</b> Evil twin</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line">You are at the library. Your laptop shows two networks: &quot;CityLibrary&quot; and &quot;CityLibrary-Free.&quot; You need to submit a college application with your personal information.</div>
+  <p style="font-size:28px;margin-top:16px">1. Name one risk. &nbsp; 2. Name two things you would do before submitting.</p>
+  <p class="reveal" style="font-size:26px">Evil twin or eavesdropping · ask staff for the real network, use a VPN or phone hotspot, check for HTTPS, turn off file sharing.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

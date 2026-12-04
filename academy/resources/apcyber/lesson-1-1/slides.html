@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 1.1 Slides · Understanding Social Engineering</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Cybersecurity · Unit 1 · Lesson 1.1</span>
+  <h1 style="margin:18px 0 22px">Understanding Social Engineering</h1>
+  <p style="font-size:32px;max-width:940px">Phishing, pretexting, tailgating and the levers attackers pull</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcyber</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Define social engineering and explain why attackers target people instead of technology.</li><li>Identify phishing, spear phishing, smishing, vishing, pretexting, baiting and tailgating.</li><li>Name the psychological lever used in a message.</li><li>Find the warning signs in a suspicious email, text or phone call.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Would you open it?</h2>
+  <div class="mail" style="font-size:24px"><div class="h">From: School IT &lt;it-support@schooI-portal.net&gt;<br>Subject: Action required: password expires today</div><div style="white-space:pre-line">Your password expires in 2 hours. Keep your account active here: portal-login-check.net</div></div>
+  <p style="font-size:28px;margin:14px 0 0">Would you click? Vote, then write one reason.</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">It is fake. &quot;schooI&quot; uses a capital I instead of a lowercase l, the link goes to another domain, and the 2-hour deadline is urgency.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/prpLC7ohABg" title="CyberTeaches video: AP Cybersecurity 1.1" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/prpLC7ohABg</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Homework or review: the longer video youtu.be/vVh1zAwasdM. Unit review video before the unit test: youtu.be/DwZiTmwjmOQ.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Big idea</span>
+  <h2>Social engineering: hacking the human</h2>
+  <div style="font-size:30px"><p><b>Social engineering</b> tricks a person into giving away information, money or access.</p><p>It is often easier to fool one person than to break strong technology. The goal: a password, a payment, a download or a door held open.</p></div>
+  <div class="note">Ask: why would an attacker call a receptionist instead of hacking the server?</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Know the attacks</span>
+  <h2>Types of social engineering</h2>
+  <div class="types"><div><b>Phishing</b>A fake email from a &quot;trusted&quot; sender</div><div><b>Spear phishing</b>Aimed at one person, using their details</div><div><b>Smishing / vishing</b>Phishing by text / by phone call</div><div><b>Pretexting</b>A made-up story to get information</div><div><b>Baiting</b>A free prize or a USB drive as bait</div><div><b>Tailgating</b>Following someone through a locked door</div></div>
+  <div class="note">Have students give an example of each from their own life. Package-delivery scam texts are very common.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Why it works</span>
+  <h2>Seven levers</h2>
+  <div class="types"><div><b>Urgency</b>&quot;Act in 1 hour!&quot;</div><div><b>Authority</b>&quot;This is the principal.&quot;</div><div><b>Fear</b>&quot;Your account was hacked.&quot;</div><div><b>Scarcity</b>&quot;Only 3 left.&quot;</div><div><b>Curiosity</b>&quot;See who viewed your photo.&quot;</div><div><b>Helpfulness</b>&quot;Can you hold the door?&quot;</div><div><b>Consensus</b>&quot;Everyone already signed up.&quot;</div><div style="background:var(--lv);color:#fff"><b>The trick</b>Make you act before you think</div></div>
+  <div class="note">Many messages use more than one lever. These names appear on AP-style questions.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Mitigate risk</span>
+  <h2>Stop, verify, report</h2>
+  <div class="types"><div><b>Stop</b>Pressure is a warning sign. Slow down.</div><div><b>Verify</b>Use a separate, trusted channel: a number you already have, a site you type yourself.</div><div><b>Report</b>Tell IT or a trusted adult. Then delete it.</div></div>
+  <div class="note">The most tested idea: verification must happen outside the suspicious message. MFA limits the damage if a password is stolen.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Name the lever</h2>
+  <p class="sc"><b>1.</b> &quot;This is Principal Johnson. Buy 5 gift cards and text me the codes.&quot; <span class="reveal"><span class="tag">Authority</span></span></p>
+  <p class="sc"><b>2.</b> &quot;Your package can&#39;t be delivered. Pay a $1.99 fee in 24 hours.&quot; <span class="reveal"><span class="tag">Urgency</span></span></p>
+  <p class="sc"><b>3.</b> &quot;Only 10 free concert tickets left. Log in to claim yours.&quot; <span class="reveal"><span class="tag">Scarcity</span></span></p>
+  <p class="sc"><b>4.</b> A person carrying boxes asks you to swipe them into the building. <span class="reveal"><span class="tag">Helpfulness (tailgating)</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcyber</b> → Lesson <b>1.1</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Name the lever</li><li><b>Part B</b> Analyze the email</li><li><b>Part C</b> What should they do?</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which of the following best explains why social engineering attacks are often successful?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>They exploit weaknesses in encryption algorithms.</li><li>They exploit human trust and emotions to get around technical controls.</li><li>They require physical access to a server room.</li><li>They only work on outdated operating systems.</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> They exploit human trust and emotions to get around technical controls.</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <div class="mail" style="font-size:24px;max-width:640px"><div class="h">Text from +1 (555) 013-2209</div><div style="white-space:pre-line">Bank fraud team: your card was used in another state. Reply with your card number and PIN within 10 minutes to stop the charge.</div></div>
+  <p style="font-size:28px;margin-top:16px">1. Which lever is used? &nbsp; 2. Name one warning sign. &nbsp; 3. What should you do?</p>
+  <p class="reveal" style="font-size:26px">Urgency and fear · banks never ask for a PIN by text · do not reply; call the number on the back of the card or use the bank app.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

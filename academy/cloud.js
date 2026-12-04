@@ -233,6 +233,17 @@
   Cloud.watchPyBoard = (code, cb) => db.collection('classes').doc(code).collection('pyBoard')
     .onSnapshot(s => cb(s.docs.map(d => ({uid: d.id, ...d.data()}))), e => { console.error(e); cb(null, e) });
 
+  // AP Cybersecurity Classroom Edition (academy/apcyber/): stars per challenge in their own field (cy.stars = {'1.1-3': 3, ...}).
+  // The course page batches changes (a save at most every few seconds, and when the page is hidden), so a lesson costs only a few writes.
+  Cloud.saveCy = async ({stars}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who();
+    await db.collection('users').doc(uid).set({...base, cy: {stars}}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, cy: {stars}}, {merge: true});
+    Cloud.profile = {...Cloud.profile, cy: {stars}};
+  };
+
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.
