@@ -23,7 +23,6 @@ module.exports = function build({ ROOT, SITE, vocabHub, lessonIndex }) {
     if (!t) throw new Error(`No lesson ${dir} ${id}`);
     return `<a href="../${t.href}">${esc(text || t.title)}</a>`;
   };
-  const navItems = [['cte/', 'CTE programs'], ['teachers/', 'Teachers'], ['homeschool/', 'Homeschool'], ['learn-to-code/', 'Learn to code'], ['learn-cybersecurity/', 'Cybersecurity'], ['vocabulary/', 'Vocabulary']];
 
   function layout({ slug, title, desc, h1, eyebrow, lead, ctas, shot, body, faq, crumb }) {
     const url = SITE + slug;
@@ -58,13 +57,6 @@ ${data.map(ld).join('\n')}
 <script async src="/analytics.js?v=1"></script>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site"><div class="wrap bar">
-  <a class="brand" href="../"><img src="../logo.png" alt="" width="32" height="32">CyberTeaches</a>
-  <nav class="nav" aria-label="Main">
-    ${navItems.map(([href, name]) => `<a href="../${href}"${href === slug ? ' aria-current="page"' : ''}>${name}</a>`).join('\n    ')}
-    <a href="../#courses">All courses</a>
-  </nav>
-</div></header>
 <main id="main">
 <section class="hero${shot ? '' : ' solo'}"><div class="wrap">
   <div>
@@ -81,15 +73,6 @@ ${faq ? `<section class="block faq"><div class="wrap">
   ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('\n  ')}
 </div></section>` : ''}
 </main>
-<footer class="site"><div class="wrap">
-  <div class="cols">
-    <div><a class="brand" href="../"><img src="../logo.png" alt="" width="32" height="32">CyberTeaches</a><p style="margin:14px 0 0;max-width:32ch">Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn.</p></div>
-    <div><h2>Courses</h2><ul><li><a href="../academy/">Rover Coding</a></li><li><a href="../academy/python/">Python Quest</a></li><li><a href="../app-builder/">App Builder</a></li><li><a href="../apcsp/">AP CSP</a></li><li><a href="../apcsa/">AP CSA (Java)</a></li><li><a href="../apcybersecurity/">AP Cybersecurity</a></li><li><a href="../networking/">AP Networking</a></li><li><a href="../securityplus/">Security+</a></li></ul></div>
-    <div><h2>Who it's for</h2><ul><li><a href="../cte/">CTE programs and districts</a></li><li><a href="../teachers/">Teachers</a></li><li><a href="../homeschool/">Homeschool families</a></li><li><a href="../learn-to-code/">Students learning to code</a></li><li><a href="../learn-cybersecurity/">Cybersecurity learners</a></li></ul></div>
-    <div><h2>Study</h2><ul><li><a href="../vocabulary/">Vocabulary lists</a></li><li><a href="../apcybersecurity/exam/">AP Cybersecurity practice exams</a></li><li><a href="../apcsp/exam/">AP CSP practice exam</a></li><li><a href="../apcsa/exam/">AP CSA practice exams</a></li><li><a href="../academy/resources/">Teacher resources</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></li></ul></div>
-  </div>
-  <div class="legal"><span>© CyberTeaches · ${OPERATOR}</span><span class="ct-legal-links"><a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../accessibility/">Accessibility</a> · <a href="../about/#contact">Contact</a></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div>
-</div></footer>
 </body></html>
 `;
     fs.mkdirSync(path.join(ROOT, slug), { recursive: true });
