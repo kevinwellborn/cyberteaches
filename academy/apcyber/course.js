@@ -79,7 +79,7 @@ function renderHome(){
       const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + CY.solved(data.stars, L.id), 0);
       return `<section class="unit" style="${uStyle(u.u)}"><div class="uhead"><span class="ubadge">U${u.u}</span><div><h2>Unit ${u.u}: ${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
         <div class="uprog">${tot ? `${sol}/${tot} challenges<div class="bar"><i style="width:${tot ? sol / tot * 100 : 0}%"></i></div>` : 'Coming soon'}</div></div>
-        ${os.map(lessonRow).join('')}${reviewRow(u.u)}</section>` }).join('')}`;
+        ${os.map(lessonRow).join('')}${reviewRow(u.u)}${certRow(u.u)}</section>` }).join('')}`;
 }
 
 // ---------- unit review: study guide + quiz ----------
@@ -92,6 +92,13 @@ function reviewRow(u){
   if(!reviewOpen(u)) return `<div class="lessonrow locked review"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and unit quiz</small></span><span class="st">🔒 Locked</span></div>`;
   return `<a class="lessonrow review${r && r.best >= 80 ? ' done' : ''}" href="#R${u}"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and a ${reviewQs(u).length}-question unit quiz</small></span>
     <span class="st">${r ? `Best <span class="sc" title="Best quiz score out of 100">${r.best}</span>` : 'Not taken yet'}</span></a>`;
+}
+// Unit certificate row: earned when every challenge of the unit is solved.
+function certRow(u){
+  const ls = CY.LESSONS.filter(L => L.unit === u); if(!ls.length || !reviewOpen(u)) return '';
+  const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + CY.solved(data.stars, L.id), 0), got = sol === tot;
+  return `<a class="lessonrow review${got ? ' done' : ''}" href="certificate.html?unit=${u}"><span class="num">🎓</span><span class="t"><b>Unit ${u} certificate</b><small>${got ? 'You earned it! Open it to print or save as a PDF.' : 'Solve every challenge in this unit to earn it.'}</small></span>
+    <span class="st">${got ? '🏅 Earned' : `${sol}/${tot}`}</span></a>`;
 }
 function reviewQs(u){
   const out = [];
