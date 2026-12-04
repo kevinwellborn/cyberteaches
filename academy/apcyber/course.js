@@ -1,0 +1,326 @@
+// AP Cybersecurity Classroom Edition: the student course page.
+// Routes: #home · #L1.1 (Learn) · #L1.1/3 (challenge 3) · #L1.1/done
+// Progress is saved in this browser (localStorage) and, when signed in, to the student's account and class roster
+// (users/{uid}.cy.stars and classes/{code}/students/{uid}.cy.stars) so the teacher sees it on the Teacher Dashboard.
+(function(){
+'use strict';
+const Cloud = window.Cloud, CY = window.CY;
+const $ = (s, r = document) => r.querySelector(s);
+const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const app = $('#app');
+const KEY = 'cyberteaches:apcyber';
+const uStyle = u => { const x = CY.unitOf(u) || CY.UNITS[0]; return `--u:${x.color};--u-soft:color-mix(in srgb, ${x.color} 14%, var(--panel))` };
+const starsTxt = n => n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '☆☆☆';
+const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+// ---------- progress ----------
+let data = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch(e){ return {} } })();
+data.stars = data.stars || {}; data.learned = data.learned || {};
+const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch(e){} };
+let cloudTimer = null, cloudDirty = false;
+function saveCloud(now){
+  cloudDirty = true; clearTimeout(cloudTimer);
+  const go = () => { if(!cloudDirty || !Cloud || !Cloud.user || !Cloud.saveCy) return; cloudDirty = false;
+    Cloud.saveCy({stars: data.stars}).catch(e => { console.error('Could not save AP Cybersecurity progress', e); cloudDirty = true }) };
+  if(now) go(); else cloudTimer = setTimeout(go, 8000);
+}
+addEventListener('pagehide', () => saveCloud(true));
+document.addEventListener('visibilitychange', () => { if(document.hidden) saveCloud(true) });
+function award(c, stars){
+  if((data.stars[c.key] || 0) >= stars) return false;
+  data.stars[c.key] = stars; saveLocal(); saveCloud(false); return true;
+}
+
+// ---------- locks ----------
+// Signed out or not in a class: Unit 1 is open. In a class: only the lessons the teacher opened (classes/{code}.cyOpen,
+// Lesson 1.1 by default). Approved teachers and the admin see every lesson.
+let staff = false, inClass = false, classOpen = new Set([CY.FIRST]), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
+const isLocked = id => {
+  if(staff) return false;
+  if(!inClass) return +id.split('.')[0] !== 1;
+  return !classOpen.has(id);
+};
+const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is open to everyone. The other units open for students in a teacher\'s class: sign in and join your class.'
+  : !inClass ? 'Unit 1 is open to everyone. The other units open for students in a teacher\'s class: join your class with the code from your teacher.'
+  : 'Your teacher opens each lesson for your class when it is time. Ask your teacher!';
+
+// ---------- home ----------
+function lessonRow(o){
+  const L = CY.get(o.id);
+  if(!L) return `<div class="lessonrow soon"><span class="num">${o.id}</span><span class="t"><b>${esc(o.title)}</b><small>Coming soon</small></span><span class="st">⏳</span></div>`;
+  const locked = isLocked(o.id), solved = CY.solved(data.stars, o.id), n = L.challenges.length, done = solved === n;
+  const dots = `<span class="dots" aria-hidden="true">${L.challenges.map(c => `<i class="s${data.stars[c.key] || 0}"></i>`).join('')}</span>`;
+  if(locked) return `<div class="lessonrow locked" title="${esc(lockMsg(o.id))}"><span class="num">${o.id}</span><span class="t"><b>${esc(L.title)}</b><small>${esc(L.tagline || '')}</small></span><span class="st">🔒 Locked</span></div>`;
+  return `<a class="lessonrow${done ? ' done' : ''}" href="#L${o.id}"><span class="num">${o.id}</span><span class="t"><b>${esc(L.title)}</b><small>${esc(L.tagline || '')}</small></span>
+    <span class="st">${dots}${solved}/${n}${solved ? `<span class="sc" title="Lesson score out of 100">${CY.score(data.stars, o.id)}</span>` : ''}</span></a>`;
+}
+function renderHome(){
+  document.title = 'AP Cybersecurity Classroom Edition: Lessons, Labs and Teacher Tools | CyberTeaches';
+  const stars = CY.total(data.stars), r = CY.rank(stars), pct = r.next ? (stars - r.min) / (r.next.at - r.min) * 100 : 100;
+  const nextL = CY.LESSONS.find(L => !isLocked(L.id) && !CY.done(data.stars, L.id));
+  const signedOut = Cloud && Cloud.enabled && Cloud.ready && !Cloud.user;
+  app.innerHTML = `<section class="hero">
+      <div><span class="label" style="color:#8FE3D9">CyberTeaches · Classroom Edition</span>
+        <h1>AP Cybersecurity<small>Hands-on lessons for the classroom</small></h1>
+        <p>Think like a defender. Spot phishing, catch fake login pages, read logs, build firewall rules and crack weak passwords, one lesson at a time. Every lesson has a short Learn step and at least 10 challenges.</p>
+        <div class="acts">${nextL ? `<a class="btn gold" href="#L${nextL.id}">${CY.solved(data.stars, nextL.id) ? 'Continue' : 'Start'} Lesson ${nextL.id}</a>` : ''}
+          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="../resources/apcyber/">Lesson plans and slides</a></div></div>
+      <div class="radar" aria-hidden="true"><div class="sweep"></div><span class="dot" style="left:64%;top:28%"></span><span class="dot" style="left:30%;top:62%;animation-delay:1.3s"></span><span class="dot" style="left:72%;top:70%;animation-delay:2.6s"></span><div class="shield">🛡️</div></div>
+    </section>
+    <section class="rankcard"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">Your rank</span><h2>${esc(r.name)}</h2>
+      <div class="bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
+      <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
+      <div class="stars" title="Stars earned">${stars} ★</div></section>
+    ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=apcyber">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
+    ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=apcyber">Join your class</a> with the code from your teacher. Unit 1 is open to everyone.</p>` : ''}
+    <p class="muted" style="margin:0">⭐ 3 stars = right on the first try · 2 stars = second try · 1 star = solved later. Your lesson score is out of 100.</p>
+    ${CY.UNITS.map(u => {
+      const os = CY.OUTLINE.filter(o => o.unit === u.u), ls = os.map(o => CY.get(o.id)).filter(Boolean);
+      const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + CY.solved(data.stars, L.id), 0);
+      return `<section class="unit" style="${uStyle(u.u)}"><div class="uhead"><span class="ubadge">U${u.u}</span><div><h2>Unit ${u.u}: ${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
+        <div class="uprog">${tot ? `${sol}/${tot} challenges<div class="bar"><i style="width:${tot ? sol / tot * 100 : 0}%"></i></div>` : 'Coming soon'}</div></div>
+        ${os.map(lessonRow).join('')}</section>` }).join('')}`;
+}
+
+// ---------- learn ----------
+function stepsBar(L, at){
+  return `<nav class="steps" aria-label="Lesson steps"><a href="#L${L.id}" class="${at === 0 ? 'on' : ''}" title="Learn">📖</a>${L.challenges.map(c =>
+    `<a href="#L${L.id}/${c.n}" class="s${data.stars[c.key] || 0}${at === c.n ? ' on' : ''}" title="Challenge ${c.n}${data.stars[c.key] ? ': ' + data.stars[c.key] + ' stars' : ''}">${c.n}</a>`).join('')}</nav>`;
+}
+function renderLearn(L){
+  const v = CY.VIDEOS[L.id] || {}, u = CY.unitOf(L.unit);
+  app.innerHTML = `<div style="${uStyle(L.unit)}">
+    <div class="lhead"><div><span class="kick">UNIT ${L.unit} · LESSON ${L.id}</span><h1>${esc(L.title)}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
+    ${stepsBar(L, 0)}
+    <div class="grid2"><div>
+      <div class="goal"><b>Goal:</b> ${L.goal}</div>
+      ${L.learn.map(s => `<section class="card"><h2>${esc(s.h)}</h2>${s.html}${s.scene ? scene(s.scene) : ''}${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}</section>`).join('')}
+      <div class="check" style="margin-top:18px"><a class="btn primary" href="#L${L.id}/1" id="startBtn">${CY.solved(data.stars, L.id) ? 'Go to the challenges' : 'Start the challenges'} →</a><span class="muted">${L.challenges.length} challenges</span></div>
+    </div><aside>
+      ${v.short ? `<section class="card"><h2>Watch</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.short}" title="CyberTeaches video for Lesson ${L.id}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+        ${v.long ? `<p class="muted" style="font-size:15px;margin:0">Want more? Watch the longer video at home: <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">${esc(L.title)} explained</a>.</p>` : ''}</section>` : ''}
+      <section class="card"><h2>Words to know</h2><div class="vocab">${L.vocab.map(w => `<div><b>${esc(w[0])}</b>${esc(w[1])}${w[2] ? `<br><small lang="es">Español: ${esc(w[2])}</small>` : ''}</div>`).join('')}</div></section>
+      ${L.frames ? `<section class="card"><h2>Say it</h2><ul>${L.frames.map(f => `<li>${esc(f)}</li>`).join('')}</ul></section>` : ''}
+    </aside></div></div>`;
+  $('#startBtn').onclick = () => { data.learned[L.id] = 1; saveLocal() };
+  scrollTo(0, 0);
+}
+
+// ---------- scenes (pictures of messages, pages and logs) ----------
+function scene(s){
+  if(!s) return '';
+  if(s.email){ const m = s.email;
+    return `<div class="scene mail"><div class="mh">${[['From', m.from], ['Reply-To', m.replyTo], ['To', m.to], ['Subject', m.subject]].filter(x => x[1]).map(x => `<b>${x[0]}:</b> ${esc(x[1])}`).join('<br>')}</div><div class="mb">${esc(m.body)}</div>${m.attach ? `<span class="att">📎 ${esc(m.attach)}</span>` : ''}</div>` }
+  if(s.sms) return `<div class="scene sms"><div class="from">${esc(s.sms.from)}</div><div class="bubble">${esc(s.sms.body)}</div></div>`;
+  if(s.browser) return `<div class="scene browser"><div class="bar2"><i></i><i></i><i></i><span class="addr">${s.browser.lock === false ? '⚠️ Not secure · ' : '🔒 '}${esc(s.browser.url)}</span></div><div class="page">${s.browser.html || esc(s.browser.body || '')}</div></div>`;
+  if(s.url) return `<div class="scene browser"><div class="bar2"><i></i><i></i><i></i><span class="addr">${esc(s.url)}</span></div></div>`;
+  if(s.log) return `<div class="scene log">${esc(s.log.join('\n'))}</div>`;
+  if(s.chat) return `<div class="scene chat">${s.chat.map(m => `<div class="m${m[2] ? ' me' : ''}"><b>${esc(m[0])}</b>${esc(m[1])}</div>`).join('')}</div>`;
+  if(s.table) return `<div class="scene" style="overflow-x:auto"><table class="tablescene"><thead><tr>${s.table[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if(s.paper) return `<div class="scene paper">${esc(s.paper)}</div>`;
+  return '';
+}
+
+// ---------- challenges ----------
+const TYPE_NAMES = {mc: 'Choose one', multi: 'Choose all that apply', sort: 'Sort it', order: 'Put in order', spot: 'Spot the clues', type: 'Type the answer', term: 'Terminal'};
+const shuffle = (arr, seed) => { const a = arr.slice(); let s = seed >>> 0 || 1; for(let i = a.length - 1; i > 0; i--){ s = (s * 1103515245 + 12345) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]] } return a };
+const hash = str => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+const norm = v => String(v).toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!]+$/, '').replace(/^["']|["']$/g, '');
+function accepts(c, v){
+  const x = norm(v);
+  return (c.ans || []).some(a => typeof a === 'string' && a.startsWith('re:') ? new RegExp(a.slice(3), 'i').test(String(v).trim()) : norm(a) === x);
+}
+
+function renderChallenge(L, c){
+  const tries0 = data.stars[c.key] || 0;
+  let tries = 0, solved = false;
+  const total = L.challenges.length, nextHref = c.n < total ? `#L${L.id}/${c.n + 1}` : `#L${L.id}/done`;
+  app.innerHTML = `<div style="${uStyle(L.unit)}">
+    <div class="lhead"><div><span class="kick">LESSON ${L.id} · ${esc(L.title).toUpperCase()}</span><h1>Challenge ${c.n} of ${total}</h1></div><span class="spacer"></span><a class="btn small" href="#L${L.id}">📖 Learn</a><a class="btn small" href="#home">All lessons</a></div>
+    ${stepsBar(L, c.n)}
+    <section class="card chal"><div class="meta"><span class="ctype">${TYPE_NAMES[c.t] || 'Challenge'}</span>${tries0 ? `<span class="muted" title="Your best so far">Best: ${starsTxt(tries0)}</span>` : ''}</div>
+      ${c.title ? `<h2>${esc(c.title)}</h2>` : ''}
+      ${scene(c.scene)}
+      <p class="q">${c.q}</p>
+      <div id="work"></div>
+      <div class="check"><button class="btn primary" id="checkBtn">Check</button><a class="btn" id="nextBtn" href="${nextHref}" hidden>${c.n < total ? 'Next challenge →' : 'Finish lesson →'}</a><span class="muted" id="tryTxt"></span></div>
+      <div class="fb" id="fb" aria-live="polite"></div></section></div>`;
+  const work = $('#work'), fb = $('#fb'), checkBtn = $('#checkBtn'), nextBtn = $('#nextBtn');
+  const say = (ok, html) => { fb.className = 'fb show ' + (ok ? 'ok' : 'no'); fb.innerHTML = html };
+  const finish = () => {
+    solved = true; const st = tries <= 1 ? 3 : tries === 2 ? 2 : 1; award(c, st);
+    say(true, `<span class="earn">${starsTxt(st)}</span><b>${({3: 'Perfect, first try!', 2: 'Nice work, second try.', 1: 'Solved!'})[st]}</b> ${c.why || ''}`);
+    checkBtn.hidden = true; nextBtn.hidden = false; nextBtn.focus();
+    if(st === 3) sparkle();
+  };
+  const miss = (msg) => {
+    const hint = tries >= 2 && c.hint ? `<div class="tip" style="margin:8px 0 0">💡 Hint: ${c.hint}</div>` : '';
+    say(false, `<b>Not yet.</b> ${msg || 'Look again and try once more.'}${hint}`);
+    $('#tryTxt').textContent = tries === 1 ? 'Second try is worth 2 stars.' : 'Keep going: solving it still earns a star.';
+  };
+  const check = handlers[c.t](c, work);
+  checkBtn.onclick = () => { if(solved) return; const r = check(); if(r == null) return; tries++; if(r === true) finish(); else miss(r) };
+  scrollTo(0, 0);
+}
+
+// Each handler draws the challenge into `work` and returns a check() that returns true, an error message, or null (nothing chosen yet).
+const handlers = {
+  mc(c, work){
+    const order = c.keep ? c.a.map((_, i) => i) : shuffle(c.a.map((_, i) => i), hash(c.key));
+    work.innerHTML = `<div class="opts">${order.map((i, k) => `<button class="opt" data-i="${i}"><span class="k">${'ABCDEF'[k]}</span><span>${c.a[i]}</span></button>`).join('')}</div>`;
+    let pick = null;
+    work.onclick = e => { const b = e.target.closest('.opt'); if(!b || b.disabled) return; work.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); pick = +b.dataset.i };
+    return () => {
+      if(pick == null) return null;
+      const b = work.querySelector(`.opt[data-i="${pick}"]`);
+      if(pick === c.c){ b.classList.add('right'); work.querySelectorAll('.opt').forEach(x => x.disabled = true); return true }
+      b.classList.remove('sel'); b.classList.add('wrong'); b.disabled = true; pick = null;
+      return (c.no && c.no[b.dataset.i]) || 'That one is not the best answer.';
+    };
+  },
+  multi(c, work){
+    const order = shuffle(c.a.map((_, i) => i), hash(c.key));
+    work.innerHTML = `<div class="opts">${order.map(i => `<button class="opt" data-i="${i}" aria-pressed="false"><span class="k">☐</span><span>${c.a[i]}</span></button>`).join('')}</div>`;
+    const sel = new Set();
+    work.onclick = e => { const b = e.target.closest('.opt'); if(!b || b.disabled) return; const i = +b.dataset.i;
+      sel.has(i) ? sel.delete(i) : sel.add(i); b.classList.toggle('sel', sel.has(i)); b.setAttribute('aria-pressed', sel.has(i)); b.querySelector('.k').textContent = sel.has(i) ? '✓' : '☐' };
+    return () => {
+      if(!sel.size) return null;
+      const right = new Set(c.c), good = [...sel].filter(i => right.has(i)).length, bad = sel.size - good;
+      if(good === right.size && !bad){ work.querySelectorAll('.opt').forEach(b => { b.disabled = true; if(right.has(+b.dataset.i)) b.classList.add('right') }); return true }
+      return bad ? `${plural(bad, 'choice')} you picked ${bad === 1 ? 'is' : 'are'} not right. ${good < right.size ? 'And there is still more to find.' : ''}` : `Good so far. There ${right.size - good === 1 ? 'is 1 more answer' : 'are ' + (right.size - good) + ' more answers'} to find.`;
+    };
+  },
+  sort(c, work){
+    const order = shuffle(c.items.map((_, i) => i), hash(c.key)), pick = {};
+    work.innerHTML = order.map(i => `<div class="sortitem" data-i="${i}"><span class="txt">${c.items[i][0]}</span><span class="bins">${c.bins.map((b, k) => `<button class="binbtn" data-b="${k}">${esc(b)}</button>`).join('')}</span></div>`).join('');
+    work.onclick = e => { const b = e.target.closest('.binbtn'); if(!b) return; const row = b.closest('.sortitem'); if(row.classList.contains('right') && row.dataset.lock) return;
+      pick[row.dataset.i] = +b.dataset.b; row.querySelectorAll('.binbtn').forEach(x => x.classList.toggle('on', x === b)); row.classList.remove('wrong') };
+    return () => {
+      if(Object.keys(pick).length < c.items.length) return 'Sort every item first.';
+      let wrong = 0;
+      work.querySelectorAll('.sortitem').forEach(row => { const ok = pick[row.dataset.i] === c.items[row.dataset.i][1]; row.classList.toggle('wrong', !ok); row.classList.toggle('right', ok); if(!ok) wrong++ });
+      return wrong ? `${plural(wrong, 'item')} ${wrong === 1 ? 'is' : 'are'} in the wrong group (marked in red).` : true;
+    };
+  },
+  order(c, work){
+    let cur = shuffle(c.items.map((_, i) => i), hash(c.key));
+    if(cur.every((v, i) => v === i)) cur.reverse();
+    const draw = () => { work.innerHTML = `<ol class="orderlist">${cur.map((i, k) => `<li data-i="${i}"><span class="pos">${k + 1}</span><span class="txt">${c.items[i]}</span><span class="mv"><button data-up="${k}" aria-label="Move up" ${k ? '' : 'disabled'}>↑</button><button data-down="${k}" aria-label="Move down" ${k < cur.length - 1 ? '' : 'disabled'}>↓</button></span></li>`).join('')}</ol>` };
+    draw();
+    work.onclick = e => { const b = e.target.closest('button'); if(!b) return; const k = +(b.dataset.up ?? b.dataset.down), j = b.dataset.up != null ? k - 1 : k + 1;
+      [cur[k], cur[j]] = [cur[j], cur[k]]; draw(); const nb = work.querySelector(`[data-${b.dataset.up != null ? 'up' : 'down'}="${j}"]`); if(nb && !nb.disabled) nb.focus() };
+    return () => {
+      const lis = work.querySelectorAll('li'); let wrong = 0;
+      lis.forEach((li, k) => { const ok = +li.dataset.i === k; li.classList.toggle('wrong', !ok); li.classList.toggle('right', ok); if(!ok) wrong++ });
+      return wrong ? `${plural(wrong, 'step')} ${wrong === 1 ? 'is' : 'are'} in the wrong place (marked in red).` : true;
+    };
+  },
+  spot(c, work){
+    work.innerHTML = `<div class="spot${c.mono ? ' mono' : ''}">${c.lines.map((t, i) => `<button class="spotline" data-i="${i}" aria-pressed="false">${esc(t) || '&nbsp;'}</button>`).join('')}</div><p class="muted" style="font-size:14px;margin:8px 0 0">Tap each line that is a clue. Tap again to unselect.</p>`;
+    const sel = new Set();
+    work.onclick = e => { const b = e.target.closest('.spotline'); if(!b) return; const i = +b.dataset.i;
+      sel.has(i) ? sel.delete(i) : sel.add(i); b.classList.toggle('sel', sel.has(i)); b.classList.remove('wrong'); b.setAttribute('aria-pressed', sel.has(i)) };
+    return () => {
+      if(!sel.size) return null;
+      const right = new Set(c.c), good = [...sel].filter(i => right.has(i)), bad = [...sel].filter(i => !right.has(i));
+      work.querySelectorAll('.spotline').forEach(b => { const i = +b.dataset.i; b.classList.toggle('wrong', sel.has(i) && !right.has(i)) });
+      if(good.length === right.size && !bad.length){ work.querySelectorAll('.spotline').forEach(b => { if(right.has(+b.dataset.i)){ b.classList.remove('sel'); b.classList.add('right') } }); return true }
+      return `You found ${good.length} of ${right.size} clues${bad.length ? `, and ${plural(bad.length, 'line')} in red ${bad.length === 1 ? 'is' : 'are'} not a clue` : ''}.`;
+    };
+  },
+  type(c, work){
+    work.innerHTML = `<div class="typein"><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(c.ph || 'Type your answer')}" aria-label="Your answer"></div>`;
+    const inp = $('#ans', work); inp.onkeydown = e => { if(e.key === 'Enter') $('#checkBtn').click() }; setTimeout(() => inp.focus(), 50);
+    return () => { if(!inp.value.trim()) return null; if(accepts(c, inp.value)){ inp.disabled = true; return true } return c.near && new RegExp(c.near[0], 'i').test(inp.value) ? c.near[1] : 'That is not it yet.' };
+  },
+  term(c, work){
+    work.innerHTML = `<div class="termq">${c.out ? `<pre>${esc(c.out)}</pre>` : ''}<div class="pr"><span>${esc(c.prompt || 'analyst@lab:~$')}</span><input id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></div><pre id="tout" style="margin:8px 0 0"></pre></div>`;
+    const inp = $('#ans', work); inp.onkeydown = e => { if(e.key === 'Enter') $('#checkBtn').click() }; setTimeout(() => inp.focus(), 50);
+    return () => { if(!inp.value.trim()) return null; if(accepts(c, inp.value)){ inp.disabled = true; if(c.result) $('#tout', work).textContent = c.result; return true }
+      $('#tout', work).textContent = c.err || 'command not found or wrong option'; return c.near && new RegExp(c.near[0], 'i').test(inp.value) ? c.near[1] : 'Check the command and try again.' };
+  }
+};
+
+function sparkle(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const box = document.createElement('div'); box.className = 'confetti';
+  const cols = ['#0F7B78', '#8FE3D9', '#E9B21B', '#2F6FDE', '#C2417A'];
+  for(let i = 0; i < 40; i++){ const p = document.createElement('i'); p.style.left = Math.random() * 100 + '%'; p.style.background = cols[i % cols.length]; p.style.animationDelay = Math.random() * .4 + 's'; box.appendChild(p) }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
+}
+
+// ---------- lesson done ----------
+function renderDone(L){
+  saveCloud(true);
+  const solved = CY.solved(data.stars, L.id), n = L.challenges.length, sc = CY.score(data.stars, L.id);
+  const i = CY.LESSONS.indexOf(L), next = CY.LESSONS[i + 1];
+  const left = L.challenges.filter(c => !data.stars[c.key]);
+  const stars = L.challenges.reduce((t, c) => t + (data.stars[c.key] || 0), 0);
+  app.innerHTML = `<div style="${uStyle(L.unit)}">${stepsBar(L, -1)}<section class="card donebox">
+    <span class="label">Lesson ${L.id} · ${esc(L.title)}</span>
+    ${solved === n ? `<h1 style="margin:8px 0">Lesson complete! 🎉</h1><div class="big">${sc}<small style="font-size:22px">/100</small></div><p>You earned ${stars} of ${n * 3} stars.</p>`
+      : `<h1 style="margin:8px 0">Almost there</h1><p>You solved ${solved} of ${n} challenges. Finish the rest to complete the lesson: ${left.map(c => `<a href="#L${L.id}/${c.n}">${c.n}</a>`).join(', ')}.</p>`}
+    ${L.recap ? `<div class="note" style="text-align:left"><b>Remember:</b> ${L.recap}</div>` : ''}
+    <div class="acts">${solved === n && next ? (isLocked(next.id) ? `<span class="btn" aria-disabled="true">🔒 Lesson ${next.id} is locked</span>` : `<a class="btn primary" href="#L${next.id}">Next: Lesson ${next.id} →</a>`) : ''}
+      <a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
+  if(solved === n) sparkle();
+  scrollTo(0, 0);
+}
+
+// ---------- router ----------
+function route(){
+  const m = location.hash.match(/^#L(\d\.\d)(?:\/(\d+|done))?$/);
+  if(!m){ renderHome(); return }
+  const L = CY.get(m[1]);
+  if(!L){ location.hash = 'home'; return }
+  if(isLocked(L.id)){
+    if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
+    app.innerHTML = `<div class="locknote card"><h1>🔒 Lesson ${L.id} is locked</h1><p>${esc(lockMsg(L.id))}</p><a class="btn primary" href="#home">All lessons</a></div>`; return;
+  }
+  if(!m[2]) return renderLearn(L);
+  if(m[2] === 'done') return renderDone(L);
+  const c = L.challenges[+m[2] - 1];
+  if(!c){ location.hash = 'L' + L.id; return }
+  renderChallenge(L, c);
+}
+addEventListener('hashchange', route);
+
+// ---------- sign-in, class and locks ----------
+function watchLocks(){
+  clearInterval(lockTimer);
+  const code = Cloud && Cloud.user && Cloud.profile && Cloud.profile.classCode;
+  inClass = !!code;
+  if(!code || !Cloud.restGet){ classOpen = new Set([CY.FIRST]); done(); return }
+  const check = () => Cloud.restGet('classes/' + code).then(c => {
+    const next = new Set(CY.openList(c)), same = next.size === classOpen.size && [...next].every(x => classOpen.has(x));
+    classOpen = next; if(!locksReady) done(); else if(!same && !/^#L.*\/\d+$/.test(location.hash)) route();
+  }).catch(e => { console.error('Could not check lesson locks', e); done() });
+  check(); lockTimer = setInterval(() => { if(!document.hidden) check() }, 60000);
+  function done(){ if(!locksReady && !staffPending){ locksReady = true; route() } }
+}
+let lastUid = null;
+if(Cloud) Cloud.onChange(c => {
+  const u = c.user, who = $('#who');
+  if(u && c.profile && lastUid !== u.uid){
+    lastUid = u.uid;
+    if(data.owner && data.owner !== u.uid) data = {stars: {}, learned: {}};
+    const cy = c.profile.cy || {};
+    let more = false;
+    Object.entries(cy.stars || {}).forEach(([k, s]) => { if((data.stars[k] || 0) < s){ data.stars[k] = s } });
+    Object.entries(data.stars).forEach(([k, s]) => { if(((cy.stars || {})[k] || 0) < s) more = true });
+    data.owner = u.uid; saveLocal();
+    if(more) saveCloud(true);   // stars earned in this browser before signing in go to the account
+    staff = Cloud.isAdmin(u); staffPending = false;
+    if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet){ staffPending = true;
+      Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; locksReady = false; watchLocks() }, () => { staffPending = false; watchLocks() }) }
+    watchLocks(); route();
+  }
+  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set([CY.FIRST]); route() }
+  if(c.ready && !u && !locksReady){ locksReady = true; route() }
+  who.innerHTML = '';
+  if(u) who.insertAdjacentHTML('beforeend', `<span>👤 ${esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))}${c.profile && c.profile.className ? ' · ' + esc(c.profile.className) : ''}</span>`);
+  else if(c.ready) who.insertAdjacentHTML('beforeend', `<a class="btn small" href="../?next=apcyber" title="Sign in with Google or your student login, join your class, and come back here">Sign in to save</a>`);
+});
+route();
+})();

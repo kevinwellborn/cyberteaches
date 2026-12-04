@@ -6,3 +6,7 @@ firebase-debug.log
 firestore-debug.log
 # Plain Word answer keys: lock them (tools/answer-key/lock-keys.js lock) so only answer-key.enc.json is committed
 academy/resources/**/classwork-key.docx
+
+# AP Cybersecurity Classroom Edition plain answer keys: encrypt with node tools/apcyber/lock.js, commit only answer-key.enc.json
+tools/apcyber/keys/
+.tmp-harness/
