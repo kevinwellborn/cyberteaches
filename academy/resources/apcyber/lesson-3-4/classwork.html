@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 3.4 Classwork · Firewalls</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 3.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Cybersecurity · Lesson 3.4 classwork</span><h1>Firewalls</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> firewall</span><span>rule</span><span>source</span><span>destination</span><span>implicit deny</span><span>first match</span><span>stateful firewall</span></div>
+  <h2>Part A · Walk the packets <span class="pts">Analyze risk</span></h2>
+  <p class="instr">Rules: 1) Allow Any → Web server 443. 2) Allow Staff → File server 445. 3) Allow IT → Any 22. 4) Deny all. Write Allowed or Denied, and the rule number.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Packet</th><th>Allowed or Denied?</th><th>Rule #</th></tr></thead>
+    <tbody><tr><td>1</td><td>Internet → Web server 443</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Internet → File server 445</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Staff → File server 445</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>IT → File server 22</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Staff → Web server 22</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Fix the rule list <span class="pts">Mitigate risk · Analyze risk</span></h2>
+  <table class="pat"><thead><tr><th>#</th><th>Source</th><th>Destination</th><th>Port</th><th>Action</th></tr></thead><tbody><tr><td>1</td><td>Any</td><td>Any</td><td>Any</td><td>Allow</td></tr><tr><td>2</td><td>Any</td><td>Web server</td><td>443</td><td>Allow</td></tr><tr><td>3</td><td>Any</td><td>File server</td><td>3389</td><td>Allow</td></tr><tr><td>4</td><td>Guest</td><td>File server</td><td>Any</td><td>Deny</td></tr></tbody></table>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Find three problems with this rule list.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Rewrite the rule list so the website is public, only IT can use Remote Desktop on the file server, and everything else is blocked.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Write a rule <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write one firewall rule (source, destination, port, action) for each need.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Everyone on the internet must reach the school website securely.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Only the IT team may log in to servers with SSH.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Guest Wi-Fi must never reach internal servers.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Most firewalls check rules…</p><ol type="A"><li>Top to bottom, first match wins</li><li>Bottom to top</li><li>In random order</li><li>Only the last rule</li></ol></div>
+  <div class="mc"><p><b>12.</b> If no rule matches and the list ends with deny all, the packet is…</p><ol type="A"><li>Blocked</li><li>Allowed</li><li>Sent back to the user</li><li>Saved for later</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which port is used by Remote Desktop?</p><ol type="A"><li>3389</li><li>443</li><li>53</li><li>22</li></ol></div>
+  <div class="mc"><p><b>14.</b> A firewall that remembers connections and lets replies back in is…</p><ol type="A"><li>Stateful</li><li>Host-based only</li><li>Air-gapped</li><li>A DMZ</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Why does the order of firewall rules matter?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>firewall</b> <span class="es" lang="es">(cortafuegos (firewall))</span></li><li><b>rule</b> <span class="es" lang="es">(regla)</span></li><li><b>source</b> <span class="es" lang="es">(origen)</span></li><li><b>destination</b> <span class="es" lang="es">(destino)</span></li><li><b>implicit deny</b> <span class="es" lang="es">(denegación implícita)</span></li></ol>
+    <ol class="mm" type="a"><li>blocking anything not allowed by a rule</li><li>where traffic comes from</li><li>where traffic is going</li><li>a system that allows or blocks traffic using rules</li><li>a condition and an action: allow or deny</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🧱 A firewall decides to allow or…</p><div class="opts"><span><b>a)</b> deny</span><span><b>b)</b> print</span><span><b>c)</b> delete</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔢 HTTPS uses port…</p><div class="opts"><span><b>a)</b> 443</span><span><b>b)</b> 3</span><span><b>c)</b> 1000000</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>rule</span><span>allow</span><span>deny</span><span>order</span></div>
+  <p class="frame"><b>17.</b> A firewall <span class="gap"></span> says allow or deny.</p>
+  <p class="frame"><b>18.</b> The last rule is <span class="gap"></span> all.</p>
+  <p class="frame"><b>19.</b> The <span class="gap"></span> of the rules matters.</p>
+  <p class="frame"><b>20.</b> We <span class="gap"></span> port 443 for the website.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>
