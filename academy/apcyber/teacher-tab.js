@@ -4,6 +4,8 @@
 // Progress: classes/{code}/students/{uid}.cy.stars = {'1.1-3': 3, ...}.
 const cyOpenRows = new Set();   // lessons expanded in the progress table
 const cyStars = s => ((s.cy || {}).stars) || {};
+const cyRev = (s, u) => (((s.cy || {}).reviews) || {})['u' + u];
+const cyUnits = () => CY.UNITS.filter(u => CY.LESSONS.some(L => L.unit === u.u));
 function cyTable(){
   const lessons = CY.LESSONS;
   const head1 = lessons.map(L => { const o = cyOpenRows.has(L.id), u = CY.unitOf(L.unit);
@@ -46,6 +48,9 @@ function renderCyber(err){
     <div class="toolbar"><h2>🛡️ AP Cybersecurity progress</h2><div class="spacer"></div><button class="btn" id="cyCsv" ${n ? '' : 'disabled'}>Download CSV</button></div>
     <div class="legend"><span><i class="cell s3">★★★</i> right on the first try</span><span><i class="cell s2">★★</i> second try</span><span><i class="cell s1">★</i> solved later</span><span><i class="cell s0">·</i> not done</span><span>Click a lesson to show or hide each challenge.</span><span><b>Score</b> per lesson out of 100: 3 stars = 100, 2 stars = 90, 1 star = 80 per challenge, not done = 0</span></div>
     <div class="tablewrap" id="cyTable">${err ? '<div class="empty err">Could not load students.</div>' : n ? cyTable() : '<div class="empty">No students yet. Share the class code.</div>'}</div>
+    ${n ? `<div class="toolbar"><h2>📝 Unit review quiz scores</h2></div>
+    <p class="muted" style="margin:0 0 8px">Each unit has a study guide and a unit quiz on the course page (after the unit's lessons). It opens when a lesson in that unit is open. Best score out of 100, with the number of tries.</p>
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cyUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cyUnits().map(u => { const r = cyRev(s, u.u); return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>` : '<span class="muted">·</span>'}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
     ${board.length ? `<div class="toolbar"><h2>AP Cybersecurity leaderboard</h2></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Student</th><th>Stars</th><th>Rank</th></tr></thead><tbody>${board.map((r, i) => { if(r.stars !== prev){ place = i + 1; prev = r.stars } const rk = CY.rank(r.stars); return `<tr><td><b>${place === 1 ? '👑' : place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${rk.icon} ${esc(rk.name)}</td></tr>` }).join('')}</tbody></table></div></section>` : ''}`;
   foldify(view);
   $('#cyCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); $('#cyCopy').textContent = 'Copied' } catch(e){} };
@@ -68,8 +73,8 @@ function renderCyber(err){
   $('#cyCsv').onclick = () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const all = CY.LESSONS.flatMap(L => L.challenges);
-    const lines = [['Student', 'Email or username', ...CY.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...all.map(ch => ch.key)].map(q).join(',')];
-    roster.forEach(s => { const st = cyStars(s); lines.push([s.name, s.email || s.username, ...CY.LESSONS.map(L => CY.score(st, L.id)), CY.total(st), CY.rank(CY.total(st)).name, ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
+    const lines = [['Student', 'Email or username', ...CY.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...cyUnits().map(u => 'Unit ' + u.u + ' review best'), ...all.map(ch => ch.key)].map(q).join(',')];
+    roster.forEach(s => { const st = cyStars(s); lines.push([s.name, s.email || s.username, ...CY.LESSONS.map(L => CY.score(st, L.id)), CY.total(st), CY.rank(CY.total(st)).name, ...cyUnits().map(u => (cyRev(s, u.u) || {}).best ?? ''), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' AP Cybersecurity.csv'; a.click();
   };
 }

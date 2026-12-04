@@ -1,5 +1,5 @@
 // AP Cybersecurity Classroom Edition: the student course page.
-// Routes: #home · #L1.1 (Learn) · #L1.1/3 (challenge 3) · #L1.1/done
+// Routes: #home · #L1.1 (Learn) · #L1.1/3 (challenge 3) · #L1.1/done · #R1 (Unit 1 review: study guide + quiz)
 // Progress is saved in this browser (localStorage) and, when signed in, to the student's account and class roster
 // (users/{uid}.cy.stars and classes/{code}/students/{uid}.cy.stars) so the teacher sees it on the Teacher Dashboard.
 (function(){
@@ -15,13 +15,13 @@ const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
 // ---------- progress ----------
 let data = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch(e){ return {} } })();
-data.stars = data.stars || {}; data.learned = data.learned || {};
+data.stars = data.stars || {}; data.learned = data.learned || {}; data.reviews = data.reviews || {};
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch(e){} };
 let cloudTimer = null, cloudDirty = false;
 function saveCloud(now){
   cloudDirty = true; clearTimeout(cloudTimer);
   const go = () => { if(!cloudDirty || !Cloud || !Cloud.user || !Cloud.saveCy) return; cloudDirty = false;
-    Cloud.saveCy({stars: data.stars}).catch(e => { console.error('Could not save AP Cybersecurity progress', e); cloudDirty = true }) };
+    Cloud.saveCy({stars: data.stars, reviews: data.reviews}).catch(e => { console.error('Could not save AP Cybersecurity progress', e); cloudDirty = true }) };
   if(now) go(); else cloudTimer = setTimeout(go, 8000);
 }
 addEventListener('pagehide', () => saveCloud(true));
@@ -79,7 +79,65 @@ function renderHome(){
       const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + CY.solved(data.stars, L.id), 0);
       return `<section class="unit" style="${uStyle(u.u)}"><div class="uhead"><span class="ubadge">U${u.u}</span><div><h2>Unit ${u.u}: ${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
         <div class="uprog">${tot ? `${sol}/${tot} challenges<div class="bar"><i style="width:${tot ? sol / tot * 100 : 0}%"></i></div>` : 'Coming soon'}</div></div>
-        ${os.map(lessonRow).join('')}</section>` }).join('')}`;
+        ${os.map(lessonRow).join('')}${reviewRow(u.u)}</section>` }).join('')}`;
+}
+
+// ---------- unit review: study guide + quiz ----------
+// Open when any lesson of the unit is open. Questions: each lesson's classwork multiple-choice questions plus one
+// vocabulary question per lesson. Best score is kept (data.reviews.u1 = {best, last, tries, at}) and saved with the stars.
+const reviewOpen = u => CY.LESSONS.some(L => L.unit === u && !isLocked(L.id));
+function reviewRow(u){
+  const ls = CY.LESSONS.filter(L => L.unit === u); if(!ls.length) return '';
+  const r = data.reviews['u' + u];
+  if(!reviewOpen(u)) return `<div class="lessonrow locked review"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and unit quiz</small></span><span class="st">🔒 Locked</span></div>`;
+  return `<a class="lessonrow review${r && r.best >= 80 ? ' done' : ''}" href="#R${u}"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and a ${reviewQs(u).length}-question unit quiz</small></span>
+    <span class="st">${r ? `Best <span class="sc" title="Best quiz score out of 100">${r.best}</span>` : 'Not taken yet'}</span></a>`;
+}
+function reviewQs(u){
+  const out = [];
+  CY.LESSONS.filter(L => L.unit === u).forEach(L => {
+    ((L.teacher || {}).classwork || {}).D && L.teacher.classwork.D.forEach((d, i) => out.push({id: L.id + '-d' + i, lesson: L.id, q: d.q, a: d.a, c: d.c}));
+    const v = L.vocab[hash(L.id) % L.vocab.length], others = shuffle(L.vocab.filter(w => w !== v), hash(L.id + 'v')).slice(0, 3).map(w => w[0]);
+    out.push({id: L.id + '-v', lesson: L.id, q: `Which word means: "${v[1]}"?`, a: [v[0], ...others], c: 0});
+  });
+  return out;
+}
+function renderReview(u){
+  const unit = CY.unitOf(u), ls = CY.LESSONS.filter(L => L.unit === u), qs = reviewQs(u), r = data.reviews['u' + u];
+  document.title = `Unit ${u} Review: ${unit.title} | AP Cybersecurity Classroom Edition`;
+  const order = q => shuffle(q.a.map((_, i) => i), hash(q.id + ((r && r.tries) || 0)));
+  app.innerHTML = `<div style="${uStyle(u)}">
+    <div class="lhead"><div><span class="kick">UNIT ${u} REVIEW</span><h1>${esc(unit.title)}</h1></div><span class="spacer"></span><button class="btn small" id="printBtn" type="button">🖨️ Print study guide</button><a class="btn small" href="#home">All lessons</a></div>
+    <section class="card"><h2>📘 Study guide</h2><p class="muted" style="margin-top:0">Read the big idea and the words for each lesson, then take the unit quiz below. ${r ? `Your best score so far: <b>${r.best}</b> out of 100 (${plural(r.tries, 'try')}).` : ''}</p>
+      ${ls.map(L => `<details class="guide" ${ls.length <= 6 ? 'open' : ''}><summary><b>Lesson ${L.id}: ${esc(L.title)}</b></summary>
+        <p><b>Big idea:</b> ${esc(L.recap)}</p>
+        <ul class="gvocab">${L.vocab.map(w => `<li><b>${esc(w[0])}</b>: ${esc(w[1])}${w[2] ? ` <small lang="es">(${esc(w[2])})</small>` : ''}</li>`).join('')}</ul>
+        ${L.frames ? `<p class="muted" style="margin:6px 0 0">Say it: ${L.frames.map(f => '“' + esc(f) + '”').join(' ')}</p>` : ''}</details>`).join('')}</section>
+    <section class="card" id="quiz"><h2>📝 Unit ${u} quiz</h2><p class="muted" style="margin-top:0">${qs.length} questions. Choose one answer for each, then check your score. You can try again; your best score is kept.</p>
+      <ol class="rq">${qs.map((q, k) => `<li data-k="${k}"><p class="q">${esc(q.q)} <small class="muted">(Lesson ${q.lesson})</small></p>
+        <div class="ropts">${order(q).map(i => `<label><input type="radio" name="q${k}" value="${i}"> <span>${esc(q.a[i])}</span></label>`).join('')}</div><p class="rfb"></p></li>`).join('')}</ol>
+      <div class="check"><button class="btn primary" id="rqCheck" type="button">Check my answers</button><span class="muted" id="rqLeft"></span></div>
+      <div id="rqResult"></div></section></div>`;
+  $('#printBtn').onclick = () => { app.querySelectorAll('details.guide').forEach(d => d.open = true); print() };
+  const left = () => { const n = qs.filter((q, k) => !app.querySelector(`input[name="q${k}"]:checked`)).length; $('#rqLeft').textContent = n ? plural(n, 'question') + ' left' : 'All answered'; return n };
+  app.querySelector('.rq').onchange = left; left();
+  $('#rqCheck').onclick = () => {
+    if(left() && !confirm('Some questions have no answer. Check anyway?')) return;
+    let right = 0;
+    qs.forEach((q, k) => { const li = app.querySelector(`li[data-k="${k}"]`), sel = app.querySelector(`input[name="q${k}"]:checked`), ok = sel && +sel.value === q.c;
+      if(ok) right++; li.classList.toggle('right', !!ok); li.classList.toggle('wrong', !ok);
+      li.querySelector('.rfb').innerHTML = ok ? '✅ Right' : `❌ The answer is: <b>${esc(q.a[q.c])}</b>` });
+    const score = Math.round(right / qs.length * 100), prev = data.reviews['u' + u] || {best: 0, tries: 0};
+    data.reviews['u' + u] = {best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1, at: Date.now()};
+    saveLocal(); saveCloud(true);
+    $('#rqResult').innerHTML = `<div class="card donebox" style="margin-top:14px"><h2>${score >= 90 ? '🏆' : score >= 70 ? '👍' : '📘'} ${right} of ${qs.length} right: ${score} / 100</h2>
+      <p>${score >= 90 ? 'Excellent! You are ready for the unit test.' : score >= 70 ? 'Good work. Review the questions you missed in the study guide.' : 'Read the study guide again, then try the quiz once more.'} Best score: <b>${data.reviews['u' + u].best}</b>.</p>
+      <div class="acts"><button class="btn" id="rqAgain" type="button">Try again (new order)</button><a class="btn primary" href="#home">All lessons</a></div></div>`;
+    $('#rqCheck').disabled = true; app.querySelectorAll('.rq input').forEach(i => i.disabled = true);
+    $('#rqAgain').onclick = () => renderReview(u);
+    $('#rqResult').scrollIntoView({behavior: 'smooth', block: 'center'});
+  };
+  scrollTo(0, 0);
 }
 
 // ---------- learn ----------
@@ -270,6 +328,13 @@ function renderDone(L){
 
 // ---------- router ----------
 function route(){
+  const rv = location.hash.match(/^#R(\d)$/);
+  if(rv && CY.LESSONS.some(L => L.unit === +rv[1])){
+    if(!reviewOpen(+rv[1])){
+      if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
+      app.innerHTML = `<div class="locknote card"><h1>🔒 Unit ${rv[1]} Review is locked</h1><p>It opens when your teacher opens a lesson in Unit ${rv[1]}.</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
+    return renderReview(+rv[1]);
+  }
   const m = location.hash.match(/^#L(\d\.\d)(?:\/(\d+|done))?$/);
   if(!m){ renderHome(); return }
   const L = CY.get(m[1]);
@@ -304,11 +369,13 @@ if(Cloud) Cloud.onChange(c => {
   const u = c.user, who = $('#who');
   if(u && c.profile && lastUid !== u.uid){
     lastUid = u.uid;
-    if(data.owner && data.owner !== u.uid) data = {stars: {}, learned: {}};
+    if(data.owner && data.owner !== u.uid) data = {stars: {}, learned: {}, reviews: {}};
     const cy = c.profile.cy || {};
     let more = false;
     Object.entries(cy.stars || {}).forEach(([k, s]) => { if((data.stars[k] || 0) < s){ data.stars[k] = s } });
     Object.entries(data.stars).forEach(([k, s]) => { if(((cy.stars || {})[k] || 0) < s) more = true });
+    Object.entries(cy.reviews || {}).forEach(([k, r]) => { if(!data.reviews[k] || (data.reviews[k].best || 0) < (r.best || 0)) data.reviews[k] = r });
+    Object.entries(data.reviews).forEach(([k, r]) => { if(((cy.reviews || {})[k] || {}).best !== r.best) more = true });
     data.owner = u.uid; saveLocal();
     if(more) saveCloud(true);   // stars earned in this browser before signing in go to the account
     staff = Cloud.isAdmin(u); staffPending = false;
@@ -316,7 +383,7 @@ if(Cloud) Cloud.onChange(c => {
       Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; locksReady = false; watchLocks() }, () => { staffPending = false; watchLocks() }) }
     watchLocks(); route();
   }
-  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set([CY.FIRST]); route() }
+  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}, reviews: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set([CY.FIRST]); route() }
   if(c.ready && !u && !locksReady){ locksReady = true; route() }
   who.innerHTML = '';
   if(u) who.insertAdjacentHTML('beforeend', `<span>👤 ${esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))}${c.profile && c.profile.className ? ' · ' + esc(c.profile.className) : ''}</span>`);
