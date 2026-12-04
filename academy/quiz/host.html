@@ -18,6 +18,7 @@
 <script src="../resources/resources.js"></script>
 <script src="../python/levels.js?v=34"></script>
 <script src="questions.js?v=21"></script>
+<script src="apcyber-sets.js?v=1"></script>
 <script src="quiz.js?v=3"></script>
 <script src="music.js?v=1"></script>
 <script>
@@ -77,7 +78,9 @@ function setupView(msg){
   const want = new URLSearchParams(location.search).get('lesson');
   // Python Quest sets show only once their lesson is open in python/levels.js.
   const pyOpen = n => (window.PQ_LESSONS || []).some(L => L.n === n && !L.soon);
-  const sets = Object.entries(QUIZZES).filter(([n, s]) => s.course !== 'python' || pyOpen(s.n)).filter(([n]) => !want || !QUIZZES[want] || n === want);
+  // AP Cybersecurity Classroom Edition sets show only with ?course=apcyber (or ?lesson=cy1.1).
+  const cyOnly = new URLSearchParams(location.search).get('course') === 'apcyber';
+  const sets = Object.entries(QUIZZES).filter(([n, s]) => s.course !== 'python' || pyOpen(s.n)).filter(([n, s]) => cyOnly ? s.course === 'apcyber' : s.course !== 'apcyber' || n === want).filter(([n]) => !want || !QUIZZES[want] || n === want);
   // Python sets in course order (Lesson 1, 4, 6, 7...), after the rover sets.
   if(window.PQ_ORDER){ const py = sets.filter(x => x[1].course === 'python').sort((a, b) => PQ_ORDER(a[1].n) - PQ_ORDER(b[1].n)); sets.splice(0, sets.length, ...sets.filter(x => x[1].course !== 'python'), ...py) }
   app.innerHTML = `<h1 style="font-size:clamp(36px,6vw,64px)">Quiz Battle</h1>
@@ -88,6 +91,7 @@ function setupView(msg){
       <h2 style="font-size:26px;margin:6px 0 4px">${esc(s.title)}</h2>
       <p class="muted" style="margin:0 0 14px">${s.questions.length} questions</p>
       <button class="btn" data-n="${n}" style="background:var(--qbg-2);color:#fff;width:100%">Create game</button></div>`).join('')}</div>
+    <p class="muted" style="font-size:15px">${cyOnly ? '<a href="host.html">Rover and Python Quest games</a>' : '<a href="host.html?course=apcyber">🛡️ AP Cybersecurity games</a>'}</p>
     <p class="muted" style="font-size:15px"><button class="btn ghost" id="outBtn" type="button" style="font-size:14px;padding:6px 12px">Sign out</button></p>`;
   app.querySelectorAll('button[data-n]').forEach(b => b.onclick = () => createGame(/^\d+$/.test(b.dataset.n) ? +b.dataset.n : b.dataset.n, b));
   $('#outBtn').onclick = () => Cloud.signOut();
