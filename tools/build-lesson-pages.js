@@ -100,16 +100,11 @@ ${styles(course, css)}
       <a href="${up}">Interactive course</a>
       <a href="${lessons}">All lessons</a>
       <a href="${up}vocabulary/">Vocabulary</a>
-      <a href="${up}../">All courses</a>
     </nav>
   </header>
   <main>
 ${body}
   </main>
-  <footer class="ct-site-foot" style="margin:40px 0 0;padding:16px 0 22px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between">
-    <span>© CyberTeaches · Free courses for grades 6 to 12</span>
-    <span class="ct-legal-links">${[['about/', 'About'], ['privacy/', 'Privacy'], ['terms/', 'Terms'], ['accessibility/', 'Accessibility'], ['about/#contact', 'Contact']].map(([h, t]) => `<a href="${up}../${h}" style="color:inherit;margin-left:10px">${t}</a>`).join('')}</span>
-  </footer>
 </div>
 </body></html>
 `;
