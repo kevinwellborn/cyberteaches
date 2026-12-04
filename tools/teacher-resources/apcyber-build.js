@@ -443,8 +443,10 @@ table.pace th{background:#F3F6F9}
   <div class="unit"><i style="background:#0F7B78"></i>Pacing guide</div>
   <p class="muted" style="margin:0 0 10px">Each lesson takes about two class periods. Leave a day per unit for review and a unit test.</p>
   <table class="pace"><thead><tr><th>Unit</th><th>Lessons</th><th>Class periods</th></tr></thead><tbody>${CY.UNITS.map(u => { const k = CY.OUTLINE.filter(o => o.unit === u.u).length; return `<tr><td>Unit ${u.u}: ${esc(u.title)}</td><td>${k}</td><td>about ${k * 2 + 2}</td></tr>` }).join('')}</tbody></table>
-  <p class="muted" style="margin-top:24px;font-size:14px">${FOOT} Want the simpler free self-study course that goes with the book? See <a href="../../../apcybersecurity/">cyberteaches.com/apcybersecurity</a>.</p>
+  <p class="muted" data-rfstop style="margin-top:24px;font-size:14px">${FOOT} Want the simpler free self-study course that goes with the book? See <a href="../../../apcybersecurity/">cyberteaches.com/apcybersecurity</a>.</p>
 </div>
+<script src="../fold.js?v=1"></script>
+<script>ResFold.apply(document.querySelector('.wrap'), 'apcyber')</script>
 </body></html>
 `;
 }
