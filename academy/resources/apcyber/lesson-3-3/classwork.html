@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 3.3 Classwork · Network Segmentation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 3.3</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Cybersecurity · Lesson 3.3 classwork</span><h1>Network Segmentation</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> segmentation</span><span>zone</span><span>VLAN</span><span>subnet</span><span>DMZ</span><span>lateral movement</span><span>air gap</span></div>
+  <h2>Part A · Zone the devices <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write the best zone for each device and what it should be able to reach.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Device</th><th>Zone</th><th>Can reach</th></tr></thead>
+    <tbody><tr><td>1</td><td>Visitor&#39;s phone</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Hallway security camera</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Teacher laptop</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Gradebook database</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Public school website</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Trace the attacker <span class="pts">Analyze risk · Detect attacks</span></h2>
+  <div class="mail" style=";white-space:pre-line">Flat network at Westside Middle:
+· 600 student laptops, 60 staff laptops
+· 40 smart TVs, 25 cameras
+· gradebook + file server
+· guest Wi-Fi
+All on ONE network: 10.0.0.x
+
+An attacker hacks one smart TV with a default password.</div>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Describe what the attacker could reach next and why.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Design at least four zones for Westside, and say what each can reach.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Allow or block? <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write Allow or Block, and give a reason.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Guest Wi-Fi → file server</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Staff → gradebook server</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Smart TV → teacher laptops</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Moving from one hacked device to other devices is called…</p><ol type="A"><li>Lateral movement</li><li>Port scanning</li><li>Phishing</li><li>Encryption</li></ol></div>
+  <div class="mc"><p><b>12.</b> Where should a public web server go?</p><ol type="A"><li>DMZ</li><li>Staff network</li><li>Server zone with student records</li><li>Guest Wi-Fi</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which creates separate networks on the same physical switch?</p><ol type="A"><li>VLAN</li><li>WPA3</li><li>DNS</li><li>SSH</li></ol></div>
+  <div class="mc"><p><b>14.</b> Why are IoT devices often put in their own zone?</p><ol type="A"><li>They are often weak and hard to update</li><li>They are faster</li><li>They have no IP addresses</li><li>They cannot use Wi-Fi</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">If an attacker gets into a segmented network, why is the damage smaller?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>segmentation</b> <span class="es" lang="es">(segmentación)</span></li><li><b>zone</b> <span class="es" lang="es">(zona)</span></li><li><b>VLAN</b> <span class="es" lang="es">(VLAN (red local virtual))</span></li><li><b>subnet</b> <span class="es" lang="es">(subred)</span></li><li><b>DMZ</b> <span class="es" lang="es">(zona desmilitarizada (DMZ))</span></li></ol>
+    <ol class="mm" type="a"><li>a virtual network created on a switch</li><li>a buffer zone for public servers</li><li>a group of devices with the same trust level</li><li>dividing a network into separate zones</li><li>a range of IP addresses for one part of a network</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🧱 Splitting a network into parts is…</p><div class="opts"><span><b>a)</b> segmentation</span><span><b>b)</b> phishing</span><span><b>c)</b> flooding</span></div></div>
+  <div class="mc"><p><b>16.</b> 🌐 The public website goes in the…</p><div class="opts"><span><b>a)</b> DMZ</span><span><b>b)</b> staff zone</span><span><b>c)</b> trash</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>zone</span><span>guest</span><span>wall</span><span>separate</span></div>
+  <p class="frame"><b>17.</b> Visitors use the <span class="gap"></span> network.</p>
+  <p class="frame"><b>18.</b> Each <span class="gap"></span> has its own devices.</p>
+  <p class="frame"><b>19.</b> Keep cameras <span class="gap"></span> from servers.</p>
+  <p class="frame"><b>20.</b> Segmentation builds a <span class="gap"></span> between zones.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>
