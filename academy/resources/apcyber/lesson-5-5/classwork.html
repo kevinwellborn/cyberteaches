@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 5.5 Classwork · Protecting Applications</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 5.5</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Cybersecurity · Lesson 5.5 classwork</span><h1>Protecting Applications</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> input validation</span><span>allow list</span><span>parameterized query</span><span>output encoding</span><span>secure by design</span><span>library</span><span>penetration test</span></div>
+  <h2>Part A · Attack and defense <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write the best defense for each attack and how it works.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Attack</th><th>Best defense</th><th>How it works</th></tr></thead>
+    <tbody><tr><td>1</td><td>SQL injection</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Cross-site scripting</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Broken access control</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Password guessing on login</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Old library with a known hole</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Code review <span class="pts">Analyze risk · Mitigate risk</span></h2>
+  <pre class="logbox">1  const DB_PASSWORD = &quot;Spring2026!&quot;;
+2  let q = &quot;SELECT * FROM students WHERE name = &#39;&quot; + req.name + &quot;&#39;&quot;;
+3  db.run(q);
+4  page.innerHTML = &quot;Welcome, &quot; + req.name;
+5  if (error) show(error.fullDetails);
+6  // no check that the user owns the record they asked for</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Find four security problems in this code. Give the line number for each.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Rewrite or describe the fix for each problem.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Allow list practice <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write an allow-list rule for each input field.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Student ID</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Grade level</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Email address</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> The main defense against SQL injection is…</p><ol type="A"><li>Parameterized queries</li><li>Output encoding</li><li>A bigger server</li><li>Hiding the form</li></ol></div>
+  <div class="mc"><p><b>12.</b> The main defense against XSS is…</p><ol type="A"><li>Output encoding</li><li>Parameterized queries</li><li>A guest network</li><li>Antivirus</li></ol></div>
+  <div class="mc"><p><b>13.</b> An allow list…</p><ol type="A"><li>Accepts only known-good input</li><li>Blocks only known-bad input</li><li>Allows everything</li><li>Encrypts input</li></ol></div>
+  <div class="mc"><p><b>14.</b> A penetration test is legal when…</p><ol type="A"><li>The owner gave permission</li><li>You are curious</li><li>It is a weekend</li><li>You use a VPN</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Why is it cheaper to build security in at the start than to add it at the end?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>input validation</b> <span class="es" lang="es">(validación de entradas)</span></li><li><b>allow list</b> <span class="es" lang="es">(lista de permitidos)</span></li><li><b>parameterized query</b> <span class="es" lang="es">(consulta parametrizada)</span></li><li><b>output encoding</b> <span class="es" lang="es">(codificación de salida)</span></li><li><b>secure by design</b> <span class="es" lang="es">(seguro desde el diseño)</span></li></ol>
+    <ol class="mm" type="a"><li>a list of what is allowed; everything else is blocked</li><li>a database command that keeps user input separate as data</li><li>turning special characters into safe text before showing them</li><li>checking that input is what the app expects</li><li>planning security from the start</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> ✅ A list of what is allowed is an…</p><div class="opts"><span><b>a)</b> allow list</span><span><b>b)</b> enemy list</span><span><b>c)</b> menu</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔄 Updating code to fix holes is…</p><div class="opts"><span><b>a)</b> patching</span><span><b>b)</b> phishing</span><span><b>c)</b> painting</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>check</span><span>update</span><span>test</span><span>secret</span></div>
+  <p class="frame"><b>17.</b> Apps should <span class="gap"></span> every input.</p>
+  <p class="frame"><b>18.</b> We <span class="gap"></span> the app before we release it.</p>
+  <p class="frame"><b>19.</b> Keep the password <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> We <span class="gap"></span> old libraries.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

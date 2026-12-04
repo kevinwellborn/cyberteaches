@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 5.4 Slides · Asymmetric Cryptography</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Cybersecurity · Unit 5 · Lesson 5.4</span>
+  <h1 style="margin:18px 0 22px">Asymmetric Cryptography</h1>
+  <p style="font-size:32px;max-width:940px">Public and private keys, digital signatures, certificates and HTTPS</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcyber</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Explain public and private keys.</li><li>Choose the correct key for encrypting and for signing.</li><li>Explain what digital signatures prove.</li><li>Describe how certificates and CAs build trust.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>The mailbox</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line">Your house has a mailbox with a slot.
+Anyone can drop a letter in the slot.
+Only you have the key to open the box.</div>
+  <p style="font-size:28px;margin:14px 0 0">Who can send you mail? Who can read it?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Anyone can send (public key), only you can read (private key). That is how asymmetric encryption keeps messages secret.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/1IH07yh8wQI" title="CyberTeaches video: AP Cybersecurity 5.4" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/1IH07yh8wQI</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Homework or review: the longer video youtu.be/14tG2vUdY6s. Unit review video before the unit test: youtu.be/LDIoyKuS6AQ.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">How it works</span>
+  <h2>The key pair</h2>
+  <div class="types"><div><b>Public key</b>Share with anyone</div><div><b>Private key</b>Never share</div><div><b>Rule</b>What one locks, only the other unlocks</div></div>
+  <div class="note">Mailbox analogy: slot = public key, owner&#39;s key = private key.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Two jobs</span>
+  <h2>Secrecy vs. signatures</h2>
+  <div class="types"><div><b>Secret message</b>Lock with THEIR public key</div><div><b>Read it</b>Unlock with YOUR private key</div><div><b>Sign</b>With YOUR private key</div><div><b>Verify</b>With THEIR public key</div></div>
+  <div class="note">This table is a favorite exam topic. Drill it with quick examples.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">In real life</span>
+  <h2>Certificates and HTTPS</h2>
+  <div class="types"><div><b>Certificate</b>Links a public key to a name</div><div><b>CA</b>Trusted signer of certificates</div><div><b>HTTPS</b>Asymmetric to agree on a key, symmetric for data</div><div><b>Warning</b>Certificate errors = do not continue</div></div>
+  <div class="note">Show the lock icon and certificate details in a browser.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Which key?</h2>
+  <p class="sc"><b>1.</b> Send a secret to Ana <span class="reveal"><span class="tag">Ana&#39;s public key</span></span></p>
+  <p class="sc"><b>2.</b> Read a secret sent to you <span class="reveal"><span class="tag">Your private key</span></span></p>
+  <p class="sc"><b>3.</b> Sign your homework file <span class="reveal"><span class="tag">Your private key</span></span></p>
+  <p class="sc"><b>4.</b> Check Ana&#39;s signature <span class="reveal"><span class="tag">Ana&#39;s public key</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcyber</b> → Lesson <b>5.4</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Which key?</li><li><b>Part B</b> Follow the HTTPS connection</li><li><b>Part C</b> Symmetric or asymmetric?</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">To send Ana a secret, encrypt with…</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>Ana&#39;s public key</li><li>Ana&#39;s private key</li><li>Your public key</li><li>No key</li></ol>
+  <p class="reveal" style="font-size:28px"><b>A.</b> Ana&#39;s public key</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line">Leo wants to send Ana a secret file AND prove it came from him.</div>
+  <p style="font-size:28px;margin-top:16px">1. Which key does he use to keep it secret? &nbsp; 2. Which key does he use to sign it?</p>
+  <p class="reveal" style="font-size:26px">Ana&#39;s public key (only Ana&#39;s private key can decrypt) · Leo&#39;s own private key (Ana verifies with Leo&#39;s public key).</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>
