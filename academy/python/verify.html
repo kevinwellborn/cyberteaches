@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify a Certificate · CyberTeaches</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=Great+Vibes&display=swap">
+<style>
+:root{--ink:#1C292C;--muted:#5C6B6B;--line:#D5DCD4;--bg:#EEF1EC;--panel:#fff;--ok:#2E9363;--bad:#C0392B;--c:#2E9363}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;min-height:100vh;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px}
+.card{width:100%;max-width:520px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px 24px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+.logo{width:64px;height:64px;object-fit:contain}
+.brand{font-family:'Great Vibes',cursive;font-size:30px;color:var(--ink);margin:2px 0 14px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:26px;padding:8px 18px;border-radius:999px}
+.badge.ok{background:#E3F4EA;color:var(--ok)}
+.badge.bad{background:#FBE6E3;color:var(--bad)}
+.name{font-family:'Bricolage Grotesque',sans-serif;font-size:30px;font-weight:800;margin:18px 0 4px;word-break:break-word}
+p{line-height:1.5;margin:8px 0}
+.muted{color:var(--muted)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-align:left;margin:18px auto 6px;max-width:380px}
+dt{color:var(--muted);font-weight:700}
+dd{margin:0}
+.btn{display:inline-block;margin-top:16px;border:2px solid var(--c);background:var(--c);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none}
+</style>
+</head><body>
+<main class="card">
+  <img class="logo" src="../../logo.png" alt="CyberTeaches logo">
+  <div class="brand">CyberTeaches</div>
+  <div id="out"><p class="muted">Checking this certificate...</p></div>
+  <a class="btn" href="./">Play Python Quest</a>
+</main>
+<script src="levels.js?v=34"></script>
+<script src="../firebase-config.js"></script>
+<script>
+(function(){
+const out = document.getElementById('out');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RANKS = ['Lieutenant','Captain','Major','Lieutenant Colonel','Colonel','Brigadier General','General'];
+const notFound = why => { out.innerHTML = `<div class="badge bad">✗ Not found</div><p>${why}</p><p class="muted">A real CyberTeaches certificate has a QR code that opens this page and shows <b>Verified</b>.</p>` };
+const id = new URLSearchParams(location.search).get('id') || '';
+if(!/^[A-Za-z0-9]{8,24}$/.test(id)){ notFound('This link does not have a valid certificate number.'); return }
+const project = (window.FIREBASE_CONFIG || {}).projectId || 'cyberteaches-c7316';
+fetch(`https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/certs/${id}`)
+  .then(r => {
+    if(r.status === 404 || r.status === 403) return null;
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(doc => {
+    if(!doc || !doc.fields){ notFound('We could not find this certificate on CyberTeaches.'); return }
+    const f = doc.fields, str = k => (f[k] && (f[k].stringValue ?? f[k].integerValue)) || '';
+    const u = +str('unit'), unit = (window.PQ_UNITS || []).find(x => x.u === u);
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str('date'));
+    const date = m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'}) : '';
+    out.innerHTML = `<div class="badge ok">✓ Verified</div>
+      <div class="name">${esc(str('name'))}</div>
+      <p>earned this CyberTeaches Python Quest certificate.</p>
+      <dl><dt>Course</dt><dd>Python Quest</dd>
+        <dt>Unit</dt><dd>Unit ${u}${unit ? ' · ' + esc(unit.title) : ''}</dd>
+        <dt>Rank</dt><dd>${esc(RANKS[u - 1] || 'General')}</dd>
+        ${date ? `<dt>Date</dt><dd>${esc(date)}</dd>` : ''}
+        <dt>Number</dt><dd><code>${esc(id)}</code></dd></dl>
+      <p class="muted">Saved on CyberTeaches when the student finished every level of the unit.</p>`;
+  })
+  .catch(() => { out.innerHTML = '<div class="badge bad">Could not check</div><p>We could not reach CyberTeaches right now. Check your internet and try again.</p>' });
+})();
+</script>
+</body></html>
