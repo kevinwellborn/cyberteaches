@@ -11,6 +11,11 @@ const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`;
 const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
+// Who runs CyberTeaches, as shown in the footer and the About, Privacy and Terms pages.
+// When the LLC is formed, change OPERATOR (e.g. 'CyberTeaches LLC') and POLICY_DATE, then run node tools/build-lesson-pages.js.
+const OPERATOR = 'Kevin Wellborn';
+const POLICY_DATE = 'December 4, 2026';
+
 module.exports = function build({ ROOT, SITE, vocabHub, lessonIndex }) {
   // Link to a lesson page by course and topic id, e.g. L('apcybersecurity', '1.1').
   const L = (dir, id, text) => {
@@ -49,9 +54,10 @@ ${data.map(ld).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../assets/landing.css?v=2">
+<link rel="stylesheet" href="../assets/landing.css?v=3">
 <script async src="/analytics.js?v=1"></script>
 </head><body>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="site"><div class="wrap bar">
   <a class="brand" href="../"><img src="../logo.png" alt="" width="32" height="32">CyberTeaches</a>
   <nav class="nav" aria-label="Main">
@@ -59,7 +65,7 @@ ${data.map(ld).join('\n')}
     <a href="../#courses">All courses</a>
   </nav>
 </div></header>
-<main>
+<main id="main">
 <section class="hero${shot ? '' : ' solo'}"><div class="wrap">
   <div>
     <span class="eyebrow">${eyebrow}</span>
@@ -82,7 +88,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <div><h2>Who it's for</h2><ul><li><a href="../cte/">CTE programs and districts</a></li><li><a href="../teachers/">Teachers</a></li><li><a href="../homeschool/">Homeschool families</a></li><li><a href="../learn-to-code/">Students learning to code</a></li><li><a href="../learn-cybersecurity/">Cybersecurity learners</a></li></ul></div>
     <div><h2>Study</h2><ul><li><a href="../vocabulary/">Vocabulary lists</a></li><li><a href="../apcybersecurity/exam/">AP Cybersecurity practice exams</a></li><li><a href="../apcsp/exam/">AP CSP practice exam</a></li><li><a href="../apcsa/exam/">AP CSA practice exams</a></li><li><a href="../academy/resources/">Teacher resources</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></li></ul></div>
   </div>
-  <div class="legal"><span>© CyberTeaches · Kevin Wellborn</span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div>
+  <div class="legal"><span>© CyberTeaches · ${OPERATOR}</span><span class="ct-legal-links"><a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../accessibility/">Accessibility</a> · <a href="../about/#contact">Contact</a></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div>
 </div></footer>
 </body></html>
 `;
@@ -256,7 +262,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <div class="card"><h3>No student email needed</h3><p>Teachers can create a username and password for each student. Students can also sign in with a school Google account.</p></div>
     <div class="card"><h3>Only the teacher sees progress</h3><p>A student's work is visible only to that student and their teacher. Runs in any browser, including Chromebooks, with nothing to install.</p></div>
   </div>
-  <p class="note" style="margin-top:18px">Built with FERPA and COPPA in mind. Need a data privacy agreement for your district? Ask in the pilot form.</p>
+  <p class="note" style="margin-top:18px">Built with FERPA, COPPA and California student privacy laws (SOPIPA and AB 1584) in mind: read the <a href="../privacy/">student data privacy policy</a>. Need a data privacy agreement for your district? Ask in the pilot form.</p>
 </div></section>
 
 <section class="block" id="plans"><div class="wrap">
@@ -499,5 +505,296 @@ ${faq ? `<section class="block faq"><div class="wrap">
 </div></section>`,
   });
 
-  console.log('Wrote 6 landing pages.');
+  // ---------- About, Privacy, Terms, Accessibility (plain-language policy pages for schools, districts and grants) ----------
+  const contactLink = '<a href="../about/#contact">contact form</a>';
+  const policyHero = (eyebrow, h1, lead) => ({ eyebrow, h1, lead: lead + `</p><p class="updated">Last updated ${POLICY_DATE}`, ctas: '' });
+  const prose = (inner, cls = '') => `<section class="block${cls}"><div class="wrap"><div class="prose">${inner}</div></div></section>`;
+
+  // About + contact form. The form reuses the CTE pilot request collection (pilotRequests) so no rules change is needed:
+  // role = "Contact: <topic>", district = school or organization ("Not given" when blank), state = "".
+  layout({
+    slug: 'about/', crumb: 'About',
+    title: 'About CyberTeaches: Free Computer Science and Cybersecurity Courses Made by a Teacher',
+    desc: 'CyberTeaches is a free computer science and cybersecurity learning site for grades 6 to 12, built by a California computer science and CTE teacher. Mission, courses, standards, privacy and contact.',
+    ...policyHero('About us', 'Made by a teacher, free for every student', 'CyberTeaches gives middle and high school students a clear path from their first block of code to AP courses and industry certifications, with everything a teacher needs to run the class.'),
+    body: prose(`
+  <h2 style="margin-top:0">Our mission</h2>
+  <p>Every student should be able to learn computer science and cybersecurity, no matter which school they attend or what their family can pay. CyberTeaches makes ready-to-teach courses that are free for students and simple for teachers to start, so schools without a CS specialist can still offer a real pathway into technology careers.</p>
+  <h2>Who builds CyberTeaches</h2>
+  <p>CyberTeaches was founded by ${OPERATOR === 'Kevin Wellborn' ? 'Kevin Wellborn' : `Kevin Wellborn (${esc(OPERATOR)})`}, a computer science and Career Technical Education (CTE) teacher in California. He is the author of study guides for AP Cybersecurity, AP Computer Science Principles and CompTIA Security+, and he writes every lesson, puzzle and practice question on the site. Lessons are tried in his own classroom first and improved from what students actually do.</p>
+  <h2>What is on the site</h2>
+  <ul>
+    <li><a href="../academy/">Rover Coding</a>: block coding with 28 lessons and 840 puzzles at Easy, Medium and Hard levels for different grades, ages or experience.</li>
+    <li><a href="../academy/python/">Python Quest</a>: 21 lessons of real Python in a story adventure.</li>
+    <li><a href="../app-builder/">App Builder</a>, <a href="../apcsp/">AP Computer Science Principles</a> and <a href="../apcsa/">AP Computer Science A</a>.</li>
+    <li><a href="../apcybersecurity/">AP Cybersecurity</a>, <a href="../networking/">AP Networking</a> and <a href="../securityplus/">CompTIA Security+</a> prep.</li>
+    <li>For teachers: a <a href="../academy/teacher.html">Teacher Dashboard</a>, class codes, student logins without email, lesson plans, slides, classwork with English learner supports, unit reviews, Quiz Battle and certificates.</li>
+  </ul>
+  <h2>Standards</h2>
+  <p>Lesson plans list the CSTA K-12 Computer Science Standards, the California CTE Model Curriculum Standards for the Information and Communication Technologies sector, and WIDA English Language Development Standards. Classwork includes word banks, sentence frames and pictures for English learners. See <a href="../cte/">CyberTeaches for CTE programs</a>.</p>
+  <h2>Free for students</h2>
+  <p>Students never pay to learn on CyberTeaches. There are no ads on the site, and student information is never sold. Read the <a href="../privacy/">privacy policy</a>, <a href="../terms/">terms of use</a> and <a href="../accessibility/">accessibility statement</a>.</p>
+`) + `
+<section class="block alt" id="contact"><div class="wrap split top">
+  <div>
+    <span class="eyebrow">Contact</span>
+    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Send us a message</h2>
+    <p>Questions about privacy or student data, an accessibility problem, a partnership or grant, or anything else. We reply by email, usually within two school days.</p>
+    <ul class="checks"><li>Schools and districts asking for a pilot can also use the <a href="../cte/#pilot">pilot form</a>.</li><li>Parents and students: you can ask us to show or delete the information we keep about you.</li></ul>
+  </div>
+  <form class="pilot" id="contactForm" novalidate>
+    <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Topic<select name="topic" required><option value="">Choose one</option><option>Privacy or student data</option><option>Delete or see my information</option><option>Accessibility problem</option><option>Grant or partnership</option><option>Teacher or class help</option><option>Something else</option></select></label>
+    <label>School, district or organization (optional)<input name="org" maxlength="120" autocomplete="organization"></label>
+    <label>Message<textarea name="message" rows="5" required maxlength="1000"></textarea></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn primary" id="contactGo">Send message</button>
+    <p class="formmsg" id="contactMsg" role="status"></p>
+    <p class="note" style="margin:0">Please don't include a student's grades or other private records. We use your message only to reply.</p>
+  </form>
+</div></section>
+<script>
+(function(){
+  var f = document.getElementById('contactForm'), msg = document.getElementById('contactMsg'), go = document.getElementById('contactGo');
+  var URL = 'https://firestore.googleapis.com/v1/projects/cyberteaches-c7316/databases/(default)/documents/pilotRequests?key=AIzaSyA5Hcf67w1ePvj8OY3p-8GO_AxnM93Glj8';
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (f.website.value) return; // bots fill the hidden field
+    var bad = ['name', 'email', 'topic', 'message'].filter(function(k){ return !f[k].value.trim() || !f[k].checkValidity() });
+    if (bad.length){ msg.className = 'formmsg err'; msg.textContent = 'Please fill in your name, a valid email, a topic and your message.'; f[bad[0]].focus(); return }
+    var s = function(v){ return { stringValue: String(v).trim() } };
+    var body = { fields: { name: s(f.name.value), email: s(f.email.value), role: s('Contact: ' + f.topic.value), district: s(f.org.value.trim() || 'Not given'),
+      state: s(''), message: s(f.message.value), at: s(new Date().toISOString()) } };
+    go.disabled = true; msg.className = 'formmsg'; msg.textContent = 'Sending…';
+    fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); f.reset(); msg.className = 'formmsg ok'; msg.textContent = 'Thank you! Your message was sent. We will reply by email.'; if (window.gtag) gtag('event', 'contact_message') })
+      .catch(function(){ msg.className = 'formmsg err'; msg.textContent = 'Sorry, the message did not go through. Please try again in a minute.' })
+      .then(function(){ go.disabled = false });
+  });
+})();
+</script>`,
+  });
+
+  // Privacy policy.
+  const privToc = [['summary', 'Summary'], ['collect', 'What we collect'], ['use', 'How we use it'], ['never', 'What we never do'], ['see', 'Who can see it'], ['providers', 'Service providers'],
+    ['security', 'Security'], ['keep', 'Keeping and deleting'], ['coppa', 'Children under 13 (COPPA)'], ['ferpa', 'Schools (FERPA)'], ['california', 'California'], ['rights', 'Your choices'], ['changes', 'Changes'], ['contact', 'Contact']];
+  layout({
+    slug: 'privacy/', crumb: 'Privacy policy',
+    title: 'Privacy Policy and Student Data Privacy | CyberTeaches',
+    desc: 'How CyberTeaches protects student data: what we collect, who can see it, no ads and no selling data, and our COPPA, FERPA and California student privacy (SOPIPA, AB 1584) commitments.',
+    ...policyHero('Privacy policy', 'Privacy policy and student data', `This plain-language policy explains what information CyberTeaches (cyberteaches.com), run by ${esc(OPERATOR)}, collects, why, and how we protect it. It applies to the whole site, including the Teacher Dashboard and every course.`),
+    body: prose(`
+  <nav class="toc" aria-label="On this page">${privToc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
+  <div class="tldr" id="summary" style="margin-top:22px"><h2>The short version</h2><ul>
+    <li>Students can use most of the site without an account. Nothing personal is collected then.</li>
+    <li>When students sign in, we keep only what the courses need: a name, a sign-in, the class they joined and their progress.</li>
+    <li>A student's work is seen only by the student, their teacher and, for support, the site administrator. Classmates see only a short name and stars on the class leaderboard.</li>
+    <li>No ads. We never sell or rent student information, and we never use it for advertising or to build profiles.</li>
+    <li>Site analytics never receive names, emails or student IDs, and advertising features are turned off.</li>
+    <li>Schools stay in control of student records. Teachers can remove students, and anyone can ask us to delete their information.</li>
+  </ul></div>
+
+  <h2 id="collect">What we collect</h2>
+  <h3>Everyone, without an account</h3>
+  <ul>
+    <li><b>Progress on your own device.</b> Lessons played without signing in are saved in your browser (local storage), not on our servers.</li>
+    <li><b>Anonymous usage statistics.</b> Google Analytics 4 counts page views, the type of device and browser, and approximate region (city or country), so we know which lessons are used. Google signals and ad personalization are turned off, and we never send names, emails, usernames or student IDs.</li>
+  </ul>
+  <h3>Students who sign in</h3>
+  <ul>
+    <li><b>Sign-in.</b> Either a Google account (we receive the name, email address and an account ID from Google; we recommend school accounts), or a username and password that the teacher creates. Teacher-made logins need no email address.</li>
+    <li><b>Class.</b> The class code and class name the student joined. A student is in one class at a time.</li>
+    <li><b>Learning progress.</b> Stars and puzzles solved, saved programs and code, review quiz scores, ranks, certificates earned, and results of class games (Duel, Flag Race, tournaments and Quiz Battle nicknames and answers).</li>
+  </ul>
+  <h3>Teachers</h3>
+  <ul>
+    <li>Name, email, school, school website and an optional note when asking for teacher access, and the date access was approved.</li>
+    <li>The classes a teacher creates, their settings (such as lesson locks and levels), and the student usernames and passwords the teacher creates. The teacher can see those passwords so they can help students sign in.</li>
+  </ul>
+  <h3>Certificates</h3>
+  <p>Some certificates have a QR code. When a student makes one, we store the name printed on it, the course and unit, and the date, so anyone who scans the code can check that it is real. A student or teacher can ask us to remove a certificate record at any time.</p>
+  <h3>Forms</h3>
+  <p>The <a href="../cte/#pilot">district pilot form</a> and the ${contactLink} collect a name, email, role or topic, organization and message, used only to reply.</p>
+  <p>The Congressional Award Tracker has <a href="../award-tracker/privacy.html">its own privacy notice</a>.</p>
+
+  <h2 id="use">How we use information</h2>
+  <ul>
+    <li>To run the courses: save progress, show the class leaderboard, unlock lessons, give certificates and run class games.</li>
+    <li>To let teachers see their own students' progress and scores.</li>
+    <li>To approve teacher accounts and email teachers about their request.</li>
+    <li>To keep the site secure, fix problems and improve lessons.</li>
+    <li>To report total numbers (for example, how many teachers, classes, students and puzzles solved each month) to schools, partners and grant funders. These totals never include names or anything that identifies a student.</li>
+  </ul>
+
+  <h2 id="never">What we never do</h2>
+  <ul>
+    <li>We never sell, rent or trade student or teacher information.</li>
+    <li>We show no ads and never use student information for targeted advertising.</li>
+    <li>We never build a profile of a student for any purpose other than their schoolwork on CyberTeaches.</li>
+    <li>We never use student information to train artificial intelligence models.</li>
+    <li>We never share student information with anyone except as described in this policy.</li>
+  </ul>
+
+  <h2 id="see">Who can see student information</h2>
+  <table><thead><tr><th>Who</th><th>What they can see</th></tr></thead><tbody>
+    <tr><td>The student</td><td>Their own progress, code and scores.</td></tr>
+    <tr><td>The student's teacher</td><td>The class roster, each student's progress and scores, and the logins the teacher created.</td></tr>
+    <tr><td>Classmates</td><td>A short name, stars and wins on the class leaderboard and in class games.</td></tr>
+    <tr><td>Site administrator</td><td>Account records, only to support teachers, keep the site secure and count totals.</td></tr>
+    <tr><td>Anyone with a certificate's QR link</td><td>The name, course, unit and date on that one certificate.</td></tr>
+  </tbody></table>
+  <p>We may disclose information if the law requires it (for example, a valid court order), or to protect the safety of a student or the security of the site. If we ever pass CyberTeaches to a new operator, this policy and its promises go with the data, and we will tell teachers first.</p>
+
+  <h2 id="providers">Service providers</h2>
+  <p>We use a few trusted services to run the site. They process information only to provide their service to us.</p>
+  <ul>
+    <li><b>Google Firebase</b> (Google Cloud): sign-in, the database for progress and classes, and server functions.</li>
+    <li><b>Google Analytics 4</b>: anonymous usage statistics as described above.</li>
+    <li><b>GitHub Pages</b>: hosts the site's pages. Like any web host, it receives your IP address when pages load.</li>
+    <li><b>Gmail</b>: sends emails about teacher access requests.</li>
+    <li><b>YouTube</b>: lesson videos play in privacy-enhanced mode (youtube-nocookie.com). <b>Google Fonts</b> serves the site's fonts.</li>
+  </ul>
+
+  <h2 id="security">How we protect information</h2>
+  <ul>
+    <li>Every page and connection uses HTTPS encryption.</li>
+    <li>Database security rules let each person read only what they are allowed to (a student their own work, a teacher their own classes).</li>
+    <li>Passwords for Google accounts are never seen by us. Answer keys for teachers are encrypted.</li>
+    <li>We collect as little as possible and keep the number of people with administrator access to one.</li>
+  </ul>
+  <p>If a breach ever exposes personal information, we will notify the affected schools, teachers, students and parents without unreasonable delay, as California law requires.</p>
+
+  <h2 id="keep">Keeping and deleting information</h2>
+  <ul>
+    <li>We keep a student's progress while their account is in use so they can continue where they left off.</li>
+    <li>A teacher can remove a student from a class at any time, which deletes the class copy of their progress and any login the teacher created.</li>
+    <li>Students, parents, teachers and schools can ask us to delete an account and its progress with the ${contactLink}. We delete it within 30 days and confirm in writing when a school asks.</li>
+    <li>When a school or district stops using CyberTeaches, we delete its students' information on request and can certify the deletion.</li>
+  </ul>
+
+  <h2 id="coppa">Children under 13 (COPPA)</h2>
+  <p>CyberTeaches is made for students in grades 6 to 12, and some are under 13. We follow the Children's Online Privacy Protection Act (COPPA):</p>
+  <ul>
+    <li>Children can use most lessons without an account, and we collect no personal information from them then.</li>
+    <li>When a school uses CyberTeaches, the school may give consent on behalf of parents for this educational use only. Teachers should use CyberTeaches according to their school's policies.</li>
+    <li>Outside school (for example, homeschool), a parent or guardian should create or supervise a child's sign-in.</li>
+    <li>We collect only what is needed for the activity, and we never require a child to give more information to play.</li>
+    <li>Parents can review their child's information, ask us to delete it, or stop further collection, through the school or the ${contactLink}.</li>
+  </ul>
+
+  <h2 id="ferpa">Schools and student records (FERPA)</h2>
+  <p>When a school uses CyberTeaches, student progress may be part of the student's education records under the Family Educational Rights and Privacy Act (FERPA). For that information:</p>
+  <ul>
+    <li>We act as a "school official" with a legitimate educational interest, under the school's direct control over how the records are used.</li>
+    <li>The records belong to the school. We use them only to provide CyberTeaches to that school and never re-disclose them except as the school directs or the law requires.</li>
+    <li>We help schools answer parent and eligible student requests to see or correct records.</li>
+  </ul>
+  <p>Districts can ask for a data privacy agreement with the ${contactLink}.</p>
+
+  <h2 id="california">California student privacy</h2>
+  <p>CyberTeaches is run from California and follows the state's student privacy laws.</p>
+  <ul>
+    <li><b>Student Online Personal Information Protection Act (SOPIPA, Business and Professions Code 22584).</b> We do not use student information for targeted advertising, do not build profiles except for K-12 school purposes, do not sell student information, keep reasonable security, and delete student information when a school or district asks.</li>
+    <li><b>AB 1584 (Education Code 49073.1).</b> Pupil records stay the property and under the control of the local education agency. Students keep ownership of the programs and other work they create and can ask for a copy. Parents, guardians and students can review and correct records through their school. We do not use pupil records for anything other than providing CyberTeaches, we notify affected parties of a breach, and we delete and certify deletion when the school's use ends.</li>
+    <li><b>California Online Privacy Protection Act (CalOPPA).</b> We do not track visitors across other websites, so we treat browsers the same whether or not they send a Do Not Track or Global Privacy Control signal.</li>
+  </ul>
+
+  <h2 id="rights">Your choices</h2>
+  <ul>
+    <li>Use lessons without an account, or sign in with a teacher-made username that needs no email.</li>
+    <li>Ask to see, correct, download or delete your information with the ${contactLink}.</li>
+    <li>Block or opt out of Google Analytics with your browser settings or Google's opt-out add-on; the site works the same.</li>
+  </ul>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>When we change this policy, we update the date at the top. We will not make a change that uses student information in a new way without first telling teachers and, where the law requires, getting consent.</p>
+
+  <h2 id="contact">Contact</h2>
+  <p>Questions or requests about privacy go to ${esc(OPERATOR)}, CyberTeaches, California, through the ${contactLink}. We reply by email, usually within two school days.</p>
+`),
+  });
+
+  // Terms of use.
+  layout({
+    slug: 'terms/', crumb: 'Terms of use',
+    title: 'Terms of Use | CyberTeaches',
+    desc: 'The plain-language terms for using CyberTeaches: free courses for students, teacher accounts, how materials may be shared, acceptable use and our responsibilities.',
+    ...policyHero('Terms of use', 'Terms of use', `These plain-language terms are the rules for using CyberTeaches (cyberteaches.com), run by ${esc(OPERATOR)}. By using the site you agree to them. If you use it for a school, you agree on behalf of your school as allowed by your school's policies.`),
+    body: prose(`
+  <h2 style="margin-top:0">1. The service</h2>
+  <p>CyberTeaches offers free online computer science and cybersecurity courses, games and teacher materials for students in grades 6 to 12 and their teachers. Students never pay to learn on CyberTeaches. Optional paid services for schools, such as district support, may be offered in the future, and we will describe them clearly before anyone is asked to pay.</p>
+  <h2>2. Accounts</h2>
+  <ul>
+    <li><b>Students</b> can play many lessons without an account, sign in with a Google account, or use a username and password from their teacher. Students under 13 should use CyberTeaches through their school or with a parent's permission. See the <a href="../privacy/#coppa">privacy policy</a>.</li>
+    <li><b>Teachers</b> ask for access, and we approve real teachers. Teachers should add only students they teach, follow their school's rules for online tools, and keep student passwords private.</li>
+    <li>Keep your sign-in safe and tell us through the ${contactLink} if you think someone else used your account.</li>
+  </ul>
+  <h2>3. Using the site the right way</h2>
+  <p>Please don't:</p>
+  <ul>
+    <li>try to break, overload or get around the security of the site, or read other people's data;</li>
+    <li>use cybersecurity skills from the lessons on any system you don't own or don't have permission to test (practice labs on CyberTeaches are the safe place for that);</li>
+    <li>bully, harass or post anything hurtful in names, messages or class games;</li>
+    <li>pretend to be a teacher or someone else;</li>
+    <li>copy the site to sell it, or share teacher answer keys with students.</li>
+  </ul>
+  <p>We may remove content or pause an account that breaks these rules, and we will tell the teacher when a student account is involved.</p>
+  <h2>4. Our materials</h2>
+  <ul>
+    <li>Lessons, puzzles, questions, slides, lesson plans, classwork, games and the CyberTeaches name and logo belong to ${esc(OPERATOR)}.</li>
+    <li>Teachers, students and families may use, print and share the materials with their own students and classes for free, non-commercial teaching. Please keep the CyberTeaches name on them.</li>
+    <li>Please don't sell the materials, post answer keys publicly, or republish large parts of the site without written permission.</li>
+  </ul>
+  <h2>5. Your work</h2>
+  <p>Programs, answers and other work students create belong to the student. You let us store and show your work only so the site can run (for example, to save progress and show it to your teacher).</p>
+  <h2>6. Other companies' names and links</h2>
+  <p>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA. CyberTeaches is not affiliated with the College Board, CompTIA, the Python Institute or The Congressional Award Foundation. Links to other websites, such as YouTube or Amazon, are provided for convenience; those sites have their own terms.</p>
+  <h2>7. No guarantees</h2>
+  <p>We work hard to keep lessons accurate and the site running, but CyberTeaches is provided "as is" and "as available." We do not promise the site will always be available or error-free, or that using it will lead to a particular exam score, grade or certification.</p>
+  <h2>8. Limits on responsibility</h2>
+  <p>To the extent the law allows, ${esc(OPERATOR)} is not responsible for indirect or unexpected losses from using CyberTeaches, and because the service is free, our total responsibility for any claim is limited to $100. Nothing in these terms limits rights you have under the law that cannot be waived.</p>
+  <h2>9. Ending use</h2>
+  <p>You can stop using CyberTeaches at any time and ask us to delete your account. We may change or stop parts of the site; if we ever stop a course schools rely on, we will try to give teachers notice.</p>
+  <h2>10. Changes and law</h2>
+  <p>We may update these terms and will change the date at the top when we do. California law governs these terms. If part of them can't be enforced, the rest still applies.</p>
+  <h2>11. Contact</h2>
+  <p>Questions about these terms go to ${esc(OPERATOR)}, CyberTeaches, California, through the ${contactLink}.</p>
+`),
+  });
+
+  // Accessibility statement.
+  layout({
+    slug: 'accessibility/', crumb: 'Accessibility',
+    title: 'Accessibility Statement | CyberTeaches',
+    desc: 'CyberTeaches aims to meet WCAG 2.1 Level AA so every student can learn computer science and cybersecurity. What we support, known limits and how to report a problem.',
+    ...policyHero('Accessibility', 'Accessibility statement', 'Every student should be able to learn on CyberTeaches, including students who use a keyboard, a screen reader, zoom or captions. Here is what we do, what we are still working on, and how to tell us about a problem.'),
+    body: prose(`
+  <h2 style="margin-top:0">Our goal</h2>
+  <p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA across cyberteaches.com, which is also the standard used by Section 508 and the ADA rules for schools. We check new pages before they go live and fix problems as we find them.</p>
+  <h2>What we do</h2>
+  <ul>
+    <li>Images have text descriptions (alt text), and decorative images are hidden from screen readers.</li>
+    <li>Text and buttons are checked for color contrast in both light and dark mode.</li>
+    <li>Everything can be reached with a keyboard, with a visible outline that shows where you are, and "Skip to main content" links on main pages.</li>
+    <li>Form fields have labels, and error messages are announced to screen readers.</li>
+    <li>Pages use headings, landmarks and a set language so assistive technology can navigate them.</li>
+    <li>Pages work at 200% zoom and on phones, tablets and Chromebooks.</li>
+    <li>Lesson videos are on YouTube, where captions can be turned on.</li>
+    <li>Coding puzzles come at Easy, Medium and Hard levels, and classwork includes word banks, sentence frames and pictures for English learners.</li>
+  </ul>
+  <h2>Known limits</h2>
+  <ul>
+    <li>Some block coding puzzles are easiest with drag and drop. Every block is also a button that can be added with the keyboard (Tab, then Enter), but the rover's moves on the map are shown visually, so the puzzles are not yet fully usable with a screen reader alone.</li>
+    <li>Some timed class games (Quiz Battle, Duel, Flag Race) depend on speed. Teachers can turn these games off and use the untimed lessons and reviews instead.</li>
+    <li>Some older printable materials (PDF and Word files) may not be fully tagged for screen readers. Ask us and we will send an accessible version.</li>
+  </ul>
+  <h2>Report a problem</h2>
+  <p>If something on CyberTeaches is hard to use with your device or assistive technology, please tell us with the ${contactLink} and choose "Accessibility problem." Tell us the page and what happened. We aim to reply within two school days and to fix problems or offer another way to get the content as quickly as we can.</p>
+  <h2>Technical details</h2>
+  <p>CyberTeaches is built with standard HTML, CSS and JavaScript and works in current versions of Chrome, Edge, Safari and Firefox, including on Chromebooks, with screen readers such as ChromeVox, NVDA and VoiceOver.</p>
+`),
+  });
+
+  console.log('Wrote 10 landing pages.');
 };
