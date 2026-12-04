@@ -383,7 +383,7 @@ function planPage(L, u) {
   <section class="cols">
     <div>
       <h2>Overview</h2>
-      <p>${P.overview}</p>
+      ${u.learn ? `<p><b>Today students learn:</b> ${u.learn}</p>\n      ` : ''}<p>${P.overview}</p>
       <h2>Learning objectives</h2>
       <p class="muted">Students will be able to:</p>
       <ol>

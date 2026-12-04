@@ -90,8 +90,8 @@ html{border:12px solid var(--lv,var(--accent));min-height:100vh}
   </section>
   <div id="units"></div>
 </div>
-<script src="../course.js?v=29"></script>
-<script src="../quiz/questions.js?v=21"></script>
+<script src="../course.js?v=30"></script>
+<script src="../quiz/questions.js?v=22"></script>
 <script src="key-lock.js?v=1"></script>
 <script src="fold.js?v=1"></script>
 <script>
@@ -129,7 +129,7 @@ const reviewCard = r => { const c = r.n === 6 ? '#A0522D' : '#7A4BD6', [from, to
 // Lessons grouped by unit (CERT_UNITS in course.js). Each unit folds open and closed (fold.js); all start closed.
 function render(){ applyLevelTheme(level); renderLevels();
   const root = document.getElementById('units');
-  root.innerHTML = CERT_UNITS.map(cu => { const ls = UNITS.filter(u => u.n >= cu.from && u.n <= cu.to), rv = REVIEWS.filter(r => r.after === cu.to);
+  root.innerHTML = CERT_UNITS.map(cu => { const ls = UNITS.filter(u => u.n >= cu.from && u.n <= cu.to), rv = REVIEWS.filter(r => r.after >= cu.from && r.after <= cu.to);
     return `<div class="unit" data-fold-name="unit-${cu.u}" data-meta="Lessons ${cu.from}-${cu.to}${rv.length ? ' + review' : ''}"><i style="background:${cu.color}"></i>Unit ${cu.u} · ${cu.title}</div>
       <div><div class="grid">${ls.map(card).join('')}</div>${rv.map(reviewCard).join('')}</div>`;
   }).join('');
