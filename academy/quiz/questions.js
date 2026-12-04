@@ -201,7 +201,7 @@
       { q: 'How many blocks is this program? (Each loop counts as 1.)', time: 20,
         pic: P('repeat 2 [ F ] until flag [ F C ]'), opts: ['3', '4', '5', '6'], a: 2 },
     ] },
-    7: { title: 'Tank battle', questions: [
+    7: { title: 'If statements: Tank battle', questions: [
       { q: 'What does "fire cannon" do?', time: 20,
         opts: ['Shoots straight ahead until the shell hits a tank or a rock', 'Shoots in every direction', 'Turns the rover around', 'Collects a crystal'], a: 0 },
       MQ('Which program destroys the tank?', ['#######', '#S...>#', '#######'], 1,
@@ -223,7 +223,7 @@
       { q: 'How many blocks is this program? (Each loop or if counts as 1.)', time: 20,
         pic: P('until tanks [ F iftank [ X ] ]'), opts: ['2', '3', '4', '5'], a: 2 },
     ] },
-    8: { title: 'Tank practice', questions: [
+    8: { title: 'Sequencing: Tank practice', questions: [
       MQ('The rover faces up. Which program destroys the tank?', ['######', '#>.S.#', '######'], 0,
         ['L X', 'R X', 'X', 'L L X'], 0),
       { q: 'The rover faces right. A tank is behind it. Which turns point the cannon at the tank?', time: 20,
@@ -245,7 +245,7 @@
       { q: 'What is the block goal?', time: 20,
         opts: ['The number of blocks for 3 stars', 'The number of tanks', 'The number of shells', 'The time left'], a: 0 },
     ] },
-    9: { title: 'Tank patrols', questions: [
+    9: { title: 'If inside loops: Tank patrols', questions: [
       { q: 'What is a patrol program?', time: 20,
         opts: ['A program that moves, checks for tanks and repeats', 'A program with one block', 'A program that only turns', 'A list of crystals'], a: 0 },
       MQ('Which patrol destroys both tanks?', ['########', '#S.....#', '#..^.^.#', '########'], 1,
@@ -267,7 +267,7 @@
       { q: 'Which program fires ONLY when a tank is ahead?', time: 20,
         opts: [P('iftank [ X ]'), P('X'), P('repeat 2 [ X ]'), P('until tanks [ X ]')], a: 0 },
     ] },
-    10: { title: 'Tank missions', questions: [
+    10: { title: 'Loop patterns: Tank missions', questions: [
       { q: 'Why use repeat in a tank mission?', time: 20,
         opts: ['There are too many tanks to drag in one fire block for each', 'Repeat gives you more shells', 'Repeat makes tanks slower', 'You can not fire without it'], a: 0 },
       MQ('Which program destroys all 3 tanks?', ['#########', '#.v.v.v.#', '#S......#', '#########'], 1,

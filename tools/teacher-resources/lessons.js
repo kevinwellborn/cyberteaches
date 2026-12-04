@@ -461,7 +461,7 @@ module.exports = [
 // ===== Lesson 7: Tank battle =====
 {
   n: 7, unitName: 'Loops and conditionals', notation: 'X', legend: LEG.patrol,
-  titleHtml: 'Tank <em>battle</em>', tagline: 'Drive the rover yourself, then write programs that find and fire on enemy tanks.',
+  titleHtml: '<em>If</em> statements: Tank battle', tagline: 'Your first if: drive the rover yourself, then write programs that fire only <b>if</b> a tank is ahead.',
   goals: ['Use <b>fire cannon</b> to destroy tanks in a line', 'Use <b>if tank ahead</b> to fire only when a tank is there', 'Use <b>repeat until no tanks left</b> to patrol until the job is done'],
   warmup: { time: '3 minutes', title: 'Look before you act', body: `<div class="row"><div class="grow"><p>"<b>If</b> it is raining, take an umbrella."</p><p>"<b>If</b> the light is red, stop."</p><p class="muted">Can you think of another <b>if</b> rule you follow every day?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Big idea</p><p style="margin:0">An <b>if</b> rule only runs when something is true.</p></div></div>`, note: 'Collect two or three everyday if-rules from students. Today the rover gets its first if block.' },
   concepts: [
@@ -518,7 +518,7 @@ module.exports = [
 // ===== Lesson 8: Tank practice =====
 {
   n: 8, unitName: 'Loops and conditionals', notation: 'X', legend: [],
-  titleHtml: 'Tank <em>practice</em>', tagline: 'Aim, turn and fire. One or two tanks at a time.',
+  titleHtml: '<em>Sequencing</em>: Tank practice', tagline: 'The order of steps matters: turn to face the tank first, then fire. One or two tanks at a time.',
   goals: ['Turn to face a tank before firing', 'Fire at tanks in a row with a repeat', 'Drive, stop, turn and fire'],
   warmup: { time: '3 minutes', title: 'Point and shoot', body: `<div class="row"><div class="grow"><p>I say a direction. You turn and point that way.</p><p class="big">"Turn left." "Turn right." "Turn right again."</p><p class="muted">Where are you pointing now?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Tip</p><p style="margin:0">The rover fires the way it faces, like pointing your arm.</p></div></div>`, note: 'Students stand and turn as you call directions, pointing an arm like the cannon. Ask where they are pointing after several turns.' },
   review: { title: 'Remember fire cannon', body: `<div class="row">${bd(['#S..>.>#'], 1, 56)}<div class="grow"><p>${fire}</p><p>The shell flies straight and hits the <b>first</b> tank.</p><p class="muted">One shell per tank. Do not waste them.</p></div></div>`, note: 'Quick review from Lesson 7. Puzzle 8.2 is fire, fire.' },
@@ -574,7 +574,7 @@ module.exports = [
 // ===== Lesson 9: Tank patrols =====
 {
   n: 9, unitName: 'Loops and conditionals', notation: 'X', legend: LEG.patrol,
-  titleHtml: 'Tank <em>patrols</em>', tagline: 'Write patrols that look for tanks and keep going until the job is done.',
+  titleHtml: '<em>If</em> inside loops: Tank patrols', tagline: 'Put <b>if tank ahead</b> inside a loop so the rover checks at every step, until the job is done.',
   goals: ['Write a <b>patrol</b>: move, look, fire if a tank is there, turn back', 'Use <b>repeat until no tanks left</b>', 'Look to <b>both sides</b> of the road'],
   warmup: { time: '3 minutes', title: 'Security guard', body: `<div class="row"><div class="grow"><p>A guard walks down a hallway. At every door they <b>look</b>. <b>If</b> the door is open, they close it.</p><p class="muted">What does the guard do at every door? When do they stop?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Patrol</p><p style="margin:0" class="reveal">Step, look, close if open. Stop when all doors are closed.</p></div></div>`, note: 'The guard routine is exactly a patrol program: a repeated step with an if inside.' },
   review: { title: 'Remember the patrol blocks', body: `<div class="row"><div class="prog">${rep('if tank ahead', fire, 'logic')}${rep('repeat until no tanks left', '&nbsp;')}</div><div class="grow"><p><b>if tank ahead</b>: fire only if a tank is in your line.</p><p><b>repeat until no tanks left</b>: keep going until every tank is gone.</p></div></div>`, note: 'Quick review from Lesson 7.' },
@@ -630,7 +630,7 @@ module.exports = [
 // ===== Lesson 10: Tank missions =====
 {
   n: 10, unitName: 'Loops and conditionals', notation: 'X', legend: [['if tank [ X ]', 'if tank ahead, fire']],
-  titleHtml: 'Tank <em>missions</em>', tagline: 'Limited shells, limited blocks. Find the pattern and use repeat to complete the mission.',
+  titleHtml: 'Loop <em>patterns</em>: Tank missions', tagline: 'Limited shells, limited blocks. Find the pattern and loop it with repeat to complete the mission.',
   goals: ['Plan a program that fits a <b>block limit</b>', 'Use every shell carefully', 'Use repeat (and a repeat inside a repeat) to stay inside the limit'],
   warmup: { time: '3 minutes', title: 'Packing list', body: `<div class="row"><div class="grow"><p>You can only write <b>5 words</b> to tell a friend: "Clap your hands ten times."</p><p class="muted">How do you fit it?</p></div><div class="box" style="width:420px"><p class="big" style="margin:0 0 8px">Answer</p><p class="reveal" style="margin:0">"Clap ten times." A short way to say a repeat!</p></div></div>`, note: 'A word limit is like a block limit: it forces a shorter way to say the same thing.' },
   concepts: [

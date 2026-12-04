@@ -114,6 +114,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .unit-num{font-family:var(--f-display);font-weight:800;font-size:15px;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;color:#fff}
 .unit h2{font-size:24px}
 .unit .concept{color:var(--muted);margin:6px 0 14px;max-width:70ch}
+.learn{margin:6px 0 0;padding:6px 10px;border-radius:10px;background:var(--accent-soft);border-left:4px solid var(--accent);max-width:70ch;text-align:left}
+.learn.big{margin:10px auto 0;font-size:1.05em}
 .stops{display:flex;gap:10px;flex-wrap:wrap}
 .stop{width:56px;height:56px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-display);font-weight:800;font-size:18px;display:grid;place-items:center;position:relative;transition:transform .15s}
 .stop:hover{transform:translateY(-2px);border-color:var(--accent)}
@@ -383,7 +385,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 </div>
 <div id="modal"></div>
 
-<script src="course.js?v=29"></script>
+<script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=28"></script>
 <script src="sound.js?v=1"></script>
@@ -803,7 +805,7 @@ function showHome(){
     const lv=myLevels(u.n);
     card.innerHTML=`<div class="unit-num" style="background:${lockedU?'':u.color}">${lockedU?LOCK_ICO:'L'+u.n}</div>
       <div><span class="label">Lesson ${u.n} · ${guestU?'Sign in to unlock':lockedU?'Locked by your teacher':lv.filter(l=>progress[l.n]).length+'/'+lv.length+' solved'}</span>
-      <h2 style="margin-top:4px">${u.title}</h2><p class="concept">${u.concept}</p><div class="stops"></div></div>`;
+      <h2 style="margin-top:4px">${u.title}</h2>${u.learn?`<p class="learn">📘 Today you learn: ${u.learn}</p>`:''}<p class="concept">${u.concept}</p><div class="stops"></div></div>`;
     const stops=$('.stops',card), nx=nextLevel();
     lv.forEach(l=>{
       const s=progress[l.n];
@@ -933,6 +935,7 @@ function showIntro(unit){
   m.innerHTML=`<div class="scrim"><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="it">
     <span class="label" style="color:${unit.color}">Lesson ${unit.n}</span>
     <h2 id="it" style="margin-top:6px">${unit.title}</h2>
+    ${unit.learn?`<p class="learn big">📘 Today you learn: ${unit.learn}</p>`:''}
     <p style="margin:10px 0 12px">${unit.newBlocks.length?'New '+(unit.newBlocks.length>1?'blocks':'block')+' in this lesson:':'Practice lesson: no new blocks.'}</p>
     <div class="intro-blocks">${blocks}</div>
     ${unit.demo?'<div class="demo" id="demo"></div>':''}
