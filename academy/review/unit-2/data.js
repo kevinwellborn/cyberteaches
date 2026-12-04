@@ -11,10 +11,10 @@ const REVIEW = {
 
   // What each lesson taught, with the program shown as its picture. c: color of the lesson number (act or move).
   recap: [
-    {n: 7, c: 'act', title: 'Tank battle', idea: '<b>Fire cannon</b> shoots straight ahead until the shell hits a tank or a rock. <b>If tank ahead</b> fires only when a tank is there.', p: 'repeat 3 [ X ]'},
-    {n: 8, c: 'act', title: 'Tank practice', idea: '<b>Aim first.</b> Turn the rover to face the tank, then fire. You get one shell per tank.', p: 'R X'},
-    {n: 9, c: 'act', title: 'Tank patrols', idea: 'A <b>patrol</b> moves, looks to the side and fires only if a tank is there. <b>Repeat until no tanks left</b> stops when the job is done.', p: 'untilclear [ F L iftank [ X ] R ]'},
-    {n: 10, c: 'act', title: 'Tank missions', idea: 'Missions have a <b>block limit</b> and only so many shells. Find the pattern and put it in a <b>repeat</b>.', p: 'repeat 3 [ F F L X R ]'},
+    {n: 7, c: 'act', title: 'If statements: Tank battle', idea: '<b>Fire cannon</b> shoots straight ahead until the shell hits a tank or a rock. <b>If tank ahead</b> fires only when a tank is there.', p: 'repeat 3 [ X ]'},
+    {n: 8, c: 'act', title: 'Sequencing: Tank practice', idea: '<b>Aim first.</b> Turn the rover to face the tank, then fire. You get one shell per tank.', p: 'R X'},
+    {n: 9, c: 'act', title: 'If inside loops: Tank patrols', idea: 'A <b>patrol</b> moves, looks to the side and fires only if a tank is there. <b>Repeat until no tanks left</b> stops when the job is done.', p: 'untilclear [ F L iftank [ X ] R ]'},
+    {n: 10, c: 'act', title: 'Loop patterns: Tank missions', idea: 'Missions have a <b>block limit</b> and only so many shells. Find the pattern and put it in a <b>repeat</b>.', p: 'repeat 3 [ F F L X R ]'},
     {n: 11, c: 'move', title: 'If / else', idea: '<b>If / else</b> checks a <b>condition</b>. True: run the top part. False: run the part under <b>else</b>.', p: 'until flag [ if ahead [ F ] else [ R ] ]'},
     {n: 12, c: 'move', title: 'If / else practice', idea: 'Check <b>one thing</b> at a time: path ahead, crystal here or tank ahead. Put the if / else inside repeat until at flag.', p: 'until flag [ if crystal [ C ] else [ F ] ]'},
     {n: 13, c: 'move', title: 'If / else challenges', idea: 'More than two choices? Put an <b>if / else inside another if / else</b>. Check the most important thing first.', p: 'until flag [ if tank [ X ] else [ if ahead [ F ] else [ R ] ] ]'},

@@ -56,8 +56,9 @@ body{background:#EEF4EF}
   <div id="units"></div>
 </div>
 <script src="../../python/levels.js?v=34"></script>
-<script src="../../quiz/questions.js?v=21"></script>
+<script src="../../quiz/questions.js?v=22"></script>
 <script src="lessons.js?v=1"></script>
+<script src="../fold.js?v=1"></script>
 <script>
 const ready = Object.fromEntries((window.PY_RES || []).map(r => [r.n, r]));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -74,5 +75,6 @@ document.getElementById('units').innerHTML = PQ_UNITS.map(u => {
   }).join('') + reviews.map(q => `<article class="card" style="--c:#7A4BD6"><div class="num">📘</div><div><span class="label">Review</span><h2>${esc(q.name)}</h2><p>Study guide (scored out of 100) and a quiz you open from the Teacher Dashboard.</p>
       <div class="acts"><a class="btn primary" href="../../python/${q.path}" target="_blank" rel="noopener">Study guide</a></div></div></article>`).join('') + '</div>';
 }).join('');
+ResFold.apply(document.getElementById('units'), 'python', 'item');
 </script>
 </body></html>

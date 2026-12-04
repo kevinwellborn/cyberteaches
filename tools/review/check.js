@@ -3,8 +3,10 @@
 // (blocks, crystals collected or left, tanks destroyed, how many times a block runs) must match.
 // The simulator follows the game rules, including limited shells (one per tank unless set) and enemy tanks that fire
 // when the rover is still in front of their cannon after its next move. Usage: node tools/review/check.js [unit]   (default 1)
-const unit = +(process.argv[2] || 1);
-const R = require(`../../academy/review/unit-${unit}/data.js`);
+// [unit] is a unit number (academy/review/unit-N/) or a review folder name, like lessons-7-10.
+const arg = String(process.argv[2] || 1), dir = /^\d+$/.test(arg) ? 'unit-' + arg : arg;
+const R = require(`../../academy/review/${dir}/data.js`), unit = R.unit;
+const NEW = R.lessons[0] >= 20;   // Lessons 20 on use the teacher-resources simulator
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0], TD = { '^': 0, '>': 1, 'v': 2, '<': 3 };
 const T = { F: 'forward', L: 'left', R: 'right', C: 'collect', X: 'fire', B: 'blast', call: 'call' };
 const CONDS = ['ahead', 'left', 'right', 'crystal', 'tank', 'cracked'];
@@ -39,7 +41,7 @@ function parse(src) {
   return list();
 }
 function simulate(map, dir, prog, shells, q) {
-  if (unit >= 4) return simulateNew(map, dir, prog, { charges: q && q.charges || 0 });
+  if (NEW) return simulateNew(map, dir, prog, { charges: q && q.charges || 0 });
   const g = map.map(r => [...r]); let x, y; const gems = new Set(), tanks = new Map(); let goal = null;
   g.forEach((r, yy) => r.forEach((c, xx) => { const k = xx + ',' + yy;
     if (c === 'S') { x = xx; y = yy } if (c === '*') gems.add(k); if (c === 'G') goal = k; if (c in TD) tanks.set(k, { dir: TD[c], alert: false }) }));
@@ -94,7 +96,7 @@ for (const [id, q] of all) {
     const r = simulate(q.map, q.dir, parse(q.prog), q.shells, q); console.log(id, q.prog, '=>', q.a, JSON.stringify({ ...r, ran: undefined }), JSON.stringify(r.ran || {}));
     if (r.fail) fail(id + ': program fails: ' + r.fail);
     const m = q.q.match(/<b>(move forward|turn left|turn right|collect crystal|fire cannon)<\/b>/), key = m && { 'move forward': 'forward', 'turn left': 'left', 'turn right': 'right', 'collect crystal': 'collect', 'fire cannon': 'fire' }[m[1]];
-    const got = unit >= 4 ? (/blast/.test(q.q) ? r.blasted : /charges? (are )?left/.test(q.q) ? r.charges : /crystals?.*left/.test(q.q) ? r.left : /collect/.test(q.q) ? r.collected : /steps<\/b>/.test(q.q) ? r.steps : /list/.test(q.q) ? r.list : key ? r.ran[key] || 0 : null) : key ? r.ran[key] : /destroy/.test(q.q) ? r.destroyed : /left<\/b>/.test(q.q) ? r.left : null;
+    const got = NEW ? (/blast/.test(q.q) ? r.blasted : /charges? (are )?left/.test(q.q) ? r.charges : /crystals?.*left/.test(q.q) ? r.left : /collect/.test(q.q) ? r.collected : /steps<\/b>/.test(q.q) ? r.steps : /list/.test(q.q) ? r.list : key ? r.ran[key] || 0 : null) : key ? r.ran[key] : /destroy/.test(q.q) ? r.destroyed : /left<\/b>/.test(q.q) ? r.left : null;
     if (got === null) console.log('  (checked by eye)'); else if (got !== q.a) fail(`${id}: simulator says ${got}, answer says ${q.a}`);
   }
   if (q.kind === 'num' && !q.map) { const p = parse(q.prog), want = /blocks/.test(q.q) ? blocks(p) : count(p, 'collect');
@@ -103,4 +105,4 @@ for (const [id, q] of all) {
 for (const [i, d] of R.ideas.entries()) if (d.map) { const r = simulate(d.map, d.dir, parse(d.p), null, d); if (!r.won) fail('idea ' + (i + 1) + ' ' + JSON.stringify(r)) }
 for (const s of R.recap) parse(s.p);
 for (const b of R.blocks || []) parse(b[1]);
-console.log(bad ? bad + ' problem(s)' : `All unit ${unit} review questions check out.`); process.exit(bad ? 1 : 0);
+console.log(bad ? bad + ' problem(s)' : `All ${dir} review questions check out.`); process.exit(bad ? 1 : 0);

@@ -5,7 +5,7 @@
 // Writes academy/review/unit-N/study-guide-digital.docx and quiz-digital.docx
 // (open in Google Docs, then assign with "Make a copy for each student").
 const {chromium} = require('playwright'); const fs = require('fs'); const {execFileSync} = require('child_process'); const path = require('path');
-const ROOT = path.join(__dirname, '../..'); const unit = +(process.argv[2] || 1);
+const ROOT = path.join(__dirname, '../..'); const arg = String(process.argv[2] || 1), dir = /^\d+$/.test(arg) ? 'unit-' + arg : arg;   // unit number or review folder (lessons-7-10)
 const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'review-'));
 const FINISH = path.join(ROOT, 'tools/teacher-resources/docx-finish.py');
 
@@ -36,7 +36,7 @@ const HELPERS = `
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({viewport: {width: 1000, height: 1300}, deviceScaleFactor: 2});
   await p.route(/fonts\.(googleapis|gstatic)|firebase|gstatic/, r => r.abort());
-  const base = `http://localhost:8123/academy/review/unit-${unit}/`, out = f => path.join(ROOT, `academy/review/unit-${unit}/${f}`);
+  const base = `http://localhost:8123/academy/review/${dir}/`, out = f => path.join(ROOT, `academy/review/${dir}/${f}`);
   const write = (name, html) => { const f = path.join(TMP, name + '.html');
     fs.writeFileSync(f, `<!doctype html><html><head><meta charset="utf-8"></head><body>${html}</body></html>`);
     execFileSync('python3', [FINISH, f, out(name + '.docx')]); console.log('wrote', out(name + '.docx')) };
