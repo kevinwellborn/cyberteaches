@@ -196,3 +196,27 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
   .note,.tip{color:var(--ink)} .tip{background:#3A3215;border-color:#6B5A1F}
   .spotline.sel{color:#1b2430}
 }
+
+/* ---------- unit review ---------- */
+.lessonrow.review{background:var(--u-soft)}
+.lessonrow.review .num{font-size:22px}
+details.guide{border-top:1px solid var(--line);padding:10px 0}
+details.guide summary{cursor:pointer;font-size:18px}
+details.guide p{margin:8px 0}
+.gvocab{margin:6px 0;padding-left:20px;columns:2 320px;column-gap:28px}
+.gvocab li{margin:3px 0;break-inside:avoid}
+.rq{padding-left:24px;margin:0}
+.rq li{padding:12px 12px 6px;margin:0 0 10px;border:2px solid var(--line);border-radius:14px;background:var(--panel)}
+.rq li .q{margin:0 0 8px;font-weight:700}
+.rq li.right{border-color:#2E9363;background:color-mix(in srgb,#2E9363 8%,var(--panel))}
+.rq li.wrong{border-color:#D14343;background:color-mix(in srgb,#D14343 7%,var(--panel))}
+.ropts{display:grid;gap:6px}
+.ropts label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);cursor:pointer}
+.ropts label:hover{background:var(--panel-2)}
+.ropts input{margin-top:4px;accent-color:var(--u)}
+.rfb{margin:6px 0 0;min-height:0;font-size:15px}
+.rfb:empty{display:none}
+@media print{
+  .lhead .btn,#quiz,header,footer,nav{display:none!important}
+  details.guide{break-inside:avoid}
+}
