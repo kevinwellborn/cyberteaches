@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 2.4 Slides · Detecting Physical Attacks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Cybersecurity · Unit 2 · Lesson 2.4</span>
+  <h1 style="margin:18px 0 22px">Detecting Physical Attacks</h1>
+  <p style="font-size:32px;max-width:940px">Badge logs, cameras, alarms and tamper-evident seals</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcyber</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Identify detective physical controls and the evidence they create.</li><li>Find anomalies in badge and visitor logs.</li><li>Correlate two sources of evidence (camera and badge log).</li><li>Decide which events should create alerts.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Who ate the cake?</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line">Kitchen camera: 2:10 a.m., someone opens the fridge.
+Door log: back door opened 2:05 a.m.
+Your sister&#39;s phone: unlocked at 2:03 a.m.
+Your dog: asleep on the couch all night.</div>
+  <p style="font-size:28px;margin:14px 0 0">Who do you think ate the cake? What evidence do you trust most?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Putting several sources together (correlating evidence) tells the story better than one source alone. Security teams do the same with badge logs and cameras.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/2NOYEgqdx94" title="CyberTeaches video: AP Cybersecurity 2.4" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/2NOYEgqdx94</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Homework or review: the longer video youtu.be/FI_H44F6xEo. Unit review video before the unit test: youtu.be/pfDilcyNk5Q.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Big idea</span>
+  <h2>Detective controls create evidence</h2>
+  <div class="types"><div><b>Badge logs</b>Who, which door, when</div><div><b>Cameras</b>What actually happened</div><div><b>Alarms and sensors</b>Door forced, held open, glass break</div><div><b>Tamper-evident seals</b>Shows if it was opened</div><div><b>Visitor logs</b>Who visited whom</div></div>
+  <div class="note">Detection matters because prevention can always fail.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Detect attacks</span>
+  <h2>What breaks the pattern?</h2>
+  <div class="types"><div><b>Odd hours</b>3 a.m., holidays</div><div><b>Impossible travel</b>Two places one minute apart</div><div><b>Repeated denials</b>Someone trying badges</div><div><b>Mismatch</b>Two people on camera, one swipe</div></div>
+  <div class="note">Model reading a log line by line: time, badge, door, result.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Mitigate risk</span>
+  <h2>Someone has to look</h2>
+  <div style="font-size:30px"><p>Evidence nobody reviews is just storage.</p><ul class="big"><li>Set <b>alerts</b> for unusual events</li><li><b>Review</b> logs regularly</li><li><b>Preserve</b> evidence for investigations</li></ul></div>
+  <div class="note">Ask students what alert rules they would write for the school.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Normal or investigate?</h2>
+  <p class="sc"><b>1.</b> Custodian badge at 6 p.m. on a school day <span class="reveal"><span class="tag">Normal (their shift)</span></span></p>
+  <p class="sc"><b>2.</b> Principal badge at the server room at 2 a.m. <span class="reveal"><span class="tag">Investigate</span></span></p>
+  <p class="sc"><b>3.</b> Same badge at two buildings one minute apart <span class="reveal"><span class="tag">Investigate: possible clone</span></span></p>
+  <p class="sc"><b>4.</b> Broken tamper seal on a network switch <span class="reveal"><span class="tag">Investigate</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcyber</b> → Lesson <b>2.4</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> What evidence does it make?</li><li><b>Part B</b> Investigate the badge log</li><li><b>Part C</b> Write an alert rule</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">The same badge opens doors at two buildings 20 miles apart one minute apart. What is the most likely explanation?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>The badge was cloned</li><li>The reader is slow</li><li>The employee drove fast</li><li>The log is normal</li></ol>
+  <p class="reveal" style="font-size:28px"><b>A.</b> The badge was cloned</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <pre class="logbox">22:47  1088 K. Diaz  Records room  DENIED
+22:48  1088 K. Diaz  Records room  DENIED
+22:52  1088 K. Diaz  Records room  GRANTED</pre>
+  <p style="font-size:28px;margin-top:16px">1. What is suspicious here? &nbsp; 2. What should the security team do next?</p>
+  <p class="reveal" style="font-size:26px">Late at night, two denials then a grant (maybe guessing a PIN or a borrowed badge) · check camera video, ask K. Diaz, set an after-hours alert for the records room.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>
