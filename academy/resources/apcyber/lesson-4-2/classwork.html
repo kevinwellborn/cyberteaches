@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Cybersecurity Lesson 4.2 Classwork · Authentication</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0F7B78;--lv-ink:#FFFFFF;--lv-soft:#DDF1EF">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 4.2</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Cybersecurity · Lesson 4.2 classwork</span><h1>Authentication</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> authentication</span><span>factor</span><span>MFA</span><span>biometrics</span><span>brute force</span><span>password manager</span><span>hash</span><span>salt</span></div>
+  <h2>Part A · Factor sort <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Write the factor type (know, have or are) and whether each login is MFA.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Login method</th><th>Factor types</th><th>MFA? (yes/no)</th></tr></thead>
+    <tbody><tr><td>1</td><td>Password + fingerprint</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Password + PIN</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Badge + PIN</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Face scan only</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Passphrase + security key</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Investigate the logins <span class="pts">Detect attacks · Analyze evidence</span></h2>
+  <pre class="logbox">TIME   RESULT USER      PASSWORD TRIED   SOURCE
+07:58  OK     tnguyen   ********         10.0.20.31
+08:20  FAIL   admin     aaaa1            45.9.1.7
+08:20  FAIL   admin     aaaa2            45.9.1.7
+08:20  FAIL   admin     aaaa3            45.9.1.7
+09:15  FAIL   jlopez    Fall2026!        88.2.3.4
+09:15  FAIL   kwhite    Fall2026!        88.2.3.4
+09:15  FAIL   rshah     Fall2026!        88.2.3.4</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Name the two attacks in this log and give evidence for each.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Recommend two controls that would stop both attacks.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Make it stronger <span class="pts">Mitigate risk</span></h2>
+  <p class="instr">Explain what is weak about each password habit and how to fix it.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Using &quot;Soccer2010&quot; for every account</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Writing the password on a sticky note on the monitor</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A site emails your password back to you</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> A fingerprint is an example of something you…</p><ol type="A"><li>Are</li><li>Know</li><li>Have</li><li>Hash</li></ol></div>
+  <div class="mc"><p><b>12.</b> Trying one common password on thousands of accounts is…</p><ol type="A"><li>Password spraying</li><li>Brute force on one account</li><li>Phishing</li><li>Hashing</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which makes a password strongest?</p><ol type="A"><li>Length</li><li>One symbol</li><li>A capital first letter</li><li>Your birthday</li></ol></div>
+  <div class="mc"><p><b>14.</b> What do safe websites store instead of your password?</p><ol type="A"><li>A salted hash</li><li>The password in plain text</li><li>Your fingerprint photo</li><li>Nothing at all</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Why does MFA protect you even if your password is stolen?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>authentication</b> <span class="es" lang="es">(autenticación)</span></li><li><b>factor</b> <span class="es" lang="es">(factor)</span></li><li><b>MFA</b> <span class="es" lang="es">(autenticación multifactor)</span></li><li><b>biometrics</b> <span class="es" lang="es">(biometría)</span></li><li><b>brute force</b> <span class="es" lang="es">(fuerza bruta)</span></li></ol>
+    <ol class="mm" type="a"><li>a type of proof: know, have or are</li><li>using two or more different kinds of factors</li><li>using your body to prove who you are</li><li>trying every possible password</li><li>proving who you are</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 📱 A code on your phone is something you…</p><div class="opts"><span><b>a)</b> have</span><span><b>b)</b> are</span><span><b>c)</b> eat</span></div></div>
+  <div class="mc"><p><b>16.</b> 👆 A fingerprint is something you…</p><div class="opts"><span><b>a)</b> are</span><span><b>b)</b> have</span><span><b>c)</b> know</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>long</span><span>unique</span><span>phone</span><span>hash</span></div>
+  <p class="frame"><b>17.</b> A strong password is <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> Use a <span class="gap"></span> password for each site.</p>
+  <p class="frame"><b>19.</b> MFA can send a code to my <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> Websites store a <span class="gap"></span> of my password.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>
