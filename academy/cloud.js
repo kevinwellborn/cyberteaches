@@ -201,6 +201,16 @@
     Cloud.profile = {...Cloud.profile, py: {stars, code}};
     if(cc && points != null) await Cloud.savePyBoard(cc, stars, points, before, pointsBefore).catch(e => console.error('Could not update the Python leaderboard', e));
   };
+  // Python Quest certificate record (certs/{id}) for the QR code's verify page. The rules let a student make one only
+  // when every level of the unit is saved as solved in their account. Resolves to the new id.
+  Cloud.saveCert = async ({unit, name, date}) => {
+    if(!Cloud.user) throw new Error('Not signed in');
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789', r = crypto.getRandomValues(new Uint8Array(16));
+    const id = Array.from(r, x => abc[x % abc.length]).join('');
+    await db.collection('certs').doc(id).set({uid: Cloud.user.uid, course: 'python', unit, name, date, createdAt: firebase.firestore.FieldValue.serverTimestamp()});
+    return id;
+  };
+  Cloud.deleteCert = id => Cloud.user ? db.collection('certs').doc(id).delete() : Promise.resolve();
   // Python Quest class leaderboard (classes/{code}/pyBoard/{uid}): short name, points, levels solved, and today's starting
   // points (dayBase), like the rover board. Written together with the stars, so it adds one write per better score.
   let pyDay = null;
