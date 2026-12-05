@@ -10,3 +10,4 @@ academy/resources/**/classwork-key.docx
 # AP Cybersecurity Classroom Edition plain answer keys: encrypt with node tools/apcyber/lock.js, commit only answer-key.enc.json
 tools/apcyber/keys/
 .tmp-harness/
+functions/.env.local

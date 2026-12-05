@@ -62,3 +62,65 @@ storage for the functions is a few cents at most. Gmail allows about 500 emails 
 - `node functions/test.js` checks the email text.
 - Emulator: `firebase emulators:exec --only functions,firestore --project demo-cyberteaches "node your-script.js"`.
   In the emulator nothing is sent; each email is printed to the log as `EMAIL (emulator, not sent)`.
+
+# Help chat ("Ask CyberTeaches")
+
+A **Help** bubble in the bottom-right corner of every page (not on Quiz Battle game screens; a small round icon on the
+Rover, Python Quest and AP Cyber Classroom game pages). Visitors ask questions about the site and get short answers.
+
+| Part | File |
+| --- | --- |
+| Bubble and chat window | `assets/help/chat.js`, `assets/help/chat.css` (loaded by `assets/site-nav.js`; bump `?v=` there when they change) |
+| What the chat knows | `assets/help/site-guide.md`: plain words, edit it any time. The function reads the live copy from cyberteaches.com, so a change is used about 10 minutes after GitHub Pages publishes it. No redeploy. |
+| Rules, limits, prices | `functions/help.js` (`RULES`, `LIMITS`, `PRICE`, `MODEL`) |
+| The function | `helpChat` in `functions/index.js` |
+
+Model: Claude Haiku 5.5 (`claude-haiku-5-5`), Anthropic's small fast model: $0.10 per million input tokens and $0.50 per
+million output tokens (December 2026). One answer is about 3,000 tokens in and 300 out, so about **$0.0005** (1,000
+questions is about 50 cents).
+
+## Protections
+
+- **Key hidden**: the Anthropic API key is in Secret Manager as `ANTHROPIC_API_KEY`. It is never in the page or this repo.
+- **Only about CyberTeaches**: the rules tell it to answer only from the site guide, to decline everything else, never to
+  give puzzle, quiz or exam answers, and to ignore messages that try to change its rules. It has no tools: it can't
+  read or change accounts, classes or anything on the site. Answers are shown as plain text; only site links become links.
+- **Limits** (in `help.js`): questions under 500 characters; 5 questions a minute and 30 a day per visitor; 60 a minute
+  and 400 a day per internet address (a whole school can share one); 1,500 a day for the whole site; and a **hard cap of
+  $5 a month**. When the cap is reached the chat says it is resting until the 1st of next month.
+- **Only our site**: the function refuses requests from other websites.
+- **No personal information**: email addresses and phone numbers are removed before anything goes to the AI.
+  Questions and answers are never saved or logged. Firestore keeps only counters: `helpLimits` (scrambled visitor codes,
+  never IP addresses) and `helpUsage/{YYYY-MM}` and `helpUsage/{YYYY-MM-DD}` (questions and cost in millionths of a dollar).
+  No browser can read or write these collections (the rules have no match for them, so Firestore refuses).
+- Optional: in the Firebase console, Firestore, TTL policies, add `helpLimits` with field `expireAt` so old counters
+  delete themselves after 2 days.
+
+## One-time setup (Kevin)
+
+1. Make an Anthropic API key: go to platform.claude.com, sign in (or make an account), add a payment method and a small
+   amount of credit (for example $5), then Settings, Limits: set a **monthly spend limit of $5** as a second safety net.
+   Then API keys, Create key, name it `cyberteaches-help-chat`, copy it.
+2. In Terminal, in `~/Documents/cyberteaches`:
+
+   ```sh
+   git checkout main && git pull
+   cd functions && npm install && cd ..
+   firebase functions:secrets:set ANTHROPIC_API_KEY --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+   # paste the key when it asks (it doesn't show while you paste)
+   firebase deploy --only functions --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+   ```
+
+   No rules deploy is needed.
+
+## Check spending
+
+Firebase console, Firestore, `helpUsage`: `costMicros` 500000 means $0.50. The Anthropic console (Usage) shows the same.
+
+## Test
+
+- `node functions/test.js` checks the message cleaning, redaction and cost math.
+- Emulator: put `ANTHROPIC_API_KEY=...` in `functions/.secret.local`. To test without spending, add
+  `ANTHROPIC_BASE_URL=http://127.0.0.1:9911` (a fake API) and `HELP_GUIDE_URL=http://127.0.0.1:8090/assets/help/site-guide.md`
+  to `functions/.env.local` (both files are ignored by git). In the page, run
+  `localStorage.setItem('cyberteaches:helpEndpoint','http://127.0.0.1:5001/demo-cyberteaches/us-central1/helpChat')`.
