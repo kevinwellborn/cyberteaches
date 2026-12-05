@@ -172,7 +172,7 @@ function renderResults(){
       f.parts.forEach(function(p,pi){var k=fi+"-"+pi;
         h+=(p.label?'<h4>Part '+p.label+'</h4>':'')+'<p>'+p.prompt+'</p><h4>Your answer</h4><pre class="code">'+(st.frq[k]?esc(st.frq[k]):"<i>No answer</i>")+'</pre><h4>Scoring points</h4><div class="ptlist">';
         p.pts.forEach(function(pt,ti){var id=k+"-"+ti;h+='<label class="chk block"><input type="checkbox" class="pt" data-k="'+id+'"'+(st.pts[id]?" checked":"")+'> '+esc(pt)+'</label>';});
-        h+='</div><details><summary>Sample solution</summary>'+X.code(p.sample)+'</details>';});
+        h+='</div><div class="ctai-frq" data-part="'+k+'"></div><details><summary>Sample solution</summary>'+X.code(p.sample)+'</details>';});
       h+='</div>';});
   }
   h+='<h2>Question-by-question review</h2><label class="chk"><input type="checkbox" id="onlyMissed"> Show only missed questions</label><div id="rev">';
@@ -187,6 +187,7 @@ function renderResults(){
     var comp=Math.round(55*c/qs.length+45*n/FRQ_MAX);document.getElementById("apScore").textContent=estimate(comp);document.getElementById("compo").textContent="Weighted percent: "+comp+"%";}
   [].forEach.call(app.querySelectorAll(".pt"),function(x){x.onchange=function(){st.pts[x.dataset.k]=x.checked;save();upd();};});
   upd();
+  if(!practice&&window.CTAI)CTAI.frq(app,{exam:"apcsa-"+E.num,answer:function(k){return st.frq[k];},check:function(k,j){return app.querySelector('.pt[data-k="'+k+'-'+j+'"]');}});
   document.getElementById("onlyMissed").onchange=function(e){[].forEach.call(app.querySelectorAll(".rq.okq"),function(d){d.classList.toggle("hidden",e.target.checked);});};
   document.getElementById("restart").onclick=function(){if(confirm("Clear this attempt and start over?")){clear();st=null;route();}};
 }

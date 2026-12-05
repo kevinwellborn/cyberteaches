@@ -164,7 +164,7 @@ function renderResults(){
     F.parts.forEach(function(p,i){
       h+='<div class="card wrq"><div class="qnum">Part '+p.label+': '+esc(p.name)+'</div><div class="prompt">'+p.prompt+'</div><h4>Your response</h4><div class="box b pre">'+(st.frq[i]?esc(st.frq[i]):"<i>No response</i>")+'</div><h4>Scoring guidelines ('+p.pts.length+' point'+(p.pts.length>1?'s':'')+')</h4>';
       p.pts.forEach(function(t,j){var k=i+"-"+j;h+='<label class="ptrow"><input type="checkbox" class="pt" data-k="'+k+'"'+(st.pts[k]?" checked":"")+'><span><b>1 point:</b> '+esc(t)+'</span></label>';});
-      h+='<details><summary>Sample response that earns every point</summary><div class="box g">'+esc(p.sample)+'</div></details></div>';});
+      h+='<div class="ctai-frq" data-part="'+i+'"></div><details><summary>Sample response that earns every point</summary><div class="box g">'+esc(p.sample)+'</div></details></div>';});
   }
   h+='<h2>Question-by-question review</h2><label class="chk"><input type="checkbox" id="onlyMissed"> Show only missed questions</label><div id="rev">';
   qs.forEach(function(q){var ok=isRight(q),a=picked(q);
@@ -180,6 +180,7 @@ function renderResults(){
     document.getElementById("wScore").textContent=Math.round(70*c/qs.length+30*n/FRQ_MAX)+" / 100";}
   [].forEach.call(app.querySelectorAll(".pt"),function(x){x.onchange=function(){st.pts[x.dataset.k]=x.checked;save();upd();};});
   upd();
+  if(!practice&&window.CTAI)CTAI.frq(app,{exam:"apcyber-"+E.id.replace(/\D/g,""),answer:function(i){return st.frq[i];},check:function(i,j){return app.querySelector('.pt[data-k="'+i+'-'+j+'"]');}});
   document.getElementById("onlyMissed").onchange=function(e){[].forEach.call(app.querySelectorAll(".rq.okq"),function(d){d.classList.toggle("hidden",e.target.checked);});};
   document.getElementById("restart").onclick=function(){if(confirm("Clear this attempt and start over?")){clear();st=null;route();}};
 }
