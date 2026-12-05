@@ -87,7 +87,7 @@ questions is about 50 cents).
   read or change accounts, classes or anything on the site. Answers are shown as plain text; only site links become links.
 - **Limits** (in `help.js`): questions under 500 characters; 5 questions a minute and 30 a day per visitor; 60 a minute
   and 400 a day per internet address (a whole school can share one); 1,500 a day for the whole site; and a **hard cap of
-  $5 a month**. When the cap is reached the chat says it is resting until the 1st of next month.
+  $15 a month** shared by every AI feature (help chat and learnHelp). When the cap is reached they say they are resting until the 1st of next month.
 - **Only our site**: the function refuses requests from other websites.
 - **No personal information**: email addresses and phone numbers are removed before anything goes to the AI.
   Questions and answers are never saved or logged. Firestore keeps only counters: `helpLimits` (scrambled visitor codes,
@@ -99,7 +99,7 @@ questions is about 50 cents).
 ## One-time setup (Kevin)
 
 1. Make an Anthropic API key: go to platform.claude.com, sign in (or make an account), add a payment method and a small
-   amount of credit (for example $5), then Settings, Limits: set a **monthly spend limit of $5** as a second safety net.
+   amount of credit, then Settings, Limits: set a **monthly spend limit of $20** as a second safety net (a little above the $15 cap in help.js).
    Then API keys, Create key, name it `cyberteaches-help-chat`, copy it.
 2. In Terminal, in `~/Documents/cyberteaches`:
 
@@ -134,11 +134,13 @@ together stops at `monthlyDollars` in `help.js`.
 | Helper | Where | What the browser sends |
 | --- | --- | --- |
 | `frq`: feedback on free-response answers | Score report of AP Cybersecurity Exams 1 + 2, AP CSP exam, AP CSA Exams 1 + 2 ("Get AI feedback" under each part) | exam, part, the student's answer |
+| `written`: grading the written answers (Part 4) of the Rover and Python review quizzes | Teacher Dashboard: the ✍️ button in each quiz score cell opens the grading panel (`academy/written-grading.js`) | the teacher's sign-in token, class code, student, quiz. Only that class's teacher (or Kevin) can use it. The function reads the student's answers itself and saves `review.uN.written = {scores, max, fb, why, by}` on the student's records. |
 
 | Part | File |
 | --- | --- |
 | Buttons and results in the page | `assets/ai/ai.js`, `assets/ai/ai.css` (`var ON` turns them on; try early with `?ai=1`) |
 | Each helper's rules, limits and checks | `functions/learn.js` (`TOOLS`) |
+| Written questions | `REVIEW.quizOpen` in each review's `data.js` (question, sentence starter, scoring points, sample). Build `assets/ai/reviews.json` with `node tools/ai/build-reviews.js` after a change (`--check` tells you if it is out of date). Students see Part 4 only while the AI helpers are on. |
 | Question data the function reads | `assets/ai/frq.json`, built by `node tools/ai/build-frq.js` from the exam data files. Run it again after changing a free-response question, scoring point or sample (`--check` tells you if it is out of date). The function reads the live copy from cyberteaches.com (10-minute cache), so no redeploy is needed. |
 
 ## Protections
@@ -152,6 +154,17 @@ together stops at `monthlyDollars` in `help.js`.
 - **Privacy**: email addresses and phone numbers are removed before anything goes to the AI. Answers and feedback are
   never saved or logged. Firestore keeps only counters: `helpLimits/frq_...` and, in `helpUsage`, `frq` (how many) and
   `frqCostMicros` (its share of `costMicros`).
+
+## Written answers (Part 4 of the review quizzes)
+
+- Students write 2 short answers (3 points each) with a sentence starter. Part 4 is scored on its own, so the quiz stays out
+  of 100. Answers are turned in with the rest of the quiz.
+- On the Teacher Dashboard, a ✍️ button appears in the quiz score cell. **Grade with AI** scores one student, **Grade all
+  not graded** does the whole class one by one. Each point gets a ✓ or ✗ with a short reason, plus one or two sentences of
+  feedback for the student. The teacher changes any score and presses **Save my scores** (then the chip has no "AI" tag).
+- Students see their Part 4 score and feedback on the quiz page after the teacher publishes that quiz's answers (the same
+  🔑 button as now). A redo turn-in clears the old written grade.
+- Limits for a teacher: 40 students a minute, 600 a day. About $0.0003 a student.
 
 ## Turn on (Kevin)
 

@@ -226,5 +226,13 @@ const REVIEW = {
      why: 'Gap, crystal, gap, crystal: one copy is F F C. Repeat until the flag. repeat 3 [ F F C ] collects every crystal but stops before the flag.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "Why do programmers use a <b>repeat</b> loop instead of putting the same blocks in a row many times? Give an example from the Rover lessons.", "frame": "Programmers use a repeat loop because ____. For example, ____.", "points": [ "Says a loop runs the same blocks again (more than once) so you do not have to write or drag them many times", "Gives a second benefit, such as a shorter program, fewer blocks, fewer mistakes, or easier to change the number of times", "Gives a concrete example, such as repeat 4 times [move forward] or a path with the same steps over and over" ], "sample": "A repeat loop runs the blocks inside it again and again, so I only add the blocks one time. This makes the program shorter and easier to fix, because I can change one number instead of many blocks. For example, repeat 4 times [move forward, collect crystal] collects four crystals in a row." }, 
+ {"q": "Explain the difference between <b>repeat 3 times</b> and <b>repeat until at flag</b>. When is repeat until the better choice?", "frame": "Repeat 3 times ____, but repeat until at flag ____. Repeat until is better when ____.", "points": [ "Explains that repeat 3 times runs a set number of times (exactly 3)", "Explains that repeat until keeps running until a condition is true (the rover reaches the flag), so the number of times is not written in the program", "Says repeat until is better when you do not know or do not want to count how many times, or when the path length changes" ], "sample": "Repeat 3 times always runs the blocks inside exactly 3 times. Repeat until at flag keeps running the blocks until the rover is at the flag, and then it stops. Repeat until is better when I do not know how many steps the path has, or when the path is long and counting is hard." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

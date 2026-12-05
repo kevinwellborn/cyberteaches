@@ -233,5 +233,13 @@ const REVIEW = {
     ],
   },
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "In a guard fight, why do you use <b>shield.defend()</b> before <b>sword.attack()</b>? Explain what each gadget does.", "frame": "shield.defend() ____. sword.attack() ____. I use the shield first because ____.", "points": [ "Explains that the shield blocks or protects the explorer from the guard's hits", "Explains that the sword attacks the guard to lower its health", "Explains why the order matters: defending first keeps the explorer from losing lives while it attacks" ], "sample": "shield.defend() blocks the guard so the explorer does not lose lives. sword.attack() hits the guard and lowers its health until it is beaten. I defend first so the explorer is safe while it attacks; if I only attack, the guard can hurt the explorer." }, 
+ {"q": "How do you <b>read a guard</b> to choose the numbers in <b>sword.attack( )</b> and <b>shield.defend( )</b>?", "frame": "The red marks on the guard tell me ____, so I use them in ____. The number by the blade tells me ____, so I use it in ____.", "points": [ "Explains that the red marks are the guard's hit points and that number goes in sword.attack( )", "Explains that the number by the blade is how hard the guard strikes back and that number goes in shield.defend( )", "Says that wrong numbers fail: too few hits leaves the guard standing, or too small a block costs the explorer hearts" ], "sample": "The red marks are the guard's hit points, so if it has 3 marks I write sword.attack(3). The number by the blade is how hard it strikes back, so if it is 2 I write shield.defend(2). If my attack number is too small the guard is not beaten, and if my defend number is too small the explorer loses hearts." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

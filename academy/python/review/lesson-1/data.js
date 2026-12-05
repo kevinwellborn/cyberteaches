@@ -244,5 +244,13 @@ const REVIEW = {
     ],
   },
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "What does <b>hero.run(3)</b> tell the explorer to do? Explain what the number inside the parentheses means.", "frame": "hero.run(3) tells the explorer to ____. The number 3 means ____.", "points": [ "Says hero.run makes the explorer run (move forward)", "Explains that the number is how many steps (3 steps)", "Says changing the number changes how far the explorer goes, or that the command must be typed exactly (dot, parentheses)" ], "sample": "hero.run(3) tells the explorer to run forward. The number 3 inside the parentheses is how many steps to take, so the explorer moves 3 squares. If I change it to hero.run(5), the explorer goes 5 squares instead." }, 
+ {"q": "Python runs your commands in <b>order</b>, from top to bottom. Why does the order matter? Give an example where the wrong order fails.", "frame": "Order matters because ____. For example, if I write ____ before ____, then ____.", "points": [ "Explains that Python runs one line at a time from the top down", "Says that a wrong order makes the explorer do things in the wrong place or time", "Gives a concrete example, such as hero.take() before running to the treasure, or running before jumping over a pit" ], "sample": "Python runs the lines one at a time from top to bottom, so the explorer does them in that order. If I write hero.take() before hero.run(2), the explorer tries to take the treasure before it reaches it, so it fails. I have to run to the treasure first and then take it." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

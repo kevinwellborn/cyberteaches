@@ -216,5 +216,13 @@ const REVIEW = {
      why: '3 tanks need 3 shells. repeat 3 [ X ] is 2 blocks. X X X is 3 blocks, over the limit, and repeat 2 leaves a tank.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "What does an <b>if</b> block do? Explain it with the tank: what happens when there is a tank ahead, and what happens when there is not?", "frame": "An if block ____. When there is a tank ahead, ____. When there is no tank ahead, ____.", "points": [ "Explains that an if block checks a condition (asks a yes/no question) before doing something", "Says that when the condition is true (tank ahead), the blocks inside run, such as fire cannon", "Says that when the condition is false (no tank), the blocks inside are skipped and the program goes on" ], "sample": "An if block checks a question first and only runs its blocks when the answer is yes. When there is a tank ahead, the rover runs the blocks inside, like fire cannon. When there is no tank ahead, the rover skips those blocks and keeps going with the rest of the program." }, 
+ {"q": "Why is it useful to put an <b>if tank ahead</b> block inside a <b>loop</b>? Describe how the rover moves through a path with tanks in different places.", "frame": "Putting an if inside a loop is useful because ____. Each time the loop runs, the rover ____.", "points": [ "Says the loop repeats the check, so the rover checks for a tank at every step", "Explains that the rover fires only when a tank is there and otherwise moves (or keeps going)", "Says the same short program works even when tanks are in different places or you do not know where they are" ], "sample": "Inside a loop, the if block is checked again every time the loop runs. So at every step the rover looks ahead: if there is a tank it fires the cannon, and if not it moves forward. This way one short program works for any path, even when the tanks are in different places." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

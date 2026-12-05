@@ -90,6 +90,15 @@ td.name small{color:var(--muted)}
 .s0{color:var(--line)}
 .qz{display:inline-block;border-radius:6px;padding:1px 6px}
 .qzlast{display:block;white-space:nowrap}
+.wrbtn{display:block;margin:4px auto 0;font:inherit;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;border:1.5px solid #7C5CFF;background:#fff;color:#4B32C3;cursor:pointer} .wrbtn.done{background:#EEE9FF}
+.wr-modal{position:fixed;inset:0;background:rgba(15,23,32,.55);z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.wr-card{background:#fff;border-radius:16px;max-width:820px;width:100%;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.wr-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start} .wr-head h2{margin:4px 0 8px}
+.wr-q{border-top:1px solid #E3E8E2;padding:12px 0} .wr-qt{margin:0 0 6px} .wr-ans{white-space:pre-wrap;background:#F6F8F4;border:1px solid #E3E8E2;border-radius:10px;padding:10px 12px;margin:6px 0}
+.wr-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap} .wr-row select{font:inherit;padding:4px 6px} .wr-fb{font-size:14px}
+.wr-why{margin:6px 0;font-size:13px;color:#41505A} .wr-key{font-size:13px;margin-top:6px} .wr-key summary{cursor:pointer;color:#4B32C3}
+.wr-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-top:1px solid #E3E8E2;padding-top:12px} .wr-foot .spacer{flex:1}
+.wr-status{font-size:14px;color:#8A2E0E} .wr-status.good{color:#0B5E3C} .wr-note{font-size:12px;color:#5C6B6B;margin:10px 0 0}
 th.revh{min-width:120px;font-size:12px;line-height:1.2;white-space:normal} th.revh a{color:#fff;text-decoration:none} td.revc{background:#F1ECFB;text-align:center} td.revc .redobtns{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin-top:4px} td.revc .redobtn{font-size:11px;padding:2px 6px} td.revc .redoon{display:block;margin-top:4px;color:#0B5E3C;font-weight:700}
 th.score,td.score{background:var(--panel-2);border-right:2px solid var(--line)}
 small.rank{display:block;font-size:11px}
@@ -199,11 +208,13 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=30"></script>
+<script src="cloud.js?v=31"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
 <script src="tourney.js?v=1"></script>
 <script src="apcyber/units.js?v=1"></script>
+<script src="/assets/ai/ai.js?v=1"></script>
+<script src="written-grading.js?v=1"></script>
 <script src="apcyber/lessons/u1.js?v=1"></script>
 <script src="apcyber/lessons/u2.js?v=1"></script>
 <script src="apcyber/lessons/u3.js?v=1"></script>
@@ -862,7 +873,7 @@ function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span cla
 function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>';
   const pct=Math.round(100*r.best/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
   const tip=`Best ${r.best}/${r.total} (${pct}%). Last try ${r.score}/${r.total}${r.missed&&r.missed.length?', missed question'+(r.missed.length>1?'s ':' ')+r.missed.join(', '):''}. ${r.tries} tr${r.tries>1?'ies':'y'}.`;
-  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${r.best}</b>/${r.total}</span><small class="muted"> ${pct}%${r.tries>1?' · '+r.tries+' tries':''}</small><small class="muted qzlast">${[r.score!==r.best?'last '+r.score:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}` }
+  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${r.best}</b>/${r.total}</span><small class="muted"> ${pct}%${r.tries>1?' · '+r.tries+' tries':''}</small><small class="muted qzlast">${[r.score!==r.best?'last '+r.score:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}${window.WR?WR.chip(s,'u'+n,r):''}` }
 function table(){
   // Lessons start collapsed to just their Score (out of 100, see lessonScore in course.js). Clicking a lesson shows its puzzles.
   // Columns show the class level's puzzles; a student on another level gets their own level's score and a note.

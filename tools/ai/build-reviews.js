@@ -1,0 +1,36 @@
+// Builds assets/ai/reviews.json: the written questions (Part 4, REVIEW.quizOpen) of every Rover Coding and Python Quest
+// review quiz, for the AI grading on the Teacher Dashboard (tool "written" in functions/learn.js) and for the dashboard itself.
+//   node tools/ai/build-reviews.js           write assets/ai/reviews.json
+//   node tools/ai/build-reviews.js --check   exit 1 if it is out of date (run after editing quizOpen in a review's data.js)
+// Keys are the quiz's score key: 'u' + REVIEW.unit (u1, u10, up3 ...), the same key as review.u1 on a student's record.
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..', '..');
+const OUT = path.join(ROOT, 'assets', 'ai', 'reviews.json');
+const text = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+
+function build() {
+  const out = {};
+  const dirs = [['academy/review', 'Rover Coding (block coding with a rover on a grid)'], ['academy/python/review', 'Python Quest (typed Python that moves an explorer in a temple game)']];
+  for (const [dir, course] of dirs) {
+    for (const d of fs.readdirSync(path.join(ROOT, dir)).sort()) {
+      const f = path.join(ROOT, dir, d, 'data.js');
+      if (!fs.existsSync(f)) continue;
+      delete require.cache[f];
+      const R = require(f);
+      if (!R.quizOpen || !R.quizOpen.length) continue;
+      const key = 'u' + R.unit;
+      if (out[key]) throw new Error('two reviews use ' + key);
+      out[key] = {name: R.name, title: R.title, course, lessons: R.lessons, page: `/${dir}/${d}/quiz.html`,
+        questions: R.quizOpen.map(q => ({q: text(q.q), frame: q.frame || '', points: q.points, sample: q.sample}))};
+    }
+  }
+  return JSON.stringify(out, null, 1) + '\n';
+}
+const json = build();
+if (process.argv.includes('--check')) {
+  if ((fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '') !== json) { console.error('assets/ai/reviews.json is out of date: run node tools/ai/build-reviews.js'); process.exit(1); }
+  console.log('assets/ai/reviews.json is up to date');
+} else {
+  fs.writeFileSync(OUT, json);
+  console.log('wrote assets/ai/reviews.json:', Object.keys(JSON.parse(json)).join(', '));
+}

@@ -192,5 +192,13 @@ const REVIEW = {
      why: 'A while loop stops only when the answer changes to no. If nothing inside changes it, it repeats forever.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "Explain what <b>and</b> means in a condition like <b>if path left and no path right</b>. When is the condition true?", "frame": "The word and means ____. This condition is true only when ____.", "points": [ "Explains that and means both parts must be true at the same time", "Says this condition is true only when there is a path on the left and no path on the right", "Says the condition is false if either part is false (for example, there is also a path on the right)" ], "sample": "And means both parts have to be true at the same time. This condition is true only when there is a path to the left and there is no path to the right. If there is a path on the right too, or no path on the left, the whole condition is false." }, 
+ {"q": "How is <b>repeat while path ahead</b> different from <b>repeat 5 times</b>? Explain what the rover does and when it stops.", "frame": "Repeat while path ahead keeps going ____. It stops when ____. Repeat 5 times ____.", "points": [ "Explains that repeat while runs as long as the condition is true (there is a path ahead)", "Says it stops as soon as the condition is false, such as a wall in front, even if that is after 2 or 10 steps", "Explains that repeat 5 times always runs exactly 5 times, even if the path is shorter or longer" ], "sample": "Repeat while path ahead keeps moving the rover as long as there is a path in front of it. It stops when it sees a wall, no matter how many steps that takes. Repeat 5 times always runs 5 times, so it can crash into a wall or stop too early." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();
