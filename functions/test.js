@@ -102,3 +102,34 @@ assert(sp[1].text.includes('GUIDE') && sp[1].cache_control && sp[0].text.include
 const guideFile = fs.readFileSync(path.join(__dirname, '..', 'assets', 'help', 'site-guide.md'), 'utf8');
 assert(guideFile.length > 200 && guideFile.length < 40000, 'site guide size');
 console.log('help chat checks passed');
+
+// AI learning helpers (learn.js)
+{
+  const learn = require('./learn');
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'frq.json'), 'utf8'));
+  const frq = learn.TOOLS.frq;
+  for (const [exam, n] of [['apcyber-1', 5], ['apcyber-2', 5], ['apcsp-1', 4], ['apcsa-1', 5], ['apcsa-2', 5]]) assert.strictEqual(Object.keys(data[exam].parts).length, n, exam);
+  assert(frq.prepare({exam: 'nope', part: 0, answer: 'hello there'}, data).error, 'unknown exam');
+  assert(frq.prepare({exam: 'apcyber-1', part: 9, answer: 'hello there'}, data).error, 'unknown part');
+  assert(frq.prepare({exam: '__proto__', part: 0, answer: 'hello there'}, data).error, 'no prototype keys');
+  assert(frq.prepare({exam: 'apcyber-1', part: 0, answer: '  '}, data).error, 'empty answer');
+  assert(frq.prepare({exam: 'apcyber-1', part: 0, answer: 'x'.repeat(6001)}, data).error, 'answer too long');
+  const p = frq.prepare({exam: 'apcyber-1', part: 0, answer: 'The lockout stops guessing. Email me at kid@school.org'}, data);
+  assert(!p.error && p.count === data['apcyber-1'].parts[0].points.length);
+  const u = p.messages[0].content;
+  assert(u.includes('<scoring_points>') && u.includes('Source 1') && u.includes('[email removed]') && !u.includes('kid@school.org'));
+  assert.strictEqual(p.schema.properties.points.minItems, p.count);
+  const j = frq.prepare({exam: 'apcsa-1', part: '0-1', answer: 'public static int longestWinStreak(String r) { return 0; }'}, data);
+  assert(j.messages[0].content.includes('language="java"') && j.messages[0].content.includes('public class GameStats'));
+  const req = learn.request(frq, p);
+  assert(req.model === 'claude-haiku-5-5' && req.output_config.format.type === 'json_schema' && req.system === learn.FRQ_RULES);
+  const resp = t => ({stop_reason: 'end_turn', content: [{type: 'text', text: t}]});
+  const good = {points: [{earned: true, reason: 'You explain the lockout.'}, {earned: false, reason: 'MFA is missing.'}], strength: 'Clear.', next_step: 'Add MFA.'};
+  const f = frq.finish(learn.parseOutput(resp(JSON.stringify(good))), {count: 2});
+  assert.deepStrictEqual([f.score, f.max, f.nextStep, f.points[1].earned], [1, 2, 'Add MFA.', false]);
+  assert.strictEqual(frq.finish(learn.parseOutput(resp(JSON.stringify(good))), {count: 3}), null, 'wrong number of points');
+  assert.strictEqual(learn.parseOutput(resp('not json')), null);
+  assert.strictEqual(learn.parseOutput({stop_reason: 'refusal', content: []}), null);
+  assert.strictEqual(frq.finish(null, {count: 2}), null);
+  console.log('AI helper checks passed');
+}

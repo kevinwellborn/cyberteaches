@@ -165,7 +165,7 @@ function renderResults(){
   h+='<h2>Topics to review</h2>'+(ml.length?'<p>Topics with missed questions, most misses first. Each link opens the lesson in the course.</p><ul>'+ml.map(function(t){return '<li>'+topicLink(t)+': '+miss[t]+' missed</li>';}).join("")+'</ul>':'<p>No missed questions. Excellent work.</p>');
   if(!practice){
     h+='<h2>Section II: score your responses</h2><p>Compare each response with the scoring guideline and the sample response. Check the box only if your response does everything the guideline asks.</p><details><summary>Show the sample program</summary>'+pprHTML()+'</details>';
-    W.parts.forEach(function(p,i){h+='<div class="card wrq"><div class="qnum">'+p.q+': '+p.label+'</div><p>'+p.prompt+'</p><h4>Your response</h4><div class="box b pre">'+(st.wr[i]?esc(st.wr[i]):"<i>No response</i>")+'</div><h4>Scoring guideline (1 point)</h4><label class="chk block"><input type="checkbox" class="pt" data-k="'+i+'"'+(st.wrPts[i]?" checked":"")+'> '+p.rubric+'</label><details><summary>Sample response that earns the point</summary><div class="box g">'+esc(p.sample)+'</div></details></div>';});
+    W.parts.forEach(function(p,i){h+='<div class="card wrq"><div class="qnum">'+p.q+': '+p.label+'</div><p>'+p.prompt+'</p><h4>Your response</h4><div class="box b pre">'+(st.wr[i]?esc(st.wr[i]):"<i>No response</i>")+'</div><h4>Scoring guideline (1 point)</h4><label class="chk block"><input type="checkbox" class="pt" data-k="'+i+'"'+(st.wrPts[i]?" checked":"")+'> '+p.rubric+'</label><div class="ctai-frq" data-part="'+i+'"></div><details><summary>Sample response that earns the point</summary><div class="box g">'+esc(p.sample)+'</div></details></div>';});
   }
   h+='<h2>Question-by-question review</h2><label class="chk"><input type="checkbox" id="onlyMissed"> Show only missed questions</label><div id="rev">';
   qs.forEach(function(q){var ok=isRight(q),a=picked(q);
@@ -179,6 +179,7 @@ function renderResults(){
   function upd(){if(practice)return;var n=[].filter.call(app.querySelectorAll(".pt"),function(x){return x.checked;}).length;document.getElementById("wrScore").textContent=n+" / "+wrMax;}
   [].forEach.call(app.querySelectorAll(".pt"),function(x){x.onchange=function(){st.wrPts[x.dataset.k]=x.checked;save();upd();};});
   upd();
+  if(!practice&&window.CTAI)CTAI.frq(app,{exam:"apcsp-"+E.id.replace(/\D/g,""),answer:function(i){return st.wr[i];},check:function(i){return app.querySelector('.pt[data-k="'+i+'"]');}});
   document.getElementById("onlyMissed").onchange=function(e){[].forEach.call(app.querySelectorAll(".rq.okq"),function(d){d.classList.toggle("hidden",e.target.checked);});};
   document.getElementById("restart").onclick=function(){if(confirm("Clear this attempt and start over?")){clear();st=null;route();}};
 }

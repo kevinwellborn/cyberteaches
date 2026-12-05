@@ -1,0 +1,18 @@
+/* CyberTeaches AI learning helpers (assets/ai/ai.js). Uses the page's colors when it has them. */
+.ctai-frq{margin:12px 0 4px}
+.ctai-go{border-color:#7C5CFF !important}
+.ctai-go[disabled]{opacity:.7;cursor:wait}
+.ctai-note{display:block;font-size:.85em;color:var(--muted,#5C6B6B);margin:6px 0}
+.ctai-wait{color:var(--muted,#5C6B6B);font-style:italic}
+.ctai-err{color:#B3261E;font-weight:600}
+.ctai-card{border:2px solid #7C5CFF;border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--panel-2,#F6F5FF)}
+.ctai-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ctai-score{font-weight:800;background:#7C5CFF;color:#fff;border-radius:999px;padding:2px 12px}
+.ctai-pts{margin:6px 0 10px;padding-left:22px}
+.ctai-pts li{margin:6px 0}
+.ctai-mark{font-weight:800;white-space:nowrap}
+.ctai-pts li.ok .ctai-mark{color:#1E7B34}
+.ctai-pts li.no .ctai-mark{color:#B3261E}
+:root[data-theme="dark"] .ctai-pts li.ok .ctai-mark{color:#6FD08A}
+:root[data-theme="dark"] .ctai-pts li.no .ctai-mark{color:#FF8A80}
+@media print{.ctai-frq .btn{display:none}}

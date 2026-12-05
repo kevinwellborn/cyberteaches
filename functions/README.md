@@ -124,3 +124,43 @@ Firebase console, Firestore, `helpUsage`: `costMicros` 500000 means $0.50. The A
   `ANTHROPIC_BASE_URL=http://127.0.0.1:9911` (a fake API) and `HELP_GUIDE_URL=http://127.0.0.1:8090/assets/help/site-guide.md`
   to `functions/.env.local` (both files are ignored by git). In the page, run
   `localStorage.setItem('cyberteaches:helpEndpoint','http://127.0.0.1:5001/demo-cyberteaches/us-central1/helpChat')`.
+
+# AI learning helpers (learnHelp)
+
+One Cloud Function, `learnHelp`, runs the AI helpers for students and teachers. It uses the same Anthropic key
+(`ANTHROPIC_API_KEY`), the same model (Claude Haiku 5.5) and the **same monthly cap** as the help chat: every AI feature
+together stops at `monthlyDollars` in `help.js`.
+
+| Helper | Where | What the browser sends |
+| --- | --- | --- |
+| `frq`: feedback on free-response answers | Score report of AP Cybersecurity Exams 1 + 2, AP CSP exam, AP CSA Exams 1 + 2 ("Get AI feedback" under each part) | exam, part, the student's answer |
+
+| Part | File |
+| --- | --- |
+| Buttons and results in the page | `assets/ai/ai.js`, `assets/ai/ai.css` (`var ON` turns them on; try early with `?ai=1`) |
+| Each helper's rules, limits and checks | `functions/learn.js` (`TOOLS`) |
+| Question data the function reads | `assets/ai/frq.json`, built by `node tools/ai/build-frq.js` from the exam data files. Run it again after changing a free-response question, scoring point or sample (`--check` tells you if it is out of date). The function reads the live copy from cyberteaches.com (10-minute cache), so no redeploy is needed. |
+
+## Protections
+
+- **Can't be used for anything else**: the browser sends only which question it is and the answer. The question,
+  sources, scoring points and sample come from `assets/ai/frq.json` on our site, so nobody can send their own prompt.
+- **Feedback, not answers**: it says which scoring points the answer earns and gives one hint for the next step. (These
+  exams already show the sample answer on the score report.) The student decides the final score; the AI can be wrong.
+- **Limits**: 4 a minute and 25 a day per browser, 1,500 a day for the site, plus the shared school-address limits and
+  the monthly cap. Answers up to 6,000 characters.
+- **Privacy**: email addresses and phone numbers are removed before anything goes to the AI. Answers and feedback are
+  never saved or logged. Firestore keeps only counters: `helpLimits/frq_...` and, in `helpUsage`, `frq` (how many) and
+  `frqCostMicros` (its share of `costMicros`).
+
+## Turn on (Kevin)
+
+The same deploy as the help chat turns it on: `firebase deploy --only functions ...` (see "One-time setup" above).
+Then set `var ON = true` in `assets/ai/ai.js`.
+
+## Test
+
+- `node functions/test.js` checks the question lookup, the prompt and the result checks.
+- Emulator: as for the help chat, and add `LEARN_DATA_BASE=http://127.0.0.1:8090/assets/ai/` to `functions/.env.local`.
+  In the page, run `localStorage.setItem('cyberteaches:aiEndpoint','http://127.0.0.1:5001/demo-cyberteaches/us-central1/learnHelp')`
+  and open the exam with `?ai=1`.
