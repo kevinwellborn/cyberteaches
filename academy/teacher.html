@@ -199,7 +199,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=29"></script>
+<script src="cloud.js?v=30"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
 <script src="tourney.js?v=1"></script>
@@ -256,9 +256,9 @@ const pick={ get(){ try{ return localStorage.getItem('cyberteaches:teacherClass'
 function signInView(mode){
   mode=mode||'in';
   const titles={in:'Sign in', up:'Create a teacher account', reset:'Reset your password'};
-  app.innerHTML=`<section class="hero"><span class="label">For teachers</span>
+  app.innerHTML=`<section class="hero"><span class="label">For teachers, parents and homeschools</span>
     <h1 style="margin-top:8px">See how your class is doing, puzzle by puzzle.</h1>
-    <p>Create a class, then share its code or link with students, or make each student a username and password. As students solve puzzles, their stars show up here.</p>
+    <p>Create a class (a homeschool family is a class too), then share its code or link with students, or make each student a username and password. As students solve puzzles, their stars show up here. <a href="../homeschool/#start">Parents: see how it works</a>.</p>
     <form class="panel auth" id="authForm" novalidate><h2 style="font-size:22px;margin-bottom:12px">${titles[mode]}</h2>
       ${mode==='up'?'<label class="label" for="tName">Your name</label><input class="field" id="tName" autocomplete="name" maxlength="60" placeholder="e.g. Ms. Rivera">':''}
       <label class="label" for="tEmail">Email</label><input class="field" id="tEmail" type="email" autocomplete="email">
@@ -905,6 +905,7 @@ else Cloud.onChange(c=>{
 });
 // Teachers need Kevin's approval before they can use the dashboard (teachers/{uid}.status).
 let stopStatus=null, shownStatus=null;
+const REQ_ROLE=new URLSearchParams(location.search).get('role')==='parent'?'parent':'teacher';   // teacher.html?role=parent picks "Parent or homeschool" on the request form
 function gate(user){
   app.innerHTML='<p class="muted">Checking your access…</p>'; shownStatus=null;
   stopStatus=Cloud.watchTeacherStatus((t,err)=>{
@@ -912,29 +913,42 @@ function gate(user){
     const st=t?t.status:'none'; if(st===shownStatus) return; shownStatus=st;
     if(st==='approved') dashboard(false);
     else if(st==='pending') waitView(t);
-    else if(st==='rejected') app.innerHTML=`<section class="hero"><span class="label">For teachers</span><h1 style="margin-top:8px">This account was not approved.</h1><p>Teacher access for <b>${esc(user.email)}</b> was declined. If you are a teacher and this is a mistake, email the site admin. Students use the course page, not this one.</p><button class="btn" id="so">Sign out</button></section>`;
+    else if(st==='rejected') app.innerHTML=`<section class="hero"><span class="label">For teachers</span><h1 style="margin-top:8px">This account was not approved.</h1><p>Teacher access for <b>${esc(user.email)}</b> was declined. If you are a teacher or parent and this is a mistake, email the site admin. Students use the course page, not this one.</p><button class="btn" id="so">Sign out</button></section>`;
     else requestView(user);
     const so=$('#so'); if(so) so.onclick=()=>Cloud.signOut();
   });
 }
 function requestView(user){
-  app.innerHTML=`<section class="hero"><span class="label">For teachers</span><h1 style="margin-top:8px">Ask for teacher access</h1>
-    <p>The Teacher Dashboard is for teachers only. Tell us who you are and the site admin will approve your account, usually within a day. You are signed in as <b>${esc(user.email)}</b>.</p>
+  app.innerHTML=`<section class="hero"><span class="label">For teachers, parents and homeschools</span><h1 style="margin-top:8px">Ask for dashboard access</h1>
+    <p>The dashboard is for teachers, parents and homeschool families. Tell us who you are and the site admin will approve your account, usually within a day. You are signed in as <b>${esc(user.email)}</b>.</p>
     <form class="panel auth" id="reqForm" novalidate>
+      <span class="label">I am a</span>
+      <div class="row" role="radiogroup" style="gap:16px;flex-wrap:wrap;margin:4px 0 10px">
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="teacher" ${REQ_ROLE==='parent'?'':'checked'}> Teacher</label>
+        <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="parent" ${REQ_ROLE==='parent'?'checked':''}> Parent or homeschool</label></div>
       <label class="label" for="rName">Your name</label><input class="field" id="rName" maxlength="60" autocomplete="name" placeholder="e.g. Ms. Rivera" value="${esc(user.displayName||'')}">
-      <label class="label" for="rSchool">School</label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
-      <label class="label" for="rSite">School website</label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
-      <p class="muted" style="margin:4px 0 10px;font-size:14px">We use it to confirm your school. Signing in with your school email helps us approve you faster.</p>
+      <label class="label" for="rSchool" id="rSchoolL">School</label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
+      <label class="label" for="rSite" id="rSiteL">School website</label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
+      <p class="muted" style="margin:4px 0 10px;font-size:14px" id="rSiteHint">We use it to confirm your school. Signing in with your school email helps us approve you faster.</p>
       <label class="label" for="rNotes">Anything else? <span class="muted" style="font-weight:normal">(optional)</span></label><textarea class="field" id="rNotes" rows="4" maxlength="1000" style="resize:vertical;font:inherit" placeholder="Special requests, questions, or anything you want us to know"></textarea>
       <p class="muted" style="margin:4px 0 10px;font-size:14px">For example: the courses you plan to use, how many students you have, or a question for us.</p>
       <div class="row"><button class="btn primary" id="reqGo">Send request</button><button type="button" class="linkbtn" id="so">Sign out</button></div>
       <p id="reqMsg" role="alert" class="err" style="margin:10px 0 0"></p></form></section>`;
+  const role=()=>($('input[name="rRole"]:checked')||{}).value==='parent'?'parent':'teacher';
+  const roleUi=()=>{ const p=role()==='parent';
+    $('#rSchoolL').textContent=p?'Homeschool or family name':'School';
+    $('#rSchool').placeholder=p?'e.g. Rivera Family Homeschool':'e.g. Lincoln High School';
+    $('#rSiteL').innerHTML=p?'Website <span class="muted" style="font-weight:normal">(optional)</span>':'School website';
+    $('#rSite').placeholder=p?'e.g. your homeschool co-op or blog':'e.g. lincolnhigh.org';
+    $('#rSiteHint').textContent=p?'Leave it blank if you don\'t have one. You make a class for your family and add your children, no email needed for them.':'We use it to confirm your school. Signing in with your school email helps us approve you faster.' };
+  app.querySelectorAll('input[name="rRole"]').forEach(r=>r.onchange=roleUi); roleUi();
   $('#reqForm').addEventListener('submit',async e=>{ e.preventDefault();
-    const name=$('#rName').value.trim(), school=$('#rSchool').value.trim(), site=Cloud.normalizeSite($('#rSite').value), notes=$('#rNotes').value.trim(), msg=$('#reqMsg');
-    if(!name) return msg.textContent='Type your name.'; if(!school) return msg.textContent='Type your school.';
-    if(!site) return msg.textContent='Type your school website, for example lincolnhigh.org.';
+    const r=role(), name=$('#rName').value.trim(), school=$('#rSchool').value.trim(), rawSite=$('#rSite').value.trim(), site=Cloud.normalizeSite(rawSite), notes=$('#rNotes').value.trim(), msg=$('#reqMsg');
+    if(!name) return msg.textContent='Type your name.'; if(!school) return msg.textContent=r==='parent'?'Type your homeschool or family name.':'Type your school.';
+    if(r==='teacher'&&!site) return msg.textContent='Type your school website, for example lincolnhigh.org.';
+    if(r==='parent'&&rawSite&&!site) return msg.textContent='That website doesn\'t look right. Fix it or leave it blank.';
     $('#reqGo').disabled=true; msg.textContent='';
-    try{ await Cloud.requestTeacher(name,school,site,notes) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
+    try{ await Cloud.requestTeacher(name,school,site,notes,r) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
   });
 }
 function waitView(t){
@@ -1031,7 +1045,7 @@ let stopTeachers=null;
 function adminPanel(){
   const box=$('#adminview'); if(!box) return;
   box.innerHTML=`<div class="toolbar"><h2>Admin · Teacher access</h2></div>
-    <p class="muted" style="margin:0 0 8px">Teachers who sign in ask for access here. Approve real teachers; reject anyone else. Only approved teachers can create classes and read the answer key.</p>
+    <p class="muted" style="margin:0 0 8px">Teachers and parents / homeschool families who sign in ask for access here (parents are marked, and a website is optional for them). Approve real teachers and families; reject anyone else. Only approved teachers can create classes and read the answer key.</p>
     <div id="teacherList"><p class="muted">Loading…</p></div>
     <h3 style="margin:18px 0 6px">CTE pilot requests and contact messages</h3>
     <p class="muted" style="margin:0 0 8px">Districts that asked for a free pilot on <a href="../cte/#pilot" target="_blank" rel="noopener">cyberteaches.com/cte</a>, and messages from the <a href="../about/#contact" target="_blank" rel="noopener">contact form</a> (role starts with “Contact:”). Reply to them by email.</p>
@@ -1055,7 +1069,7 @@ function adminPanel(){
     const order={pending:0,approved:1,rejected:2};
     list.sort((a,b)=>(order[a.status]??3)-(order[b.status]??3) || (a.name||'').localeCompare(b.name||''));
     el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Teacher</th><th>School</th><th>Status</th><th>Asked</th><th></th></tr></thead><tbody>${list.map(t=>`<tr>
-      <td class="name"><b>${esc(t.name)}</b><small>${esc(t.email)}</small>${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
+      <td class="name"><b>${esc(t.name)}</b>${t.role==='parent'?' <span class="tstat approved" title="Parent or homeschool family">Parent / homeschool</span>':''}<small>${esc(t.email)}</small>${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
       <td><span class="tstat ${esc(t.status)}">${t.status==='pending'?'Waiting':t.status==='approved'?'Approved':'Rejected'}</span></td><td>${ago(t.requestedAt)}</td>
       <td style="white-space:nowrap">${t.status!=='approved'?`<button class="btn" data-act="approved" data-uid="${esc(t.uid)}">Approve</button> `:''}${t.status!=='rejected'?`<button class="btn" data-act="rejected" data-uid="${esc(t.uid)}">Reject</button> `:''}<button class="btn" data-act="remove" data-uid="${esc(t.uid)}" title="Delete the request; the teacher can ask again">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
     el.onclick=async e=>{ const b=e.target.closest('button[data-act]'); if(!b) return; b.disabled=true;

@@ -391,7 +391,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=29"></script>
+<script src="cloud.js?v=30"></script>
 <script src="sound.js?v=1"></script>
 <script src="duel.js?v=4"></script>
 <script src="race.js?v=3"></script>
@@ -505,9 +505,9 @@ const doneCount = ()=>myLevels().filter(l=>progress[l.n]).length;
 // Lessons the student's teacher has locked for their class (classes/{code}.locked). Empty when not in a class.
 let lockedUnits=new Set(REVIEWS.map(r=>r.quizId)), classStop=null, watchedCode=undefined, teacherStop=null;   // quizzes count as locked until we know who is signed in
    // teacherStop: watcher that frees the level tabs for approved teachers
-// Visitors who are not signed in can try Lesson 1 only; every other lesson needs a Google or student login.
-const FREE_UNIT = 1;
-const guestLocked = unit => !!Cloud && !Cloud.user && unit !== FREE_UNIT;
+// Visitors who are not signed in can try Unit 1 (Lessons 1-6) free; every other lesson and the reviews need a Google or student login.
+const FREE_UNIT = 1, FREE_LAST = 6;   // Lessons FREE_UNIT..FREE_LAST are open to guests (reviews have ids over 100, so they stay locked)
+const guestLocked = unit => !!Cloud && !Cloud.user && !(unit >= FREE_UNIT && unit <= FREE_LAST);
 const isLocked = unit => lockedUnits.has(unit) || guestLocked(unit);
 const nextLevel = ()=>{ const o=myLevels(); return (o.find(l=>!progress[l.n] && !isLocked(l.unit)) || o.find(l=>!isLocked(l.unit)) || o[o.length-1]).n };
 const LOCK_ICO='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="vertical-align:-2px"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>';
@@ -543,7 +543,7 @@ function certCard(cu){
 function lockedMsg(unit){ if(guestLocked(unit)) return signInMsg(unit); showMsg('Lesson locked', `<p>${LOCK_ICO} Your teacher has locked <b>Lesson ${unit}</b> for now. Pick a lesson that is open, or ask your teacher.</p>`) }
 
 let authWaiting=false;   // a puzzle link opened before sign-in was checked
-function signInMsg(unit){ showMsg('Sign in to unlock', `<p>${LOCK_ICO} <b>${unit>100?'This review':'Lesson '+unit}</b> and the other lessons open when you sign in with your school Google account or the student login from your teacher, then join your class.</p><p>Lesson 1 is free to try without signing in.</p>`,
+function signInMsg(unit){ showMsg('Sign in to unlock', `<p>${LOCK_ICO} <b>${unit>100?'This review':'Lesson '+unit}</b> and the other lessons open when you sign in with your school Google account or the student login from your teacher, then join your class.</p><p>Lessons 1 to 6 are free to try without signing in. Parents and homeschool families can get a free account too: <a href="../homeschool/#start">see how</a>.</p>`,
   [['Not now',false],['Sign in',true,()=>{ openSignIn(joinParam); return false }]]) }
 
 // ---------- routing ----------
@@ -870,6 +870,14 @@ function showPuzzle(n, t){
   });
   }
   app.appendChild(head);
+  // Visitors on Lesson 1, Puzzle 1: say what is free and how to open the rest.
+  if(!t && L.unit===1 && L.k===1 && Cloud && !Cloud.user){
+    const g=h('div','guest-note');
+    g.style.cssText='margin:6px 0 12px;padding:10px 14px;border-radius:12px;border:2px solid #2E9363;background:rgba(46,147,99,.08);font-size:15px;line-height:1.45';
+    g.innerHTML=`<b>👋 Welcome! Lessons 1 to 6 are free for everyone</b>, no account needed. To open Lessons 7 to 28, reviews, certificates and games, <button type="button" class="linkbtn" data-gsi>sign in</button> and join a class. Teachers and parents: get a free dashboard account to make a class for your students or family (<a href="teacher.html">teachers</a> · <a href="../homeschool/#start">parents and homeschools</a>).`;
+    g.querySelector('[data-gsi]').onclick=()=>openSignIn(joinParam);
+    app.appendChild(g);
+  }
 
   const bench=h('div','bench');
   // board pane
@@ -1463,6 +1471,7 @@ if(Cloud) Cloud.onChange(c=>{
   else if(c.ready && location.hash==='#tourney' && !u) showTourney();
   else if(c.ready && !u && !lastUid && !/^#puzzle-/.test(location.hash) && $('.units')) showHome();
   if(c.ready && !u && joinParam && !lastUid && !$('#modal').innerHTML) openJoin(joinParam);
+  if(u){ const g=$('.guest-note'); if(g) g.remove() }
   renderAccount();
   const rb=$('.rankbar'); if(rb) rb.replaceWith(rankBar());
   // Approved teachers (and the admin) always get every level tab, even if they joined a class to try it as a student.

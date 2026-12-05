@@ -144,6 +144,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Choose a level and unlock lessons</b>Pick Easy, Medium or Hard for the class or for one student, and lock lessons until you are ready.</li>
     <li><b>Watch progress live</b>See stars, scores out of 100 and quiz results for every student and every lesson.</li>
   </ol>
+  <p style="margin-top:18px">Parent or homeschool family? You can use the dashboard too: <a href="../homeschool/#start">see the steps for families</a>.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -323,7 +324,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     eyebrow: 'For homeschool families',
     h1: 'Free homeschool coding and cybersecurity curriculum, from first program to AP',
     lead: 'Self-paced computer science for middle and high school. Your student plays, codes and checks their own work, and you can follow every lesson in a free progress dashboard. You do not need to know how to code.',
-    ctas: '<a class="btn primary" href="../academy/">Try the first lesson free</a><a class="btn" href="#path">See a suggested path</a>',
+    ctas: '<a class="btn primary" href="../academy/">Try Lessons 1-6 free</a><a class="btn" href="#start">How to start at home</a>',
     shot: { src: 'img/landing/python-quest.webp', h: 750, href: '../academy/python/', alt: 'Python Quest: a student writes Python to move an explorer through a jungle temple' },
     body: `
 <section class="block"><div class="wrap">
@@ -335,7 +336,20 @@ ${faq ? `<section class="block faq"><div class="wrap">
   </div>
 </div></section>
 
-<section class="block alt" id="path"><div class="wrap">
+<section class="block alt" id="start"><div class="wrap">
+  <div class="head"><span class="eyebrow">Getting started</span><h2>How to start at home, step by step</h2><p>Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free for everyone with no account. A free parent account opens everything else and lets you follow your child's progress.</p></div>
+  <ol class="steps">
+    <li><b>Try it first, no account needed</b>Open <a href="../academy/">Rover Coding</a> and play Lessons 1 to 6, or start <a href="../academy/python/">Python Quest</a> Unit 1. Pick Easy, Medium or Hard to fit your child.</li>
+    <li><b>Ask for a free parent account</b>Go to the <a href="../academy/teacher.html?role=parent">dashboard sign-up</a>, sign in with Google or an email and password, choose <i>Parent or homeschool</i>, and type your family or homeschool name. A website is optional.</li>
+    <li><b>Wait for a quick check</b>We look at each request to keep students safe, usually within a day. You get an email when your account is approved.</li>
+    <li><b>Make a class for your family</b>In the dashboard, type a class name (for example your family name) and press Create class. Siblings can share one class and still work at different levels.</li>
+    <li><b>Add your children</b>Make a username and password for each child (no email needed), or let them sign in with Google and join with your class code.</li>
+    <li><b>Open lessons and follow along</b>Unlock lessons and Python Quest units when your child is ready, and see stars, scores and quiz results for every lesson. Print slides, classwork and lesson plans from <a href="../academy/resources/">teacher resources</a> if you like paper too.</li>
+  </ol>
+  <p style="margin-top:22px"><a class="btn primary" href="../academy/teacher.html?role=parent">Get a free parent account</a></p>
+</div></section>
+
+<section class="block" id="path"><div class="wrap">
   <div class="head"><span class="eyebrow">Suggested path</span><h2>A homeschool computer science sequence</h2><p>Start where your student is. Younger or brand-new coders begin with blocks, and high schoolers with some experience can jump to Python, App Builder or an AP course.</p></div>
   <table class="path">
     <thead><tr><th>Step</th><th>Course</th><th>What your student learns</th></tr></thead>
@@ -351,22 +365,22 @@ ${faq ? `<section class="block faq"><div class="wrap">
   </table>
 </div></section>
 
-<section class="block"><div class="wrap split">
+<section class="block alt"><div class="wrap split">
   <div>
     <span class="eyebrow">Parent dashboard</span>
     <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">See progress without looking over their shoulder</h2>
     <ul class="checks">
-      <li>Request a free teacher account and create a class for your family.</li>
+      <li>Ask for a free parent account and create a class for your family (<a href="#start">see the steps</a>).</li>
       <li>Students join with your class code, or you make a username and password for them.</li>
       <li>See stars, scores and quiz results for every lesson, and unlock lessons when you are ready.</li>
       <li>Print lesson plans, slides and classwork from <a href="../academy/resources/">teacher resources</a> if you like paper too.</li>
     </ul>
-    <p style="margin-top:22px"><a class="btn" href="../academy/teacher.html">Open the dashboard</a></p>
+    <p style="margin-top:22px"><a class="btn" href="../academy/teacher.html?role=parent">Open the dashboard</a></p>
   </div>
   <a class="shot" href="../academy/teacher.html"><img src="../img/home/teacher-dashboard.png" alt="Progress dashboard with scores for each lesson" width="1280" height="580" loading="lazy"></a>
 </div></section>
 
-<section class="block alt"><div class="wrap">
+<section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Courses</span><h2>Every course is free</h2></div>
   <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.csp, courseCards.cyber, courseCards.sec].join('')}</div>
 </div></section>`,
@@ -377,6 +391,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
       ['Can it count as a high school credit?', 'Many families count a full course, such as AP Computer Science Principles or AP Cybersecurity, as one computer science credit. Check the homeschool rules in your state.'],
       ['Can homeschool students take the AP exam?', 'Yes. Homeschool students can take AP Exams at a school that offers them. Contact a local school\'s AP coordinator early in the school year to arrange it.'],
       ['Does my child need an email address?', 'No. They can sign in with Google, or you can create a username and password for them in the dashboard.'],
+      ['What can we use without an account?', 'Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free for everyone without signing in. A free parent account opens every other lesson, the reviews, certificates and games, and the progress dashboard.'],
+      ['Why do parent accounts need approval?', 'The dashboard can see student progress and answer keys, so we check each request, usually within a day. You do not need a school or a website.'],
     ],
   });
 

@@ -53,6 +53,19 @@ for (const ip of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '192.168.0.1', '17
 for (const ip of ['8.8.8.8', '172.32.0.1', '2607:f8b0::1']) assert(!privateIp(ip), ip);
 assert.strictEqual(titleOf('<html><title>\n Lincoln &amp; High </title>'), 'Lincoln & High');
 
+// Parent / homeschool requests: role shown, no website is fine, approval note links the how-to.
+{
+  const {isParent} = require('./emails');
+  const p = requestAlert({name: 'Sam', school: 'Lee Family Homeschool', email: 'sam@gmail.com', role: 'parent'}, null);
+  assert(p.subject.startsWith('New parent / homeschool request: Sam'));
+  assert(p.text.includes('Role: Parent / homeschool') && p.text.includes('Homeschool / family: Lee Family Homeschool'));
+  assert(p.text.includes('[ok] No website given (optional'));
+  assert(isParent({notes: '[Parent / homeschool] hi'}) && !isParent({notes: 'hi'}) && !isParent({role: 'teacher'}));
+  assert(approvedNote({name: 'Sam', role: 'parent'}).text.includes('/homeschool/#start'));
+  assert(!approvedNote({name: 'Pat'}).text.includes('homeschool'));
+  assert(requestAlert({name: 'Pat'}, null).text.includes('Role: Teacher'));
+}
+
 // checkSite with the network stubbed: a public address and a page with a title.
 (async () => {
   const dns = require('dns').promises, realLookup = dns.lookup, realFetch = global.fetch;
