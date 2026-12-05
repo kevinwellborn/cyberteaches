@@ -239,5 +239,13 @@ const REVIEW = {
      why: 'One material from each unit boss: hammer, iron ore, fire crystal, hard wood.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "Why should the explorer <b>look first</b> with <code>if hero.ahead() == ...</code> instead of always doing the same move?", "frame": "Looking first helps because ____. If the explorer always ____, then ____.", "points": [ "Explains that hero.ahead() checks what is in front before moving", "Explains that the if lets the explorer pick the right action for what it sees (jump a pit, climb a wall, fight a guard)", "Says always doing the same move fails when the level changes or has different things in different places" ], "sample": "hero.ahead() tells the explorer what is in front of it. With an if, it only jumps when there is a pit, and does something else when there is not. If it always jumped, it would fail as soon as the level had a wall or a guard instead of a pit." }, 
+ {"q": "Explain what this code does and why: <code>if hero.ahead() == 'pit':</code> then <code>hero.jump()</code> pushed in under it.", "frame": "This code checks ____. If the answer is yes, ____. If the answer is no, ____.", "points": [ "Says it checks whether the thing ahead is a pit", "Says the explorer jumps only when there is a pit ahead", "Says when there is no pit, the jump line is skipped and the program goes on to the next line" ], "sample": "This code checks if there is a pit in front of the explorer. If there is a pit, the explorer jumps over it. If there is no pit, Python skips the jump line and goes on to the next line of the program." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

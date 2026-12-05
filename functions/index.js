@@ -11,6 +11,7 @@ const logger = require('firebase-functions/logger');
 const nodemailer = require('nodemailer');
 const {initializeApp} = require('firebase-admin/app');
 const {getFirestore} = require('firebase-admin/firestore');
+const {getAuth} = require('firebase-admin/auth');
 const {requestAlert, receivedNote, approvedNote, justApproved} = require('./emails');
 const {checkSite} = require('./site-check');
 initializeApp();
@@ -180,7 +181,8 @@ exports.helpChat = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KEY
 });
 
 // ---------------- AI learning helpers ----------------
-// learnHelp runs the tools in learn.js (for now: frq, feedback on AP practice exam free-response answers).
+// learnHelp runs the tools in learn.js: frq (feedback on AP practice exam free-response answers, anyone) and
+// written (grading review quiz written answers, the class's teacher only).
 // The browser sends {tool, visitor, ...the tool's fields}. Each tool's question data is read from the live site
 // (assets/ai/<file>), so the browser never sends a question, rubric or prompt of its own. Same key, limits style,
 // shared monthly cap and privacy as the help chat: answers are never saved or logged.
@@ -207,11 +209,44 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
   if (!tool) return res.status(400).json({error: learn.MSG.error});
   const data = await toolData(tool.data);
   if (!data) return res.status(503).json({error: learn.MSG.error});
+  // Teacher-only tools: the caller must be signed in as the class's teacher (or the admin). The student's answers are read
+  // here, never taken from the browser, and the result is saved on the student's records for the dashboard and the quiz page.
+  let teacher = null, row = null;
+  if (tool.teacherOnly) {
+    const code = String(body.code || ''), uid = String(body.uid || ''), rk = String(body.review || '');
+    if (!/^[A-Z0-9]{6}$/.test(code) || !/^[A-Za-z0-9_-]{6,128}$/.test(uid) || !/^u[a-z0-9]{1,6}$/.test(rk)) return res.status(400).json({error: learn.MSG.error});
+    try { teacher = await getAuth().verifyIdToken(String(body.idToken || '')); }
+    catch (e) { return res.status(401).json({error: 'Please sign in again, then try once more.'}); }
+    const db = getFirestore();
+    const [cls, stu] = await Promise.all([db.doc(`classes/${code}`).get(), db.doc(`classes/${code}/students/${uid}`).get()]);
+    if (!cls.exists || (cls.data().teacherUid !== teacher.uid && teacher.email !== ADMIN_EMAIL)) return res.status(403).json({error: 'Only this class\'s teacher can grade it.'});
+    const r = stu.exists && (stu.data().review || {})[rk];
+    if (!r || !r.answers) return res.status(404).json({error: 'This student has not turned in this quiz.'});
+    row = {code, uid, rk, r};
+    body.answers = r.answers;
+  }
   const prep = tool.prepare(body, data);
   if (prep.error) return res.status(400).json({error: prep.error});
+  const saveWritten = async result => {
+    const w = {...result, by: result.by || 'ai', at: FieldValue.serverTimestamp()};
+    const add = {review: {[row.rk]: {written: w}}}, db = getFirestore();
+    await Promise.all([db.doc(`classes/${row.code}/students/${row.uid}`).set(add, {merge: true}), db.doc(`users/${row.uid}`).set(add, {merge: true})]);
+    return {...result, by: w.by};
+  };
+  if (tool.teacherOnly && body.action === 'save') {
+    const max = prep.items.map(x => x.q.points.length), scores = learn.teacherScores(body.scores, max);
+    if (!scores) return res.status(400).json({error: 'Each score must be a whole number from 0 to that question\'s points.'});
+    const old = row.r.written || {};
+    try { return res.json(await saveWritten({scores, max, fb: old.fb || max.map(() => ''), why: old.why || max.map(() => ''), by: 'teacher'})); }
+    catch (e) { logger.error('Could not save written scores', String(e)); return res.status(503).json({error: 'Could not save. Please try again.'}); }
+  }
+  if (tool.teacherOnly && prep.nothing) {
+    try { return res.json(await saveWritten(tool.finish(null, prep))); }
+    catch (e) { logger.error('Could not save written scores', String(e)); return res.status(503).json({error: 'Could not save. Please try again.'}); }
+  }
 
   const key = ANTHROPIC_API_KEY.value();
-  const {ipId, visitorId} = who(req, body, key);
+  const {ipId, visitorId} = teacher ? {ipId: hash(key, 'tip:' + teacher.uid), visitorId: hash(key, 't:' + teacher.uid)} : who(req, body, key);
   let stop;
   try { stop = await takeTurn(visitorId, ipId, {prefix: name + '_', limits: tool.limits, field: name, msg: learn.MSG}); }
   catch (e) { logger.error('AI helper limit check failed', String(e)); return res.status(503).json({error: learn.MSG.error}); }
@@ -224,7 +259,9 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
     const out = tool.finish(learn.parseOutput(r), prep);
     logger.info('AI helper answer', {tool: name, ok: !!out, stop: r.stop_reason, inTokens: r.usage.input_tokens, outTokens: r.usage.output_tokens});
     if (!out) return res.status(502).json({error: learn.MSG.error});
-    return res.json(out);
+    if (!row) return res.json(out);
+    try { return res.json(await saveWritten(out)); }
+    catch (e) { logger.error('Could not save written scores', String(e)); return res.status(503).json({error: 'Graded, but could not save. Please try again.'}); }
   } catch (e) {
     logger.error('AI helper API error', {tool: name, status: e.status, type: e.error && e.error.error && e.error.error.type});
     return res.status(502).json({error: learn.MSG.error});

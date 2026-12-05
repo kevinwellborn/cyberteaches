@@ -1,0 +1,528 @@
+{
+ "u10": {
+  "name": "Lesson 7-10 review",
+  "title": "If statements and tanks",
+  "course": "Rover Coding (block coding with a rover on a grid)",
+  "lessons": [
+   7,
+   8,
+   9,
+   10
+  ],
+  "page": "/academy/review/lessons-7-10/quiz.html",
+  "questions": [
+   {
+    "q": "What does an if block do? Explain it with the tank: what happens when there is a tank ahead, and what happens when there is not?",
+    "frame": "An if block ____. When there is a tank ahead, ____. When there is no tank ahead, ____.",
+    "points": [
+     "Explains that an if block checks a condition (asks a yes/no question) before doing something",
+     "Says that when the condition is true (tank ahead), the blocks inside run, such as fire cannon",
+     "Says that when the condition is false (no tank), the blocks inside are skipped and the program goes on"
+    ],
+    "sample": "An if block checks a question first and only runs its blocks when the answer is yes. When there is a tank ahead, the rover runs the blocks inside, like fire cannon. When there is no tank ahead, the rover skips those blocks and keeps going with the rest of the program."
+   },
+   {
+    "q": "Why is it useful to put an if tank ahead block inside a loop? Describe how the rover moves through a path with tanks in different places.",
+    "frame": "Putting an if inside a loop is useful because ____. Each time the loop runs, the rover ____.",
+    "points": [
+     "Says the loop repeats the check, so the rover checks for a tank at every step",
+     "Explains that the rover fires only when a tank is there and otherwise moves (or keeps going)",
+     "Says the same short program works even when tanks are in different places or you do not know where they are"
+    ],
+    "sample": "Inside a loop, the if block is checked again every time the loop runs. So at every step the rover looks ahead: if there is a tank it fires the cannon, and if not it moves forward. This way one short program works for any path, even when the tanks are in different places."
+   }
+  ]
+ },
+ "u1": {
+  "name": "Unit 1 Lesson 1-6 review",
+  "title": "Loops",
+  "course": "Rover Coding (block coding with a rover on a grid)",
+  "lessons": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "page": "/academy/review/unit-1/quiz.html",
+  "questions": [
+   {
+    "q": "Why do programmers use a repeat loop instead of putting the same blocks in a row many times? Give an example from the Rover lessons.",
+    "frame": "Programmers use a repeat loop because ____. For example, ____.",
+    "points": [
+     "Says a loop runs the same blocks again (more than once) so you do not have to write or drag them many times",
+     "Gives a second benefit, such as a shorter program, fewer blocks, fewer mistakes, or easier to change the number of times",
+     "Gives a concrete example, such as repeat 4 times [move forward] or a path with the same steps over and over"
+    ],
+    "sample": "A repeat loop runs the blocks inside it again and again, so I only add the blocks one time. This makes the program shorter and easier to fix, because I can change one number instead of many blocks. For example, repeat 4 times [move forward, collect crystal] collects four crystals in a row."
+   },
+   {
+    "q": "Explain the difference between repeat 3 times and repeat until at flag. When is repeat until the better choice?",
+    "frame": "Repeat 3 times ____, but repeat until at flag ____. Repeat until is better when ____.",
+    "points": [
+     "Explains that repeat 3 times runs a set number of times (exactly 3)",
+     "Explains that repeat until keeps running until a condition is true (the rover reaches the flag), so the number of times is not written in the program",
+     "Says repeat until is better when you do not know or do not want to count how many times, or when the path length changes"
+    ],
+    "sample": "Repeat 3 times always runs the blocks inside exactly 3 times. Repeat until at flag keeps running the blocks until the rover is at the flag, and then it stops. Repeat until is better when I do not know how many steps the path has, or when the path is long and counting is hard."
+   }
+  ]
+ },
+ "u2": {
+  "name": "Unit 2 Lesson 7-13 review",
+  "title": "Tanks and decisions",
+  "course": "Rover Coding (block coding with a rover on a grid)",
+  "lessons": [
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13
+  ],
+  "page": "/academy/review/unit-2/quiz.html",
+  "questions": [
+   {
+    "q": "Explain how if / else is different from an if block by itself. Give a Rover example.",
+    "frame": "An if block by itself ____. If / else ____. For example, ____.",
+    "points": [
+     "Explains that an if by itself does something only when the condition is true and does nothing otherwise",
+     "Explains that if / else always does one of two things: the if part when true, the else part when false",
+     "Gives a Rover example, such as if path ahead move forward, else turn left (or if tank ahead fire, else move)"
+    ],
+    "sample": "An if block by itself only does something when the condition is true; when it is false, nothing happens. If / else always picks one of two choices: the first blocks when the condition is true and the else blocks when it is false. For example: if path ahead, move forward, else turn left."
+   },
+   {
+    "q": "A classmate's rover keeps crashing into walls on a twisty path. How could if / else with path ahead fix it? Explain your plan step by step.",
+    "frame": "First, the rover should ____. If ____, then ____. Else, ____. This works because ____.",
+    "points": [
+     "Uses a loop so the rover keeps checking until it reaches the flag",
+     "Uses if path ahead to move forward, else turn (left or right) to go around the wall",
+     "Explains that the rover checks before it moves, so it turns instead of crashing, wherever the walls are"
+    ],
+    "sample": "I would use repeat until at flag. Inside it, I put if path ahead: move forward, else: turn right. The rover checks in front of it every time before it moves. When there is a wall it turns instead of crashing, so it can follow the twisty path."
+   }
+  ]
+ },
+ "u4": {
+  "name": "Unit 4 Lesson 20-22 review",
+  "title": "Logic and walls",
+  "course": "Rover Coding (block coding with a rover on a grid)",
+  "lessons": [
+   20,
+   21,
+   22
+  ],
+  "page": "/academy/review/unit-4/quiz.html",
+  "questions": [
+   {
+    "q": "Explain what and means in a condition like if path left and no path right. When is the condition true?",
+    "frame": "The word and means ____. This condition is true only when ____.",
+    "points": [
+     "Explains that and means both parts must be true at the same time",
+     "Says this condition is true only when there is a path on the left and no path on the right",
+     "Says the condition is false if either part is false (for example, there is also a path on the right)"
+    ],
+    "sample": "And means both parts have to be true at the same time. This condition is true only when there is a path to the left and there is no path to the right. If there is a path on the right too, or no path on the left, the whole condition is false."
+   },
+   {
+    "q": "How is repeat while path ahead different from repeat 5 times? Explain what the rover does and when it stops.",
+    "frame": "Repeat while path ahead keeps going ____. It stops when ____. Repeat 5 times ____.",
+    "points": [
+     "Explains that repeat while runs as long as the condition is true (there is a path ahead)",
+     "Says it stops as soon as the condition is false, such as a wall in front, even if that is after 2 or 10 steps",
+     "Explains that repeat 5 times always runs exactly 5 times, even if the path is shorter or longer"
+    ],
+    "sample": "Repeat while path ahead keeps moving the rover as long as there is a path in front of it. It stops when it sees a wall, no matter how many steps that takes. Repeat 5 times always runs 5 times, so it can crash into a wall or stop too early."
+   }
+  ]
+ },
+ "u5": {
+  "name": "Unit 5 Lesson 23-25 review",
+  "title": "Functions with inputs",
+  "course": "Rover Coding (block coding with a rover on a grid)",
+  "lessons": [
+   23,
+   24,
+   25
+  ],
+  "page": "/academy/review/unit-5/quiz.html",
+  "questions": [
+   {
+    "q": "What is an input (the n) in define my function (n)? Explain why a function with an input is more useful than one without.",
+    "frame": "An input is ____. A function with an input is more useful because ____.",
+    "points": [
+     "Explains that the input is a number you give the function when you call it (call my function with 3)",
+     "Explains that the blocks inside use n, for example repeat n times, so the function does a different amount each time",
+     "Says one function can be reused for different distances or jobs instead of writing many functions"
+    ],
+    "sample": "The input n is a number I give the function when I call it, like call my function with 3. Inside the function, blocks such as repeat n times use that number. So one function can move 2 steps one time and 5 steps the next time, and I do not need a different function for each distance."
+   },
+   {
+    "q": "Describe a path where you would use call my function with different numbers. What would your function do, and which numbers would you call it with?",
+    "frame": "My function would ____. I would call it with ____ because ____.",
+    "points": [
+     "Describes what the function does with n (for example move n steps then collect, or move n then turn)",
+     "Gives at least two calls with different numbers",
+     "Connects the numbers to the path (for example the gaps between crystals are 2, 4 and 1 steps)"
+    ],
+    "sample": "My function would repeat n times move forward, then collect crystal. The crystals are 2, then 4, then 1 steps apart, so I would call my function with 2, then with 4, then with 1. The same function fits every gap because the input changes the number of steps."
+   }
+  ]
+ },
+ "u6": {
+  "name": "Unit 6 Lesson 26-28 review",
+  "title": "Lists",
+  "course": "Rover Coding (block coding with a rover on a grid)",
+  "lessons": [
+   26,
+   27,
+   28
+  ],
+  "page": "/academy/review/unit-6/quiz.html",
+  "questions": [
+   {
+    "q": "What is a list in Rover Coding? How does for each item in list use it?",
+    "frame": "A list is ____. For each item in list ____.",
+    "points": [
+     "Explains that a list holds several values (numbers) in order, added with add to list",
+     "Explains that for each item in list runs its blocks once for every item in the list",
+     "Says the blocks can use the item, for example repeat item times, so each pass uses the next number"
+    ],
+    "sample": "A list stores many numbers in order, like 2, 3, 1, using add to list. For each item in list runs the blocks inside one time for each number. Inside, repeat item times uses that number, so the first pass moves 2, the next moves 3, and the last moves 1."
+   },
+   {
+    "q": "Why might a programmer store distances in a list instead of writing a separate loop for each distance? Give an example.",
+    "frame": "Using a list is better because ____. For example, ____.",
+    "points": [
+     "Says one loop (for each) can handle all the distances, so the program is shorter",
+     "Says changing the path only means changing the numbers in the list, not the blocks",
+     "Gives an example list and what the rover does with it"
+    ],
+    "sample": "With a list, one for each loop handles every distance, so the program is shorter. If the path changes, I only change the numbers in the list. For example, with the list 3, 1, 2 the rover moves 3 steps and collects, then 1 step and collects, then 2 steps and collects."
+   }
+  ]
+ },
+ "up1": {
+  "name": "Python Lesson 1 review",
+  "title": "First steps and gadgets",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 1",
+   "Lesson 2"
+  ],
+  "page": "/academy/python/review/lesson-1/quiz.html",
+  "questions": [
+   {
+    "q": "What does hero.run(3) tell the explorer to do? Explain what the number inside the parentheses means.",
+    "frame": "hero.run(3) tells the explorer to ____. The number 3 means ____.",
+    "points": [
+     "Says hero.run makes the explorer run (move forward)",
+     "Explains that the number is how many steps (3 steps)",
+     "Says changing the number changes how far the explorer goes, or that the command must be typed exactly (dot, parentheses)"
+    ],
+    "sample": "hero.run(3) tells the explorer to run forward. The number 3 inside the parentheses is how many steps to take, so the explorer moves 3 squares. If I change it to hero.run(5), the explorer goes 5 squares instead."
+   },
+   {
+    "q": "Python runs your commands in order, from top to bottom. Why does the order matter? Give an example where the wrong order fails.",
+    "frame": "Order matters because ____. For example, if I write ____ before ____, then ____.",
+    "points": [
+     "Explains that Python runs one line at a time from the top down",
+     "Says that a wrong order makes the explorer do things in the wrong place or time",
+     "Gives a concrete example, such as hero.take() before running to the treasure, or running before jumping over a pit"
+    ],
+    "sample": "Python runs the lines one at a time from top to bottom, so the explorer does them in that order. If I write hero.take() before hero.run(2), the explorer tries to take the treasure before it reaches it, so it fails. I have to run to the treasure first and then take it."
+   }
+  ]
+ },
+ "up10": {
+  "name": "Python Unit 7 review: return",
+  "title": "Give back an answer",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 21"
+  ],
+  "page": "/academy/python/review/lesson-10/quiz.html",
+  "questions": [
+   {
+    "q": "What does return do in a function? How is it different from just doing actions in the function?",
+    "frame": "return ____. It is different from actions because ____.",
+    "points": [
+     "Explains that return sends a value (an answer) back to the place that called the function",
+     "Explains that the value can be stored in a variable or used in the program",
+     "Explains the difference: actions make the explorer do something, return gives back information (and return ends the function)"
+    ],
+    "sample": "return sends an answer back to the line that called the function. For example, n = count() stores the answer in n, and the program can use it later. Actions like hero.run() make the explorer move, but return gives back information, and the function stops when it returns."
+   },
+   {
+    "q": "Explain what happens in hero.unlock(double(n)) when double is def double(x): with return x * 2 pushed in, and n is 4.",
+    "frame": "First Python calls ____. The function returns ____. Then hero.unlock gets ____.",
+    "points": [
+     "Says Python first calls double with n, so x is 4",
+     "Says the function returns 8 (4 * 2)",
+     "Explains that Python puts the returned answer in place of the call, so hero.unlock(8) runs"
+    ],
+    "sample": "First Python calls double(n), so x is 4. The function multiplies 4 by 2 and returns 8. Python puts the answer 8 where the call was, so the line becomes hero.unlock(8) and the explorer unlocks with 8."
+   }
+  ]
+ },
+ "up2": {
+  "name": "Python Lesson 4 review",
+  "title": "Loops",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 4",
+   "Lesson 5"
+  ],
+  "page": "/academy/python/review/lesson-2/quiz.html",
+  "questions": [
+   {
+    "q": "Explain what this loop does: for i in range(4): with hero.run(1) and hero.take() pushed in under it.",
+    "frame": "This loop ____. The lines pushed in ____. range(4) means ____.",
+    "points": [
+     "Says the loop repeats 4 times",
+     "Says the indented (pushed in) lines are the ones that repeat: run 1 step and take",
+     "Says the explorer ends up running 4 steps and taking 4 times (or collecting 4 things)"
+    ],
+    "sample": "The loop runs the lines under it 4 times, because range(4) means 4 times. Only the lines that are pushed in repeat: run 1 step, then take. So the explorer runs one step and takes something, four times in a row, and collects 4 treasures."
+   },
+   {
+    "q": "Why does indentation (pushing lines in) matter in a Python for loop? What happens if a line is not pushed in?",
+    "frame": "Indentation matters because ____. If a line is not pushed in, ____.",
+    "points": [
+     "Explains that pushed in lines belong to the loop and repeat",
+     "Explains that a line that is not pushed in runs only once, after the loop finishes",
+     "Gives an example or says this changes what the explorer does (for example takes only once)"
+    ],
+    "sample": "Python uses indentation to know which lines are inside the loop. Lines pushed in repeat every time. A line that is not pushed in is outside the loop, so it runs only once after the loop is done. For example, if hero.take() is not pushed in, the explorer takes only one treasure at the end."
+   }
+  ]
+ },
+ "up3": {
+  "name": "Python Lesson 6 review",
+  "title": "Sword and shield",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 6",
+   "Bonus"
+  ],
+  "page": "/academy/python/review/lesson-3/quiz.html",
+  "questions": [
+   {
+    "q": "In a guard fight, why do you use shield.defend() before sword.attack()? Explain what each gadget does.",
+    "frame": "shield.defend() ____. sword.attack() ____. I use the shield first because ____.",
+    "points": [
+     "Explains that the shield blocks or protects the explorer from the guard's hits",
+     "Explains that the sword attacks the guard to lower its health",
+     "Explains why the order matters: defending first keeps the explorer from losing lives while it attacks"
+    ],
+    "sample": "shield.defend() blocks the guard so the explorer does not lose lives. sword.attack() hits the guard and lowers its health until it is beaten. I defend first so the explorer is safe while it attacks; if I only attack, the guard can hurt the explorer."
+   },
+   {
+    "q": "How do you read a guard to choose the numbers in sword.attack( ) and shield.defend( )?",
+    "frame": "The red marks on the guard tell me ____, so I use them in ____. The number by the blade tells me ____, so I use it in ____.",
+    "points": [
+     "Explains that the red marks are the guard's hit points and that number goes in sword.attack( )",
+     "Explains that the number by the blade is how hard the guard strikes back and that number goes in shield.defend( )",
+     "Says that wrong numbers fail: too few hits leaves the guard standing, or too small a block costs the explorer hearts"
+    ],
+    "sample": "The red marks are the guard's hit points, so if it has 3 marks I write sword.attack(3). The number by the blade is how hard it strikes back, so if it is 2 I write shield.defend(2). If my attack number is too small the guard is not beaten, and if my defend number is too small the explorer loses hearts."
+   }
+  ]
+ },
+ "up4": {
+  "name": "Python Lesson 10 review",
+  "title": "Look before you leap",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 10",
+   "Lesson 11"
+  ],
+  "page": "/academy/python/review/lesson-4/quiz.html",
+  "questions": [
+   {
+    "q": "Explain how if / elif / else helps the explorer choose what to do. Use a pit and a wall as your example.",
+    "frame": "if checks ____. elif checks ____. else ____. For a pit, the explorer ____; for a wall, ____.",
+    "points": [
+     "Explains that if checks the first condition and runs its lines when it is true",
+     "Explains that elif checks another condition only when the first was false, and else runs when none were true",
+     "Uses the example: pit ahead means jump, wall ahead means climb, otherwise run"
+    ],
+    "sample": "The if checks the first question, like if hero.ahead() == 'pit', and the explorer jumps. If that is false, elif checks the next question, like a wall, and the explorer climbs. If nothing matched, else runs, so the explorer just runs one step. Only one of the three choices runs each time."
+   },
+   {
+    "q": "Why do we use == (two equal signs) in if hero.ahead() == 'pit': and not one equal sign?",
+    "frame": "Two equal signs mean ____. One equal sign means ____.",
+    "points": [
+     "Explains that == compares two things (asks if they are the same)",
+     "Explains that one = stores (sets) a value in a variable, which is different",
+     "Says the comparison gives True or False, which the if uses to decide"
+    ],
+    "sample": "Two equal signs (==) ask a question: is what is ahead the same as 'pit'? The answer is True or False, and the if uses it to decide. One equal sign (=) does something else: it stores a value in a variable, so it cannot be used to compare."
+   }
+  ]
+ },
+ "up5": {
+  "name": "Python Lesson 13 review",
+  "title": "Keep going",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 13",
+   "Lesson 14"
+  ],
+  "page": "/academy/python/review/lesson-5/quiz.html",
+  "questions": [
+   {
+    "q": "How is a while loop different from a for loop? When would you choose while?",
+    "frame": "A for loop ____. A while loop ____. I would choose while when ____.",
+    "points": [
+     "Explains that a for loop repeats a set number of times (range)",
+     "Explains that a while loop repeats as long as a condition is True and stops when it becomes False",
+     "Says to choose while when you do not know how many times (for example walk until you reach the door)"
+    ],
+    "sample": "A for loop repeats a set number of times, like for i in range(5). A while loop keeps repeating as long as its condition is True, and it stops when the condition is False. I would choose while when I do not know how many steps it takes, like while the explorer has not reached the door."
+   },
+   {
+    "q": "What is an infinite loop? How can a while loop become one, and how do you avoid it?",
+    "frame": "An infinite loop is ____. It can happen when ____. To avoid it, ____.",
+    "points": [
+     "Explains that an infinite loop never stops",
+     "Explains it happens when the condition never becomes False (for example nothing inside the loop moves the explorer)",
+     "Says how to avoid it: make sure the lines inside the loop change something so the condition can become False"
+    ],
+    "sample": "An infinite loop is a loop that never stops. A while loop becomes one when its condition is always True, for example while hero.ahead() != 'door' with nothing inside that moves the explorer. To avoid it, the loop body must change something, like hero.run(1), so the explorer reaches the door and the condition becomes False."
+   }
+  ]
+ },
+ "up6": {
+  "name": "Python Lesson 19 review",
+  "title": "Your own commands",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 19",
+   "Lesson 20"
+  ],
+  "page": "/academy/python/review/lesson-6/quiz.html",
+  "questions": [
+   {
+    "q": "What does def do in Python? Why does nothing happen until you call the function?",
+    "frame": "def ____. Nothing happens until I call it because ____. I call a function by ____.",
+    "points": [
+     "Explains that def makes (defines) a function: a name for a group of lines",
+     "Explains that defining only teaches Python the steps; the lines run only when the function is called",
+     "Says you call it by writing its name with parentheses, like hop()"
+    ],
+    "sample": "def makes a function, which is a name for a group of lines. Writing def only teaches Python the steps, like writing a recipe, so the explorer does not move yet. The lines run when I call the function by writing its name with parentheses, like hop()."
+   },
+   {
+    "q": "Why is it helpful to make your own function like hop() when a level has the same moves many times?",
+    "frame": "A function is helpful because ____. For example, ____.",
+    "points": [
+     "Says you write the repeated steps once and reuse them by calling the function",
+     "Gives a benefit: shorter code, fewer mistakes, easier to read or change in one place",
+     "Gives an example of steps that would go inside the function and how often it is called"
+    ],
+    "sample": "A function lets me write the repeated steps once and then just call it. The code is shorter and easier to read, and if I need to fix the steps I change them in one place. For example, hop() can hold hero.jump() and hero.take(), and I call hop() three times for three pits."
+   }
+  ]
+ },
+ "up7": {
+  "name": "Python Unit 3 review",
+  "title": "if: look first",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 7",
+   "Lesson 8",
+   "Lesson 9"
+  ],
+  "page": "/academy/python/review/lesson-7/quiz.html",
+  "questions": [
+   {
+    "q": "Why should the explorer look first with if hero.ahead() == ... instead of always doing the same move?",
+    "frame": "Looking first helps because ____. If the explorer always ____, then ____.",
+    "points": [
+     "Explains that hero.ahead() checks what is in front before moving",
+     "Explains that the if lets the explorer pick the right action for what it sees (jump a pit, climb a wall, fight a guard)",
+     "Says always doing the same move fails when the level changes or has different things in different places"
+    ],
+    "sample": "hero.ahead() tells the explorer what is in front of it. With an if, it only jumps when there is a pit, and does something else when there is not. If it always jumped, it would fail as soon as the level had a wall or a guard instead of a pit."
+   },
+   {
+    "q": "Explain what this code does and why: if hero.ahead() == 'pit': then hero.jump() pushed in under it.",
+    "frame": "This code checks ____. If the answer is yes, ____. If the answer is no, ____.",
+    "points": [
+     "Says it checks whether the thing ahead is a pit",
+     "Says the explorer jumps only when there is a pit ahead",
+     "Says when there is no pit, the jump line is skipped and the program goes on to the next line"
+    ],
+    "sample": "This code checks if there is a pit in front of the explorer. If there is a pit, the explorer jumps over it. If there is no pit, Python skips the jump line and goes on to the next line of the program."
+   }
+  ]
+ },
+ "up8": {
+  "name": "Python Unit 5 review: Until",
+  "title": "Until: while not",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 15"
+  ],
+  "page": "/academy/python/review/lesson-8/quiz.html",
+  "questions": [
+   {
+    "q": "Explain this loop: while hero.ahead() != 'door': with hero.run(1) pushed in. What does != mean?",
+    "frame": "!= means ____. This loop keeps ____ until ____.",
+    "points": [
+     "Explains that != means not equal (is not)",
+     "Explains that the explorer keeps running one step while the thing ahead is not the door",
+     "Says the loop stops when the door is ahead, so it means run until the door (while not = until)"
+    ],
+    "sample": "!= means not equal. The loop keeps running the explorer one step at a time as long as what is ahead is not the door. When the explorer finally sees the door, the condition is False and the loop stops."
+   },
+   {
+    "q": "Why is \"keep going until you reach something\" a useful way to think about while loops? Give an example from a level.",
+    "frame": "Until is useful because ____. For example, the explorer keeps ____ until ____.",
+    "points": [
+     "Explains that the explorer repeats an action until a goal is reached, without counting steps",
+     "Connects until to while not (while the goal is not reached)",
+     "Gives a level example, such as run until the door, or attack until the guard is gone"
+    ],
+    "sample": "With until, I do not have to count how many steps there are. I just say keep going until the goal, which in Python is while not reached, like while hero.ahead() != 'door'. For example, the explorer keeps running until it reaches the door, even if the hall is 3 or 12 steps long."
+   }
+  ]
+ },
+ "up9": {
+  "name": "Python Unit 6 review",
+  "title": "Variables: store and change",
+  "course": "Python Quest (typed Python that moves an explorer in a temple game)",
+  "lessons": [
+   "Lesson 16",
+   "Lesson 17",
+   "Lesson 18"
+  ],
+  "page": "/academy/python/review/lesson-9/quiz.html",
+  "questions": [
+   {
+    "q": "What is a variable? Explain this code: steps = 2 then hero.run(steps).",
+    "frame": "A variable is ____. steps = 2 ____. hero.run(steps) ____.",
+    "points": [
+     "Explains that a variable is a name that stores a value",
+     "Explains that steps = 2 stores the number 2 in steps",
+     "Explains that hero.run(steps) uses the stored value, so the explorer runs 2 steps"
+    ],
+    "sample": "A variable is a name that stores a value, like a labeled box. steps = 2 puts the number 2 in the box called steps. hero.run(steps) reads the box, so the explorer runs 2 steps."
+   },
+   {
+    "q": "A program starts with crystals = 0 and has crystals += 1 inside a loop. Explain what happens and why it is useful.",
+    "frame": "crystals = 0 ____. crystals += 1 ____. Inside a loop, ____. This is useful because ____.",
+    "points": [
+     "Explains that crystals = 0 starts the counter at zero",
+     "Explains that crystals += 1 adds 1 to the value stored in crystals each time it runs, so the number grows (1, 2, 3...)",
+     "Gives a use, such as counting how many crystals the explorer took and then using the number, like hero.unlock(crystals)"
+    ],
+    "sample": "crystals = 0 starts a counter at zero. Each time the loop runs, crystals += 1 adds 1 to the number in the box, so it becomes 1, then 2, then 3. At the end the variable holds how many crystals the explorer took, and I can use it, like hero.unlock(crystals)."
+   }
+  ]
+ }
+}

@@ -188,5 +188,13 @@ const REVIEW = {
      why: 'else runs when the check is not true.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "What is a <b>list</b> in Rover Coding? How does <b>for each item in list</b> use it?", "frame": "A list is ____. For each item in list ____.", "points": [ "Explains that a list holds several values (numbers) in order, added with add to list", "Explains that for each item in list runs its blocks once for every item in the list", "Says the blocks can use the item, for example repeat item times, so each pass uses the next number" ], "sample": "A list stores many numbers in order, like 2, 3, 1, using add to list. For each item in list runs the blocks inside one time for each number. Inside, repeat item times uses that number, so the first pass moves 2, the next moves 3, and the last moves 1." }, 
+ {"q": "Why might a programmer store distances in a list instead of writing a separate loop for each distance? Give an example.", "frame": "Using a list is better because ____. For example, ____.", "points": [ "Says one loop (for each) can handle all the distances, so the program is shorter", "Says changing the path only means changing the numbers in the list, not the blocks", "Gives an example list and what the rover does with it" ], "sample": "With a list, one for each loop handles every distance, so the program is shorter. If the path changes, I only change the numbers in the list. For example, with the list 3, 1, 2 the rover moves 3 steps and collects, then 1 step and collects, then 2 steps and collects." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

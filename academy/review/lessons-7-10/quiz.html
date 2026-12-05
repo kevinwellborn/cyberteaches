@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="../../resources/resources.css">
-<link rel="stylesheet" href="../review.css?v=9">
+<link rel="stylesheet" href="../review.css?v=12">
 <script async src="/analytics.js?v=1"></script>
 <!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=2"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"><script defer src="/assets/site-nav.js?v=2"></script><!--/ct-nav-head-->
 </head><body>
@@ -39,18 +39,22 @@
   </section>
 </div>
 <script src="../../firebase-config.js"></script>
-<script src="../../cloud.js?v=30"></script>
+<script src="../../cloud.js?v=31"></script>
 <script src="../../resources/resources.js"></script>
-<script src="data.js?v=1"></script>
-<script src="../review.js?v=8"></script>
+<script src="data.js?v=2"></script>
+<script src="/assets/ai/ai.js?v=1"></script>
+<script src="../review.js?v=9"></script>
 <script>
 const R = REVIEW, V = Review, $ = id => document.getElementById(id), P = R.quizPoints;
 // Three parts, like the study guide: vocabulary, sentences and program questions, 100 points in all.
 let vocabQs = R.quizVocab.map((v, i) => ({id: 'qv' + i, q: `Which word means <b>${v.m}</b>?`, opts: v.opts, a: v.a, pts: P.vocab, why: `<b>${v.opts[v.a]}</b> means ${v.m}.`}));
 let fillQs = R.quizFill.map((f, i) => ({id: 'qf' + i, kind: 'fill', a: f.a, pts: f.a.length * P.blank, s: f.s}));
 let progQs = R.quiz.map((q, i) => ({...q, id: 'qp' + i, pts: P.question}));
+// Part 4: written answers (not in the 100 points). The teacher grades them on the Teacher Dashboard, with the AI coach's help.
+const openQs = (window.CTAI && CTAI.on() ? R.quizOpen || [] : []).map((q, i) => ({...q, id: 'qo' + i, kind: 'open', pts: 0}));
 const ITEMS = [...vocabQs.map(q => ({id: q.id, kind: 'mc', a: q.a, pts: q.pts, why: q.why})), ...fillQs,
-  ...progQs.map(q => ({id: q.id, kind: q.kind === 'num' ? 'num' : 'mc', a: q.a, pts: q.pts, why: q.why}))];
+  ...progQs.map(q => ({id: q.id, kind: q.kind === 'num' ? 'num' : 'mc', a: q.a, pts: q.pts, why: q.why})),
+  ...openQs.map(q => ({id: q.id, kind: 'open', a: null, pts: 0}))];
 const TOTAL = ITEMS.reduce((t, it) => t + it.pts, 0), COUNT = ITEMS.length;
 const sum = qs => qs.reduce((t, q) => t + q.pts, 0);
 $('qcount').textContent = COUNT;
@@ -81,7 +85,9 @@ function showQuiz(){
     + `<h2 class="qsec">Part 2. Finish the sentence <span class="pts">${sum(fillQs)} points</span></h2><p class="sub">Pick a word from the word bank for each blank.</p>`
     + fillQs.map((q, i) => V.fillQuestion(q, i, q.id, R.fillBank, q.pts, false)).join('')
     + `<h2 class="qsec">Part 3. Programs <span class="pts">${sum(progQs)} points</span></h2><p class="sub">Pick one answer, or type a number.</p>`
-    + progQs.map((q, i) => V.question(q, i, 'quiz')).join('');
+    + progQs.map((q, i) => V.question(q, i, 'quiz')).join('')
+    + (openQs.length ? `<h2 class="qsec">Part 4. Explain your thinking <span class="pts">${openQs.reduce((t, q) => t + q.points.length, 0)} points</span></h2><p class="sub">Write your answer in full sentences. Use the sentence starter if it helps. Your teacher grades this part on its own (it is not in the 100 points).</p>`
+      + openQs.map((q, i) => V.openQuestion(q, i, q.id)).join('') : '');
   document.querySelectorAll('.bank, .submitbar').forEach(e => e.hidden = false);
   drawBoards();
   if (prior && prior.answers) { restore(); return }
@@ -117,12 +123,14 @@ function showWaiting(){
     published = isPublished(c); if (published) restore(); else $('recheck').textContent = 'Not yet. Check again later' }, () => { $('recheck').textContent = 'Could not check. Try again' }) };
 }
 function showResults(answers){
+  const wr = prior && prior.written;
+  ITEMS.forEach(it => { if (it.kind === 'open') { const k = +it.id.slice(2); it.graded = wr && wr.scores ? {score: wr.scores[k], max: wr.max[k], fb: (wr.fb || [])[k]} : null } });
   let earned = 0; ITEMS.forEach(it => { earned += V.reveal(el(it), it, answers[it.id]) });
   const pct = Math.round(100 * earned / TOTAL), name = $('name').value.trim(), klass = $('klass').value.trim();
   const msg = pct >= 90 ? 'Excellent work! 🌟' : pct >= 70 ? 'Good job! Read the ✗ questions and their answers.' : 'Keep going! Read the ✗ questions and their answers, and the study guide again.';
   $('score').classList.add('on');
   $('score').innerHTML = `<span class="label">Your score${name ? ' · ' + esc(name) : ''}${klass ? ' · ' + esc(klass) : ''}</span>
-    <div class="big">${earned} / ${TOTAL}</div><p><b>${pct}%</b> · ${msg}</p>${inClass ? '' : staff ? '<p>Teacher preview: this score was not saved.</p>' : '<p>You are not in a class, so this score was not sent to a teacher.</p>'}`;
+    <div class="big">${earned} / ${TOTAL}</div><p><b>${pct}%</b> · ${msg}</p>${openQs.length ? `<p>✍️ Part 4 (written): ${wr && wr.scores ? `<b>${wr.scores.reduce((a, b) => a + b, 0)} / ${wr.max.reduce((a, b) => a + b, 0)}</b>, graded by your teacher` : 'not graded yet'}</p>` : ''}${inClass ? '' : staff ? '<p>Teacher preview: this score was not saved.</p>' : '<p>You are not in a class, so this score was not sent to a teacher.</p>'}`;
 }
 $('check').onclick = async () => {
   const answers = {}; ITEMS.forEach(it => { answers[it.id] = V.read(el(it), it) });

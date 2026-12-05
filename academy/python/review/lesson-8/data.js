@@ -241,5 +241,13 @@ const REVIEW = {
      why: 'not flips the answer.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "Explain this loop: <code>while hero.ahead() != 'door':</code> with <code>hero.run(1)</code> pushed in. What does <b>!=</b> mean?", "frame": "!= means ____. This loop keeps ____ until ____.", "points": [ "Explains that != means not equal (is not)", "Explains that the explorer keeps running one step while the thing ahead is not the door", "Says the loop stops when the door is ahead, so it means run until the door (while not = until)" ], "sample": "!= means not equal. The loop keeps running the explorer one step at a time as long as what is ahead is not the door. When the explorer finally sees the door, the condition is False and the loop stops." }, 
+ {"q": "Why is \"keep going <b>until</b> you reach something\" a useful way to think about while loops? Give an example from a level.", "frame": "Until is useful because ____. For example, the explorer keeps ____ until ____.", "points": [ "Explains that the explorer repeats an action until a goal is reached, without counting steps", "Connects until to while not (while the goal is not reached)", "Gives a level example, such as run until the door, or attack until the guard is gone" ], "sample": "With until, I do not have to count how many steps there are. I just say keep going until the goal, which in Python is while not reached, like while hero.ahead() != 'door'. For example, the explorer keeps running until it reaches the door, even if the hall is 3 or 12 steps long." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

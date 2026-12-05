@@ -264,9 +264,11 @@
       at: firebase.firestore.FieldValue.serverTimestamp()};
     if(answers) entry.answers = answers;
     const base = who();
-    await db.collection('users').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
+    // A new turn-in clears the teacher's grade for the written answers (review.uN.written, saved by the learnHelp function).
+    const stored = answers ? {...entry, written: firebase.firestore.FieldValue.delete()} : entry;
+    await db.collection('users').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
-    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };

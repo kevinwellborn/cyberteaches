@@ -263,5 +263,13 @@ const REVIEW = {
      why: 'gap starts as b. If a is bigger, gap becomes a.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "What is a <b>variable</b>? Explain this code: <code>steps = 2</code> then <code>hero.run(steps)</code>.", "frame": "A variable is ____. steps = 2 ____. hero.run(steps) ____.", "points": [ "Explains that a variable is a name that stores a value", "Explains that steps = 2 stores the number 2 in steps", "Explains that hero.run(steps) uses the stored value, so the explorer runs 2 steps" ], "sample": "A variable is a name that stores a value, like a labeled box. steps = 2 puts the number 2 in the box called steps. hero.run(steps) reads the box, so the explorer runs 2 steps." }, 
+ {"q": "A program starts with <code>crystals = 0</code> and has <code>crystals += 1</code> inside a loop. Explain what happens and why it is useful.", "frame": "crystals = 0 ____. crystals += 1 ____. Inside a loop, ____. This is useful because ____.", "points": [ "Explains that crystals = 0 starts the counter at zero", "Explains that crystals += 1 adds 1 to the value stored in crystals each time it runs, so the number grows (1, 2, 3...)", "Gives a use, such as counting how many crystals the explorer took and then using the number, like hero.unlock(crystals)" ], "sample": "crystals = 0 starts a counter at zero. Each time the loop runs, crystals += 1 adds 1 to the number in the box, so it becomes 1, then 2, then 3. At the end the variable holds how many crystals the explorer took, and I can use it, like hero.unlock(crystals)." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

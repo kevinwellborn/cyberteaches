@@ -244,5 +244,13 @@ const REVIEW = {
      why: 'Functions let you reuse code and give it a clear name.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "What does <code>return</code> do in a function? How is it different from just doing actions in the function?", "frame": "return ____. It is different from actions because ____.", "points": [ "Explains that return sends a value (an answer) back to the place that called the function", "Explains that the value can be stored in a variable or used in the program", "Explains the difference: actions make the explorer do something, return gives back information (and return ends the function)" ], "sample": "return sends an answer back to the line that called the function. For example, n = count() stores the answer in n, and the program can use it later. Actions like hero.run() make the explorer move, but return gives back information, and the function stops when it returns." }, 
+ {"q": "Explain what happens in <code>hero.unlock(double(n))</code> when <code>double</code> is <code>def double(x):</code> with <code>return x * 2</code> pushed in, and n is 4.", "frame": "First Python calls ____. The function returns ____. Then hero.unlock gets ____.", "points": [ "Says Python first calls double with n, so x is 4", "Says the function returns 8 (4 * 2)", "Explains that Python puts the returned answer in place of the call, so hero.unlock(8) runs" ], "sample": "First Python calls double(n), so x is 4. The function multiplies 4 by 2 and returns 8. Python puts the answer 8 where the call was, so the line becomes hero.unlock(8) and the explorer unlocks with 8." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

@@ -246,5 +246,13 @@ const REVIEW = {
     ],
   },
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "Explain how <b>if / elif / else</b> helps the explorer choose what to do. Use a pit and a wall as your example.", "frame": "if checks ____. elif checks ____. else ____. For a pit, the explorer ____; for a wall, ____.", "points": [ "Explains that if checks the first condition and runs its lines when it is true", "Explains that elif checks another condition only when the first was false, and else runs when none were true", "Uses the example: pit ahead means jump, wall ahead means climb, otherwise run" ], "sample": "The if checks the first question, like if hero.ahead() == 'pit', and the explorer jumps. If that is false, elif checks the next question, like a wall, and the explorer climbs. If nothing matched, else runs, so the explorer just runs one step. Only one of the three choices runs each time." }, 
+ {"q": "Why do we use <b>==</b> (two equal signs) in <code>if hero.ahead() == 'pit':</code> and not one equal sign?", "frame": "Two equal signs mean ____. One equal sign means ____.", "points": [ "Explains that == compares two things (asks if they are the same)", "Explains that one = stores (sets) a value in a variable, which is different", "Says the comparison gives True or False, which the if uses to decide" ], "sample": "Two equal signs (==) ask a question: is what is ahead the same as 'pit'? The answer is True or False, and the if uses it to decide. One equal sign (=) does something else: it stores a value in a variable, so it cannot be used to compare." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

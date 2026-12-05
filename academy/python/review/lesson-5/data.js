@@ -249,5 +249,13 @@ const REVIEW = {
     ],
   },
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "How is a <b>while</b> loop different from a <b>for</b> loop? When would you choose while?", "frame": "A for loop ____. A while loop ____. I would choose while when ____.", "points": [ "Explains that a for loop repeats a set number of times (range)", "Explains that a while loop repeats as long as a condition is True and stops when it becomes False", "Says to choose while when you do not know how many times (for example walk until you reach the door)" ], "sample": "A for loop repeats a set number of times, like for i in range(5). A while loop keeps repeating as long as its condition is True, and it stops when the condition is False. I would choose while when I do not know how many steps it takes, like while the explorer has not reached the door." }, 
+ {"q": "What is an <b>infinite loop</b>? How can a while loop become one, and how do you avoid it?", "frame": "An infinite loop is ____. It can happen when ____. To avoid it, ____.", "points": [ "Explains that an infinite loop never stops", "Explains it happens when the condition never becomes False (for example nothing inside the loop moves the explorer)", "Says how to avoid it: make sure the lines inside the loop change something so the condition can become False" ], "sample": "An infinite loop is a loop that never stops. A while loop becomes one when its condition is always True, for example while hero.ahead() != 'door' with nothing inside that moves the explorer. To avoid it, the loop body must change something, like hero.run(1), so the explorer reaches the door and the condition becomes False." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();
