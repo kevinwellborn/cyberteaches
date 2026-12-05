@@ -792,7 +792,7 @@ function showHome(){
   // Tour video: open for visitors outside a class, folded away for class members.
   const inClass=!!(Cloud&&Cloud.user&&Cloud.profile&&Cloud.profile.classCode);
   const tour=h('details','tourvid'); if(!inClass) tour.open=true;
-  tour.innerHTML='<summary>Watch: Rover Academy in 4 minutes</summary><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/pVcsea1n22w" title="Rover Academy: free block coding game for students" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+  tour.innerHTML='<summary>Watch: Rover Academy in 4 minutes</summary><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/jE8uXYZIg4E" title="Rover Academy: free block coding game for students" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
   app.appendChild(tour);
   const preview=buildBoard(LEVELS[5]); $('.hero-art',hero).appendChild(preview.board);
   $('#go',hero).onclick=()=>{ location.hash='puzzle-'+(done===total?myLevels()[0].n:nextLevel()) };
