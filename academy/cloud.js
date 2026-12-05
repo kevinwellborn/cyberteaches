@@ -123,14 +123,23 @@
   Cloud.watchTeacherStatus = cb => db.collection('teachers').doc(Cloud.user.uid)
     .onSnapshot(s => cb(s.exists ? s.data() : null), e => { console.error(e); cb(null, e) });
   // notes = the optional "Anything else?" box (special requests, questions). Only sent when filled in.
-  Cloud.requestTeacher = (name, school, website, notes) => {
+  // role = 'teacher' or 'parent' (parent or homeschool family; website optional for them).
+  Cloud.requestTeacher = async (name, school, website, notes, role) => {
     const d = {
       name: String(name).trim().slice(0, 60), school: String(school).trim().slice(0, 80), website: String(website || '').trim().slice(0, 120),
       email: Cloud.user.email || '', status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     const n = String(notes || '').trim().slice(0, 1000);
     if (n) d.notes = n;
-    return db.collection('teachers').doc(Cloud.user.uid).set(d);
+    if (role === 'parent') d.role = 'parent';
+    const ref = db.collection('teachers').doc(Cloud.user.uid);
+    try { return await ref.set(d) }
+    catch (e) {
+      // Older Firestore rules don't know "role" yet: send the request anyway, with the role at the start of the note.
+      if (!d.role || e.code !== 'permission-denied') throw e;
+      delete d.role; d.notes = ('[Parent / homeschool] ' + (n || '')).trim().slice(0, 1000);
+      return ref.set(d);
+    }
   };
   // School website typed on the request form: adds https:// when missing. Returns '' when it isn't a web address.
   Cloud.normalizeSite = v => {

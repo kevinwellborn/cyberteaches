@@ -401,7 +401,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <script src="game.js?v=20"></script>
 <script src="sound.js?v=4"></script>
 <script src="../firebase-config.js"></script>
-<script src="../cloud.js?v=29"></script>
+<script src="../cloud.js?v=30"></script>
 <script src="pyduel.js?v=1"></script>
 <script>
 (function(){
@@ -743,6 +743,11 @@ function openLevel(id, lv){
     intro.hidden = false;
     intro.innerHTML = '<b>New to Python?</b> ' + esc(ls.intro) + ' Example: <code>hero.run(3)</code> makes the explorer run 3 squares. Type your code on the right and press <b>Run</b>.' + (PQ_LEARN[ls.n] ? ' <a href="#learn-' + ls.n + '">📖 Review the lesson</a>' : '');
   } else intro.hidden = true;
+  // Visitors on Lesson 1, Level 1: say what is free and how to open the rest.
+  if(cur.lesson === 1 && cur.k === 1 && !cur.duel && !cur.story && Cloud && !Cloud.user){
+    intro.hidden = false;
+    intro.insertAdjacentHTML('afterbegin', '<p class="guest-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #2E9363;background:rgba(46,147,99,.10)"><b>👋 Welcome! Unit 1 is free for everyone</b>, no account needed. To open Units 2 to 7, <a href="../?next=python">sign in</a> and join a class. Teachers and parents: get a free dashboard account to make a class (<a href="../teacher.html">teachers</a> · <a href="../../homeschool/#start">parents and homeschools</a>).</p>');
+  }
   ta.value = cur.duel ? '' : data.code[cur.id] != null ? data.code[cur.id] : cur.start;
   player.setLevel(cur); player.speed = speed; player.gear = wear(); player.points = myPoints(); player.gain = null;
   hideMsg(); $('#out').className = 'out'; $('#out').textContent = '';
@@ -1045,7 +1050,7 @@ let pyLocked = new Set(), pyUnlocked = new Set(), pyUnits = new Set(), staff = f
 let locksReady = !Cloud;
 // Units 2 to 7 open only when the class's teacher unlocks them (classes/{code}.pyUnits). Teachers and the admin see everything.
 const unitLocked = n => !staff && !PQ_UNIT_OPEN({pyUnits: [...pyUnits]}, n);
-const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: sign in and join your class.'
+const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 7 open for students in a class: sign in and join your class. Teachers and parents can get a free dashboard account to make a class.'
   : !inClass ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens the locked units for your class when you are ready. Ask your teacher!';
 const isLocked = n => pyLocked.has(n) || unitLocked(n);
@@ -1067,6 +1072,7 @@ function watchLocks(){
 
 let lastDuelKey = '';
 if(Cloud) Cloud.onChange(c => {
+  if(c.user){ const g = document.querySelector(".guest-note"); if(g) g.remove() }
   const u = c.user, who = $('#who');
   if(u && c.profile && lastUid !== u.uid){
     lastUid = u.uid;
