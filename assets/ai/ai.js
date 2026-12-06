@@ -3,7 +3,7 @@
 //   CTAI.on()        true when the AI helpers are switched on (ON below, or ?ai=1 to try them early)
 //   CTAI.ask(tool, fields, done)   calls the function; done(err, result)
 //   CTAI.frq(root, opts)           adds "Get AI feedback" to the free-response cards of a practice exam score report
-//   CTAI.hintBox(el, get)          adds "Ask the AI coach" to a puzzle; get() -> {course, level, program, result}
+//   CTAI.hintBox(el, get, note)    adds "Ask the AI coach" to a puzzle; get() -> {course, level, program, result}; note = optional line under the button
 //   CTAI.ellBox(el, get)           adds "Explain in my language" to a puzzle; get() -> {course, level}
 (function () {
   var ON = true; // learnHelp deployed 2026-12-06. Set false to hide every AI helper button (functions/README.md, "AI learning helpers")
@@ -77,10 +77,10 @@
   }
   // The AI hint coach on a Rover or Python puzzle. One hint at a time; the button rests 20 seconds after each hint,
   // so students try the hint before asking again.
-  function hintBox(el, get) {
+  function hintBox(el, get, note) {
     if (!on() || !el) return;
     el.innerHTML = '<div class="ctai-hint"><button type="button" class="btn ctai-ask"><span aria-hidden="true">🤖</span> Ask the AI coach</button>'
-      + '<span class="ctai-note">Stuck? The coach looks at your program and gives a hint, not the answer.</span><div class="ctai-hout" aria-live="polite"></div></div>';
+      + '<span class="ctai-note">' + esc(note || 'Stuck? The coach looks at your program and gives a hint, not the answer.') + '</span><div class="ctai-hout" aria-live="polite"></div></div>';
     var btn = el.querySelector('.ctai-ask'), out = el.querySelector('.ctai-hout'), label = btn.lastChild;
     btn.onclick = function () {
       var g = get() || {};

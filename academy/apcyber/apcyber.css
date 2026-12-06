@@ -119,6 +119,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .check{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
 .fb{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:17px;display:none}
 .fb.show{display:block}
+.aihelp:not(:empty){margin-top:12px}
 .fb.ok{background:var(--good-soft);border:2px solid #9BD4B5}
 .fb.no{background:var(--bad-soft);border:2px solid #EBB0A6}
 .fb .earn{font-family:var(--f-display);font-weight:800;font-size:22px;color:#B7791F;margin-right:8px}
