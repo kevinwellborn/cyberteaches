@@ -196,7 +196,7 @@ const hint = {
 // Codes the browser may send. dir 'rtl' for right-to-left scripts. The list in assets/ai/ai.js must match.
 const LANGS = {es: 'Spanish', zh: 'Chinese (Simplified)', vi: 'Vietnamese', ar: 'Arabic', tl: 'Tagalog', ko: 'Korean',
   ru: 'Russian', uk: 'Ukrainian', pt: 'Portuguese', fr: 'French', ht: 'Haitian Creole', hi: 'Hindi', pa: 'Punjabi',
-  ur: 'Urdu', fa: 'Farsi (Persian)', so: 'Somali', hmn: 'Hmong', ja: 'Japanese', am: 'Amharic', sw: 'Swahili'};
+  ur: 'Urdu', fa: 'Farsi (Persian)', so: 'Somali', hmn: 'Hmong', ja: 'Japanese', am: 'Amharic', sw: 'Swahili', tr: 'Turkish'};
 
 const ELL_RULES = `You help English learners on CyberTeaches, a coding site for students in grades 6 to 12. A student who is still learning English pressed "Explain in my language" on a coding puzzle. Explain the puzzle in their home language so they understand what to do.
 
