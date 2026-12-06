@@ -524,5 +524,179 @@
     "sample": "crystals = 0 starts a counter at zero. Each time the loop runs, crystals += 1 adds 1 to the number in the box, so it becomes 1, then 2, then 3. At the end the variable holds how many crystals the explorer took, and I can use it, like hero.unlock(crystals)."
    }
   ]
+ },
+ "ucy1": {
+  "name": "Unit 1 Review",
+  "title": "Introduction to Security",
+  "course": "AP Cybersecurity Classroom Edition (cybersecurity for high school students)",
+  "lessons": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.5"
+  ],
+  "page": "/academy/apcyber/#R1",
+  "questions": [
+   {
+    "q": "Maya gets a text that looks like it is from her school: \"Your student account will be closed in 1 hour. Log in now at schoo1-portal-login.com to keep it.\" Name two warning signs in this message. Then explain what Maya should do instead of tapping the link.",
+    "frame": "One warning sign is ____. Another warning sign is ____. Instead of tapping the link, Maya should ____ because ____.",
+    "points": [
+     "Names one real warning sign, such as the time pressure (closed in 1 hour), the urgent threat, or an unexpected request to log in",
+     "Names a second, different warning sign, such as the fake or misspelled domain (schoo1 with the number 1, not the real school site) or a link sent by text",
+     "Says Maya should not tap the link and should verify through a separate, trusted channel (type the real school address herself, use the school app, or ask the school or a teacher) and/or report the message"
+    ],
+    "sample": "One warning sign is the pressure: the account will be closed in 1 hour, so Maya is pushed to act fast. Another warning sign is the address schoo1-portal-login.com, which uses the number 1 instead of the letter l and is not the real school website. Instead of tapping the link, Maya should open the school portal by typing the real address herself or ask her teacher, and then report the text, because a trusted channel shows if the message is real."
+   },
+   {
+    "q": "A student's grandfather gets a phone call. The voice sounds exactly like his grandson and says, \"I am in trouble, please send money right now and don't tell Mom.\" Explain how AI could make this attack possible, and describe two steps the grandfather can take to check if the call is real.",
+    "frame": "AI can make this attack possible because ____. First, he can ____. Second, he can ____.",
+    "points": [
+     "Explains that AI can clone or copy a person's voice (deepfake audio) from short recordings, such as videos online, so a perfect voice is not proof",
+     "Describes one good check, such as hanging up and calling the grandson back on his known number, or calling another family member",
+     "Describes a second, different check or defense, such as asking a question only the real grandson knows, using a family code word, or not sending money and reporting the call"
+    ],
+    "sample": "AI can copy a person's voice from short videos or recordings, so attackers can make a fake call that sounds exactly like the grandson. First, the grandfather can hang up and call his grandson back on the number he already knows. Second, he can ask a question only the real grandson could answer, or use a family code word, and he should not send money until he is sure."
+   }
+  ]
+ },
+ "ucy2": {
+  "name": "Unit 2 Review",
+  "title": "Securing Spaces",
+  "course": "AP Cybersecurity Classroom Edition (cybersecurity for high school students)",
+  "lessons": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4"
+  ],
+  "page": "/academy/apcyber/#R2",
+  "questions": [
+   {
+    "q": "At a small office, an attacker follows an employee through a locked door without using a badge. Later, the attacker finds printed customer lists in the recycling bin. Name the two physical attacks in this story. Then describe one control that would prevent each one.",
+    "frame": "The first attack is ____. A control that prevents it is ____. The second attack is ____. A control that prevents it is ____.",
+    "points": [
+     "Names tailgating (or piggybacking) for following the employee through the locked door",
+     "Names dumpster diving for finding the customer lists in the recycling or trash",
+     "Gives a fitting prevention control for each attack, such as a mantrap or turnstile, a security guard, or training employees not to hold the door for tailgating, and shredding papers or locked shred bins for dumpster diving"
+    ],
+    "sample": "The first attack is tailgating, because the attacker walked in behind an employee without a badge. A control that prevents it is a mantrap or turnstile that lets only one badge in at a time, plus training so employees do not hold the door. The second attack is dumpster diving, because the attacker took papers from the recycling. A control that prevents it is shredding papers with private data or using locked shred bins."
+   },
+   {
+    "q": "A hospital's patient records system is attacked in three ways: someone reads patient files they should not see, someone changes a patient's allergy information, and a flood of traffic makes the system stop working. Match each event to confidentiality, integrity or availability, and explain which event you think is the most dangerous for patients and why.",
+    "frame": "Reading the files harms ____. Changing the allergy information harms ____. The flood of traffic harms ____. The most dangerous event is ____ because ____.",
+    "points": [
+     "Matches reading the files to confidentiality",
+     "Matches changing the allergy information to integrity and the flood of traffic to availability",
+     "Picks one event and gives a reasonable reason about harm to patients, such as a changed allergy could lead to the wrong medicine, or doctors cannot see records in an emergency"
+    ],
+    "sample": "Reading the files harms confidentiality, because private data is seen by someone who should not see it. Changing the allergy information harms integrity, because the data is no longer correct. The flood of traffic harms availability, because doctors cannot use the system. The most dangerous event is the changed allergy, because a doctor could trust the wrong information and give a patient a medicine that hurts them."
+   }
+  ]
+ },
+ "ucy3": {
+  "name": "Unit 3 Review",
+  "title": "Securing Networks",
+  "course": "AP Cybersecurity Classroom Edition (cybersecurity for high school students)",
+  "lessons": [
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "3.5"
+  ],
+  "page": "/academy/apcyber/#R3",
+  "questions": [
+   {
+    "q": "A school wants its guest Wi-Fi, student laptops and the server with grades on the same network. Explain why that is risky, and describe how network segmentation and a firewall could make it safer.",
+    "frame": "Putting everything on one network is risky because ____. Segmentation helps by ____. A firewall helps by ____.",
+    "points": [
+     "Explains the risk: if one device (for example a guest device or a hacked laptop) is attacked, the attacker can reach every other device, including the grades server",
+     "Describes segmentation: split the network into separate zones (VLANs or subnets), such as guest, students and servers, grouped by trust",
+     "Describes the firewall's job: rules control what traffic can move between zones, allowing only what is needed (for example guests can reach only the internet, not the grades server) and denying the rest"
+    ],
+    "sample": "Putting everything on one network is risky because one hacked laptop or guest phone could reach every device, including the server with grades. Segmentation helps by splitting the network into zones, like a guest VLAN, a student VLAN and a server VLAN, so devices are grouped by trust. A firewall helps by checking rules between the zones: it lets guests reach only the internet, lets teachers reach the grades server, and denies everything else."
+   },
+   {
+    "q": "A security analyst sees this in the logs at 2:14 AM: one outside address tries to connect to ports 21, 22, 23, 25, 80, 443 and 3389 on many school computers in under a minute. Then, the same address makes 300 failed sign-ins on one server. Explain what the attacker is doing in each step, and describe what an IDS or IPS would do.",
+    "frame": "In the first step, the attacker is ____ because ____. In the second step, the attacker is ____. An IDS would ____, and an IPS would ____.",
+    "points": [
+     "Identifies the first step as a port scan (scanning or reconnaissance) to find open ports or services, using evidence such as many ports and many computers in a short time",
+     "Identifies the second step as a brute-force (password-guessing) attack, using the 300 failed sign-ins as evidence",
+     "Explains that an IDS detects and alerts (reports) on this activity, while an IPS can also block it (for example block the address)"
+    ],
+    "sample": "In the first step, the attacker is doing a port scan, because one address checks many ports on many computers in under a minute to find open doors. In the second step, the attacker is guessing passwords in a brute-force attack, because there are 300 failed sign-ins on one server. An IDS would detect this and send an alert to the analyst, and an IPS would also block the address automatically."
+   }
+  ]
+ },
+ "ucy4": {
+  "name": "Unit 4 Review",
+  "title": "Securing Devices",
+  "course": "AP Cybersecurity Classroom Edition (cybersecurity for high school students)",
+  "lessons": [
+   "4.1",
+   "4.2",
+   "4.3",
+   "4.4"
+  ],
+  "page": "/academy/apcyber/#R4",
+  "questions": [
+   {
+    "q": "Jordan uses the password \"Soccer2024\" for school, email and gaming accounts. Explain two problems with this, and describe how a password manager and multi-factor authentication (MFA) would protect Jordan.",
+    "frame": "One problem is ____. Another problem is ____. A password manager helps by ____. MFA helps because ____.",
+    "points": [
+     "Explains a problem with the password itself: it is short and easy to guess (a common word plus a year), so it can be cracked or guessed",
+     "Explains the problem of reusing one password on many accounts: if one site is breached, attackers can sign in to the other accounts (credential stuffing)",
+     "Explains the protection: a password manager creates and stores long, unique passwords for each account, and MFA adds a second, different factor (something you have or are), so a stolen password alone is not enough"
+    ],
+    "sample": "One problem is that Soccer2024 is short and easy to guess, because it is a common word with a year. Another problem is that Jordan uses it on many accounts, so if one site is hacked, attackers can use it to sign in everywhere. A password manager helps by making a long, unique password for each account and remembering it. MFA helps because the attacker would also need Jordan's phone code, so the password alone is not enough."
+   },
+   {
+    "q": "A teacher's laptop suddenly shows a note that all files are locked and asks for payment. The antivirus has been turned off, and there is a new administrator account nobody made. Name the type of malware, give two indicators of compromise from the story, and explain what the teacher or IT team should do first.",
+    "frame": "This is ____ because ____. Two indicators of compromise are ____ and ____. The first thing to do is ____ because ____.",
+    "points": [
+     "Names ransomware, because the files are locked and payment is demanded",
+     "Gives two indicators of compromise from the story: antivirus or security tools turned off, and the new unknown administrator account (the locked files or ransom note can count as one)",
+     "Says the first step is to contain it: disconnect the laptop from the network (unplug or turn off Wi-Fi) so it cannot spread, then report to IT (not just pay the ransom)"
+    ],
+    "sample": "This is ransomware, because the files are locked and the note asks for payment. Two indicators of compromise are that the antivirus was turned off and that there is a new administrator account nobody made. The first thing to do is disconnect the laptop from the network, because that stops the malware from spreading to other computers. Then the teacher should report it to IT and restore files from a backup instead of paying."
+   }
+  ]
+ },
+ "ucy5": {
+  "name": "Unit 5 Review",
+  "title": "Securing Applications and Data",
+  "course": "AP Cybersecurity Classroom Edition (cybersecurity for high school students)",
+  "lessons": [
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5",
+   "5.6"
+  ],
+  "page": "/academy/apcyber/#R5",
+  "questions": [
+   {
+    "q": "A school website has a search box. When someone types ' OR 1=1 -- into it, the site shows every student's record. Name this attack, explain why it works, and describe two ways the developers can fix it.",
+    "frame": "This attack is ____. It works because ____. One fix is ____. Another fix is ____.",
+    "points": [
+     "Names SQL injection",
+     "Explains that the site puts untrusted user input directly into the database query, so the input changes the query itself (1=1 is always true, so every row matches)",
+     "Gives two good fixes, such as parameterized queries (prepared statements), input validation with an allow list, least privilege for the database account, or showing only the user's own records (access checks)"
+    ],
+    "sample": "This attack is SQL injection. It works because the website puts what the user typed straight into the database query, so the input changes the query; 1=1 is always true, so every record matches. One fix is to use parameterized queries, so input is treated only as data and never as code. Another fix is to validate the input with an allow list and give the website's database account only the access it needs."
+   },
+   {
+    "q": "Ana wants to send her teacher a private file and also prove the file really came from her. Using public and private keys, explain which key encrypts the file so only the teacher can read it, and which key Ana uses to sign it. Then explain why a certificate is important.",
+    "frame": "To keep the file private, Ana encrypts it with ____ and the teacher decrypts it with ____. To sign it, Ana uses ____, and the teacher checks it with ____. A certificate is important because ____.",
+    "points": [
+     "Says Ana encrypts with the teacher's public key and only the teacher's private key can decrypt it",
+     "Says Ana signs with her own private key and the teacher verifies the signature with Ana's public key",
+     "Explains that a certificate proves the public key really belongs to that person (it is issued or signed by a trusted certificate authority), so an attacker cannot swap in a fake key"
+    ],
+    "sample": "To keep the file private, Ana encrypts it with the teacher's public key, and only the teacher's private key can decrypt it. To sign it, Ana uses her own private key, and the teacher checks the signature with Ana's public key. A certificate is important because a trusted certificate authority signs it to prove that the public key really belongs to that person, so an attacker cannot trick Ana into using a fake key."
+   }
+  ]
  }
 }

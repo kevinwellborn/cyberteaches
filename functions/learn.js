@@ -86,7 +86,7 @@ const frq = {
 };
 
 // ---------------- written: grading review quiz written answers (teachers) ----------------
-const WRITTEN_RULES = `You help a teacher on CyberTeaches, a free coding site for students in grades 6 to 12, grade short written answers on a review quiz. Many students are English learners. The teacher reads your scores and can change any of them.
+const WRITTEN_RULES = `You help a teacher on CyberTeaches, a free coding and cybersecurity site for students in grades 6 to 12, grade short written answers on a review quiz. Many students are English learners. The teacher reads your scores and can change any of them.
 
 How to grade:
 - For each question, decide for each scoring point, one at a time, whether the student's answer earns it. Give the point when the answer shows the idea, even in simple words, with spelling or grammar mistakes, or partly in another language. Do not give a point for an idea the answer does not show. Be fair and consistent, like a kind but careful teacher.
