@@ -193,3 +193,22 @@ console.log('help chat checks passed');
   for (const code of Object.keys(learn.LANGS)) assert(js.includes("['" + code + "'"), 'ai.js language list is missing ' + code);
   console.log('ell checks passed');
 }
+
+// Teacher helper
+{
+  const learn = require('./learn'), t = learn.TOOLS.teacher;
+  const rover = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'rover.json'), 'utf8'));
+  const py = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'python.json'), 'utf8'));
+  assert(t.approvedTeacher && !t.teacherOnly);
+  assert(t.prepare({kind: 'x', lesson: 1}, rover).error && t.prepare({kind: 'practice', lesson: 'constructor'}, rover).error && t.prepare({kind: 'practice', lesson: 999}, rover).error);
+  assert.strictEqual(learn.lessonPuzzles('rover', rover, 1, 'easy').length, 10);
+  assert(learn.lessonPuzzles('rover', rover, 1, 'easy').every(([, v]) => v.level === 'easy' && v.lesson.startsWith('Lesson 1:')));
+  const r = t.prepare({kind: 'subplan', course: 'rover', lesson: 4, level: 'medium', note: '45 min class, call me at 555-123-4567'}, rover), u = r.messages[0].content;
+  assert(u.includes('Lesson 4: Repeat until') && u.includes('medium level') && u.includes('kind "subplan"') && !u.includes('555-123-4567') && r.kind === 'subplan');
+  const p = t.prepare({kind: 'practice', course: 'python', lesson: 2}, py);
+  assert(p.messages[0].content.includes('Loops: for i in range(n):') && p.messages[0].content.includes('Stone stairs') && p.messages[0].content.includes('(none)'));
+  const f = t.finish({title: 'Practice', sections: [{heading: 'Questions', items: ['1. What does repeat do?', '']}, {heading: '', items: ['x']}, {heading: 'Empty', items: []}]}, r);
+  assert.deepStrictEqual(f, {kind: 'subplan', lesson: 'Lesson 4: Repeat until', title: 'Practice', sections: [{heading: 'Questions', items: ['1. What does repeat do?']}]});
+  assert.strictEqual(t.finish({title: 'x', sections: []}, r), null); assert.strictEqual(t.finish(null, r), null);
+  console.log('teacher helper checks passed');
+}

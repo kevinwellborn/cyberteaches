@@ -182,7 +182,8 @@ exports.helpChat = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KEY
 
 // ---------------- AI learning helpers ----------------
 // learnHelp runs the tools in learn.js: frq (AP exam free-response feedback), hint (puzzle coach), ell (explain a
-// puzzle in the student's home language) for anyone, and written (grading review quiz written answers, the class's teacher only).
+// puzzle in the student's home language) for anyone; written (grading review quiz written answers, the class's teacher
+// only); teacher (practice questions and sub plans, approved teachers only).
 // The browser sends {tool, visitor, ...the tool's fields}. Each tool's question data is read from the live site
 // (assets/ai/<file>), so the browser never sends a question, rubric or prompt of its own. Same key, limits style,
 // shared monthly cap and privacy as the help chat: answers are never saved or logged.
@@ -224,6 +225,13 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
     if (!r || !r.answers) return res.status(404).json({error: 'This student has not turned in this quiz.'});
     row = {code, uid, rk, r};
     body.answers = r.answers;
+  }
+  // Approved-teacher tools: signed in, and Kevin approved the teacher (teachers/{uid}.status, same check as the rules).
+  if (tool.approvedTeacher) {
+    try { teacher = await getAuth().verifyIdToken(String(body.idToken || '')); }
+    catch (e) { return res.status(401).json({error: 'Please sign in again, then try once more.'}); }
+    const t = await getFirestore().doc(`teachers/${teacher.uid}`).get().catch(() => null);
+    if (teacher.email !== ADMIN_EMAIL && !(t && t.exists && t.data().status === 'approved')) return res.status(403).json({error: 'The teacher helper is for approved teachers.'});
   }
   const prep = tool.prepare(body, data);
   if (prep.error) return res.status(400).json({error: prep.error});
