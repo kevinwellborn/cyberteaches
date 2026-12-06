@@ -36,7 +36,7 @@
   }
   // "Ask CyberTeaches" help chat bubble (assets/help/). Not on live game screens, where it would cover controls.
   function helpChat() {
-    var ON = false; // turn on once the helpChat function is deployed (functions/README.md). Try it early with ?helpchat=1
+    var ON = true; // helpChat deployed 2026-12-05. Set false to hide the bubble everywhere
     if (!ON && !/[?&]helpchat=1/.test(location.search)) return;
     if (/^\/academy\/quiz\//.test(location.pathname) || document.getElementById('cth-btn')) return;
     var q = '?v=1'; // bump when assets/help/chat.js or chat.css change
