@@ -134,6 +134,7 @@ together stops at `monthlyDollars` in `help.js`.
 | Helper | Where | What the browser sends |
 | --- | --- | --- |
 | `frq`: feedback on free-response answers | Score report of AP Cybersecurity Exams 1 + 2, AP CSP exam, AP CSA Exams 1 + 2 ("Get AI feedback" under each part) | exam, part, the student's answer |
+| `hint`: one hint (never the answer) on a Rover or Python Quest puzzle | "🤖 Ask the AI coach" under the hint on every Rover puzzle (not duel, race or drive) and every Python Quest level (not duels or story stops). 20-second cooldown between hints. | course, puzzle number or level id, the student's program and what happened on the last run. Limits: 3 a minute, 40 a day per student, 6,000 a day for the site. |
 | `written`: grading the written answers (Part 4) of the Rover and Python review quizzes | Teacher Dashboard: the ✍️ button in each quiz score cell opens the grading panel (`academy/written-grading.js`) | the teacher's sign-in token, class code, student, quiz. Only that class's teacher (or Kevin) can use it. The function reads the student's answers itself and saves `review.uN.written = {scores, max, fb, why, by}` on the student's records. |
 
 | Part | File |
@@ -142,6 +143,7 @@ together stops at `monthlyDollars` in `help.js`.
 | Each helper's rules, limits and checks | `functions/learn.js` (`TOOLS`) |
 | Written questions | `REVIEW.quizOpen` in each review's `data.js` (question, sentence starter, scoring points, sample). Build `assets/ai/reviews.json` with `node tools/ai/build-reviews.js` after a change (`--check` tells you if it is out of date). Students see Part 4 only while the AI helpers are on. |
 | Question data the function reads | `assets/ai/frq.json`, built by `node tools/ai/build-frq.js` from the exam data files. Run it again after changing a free-response question, scoring point or sample (`--check` tells you if it is out of date). The function reads the live copy from cyberteaches.com (10-minute cache), so no redeploy is needed. |
+| Puzzle data for hints | `assets/ai/rover.json` + `assets/ai/python.json`, built by `node tools/ai/build-puzzles.js` from `academy/course.js` and the Python Quest levels. Run it again after changing a puzzle (`--check` tells you if it is out of date). |
 
 ## Protections
 

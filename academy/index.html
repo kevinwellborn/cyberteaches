@@ -396,6 +396,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 <script src="duel.js?v=4"></script>
 <script src="race.js?v=3"></script>
 <script src="tourney.js?v=1"></script>
+<script src="/assets/ai/ai.js?v=2"></script>
 <script>
 let demoQuiet=false;   // lesson intro demos play without sound
 const sfx=n=>{ if(window.Sfx && !demoQuiet) Sfx.play(n) };
@@ -891,6 +892,8 @@ function showPuzzle(n, t){
   bp.appendChild(ctr);
   const fb=h('div','feedback info', L.drive?'Drive with the arrow keys or the buttons. Space fires.':'Build a program, then press Run.'); fb.id='fb'; bp.appendChild(fb);
   const hint=h('details','hint',`<summary>Need a hint?</summary><p>${L.hint}</p>`); if(t) hint.hidden=true; bp.appendChild(hint);   // tournament: the hint opens in overtime
+  // The AI coach (assets/ai/ai.js): a hint about this student's own program. Not in duels, races or tournaments.
+  lastFail=''; if(!t && !L.duel && !L.race && !L.drive && window.CTAI){ const ai=h('div'); bp.appendChild(ai); CTAI.hintBox(ai, ()=>({course:'rover', level:L.n, program:blocksText(), result:lastFail})) }
   bench.appendChild(bp);
 
   // shelf (drive mode puts a control pad here instead)
@@ -1026,7 +1029,24 @@ document.addEventListener('keydown',e=>{
   e.preventDefault(); driveAct(t);
 });
 
-function setFb(kind,msg){ const f=$('#fb'); if(!f) return; f.className='feedback '+kind; f.textContent=msg }
+function setFb(kind,msg){ const f=$('#fb'); if(!f) return; f.className='feedback '+kind; f.textContent=msg; if(kind==='bad') lastFail=msg }
+let lastFail='';   // the last thing that went wrong, for the AI coach
+// The program as indented block names, the way the student sees it (sent to the AI coach).
+function blocksText(list=program, ind=0){
+  const c=x=>x&&x[0]==='!'?'no '+COND_LABEL[x.slice(1)]:COND_LABEL[x];
+  return list.map(n=>{ const p='  '.repeat(ind), b=k=>blocksText(k||[],ind+1)||p+'  (empty)';
+    switch(n.type){
+      case 'repeat': return p+`repeat ${n.n} times:\n`+b(n.body);
+      case 'ifelse': return p+`if ${c(n.cond)}:\n`+b(n.body)+`\n${p}else:\n`+b(n.elseBody);
+      case 'iflogic': return p+`if ${c(n.cond)} ${n.op||'and'} ${c(n.cond2)}:\n`+b(n.body)+`\n${p}else:\n`+b(n.elseBody);
+      case 'while': return p+`repeat while ${c(n.cond)}:\n`+b(n.body);
+      case 'set': return p+`set steps to ${n.n}`;
+      case 'change': return p+`change steps by ${n.d>0?'+':''}${n.d}`;
+      case 'calln': return p+`call my function with ${n.n}`;
+      case 'listadd': return p+`add ${n.n} to list`;
+      default: { const B=BLOCKS[n.type]||{label:n.type}; return p+B.label+(B.container?':\n'+b(n.body):'') }
+    } }).join('\n');
+}
 
 // ---------- program tree helpers ----------
 function findNode(id, list=program){ for(const n of list){ if(n.id===id) return n; for(const k of ['body','elseBody']) if(n[k]){ const r=findNode(id,n[k]); if(r) return r } } return null }
