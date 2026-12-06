@@ -24,6 +24,19 @@ function build() {
         questions: R.quizOpen.map(q => ({q: text(q.q), frame: q.frame || '', points: q.points, sample: q.sample}))};
     }
   }
+  // AP Cybersecurity Classroom Edition unit reviews (#R1-#R5): written questions in academy/apcyber/written.js, saved as review.ucyN.
+  {
+    const vm = require('vm'), ctx = {window: {}};
+    vm.createContext(ctx);
+    for (const f of ['academy/apcyber/units.js', 'academy/apcyber/written.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
+    const CY = ctx.window.CY;
+    for (const [u, qs] of Object.entries(CY.WRITTEN)) {
+      const unit = CY.UNITS.find(x => x.u === +u);
+      out['ucy' + u] = {name: `Unit ${u} Review`, title: unit.title, course: 'AP Cybersecurity Classroom Edition (cybersecurity for high school students)',
+        lessons: CY.OUTLINE.filter(o => o.unit === +u).map(o => o.id), page: `/academy/apcyber/#R${u}`,
+        questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 const json = build();

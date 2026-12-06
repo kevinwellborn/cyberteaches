@@ -1,4 +1,4 @@
-// Teacher Dashboard: grading the written answers (Part 4) of the Rover and Python review quizzes, with the AI coach.
+// Teacher Dashboard: grading the written answers of the Rover, Python and AP Cybersecurity Classroom review quizzes, with the AI coach.
 // teacher.html calls WR.chip(student, 'u1', entry) in each quiz score cell. Clicking the chip opens this panel:
 // the questions, the student's answers, a score menu for each answer, the AI coach's reasons and feedback.
 // "Grade with AI" and "Save my scores" go through the learnHelp Cloud Function (tool "written", functions/learn.js), which
@@ -8,15 +8,15 @@
 (function(){
   let qdata = null, loading = null;
   const on = () => !!(window.CTAI && CTAI.on());
-  const data = () => qdata ? Promise.resolve(qdata) : (loading = loading || fetch('/assets/ai/reviews.json?v=1').then(r => r.json()).then(d => (qdata = d)));
+  const data = () => qdata ? Promise.resolve(qdata) : (loading = loading || fetch('/assets/ai/reviews.json?v=2').then(r => r.json()).then(d => (qdata = d)));
   const hasWritten = r => !!(r && r.answers && Object.keys(r.answers).some(k => /^qo\d+$/.test(k)));
   const total = a => (a || []).reduce((x, y) => x + y, 0);
   function chip(s, rk, r){
     if (!on() || !hasWritten(r)) return '';
     const w = r.written;
     return w && w.scores
-      ? `<button type="button" class="wrbtn done" data-wuid="${esc(s.uid)}" data-wrk="${esc(rk)}" title="Written answers (Part 4)${w.by === 'teacher' ? ', scores set by you' : ', scored by the AI coach. Check them'}. Click to see or change.">✍️ ${total(w.scores)}/${total(w.max)}${w.by === 'teacher' ? '' : ' AI'}</button>`
-      : `<button type="button" class="wrbtn" data-wuid="${esc(s.uid)}" data-wrk="${esc(rk)}" title="This student wrote answers in Part 4. Click to grade them, with the AI coach if you like.">✍️ Grade</button>`;
+      ? `<button type="button" class="wrbtn done" data-wuid="${esc(s.uid)}" data-wrk="${esc(rk)}" title="Written answers${w.by === 'teacher' ? ', scores set by you' : ', scored by the AI coach. Check them'}. Click to see or change.">✍️ ${total(w.scores)}/${total(w.max)}${w.by === 'teacher' ? '' : ' AI'}</button>`
+      : `<button type="button" class="wrbtn" data-wuid="${esc(s.uid)}" data-wrk="${esc(rk)}" title="This student wrote written answers. Click to grade them, with the AI coach if you like.">✍️ Grade</button>`;
   }
   const rowOf = uid => (typeof roster !== 'undefined' ? roster : []).find(x => x.uid === uid);
   const entry = (s, rk) => ((s && s.review) || {})[rk];
@@ -34,7 +34,7 @@
     const {uid, rk} = cur, s = rowOf(uid), r = entry(s, rk), rev = qdata[rk];
     if (!s || !rev) { box.querySelector('.wr-body').innerHTML = '<p class="err">Could not find this quiz.</p>'; return }
     const w = (cur.result || (r && r.written)) || {}, left = ungraded(rk).filter(x => x.uid !== uid).length;
-    box.querySelector('.wr-head').innerHTML = `<div><span class="label">${esc(rev.name)} · Part 4 written answers</span><h2>${esc(s.name || s.username || 'Student')}</h2></div>
+    box.querySelector('.wr-head').innerHTML = `<div><span class="label">${esc(rev.name)} · written answers</span><h2>${esc(s.name || s.username || 'Student')}</h2></div>
       <button type="button" class="btn sm wr-x" aria-label="Close">✕</button>`;
     box.querySelector('.wr-body').innerHTML = rev.questions.map((q, i) => {
       const a = (r.answers || {})['qo' + i], max = q.points.length, sc = w.scores ? w.scores[i] : null;

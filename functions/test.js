@@ -131,6 +131,13 @@ console.log('help chat checks passed');
   assert.strictEqual(learn.parseOutput(resp('not json')), null);
   assert.strictEqual(learn.parseOutput({stop_reason: 'refusal', content: []}), null);
   assert.strictEqual(frq.finish(null, {count: 2}), null);
+  {
+    // AP Cybersecurity Classroom Edition unit review written questions (academy/apcyber/written.js)
+    const f = learn.TOOLS.frq, fj = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'frq.json'), 'utf8'));
+    for (let u = 1; u <= 5; u++) assert(fj['cyclass-' + u] && Object.keys(fj['cyclass-' + u].parts).length === 2 && fj['cyclass-' + u].parts[0].points.length === 3, 'cyclass-' + u);
+    const p = f.prepare({exam: 'cyclass-4', part: 1, answer: 'It is ransomware because the files are locked.'}, fj);
+    assert(p.count === 3 && p.messages[0].content.includes('Unit 4 Review') && p.messages[0].content.includes('new administrator account'));
+  }
   console.log('AI helper checks passed');
 }
 
@@ -139,7 +146,7 @@ console.log('help chat checks passed');
   const learn = require('./learn');
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'reviews.json'), 'utf8'));
   const w = learn.TOOLS.written;
-  assert(w.teacherOnly && data.u1 && data.up10 && Object.keys(data).length === 16);
+  assert(w.teacherOnly && data.u1 && data.up10 && data.ucy1 && data.ucy5 && Object.keys(data).length === 21);
   assert(w.prepare({review: 'u99', answers: {}}, data).error);
   const none = w.prepare({review: 'u1', answers: {qo0: ' ', qv0: 1}}, data);
   assert(none.nothing);

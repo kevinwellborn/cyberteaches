@@ -220,3 +220,7 @@ details.guide p{margin:8px 0}
   .lhead .btn,#quiz,header,footer,nav{display:none!important}
   details.guide{break-inside:avoid}
 }
+/* Unit review Part 2: written answers (AI feedback + teacher grading) */
+.wq-h{margin:22px 0 4px}
+.wq textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:inherit;resize:vertical}
+.wq-grade{margin:8px 0 12px;border-left:6px solid #2E9363}

@@ -61,7 +61,7 @@
           h += '</ol>' + (r.strength ? '<p><b>What you did well:</b> ' + esc(r.strength) + '</p>' : '')
             + (r.nextStep ? '<p><b>Next step:</b> ' + esc(r.nextStep) + '</p>' : '')
             + (opts.check ? '<button type="button" class="btn small ctai-use">Check the boxes the AI gave points for</button>' : '')
-            + '<p class="ctai-note">Points are numbered in the same order as the scoring guidelines above. You decide your final score.</p></div>';
+            + '<p class="ctai-note">' + esc(opts.note || 'Points are numbered in the same order as the scoring guidelines above. You decide your final score.') + '</p></div>';
           out.innerHTML = h;
           var use = out.querySelector('.ctai-use');
           if (use) use.onclick = function () {

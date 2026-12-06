@@ -113,6 +113,12 @@ function renderReview(u){
   const unit = CY.unitOf(u), ls = CY.LESSONS.filter(L => L.unit === u), qs = reviewQs(u), r = data.reviews['u' + u];
   document.title = `Unit ${u} Review: ${unit.title} | AP Cybersecurity Classroom Edition`;
   const order = q => shuffle(q.a.map((_, i) => i), hash(q.id + ((r && r.tries) || 0)));
+  // Part 2, written answers (academy/apcyber/written.js), only while the AI helpers are on. Drafts stay in this browser;
+  // "Check my answers" also sends them to the teacher as review.ucyN.answers (graded on the Teacher Dashboard).
+  const wqs = (window.CTAI && CTAI.on() && CY.WRITTEN && CY.WRITTEN[u]) || [], wkey = 'ct-cyw-' + u;
+  const wsaved = ((Cloud && Cloud.profile && Cloud.profile.review) || {})['ucy' + u] || {};
+  let wdraft = {}; try { wdraft = JSON.parse(localStorage.getItem(wkey) || 'null') || wsaved.answers || {} } catch(e){}
+  const wprev = wsaved.written && wsaved.written.scores ? wsaved.written : null;
   app.innerHTML = `<div style="${uStyle(u)}">
     <div class="lhead"><div><span class="kick">UNIT ${u} REVIEW</span><h1>${esc(unit.title)}</h1></div><span class="spacer"></span><button class="btn small" id="printBtn" type="button">🖨️ Print study guide</button><a class="btn small" href="#home">All lessons</a></div>
     <section class="card"><h2>📘 Study guide</h2><p class="muted" style="margin-top:0">Read the big idea and the words for each lesson, then take the unit quiz below. ${r ? `Your best score so far: <b>${r.best}</b> out of 100 (${plural(r.tries, 'try')}).` : ''}</p>
@@ -123,11 +129,18 @@ function renderReview(u){
     <section class="card" id="quiz"><h2>📝 Unit ${u} quiz</h2><p class="muted" style="margin-top:0">${qs.length} questions. Choose one answer for each, then check your score. You can try again; your best score is kept.</p>
       <ol class="rq">${qs.map((q, k) => `<li data-k="${k}"><p class="q">${esc(q.q)} <small class="muted">(Lesson ${q.lesson})</small></p>
         <div class="ropts">${order(q).map(i => `<label><input type="radio" name="q${k}" value="${i}"> <span>${esc(q.a[i])}</span></label>`).join('')}</div><p class="rfb"></p></li>`).join('')}</ol>
+      ${wqs.length ? `<h3 class="wq-h">✍️ Part 2: Written answers</h3><p class="muted" style="margin-top:0">Answer in your own words, in 2 to 4 sentences. Use the sentence starter if it helps. ${Cloud && Cloud.user ? 'Your answers are sent to your teacher when you check your answers, and your teacher grades them (with help from the AI coach).' : 'Sign in to send your answers to your teacher.'} Press <b>Get AI feedback</b> to see which ideas you have so far.</p>
+      ${wprev ? `<div class="wq-grade card"><b>Your written answers were graded: ${wprev.scores.reduce((a, b) => a + b, 0)} / ${wprev.max.reduce((a, b) => a + b, 0)} points</b> <small class="muted">(${wprev.by === 'teacher' ? 'by your teacher' : 'by the AI coach, your teacher can change it'})</small>${wprev.fb.map((f, i) => f ? `<p style="margin:6px 0 0"><b>Question ${i + 1}:</b> ${esc(f)}</p>` : '').join('')}</div>` : ''}
+      <ol class="rq wq">${wqs.map((q, i) => `<li><p class="q">${esc(q.q)}</p><p class="muted" style="margin:4px 0"><b>Sentence starter:</b> ${esc(q.frame)}</p>
+        <textarea id="wq${i}" rows="5" maxlength="1500" aria-label="Written answer ${i + 1}">${esc(wdraft['qo' + i] || '')}</textarea><div class="ctai-frq" data-part="${i}"></div></li>`).join('')}</ol>` : ''}
       <div class="check"><button class="btn primary" id="rqCheck" type="button">Check my answers</button><span class="muted" id="rqLeft"></span></div>
       <div id="rqResult"></div></section></div>`;
   $('#printBtn').onclick = () => { app.querySelectorAll('details.guide').forEach(d => d.open = true); print() };
   const left = () => { const n = qs.filter((q, k) => !app.querySelector(`input[name="q${k}"]:checked`)).length; $('#rqLeft').textContent = n ? plural(n, 'question') + ' left' : 'All answered'; return n };
   app.querySelector('.rq').onchange = left; left();
+  const wans = () => { const a = {}; wqs.forEach((q, i) => { const v = $('#wq' + i).value.trim(); if(v) a['qo' + i] = v.slice(0, 1500) }); return a };
+  wqs.forEach((q, i) => { $('#wq' + i).oninput = () => { try { localStorage.setItem(wkey, JSON.stringify(wans())) } catch(e){} } });
+  if(wqs.length) CTAI.frq(app.querySelector('.wq'), {exam: 'cyclass-' + u, answer: p => $('#wq' + p).value, note: 'The AI coach can make mistakes. Your teacher gives the final grade.'});
   $('#rqCheck').onclick = () => {
     if(left() && !confirm('Some questions have no answer. Check anyway?')) return;
     let right = 0;
@@ -137,10 +150,12 @@ function renderReview(u){
     const score = Math.round(right / qs.length * 100), prev = data.reviews['u' + u] || {best: 0, tries: 0};
     data.reviews['u' + u] = {best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1, at: Date.now()};
     saveLocal(); saveCloud(true);
+    const wa = wans(), sent = Object.keys(wa).length && Cloud && Cloud.user && Cloud.saveReview;
+    if(sent) Cloud.saveReview('cy' + u, {score, total: 100, missed: [], answers: wa}).catch(e => { console.error('Could not send the written answers', e); const w = $('#wqSent'); if(w) w.textContent = 'Your written answers could not be sent. Check your internet and press Check again.' });
     $('#rqResult').innerHTML = `<div class="card donebox" style="margin-top:14px"><h2>${score >= 90 ? '🏆' : score >= 70 ? '👍' : '📘'} ${right} of ${qs.length} right: ${score} / 100</h2>
-      <p>${score >= 90 ? 'Excellent! You are ready for the unit test.' : score >= 70 ? 'Good work. Review the questions you missed in the study guide.' : 'Read the study guide again, then try the quiz once more.'} Best score: <b>${data.reviews['u' + u].best}</b>.</p>
+      <p>${score >= 90 ? 'Excellent! You are ready for the unit test.' : score >= 70 ? 'Good work. Review the questions you missed in the study guide.' : 'Read the study guide again, then try the quiz once more.'} Best score: <b>${data.reviews['u' + u].best}</b>.</p>${sent ? '<p id="wqSent">✍️ Your written answers were sent to your teacher.</p>' : ''}
       <div class="acts"><button class="btn" id="rqAgain" type="button">Try again (new order)</button><a class="btn primary" href="#home">All lessons</a></div></div>`;
-    $('#rqCheck').disabled = true; app.querySelectorAll('.rq input').forEach(i => i.disabled = true);
+    $('#rqCheck').disabled = true; app.querySelectorAll('.rq input, .wq textarea').forEach(i => i.disabled = true);
     $('#rqAgain').onclick = () => renderReview(u);
     $('#rqResult').scrollIntoView({behavior: 'smooth', block: 'center'});
   };
