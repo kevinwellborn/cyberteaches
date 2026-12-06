@@ -97,7 +97,7 @@
   var LANGS = [['es', 'Español (Spanish)'], ['zh', '中文 (Chinese)'], ['vi', 'Tiếng Việt (Vietnamese)'], ['ar', 'العربية (Arabic)', 1],
     ['tl', 'Tagalog'], ['ko', '한국어 (Korean)'], ['ru', 'Русский (Russian)'], ['uk', 'Українська (Ukrainian)'], ['pt', 'Português (Portuguese)'],
     ['fr', 'Français (French)'], ['ht', 'Kreyòl ayisyen (Haitian Creole)'], ['hi', 'हिन्दी (Hindi)'], ['pa', 'ਪੰਜਾਬੀ (Punjabi)'], ['ur', 'اردو (Urdu)', 1],
-    ['fa', 'فارسی (Farsi)', 1], ['so', 'Soomaali (Somali)'], ['hmn', 'Hmoob (Hmong)'], ['ja', '日本語 (Japanese)'], ['am', 'አማርኛ (Amharic)'], ['sw', 'Kiswahili (Swahili)']];
+    ['fa', 'فارسی (Farsi)', 1], ['so', 'Soomaali (Somali)'], ['hmn', 'Hmoob (Hmong)'], ['ja', '日本語 (Japanese)'], ['am', 'አማርኛ (Amharic)'], ['sw', 'Kiswahili (Swahili)'], ['tr', 'Türkçe (Turkish)']];
   function ellBox(el, get) {
     if (!on() || !el) return;
     var saved = ''; try { saved = localStorage.getItem('cyberteaches:ellLang') || ''; } catch (e) {}
