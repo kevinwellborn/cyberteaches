@@ -14,6 +14,10 @@
 //   hint  "Ask the AI coach" on a Rover Coding puzzle or a Python Quest level: one short hint about the student's own
 //        program, never the answer. The browser sends {course, level, program, result}; the puzzle comes from
 //        assets/ai/rover.json or python.json (built by tools/ai/build-puzzles.js).
+//   ell  "Explain in my language" on a Rover puzzle or Python Quest level, for English learners: the goal and the
+//        words of the puzzle explained in the student's home language, never the solution. The browser sends only
+//        {course, level, lang}; the answer depends only on public puzzle data, so index.js keeps it in learnCache and
+//        the next student who asks gets it free.
 const {MODEL, redact} = require('./help');
 
 const clean = s => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').replace(/\r\n?/g, '\n');
@@ -184,7 +188,53 @@ const hint = {
   },
 };
 
-const TOOLS = {frq, written, hint};
+// ---------------- ell: explain a puzzle in the student's home language ----------------
+// Codes the browser may send. dir 'rtl' for right-to-left scripts. The list in assets/ai/ai.js must match.
+const LANGS = {es: 'Spanish', zh: 'Chinese (Simplified)', vi: 'Vietnamese', ar: 'Arabic', tl: 'Tagalog', ko: 'Korean',
+  ru: 'Russian', uk: 'Ukrainian', pt: 'Portuguese', fr: 'French', ht: 'Haitian Creole', hi: 'Hindi', pa: 'Punjabi',
+  ur: 'Urdu', fa: 'Farsi (Persian)', so: 'Somali', hmn: 'Hmong', ja: 'Japanese', am: 'Amharic', sw: 'Swahili'};
+
+const ELL_RULES = `You help English learners on CyberTeaches, a coding site for students in grades 6 to 12. A student who is still learning English pressed "Explain in my language" on a coding puzzle. Explain the puzzle in their home language so they understand what to do.
+
+Rules:
+- Write in the language you are asked for, with simple words a young student knows. Short sentences.
+- explain: 3 to 5 short sentences. Say what the goal means and what the map shows, and what the puzzle's blocks or commands do. Do NOT tell the student the solution: never give the program, the order of blocks, or the numbers to use. They must still solve it.
+- words: 4 to 8 key English words or code words from this puzzle that the student will see on the screen (for example "repeat", "move forward", "crystal", hero.jump()). Give each one with its meaning in the home language. Keep code words exactly as written in English.
+- Keep block names and code (like move forward, repeat, hero.run(1)) in English inside your sentences, because that is what the student sees on the screen. You may add the meaning in the home language in parentheses.
+- No markdown, no personal information.`;
+
+const ell = {
+  data: c => (c === 'python' ? 'python.json' : 'rover.json'),
+  limits: {perMinute: 4, perDay: 40, sitePerDay: 3000},
+  maxTokens: 2000,
+  effort: 'low',
+  langs: LANGS,
+  prepare(body, data) {
+    const id = String(body.level || ''), lang = String(body.lang || '');
+    const lv = data && Object.prototype.hasOwnProperty.call(data, id) ? data[id] : null;
+    if (!lv) return {error: 'This puzzle can not be explained yet.'};
+    if (!Object.prototype.hasOwnProperty.call(LANGS, lang)) return {error: 'Please pick a language from the list.'};
+    const python = body.course === 'python';
+    const puzzle = python
+      ? `Python Quest level "${lv.name}" (${lv.lesson})\nLesson idea: ${lv.intro}\nGoal: ${lv.goal}\n${PY_LEGEND}\nMap:\n${(lv.map || []).join('\n')}\nStarting code: ${lv.start || '(none)'}`
+      : `Rover Coding puzzle "${lv.title}" (${lv.lesson})\nGoal: ${lv.goal}\n${ROVER_LEGEND}\nThe rover starts facing ${lv.dir}.\nMap:\n${lv.map.join('\n')}\nBlocks the student can use: ${lv.blocks.join(', ')}.`;
+    return {system: ELL_RULES, lang, cacheKey: (python ? 'py' : 'rv') + ':' + id + ':' + lang + ':' + JSON.stringify(lv),
+      messages: [{role: 'user', content: `<puzzle>\n${puzzle}\n</puzzle>\n\nExplain this puzzle in ${LANGS[lang]}.`}],
+      schema: {type: 'object', properties: {
+        explain: {type: 'string'},
+        words: {type: 'array', items: {type: 'object', properties: {en: {type: 'string'}, home: {type: 'string'}}, required: ['en', 'home'], additionalProperties: false}},
+      }, required: ['explain', 'words'], additionalProperties: false}};
+  },
+  finish(out, prep) {
+    const explain = out && clean(out.explain).trim().slice(0, 1500);
+    if (!explain) return null;
+    const words = (Array.isArray(out.words) ? out.words : []).slice(0, 8)
+      .map(w => ({en: oneLine(w && w.en, 60), home: oneLine(w && w.home, 120)})).filter(w => w.en && w.home);
+    return {lang: prep.lang, explain, words};
+  },
+};
+
+const TOOLS = {frq, written, hint, ell};
 
 // One API request for a tool: the body for client.messages.create.
 function request(tool, prep) {
@@ -211,4 +261,4 @@ const MSG = {
   error: 'Sorry, AI feedback is not working right now. Please try again in a moment.',
 };
 
-module.exports = {TOOLS, FRQ_RULES, WRITTEN_RULES, HINT_RULES, teacherScores, request, parseOutput, MSG};
+module.exports = {TOOLS, FRQ_RULES, WRITTEN_RULES, HINT_RULES, ELL_RULES, LANGS, teacherScores, request, parseOutput, MSG};

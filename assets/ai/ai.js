@@ -4,12 +4,13 @@
 //   CTAI.ask(tool, fields, done)   calls the function; done(err, result)
 //   CTAI.frq(root, opts)           adds "Get AI feedback" to the free-response cards of a practice exam score report
 //   CTAI.hintBox(el, get)          adds "Ask the AI coach" to a puzzle; get() -> {course, level, program, result}
+//   CTAI.ellBox(el, get)           adds "Explain in my language" to a puzzle; get() -> {course, level}
 (function () {
   var ON = true; // learnHelp deployed 2026-12-06. Set false to hide every AI helper button (functions/README.md, "AI learning helpers")
   var ENDPOINT = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/learnHelp';
   try { var dev = localStorage.getItem('cyberteaches:aiEndpoint'); if (dev && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(dev)) ENDPOINT = dev; } catch (e) {}
   if (!document.getElementById('ctai-css')) {
-    var l = document.createElement('link'); l.id = 'ctai-css'; l.rel = 'stylesheet'; l.href = '/assets/ai/ai.css?v=2';
+    var l = document.createElement('link'); l.id = 'ctai-css'; l.rel = 'stylesheet'; l.href = '/assets/ai/ai.css?v=3';
     document.head.appendChild(l);
   }
   function on() { return ON || /[?&]ai=1/.test(location.search); }
@@ -92,5 +93,34 @@
       });
     };
   }
-  window.CTAI = {on: on, ask: ask, frq: frq, hintBox: hintBox, esc: esc};
+  // Must match LANGS in functions/learn.js (test.js checks). Native names so students can find their own language.
+  var LANGS = [['es', 'Español (Spanish)'], ['zh', '中文 (Chinese)'], ['vi', 'Tiếng Việt (Vietnamese)'], ['ar', 'العربية (Arabic)', 1],
+    ['tl', 'Tagalog'], ['ko', '한국어 (Korean)'], ['ru', 'Русский (Russian)'], ['uk', 'Українська (Ukrainian)'], ['pt', 'Português (Portuguese)'],
+    ['fr', 'Français (French)'], ['ht', 'Kreyòl ayisyen (Haitian Creole)'], ['hi', 'हिन्दी (Hindi)'], ['pa', 'ਪੰਜਾਬੀ (Punjabi)'], ['ur', 'اردو (Urdu)', 1],
+    ['fa', 'فارسی (Farsi)', 1], ['so', 'Soomaali (Somali)'], ['hmn', 'Hmoob (Hmong)'], ['ja', '日本語 (Japanese)'], ['am', 'አማርኛ (Amharic)'], ['sw', 'Kiswahili (Swahili)']];
+  function ellBox(el, get) {
+    if (!on() || !el) return;
+    var saved = ''; try { saved = localStorage.getItem('cyberteaches:ellLang') || ''; } catch (e) {}
+    var opts = '<option value="">🌎 My language…</option>';
+    for (var i = 0; i < LANGS.length; i++) opts += '<option value="' + LANGS[i][0] + '"' + (LANGS[i][0] === saved ? ' selected' : '') + '>' + esc(LANGS[i][1]) + '</option>';
+    el.innerHTML = '<div class="ctai-ell"><label class="ctai-ellpick"><span class="sr-only">Language</span><select>' + opts + '</select></label>'
+      + '<button type="button" class="btn ctai-ask"><span aria-hidden="true">🌎</span> Explain in my language</button><div class="ctai-eout" aria-live="polite"></div></div>';
+    var sel = el.querySelector('select'), btn = el.querySelector('.ctai-ask'), out = el.querySelector('.ctai-eout'), label = btn.lastChild;
+    btn.onclick = function () {
+      var lang = sel.value;
+      if (!lang) { out.innerHTML = '<p class="ctai-err">Pick your language first.</p>'; sel.focus(); return; }
+      try { localStorage.setItem('cyberteaches:ellLang', lang); } catch (e) {}
+      var g = get() || {}, rtl = LANGS.some(function (l) { return l[0] === lang && l[2]; });
+      btn.disabled = true; label.textContent = ' Working...';
+      ask('ell', {course: g.course, level: g.level, lang: lang}, function (err, r) {
+        btn.disabled = false; label.textContent = ' Explain in my language';
+        if (err) { out.innerHTML = '<p class="ctai-err">' + esc(err) + '</p>'; return; }
+        var w = '';
+        for (var i = 0; i < (r.words || []).length; i++) w += '<li><b dir="ltr">' + esc(r.words[i].en) + '</b> = ' + esc(r.words[i].home) + '</li>';
+        out.innerHTML = '<div class="ctai-tip" lang="' + lang + '" dir="' + (rtl ? 'rtl' : 'ltr') + '"><p>' + esc(r.explain).replace(/\n+/g, '</p><p>') + '</p>'
+          + (w ? '<ul class="ctai-words">' + w + '</ul>' : '') + '</div><p class="ctai-note">Explained by AI. Ask your teacher if something is not clear.</p>';
+      });
+    };
+  }
+  window.CTAI = {on: on, ask: ask, frq: frq, hintBox: hintBox, ellBox: ellBox, esc: esc};
 })();

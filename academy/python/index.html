@@ -354,6 +354,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
         <div class="goal"><span>🎯</span><div><b>Goal:</b> <span id="goalText"></span></div></div>
         <details class="tipbox" id="tipBox"><summary>Need a hint?</summary><div id="tipText"></div></details>
         <div id="aiHint"></div>
+        <div id="aiEll"></div>
         <div class="intro" id="introBox" hidden></div>
       </div>
     </section>
@@ -404,7 +405,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <script src="../firebase-config.js"></script>
 <script src="../cloud.js?v=31"></script>
 <script src="pyduel.js?v=1"></script>
-<script src="/assets/ai/ai.js?v=3"></script>
+<script src="/assets/ai/ai.js?v=4"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s);
@@ -741,7 +742,7 @@ function openLevel(id, lv){
   $('#goalText').textContent = cur.goal + (cur.variants ? '  🔀 This temple changes every time you press Run (' + (cur.variants.length + 1) + ' versions). Your code must work on all of them.' : '');
   $('#tipText').textContent = cur.tip; $('#tipBox').open = false;
   // The AI coach (assets/ai/ai.js): a hint about this student's own code. Not in duels or story stops.
-  lastMsg = ''; $('#aiHint').innerHTML = ''; if(window.CTAI && !cur.duel && PQ_LEVELS.includes(cur)) CTAI.hintBox($('#aiHint'), () => ({course: 'python', level: cur.id, program: ta.value, result: lastMsg}));
+  lastMsg = ''; $('#aiHint').innerHTML = $('#aiEll').innerHTML = ''; if(window.CTAI && !cur.duel && PQ_LEVELS.includes(cur)) { CTAI.hintBox($('#aiHint'), () => ({course: 'python', level: cur.id, program: ta.value, result: lastMsg})); CTAI.ellBox($('#aiEll'), () => ({course: 'python', level: cur.id})); }
   const ls = PQ_LESSONS.find(x => x.n === cur.lesson) || {};
   const intro = $('#introBox');
   if(cur.k === 1 && ls.intro){
