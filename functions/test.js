@@ -179,6 +179,16 @@ console.log('help chat checks passed');
   assert(p.messages[0].content.includes('Mind the gap') && p.messages[0].content.includes('(empty)') && p.messages[0].content.includes('Not run yet.'));
   assert.deepStrictEqual(h.finish({hint: '  Count the  squares. '}), {hint: 'Count the squares.'});
   assert.strictEqual(h.finish({hint: ''}), null); assert.strictEqual(h.finish(null), null);
+  // AP Cybersecurity Classroom Edition challenges
+  const cy = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcyber.json'), 'utf8'));
+  assert.strictEqual(h.data('apcyber'), 'apcyber.json'); assert.strictEqual(learn.TOOLS.teacher.data('apcyber'), 'rover.json');
+  assert(Object.keys(cy).length >= 280 && Object.values(cy).every(c => c.lesson && c.q && c.answer));
+  const c = h.prepare({course: 'apcyber', level: '1.1-1', program: 'Picked: Curiosity', result: 'That one is not the best answer. Call 555-123-4567'}, cy);
+  const cu = c.messages[0].content;
+  assert(c.system === learn.CY_HINT_RULES && cu.includes('Lesson 1.1') && cu.includes('usps-redeliver-help.com') && cu.includes('Right answer (private): Urgency')
+    && cu.includes('Picked: Curiosity') && !cu.includes('555-123-4567'));
+  assert(h.prepare({course: 'apcyber', level: '9.9-1'}, cy).error);
+  assert(h.prepare({course: 'apcyber', level: '1.1-1'}, cy).messages[0].content.includes('(nothing picked or typed yet)'));
   console.log('hint checks passed');
 }
 
@@ -196,6 +206,10 @@ console.log('help chat checks passed');
   const f = e.finish({explain: ' Hola. ', words: [{en: 'repeat', home: 'repetir'}, {en: '', home: 'x'}, ...Array(10).fill({en: 'a', home: 'b'})]}, r);
   assert.strictEqual(f.lang, 'es'); assert.strictEqual(f.explain, 'Hola.'); assert.strictEqual(f.words.length, 7); assert.deepStrictEqual(f.words[0], {en: 'repeat', home: 'repetir'});
   assert.strictEqual(e.finish({explain: '', words: []}, r), null); assert.strictEqual(e.finish(null, r), null);
+  const cy = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcyber.json'), 'utf8'));
+  const c = e.prepare({course: 'apcyber', level: '1.1-1', lang: 'es'}, cy), cu = c.messages[0].content;
+  assert(c.system === learn.CY_ELL_RULES && cu.includes('usps-redeliver-help.com') && cu.includes('in Spanish') && !cu.includes('Right answer') && !cu.includes('private'));
+  assert(c.cacheKey.startsWith('cy:1.1-1:es:'));
   const js = fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'ai.js'), 'utf8');
   for (const code of Object.keys(learn.LANGS)) assert(js.includes("['" + code + "'"), 'ai.js language list is missing ' + code);
   console.log('ell checks passed');
