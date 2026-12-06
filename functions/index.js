@@ -207,7 +207,7 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
   const name = String(body.tool || '');
   const tool = Object.prototype.hasOwnProperty.call(learn.TOOLS, name) ? learn.TOOLS[name] : null;
   if (!tool) return res.status(400).json({error: learn.MSG.error});
-  const data = await toolData(tool.data);
+  const data = await toolData(typeof tool.data === 'function' ? tool.data(body.course) : tool.data);
   if (!data) return res.status(503).json({error: learn.MSG.error});
   // Teacher-only tools: the caller must be signed in as the class's teacher (or the admin). The student's answers are read
   // here, never taken from the browser, and the result is saved on the student's records for the dashboard and the quiz page.

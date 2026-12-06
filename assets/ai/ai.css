@@ -16,3 +16,8 @@
 :root[data-theme="dark"] .ctai-pts li.ok .ctai-mark{color:#6FD08A}
 :root[data-theme="dark"] .ctai-pts li.no .ctai-mark{color:#FF8A80}
 @media print{.ctai-frq .btn{display:none}}
+.ctai-hint{margin-top:10px}
+.ctai-ask{border-color:#7C5CFF !important}
+.ctai-ask[disabled]{opacity:.75;cursor:default}
+.ctai-tip{margin:8px 0 0;padding:10px 12px;border:2px solid #7C5CFF;border-radius:12px;background:#F6F5FF;color:#1C292C}
+:root[data-theme="dark"] .ctai-tip{background:#241E3D;color:#E6EEEC}

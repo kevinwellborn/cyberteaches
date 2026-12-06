@@ -3,12 +3,13 @@
 //   CTAI.on()        true when the AI helpers are switched on (ON below, or ?ai=1 to try them early)
 //   CTAI.ask(tool, fields, done)   calls the function; done(err, result)
 //   CTAI.frq(root, opts)           adds "Get AI feedback" to the free-response cards of a practice exam score report
+//   CTAI.hintBox(el, get)          adds "Ask the AI coach" to a puzzle; get() -> {course, level, program, result}
 (function () {
   var ON = false; // turn on once learnHelp is deployed (functions/README.md, "AI learning helpers"). Try it early with ?ai=1
   var ENDPOINT = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/learnHelp';
   try { var dev = localStorage.getItem('cyberteaches:aiEndpoint'); if (dev && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(dev)) ENDPOINT = dev; } catch (e) {}
   if (!document.getElementById('ctai-css')) {
-    var l = document.createElement('link'); l.id = 'ctai-css'; l.rel = 'stylesheet'; l.href = '/assets/ai/ai.css?v=1';
+    var l = document.createElement('link'); l.id = 'ctai-css'; l.rel = 'stylesheet'; l.href = '/assets/ai/ai.css?v=2';
     document.head.appendChild(l);
   }
   function on() { return ON || /[?&]ai=1/.test(location.search); }
@@ -73,5 +74,23 @@
       };
     });
   }
-  window.CTAI = {on: on, ask: ask, frq: frq, esc: esc};
+  // The AI hint coach on a Rover or Python puzzle. One hint at a time; the button rests 20 seconds after each hint,
+  // so students try the hint before asking again.
+  function hintBox(el, get) {
+    if (!on() || !el) return;
+    el.innerHTML = '<div class="ctai-hint"><button type="button" class="btn ctai-ask"><span aria-hidden="true">🤖</span> Ask the AI coach</button>'
+      + '<span class="ctai-note">Stuck? The coach looks at your program and gives a hint, not the answer.</span><div class="ctai-hout" aria-live="polite"></div></div>';
+    var btn = el.querySelector('.ctai-ask'), out = el.querySelector('.ctai-hout'), label = btn.lastChild;
+    btn.onclick = function () {
+      var g = get() || {};
+      btn.disabled = true; label.textContent = ' Thinking...';
+      ask('hint', {course: g.course, level: g.level, program: g.program || '', result: g.result || ''}, function (err, r) {
+        if (err) { out.innerHTML = '<p class="ctai-err">' + esc(err) + '</p>'; btn.disabled = false; label.textContent = ' Ask the AI coach'; return; }
+        out.innerHTML = '<p class="ctai-tip"><b>🤖 Coach:</b> ' + esc(r.hint) + '</p>';
+        var left = 20; label.textContent = ' Try it first (' + left + ')';
+        var t = setInterval(function () { left--; if (left <= 0) { clearInterval(t); btn.disabled = false; label.textContent = ' Ask for another hint'; } else label.textContent = ' Try it first (' + left + ')'; }, 1000);
+      });
+    };
+  }
+  window.CTAI = {on: on, ask: ask, frq: frq, hintBox: hintBox, esc: esc};
 })();

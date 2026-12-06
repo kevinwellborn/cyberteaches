@@ -157,3 +157,20 @@ console.log('help chat checks passed');
   assert.strictEqual(learn.teacherScores([1], [3, 3]), null);
   console.log('written answer checks passed');
 }
+
+// Puzzle hints
+{
+  const learn = require('./learn'), h = learn.TOOLS.hint;
+  const rover = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'rover.json'), 'utf8'));
+  const py = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'python.json'), 'utf8'));
+  assert.strictEqual(h.data('python'), 'python.json'); assert.strictEqual(h.data('rover'), 'rover.json'); assert.strictEqual(h.data('x'), 'rover.json');
+  assert(h.prepare({level: '99999'}, rover).error && h.prepare({level: 'constructor'}, rover).error);
+  const r = h.prepare({course: 'rover', level: 2, program: 'repeat 4 times:\n  move forward', result: 'The program finished, but 4 crystals are still left.'}, rover);
+  const u = r.messages[0].content;
+  assert(u.includes('Crystal row') && u.includes('#S****#') && u.includes('repeat 4 times') && u.includes('4 crystals are still left') && u.includes("Teacher's hint (private)"));
+  const p = h.prepare({course: 'python', level: '1-2', program: '', result: ''}, py);
+  assert(p.messages[0].content.includes('Mind the gap') && p.messages[0].content.includes('(empty)') && p.messages[0].content.includes('Not run yet.'));
+  assert.deepStrictEqual(h.finish({hint: '  Count the  squares. '}), {hint: 'Count the squares.'});
+  assert.strictEqual(h.finish({hint: ''}), null); assert.strictEqual(h.finish(null), null);
+  console.log('hint checks passed');
+}
