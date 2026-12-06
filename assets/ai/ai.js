@@ -5,7 +5,7 @@
 //   CTAI.frq(root, opts)           adds "Get AI feedback" to the free-response cards of a practice exam score report
 //   CTAI.hintBox(el, get)          adds "Ask the AI coach" to a puzzle; get() -> {course, level, program, result}
 (function () {
-  var ON = false; // turn on once learnHelp is deployed (functions/README.md, "AI learning helpers"). Try it early with ?ai=1
+  var ON = true; // learnHelp deployed 2026-12-06. Set false to hide every AI helper button (functions/README.md, "AI learning helpers")
   var ENDPOINT = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/learnHelp';
   try { var dev = localStorage.getItem('cyberteaches:aiEndpoint'); if (dev && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(dev)) ENDPOINT = dev; } catch (e) {}
   if (!document.getElementById('ctai-css')) {
