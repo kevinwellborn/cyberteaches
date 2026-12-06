@@ -181,8 +181,8 @@ exports.helpChat = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KEY
 });
 
 // ---------------- AI learning helpers ----------------
-// learnHelp runs the tools in learn.js: frq (feedback on AP practice exam free-response answers, anyone) and
-// written (grading review quiz written answers, the class's teacher only).
+// learnHelp runs the tools in learn.js: frq (AP exam free-response feedback), hint (puzzle coach), ell (explain a
+// puzzle in the student's home language) for anyone, and written (grading review quiz written answers, the class's teacher only).
 // The browser sends {tool, visitor, ...the tool's fields}. Each tool's question data is read from the live site
 // (assets/ai/<file>), so the browser never sends a question, rubric or prompt of its own. Same key, limits style,
 // shared monthly cap and privacy as the help chat: answers are never saved or logged.
@@ -246,6 +246,13 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
   }
 
   const key = ANTHROPIC_API_KEY.value();
+  // Answers that depend only on public site data (prep.cacheKey) are kept in learnCache, so the same question is paid
+  // for once. The key includes the puzzle data, so a changed puzzle gets a fresh answer.
+  const cacheRef = prep.cacheKey ? getFirestore().doc('learnCache/' + name + '_' + crypto.createHash('sha256').update(prep.cacheKey).digest('hex').slice(0, 40)) : null;
+  if (cacheRef) {
+    const hit = await cacheRef.get().catch(() => null);
+    if (hit && hit.exists && hit.data().out) return res.json(hit.data().out);
+  }
   const {ipId, visitorId} = teacher ? {ipId: hash(key, 'tip:' + teacher.uid), visitorId: hash(key, 't:' + teacher.uid)} : who(req, body, key);
   let stop;
   try { stop = await takeTurn(visitorId, ipId, {prefix: name + '_', limits: tool.limits, field: name, msg: learn.MSG}); }
@@ -259,6 +266,7 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
     const out = tool.finish(learn.parseOutput(r), prep);
     logger.info('AI helper answer', {tool: name, ok: !!out, stop: r.stop_reason, inTokens: r.usage.input_tokens, outTokens: r.usage.output_tokens});
     if (!out) return res.status(502).json({error: learn.MSG.error});
+    if (cacheRef) await cacheRef.set({out, at: FieldValue.serverTimestamp()}).catch(e => logger.warn('Could not cache the AI answer', String(e)));
     if (!row) return res.json(out);
     try { return res.json(await saveWritten(out)); }
     catch (e) { logger.error('Could not save written scores', String(e)); return res.status(503).json({error: 'Graded, but could not save. Please try again.'}); }

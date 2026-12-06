@@ -174,3 +174,22 @@ console.log('help chat checks passed');
   assert.strictEqual(h.finish({hint: ''}), null); assert.strictEqual(h.finish(null), null);
   console.log('hint checks passed');
 }
+
+// Explain in my language (ELL)
+{
+  const learn = require('./learn'), e = learn.TOOLS.ell;
+  const rover = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'rover.json'), 'utf8'));
+  const py = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'python.json'), 'utf8'));
+  assert(e.prepare({level: 2, lang: 'xx'}, rover).error && e.prepare({level: 2, lang: 'constructor'}, rover).error && e.prepare({level: '99999', lang: 'es'}, rover).error);
+  const r = e.prepare({course: 'rover', level: 2, lang: 'es'}, rover), u = r.messages[0].content;
+  assert(u.includes('Crystal row') && u.includes('in Spanish') && !u.includes('Teacher') && !u.includes(rover['2'].hint));
+  assert(r.cacheKey.startsWith('rv:2:es:') && r.cacheKey !== e.prepare({course: 'rover', level: 2, lang: 'vi'}, rover).cacheKey);
+  const p = e.prepare({course: 'python', level: '1-2', lang: 'ar'}, py);
+  assert(p.messages[0].content.includes('Mind the gap') && !p.messages[0].content.includes(py['1-2'].tip) && p.cacheKey.startsWith('py:1-2:ar:'));
+  const f = e.finish({explain: ' Hola. ', words: [{en: 'repeat', home: 'repetir'}, {en: '', home: 'x'}, ...Array(10).fill({en: 'a', home: 'b'})]}, r);
+  assert.strictEqual(f.lang, 'es'); assert.strictEqual(f.explain, 'Hola.'); assert.strictEqual(f.words.length, 7); assert.deepStrictEqual(f.words[0], {en: 'repeat', home: 'repetir'});
+  assert.strictEqual(e.finish({explain: '', words: []}, r), null); assert.strictEqual(e.finish(null, r), null);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'ai.js'), 'utf8');
+  for (const code of Object.keys(learn.LANGS)) assert(js.includes("['" + code + "'"), 'ai.js language list is missing ' + code);
+  console.log('ell checks passed');
+}

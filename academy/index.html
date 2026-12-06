@@ -396,7 +396,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 <script src="duel.js?v=4"></script>
 <script src="race.js?v=3"></script>
 <script src="tourney.js?v=1"></script>
-<script src="/assets/ai/ai.js?v=3"></script>
+<script src="/assets/ai/ai.js?v=4"></script>
 <script>
 let demoQuiet=false;   // lesson intro demos play without sound
 const sfx=n=>{ if(window.Sfx && !demoQuiet) Sfx.play(n) };
@@ -892,8 +892,9 @@ function showPuzzle(n, t){
   bp.appendChild(ctr);
   const fb=h('div','feedback info', L.drive?'Drive with the arrow keys or the buttons. Space fires.':'Build a program, then press Run.'); fb.id='fb'; bp.appendChild(fb);
   const hint=h('details','hint',`<summary>Need a hint?</summary><p>${L.hint}</p>`); if(t) hint.hidden=true; bp.appendChild(hint);   // tournament: the hint opens in overtime
-  // The AI coach (assets/ai/ai.js): a hint about this student's own program. Not in duels, races or tournaments.
-  lastFail=''; if(!t && !L.duel && !L.race && !L.drive && window.CTAI){ const ai=h('div'); bp.appendChild(ai); CTAI.hintBox(ai, ()=>({course:'rover', level:L.n, program:blocksText(), result:lastFail})) }
+  // The AI coach (assets/ai/ai.js): a hint about this student's own program, and the puzzle explained in the student's
+  // home language for English learners. Not in duels, races or tournaments.
+  lastFail=''; if(!t && !L.duel && !L.race && !L.drive && window.CTAI){ const ai=h('div'); bp.appendChild(ai); CTAI.hintBox(ai, ()=>({course:'rover', level:L.n, program:blocksText(), result:lastFail})); const ell=h('div'); bp.appendChild(ell); CTAI.ellBox(ell, ()=>({course:'rover', level:L.n})) }
   bench.appendChild(bp);
 
   // shelf (drive mode puts a control pad here instead)
