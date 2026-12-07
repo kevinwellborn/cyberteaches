@@ -1,5 +1,6 @@
-// Builds assets/ai/rover.json and assets/ai/python.json: what the AI hint coach needs to know about each puzzle
-// (tool "hint" in functions/learn.js). The browser sends only the puzzle id, the student's program and the last
+// Builds assets/ai/rover.json, assets/ai/python.json and assets/ai/apcyber.json: what the AI hint coach and "Explain in
+// my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
+// functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
 //   node tools/ai/build-puzzles.js           write both files
 //   node tools/ai/build-puzzles.js --check   exit 1 if either is out of date (run after changing or adding puzzles)
@@ -39,7 +40,50 @@ function python() {
   return out;
 }
 
-const files = {'assets/ai/rover.json': rover(), 'assets/ai/python.json': python()};
+// AP Cybersecurity Classroom Edition challenges, keyed like the course's stars ('1.1-3' = Lesson 1.1, challenge 3).
+// Plain text only; the right answer is included so the coach can steer toward it without saying it.
+function apcyber() {
+  const ctx = {console};
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  for (const f of ['units.js', 'lessons/u1.js', 'lessons/u2.js', 'lessons/u3.js', 'lessons/u4.js', 'lessons/u5.js']) vm.runInContext(read('academy/apcyber/' + f), ctx);
+  const ent = {amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ', rarr: '→', larr: '←', middot: '·', hellip: '…', mdash: '-', ndash: '-'};
+  const txt = h => String(h == null ? '' : h).replace(/<br\s*\/?>|<\/(p|li|div|tr)>/gi, '\n').replace(/<[^>]*>/g, '')
+    .replace(/&(#?\w+);/g, (m, e) => ent[e] != null ? ent[e] : m).replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
+  const scene = s => {
+    if (!s) return '';
+    if (s.email) return 'Email\n' + [['From', s.email.from], ['Reply-To', s.email.replyTo], ['To', s.email.to], ['Subject', s.email.subject]]
+      .filter(x => x[1]).map(x => x[0] + ': ' + x[1]).join('\n') + '\n' + s.email.body + (s.email.attach ? '\nAttachment: ' + s.email.attach : '');
+    if (s.sms) return 'Text message from ' + s.sms.from + ':\n' + s.sms.body;
+    if (s.browser) return 'Web page at ' + s.browser.url + (s.browser.lock === false ? ' (Not secure)' : '') + '\n' + txt(s.browser.html || s.browser.body || '');
+    if (s.url) return 'Web address: ' + s.url;
+    if (s.log) return 'Log:\n' + s.log.join('\n');
+    if (s.chat) return 'Chat:\n' + s.chat.map(m => m[0] + ': ' + m[1]).join('\n');
+    if (s.table) return 'Table:\n' + s.table.map(r => r.join(' | ')).join('\n');
+    if (s.paper) return s.paper;
+    return '';
+  };
+  const TYPES = {mc: 'Choose one', multi: 'Choose all that apply', sort: 'Sort it', order: 'Put in order', spot: 'Spot the clues', type: 'Type the answer', term: 'Terminal command'};
+  const out = {};
+  for (const L of ctx.CY.LESSONS) for (const c of L.challenges) {
+    const x = {lesson: `Lesson ${L.id}: ${L.title}`, type: TYPES[c.t] || c.t, title: txt(c.title), scene: scene(c.scene), q: txt(c.q)};
+    if (c.t === 'mc') { x.choices = c.a.map(txt); x.answer = txt(c.a[c.c]); }
+    else if (c.t === 'multi') { x.choices = c.a.map(txt); x.answer = c.c.map(i => txt(c.a[i])).join('; '); }
+    else if (c.t === 'sort') { x.groups = c.bins.map(txt); x.items = c.items.map(i => txt(i[0])); x.answer = c.items.map(i => txt(i[0]) + ' -> ' + txt(c.bins[i[1]])).join('; '); }
+    else if (c.t === 'order') { x.items = c.items.map(txt); x.answer = 'Right order: ' + c.items.map(txt).join(' -> '); }
+    else if (c.t === 'spot') { x.lines = c.lines.map(String); x.answer = 'Clue lines: ' + c.c.map(i => c.lines[i]).join(' / '); }
+    else {
+      if (c.out) x.screen = c.out;
+      x.answer = 'Accepted: ' + (c.ans || []).map(a => String(a).startsWith('re:') ? 'pattern ' + String(a).slice(3) : a).join(' or ');
+    }
+    if (c.hint) x.hint = txt(c.hint);
+    if (c.why) x.why = txt(c.why);
+    out[c.key] = x;
+  }
+  return out;
+}
+
+const files = {'assets/ai/rover.json': rover(), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': apcyber()};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {
   const json = JSON.stringify(d) + '\n', p = path.join(ROOT, f);

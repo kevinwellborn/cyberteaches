@@ -224,8 +224,9 @@ function renderChallenge(L, c){
       <p class="q">${c.q}</p>
       <div id="work"></div>
       <div class="check"><button class="btn primary" id="checkBtn">Check</button><a class="btn" id="nextBtn" href="${nextHref}" hidden>${c.n < total ? 'Next challenge →' : 'Finish lesson →'}</a><span class="muted" id="tryTxt"></span></div>
-      <div class="fb" id="fb" aria-live="polite"></div></section></div>`;
+      <div class="fb" id="fb" aria-live="polite"></div><div class="aihelp" id="aiHelp"></div><div class="aihelp" id="aiEll"></div></section></div>`;
   const work = $('#work'), fb = $('#fb'), checkBtn = $('#checkBtn'), nextBtn = $('#nextBtn');
+  let lastMsg = '';
   const say = (ok, html) => { fb.className = 'fb show ' + (ok ? 'ok' : 'no'); fb.innerHTML = html };
   const finish = () => {
     solved = true; const st = tries <= 1 ? 3 : tries === 2 ? 2 : 1; award(c, st);
@@ -234,13 +235,29 @@ function renderChallenge(L, c){
     if(st === 3) sparkle();
   };
   const miss = (msg) => {
+    lastMsg = msg || 'Not yet.';
     const hint = tries >= 2 && c.hint ? `<div class="tip" style="margin:8px 0 0">💡 Hint: ${c.hint}</div>` : '';
     say(false, `<b>Not yet.</b> ${msg || 'Look again and try once more.'}${hint}`);
     $('#tryTxt').textContent = tries === 1 ? 'Second try is worth 2 stars.' : 'Keep going: solving it still earns a star.';
   };
   const check = handlers[c.t](c, work);
   checkBtn.onclick = () => { if(solved) return; const r = check(); if(r == null) return; tries++; if(r === true) finish(); else miss(r) };
+  // The AI coach (assets/ai/ai.js): a hint about what this student picked so far, and the challenge explained in the
+  // student's home language for English learners. The challenge itself is looked up by the server (assets/ai/apcyber.json).
+  if(window.CTAI){
+    CTAI.hintBox($('#aiHelp'), () => ({course: 'apcyber', level: c.key, program: answerSoFar(c, work), result: lastMsg}), 'Stuck? The coach looks at what you picked and gives a hint, not the answer.');
+    CTAI.ellBox($('#aiEll'), () => ({course: 'apcyber', level: c.key}));
+  }
   scrollTo(0, 0);
+}
+// What the student has picked or typed so far, as plain text for the AI coach.
+function answerSoFar(c, work){
+  const t = el => (el.querySelector('.txt') || el.querySelectorAll('span')[1] || el).textContent.trim();
+  if(c.t === 'mc' || c.t === 'multi'){ const s = [...work.querySelectorAll('.opt.sel')].map(t); return s.length ? 'Picked: ' + s.join('; ') : '' }
+  if(c.t === 'sort') return [...work.querySelectorAll('.sortitem')].map(r => { const b = r.querySelector('.binbtn.on'); return t(r) + ' -> ' + (b ? b.textContent : '(not sorted yet)') }).join('\n');
+  if(c.t === 'order') return 'Current order: ' + [...work.querySelectorAll('li')].map(t).join(' -> ');
+  if(c.t === 'spot'){ const s = [...work.querySelectorAll('.spotline.sel')].map(b => b.textContent.trim()); return s.length ? 'Lines picked as clues:\n' + s.join('\n') : '' }
+  const inp = work.querySelector('#ans'); return inp && inp.value.trim() ? 'Typed: ' + inp.value.trim() : '';
 }
 
 // Each handler draws the challenge into `work` and returns a check() that returns true, an error message, or null (nothing chosen yet).
