@@ -309,7 +309,7 @@
 
     'lab-2': {
       unit: 1, num: '2', title: 'Stay Safe on Public WiFi', los: '1.3.A, 1.3.B, 1.3.C', lessons: ['1.3'],
-      video: '',
+      video: 'rJ5WRYX4QvQ',
       lede: 'You are at a cafe with your laptop and you need to check your grades. Pick the right network, set up your laptop for a public place, and decide which sites are safe to sign in to. This practice laptop runs only in your browser.',
       breakIt: 'Two networks at the cafe have exactly the same name. One has a stronger signal and no password. An adversary sitting two tables away set it up, and every page you open on it goes through their laptop first. That is an evil twin.',
       howTo: [
