@@ -11,3 +11,5 @@ academy/resources/**/classwork-key.docx
 tools/apcyber/keys/
 .tmp-harness/
 functions/.env.local
+# AP CSP Classroom Edition plain answer keys: encrypt with node tools/apcsp/lock.js, commit only answer-key.enc.json
+tools/apcsp/keys/

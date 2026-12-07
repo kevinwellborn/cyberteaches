@@ -31,6 +31,7 @@ const MENU = [
     { name: 'AP courses', links: [
       L('/academy/apcyber/', 'AP Cybersecurity Classroom', 'Full course for classes'),
       L('/apcybersecurity/', 'AP Cybersecurity', 'Free self-study course'),
+      L('/academy/apcsp/', 'AP CSP Classroom', 'Full course for classes'),
       L('/apcsp/', 'AP CSP'),
       L('/apcsa/', 'AP CSA (Java)'),
       L('/networking/', 'AP Networking'),
@@ -71,8 +72,8 @@ function section(rel) {
 
 // Breadcrumb names for folders (anything else uses the folder page's own <title>).
 const NAMES = {
-  'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition',
-  'academy/resources/': 'Teacher resources', 'academy/resources/python/': 'Python Quest', 'academy/resources/apcyber/': 'AP Cybersecurity Classroom',
+  'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition',
+  'academy/resources/': 'Teacher resources', 'academy/resources/python/': 'Python Quest', 'academy/resources/apcyber/': 'AP Cybersecurity Classroom', 'academy/resources/apcsp/': 'AP CSP Classroom',
   'academy/quiz/': 'Quiz Battle', 'academy/teacher.html': 'Teacher Dashboard', 'academy/quiz/host.html': 'Host',
   'apcybersecurity/': 'AP Cybersecurity', 'apcsp/': 'AP CSP', 'apcsa/': 'AP CSA (Java)', 'securityplus/': 'Security+',
   'networking/': 'AP Networking', 'app-builder/': 'App Builder', 'app-builder/teacher.html': 'Teacher guide',
@@ -152,7 +153,7 @@ function header(rel, hasMain, hasSkip) {
 }
 
 const FOOTER = [
-  ['Courses', [['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/academy/apcyber/', 'AP Cybersecurity Classroom'], ['/apcybersecurity/', 'AP Cybersecurity'], ['/apcsp/', 'AP CSP'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking'], ['/securityplus/', 'Security+']]],
+  ['Courses', [['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/academy/apcyber/', 'AP Cybersecurity Classroom'], ['/apcybersecurity/', 'AP Cybersecurity'], ['/academy/apcsp/', 'AP CSP Classroom'], ['/apcsp/', 'AP CSP'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking'], ['/securityplus/', 'Security+']]],
   ['Practice', [['/apcybersecurity/exam/', 'AP Cybersecurity exams'], ['/apcsp/exam/', 'AP CSP exam'], ['/apcsa/exam/', 'AP CSA exams'], ['/academy/quiz/', 'Join Quiz Battle'], ['/vocabulary/', 'Vocabulary lists'], ['/learn-cybersecurity/', 'Learn cybersecurity'], ['/learn-to-code/', 'Learn to code']]],
   ['Teachers', [['/academy/teacher.html', 'Teacher Dashboard'], ['/academy/resources/', 'Teacher resources'], ['/teachers/', 'Guide for teachers'], ['/cte/', 'CTE programs and districts'], ['/homeschool/', 'Homeschool']]],
   ['More', [['/about/', 'About'], ['/about/#contact', 'Contact'], ['/#book', 'Books'], ['https://www.youtube.com/@cyberteaches', 'YouTube'], ['/congressional-award-tracker/', 'Congressional Award Tracker']]],
