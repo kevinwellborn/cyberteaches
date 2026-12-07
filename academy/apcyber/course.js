@@ -67,7 +67,7 @@ function renderHome(){
           <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="../resources/apcyber/">Lesson plans and slides</a></div></div>
       <div class="radar" aria-hidden="true"><div class="sweep"></div><span class="dot" style="left:64%;top:28%"></span><span class="dot" style="left:30%;top:62%;animation-delay:1.3s"></span><span class="dot" style="left:72%;top:70%;animation-delay:2.6s"></span><div class="shield">🛡️</div></div>
     </section>
-    <details class="tourvid"${inClass && !staff ? '' : ' open'}><summary>Watch: AP Cybersecurity Classroom Edition intro video</summary><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PnKY5aO0Cv8" title="AP Cybersecurity Classroom Edition intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></details>
+    <section class="introvid" aria-label="Intro video"><h2>▶ Watch: AP Cybersecurity Classroom Edition in a few minutes</h2><p class="muted">See how the lessons, challenges, stars and the Teacher Dashboard work.</p><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PnKY5aO0Cv8" title="AP Cybersecurity Classroom Edition intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>
     <section class="rankcard"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">Your rank</span><h2>${esc(r.name)}</h2>
       <div class="bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
       <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
