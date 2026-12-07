@@ -1,6 +1,7 @@
 // CyberTeaches Cloud Functions: teacher access emails and the help chat.
 //  - teacherRequestAlert: a teacher asks for access (teachers/{uid} is created) -> email Kevin, and a "we got it" email to the teacher.
 //  - teacherApprovedEmail: Kevin approves on the Admin panel (status becomes 'approved') -> email the teacher.
+//  - pilotRequestAlert: the CTE pilot form (/cte/) or the contact form (/about/) adds pilotRequests/{id} -> email Kevin.
 //  - helpChat: the "Ask CyberTeaches" chat bubble on every page (assets/help/chat.js). Setup and limits: functions/README.md.
 //  - learnHelp: AI learning helpers (functions/learn.js), e.g. feedback on AP practice exam free-response answers.
 // Mail goes out through Kevin's Gmail with an app password kept in Secret Manager (GMAIL_APP_PASSWORD),
@@ -12,7 +13,7 @@ const nodemailer = require('nodemailer');
 const {initializeApp} = require('firebase-admin/app');
 const {getFirestore} = require('firebase-admin/firestore');
 const {getAuth} = require('firebase-admin/auth');
-const {requestAlert, receivedNote, approvedNote, justApproved} = require('./emails');
+const {requestAlert, receivedNote, approvedNote, justApproved, pilotAlert} = require('./emails');
 const {checkSite} = require('./site-check');
 initializeApp();
 
@@ -53,6 +54,22 @@ exports.teacherApprovedEmail = onDocumentUpdated(opts, async event => {
   const to = usable(after.email);
   if (!to) { logger.warn('Approved teacher has no usable email', {uid: event.params.uid}); return; }
   await send(to, approvedNote(after));
+});
+
+// The pilot and contact forms need no sign-in, so a bot could fill them over and over. Cap the alerts per day
+// (every entry still shows on the Admin panel), and never email the sender (see pilotAlert in emails.js).
+const PILOT_EMAILS_PER_DAY = 40;
+exports.pilotRequestAlert = onDocumentCreated({...opts, document: 'pilotRequests/{id}', maxInstances: 1}, async event => {
+  const p = event.data && event.data.data();
+  if (!p) return;
+  const ref = getFirestore().doc(`mailUsage/pilot_${new Date().toISOString().slice(0, 10)}`);
+  const n = await getFirestore().runTransaction(async tx => {
+    const c = ((await tx.get(ref)).data() || {}).count || 0;
+    tx.set(ref, {count: c + 1}, {merge: true});
+    return c + 1;
+  });
+  if (n > PILOT_EMAILS_PER_DAY) { logger.warn('Daily pilot/contact email cap reached, not emailing', {id: event.params.id, n}); return; }
+  await send(ADMIN_EMAIL, pilotAlert(p));
 });
 
 // ---------------- Help chat ----------------
