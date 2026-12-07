@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 1.3 Lesson Plan · Program Design and Development</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 1.3</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP CSP Classroom Edition · Unit 1: Creative Development</span><h1>Lesson 1.3: Program Design and Development</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 1 · Creative Development<br><b>Online</b> Lesson 1.3: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn how programs are developed: a cycle of investigating, designing, prototyping and testing that repeats (iterative) while the program grows in small pieces (incremental). They practice finding user requirements and constraints through interviews, surveys and observation, and learn why program documentation, comments and giving credit for others&#39; code matter. These are the habits students will use on the Create performance task.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Describe the phases of a development process: investigate, design, prototype, test.</li><li>Explain the difference between iterative and incremental development.</li><li>Identify ways to investigate user needs and tell requirements apart from constraints.</li><li>Explain the purpose of program documentation and comments.</li><li>Give credit in code for code segments written by someone else.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Computational solution design:</b> investigate user needs and describe requirements.</li><li><b>Algorithms and program development:</b> develop a program in increments and iterations.</li><li><b>Responsible computing:</b> acknowledge code written by others.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-AP-16</b> Design and iteratively develop computational artifacts for practical intent, personal expression, or to address a societal issue by using events to initiate instructions.</li><li><b>3A-AP-19</b> Systematically design and develop programs for broad audiences by incorporating feedback from users.</li><li><b>3A-AP-23</b> Document design decisions using text, graphics, presentations, and/or demonstrations in the development of complex programs.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Software and Systems Development pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 9.0</b> Leadership and Teamwork: work in teams, share responsibility, and respect the ideas and perspectives of others.</li><li><b>Anchor 8.0</b> Ethics and Legal Responsibilities: practice ethical and legal behavior in the workplace and community.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: sequence the phases of development with a partner using first, then, next.</li><li><b>ELD-SC.Explain</b> Explain orally why a team tests early and often.</li><li><b>ELD-SC.Argue</b> Write a useful comment and explain it: &quot;This comment explains ___.&quot;</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>development process</b></td><td>the steps used to plan, build and improve a program</td><td lang="es">proceso de desarrollo</td></tr><tr><td><b>iterative</b></td><td>repeating the cycle of building, testing and improving</td><td lang="es">iterativo</td></tr><tr><td><b>incremental</b></td><td>building a program in small pieces, one at a time</td><td lang="es">incremental</td></tr><tr><td><b>prototype</b></td><td>a simple early version used to test ideas</td><td lang="es">prototipo</td></tr><tr><td><b>requirements</b></td><td>what a program must do and the limits it must meet</td><td lang="es">requisitos</td></tr><tr><td><b>program specification</b></td><td>a written description of what a program must do</td><td lang="es">especificación del programa</td></tr><tr><td><b>program documentation</b></td><td>a written description of how a program works and how to use it</td><td lang="es">documentación del programa</td></tr><tr><td><b>comment</b></td><td>a note in the code for people; the computer ignores it</td><td lang="es">comentario</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 1.3 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=cG_l37VE_6w" target="_blank" rel="noopener">short lesson video</a> (in class) and <a href="https://www.youtube.com/watch?v=RbdmoU8o6u4" target="_blank" rel="noopener">the longer "explained" video</a> (homework)</li>
+        <li>Printed <a href="classwork.html">Lesson 1.3 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcsp</b>, Lesson 1.3 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 1.3 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP CSP tab). New classes start with only Lesson 1.1 open.</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>First draft? <span class="sl">Slide 3</span></td><td>Write the steps you take from an idea to a final essay. Share with a partner. Reveal: Plan, draft, get feedback, revise, repeat. Programs are built the same way: in cycles of building, testing and improving.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 1.3 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Develop in cycles; Iterative and incremental; Requirements and constraints; Documentation and credit. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Iterative or incremental? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 1.3 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. <b>Homework:</b> watch the longer CyberTeaches video and write one example from it.</td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Develop programs in cycles: investigate, design, prototype, test, repeat (iterative), adding small pieces at a time (incremental). Document while you build and give credit for code you use.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>Is this process incremental, iterative or both? Why? Name one way the team could find out what users want. Why should they add comments as they go?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;Good programmers get it right the first time.&quot; Real development is a cycle of testing and improving.</li><li>&quot;Comments slow the program down.&quot; The computer ignores comments.</li><li>&quot;Documentation is written at the end.&quot; It is most useful when written during development.</li></ul>
+      <h2>Career connection</h2>
+      <p>Product managers interview users and write specifications; developers build in sprints, small increments that are tested and improved every week or two.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “First the team ___, then they ___.” “This process is iterative because ___.” “This comment explains ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 1.4: Identifying and Correcting Errors.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP CSP Classroom Edition · cyberteaches.com/academy/apcsp · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

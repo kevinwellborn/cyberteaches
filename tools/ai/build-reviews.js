@@ -37,6 +37,19 @@ function build() {
         questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
     }
   }
+  // AP CSP Classroom Edition unit reviews (#R1-#R5): written questions in academy/apcsp/written.js, saved as review.ucspN.
+  {
+    const vm = require('vm'), ctx = {window: {}};
+    vm.createContext(ctx);
+    for (const f of ['academy/apcsp/units.js', 'academy/apcsp/written.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
+    const CSPC = ctx.window.CSPC;
+    for (const [u, qs] of Object.entries(CSPC.WRITTEN)) {
+      const unit = CSPC.UNITS.find(x => x.u === +u);
+      out['ucsp' + u] = {name: `Unit ${u} Review`, title: unit.title, course: 'AP CSP Classroom Edition (AP Computer Science Principles for high school students)',
+        lessons: CSPC.OUTLINE.filter(o => o.unit === +u).map(o => o.id), page: `/academy/apcsp/#R${u}`,
+        questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 const json = build();

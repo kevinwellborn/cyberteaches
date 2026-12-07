@@ -76,12 +76,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Atkinson Hyperl
 <div class="msg" id="msg" hidden></div>
 <div class="wrap" id="wrap" hidden><div class="shared noprint" id="shared" hidden>🎓 A CyberTeaches AP CSP certificate, shared from its QR code. <a href="./">See the course</a></div><div class="cert" id="cert"></div></div>
 
-<script src="units.js?v=1"></script>
-<script src="lessons/u1.js?v=1"></script>
-<script src="lessons/u2.js?v=1"></script>
-<script src="lessons/u3.js?v=1"></script>
-<script src="lessons/u4.js?v=1"></script>
-<script src="lessons/u5.js?v=1"></script>
+<script src="units.js?v=2"></script>
+<script src="lessons/u1.js?v=2"></script>
 <script src="../python/qrcode.js?v=1"></script>
 <script src="../firebase-config.js"></script>
 <script src="../cloud.js?v=33"></script>
@@ -97,20 +93,20 @@ const preview = qs.get('preview') === '1', view = qs.get('view') === '1';
 document.documentElement.style.setProperty('--c', unit.color);
 const lessons = CSPC.LESSONS.filter(L => L.unit === U);
 const SKILLS = {
-  1: ['Spot phishing, pretexting and other social engineering', 'Check a URL and catch fake login pages', 'Stay safe on public Wi-Fi', 'Explain how AI is used to attack and to defend'],
-  2: ['Use the CIA triad to describe harm', 'Rate risk by likelihood and impact', 'Choose layered physical controls', 'Read badge logs to detect physical attacks'],
-  3: ['Identify network attacks such as DoS, spoofing and scans', 'Secure Wi-Fi and write network policies', 'Design network segments and firewall rules', 'Detect attacks with IDS, IPS and SIEM logs'],
-  4: ['Identify malware types and device weaknesses', 'Choose strong authentication and MFA', 'Harden laptops, phones and smart devices', 'Find indicators of compromise and respond'],
-  5: ['Recognize SQL injection, XSS and broken access control', 'Design access with roles and least privilege', 'Use symmetric and public key cryptography', 'Defend apps and detect attacks on data']
+  1: ['Explain how diverse teams and pair programming build better programs', 'Describe a program by its purpose, inputs, events and outputs', 'Develop programs in iterative and incremental steps', 'Find and fix syntax, logic, run-time and overflow errors'],
+  2: ['Convert between binary and decimal numbers', 'Compare lossless and lossy compression', 'Find patterns and answers in data', 'Use programs to clean, filter and visualize data'],
+  3: ['Use variables, lists and expressions', 'Write conditionals and loops', 'Build and call procedures with parameters', 'Compare the efficiency of algorithms'],
+  4: ['Explain how the Internet sends packets with protocols', 'Describe how redundancy makes systems fault tolerant', 'Compare sequential, parallel and distributed computing', 'Calculate the speedup of a parallel solution'],
+  5: ['Weigh the benefits and harms of computing innovations', 'Explain the digital divide and computing bias', 'Describe crowdsourcing, licenses and ethical use', 'Protect personal data and stay safe online']
 };
 // One simple picture per unit, drawn as SVG so it prints sharp.
 const C = unit.color;
 const ART = {
-  1: `<svg viewBox="0 0 100 100"><circle cx="50" cy="34" r="16" fill="${C}"/><path d="M20 86c2-18 14-28 30-28s28 10 30 28z" fill="${C}"/><path d="M62 52l16-6v14c0 9-7 15-16 19-9-4-16-10-16-19V46z" fill="#F2C94C" stroke="#1C292C" stroke-width="2"/><path d="M56 62l5 5 9-10" stroke="#1C292C" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
-  2: `<svg viewBox="0 0 100 100"><path d="M14 44L50 16l36 28v42H14z" fill="${C}"/><rect x="40" y="58" width="20" height="28" rx="2" fill="#FFFDF6"/><rect x="62" y="50" width="16" height="22" rx="3" fill="#F2C94C" stroke="#1C292C" stroke-width="2"/><path d="M65 50v-6a5 5 0 0 1 10 0v6" stroke="#1C292C" stroke-width="2.5" fill="none"/></svg>`,
-  3: `<svg viewBox="0 0 100 100"><g stroke="${C}" stroke-width="4"><path d="M50 22v24M50 46L22 72M50 46l28 26M50 46v30"/></g><g fill="${C}"><circle cx="50" cy="18" r="9"/><circle cx="20" cy="76" r="9"/><circle cx="80" cy="76" r="9"/><circle cx="50" cy="80" r="9"/></g><rect x="32" y="38" width="36" height="18" rx="3" fill="#C2417A"/><path d="M32 47h36M44 38v9M56 47v9" stroke="#FFFDF6" stroke-width="2"/></svg>`,
-  4: `<svg viewBox="0 0 100 100"><rect x="18" y="22" width="64" height="42" rx="5" fill="${C}"/><rect x="24" y="28" width="52" height="30" rx="2" fill="#FFFDF6"/><path d="M10 70h80l-6 10H16z" fill="${C}"/><path d="M50 32l12 4v8c0 6-5 10-12 13-7-3-12-7-12-13v-8z" fill="#2E9363"/><path d="M45 44l4 4 7-8" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
-  5: `<svg viewBox="0 0 100 100"><ellipse cx="40" cy="24" rx="24" ry="9" fill="${C}"/><path d="M16 24v44c0 5 11 9 24 9s24-4 24-9V24" fill="${C}"/><path d="M16 39c0 5 11 9 24 9s24-4 24-9M16 54c0 5 11 9 24 9s24-4 24-9" stroke="#FFFDF6" stroke-width="2" fill="none"/><circle cx="72" cy="62" r="9" fill="none" stroke="#E9B21B" stroke-width="5"/><path d="M78 68l12 12M86 76l-3 3M82 72l-3 3" stroke="#E9B21B" stroke-width="5" stroke-linecap="round"/></svg>`
+  1: `<svg viewBox="0 0 100 100"><circle cx="32" cy="32" r="12" fill="${C}"/><circle cx="68" cy="32" r="12" fill="${C}"/><path d="M10 80c1-15 10-24 22-24s21 9 22 24zM46 80c1-15 10-24 22-24s21 9 22 24z" fill="${C}"/><rect x="34" y="62" width="32" height="20" rx="3" fill="#F2C94C" stroke="#1C292C" stroke-width="2"/><path d="M42 70l-4 3 4 3M58 70l4 3-4 3M52 68l-4 10" stroke="#1C292C" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+  2: `<svg viewBox="0 0 100 100"><rect x="14" y="58" width="14" height="28" fill="${C}"/><rect x="34" y="40" width="14" height="46" fill="${C}"/><rect x="54" y="26" width="14" height="60" fill="${C}"/><rect x="74" y="48" width="14" height="38" fill="${C}"/><text x="50" y="18" text-anchor="middle" font-family="monospace" font-size="14" font-weight="700" fill="#1C292C">1011</text></svg>`,
+  3: `<svg viewBox="0 0 100 100"><rect x="14" y="16" width="72" height="68" rx="8" fill="${C}"/><g font-family="monospace" font-size="11" font-weight="700" fill="#FFFDF6"><text x="22" y="36">IF (x)</text><text x="22" y="52">{</text><text x="30" y="66">REPEAT</text><text x="22" y="78">}</text></g><circle cx="74" cy="28" r="6" fill="#F2C94C"/></svg>`,
+  4: `<svg viewBox="0 0 100 100"><g stroke="${C}" stroke-width="4"><path d="M50 22v24M50 46L22 72M50 46l28 26M50 46v30M22 72h56"/></g><g fill="${C}"><circle cx="50" cy="18" r="9"/><circle cx="20" cy="76" r="9"/><circle cx="80" cy="76" r="9"/><circle cx="50" cy="80" r="9"/></g><circle cx="50" cy="46" r="8" fill="#F2C94C" stroke="#1C292C" stroke-width="2"/></svg>`,
+  5: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="${C}"/><path d="M16 50h68M50 16c-12 10-12 58 0 68M50 16c12 10 12 58 0 68" stroke="#FFFDF6" stroke-width="3" fill="none"/><path d="M70 64l16-6v14c0 9-7 15-16 19-9-4-16-10-16-19V58z" fill="#F2C94C" stroke="#1C292C" stroke-width="2"/></svg>`
 };
 
 let data = {}; try { data = JSON.parse(localStorage.getItem('cyberteaches:apcsp')) || {} } catch(e){}
