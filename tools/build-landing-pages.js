@@ -15,6 +15,7 @@ const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+
 // When the LLC is formed, change OPERATOR (e.g. 'CyberTeaches LLC') and POLICY_DATE, then run node tools/build-lesson-pages.js.
 const OPERATOR = 'Kevin Wellborn';
 const POLICY_DATE = 'December 4, 2026';
+const PRIVACY_DATE = 'December 5, 2026'; // privacy policy changed for the AI helpers
 
 module.exports = function build({ ROOT, SITE, vocabHub, lessonIndex }) {
   // Link to a lesson page by course and topic id, e.g. L('apcybersecurity', '1.1').
@@ -87,6 +88,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
     csp: card('--c-csp', '../apcsp/', 'AP course · 35 lessons', 'AP Computer Science Principles', 'All five Big Ideas with pseudocode, labs, AP-style questions and a free full-length practice exam.', 'Start AP CSP'),
     cyber: card('--c-cyber', '../apcybersecurity/', 'AP course · 24 lessons · 11 labs', 'AP Cybersecurity', 'Social engineering, physical security, networks, devices, cryptography and AI in security, unit by unit, with videos.', 'Start AP Cybersecurity'),
     net: card('--c-net', '../networking/', 'AP course · 4 labs · 2 exams', 'AP Networking', 'How devices connect and move data, from Wi-Fi to IP addresses and routing, with two full practice exams.', 'Start AP Networking'),
+    cspClass: card('--c-csp', '../academy/apcsp/', 'AP Classroom Edition · teacher dashboard', 'AP CSP Classroom Edition', 'A free AP Computer Science Principles curriculum for teachers: hands-on challenges, class progress, lesson plans, slides and classwork.', 'See the AP CSP curriculum'),
+    cyberClass: card('--c-cyber', '../academy/apcyber/', 'AP Classroom Edition · 24 lessons', 'AP Cybersecurity Classroom Edition', 'A free AP Cybersecurity curriculum for teachers: phishing, firewalls, logs and encryption challenges with lesson plans and a teacher dashboard.', 'See the AP Cybersecurity curriculum'),
     sec: card('--c-sec', '../securityplus/', 'Certification · SY0-801 · 27 lessons', 'CompTIA Security+', 'Prepare for the SY0-801 exam domain by domain, with labs and exam-style practice questions.', 'Start Security+'),
   };
 
@@ -103,7 +106,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
     body: `
 <section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Courses</span><h2>A course for every class you teach</h2><p>Start middle schoolers with block coding, move to Python and app design, then teach AP Computer Science Principles, AP Cybersecurity, AP Networking or CompTIA Security+.</p></div>
-  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.csp, courseCards.cyber, courseCards.sec].join('')}</div>
+  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.cspClass, courseCards.cyberClass, courseCards.sec].join('')}</div>
+  <p style="margin-top:18px">See every lesson before you teach it: <a href="../academy/lessons/">Rover Coding block coding curriculum (28 lessons)</a> · <a href="../academy/python/lessons/">Python Quest curriculum (21 lessons)</a> · <a href="../academy/resources/">lesson plans and slides</a>.</p>
 </div></section>
 
 <section class="block alt"><div class="wrap split">
@@ -168,6 +172,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
       ['Does it work on Chromebooks and with Google Classroom?', 'Yes. Everything runs in the web browser, so Chromebooks, laptops and tablets work. Digital classwork comes as Word files you can post in Google Classroom, and you can share course links in any LMS.'],
       ['Are the lessons aligned to standards?', 'The coding lesson plans list CSTA K-12 Computer Science Standards, California CTE Model Curriculum Standards for the ICT sector and WIDA English Language Development Standards. The AP courses follow the College Board course units.'],
       ['Can I use it with Clever?', 'Yes, your school can add CyberTeaches as a link in the Clever Portal.'],
+      ['Is there a free AP CSP or AP Cybersecurity curriculum?', 'Yes. The <a href="../academy/apcsp/">AP CSP Classroom Edition</a> and the <a href="../academy/apcyber/">AP Cybersecurity Classroom Edition</a> are free full courses for classes, with hands-on challenges, lesson plans, slides, classwork and the Teacher Dashboard.'],
+      ['Can I try it before I sign up?', 'Yes. Rover Coding Lessons 1 to 6 and Python Quest Unit 1 work without an account, so you can play them as a student would. You can also read every lesson on the <a href="../academy/lessons/">Rover Coding curriculum</a> and <a href="../academy/python/lessons/">Python Quest curriculum</a> pages.'],
     ],
   });
 
@@ -354,8 +360,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
   <table class="path">
     <thead><tr><th>Step</th><th>Course</th><th>What your student learns</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td><a href="../academy/">Rover Coding</a></td><td>Block coding: sequences, loops, if / else, variables, functions and lists, in 28 lessons of puzzles.</td></tr>
-      <tr><td>2</td><td><a href="../academy/python/">Python Quest</a></td><td>Typing real Python: commands, loops and more, in an adventure game.</td></tr>
+      <tr><td>1</td><td><a href="../academy/">Rover Coding</a></td><td>Block coding: sequences, loops, if / else, variables, functions and lists, in 28 lessons of puzzles. <a href="../academy/lessons/">See all lessons</a></td></tr>
+      <tr><td>2</td><td><a href="../academy/python/">Python Quest</a></td><td>Typing real Python: commands, loops, if / else, while loops, variables and functions, in 21 lessons of an adventure game. <a href="../academy/python/lessons/">See all lessons</a></td></tr>
       <tr><td>3</td><td><a href="../app-builder/">App Builder</a></td><td>Designing and building an app for a real problem. Good for a project-based semester.</td></tr>
       <tr><td>4</td><td><a href="../apcsp/">AP Computer Science Principles</a></td><td>A full AP course: data, algorithms, the internet and the impact of computing, with a practice exam.</td></tr>
       <tr><td>5</td><td><a href="../apcsa/">AP Computer Science A</a></td><td>Java programming the AP way: objects, loops, classes, arrays and ArrayLists, with two full practice exams.</td></tr>
@@ -410,6 +416,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 <section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Pick a game</span><h2>Block coding, Python and real apps</h2></div>
   <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app].join('')}</div>
+  <div class="chips"><a href="../academy/lessons/">All 28 Rover Coding lessons</a><a href="../academy/lessons/lesson-1-repeat-and-collect/">Lesson 1: your first loop</a><a href="../academy/python/lessons/">All 21 Python Quest lessons</a><a href="../academy/python/lessons/lesson-1-first-steps/">Python Lesson 1: first steps</a></div>
 </div></section>
 
 <section class="block alt"><div class="wrap split">
@@ -434,7 +441,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     faq: [
       ['Is it free?', 'Yes. Every game and course on CyberTeaches is free.'],
       ['Do I need to download anything?', 'No. It runs in a web browser on Chromebooks, Windows, Mac, iPad and phones. Python Quest runs real Python right in the browser.'],
-      ['Can I play without an account?', 'You can try the first Rover Coding lesson without signing in. Sign in with Google or with the login your teacher gave you to unlock every lesson and save your stars.'],
+      ['Can I play without an account?', 'Yes. Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free without signing in. Sign in with Google or with the login your teacher gave you to unlock every lesson and save your stars.'],
       ['I have never coded. Where do I start?', 'Start with Rover Coding on the Easy level. When loops and if / else feel easy, try Python Quest.'],
     ],
   });
@@ -506,7 +513,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 
   // ---------- About, Privacy, Terms, Accessibility (plain-language policy pages for schools, districts and grants) ----------
   const contactLink = '<a href="../about/#contact">contact form</a>';
-  const policyHero = (eyebrow, h1, lead) => ({ eyebrow, h1, lead: lead + `</p><p class="updated">Last updated ${POLICY_DATE}`, ctas: '' });
+  const policyHero = (eyebrow, h1, lead, date = POLICY_DATE) => ({ eyebrow, h1, lead: lead + `</p><p class="updated">Last updated ${date}`, ctas: '' });
   const prose = (inner, cls = '') => `<section class="block${cls}"><div class="wrap"><div class="prose">${inner}</div></div></section>`;
 
   // About + contact form. The form reuses the CTE pilot request collection (pilotRequests) so no rules change is needed:
@@ -582,7 +589,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     slug: 'privacy/', crumb: 'Privacy policy',
     title: 'Privacy Policy and Student Data Privacy | CyberTeaches',
     desc: 'How CyberTeaches protects student data: what we collect, who can see it, no ads and no selling data, and our COPPA, FERPA and California student privacy (SOPIPA, AB 1584) commitments.',
-    ...policyHero('Privacy policy', 'Privacy policy and student data', `This plain-language policy explains what information CyberTeaches (cyberteaches.com), run by ${esc(OPERATOR)}, collects, why, and how we protect it. It applies to the whole site, including the Teacher Dashboard and every course.`),
+    ...policyHero('Privacy policy', 'Privacy policy and student data', `This plain-language policy explains what information CyberTeaches (cyberteaches.com), run by ${esc(OPERATOR)}, collects, why, and how we protect it. It applies to the whole site, including the Teacher Dashboard and every course.`, PRIVACY_DATE),
     body: prose(`
   <nav class="toc" aria-label="On this page">${privToc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
   <div class="tldr" id="summary" style="margin-top:22px"><h2>The short version</h2><ul>
@@ -599,6 +606,10 @@ ${faq ? `<section class="block faq"><div class="wrap">
   <ul>
     <li><b>Progress on your own device.</b> Lessons played without signing in are saved in your browser (local storage), not on our servers.</li>
     <li><b>Anonymous usage statistics.</b> Google Analytics 4 counts page views, the type of device and browser, and approximate region (city or country), so we know which lessons are used. Google signals and ad personalization are turned off, and we never send names, emails, usernames or student IDs.</li>
+    <li><b>Help chat questions.</b> If you use the "Help" chat bubble, your question and the chat so far are sent to our server and to Anthropic's Claude AI to write the answer. We remove email addresses and phone numbers first, and we don't save the questions or answers. To stop misuse we keep only a daily question count under a scrambled code made from your connection, not your IP address itself. The chat can't see your account or progress. Please don't type names, passwords or private information in it.</li>
+    <li><b>AI feedback and helpers.</b> If you click an AI button, such as "Get AI feedback" on a practice exam answer or "Ask the AI coach" on a puzzle, the text you wrote (or your puzzle program) is sent to our server and to Anthropic's Claude AI to write the feedback, the same way as the help chat: email addresses and phone numbers are removed first, nothing you wrote or the feedback is saved, and we keep only daily counts under a scrambled code. Nothing is sent unless you click the button. "Explain in my language" sends only which puzzle it is and the language you pick (remembered in your browser), nothing you wrote.</li>
+    <li><b>Written quiz answers.</b> Some review quizzes have short written answers. If your teacher grades them with the AI coach, your answers (with email addresses and phone numbers removed) are sent to Anthropic's Claude AI to suggest a score and feedback. The score and feedback are saved with your quiz so you and your teacher can see them, and your teacher can change them.</li>
+    <li><b>Teacher helper.</b> Approved teachers can ask the AI for practice questions or a sub plan for a lesson. Only the lesson they pick and an optional short note are sent to Anthropic's Claude AI; no student information is sent, and nothing is saved.</li>
   </ul>
   <h3>Students who sign in</h3>
   <ul>
@@ -652,6 +663,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Google Analytics 4</b>: anonymous usage statistics as described above.</li>
     <li><b>GitHub Pages</b>: hosts the site's pages. Like any web host, it receives your IP address when pages load.</li>
     <li><b>Gmail</b>: sends emails about teacher access requests.</li>
+    <li><b>Anthropic</b> (Claude API): writes the help chat's answers and the AI feedback. It receives only the text you send, does not use it to train its AI models, and keeps it for a short time for safety checks.</li>
     <li><b>YouTube</b>: lesson videos play in privacy-enhanced mode (youtube-nocookie.com). <b>Google Fonts</b> serves the site's fonts.</li>
   </ul>
 

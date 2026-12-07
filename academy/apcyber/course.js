@@ -55,7 +55,7 @@ function lessonRow(o){
     <span class="st">${dots}${solved}/${n}${solved ? `<span class="sc" title="Lesson score out of 100">${CY.score(data.stars, o.id)}</span>` : ''}</span></a>`;
 }
 function renderHome(){
-  document.title = 'AP Cybersecurity Classroom Edition: Lessons, Labs and Teacher Tools | CyberTeaches';
+  document.title = 'Free AP Cybersecurity Curriculum for Teachers: Classroom Edition with Labs | CyberTeaches';
   const stars = CY.total(data.stars), r = CY.rank(stars), pct = r.next ? (stars - r.min) / (r.next.at - r.min) * 100 : 100;
   const nextL = CY.LESSONS.find(L => !isLocked(L.id) && !CY.done(data.stars, L.id));
   const signedOut = Cloud && Cloud.enabled && Cloud.ready && !Cloud.user;

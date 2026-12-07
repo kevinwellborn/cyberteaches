@@ -115,7 +115,7 @@ function breadcrumbs(items) {
     itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
 }
 
-const sitemap = ['', 'cte/', 'teachers/', 'homeschool/', 'learn-to-code/', 'learn-cybersecurity/', 'vocabulary/', 'about/', 'privacy/', 'terms/', 'accessibility/', 'app-builder/', 'apcybersecurity/', 'apcybersecurity/exam/', 'apcybersecurity/exam/1/', 'apcybersecurity/exam/2/', 'apcybersecurity/cyber-range/', 'apcsp/', 'apcsp/exam/', 'apcsa/', 'apcsa/exam/', 'apcsa/exam/1/', 'apcsa/exam/2/', 'securityplus/', 'networking/', 'networking/exam-1/', 'networking/exam-2/', 'networking/lab-1/', 'networking/lab-2/', 'networking/lab-3/', 'networking/lab-4/', 'networking/syllabus/', 'networking/updates/', 'academy/', 'academy/python/', 'academy/apcyber/', 'academy/resources/apcyber/', 'academy/review/unit-1/', 'academy/review/unit-1/quiz.html', 'academy/review/lessons-7-10/', 'academy/review/lessons-7-10/quiz.html', 'academy/review/unit-2/', 'academy/review/unit-2/quiz.html', 'academy/review/unit-4/', 'academy/review/unit-4/quiz.html', 'academy/review/unit-5/', 'academy/review/unit-5/quiz.html', 'academy/review/unit-6/', 'academy/review/unit-6/quiz.html', 'academy/python/review/lesson-1/', 'academy/python/review/lesson-2/', 'academy/python/review/lesson-3/', 'academy/python/review/lesson-4/', 'academy/python/review/lesson-5/', 'academy/python/review/lesson-6/', 'academy/python/review/lesson-7/', 'academy/python/review/lesson-8/', 'academy/python/review/lesson-9/', 'academy/python/review/lesson-10/', 'congressional-award-tracker/', 'award-tracker/'];
+const sitemap = ['', 'cte/', 'teachers/', 'homeschool/', 'learn-to-code/', 'learn-cybersecurity/', 'vocabulary/', 'about/', 'privacy/', 'terms/', 'accessibility/', 'app-builder/', 'apcybersecurity/', 'apcybersecurity/exam/', 'apcybersecurity/exam/1/', 'apcybersecurity/exam/2/', 'apcybersecurity/cyber-range/', 'apcsp/', 'apcsp/exam/', 'apcsa/', 'apcsa/exam/', 'apcsa/exam/1/', 'apcsa/exam/2/', 'securityplus/', 'networking/', 'networking/exam-1/', 'networking/exam-2/', 'networking/lab-1/', 'networking/lab-2/', 'networking/lab-3/', 'networking/lab-4/', 'networking/syllabus/', 'networking/updates/', 'academy/', 'academy/python/', 'academy/apcyber/', 'academy/apcsp/', 'academy/resources/', 'academy/resources/python/', 'academy/resources/apcyber/', 'academy/resources/apcsp/', 'apcybersecurity/resources/', 'academy/review/unit-1/', 'academy/review/unit-1/quiz.html', 'academy/review/lessons-7-10/', 'academy/review/lessons-7-10/quiz.html', 'academy/review/unit-2/', 'academy/review/unit-2/quiz.html', 'academy/review/unit-4/', 'academy/review/unit-4/quiz.html', 'academy/review/unit-5/', 'academy/review/unit-5/quiz.html', 'academy/review/unit-6/', 'academy/review/unit-6/quiz.html', 'academy/python/review/lesson-1/', 'academy/python/review/lesson-2/', 'academy/python/review/lesson-3/', 'academy/python/review/lesson-4/', 'academy/python/review/lesson-5/', 'academy/python/review/lesson-6/', 'academy/python/review/lesson-7/', 'academy/python/review/lesson-8/', 'academy/python/review/lesson-9/', 'academy/python/review/lesson-10/', 'congressional-award-tracker/', 'award-tracker/'];
 
 const vocabHub = [], lessonIndex = {};
 for (const course of COURSES) {
@@ -264,6 +264,11 @@ for (const course of COURSES) {
 }
 
 require('./build-landing-pages.js')({ ROOT, SITE, vocabHub, lessonIndex });
+
+// Rover Coding and Python Quest curriculum pages (one page per lesson), listed right after each course home.
+const coursePages = require('./build-course-pages.js')({ ROOT, SITE });
+for (const [home, base] of [['academy/', 'academy/lessons/'], ['academy/python/', 'academy/python/lessons/']])
+  sitemap.splice(sitemap.indexOf(home) + 1, 0, ...coursePages.filter(u => u.startsWith(base) && !(base === 'academy/lessons/' && u.startsWith('academy/python/'))));
 
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

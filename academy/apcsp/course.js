@@ -56,7 +56,7 @@ function lessonRow(o){
     <span class="st">${dots}${solved}/${n}${solved ? `<span class="sc" title="Lesson score out of 100">${CSPC.score(data.stars, o.id)}</span>` : ''}</span></a>`;
 }
 function renderHome(){
-  document.title = 'AP CSP Classroom Edition: Lessons, Labs and Teacher Tools | CyberTeaches';
+  document.title = 'Free AP CSP Curriculum for Teachers: AP Computer Science Principles Classroom Edition | CyberTeaches';
   const stars = CSPC.total(data.stars), r = CSPC.rank(stars), pct = r.next ? (stars - r.min) / (r.next.at - r.min) * 100 : 100;
   const nextL = CSPC.LESSONS.find(L => !isLocked(L.id) && !CSPC.done(data.stars, L.id));
   const signedOut = Cloud && Cloud.enabled && Cloud.ready && !Cloud.user;
