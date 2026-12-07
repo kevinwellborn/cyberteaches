@@ -112,7 +112,42 @@ ${button(TEACHER_PAGE, 'Sign in to CyberTeaches')}
   };
 }
 
+// (3) To Kevin when someone sends the CTE pilot form (/cte/#pilot) or the contact form (/about/#contact).
+// Both write pilotRequests; the contact form saves role "Contact: <topic>" and district "Not given" when blank.
+// Every field the form sent goes in the email. No "we got it" email goes back: these forms need no sign-in, so the
+// address is unchecked and anyone could make Kevin's Gmail write to strangers.
+const isContact = p => /^Contact:/.test(String((p && p.role) || ''));
+function pilotAlert(p) {
+  p = p || {};
+  const contact = isContact(p);
+  const name = oneLine(p.name) || 'Someone', email = oneLine(p.email);
+  const topic = contact ? oneLine(String(p.role).replace(/^Contact:\s*/, '')) : '';
+  const district = oneLine(p.district), state = oneLine(p.state);
+  const org = contact && district === 'Not given' ? '' : district;
+  const message = String(p.message == null ? '' : p.message).replace(/\r\n?/g, '\n').trim().slice(0, 1000);
+  let sent = oneLine(p.at); const d = new Date(sent);
+  if (sent && !isNaN(d)) sent = d.toLocaleString('en-US', {timeZone: 'America/Los_Angeles', dateStyle: 'medium', timeStyle: 'short'}) + ' Pacific';
+  const rows = contact
+    ? [['Topic', topic], ['Name', name], ['Email', email], ['School / organization', org], ['Sent', sent]]
+    : [['Name', name], ['Email', email], ['Role', oneLine(p.role)], ['District', district], ['State', state], ['School', oneLine(p.school)],
+       ['Pathways', oneLine(p.pathways)], ['Students', oneLine(p.students)], ['Sent', sent]];
+  const where = contact ? (org ? ' (' + org + ')' : '') : [district, state].filter(Boolean).join(', ');
+  const subject = contact ? `New contact message: ${topic || 'Something else'} - ${name}${where}` : `New CTE pilot request: ${name}${where ? ' (' + where + ')' : ''}`;
+  const what = contact ? 'sent a message with the contact form on cyberteaches.com/about' : 'asked for a CTE pilot with the form on cyberteaches.com/cte';
+  const noMsg = contact ? '(No message.)' : '(No message. They left "Anything else?" blank.)';
+  return {
+    subject: subject.slice(0, 160),
+    text: `${name} ${what}.\n\n${rows.map(([k, v]) => `${k}: ${v || '-'}`).join('\n')}\n\nMessage:\n${message || noMsg}\n\n` +
+      `Reply to this email to answer ${name}${email ? ' at ' + email : ''}.\nIt is also on the Admin panel (CTE pilot requests and contact messages): ${TEACHER_PAGE}`,
+    html: wrap(`<p><b>${esc(name)}</b> ${what}.</p>
+<table style="border-collapse:collapse;margin:8px 0 16px">${rows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#6b7280;vertical-align:top">${esc(k)}</td><td>${k === 'Email' && v ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : esc(v || '-')}</td></tr>`).join('\n')}</table>
+<p style="margin:0 0 4px"><b>Message</b></p>${message ? `<p style="margin:0 0 16px;padding:10px 12px;border-left:4px solid #f59e0b;background:#fffbeb;white-space:pre-line">${esc(message)}</p>` : `<p style="margin:0 0 16px;padding:10px 12px;border-left:4px solid #d1d5db;background:#f9fafb;color:#6b7280">${esc(noMsg)}</p>`}
+<p>Reply to this email to answer ${esc(name)}.</p>${button(TEACHER_PAGE, 'Open the Admin panel')}<p style="font-size:14px;color:#6b7280">It is listed under &ldquo;CTE pilot requests and contact messages&rdquo;. Sign in with your admin account.</p>`),
+    replyTo: email || undefined
+  };
+}
+
 // Send the approval note only when the status changes to approved (not on other edits, not twice).
 const justApproved = (before, after) => !!after && after.status === 'approved' && (!before || before.status !== 'approved');
 
-module.exports = {isParent, siteMatchesEmail, gradesText, requestAlert, receivedNote, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};
+module.exports = {pilotAlert, isContact, isParent, siteMatchesEmail, gradesText, requestAlert, receivedNote, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};

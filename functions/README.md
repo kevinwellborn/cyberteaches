@@ -1,12 +1,13 @@
 # Teacher access emails
 
-Three emails from two Cloud Functions in `index.js` (email text in `emails.js`):
+Four emails from three Cloud Functions in `index.js` (email text in `emails.js`):
 
 | When | Who gets the email |
 | --- | --- |
 | A teacher sends "Request teacher access" (a new `teachers/{uid}` doc) | Kevin (`ADMIN_EMAIL`), with the name, school, school website, email, the school checks below, and a link to the Admin panel. Reply goes to the teacher. |
 | Right after the request | The teacher: "We got your request, and we approve it once we verify your application." |
 | Kevin clicks **Approve** on the Admin panel (status changes to `approved`) | The teacher, with a "Sign in to CyberTeaches" button. Sent once; Reject and Remove send nothing. |
+| Someone sends the CTE pilot form (`/cte/#pilot`) or the contact form (`/about/#contact`); both add a `pilotRequests` doc (`pilotRequestAlert`) | Kevin, with every field from the form and a link to the Admin panel. Reply goes to the sender. No "we got it" email: these forms need no sign-in, so the address is unchecked. At most 40 a day (`mailUsage/pilot_<date>`); every entry still shows on the Admin panel. |
 
 Mail is sent from Kevin's Gmail (kevinwellborn714@gmail.com) with a Gmail **app password** stored in Google Secret Manager
 as `GMAIL_APP_PASSWORD`. The password is never in this repo.

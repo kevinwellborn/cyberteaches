@@ -1,6 +1,6 @@
 // node functions/test.js : checks the email text without Firebase.
 const assert = require('assert');
-const {requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, gradesText, isParent, TEACHER_PAGE} = require('./emails');
+const {pilotAlert, requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, gradesText, isParent, TEACHER_PAGE} = require('./emails');
 const {privateIp, titleOf} = require('./site-check');
 const fs = require('fs'), path = require('path');
 
@@ -109,6 +109,18 @@ assert.strictEqual(titleOf('<html><title>\n Lincoln &amp; High </title>'), 'Linc
   console.log('functions/test.js: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
 
+// Pilot form and contact form alerts (pilotRequests)
+const pa = pilotAlert({name: 'James <i>H</i>', email: 'jh@aisd.net', role: 'CTE teacher', district: 'Arlington ISD\r\nBcc: x@y.z', state: 'Texas',
+  school: 'Lamar HS', pathways: 'Cybersecurity, Programming', students: '60', message: 'Hi\nthere <b>', at: '2026-12-07T18:30:00.000Z'});
+assert(pa.subject.startsWith('New CTE pilot request: James <i>H</i> (Arlington ISD Bcc: x@y.z, Texas)') && !/[\r\n]/.test(pa.subject), 'pilot subject one line');
+for (const v of ['jh@aisd.net', 'CTE teacher', 'Texas', 'Lamar HS', 'Cybersecurity, Programming', '60', 'Hi\nthere <b>', 'Dec 7, 2026', TEACHER_PAGE]) assert(pa.text.includes(v), 'pilot text has ' + v);
+assert(pa.html.includes('James &lt;i&gt;H&lt;/i&gt;') && pa.html.includes('there &lt;b&gt;') && !pa.html.includes('<i>H</i>'), 'pilot html escaped');
+assert(pa.replyTo === 'jh@aisd.net');
+const ca = pilotAlert({name: 'Ana', email: 'ana@x.org', role: 'Contact: Accessibility problem', district: 'Not given', state: '', message: 'Buttons too small', at: 'x'});
+assert(ca.subject === 'New contact message: Accessibility problem - Ana', ca.subject);
+assert(ca.text.includes('School / organization: -') && ca.text.includes('Buttons too small') && !ca.text.includes('District:'));
+assert(pilotAlert({}).subject.startsWith('New CTE pilot request: Someone') && pilotAlert({}).replyTo === undefined);
+
 // Help chat
 const help = require('./help');
 assert.strictEqual(help.redact('mail me at kid@school.org or 555-123-4567 ok'), 'mail me at [email removed] or [number removed] ok');
@@ -173,7 +185,7 @@ console.log('help chat checks passed');
   const learn = require('./learn');
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'reviews.json'), 'utf8'));
   const w = learn.TOOLS.written;
-  assert(w.teacherOnly && data.u1 && data.up10 && data.ucy1 && data.ucy5 && Object.keys(data).length === 21);
+  assert(w.teacherOnly && data.u1 && data.up10 && data.ucy1 && data.ucy5 && Object.keys(data).length === 22);
   assert(w.prepare({review: 'u99', answers: {}}, data).error);
   const none = w.prepare({review: 'u1', answers: {qo0: ' ', qv0: 1}}, data);
   assert(none.nothing);
