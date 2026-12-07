@@ -189,6 +189,8 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .donebox .big{font-family:var(--f-display);font-weight:800;font-size:56px;color:#B7791F}
 .donebox .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 .locknote{max-width:620px;margin:30px auto;text-align:center}
+.locknote .acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
+.freenote{max-width:760px;margin:14px auto;padding:12px 16px;border:1px solid #c5d0f5;background:#f1f4ff;border-radius:10px;font-size:.95rem;line-height:1.5}
 .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
 .confetti i{position:absolute;top:-12px;width:10px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
@@ -238,3 +240,7 @@ details.guide p{margin:8px 0}
 .scene.code{background:#0B1226;color:#E6ECFF;border-radius:12px;padding:12px 16px;font:15px/1.6 var(--f-mono);white-space:pre;overflow-x:auto}
 .scene.code .cm{color:#8FA3D9;font-style:italic}
 .scene.note{background:#FFFBEA;border:1.5px solid #E9D48A;border-radius:12px;padding:12px 16px;white-space:pre-line}
+.introvid{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0}
+.introvid h2{margin:0 0 4px;font-size:clamp(20px,2.6vw,26px)}
+.introvid p{margin:0 0 10px}
+.introvid .video{max-width:900px;margin:0}

@@ -132,7 +132,7 @@ ${toolbar(L, 'plan')}
     <div>
       <h2>Before class</h2>
       <ul>
-        <li>Open Lesson ${L.id} for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP CSP tab). New classes start with only Lesson 1.1 open.</li>
+        <li>Open Lesson ${L.id} for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP CSP tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
         <li>Try the Learn step and the ${n} challenges yourself (about 15 minutes).</li>
         <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
       </ul>
@@ -476,7 +476,7 @@ table.pace th{background:#F3F6F9}
     <h1>Teach AP Computer Science Principles, lesson by lesson</h1>
     <p>Every lesson comes with a two-period lesson plan (CSTA, California CTE and WIDA standards, vocabulary with Spanish), slides with teacher notes and the CyberTeaches video, and printable classwork with an English learner page. Answer keys open only for approved teachers. Students practice online with ${CSPC.count()} hands-on challenges, and you see their stars on the Teacher Dashboard.</p></section>
   <div class="how">
-    <div><b>1. Open the lesson</b>On the Teacher Dashboard, AP CSP tab. New classes start with only Lesson 1.1 open.</div>
+    <div><b>1. Open the lesson</b>On the Teacher Dashboard, AP CSP tab. Unit 1 is free and open in new classes; open Units 2 to 5 lesson by lesson.</div>
     <div><b>2. Teach with the slides</b>Warm-up, video, key ideas and guided practice. Press N for notes.</div>
     <div><b>3. Students practice online</b>A Learn step and at least 10 challenges per lesson, with stars and ranks.</div>
     <div><b>4. Classwork and exit ticket</b>Parts A to D plus a language page. Print the answer key when signed in as a teacher.</div>
