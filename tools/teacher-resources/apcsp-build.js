@@ -430,9 +430,16 @@ function indexPage(){
   return `<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AP CSP Classroom Edition · Teacher Resources | CyberTeaches</title>
+<title>Free AP CSP Lesson Plans, Slides and Classwork | AP CSP Classroom Edition Teacher Resources</title>
 <meta name="description" content="Free AP CSP lesson plans with CSTA, California CTE and WIDA standards, slides with teacher notes, and ELL-friendly classwork with teacher-only answer keys.">
 <link rel="canonical" href="https://cyberteaches.com/academy/resources/apcsp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CyberTeaches">
+<meta property="og:title" content="Free AP CSP Lesson Plans, Slides and Classwork | AP CSP Classroom Edition Teacher Resources">
+<meta property="og:description" content="Free AP CSP lesson plans with CSTA, California CTE and WIDA standards, slides with teacher notes, and ELL-friendly classwork with teacher-only answer keys.">
+<meta property="og:url" content="https://cyberteaches.com/academy/resources/apcsp/">
+<meta property="og:image" content="https://cyberteaches.com/yt-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../../favicon.png">
 ${FONTS}
 <link rel="stylesheet" href="../resources.css">

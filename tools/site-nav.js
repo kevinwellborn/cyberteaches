@@ -47,6 +47,8 @@ const MENU = [
   { id: 'teachers', name: 'For teachers', links: [
     L('/academy/teacher.html', 'Teacher Dashboard', 'Classes, progress, lesson locks'),
     L('/academy/resources/', 'Teacher resources', 'Slides, classwork, lesson plans'),
+    L('/academy/lessons/', 'Rover Coding curriculum', 'All 28 block coding lessons'),
+    L('/academy/python/lessons/', 'Python Quest curriculum', 'All 21 Python lessons'),
     L('/academy/quiz/host.html', 'Host a Quiz Battle'),
     L('/teachers/', 'Guide for teachers'),
     L('/homeschool/', 'Homeschool'),
@@ -110,7 +112,7 @@ function crumbs(rel) {
     const idx = path.join(ROOT, acc, 'index.html');
     const name = NAMES[acc] || NAMES[seg + '/'] || (fs.existsSync(idx) ? titleOf(idx) : '');
     // /academy/ is the Rover Coding course: only Rover pages (reviews) get it as a parent.
-    if (acc === 'academy/' && !/^academy\/review\//.test(rel)) continue;
+    if (acc === 'academy/' && !/^academy\/(review|lessons)\//.test(rel)) continue;
     if (name && fs.existsSync(idx)) out.push(['/' + acc, name]);
   }
   if (file !== 'index.html') out.push(['/' + rel, NAMES[rel] || titleOf(path.join(ROOT, rel)) || file]);
