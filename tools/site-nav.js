@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const V = 3; // bump when assets/site-nav.css or assets/site-nav.js change
+const V = 4; // bump when assets/site-nav.css or assets/site-nav.js change
 const SKIP_NAMES = /^(slides|classwork|lesson-plan|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
 const SKIP_FILES = ['award-tracker/index.html'];
@@ -49,6 +49,7 @@ const MENU = [
     L('/academy/resources/', 'Teacher resources', 'Slides, classwork, lesson plans'),
     L('/academy/lessons/', 'Rover Coding curriculum', 'All 28 block coding lessons'),
     L('/academy/python/lessons/', 'Python Quest curriculum', 'All 21 Python lessons'),
+    L('/cte-curriculum/', 'CTE pathway curriculum', 'ICT, IT and CS course sequences'),
     L('/academy/quiz/host.html', 'Host a Quiz Battle'),
     L('/teachers/', 'Guide for teachers'),
     L('/homeschool/', 'Homeschool'),
@@ -65,7 +66,7 @@ const MENU = [
 
 // Which top menu is highlighted for a page.
 function section(rel) {
-  if (/^(academy\/resources\/|academy\/teacher\.html|app-builder\/teacher\.html|apcybersecurity\/resources\/|networking\/teachers\/|teachers\/|homeschool\/|vocabulary\/|learn-)/.test(rel)) return 'teachers';
+  if (/^(academy\/resources\/|academy\/teacher\.html|app-builder\/teacher\.html|apcybersecurity\/resources\/|networking\/teachers\/|teachers\/|homeschool\/|vocabulary\/|learn-|cte-curriculum\/|computer-science-curriculum\/|cybersecurity-curriculum\/|middle-school-coding\/|coding-for-kids\/)/.test(rel)) return 'teachers';
   if (/^(academy|apcsp|apcsa|apcybersecurity|ap-cyber|securityplus|networking|apnetworking|app-builder|python)\//.test(rel)) return 'courses';
   if (/^cte\//.test(rel)) return 'districts';
   if (/^(about|privacy|terms|accessibility)\//.test(rel)) return 'about';
@@ -76,6 +77,7 @@ function section(rel) {
 const NAMES = {
   'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition',
   'academy/resources/': 'Teacher resources', 'academy/resources/python/': 'Python Quest', 'academy/resources/apcyber/': 'AP Cybersecurity Classroom', 'academy/resources/apcsp/': 'AP CSP Classroom',
+  'cte-curriculum/': 'CTE pathway curriculum', 'computer-science-curriculum/': 'Computer science curriculum', 'cybersecurity-curriculum/': 'Cybersecurity curriculum', 'middle-school-coding/': 'Middle school coding', 'coding-for-kids/': 'Coding for kids and teens',
   'academy/quiz/': 'Quiz Battle', 'academy/teacher.html': 'Teacher Dashboard', 'academy/quiz/host.html': 'Host',
   'apcybersecurity/': 'AP Cybersecurity', 'apcsp/': 'AP CSP', 'apcsa/': 'AP CSA (Java)', 'securityplus/': 'Security+',
   'networking/': 'AP Networking', 'app-builder/': 'App Builder', 'app-builder/teacher.html': 'Teacher guide',
@@ -158,6 +160,7 @@ const FOOTER = [
   ['Courses', [['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/academy/apcyber/', 'AP Cybersecurity Classroom'], ['/apcybersecurity/', 'AP Cybersecurity'], ['/academy/apcsp/', 'AP CSP Classroom'], ['/apcsp/', 'AP CSP'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking'], ['/securityplus/', 'Security+']]],
   ['Practice', [['/apcybersecurity/exam/', 'AP Cybersecurity exams'], ['/apcsp/exam/', 'AP CSP exam'], ['/apcsa/exam/', 'AP CSA exams'], ['/academy/quiz/', 'Join Quiz Battle'], ['/vocabulary/', 'Vocabulary lists'], ['/learn-cybersecurity/', 'Learn cybersecurity'], ['/learn-to-code/', 'Learn to code']]],
   ['Teachers', [['/academy/teacher.html', 'Teacher Dashboard'], ['/academy/resources/', 'Teacher resources'], ['/teachers/', 'Guide for teachers'], ['/cte/', 'CTE programs and districts'], ['/homeschool/', 'Homeschool']]],
+  ['Curriculum', [['/academy/lessons/', 'Block coding curriculum'], ['/academy/python/lessons/', 'Python curriculum'], ['/computer-science-curriculum/', 'Computer science curriculum'], ['/cybersecurity-curriculum/', 'Cybersecurity curriculum'], ['/cte-curriculum/', 'CTE pathway curriculum'], ['/middle-school-coding/', 'Middle school coding'], ['/coding-for-kids/', 'Coding for kids and teens']]],
   ['More', [['/about/', 'About'], ['/about/#contact', 'Contact'], ['/#book', 'Books'], ['https://www.youtube.com/@cyberteaches', 'YouTube'], ['/congressional-award-tracker/', 'Congressional Award Tracker']]],
 ];
 function footer() {
