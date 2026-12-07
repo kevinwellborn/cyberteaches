@@ -3,7 +3,7 @@
 // so the browser only sends which question it is and the student's answer, never the question or the rubric.
 //   node tools/ai/build-frq.js           write assets/ai/frq.json
 //   node tools/ai/build-frq.js --check   exit 1 if the file is out of date (run after editing an exam's free response)
-// Keys: apcyber-1, apcyber-2 (part "0".."4"), cyclass-1..5 (Classroom Edition unit reviews, part "0", "1"), apcsp-1 (part "0".."3"), apcsa-1, apcsa-2 (part "question-part", e.g. "0-1").
+// Keys: apcyber-1, apcyber-2 (part "0".."4"), cyclass-1..5 / cspclass-1..5 (Classroom Edition unit reviews, part "0", "1"), apcsp-1 (part "0".."3"), apcsa-1, apcsa-2 (part "question-part", e.g. "0-1").
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'assets', 'ai', 'frq.json');
@@ -64,6 +64,16 @@ function build() {
       const parts = {};
       qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
       out[`cyclass-${u}`] = {exam: `AP Cybersecurity Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Cybersecurity', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
+    }
+  }
+  {
+    // AP CSP Classroom Edition: the written questions of each unit review (academy/apcsp/written.js).
+    const CSPC = load(['academy/apcsp/units.js', 'academy/apcsp/written.js'], 'CSPC');
+    for (const [u, qs] of Object.entries(CSPC.WRITTEN)) {
+      const unit = CSPC.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`cspclass-${u}`] = {exam: `AP CSP Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Computer Science Principles', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
     }
   }
   return JSON.stringify(out, null, 1) + '\n';

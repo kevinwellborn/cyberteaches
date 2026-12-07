@@ -75,7 +75,9 @@
   CSPC.openList = cls => (cls && Array.isArray(cls.cspOpen)) ? cls.cspOpen.map(String) : [CSPC.FIRST];
   // Videos from the CyberTeaches YouTube channel: short = in class (Learn page / Watch slide), long = homework link.
   CSPC.VIDEOS = {
-    '1.1': { short: '50pHRq0RJaM', long: 'jTiniP8x9Jc' }   // short = "Fast Exam Review", long = "... Explained"
+    '1.1': { short: '50pHRq0RJaM', long: 'jTiniP8x9Jc' },   // short = shorter review video (in class), long = "... Explained" (homework)
+    '1.2': { short: 'voZljQtUiuU', long: 's_MvoIPd99g' }, '1.3': { short: 'cG_l37VE_6w', long: 'RbdmoU8o6u4' },
+    '1.4': { short: 'di8ciasHWAY' }   // only one 1.4 video on the channel so far
   };
   CSPC.UNIT_VIDEOS = { 1: '224FikLOwsY', 2: 'wWikkcIrvWs', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
