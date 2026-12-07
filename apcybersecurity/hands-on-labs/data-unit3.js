@@ -15,7 +15,7 @@
   const WEB = '10.0.5.10';
   L['lab-6'] = {
     unit: 3, num: '6', title: 'Read and Write Firewall Rules', los: '3.4.B, 3.4.D', lessons: ['3.4'],
-    video: '20tSUOrLE2c',
+    video: '20tSUOrLE2c', videoAt: '2026-12-12T03:00:00Z',
     lede: 'The school\'s web server sits behind a firewall whose rule list was written in a hurry. Read each packet, trace it through the rules, fix the order bugs, and finish with a default deny.',
     breakIt: 'The IT team added a rule to block a network that keeps attacking the school. It does nothing. A broad PERMIT sits above it, and the firewall stops at the first match, so the attacker\'s traffic is allowed before the deny rule is ever checked.',
     howTo: [
@@ -120,7 +120,7 @@
   const SCAN = ['2026-11-29 01:02:11 DENY TCP 198.51.100.23:51544 -> 203.0.113.10:21', '2026-11-29 01:02:11 DENY TCP 198.51.100.23:51545 -> 203.0.113.10:22', '2026-11-29 01:02:11 DENY TCP 198.51.100.23:51546 -> 203.0.113.10:23', '2026-11-29 01:02:12 DENY TCP 198.51.100.23:51547 -> 203.0.113.10:25', '…  412 more lines from 198.51.100.23, ports 26 to 3389, in 9 seconds  …', '2026-11-29 01:02:20 DENY TCP 198.51.100.23:51960 -> 203.0.113.10:3389', '2026-11-29 07:45:10 ALLOW TCP 10.0.10.21:50110 -> 142.250.72.14:443'];
   L['lab-7'] = {
     unit: 3, num: '7', title: 'Where the Firewall Goes', los: '3.4.A, 3.4.C', lessons: ['3.4', '3.3'],
-    video: 'ziTvWyF2bn0',
+    video: 'ziTvWyF2bn0', videoAt: '2026-12-13T03:00:00Z',
     lede: 'A clinic has one firewall and one flat network, and its public appointment website keeps getting attacked. Choose the right type of firewall for each spot, move the website into a screened subnet, and read the firewall log.',
     breakIt: 'The clinic\'s appointment website sits on the same network as the patient-records server. When an attacker breaks into the website, the next machine over holds every patient\'s records, and nothing between them checks the traffic.',
     howTo: [
@@ -233,7 +233,7 @@
     .concat(u.ftpOut ? ['21/tcp                     DENY OUT    Anywhere'] : []);
   L['lab-8'] = {
     unit: 3, num: '8', title: "Turn On Your Device's Firewall", los: '4.3.C, 4.3.D', lessons: ['4.3'],
-    video: '6tpp6lSvze8',
+    video: '6tpp6lSvze8', videoAt: '2026-12-14T03:00:00Z',
     lede: 'A district HR laptop holds Social Security numbers and salaries. Harden it finding by finding: the Windows firewall and its rules, updates and anti-malware, then a Linux server with ufw and a Mac.',
     breakIt: 'A vendor added one firewall rule to make their software "just work": allow all inbound traffic from anywhere. It sits at the top of the list, so every deny rule below it never runs. The firewall looks on, but it is effectively off.',
     howTo: [

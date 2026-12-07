@@ -10,7 +10,7 @@
   // ---------------- Lab 3 ----------------
   L['lab-3'] = {
     unit: 2, num: '3', title: 'WiFi for a 200-Person School', los: '3.2.A, 3.2.B, 3.3.A, 3.3.B', lessons: ['3.2', '3.3'],
-    video: 'SqfmHzvzUSI',
+    video: 'SqfmHzvzUSI', videoAt: '2026-12-09T03:00:00Z',
     lede: 'Northgate High is opening with one WiFi network that was set up like a home router. Plan it again on the school\'s wireless controller: place the access point, split the groups, size the address pools, and lock down the logins.',
     breakIt: 'On the first day, 260 devices try to join one network whose address pool holds 100. Phones get addresses first and laptops get nothing. The shared password is on a poster, last year\'s seniors still know it, and a car parked by the front windows picks up the signal at full strength.',
     howTo: [
@@ -155,7 +155,7 @@
   const S20 = '10.0.20.0/24';
   L['lab-4'] = {
     unit: 2, num: '4', title: 'Split the Network with VLANs', los: '3.3.A, 3.3.B', lessons: ['3.3'],
-    video: 'tgCxcjNi7JE',
+    video: 'tgCxcjNi7JE', videoAt: '2026-12-10T03:00:00Z',
     lede: 'Eastside High has one flat network: staff, students, cameras, servers and guests all talk to each other. Split it into VLANs on the switch, put every port where it belongs, and write the rules between segments.',
     breakIt: 'A student lab PC picks up malware. On a flat network it can reach the file server with every grade and the staff PCs in the next room. Nothing stands in the way, so the malware moves sideways from machine to machine. That is lateral movement.',
     howTo: [
@@ -315,7 +315,7 @@
   ].join('\n');
   L['lab-5'] = {
     unit: 2, num: '5', title: 'Secure the Router and Switch', los: '3.2.A', lessons: ['3.2', '3.1'],
-    video: '37mWYJACzgE',
+    video: '37mWYJACzgE', videoAt: '2026-12-11T03:00:00Z',
     lede: 'Read the school\'s written policies, then audit the router, the switch and the VPN line by line. Every setting that breaks a policy gets fixed, and the audit has to pass at the end.',
     breakIt: 'Strangers plug laptops into hallway wall jacks and get straight onto the network. The router still accepts Telnet, so the admin password crosses the network in plain text, and a local account called admin with the password cisco123 works on every device.',
     howTo: [

@@ -9,7 +9,7 @@
   // ---------------- Lab 13 ----------------
   L['lab-13'] = {
     unit: 5, num: '13', title: 'Evil Twin and Rogue Access Point', los: '1.3.B, 3.1.A, 3.1.C', lessons: ['1.3', '3.1'],
-    video: '',
+    video: 'BnKvtEjYQYw', videoAt: '2026-12-19T03:00:00Z',
     lede: 'Two fake wireless networks have appeared at Westfield: one in the air copying the student network, and one plugged into a classroom wall jack. Find both in the scans, record the risk, and shut the doors.',
     breakIt: 'A student plugs a small access point into an unused classroom jack. It sits behind the school firewall, so friends in the parking lot connect to it and reach internal servers. Meanwhile, in the library, a fake "Westfield-Student" network pops up a box asking for school passwords.',
     howTo: [
@@ -108,7 +108,7 @@
   const macCount = s => s.flood && !s.ps ? 8192 : 24;
   L['lab-14'] = {
     unit: 5, num: '14', title: 'Flood the Switch, Then Fix It', los: '3.1.A, 3.1.B', lessons: ['3.1', '3.3'],
-    video: '',
+    video: 'KjNIxZJm5Pw', videoAt: '2026-12-20T03:00:00Z',
     lede: 'In a switch simulator, run two attacks you will read about on the exam, MAC flooding and ARP poisoning, then detect each one and fix it. The simulator is pretend: nothing leaves this page.',
     breakIt: 'One laptop sends thousands of fake MAC addresses until the switch table is full. The switch gives up and floods every frame to every port in the VLAN, so the attacker sees everyone\'s traffic. A minute later, fake ARP replies make the router\'s IP point to the same laptop.',
     howTo: [
@@ -222,7 +222,7 @@
   const mode = (s, n) => fileOf(s, n).mode;
   L['lab-15'] = {
     unit: 5, num: '15', title: 'Who Can Open This File?', los: '5.2.A, 5.2.C, 5.2.D', lessons: ['5.2'],
-    video: '',
+    video: '4tKk1Lh-IS4', videoAt: '2026-12-21T03:00:00Z',
     lede: 'A school\'s shared folder on a Linux server has permissions that let anyone read grades and edit a script that runs as root. Classify the data, fix each file with chmod, and test both sides: the right people can still get in, and nobody else can.',
     breakIt: 'grades.csv is rw-rw-rw-: any account on the server can open it and change a grade. backup.sh is rwxrwxrwx and runs every night as root, so anyone who adds one line to it controls the whole server.',
     howTo: [
@@ -338,7 +338,7 @@
   ];
   L['lab-16'] = {
     unit: 5, num: '16', title: 'Break and Fix a Login Form', los: '5.1.A, 5.1.B, 5.1.C, 5.6.E', lessons: ['5.1', '5.6'],
-    video: '',
+    video: '5q0G_DEX_q4', videoAt: '2026-12-22T03:00:00Z',
     lede: 'A practice grades app on this page builds its database query by gluing your input into the SQL. Use it normally, break it with SQL injection, find the attack in the log, then fix the code and prove the fix works. The app and every name in it are made up and run only in this page.',
     breakIt: 'Type ben and the app returns one row. Type x\' OR \'1\'=\'1 and it returns every student\'s grade, because the quote ends the text and the always-true condition becomes part of the command.',
     howTo: [

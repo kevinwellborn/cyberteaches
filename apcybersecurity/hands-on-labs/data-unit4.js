@@ -27,7 +27,7 @@
   ];
   L['lab-9'] = {
     unit: 4, num: '9', title: 'See the Traffic', los: '3.1.A, 3.1.B, 3.5.A', lessons: ['3.1', '3.5'],
-    video: '3Dk3JJR4y_Y',
+    video: '3Dk3JJR4y_Y', videoAt: '2026-12-15T03:00:00Z',
     lede: 'Open a packet capture from the school network and read it like an analyst: find a password sent in plain text, compare it with SSH, then find the on-path attack that let someone capture it.',
     breakIt: 'An IT admin logs in to a switch over Telnet. A student laptop on the same network captures the traffic, follows the stream, and reads the admin password letter by letter. No hacking of the password was needed: it crossed the network in plain text.',
     howTo: [
@@ -121,7 +121,7 @@
   ];
   L['lab-10'] = {
     unit: 4, num: '10', title: 'Find the Attack in the Logs', los: '3.5.A, 3.5.B, 3.5.C, 3.5.D, 3.5.E', lessons: ['3.5'],
-    video: '',
+    video: 'Lb-Imeis49E', videoAt: '2026-12-16T03:00:00Z',
     lede: 'Something happened on the library network this morning. Use the SIEM to read the timeline, match each piece of evidence to an attack, and choose the right detection method and tools for each part of the school.',
     breakIt: 'Each tool saw only a piece: the switch noticed a lot of new addresses, the NIDS noticed odd ARP replies, the DNS server answered strangely. Nobody connected them, and twelve people typed their passwords into a fake login page.',
     howTo: [
@@ -208,7 +208,7 @@
   const AUTH_B = ['Nov 30 03:20:01 portal web: Failed login for aadams from 198.51.100.44', 'Nov 30 03:20:02 portal web: Failed login for abrown from 198.51.100.44', 'Nov 30 03:20:02 portal web: Failed login for achen from 198.51.100.44', '…  296 more usernames, one try each, from 198.51.100.44 until 03:25  …', 'Nov 30 03:24:47 portal web: Accepted password for jlee from 198.51.100.44'];
   L['lab-11'] = {
     unit: 4, num: '11', title: 'Catch a Password Attack', los: '4.2.B, 4.2.D, 4.4.D', lessons: ['4.2', '4.4'],
-    video: '',
+    video: 'cQs9KKLEKXs', videoAt: '2026-12-17T03:00:00Z',
     lede: 'The school portal\'s login log has two incidents from last night. Tell brute force from password spraying, find the accounts that were actually broken into, then harden the login settings and add MFA.',
     breakIt: 'The portal allows 6-character passwords, never locks an account, and has no second factor. An adversary guessed one teacher\'s password in three minutes. Another tried one common password on 300 accounts, and one of them worked.',
     howTo: [
@@ -299,7 +299,7 @@
   const cur = s => s.restored || !s.week ? H.good : H.bad;
   L['lab-12'] = {
     unit: 4, num: '12', title: 'Has This File Been Changed?', los: '5.6.D', lessons: ['5.6'],
-    video: '',
+    video: 'Zu_QRNENf2E', videoAt: '2026-12-18T03:00:00Z',
     lede: 'Final grades are exported to grades.csv a week before report cards print. Record the file\'s hash, store it somewhere safe, check it again a week later, and decide what the result does and does not prove.',
     breakIt: 'A week after teachers finalize grades, one B+ quietly becomes an A+. The file looks normal, has the same name and the same size, and nobody notices until a parent asks why report cards don\'t match the gradebook.',
     howTo: [
