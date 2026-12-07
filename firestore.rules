@@ -18,13 +18,18 @@ service cloud.firestore {
     match /teachers/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'email', 'school', 'website', 'notes', 'role', 'status', 'requestedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'email', 'school', 'website', 'notes', 'role', 'subject', 'grades', 'state', 'status', 'requestedAt'])
         && request.resource.data.status == 'pending'
         && request.resource.data.name is string && request.resource.data.name.size() <= 60
         && request.resource.data.school is string && request.resource.data.school.size() <= 80
         && (!('website' in request.resource.data) || (request.resource.data.website is string && request.resource.data.website.size() <= 120))
         && (!('notes' in request.resource.data) || (request.resource.data.notes is string && request.resource.data.notes.size() <= 1000))
-        && (!('role' in request.resource.data) || request.resource.data.role in ['teacher', 'parent']);
+        && (!('role' in request.resource.data) || request.resource.data.role in ['teacher', 'parent'])
+        // What they teach (or their children's grades), and where: from the request form.
+        && (!('subject' in request.resource.data) || (request.resource.data.subject is string && request.resource.data.subject.size() <= 80))
+        && (!('state' in request.resource.data) || (request.resource.data.state is string && request.resource.data.state.size() <= 40))
+        && (!('grades' in request.resource.data) || (request.resource.data.grades is list && request.resource.data.grades.size() <= 14
+          && request.resource.data.grades.hasOnly(['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'])));
       allow update, delete: if isAdmin();
     }
     // Site settings for approved teachers (the secret that unlocks the answer key). Only the admin writes them.

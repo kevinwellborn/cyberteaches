@@ -43,7 +43,7 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 
 ## Teachers
 - Teacher Dashboard: /academy/teacher.html Guide for teachers: /teachers/
-- To get a teacher account: open the Teacher Dashboard, sign in with Google or an email and password, choose "Teacher" under "I am a", fill in your name, school, school website and an optional note, then press "Send request". The site admin checks it and approves it, usually within a day. You get an email when it is approved. Signing in with your school email helps it get approved faster.
+- To get a teacher account: open the Teacher Dashboard, sign in with Google or an email and password, choose "Teacher" under "I am a", fill in your name, school, the subject you teach, the grade or grades you teach, your state (or "Outside the US"), your school website and an optional note, then press "Send request". The site admin checks it and approves it, usually within a day. You get an email when it is approved. Signing in with your school email helps it get approved faster.
 - Create a class to get a class code. Students join with the code, or you create a username and password for each student (no email needed).
 - Choose Easy, Medium or Hard for the whole class or one student. Lock and unlock lessons. Watch stars, scores out of 100 and quiz results live. Download scores as CSV.
 - Teacher resources (/academy/resources/): lesson plans (objectives, timing, vocabulary, CSTA, California CTE ICT and WIDA standards), slides, printable classwork with English learner supports (word banks, sentence frames, pictures), digital classwork Word files for Google Classroom, unit reviews. Answer keys are for approved teachers only.
@@ -54,7 +54,7 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 ## Parents and homeschool
 - Homeschool page: /homeschool/ with a suggested path: Rover Coding, Python Quest, App Builder, AP CSP, AP CSA, AP Cybersecurity, Security+.
 - A parent does not need to know how to code. Lessons teach, puzzles and quizzes grade themselves, and resources include answer keys.
-- How a parent signs up: go to /academy/teacher.html?role=parent , sign in with Google or an email and password, choose "Parent or homeschool" under "I am a", type your family or homeschool name (website optional), and press "Send request". The site admin approves it, usually within a day, and you get an email.
+- How a parent signs up: go to /academy/teacher.html?role=parent , sign in with Google or an email and password, choose "Parent or homeschool" under "I am a", type your family or homeschool name, check your children's grades, choose your state (website optional), and press "Send request". The site admin approves it, usually within a day, and you get an email.
 - Then in the dashboard: type a class name and press "Create class". Make a username and password for each child (no email needed), or the child signs in with Google and joins with the class code. You unlock lessons and Python Quest units and see stars and scores.
 - Step-by-step page for parents: /homeschool/#start
 - Homeschool students can take AP exams at a local school that offers them: contact that school's AP coordinator early in the school year.

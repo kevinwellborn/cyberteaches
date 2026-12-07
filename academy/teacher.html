@@ -212,7 +212,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=31"></script>
+<script src="cloud.js?v=32"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
 <script src="tourney.js?v=1"></script>
@@ -946,7 +946,14 @@ function requestView(user){
         <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="parent" ${REQ_ROLE==='parent'?'checked':''}> Parent or homeschool</label></div>
       <label class="label" for="rName">Your name</label><input class="field" id="rName" maxlength="60" autocomplete="name" placeholder="e.g. Ms. Rivera" value="${esc(user.displayName||'')}">
       <label class="label" for="rSchool" id="rSchoolL">School</label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
-      <label class="label" for="rSite" id="rSiteL">School website</label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
+      <div id="rSubjectBox"><label class="label" for="rSubject">What subject do you teach?</label><input class="field" id="rSubject" maxlength="80" list="rSubjects" autocomplete="off" placeholder="e.g. Computer Science">
+        <datalist id="rSubjects">${['Computer Science','Cybersecurity','CTE / Information Technology','Technology / STEM','Math','Science','English / ELA','ELD / ESL','Social Studies','Library / Media','Special Education','Elementary (all subjects)'].map(v=>`<option value="${v}">`).join('')}</datalist>
+        <p class="muted" style="margin:4px 0 10px;font-size:14px">Pick one or type your own. More than one is fine, for example "Math and Computer Science".</p></div>
+      <span class="label" id="rGradesL">What grade or grades do you teach?</span>
+      <div class="row" role="group" aria-labelledby="rGradesL" id="rGrades" style="gap:6px 14px;flex-wrap:wrap;margin:4px 0 4px">${Cloud.GRADES.map(g=>`<label style="display:flex;gap:5px;align-items:center;cursor:pointer;min-width:3.2em"><input type="checkbox" name="rGrade" value="${g}"> ${g==='Adult'?'College / adult':g}</label>`).join('')}</div>
+      <p class="muted" style="margin:0 0 10px;font-size:14px" id="rGradesHint">Check every grade that fits.</p>
+      <label class="label" for="rState">What state?</label><select class="field" id="rState"><option value="">Choose your state</option>${Cloud.US_STATES.map(v=>`<option>${v}</option>`).join('')}</select>
+      <label class="label" for="rSite" id="rSiteL" style="margin-top:10px">School website</label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
       <p class="muted" style="margin:4px 0 10px;font-size:14px" id="rSiteHint">We use it to confirm your school. Signing in with your school email helps us approve you faster.</p>
       <label class="label" for="rNotes">Anything else? <span class="muted" style="font-weight:normal">(optional)</span></label><textarea class="field" id="rNotes" rows="4" maxlength="1000" style="resize:vertical;font:inherit" placeholder="Special requests, questions, or anything you want us to know"></textarea>
       <p class="muted" style="margin:4px 0 10px;font-size:14px">For example: the courses you plan to use, how many students you have, or a question for us.</p>
@@ -958,15 +965,21 @@ function requestView(user){
     $('#rSchool').placeholder=p?'e.g. Rivera Family Homeschool':'e.g. Lincoln High School';
     $('#rSiteL').innerHTML=p?'Website <span class="muted" style="font-weight:normal">(optional)</span>':'School website';
     $('#rSite').placeholder=p?'e.g. your homeschool co-op or blog':'e.g. lincolnhigh.org';
+    $('#rSubjectBox').hidden=p;
+    $('#rGradesL').textContent=p?'What grade or grades are your children in?':'What grade or grades do you teach?';
     $('#rSiteHint').textContent=p?'Leave it blank if you don\'t have one. You make a class for your family and add your children, no email needed for them.':'We use it to confirm your school. Signing in with your school email helps us approve you faster.' };
   app.querySelectorAll('input[name="rRole"]').forEach(r=>r.onchange=roleUi); roleUi();
   $('#reqForm').addEventListener('submit',async e=>{ e.preventDefault();
     const r=role(), name=$('#rName').value.trim(), school=$('#rSchool').value.trim(), rawSite=$('#rSite').value.trim(), site=Cloud.normalizeSite(rawSite), notes=$('#rNotes').value.trim(), msg=$('#reqMsg');
     if(!name) return msg.textContent='Type your name.'; if(!school) return msg.textContent=r==='parent'?'Type your homeschool or family name.':'Type your school.';
+    const subject=r==='parent'?'':$('#rSubject').value.trim(), grades=[...app.querySelectorAll('input[name="rGrade"]:checked')].map(c=>c.value), state=$('#rState').value;
+    if(r==='teacher'&&!subject) return msg.textContent='Type the subject you teach.';
+    if(!grades.length) return msg.textContent=r==='parent'?'Check your children\'s grade or grades.':'Check the grade or grades you teach.';
+    if(!state) return msg.textContent='Choose your state (or "Outside the US").';
     if(r==='teacher'&&!site) return msg.textContent='Type your school website, for example lincolnhigh.org.';
     if(r==='parent'&&rawSite&&!site) return msg.textContent='That website doesn\'t look right. Fix it or leave it blank.';
     $('#reqGo').disabled=true; msg.textContent='';
-    try{ await Cloud.requestTeacher(name,school,site,notes,r) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
+    try{ await Cloud.requestTeacher(name,school,site,notes,r,{subject,grades,state}) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
   });
 }
 function waitView(t){
@@ -1049,6 +1062,11 @@ async function usagePanel(){
 }
 
 // ---------- admin: approve teachers, set the answer key secret ----------
+// What they teach (or their children's grades) and their state, under the name on the Admin panel.
+function teachInfo(t){
+  const bits=[t.subject?esc(t.subject):'', t.grades&&t.grades.length?(t.role==='parent'?'Children: grade ':t.grades.length>1?'Grades ':'Grade ')+esc(Cloud.gradesText(t.grades)):'', t.state?esc(t.state):''].filter(Boolean);
+  return bits.length?`<small style="display:block;white-space:normal;margin-top:2px">${bits.join(' · ')}</small>`:'';
+}
 // What the admin sees under the school: its website, whether it answered (checked by the server), and whether the email matches it.
 function schoolCheck(t){
   if(!t.website) return '<small style="display:block" class="muted">No website given</small>';
@@ -1087,7 +1105,7 @@ function adminPanel(){
     const order={pending:0,approved:1,rejected:2};
     list.sort((a,b)=>(order[a.status]??3)-(order[b.status]??3) || (a.name||'').localeCompare(b.name||''));
     el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Teacher</th><th>School</th><th>Status</th><th>Asked</th><th></th></tr></thead><tbody>${list.map(t=>`<tr>
-      <td class="name"><b>${esc(t.name)}</b>${t.role==='parent'?' <span class="tstat approved" title="Parent or homeschool family">Parent / homeschool</span>':''}<small>${esc(t.email)}</small>${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
+      <td class="name"><b>${esc(t.name)}</b>${t.role==='parent'?' <span class="tstat approved" title="Parent or homeschool family">Parent / homeschool</span>':''}<small>${esc(t.email)}</small>${teachInfo(t)}${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
       <td><span class="tstat ${esc(t.status)}">${t.status==='pending'?'Waiting':t.status==='approved'?'Approved':'Rejected'}</span></td><td>${ago(t.requestedAt)}</td>
       <td style="white-space:nowrap">${t.status!=='approved'?`<button class="btn" data-act="approved" data-uid="${esc(t.uid)}">Approve</button> `:''}${t.status!=='rejected'?`<button class="btn" data-act="rejected" data-uid="${esc(t.uid)}">Reject</button> `:''}<button class="btn" data-act="remove" data-uid="${esc(t.uid)}" title="Delete the request; the teacher can ask again">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
     el.onclick=async e=>{ const b=e.target.closest('button[data-act]'); if(!b) return; b.disabled=true;
