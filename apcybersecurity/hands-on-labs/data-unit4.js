@@ -27,7 +27,7 @@
   ];
   L['lab-9'] = {
     unit: 4, num: '9', title: 'See the Traffic', los: '3.1.A, 3.1.B, 3.5.A', lessons: ['3.1', '3.5'],
-    video: '',
+    video: '3Dk3JJR4y_Y',
     lede: 'Open a packet capture from the school network and read it like an analyst: find a password sent in plain text, compare it with SSH, then find the on-path attack that let someone capture it.',
     breakIt: 'An IT admin logs in to a switch over Telnet. A student laptop on the same network captures the traffic, follows the stream, and reads the admin password letter by letter. No hacking of the password was needed: it crossed the network in plain text.',
     howTo: [
