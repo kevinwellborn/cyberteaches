@@ -940,6 +940,10 @@ function gate(user){
     const so=$('#so'); if(so) so.onclick=()=>Cloud.signOut();
   });
 }
+// Subjects on the teacher request form (plus "Other" with a text box).
+const REQ_SUBJECTS=['Computer Science','Cybersecurity','Information Technology / Networking','CTE (Career Technical Education)','Engineering / Robotics','Technology / STEM',
+  'Business / Marketing','Math','Science','English / ELA','ELD / ESL','World Languages','Social Studies / History','Art / Music / Media Arts','Physical Education / Health',
+  'Library / Media','Special Education','Gifted and Talented','Elementary (all subjects)','Counselor / Administrator / Coach'];
 function requestView(user){
   app.innerHTML=`<section class="hero"><span class="label">For teachers, parents and homeschools</span><h1 style="margin-top:8px">Ask for dashboard access</h1>
     <p>The dashboard is for teachers, parents and homeschool families. Tell us who you are and the site admin will approve your account, usually within a day. You are signed in as <b>${esc(user.email)}</b>.</p>
@@ -948,16 +952,17 @@ function requestView(user){
       <div class="row" role="radiogroup" style="gap:16px;flex-wrap:wrap;margin:4px 0 10px">
         <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="teacher" ${REQ_ROLE==='parent'?'':'checked'}> Teacher</label>
         <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="parent" ${REQ_ROLE==='parent'?'checked':''}> Parent or homeschool</label></div>
-      <label class="label" for="rName">Your name</label><input class="field" id="rName" maxlength="60" autocomplete="name" placeholder="e.g. Ms. Rivera" value="${esc(user.displayName||'')}">
-      <label class="label" for="rSchool" id="rSchoolL">School</label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
-      <div id="rSubjectBox"><label class="label" for="rSubject">What subject do you teach?</label><input class="field" id="rSubject" maxlength="80" list="rSubjects" autocomplete="off" placeholder="e.g. Computer Science">
-        <datalist id="rSubjects">${['Computer Science','Cybersecurity','CTE / Information Technology','Technology / STEM','Math','Science','English / ELA','ELD / ESL','Social Studies','Library / Media','Special Education','Elementary (all subjects)'].map(v=>`<option value="${v}">`).join('')}</datalist>
-        <p class="muted" style="margin:4px 0 10px;font-size:14px">Pick one or type your own. More than one is fine, for example "Math and Computer Science".</p></div>
-      <span class="label" id="rGradesL">What grade or grades do you teach?</span>
+      <p class="muted" style="margin:0 0 8px;font-size:14px">Every question with a <span style="color:#dc2626">*</span> is required.</p>
+      <label class="label" for="rName">Your name <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rName" maxlength="60" autocomplete="name" placeholder="e.g. Ms. Rivera" value="${esc(user.displayName||'')}">
+      <label class="label" for="rSchool"><span id="rSchoolL">School</span> <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
+      <div id="rSubjectBox"><label class="label" for="rSubject">What subject do you teach? <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><select class="field" id="rSubject" required><option value="">Choose your subject</option>${REQ_SUBJECTS.map(v=>`<option>${v}</option>`).join('')}<option value="Other">Other (type it below)</option></select>
+        <div id="rSubjectOtherBox" hidden><label class="label" for="rSubjectOther">Type your subject <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rSubjectOther" maxlength="80" autocomplete="off" placeholder="e.g. Math and Computer Science"></div>
+        <p class="muted" style="margin:4px 0 10px;font-size:14px">Teach more than one? Pick the main one, or choose Other and type them all.</p></div>
+      <span class="label"><span id="rGradesL">What grade or grades do you teach?</span> <span class="req" aria-hidden="true" style="color:#dc2626">*</span></span>
       <div class="row" role="group" aria-labelledby="rGradesL" id="rGrades" style="gap:6px 14px;flex-wrap:wrap;margin:4px 0 4px">${Cloud.GRADES.map(g=>`<label style="display:flex;gap:5px;align-items:center;cursor:pointer;min-width:3.2em"><input type="checkbox" name="rGrade" value="${g}"> ${g==='Adult'?'College / adult':g}</label>`).join('')}</div>
       <p class="muted" style="margin:0 0 10px;font-size:14px" id="rGradesHint">Check every grade that fits.</p>
-      <label class="label" for="rState">What state?</label><select class="field" id="rState"><option value="">Choose your state</option>${Cloud.US_STATES.map(v=>`<option>${v}</option>`).join('')}</select>
-      <label class="label" for="rSite" id="rSiteL" style="margin-top:10px">School website</label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
+      <label class="label" for="rState">What state? <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><select class="field" id="rState" required><option value="">Choose your state</option>${Cloud.US_STATES.map(v=>`<option>${v}</option>`).join('')}</select>
+      <label class="label" for="rSite" id="rSiteL" style="margin-top:10px">School website <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
       <p class="muted" style="margin:4px 0 10px;font-size:14px" id="rSiteHint">We use it to confirm your school. Signing in with your school email helps us approve you faster.</p>
       <label class="label" for="rNotes">Anything else? <span class="muted" style="font-weight:normal">(optional)</span></label><textarea class="field" id="rNotes" rows="4" maxlength="1000" style="resize:vertical;font:inherit" placeholder="Special requests, questions, or anything you want us to know"></textarea>
       <p class="muted" style="margin:4px 0 10px;font-size:14px">For example: the courses you plan to use, how many students you have, or a question for us.</p>
@@ -967,17 +972,20 @@ function requestView(user){
   const roleUi=()=>{ const p=role()==='parent';
     $('#rSchoolL').textContent=p?'Homeschool or family name':'School';
     $('#rSchool').placeholder=p?'e.g. Rivera Family Homeschool':'e.g. Lincoln High School';
-    $('#rSiteL').innerHTML=p?'Website <span class="muted" style="font-weight:normal">(optional)</span>':'School website';
+    $('#rSiteL').innerHTML=p?'Website <span class="muted" style="font-weight:normal">(optional)</span>':'School website <span class="req" aria-hidden="true" style="color:#dc2626">*</span>';
     $('#rSite').placeholder=p?'e.g. your homeschool co-op or blog':'e.g. lincolnhigh.org';
     $('#rSubjectBox').hidden=p;
     $('#rGradesL').textContent=p?'What grade or grades are your children in?':'What grade or grades do you teach?';
     $('#rSiteHint').textContent=p?'Leave it blank if you don\'t have one. You make a class for your family and add your children, no email needed for them.':'We use it to confirm your school. Signing in with your school email helps us approve you faster.' };
   app.querySelectorAll('input[name="rRole"]').forEach(r=>r.onchange=roleUi); roleUi();
+  $('#rSubject').onchange=()=>{ const o=$('#rSubject').value==='Other'; $('#rSubjectOtherBox').hidden=!o; if(o) $('#rSubjectOther').focus() };
   $('#reqForm').addEventListener('submit',async e=>{ e.preventDefault();
     const r=role(), name=$('#rName').value.trim(), school=$('#rSchool').value.trim(), rawSite=$('#rSite').value.trim(), site=Cloud.normalizeSite(rawSite), notes=$('#rNotes').value.trim(), msg=$('#reqMsg');
     if(!name) return msg.textContent='Type your name.'; if(!school) return msg.textContent=r==='parent'?'Type your homeschool or family name.':'Type your school.';
-    const subject=r==='parent'?'':$('#rSubject').value.trim(), grades=[...app.querySelectorAll('input[name="rGrade"]:checked')].map(c=>c.value), state=$('#rState').value;
-    if(r==='teacher'&&!subject) return msg.textContent='Type the subject you teach.';
+    const pick=$('#rSubject').value, other=$('#rSubjectOther').value.trim();
+    if(r==='teacher'&&!pick) return msg.textContent='Choose the subject you teach.';
+    if(r==='teacher'&&pick==='Other'&&!other) return msg.textContent='Type the subject you teach.';
+    const subject=r==='parent'?'':pick==='Other'?other:pick, grades=[...app.querySelectorAll('input[name="rGrade"]:checked')].map(c=>c.value), state=$('#rState').value;
     if(!grades.length) return msg.textContent=r==='parent'?'Check your children\'s grade or grades.':'Check the grade or grades you teach.';
     if(!state) return msg.textContent='Choose your state (or "Outside the US").';
     if(r==='teacher'&&!site) return msg.textContent='Type your school website, for example lincolnhigh.org.';
