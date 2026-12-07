@@ -21,7 +21,7 @@
 <div class="toolbar">
   <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson 1.4</span><span class="spacer"></span>
   <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
-  <button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+  <a class="btn" href="classwork-digital.docx" download="lesson-1-4-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
 </div>
 
 <section class="page">
@@ -91,6 +91,7 @@
 <script>
 // The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
 document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-1-4-answer-key.docx'));
 document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
 </script>
 </body></html>

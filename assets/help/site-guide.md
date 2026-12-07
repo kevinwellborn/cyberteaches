@@ -48,6 +48,7 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - Create a class to get a class code. Students join with the code, or you create a username and password for each student (no email needed).
 - Choose Easy, Medium or Hard for the whole class or one student. Lock and unlock lessons. Watch stars, scores out of 100 and quiz results live. Download scores as CSV.
 - Teacher resources (/academy/resources/): lesson plans (objectives, timing, vocabulary, CSTA, California CTE ICT and WIDA standards), slides, printable classwork with English learner supports (word banks, sentence frames, pictures), digital classwork Word files for Google Classroom, unit reviews. Answer keys are for approved teachers only.
+- Digital classwork (Word) for Google Classroom: every course with classwork has one (Rover Coding, Python Quest, AP Cybersecurity Classroom, AP CSP Classroom, and the review study guides and quizzes). On a classwork page press "Digital copy (Word)", upload it to Google Drive, and assign it in Google Classroom with "Make a copy for each student". Students type in the shaded boxes and turn it in. Approved teachers also get "Answer key (Word)", the same document filled in.
 - Host a Quiz Battle: /academy/quiz/host.html
 - Class tournaments, Duels and Flag Race are turned on per class in the dashboard.
 - Clever: a school can add CyberTeaches as a link in the Clever Portal.
