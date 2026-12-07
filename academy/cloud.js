@@ -286,6 +286,16 @@
     Cloud.profile = {...Cloud.profile, cy: {...((Cloud.profile || {}).cy || {}), ...cy}};
   };
 
+  // AP CSP Classroom Edition (academy/apcsp/): same shape as AP Cybersecurity, in its own field csp = {stars, reviews}.
+  Cloud.saveCsp = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), csp = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, csp}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, csp}, {merge: true});
+    Cloud.profile = {...Cloud.profile, csp: {...((Cloud.profile || {}).csp || {}), ...csp}};
+  };
+
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.

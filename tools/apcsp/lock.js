@@ -1,0 +1,24 @@
+// Encrypts the AP CSP Classroom Edition classwork answer keys (tools/apcsp/keys/lesson-1-1.html, written by
+// tools/teacher-resources/apcsp-build.js) into academy/resources/apcsp/lesson-1-1/answer-key.enc.json, with the same
+// secret as the other answer keys (tools/answer-key/crypt.js: ANSWER_KEY_SECRET or tools/answer-key/.secret).
+// Approved teachers open them in the browser (academy/resources/key-lock.js). The plain keys are git-ignored.
+//   node tools/apcsp/lock.js [lesson-1-1 ...]      encrypt all keys, or only the named lessons
+//   node tools/apcsp/lock.js --check                decrypt every committed key to check the secret matches
+const fs = require('fs'), path = require('path');
+const { encrypt, decrypt } = require('../answer-key/crypt.js');
+const KEYS = path.join(__dirname, 'keys'), RES = path.join(__dirname, '../../academy/resources/apcsp');
+const args = process.argv.slice(2);
+if (args[0] === '--check') {
+  let n = 0;
+  for (const d of fs.readdirSync(RES).filter(d => /^lesson-\d-\d+$/.test(d))) {
+    const f = path.join(RES, d, 'answer-key.enc.json'); if (!fs.existsSync(f)) { console.log(d + ': no answer key yet'); continue }
+    const html = decrypt(JSON.parse(fs.readFileSync(f, 'utf8')).html); if (!html.includes('page key')) throw new Error(d + ': not an answer key'); n++;
+  }
+  console.log('Checked', n, 'answer keys: the secret matches.'); process.exit(0);
+}
+const files = fs.readdirSync(KEYS).filter(f => /^lesson-\d-\d+\.html$/.test(f) && (!args.length || args.includes(f.replace('.html', ''))));
+for (const f of files) {
+  const dir = path.join(RES, f.replace('.html', '')); if (!fs.existsSync(dir)) throw new Error('No lesson folder for ' + f);
+  fs.writeFileSync(path.join(dir, 'answer-key.enc.json'), JSON.stringify({ html: encrypt(fs.readFileSync(path.join(KEYS, f), 'utf8')) }) + '\n');
+}
+console.log('Locked', files.length, 'answer keys');

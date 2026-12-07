@@ -17,6 +17,7 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - App Builder (/app-builder/): project course, 37 lessons. Find a real problem, design and build an app, publish it. Has a Congressional App Challenge track.
 - AP Cybersecurity, free self-study course (/apcybersecurity/): 5 units, 24 lessons, 11 labs, videos. Practice exams: /apcybersecurity/exam/ Cyber range practice: /apcybersecurity/cyber-range/
 - AP Cybersecurity Classroom Edition (/academy/apcyber/): the full classroom version with hands-on challenges in every lesson, stars, ranks, lesson locks, Teacher Dashboard progress, lesson plans, slides and classwork.
+- AP CSP Classroom Edition (/academy/apcsp/): NEW, a full classroom course for AP Computer Science Principles in the same format (Learn step, CyberTeaches video, 12 challenges per lesson, stars, ranks, lesson locks, Teacher Dashboard "AP CSP" tab, lesson plans, slides and classwork at /academy/resources/apcsp/). It is being built lesson by lesson: Lesson 1.1 Collaboration is ready, the rest show "Coming soon". The free AP CSP study guide (/apcsp/) and practice exam (/apcsp/exam/) stay as they are.
 - AP Computer Science Principles (/apcsp/): 35 lessons, labs, AP-style questions, a free full-length practice exam (/apcsp/exam/).
 - AP Computer Science A, Java (/apcsa/): 53 lessons, practice questions, 2 practice exams (/apcsa/exam/).
 - AP Networking (/networking/): labs and 2 practice exams.
