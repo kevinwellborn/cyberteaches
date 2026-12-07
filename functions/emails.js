@@ -65,14 +65,14 @@ function requestAlert(t, site) {
   return {
     subject: `New ${parent ? 'parent / homeschool' : 'teacher'} request: ${name}${school ? ' (' + school + ')' : ''}`,
     text: `${name} asked for ${parent ? 'dashboard' : 'teacher'} access on CyberTeaches.\n\n${rows.map(([k, v]) => `${k}: ${v || '-'}`).join('\n')}\nWebsite: ${website || '-'}\nEmail: ${email || '-'}\n\n` +
-      (notes ? `Their note:\n${notes}\n\n` : '') +
+      `Their note:\n${notes || '(No note. They left "Anything else?" blank.)'}\n\n` +
       `Checks:\n${list.map(([l, ok]) => (ok ? '  [ok] ' : '  [!]  ') + l).join('\n')}\n\n` +
       `Approve or reject it on the Admin panel: ${TEACHER_PAGE}\n(Sign in with your admin account.)`,
     html: wrap(`<p><b>${esc(name)}</b> asked for ${parent ? 'dashboard' : 'teacher'} access on CyberTeaches.</p>
 <table style="border-collapse:collapse;margin:8px 0 16px">${rows.map(([k, v], i) => `<tr><td style="padding:2px 12px 2px 0;color:#6b7280">${esc(k)}</td><td>${i === 0 ? `<b>${esc(v)}</b>` : esc(v || '-')}</td></tr>`).join('\n')}
 <tr><td style="padding:2px 12px 2px 0;color:#6b7280">Website</td><td>${website ? `<a href="${esc(website)}">${esc(website)}</a>` : '-'}</td></tr>
 <tr><td style="padding:2px 12px 2px 0;color:#6b7280">Email</td><td>${esc(email || '-')}</td></tr></table>
-${notes ? `<p style="margin:0 0 4px"><b>Their note</b></p><p style="margin:0 0 16px;padding:10px 12px;border-left:4px solid #f59e0b;background:#fffbeb;white-space:pre-line">${esc(notes)}</p>` : ''}
+<p style="margin:0 0 4px"><b>Their note</b></p>${notes ? `<p style="margin:0 0 16px;padding:10px 12px;border-left:4px solid #f59e0b;background:#fffbeb;white-space:pre-line">${esc(notes)}</p>` : `<p style="margin:0 0 16px;padding:10px 12px;border-left:4px solid #d1d5db;background:#f9fafb;color:#6b7280">No note. They left &ldquo;Anything else?&rdquo; blank.</p>`}
 <p style="margin:0 0 4px"><b>Checks</b></p><ul style="margin:0 0 16px;padding-left:20px">${list.map(([l, ok]) => `<li style="color:${ok ? '#166534' : '#9a3412'}">${ok ? '&#10003;' : '&#9888;'} ${esc(l)}</li>`).join('')}</ul>
 ${button(TEACHER_PAGE, 'Open the Admin panel')}<p style="font-size:14px;color:#6b7280">Sign in with your admin account to approve or reject it.</p>`),
     replyTo: email || undefined

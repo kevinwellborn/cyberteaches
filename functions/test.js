@@ -68,9 +68,11 @@ assert(sg.text.includes('Subject: Computer <Science>\nGrades: 9-12\nState: Calif
 const pg = requestAlert({name: 'Sam', role: 'parent', grades: ['3', '6'], state: 'Texas'}, null);
 assert(pg.text.includes("Children's grades: 3, 6") && !pg.text.includes('Subject:') && pg.text.includes('State: Texas'));
 assert(requestAlert({name: 'Old'}, null).text.includes('Subject: -'), 'older requests still work');
+// The note section is always there, so Kevin can tell a blank note from a missing one
+const nn = requestAlert({name: 'Pat'}, null); assert(nn.text.includes('Their note:\n(No note.') && nn.html.includes('Their note') && nn.html.includes('No note.'));
 // Fallback note when the rules are older: still counts as a parent
 assert(isParent({notes: '[Parent / homeschool | Grades: 3 | State: Texas] hi'}) && !isParent({notes: '[Subject: Math] hi'}));
-assert(!b.text.includes('Their note') && !b.html.includes('Their note'));
+assert(b.text.includes('Their note:\n(No note.') && b.html.includes('No note.'), 'blank note says so');
 assert(requestAlert({name: 'Pat', website: 'https://nope.org'}, {reachable: false, reason: 'no such website'}).text.includes('Website not found (no such website)'));
 
 // Site check safety
