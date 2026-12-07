@@ -35,14 +35,14 @@ function award(c, stars){
 // ---------- locks ----------
 // Signed out or not in a class: Unit 1 is open. In a class: only the lessons the teacher opened (classes/{code}.cspOpen,
 // Lesson 1.1 by default). Approved teachers and the admin see every lesson.
-let staff = false, inClass = false, classOpen = new Set([CSPC.FIRST]), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
+let staff = false, inClass = false, classOpen = new Set(CSPC.freeIds()), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
 const isLocked = id => {
   if(staff) return false;
-  if(!inClass) return +id.split('.')[0] !== 1;
+  if(!inClass) return +id.split('.')[0] !== CSPC.FREE_UNIT;
   return !classOpen.has(id);
 };
-const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is open to everyone. The other units open for students in a teacher\'s class: sign in and join your class.'
-  : !inClass ? 'Unit 1 is open to everyone. The other units open for students in a teacher\'s class: join your class with the code from your teacher.'
+const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 5 open in a teacher\'s class: your teacher registers for a free teacher account, then you sign in and join the class.'
+  : !inClass ? 'Unit 1 is free for everyone. Units 2 to 5 open in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens each lesson for your class when it is time. Ask your teacher!';
 
 // ---------- home ----------
@@ -75,12 +75,14 @@ function renderHome(){
   <span class="k">RETURN</span> <span class="s">"5 on the exam"</span>
 }</pre></div>
     </section>
+    ${CSPC.INTRO_VIDEO ? `<section class="introvid" aria-label="Intro video"><h2>▶ Watch: Start here with AP Computer Science Principles</h2><p class="muted">A short CyberTeaches intro to the AP CSP course and the five Big Ideas.</p><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${CSPC.INTRO_VIDEO}" title="AP Computer Science Principles intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>` : ''}
     <section class="rankcard"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">Your rank</span><h2>${esc(r.name)}</h2>
       <div class="bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
       <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
       <div class="stars" title="Stars earned">${stars} ★</div></section>
     ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=apcsp">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
-    ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=apcsp">Join your class</a> with the code from your teacher. Unit 1 is open to everyone.</p>` : ''}
+    ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=apcsp">Join your class</a> with the code from your teacher. Unit 1 is free for everyone.</p>` : ''}
+    ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 to 5, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Parents and homeschools:</b> <a href="../../homeschool/#start">get a free account</a>. <b>Students:</b> <a href="../?next=apcsp">sign in and join your class</a>.</div>` : ''}
     <p class="muted" style="margin:0">⭐ 3 stars = right on the first try · 2 stars = second try · 1 star = solved later. Your lesson score is out of 100.</p>
     ${CSPC.UNITS.map(u => {
       const os = CSPC.OUTLINE.filter(o => o.unit === u.u), ls = os.map(o => CSPC.get(o.id)).filter(Boolean);
@@ -393,7 +395,8 @@ function route(){
   if(!L){ location.hash = 'home'; return }
   if(isLocked(L.id)){
     if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
-    app.innerHTML = `<div class="locknote card"><h1>🔒 Lesson ${L.id} is locked</h1><p>${esc(lockMsg(L.id))}</p><a class="btn primary" href="#home">All lessons</a></div>`; return;
+    app.innerHTML = `<div class="locknote card"><h1>🔒 Lesson ${L.id} is locked</h1><p>${esc(lockMsg(L.id))}</p>
+      ${!inClass ? `<div class="acts"><a class="btn primary" href="../teacher.html">I'm a teacher: register free</a><a class="btn" href="../../homeschool/#start">Parent or homeschool</a><a class="btn" href="../?next=apcsp">Student: sign in and join</a><a class="btn" href="#home">All lessons</a></div>` : '<a class="btn primary" href="#home">All lessons</a>'}</div>`; return;
   }
   if(!m[2]) return renderLearn(L);
   if(m[2] === 'done') return renderDone(L);
@@ -408,7 +411,7 @@ function watchLocks(){
   clearInterval(lockTimer);
   const code = Cloud && Cloud.user && Cloud.profile && Cloud.profile.classCode;
   inClass = !!code;
-  if(!code || !Cloud.restGet){ classOpen = new Set([CSPC.FIRST]); done(); return }
+  if(!code || !Cloud.restGet){ classOpen = new Set(CSPC.freeIds()); done(); return }
   const check = () => Cloud.restGet('classes/' + code).then(c => {
     const next = new Set(CSPC.openList(c)), same = next.size === classOpen.size && [...next].every(x => classOpen.has(x));
     classOpen = next; if(!locksReady) done(); else if(!same && !/^#L.*\/\d+$/.test(location.hash)) route();
@@ -435,7 +438,7 @@ if(Cloud) Cloud.onChange(c => {
       Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; locksReady = false; watchLocks() }, () => { staffPending = false; watchLocks() }) }
     watchLocks(); route();
   }
-  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}, reviews: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set([CSPC.FIRST]); route() }
+  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}, reviews: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set(CSPC.freeIds()); route() }
   if(c.ready && !u && !locksReady){ locksReady = true; route() }
   who.innerHTML = '';
   if(u) who.insertAdjacentHTML('beforeend', `<span>👤 ${esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))}${c.profile && c.profile.className ? ' · ' + esc(c.profile.className) : ''}</span>`);

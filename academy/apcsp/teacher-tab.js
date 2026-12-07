@@ -1,6 +1,6 @@
 // Teacher Dashboard tab for the AP CSP Classroom Edition (loaded by academy/teacher.html).
 // Uses the dashboard's own globals: classes, current, roster, $, esc, foldify, applyLevelTheme, ago, Cloud.
-// Lesson locks: classes/{code}.cspOpen = [lesson ids open to students]; a class that never set it has only Lesson 1.1 open.
+// Lesson locks: classes/{code}.cspOpen = [lesson ids open to students]; a class that never set it has all of Unit 1 open (the free unit).
 // Progress: classes/{code}/students/{uid}.csp.stars = {'1.1-3': 3, ...}.
 const cspOpenRows = new Set();   // lessons expanded in the progress table
 const cspStars = s => ((s.csp || {}).stars) || {};
@@ -38,7 +38,7 @@ function renderCsp(err){
       <div class="stats" data-foldbody><div class="stat"><b>${started}</b><span class="muted">of ${n} students started</span></div>
       ${CSPC.LESSONS.map(L => { const d = roster.filter(s => CSPC.done(cspStars(s), L.id)).length; return `<div class="stat"><b>${d}</b><span class="muted">finished Lesson ${L.id}</span><div class="bar"><i style="width:${n ? d / n * 100 : 0}%;background:${CSPC.unitOf(L.unit).color}"></i></div></div>` }).join('')}</div></section></div>
     <div class="toolbar"><h2>AP CSP lessons open to students</h2><div class="spacer"></div><button class="btn" id="cspUnlockAll">Unlock all</button><button class="btn" id="cspLockAll">Lock all</button></div>
-    <p class="muted" style="margin:0 0 8px">New classes start with only Lesson 1.1 open. Tap a lesson to open or lock it for this class. Students see a lock and can't open a locked lesson. Their stars are kept. New lessons appear here as they are published.</p>
+    <p class="muted" style="margin:0 0 8px">New classes start with all of Unit 1 open (Unit 1 is free for everyone). Tap a lesson to open or lock it for this class. Students see a lock and can't open a locked lesson. Their stars are kept. New lessons appear here as they are published.</p>
     <div class="locks" id="cspLocks">${CSPC.LESSONS.map(L => { const o = L, u = CSPC.unitOf(o.unit), on = open.has(o.id);
       return `<button class="lockbtn${on ? '' : ' off'}" data-csp="${o.id}" data-color="${u.color}" aria-pressed="${on}"><span class="lnum" style="background:${on ? u.color : 'var(--line)'}">${o.id}</span><span class="ltitle">${esc(L.title)}</span><span class="lstate">${on ? 'Open' : '🔒 Locked'}</span></button>` }).join('')}</div>
     ${CSPC.OUTLINE.length > CSPC.LESSONS.length ? `<p class="muted" style="margin:8px 0 0">Coming soon: ${CSPC.UNITS.filter(u => CSPC.OUTLINE.some(o => o.unit === u.u && !CSPC.get(o.id))).map(u => 'Unit ' + u.u + ' (' + esc(u.title) + ')').join(', ')}.</p>` : ''}

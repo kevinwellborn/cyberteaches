@@ -70,9 +70,14 @@
     return { i, min: r[0], name: r[1], icon: r[2], next: next ? { at: next[0], name: next[1], icon: next[2] } : null };
   };
 
-  // Class lesson locks: classes/{code}.cspOpen = lesson ids the teacher opened. A class that never set it has only Lesson 1.1 open.
+  // Free tier (Kevin 2026-12-07): all of Unit 1 is free for everyone. Units 2-5 need a teacher's class (teachers and
+  // parents/homeschools register for a free account first). Class lesson locks: classes/{code}.cspOpen = lesson ids the
+  // teacher opened; a class that never set it has all of Unit 1 open.
+  CSPC.INTRO_VIDEO = 'H68TVGCd5QA'; // "AP Computer Science Principles: Start Here" (CyberTeaches)
+CSPC.FREE_UNIT = 1;
   CSPC.FIRST = '1.1';
-  CSPC.openList = cls => (cls && Array.isArray(cls.cspOpen)) ? cls.cspOpen.map(String) : [CSPC.FIRST];
+  CSPC.freeIds = () => CSPC.OUTLINE.filter(o => o.unit === CSPC.FREE_UNIT).map(o => o.id);
+  CSPC.openList = cls => (cls && Array.isArray(cls.cspOpen)) ? cls.cspOpen.map(String) : CSPC.freeIds();
   // Videos from the CyberTeaches YouTube channel: short = in class (Learn page / Watch slide), long = homework link.
   CSPC.VIDEOS = {
     '1.1': { short: '50pHRq0RJaM', long: 'jTiniP8x9Jc' },   // short = shorter review video (in class), long = "... Explained" (homework)
