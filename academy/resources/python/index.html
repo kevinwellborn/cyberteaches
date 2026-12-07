@@ -71,11 +71,11 @@ document.getElementById('units').innerHTML = PQ_UNITS.map(u => {
     const r = ready[l.n], quiz = window.QUIZZES && QUIZZES['py' + l.n];
     return `<article class="card" style="--c:${l.color || u.color}"><div class="num">${l.tag}</div><div>
       <span class="label">${esc(l.label)}</span><h2>${esc(l.title)}</h2><p>${esc(l.topic)}</p>
-      <div class="acts">${r ? `<a class="btn primary" href="${r.folder}/lesson-plan.html" target="_blank" rel="noopener">Lesson plan</a><a class="btn" href="${r.folder}/classwork.html" target="_blank" rel="noopener">Classwork + key</a>`
+      <div class="acts">${r ? `<a class="btn primary" href="${r.folder}/lesson-plan.html" target="_blank" rel="noopener">Lesson plan</a><a class="btn" href="${r.folder}/classwork.html" target="_blank" rel="noopener">Classwork + key</a><a class="btn" href="${r.folder}/classwork-digital.docx" download="python-${r.folder}-classwork-digital.docx" title="Student copy to type in (Word) for Google Classroom. The Word answer key is on the Classwork page (approved teachers).">Digital (Word)</a>`
         : `<span class="soon">${l.soon ? 'Lesson coming soon' : 'Lesson plan and classwork coming soon'}</span>`}
         ${quiz ? `<a class="btn quiz" href="../../quiz/host.html?lesson=py${l.n}" target="_blank" rel="noopener">⚡ Quiz Battle</a>` : ''}</div></div></article>`;
   }).join('') + reviews.map(q => `<article class="card" style="--c:#7A4BD6"><div class="num">📘</div><div><span class="label">Review</span><h2>${esc(q.name)}</h2><p>Study guide (scored out of 100) and a quiz you open from the Teacher Dashboard.</p>
-      <div class="acts"><a class="btn primary" href="../../python/${q.path}" target="_blank" rel="noopener">Study guide</a></div></div></article>`).join('') + '</div>';
+      <div class="acts"><a class="btn primary" href="../../python/${q.path}" target="_blank" rel="noopener">Study guide</a><a class="btn" href="../../python/${q.path}study-guide-digital.docx" download title="Student copy of the study guide to type in, for Google Classroom (no answer key)">Study guide · Digital</a><a class="btn" href="../../python/${q.path}quiz-digital.docx" download title="Student copy of the quiz to type in, for Google Classroom (no answer key)">Quiz · Digital</a></div></div></article>`).join('') + '</div>';
 }).join('');
 ResFold.apply(document.getElementById('units'), 'python', 'item');
 </script>
