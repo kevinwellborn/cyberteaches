@@ -3,6 +3,7 @@
 //   academy/resources/apcsp/lesson-1-1/lesson-plan.html        2-period plan: objectives, CSTA + CA CTE + WIDA, vocabulary, procedure
 //   academy/resources/apcsp/lesson-1-1/slides.html             slides with teacher notes and the CyberTeaches video
 //   academy/resources/apcsp/lesson-1-1/classwork.html          printable classwork with an ELL page; the answer key is teacher-only
+//   academy/resources/apcsp/lesson-1-1/classwork-digital.docx  typed Word copy for Google Classroom (Word key -> tools/apcsp/keys/lesson-1-1-key.docx)
 // The answer key page is NOT written into classwork.html. It goes to tools/apcsp/keys/lesson-1-1.html (git-ignored), and
 // node tools/apcsp/lock.js encrypts it into lesson-1-1/answer-key.enc.json with the answer-key secret (approved teachers open it).
 //   node tools/teacher-resources/apcsp-build.js
@@ -64,7 +65,7 @@ const SCENE_CSS = `.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b
 const toolbar = (L, here) => `<div class="toolbar">
   <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson ${L.id}</span><span class="spacer"></span>
   ${here !== 'plan' ? '<a class="btn" href="lesson-plan.html">Lesson plan</a>' : ''}${here !== 'slides' ? '<a class="btn" href="slides.html">Slides</a>' : ''}${here !== 'classwork' ? '<a class="btn" href="classwork.html">Classwork</a>' : ''}
-  ${here === 'plan' ? '<button class="btn primary" onclick="print()">Print lesson plan</button>' : here === 'classwork' ? '<button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>' : ''}
+  ${here === 'plan' ? '<button class="btn primary" onclick="print()">Print lesson plan</button>' : here === 'classwork' ? '<a class="btn" href="classwork-digital.docx" download="' + slug(L.id) + '-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>' : ''}
 </div>`;
 const head = (title, css, extra = '') => `<!doctype html>
 <html lang="en"><head>
@@ -370,11 +371,49 @@ ${pageE}
 <script>
 // The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
 document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','${slug(L.id)}-answer-key.docx'));
 document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
 </script>
 </body></html>
 `;
   return { html, key };
+}
+// ---------- digital classwork (Word) ----------
+// A typed version of the classwork for Google Classroom: every answer goes in a shaded box (BOXTABLE / ANSWERCELL markers,
+// turned into Word borders and shading by docx-finish.py). withKey = the teacher copy with every box filled in
+// (answers in red, notes in gray), which lock.js encrypts into answer-key.enc.json (docx) for approved teachers.
+function digitalHtml(L, withKey){
+  const T = L.teacher, W = T.classwork, A = W.A, B = W.B, C = W.C, E = W.E;
+  const words = L.vocab.slice(0, 5), order = seeded(words.length, L.id.charCodeAt(2) * 7 + 3), meaningAt = order.map(i => words[i][1]);
+  const fill = (main, why) => withKey ? `<b>${esc(main)}</b>${why ? ' &nbsp;<i>' + esc(why) + '</i>' : ''}` : '';
+  const box = (lines, ans) => `<p>BOXTABLE</p><table><tr><td>${withKey && ans ? ans : '&nbsp;<br>'.repeat(lines - 1) + '&nbsp;'}</td></tr></table>`;
+  const sceneTxt = sc => !sc ? '' : sc.note ? `<blockquote><p>${esc(sc.note).replace(/\n/g, '<br>')}</p></blockquote>`
+    : sc.code ? `<pre>${esc(sc.code)}</pre>` : sc.email ? `<blockquote><p>${[['From', sc.email.from], ['Subject', sc.email.subject]].filter(x => x[1]).map(x => `<b>${x[0]}:</b> ${esc(x[1])}`).join('<br>')}<br>${esc(sc.email.body).replace(/\n/g, '<br>')}</p></blockquote>`
+    : sc.chat ? `<blockquote><p>${sc.chat.map(m => `<b>${esc(m[0])}:</b> ${esc(m[1])}`).join('<br>')}</p></blockquote>` : sc.paper ? `<blockquote><p>${esc(sc.paper).replace(/\n/g, '<br>')}</p></blockquote>` : '';
+  let q = 0;
+  const head = `<h1>AP CSP · Lesson ${L.id}: ${esc(L.title)}${withKey ? ' · Answer key' : ''}</h1>
+<p>${withKey ? '<b>Teacher answer key.</b> Answers are in red, notes in gray. Questions match the digital student copy.' : 'CyberTeaches · AP CSP Classroom Edition · Classwork (digital). Type your answers in the shaded boxes.'}</p>
+${withKey ? '' : '<p><b>Name:</b> ______________________ &nbsp; <b>Date:</b> ____________</p>'}
+<p><b>Words to use:</b> ${L.vocab.map(w => esc(w[0])).join(' · ')}</p>`;
+  const partA = `<h2>Part A · ${esc(A.title)}</h2><p><i>${esc(A.instr)}</i></p>
+<p>GRIDTABLE</p><table><tr><th>#</th>${A.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr>${A.rows.map(r => `<tr><td>${++q}</td><td>${esc(r[0])}</td>${r.slice(1).map(c => `<td>ANSWERCELL${withKey ? fill(c) : '&nbsp;'}</td>`).join('')}</tr>`).join('')}</table>`;
+  const partB = `<h2>Part B · ${esc(B.title)}</h2>${sceneTxt(B.scene)}${B.qs.map(x => `<p><b>${++q}.</b> ${esc(x[0])}</p>${box(Math.max(2, x[1] + 1), fill(x[2]))}`).join('')}`;
+  const partC = `<h2>Part C · ${esc(C.title)}</h2><p><i>${esc(C.instr)}</i></p>${C.items.map(x => `<p><b>${++q}.</b> ${esc(x[0])}</p>${box(3, fill(x[1]))}`).join('')}`;
+  const partD = `<h2>Part D · AP-style questions</h2><p><i>Type the letter of the best answer in the box.</i></p>${W.D.map(d => `<p><b>${++q}.</b> ${esc(d.q)}</p>${d.a.map((a, i) => `<p>&nbsp;&nbsp;&nbsp;${'ABCD'[i]}) ${esc(a)}</p>`).join('')}${box(1, fill('ABCD'[d.c] + ') ' + d.a[d.c]))}`).join('')}
+<h2>Reflect</h2><p>${esc(W.reflect[0])}</p>${box(4, fill(W.reflect[1]))}`;
+  const partE = `<h2>Part E · Words and pictures</h2><p><i>Type the letter of the matching meaning next to each word.</i></p>
+<p><b>Meanings</b></p>${meaningAt.map((m, i) => `<p><b>${'abcde'[i]})</b> ${esc(m)}</p>`).join('')}
+<p>GRIDTABLE</p><table><tr><th>#</th><th>Word</th><th>Letter</th></tr>${words.map((w, i) => `<tr><td>${i + 1}</td><td><b>${esc(w[0])}</b> (${esc(w[2] || '')})</td><td>ANSWERCELL${withKey ? fill('abcde'[order.indexOf(i)]) : '&nbsp;'}</td></tr>`).join('')}</table>
+<p><i>Type the letter of the best answer.</i></p>${E.pics.map(pc => `<p><b>${++q}.</b> ${esc(pc[0])}</p><p>&nbsp;&nbsp;&nbsp;${pc[1].map((o, i) => `${'abc'[i]}) ${esc(o)}`).join(' &nbsp; ')}</p>${box(1, fill('abc'[pc[2]] + ') ' + pc[1][pc[2]]))}`).join('')}
+<p><i>Finish each sentence. Use the word bank:</i> ${E.bank.map(b => `[ ${esc(b)} ]`).join(' ')}</p>${E.frames.map(f => `<p><b>${++q}.</b> ${esc(f[0]).replace('___', '______')}</p>${box(1, fill(f[1]))}`).join('')}
+${withKey ? `<h2>Exit ticket</h2><p>Answers to the exit ticket on the last slide:</p>${box(1, fill(T.exit.a))}` : ''}`;
+  return `<!doctype html><html><head><meta charset="utf-8"></head><body>${head}${partA}${partB}${partC}${partD}<p>PAGEBREAK</p>${partE}</body></html>`;
+}
+function writeDocx(html, out, withKey){
+  const tmp = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cspdoc-')), f = path.join(tmp, 'c.html');
+  fs.writeFileSync(f, html);
+  require('child_process').execFileSync('python3', [path.join(__dirname, 'docx-finish.py'), f, out, ...(withKey ? ['key'] : [])]);
+  fs.rmSync(tmp, {recursive: true, force: true});
 }
 function onlineAnswer(c){
   const t = s => strip(s);
@@ -467,5 +506,8 @@ for (const L of CSPC.LESSONS) {
   const cw = classwork(L);
   fs.writeFileSync(path.join(dir, 'classwork.html'), cw.html);
   fs.writeFileSync(path.join(KEYS, slug(L.id) + '.html'), cw.key);
+  // Word: the student digital copy is public; the filled-in key goes to tools/apcsp/keys/ for lock.js (needs pandoc).
+  writeDocx(digitalHtml(L, false), path.join(dir, 'classwork-digital.docx'), false);
+  writeDocx(digitalHtml(L, true), path.join(KEYS, slug(L.id) + '-key.docx'), true);
 }
 console.log('Built teacher resources for', CSPC.LESSONS.length, 'lessons. Answer keys in tools/apcsp/keys/ (encrypt with tools/apcsp/lock.js).');
