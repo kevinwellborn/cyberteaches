@@ -1,6 +1,6 @@
 // node functions/test.js : checks the email text without Firebase.
 const assert = require('assert');
-const {requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, TEACHER_PAGE} = require('./emails');
+const {requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, gradesText, isParent, TEACHER_PAGE} = require('./emails');
 const {privateIp, titleOf} = require('./site-check');
 const fs = require('fs'), path = require('path');
 
@@ -58,6 +58,18 @@ assert(b.text.includes('[ok] Website found: "Lincoln High School"') && b.text.in
 // Teacher's optional note goes in both versions, escaped in HTML, and is left out when empty
 const nb = requestAlert({name: 'Pat', email: 'pat@x.org', notes: 'Can I get <b>Python</b> too?\r\nThanks'}, null);
 assert(nb.text.includes('Their note:\nCan I get <b>Python</b> too?\nThanks') && nb.html.includes('Can I get &lt;b&gt;Python&lt;/b&gt; too?'));
+// Subject, grades and state from the form go in the alert email; grades are shortened the same way as on the Admin panel.
+const gc = /Cloud\.gradesText = (list => \{[\s\S]*?\n  \});/.exec(src); assert(gc, 'found Cloud.gradesText'); const clientGrades = eval(gc[1]);
+for (const [list, want] of [[['6', '7', '8'], '6-8'], [['9', '10'], '9, 10'], [['K', '1', '2', '5'], 'K-2, 5'], [['12', '6', '7', '8', '10', 'Adult'], '6-8, 10, 12, College / adult'], [[], ''], [undefined, '']]) {
+  assert.strictEqual(gradesText(list), want, 'server grades ' + list); assert.strictEqual(clientGrades(list), want, 'client grades ' + list);
+}
+const sg = requestAlert({name: 'Pat', email: 'pat@x.org', subject: 'Computer <Science>', grades: ['9', '10', '11', '12'], state: 'California'}, null);
+assert(sg.text.includes('Subject: Computer <Science>\nGrades: 9-12\nState: California') && sg.html.includes('Computer &lt;Science&gt;') && sg.html.includes('9-12'));
+const pg = requestAlert({name: 'Sam', role: 'parent', grades: ['3', '6'], state: 'Texas'}, null);
+assert(pg.text.includes("Children's grades: 3, 6") && !pg.text.includes('Subject:') && pg.text.includes('State: Texas'));
+assert(requestAlert({name: 'Old'}, null).text.includes('Subject: -'), 'older requests still work');
+// Fallback note when the rules are older: still counts as a parent
+assert(isParent({notes: '[Parent / homeschool | Grades: 3 | State: Texas] hi'}) && !isParent({notes: '[Subject: Math] hi'}));
 assert(!b.text.includes('Their note') && !b.html.includes('Their note'));
 assert(requestAlert({name: 'Pat', website: 'https://nope.org'}, {reachable: false, reason: 'no such website'}).text.includes('Website not found (no such website)'));
 
