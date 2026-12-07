@@ -12,13 +12,17 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - YouTube lessons: https://www.youtube.com/@cyberteaches
 
 ## Courses
+- There are two kinds of courses (compare them at /#compare):
+  - Classroom courses, for a teacher and their class: students join a class with a code, the teacher sees progress on the Teacher Dashboard, sets lesson locks and gets a teacher kit (lesson plans, slides, classwork, locked answer keys). These are AP Cybersecurity Classroom Edition, AP CSP Classroom Edition, Rover Coding, Python Quest and App Builder. Students can still try them on their own.
+  - Self-study courses, for learning on your own at your own pace with no class needed: AP Cybersecurity (self-study), AP CSP (self-study), AP CSA, AP Networking and Security+.
+  - AP Cybersecurity and AP CSP come in BOTH kinds. Same AP topics. Teachers with a class should use the Classroom Edition (/academy/apcyber/, /academy/apcsp/). Students studying alone, or with the book, should use the self-study course (/apcybersecurity/, /apcsp/). Both are free. Every course home page has a colored bar at the top saying which kind it is.
 - Rover Coding (/academy/): block coding. 28 lessons, 840 puzzles. Snap blocks together to drive a rover: sequences, repeat loops, repeat until, if / else, variables, functions and lists, then tank battles. Three levels: Easy, Medium and Hard, for different grades, ages or experience. Stars for each puzzle, army-style ranks, class leaderboards, unit reviews and unit certificates.
 - Python Quest (/academy/python/): type real Python to guide an explorer through a jungle temple. 21 lessons in 7 units: commands, for loops, if, if / else, while loops, variables and functions. Videos, hints, friendly error messages, study guides, quizzes, certificates.
 - App Builder (/app-builder/): project course, 37 lessons. Find a real problem, design and build an app, publish it. Has a Congressional App Challenge track.
 - AP Cybersecurity, free self-study course (/apcybersecurity/): 5 units, 24 lessons, 11 labs, videos. Practice exams: /apcybersecurity/exam/ Cyber range practice: /apcybersecurity/cyber-range/
 - AP Cybersecurity Classroom Edition (/academy/apcyber/): the full classroom version with hands-on challenges in every lesson, stars, ranks, lesson locks, Teacher Dashboard progress, lesson plans, slides and classwork.
 - AP CSP Classroom Edition (/academy/apcsp/): NEW, a full classroom course for AP Computer Science Principles in the same format (Learn step, CyberTeaches video, 12 challenges per lesson, stars, ranks, lesson locks, Teacher Dashboard "AP CSP" tab, lesson plans, slides and classwork at /academy/resources/apcsp/). It is being built unit by unit: Unit 1 Creative Development (Lessons 1.1 to 1.4) is ready and FREE for everyone (no sign-up needed), with a Unit 1 review (study guide, quiz, written answers with AI feedback) and a Unit 1 certificate; Units 2 to 5 show "Coming soon" and, once built, need a free teacher or parent/homeschool account (students join a class with a code). New classes start with all of Unit 1 open. The free AP CSP study guide (/apcsp/) and practice exam (/apcsp/exam/) stay as they are.
-- AP Computer Science Principles (/apcsp/): 35 lessons, labs, AP-style questions, a free full-length practice exam (/apcsp/exam/).
+- AP CSP, free self-study course (/apcsp/): 35 lessons, labs, AP-style questions, a free full-length practice exam (/apcsp/exam/).
 - AP Computer Science A, Java (/apcsa/): 53 lessons, practice questions, 2 practice exams (/apcsa/exam/).
 - AP Networking (/networking/): labs and 2 practice exams.
 - CompTIA Security+ SY0-801 (/securityplus/): 27 lessons, labs, exam-style questions.
