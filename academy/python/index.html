@@ -233,6 +233,9 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;margin-top:10px}
 .vocab b{font-family:var(--f-display)}
 .video{max-width:1000px;margin:0 auto}
+.tourvid{max-width:760px;margin:14px 0 4px}
+.tourvid summary{cursor:pointer;font-weight:700;padding:6px 0}
+.tourvid .video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block}
 .vstage{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#0E2A22,#1F4B36);border-radius:20px;overflow:hidden;color:#F2F7F4;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 22px 70px}
 .vstage.lava{background:linear-gradient(160deg,#1A0A07,#4A1A0C)}
 .vleft{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
@@ -294,6 +297,8 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
     </div>
     <canvas id="heroArt" width="480" height="300" aria-label="The explorer in the jungle temple"></canvas>
   </section>
+  <!-- Intro video: set data-yt to the 11-character YouTube id once the Python Quest explainer is uploaded. Stays hidden while empty. -->
+  <details class="tourvid" id="introVideo" data-yt="" hidden><summary>Watch: Python Quest in a few minutes</summary><div class="video"></div></details>
   <p class="lock-note" id="lockNote" hidden></p>
   <section class="pyrank" id="rankBox"></section>
   <section class="quest" id="questBox"></section>
@@ -301,6 +306,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
   <section class="gear" id="gearBox"></section>
 </main>
 
+<script>(function(){var d=document.getElementById('introVideo');if(!d)return;var id=(d.getAttribute('data-yt')||'').trim();if(!/^[\w-]{11}$/.test(id))return;d.querySelector('.video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Python Quest: write real Python in a jungle temple game" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';d.hidden=false;try{d.open=!localStorage.getItem('pq-intro-seen')}catch(e){d.open=true}d.addEventListener('toggle',function(){try{localStorage.setItem('pq-intro-seen','1')}catch(e){}})})()</script>
 <main id="learn" class="wrap" hidden>
   <div class="learn">
     <div class="learn-top"><button class="btn small" id="learnBack">← Lessons</button><h1 id="learnTitle"></h1><span class="spacer"></span><div class="sdots" id="sdots"></div></div>
