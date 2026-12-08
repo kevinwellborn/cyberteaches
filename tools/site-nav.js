@@ -78,6 +78,7 @@ const EDITIONS = {
   'academy/aiolympiad/index.html': { kind: 'class', what: 'AI Olympiad Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and real Python challenges.', twin: ['/ai-olympiad/', 'Studying on your own? Free self-study version'] },
   'ai-olympiad/index.html': { kind: 'self', what: 'AI Olympiad self-study course', who: 'learn on your own at your pace, with Python you run in the browser.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
   'ai-olympiad/unit-2/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 2', who: 'learn on your own at your pace, with Python you run in the browser.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-3/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 3', who: 'learn on your own at your pace, with Python you run in the browser.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
   'academy/index.html': { kind: 'class', what: 'Rover Coding', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'academy/python/index.html': { kind: 'class', what: 'Python Quest', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'app-builder/index.html': { kind: 'class', what: 'App Builder', who: 'a classroom course with a class gradebook. Anyone can also build on their own.' },
