@@ -7,6 +7,7 @@
 // Uses teacher.html's globals: roster, current, esc, Cloud. Needs /assets/ai/ai.js (CTAI); hidden while the AI helpers are off.
 (function(){
   let qdata = null, loading = null;
+  const GRADE_AT_ONCE = 5;   // "Grade all" grades this many students at the same time
   const on = () => !!(window.CTAI && CTAI.on());
   const data = () => qdata ? Promise.resolve(qdata) : (loading = loading || fetch('/assets/ai/reviews.json?v=2').then(r => r.json()).then(d => (qdata = d)));
   const hasWritten = r => !!(r && r.answers && Object.keys(r.answers).some(k => /^qo\d+$/.test(k)));
@@ -78,13 +79,20 @@
     if (t.closest('.wr-all')) {
       const list = ungraded(cur.rk); if (!list.length) return;
       if (!confirm(`Grade ${list.length} student${list.length > 1 ? 's' : ''} with the AI coach? You can check and change every score after.`)) return;
-      t.disabled = true; let done = 0, failed = 0;
-      for (const s of list) {
-        status(`Grading ${done + failed + 1} of ${list.length}: ${s.name || 'Student'}…`);
-        try { const r = await gradeOne(s.uid, cur.rk); done++; if (s.uid === cur.uid) cur.result = r }
-        catch (err) { failed++; if (/limit|resting|sign in/i.test(err.message)) { status(err.message); break } }
-      }
-      draw(); status(`Done: ${done} graded${failed ? `, ${failed} could not be graded (try them again)` : ''}. Open each student to check the scores.`, !failed);
+      // Several students at a time (each one takes about 10 to 15 seconds), well under the 40 a minute limit in functions/learn.js.
+      t.disabled = true; let done = 0, failed = 0, next = 0, stop = '';
+      const show = () => status(`Grading… ${done + failed} of ${list.length} done`);
+      const worker = async () => {
+        while (!stop && next < list.length) {
+          const s = list[next++];
+          try { const r = await gradeOne(s.uid, cur.rk); done++; if (s.uid === cur.uid) cur.result = r }
+          catch (err) { failed++; if (/limit|resting|sign in|a lot of feedback/i.test(err.message)) stop = err.message }
+          show();
+        }
+      };
+      show();
+      await Promise.all(Array.from({length: Math.min(GRADE_AT_ONCE, list.length)}, worker));
+      draw(); status(stop ? `${done} graded. ${stop}` : `Done: ${done} graded${failed ? `, ${failed} could not be graded (try them again)` : ''}. Open each student to check the scores.`, !failed && !stop);
       return }
   }
   // One listener for every table (Rover and Python): open the panel from a chip.
