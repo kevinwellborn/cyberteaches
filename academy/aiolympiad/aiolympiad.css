@@ -259,3 +259,6 @@ details.guide p{margin:8px 0}
 .pysol{margin:8px 10px 10px}
 .pysolcode{margin:6px 0 0;padding:10px 12px;background:#0B1226;color:#E6ECFF;border-radius:10px;font:14px/1.5 var(--f-mono);white-space:pre;overflow-x:auto}
 code,.mono,.scene.code,.pyed textarea,.pyout,.pysolcode,.spot.mono .spotline{font-variant-ligatures:none}
+.pyimgs img{display:block;max-width:100%;margin:8px auto;background:#fff;border-radius:8px}
+.pyimgs:empty{display:none}
+.pyimgs{background:#060b18;padding:4px 10px}

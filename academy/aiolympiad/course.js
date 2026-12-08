@@ -66,7 +66,7 @@ function renderHome(){
         <h1>AI Olympiad<small>Get ready for USAAIO Round 1</small></h1>
         <p>Learn the Python, data skills and math behind machine learning, from your very first line of code. Every lesson is a 50-minute class with a short Learn step and 12 challenges, including real Python that runs right in your browser. Round 1 is on ${AIO.ROUND1.date}.</p>
         <div class="acts">${nextL ? `<a class="btn gold" href="#L${nextL.id}">${AIO.solved(data.stars, nextL.id) ? 'Continue' : 'Start'} Lesson ${nextL.id}</a>` : ''}
-          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide</a><a class="btn" href="../../ai-olympiad/">Self-study version</a></div></div>
+          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide: Unit 1</a><a class="btn" href="teacher-guide-2.html">Unit 2</a><a class="btn" href="../../ai-olympiad/">Self-study version</a></div></div>
       <div class="codecard" aria-hidden="true"><div class="cbar"><i></i><i></i><i></i></div><pre><span class="k">def</span> predict(x):
     <span class="k">return</span> m * x + b
 
@@ -378,22 +378,27 @@ const handlers = {
 const PY = (() => {
   const URL0 = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
   const SRC = `importScripts('${URL0}pyodide.js');
-const ready = loadPyodide({indexURL: '${URL0}'}).then(p => { postMessage({ready: true}); return p }, e => { postMessage({ready: false, error: String(e && e.message || e)}); throw e });
+const ready = loadPyodide({indexURL: '${URL0}'}).then(p => { p.runPython(PRE); postMessage({ready: true}); return p }, e => { postMessage({ready: false, error: String(e && e.message || e)}); throw e });
+// Charts draw off-screen (Agg) and are sent back as PNG pictures; plt.show() does not warn about it.
+const PRE = 'import os, warnings\\nos.environ["MPLBACKEND"] = "AGG"\\nwarnings.filterwarnings("ignore", message=".*non-interactive.*")\\nwarnings.filterwarnings("ignore", message=".*FigureCanvasAgg.*")\\nwarnings.filterwarnings("ignore", message=".*non-GUI backend.*")';
+const SNAP = 'import sys\\n_imgs = []\\nif "matplotlib.pyplot" in sys.modules:\\n    import io, base64\\n    import matplotlib.pyplot as _plt\\n    for _n in _plt.get_fignums():\\n        _b = io.BytesIO()\\n        _plt.figure(_n).savefig(_b, format="png", dpi=90, bbox_inches="tight")\\n        _imgs.append(base64.b64encode(_b.getvalue()).decode())\\n    _plt.close("all")\\n",".join(_imgs)';
+const pics = async p => { try { const r = await p.runPythonAsync(SNAP); return r ? String(r).split(',') : [] } catch(e){ return [] } };
 const last = e => { const t = String(e && e.message || e).trim().split('\\n').filter(Boolean); return t[t.length - 1] || 'Error' };
 onmessage = async ev => {
   const {id, code, test} = ev.data; let out = '';
   let p; try { p = await ready } catch(e){ postMessage({id, ok: false, out, error: 'Python could not load. Check your internet connection and try again.'}); return }
   p.setStdout({batched: s => { out += s + '\\n' }}); p.setStderr({batched: s => { out += s + '\\n' }});
   const g = p.globals.get('dict')();
+  try { await p.loadPackagesFromImports(code + '\\n' + (test || '')) } catch(e){}
   try {
     const r = await p.runPythonAsync(code, {globals: g});
     if(test){
       g.set('_out', out); g.set('_code', code);
-      try { await p.runPythonAsync(test, {globals: g}); postMessage({id, ok: true, out}) }
-      catch(e){ const l = last(e); postMessage({id, ok: false, out, fail: l.replace(/^AssertionError:?\\s*/, '') || 'Not quite yet.', error: /^AssertionError/.test(l) ? '' : l}) }
-    } else postMessage({id, ok: true, out, value: r === undefined || r === null || typeof r === 'object' ? '' : String(r)});
+      try { await p.runPythonAsync(test, {globals: g}); postMessage({id, ok: true, out, imgs: await pics(p)}) }
+      catch(e){ const l = last(e); postMessage({id, ok: false, out, imgs: await pics(p), fail: l.replace(/^AssertionError:?\\s*/, '') || 'Not quite yet.', error: /^AssertionError/.test(l) ? '' : l}) }
+    } else postMessage({id, ok: true, out, imgs: await pics(p), value: r === undefined || r === null || typeof r === 'object' ? '' : String(r)});
     if(r && r.destroy) r.destroy();
-  } catch(e){ postMessage({id, ok: false, out, error: last(e)}) }
+  } catch(e){ postMessage({id, ok: false, out, imgs: await pics(p), error: last(e)}) }
   g.destroy();
 };`;
   let w = null, loaded = false, seq = 0; const waits = {}, onLoad = [];
@@ -425,8 +430,8 @@ function pyCell(el, start, opts = {}){
   let saved = null; try { saved = opts.key ? localStorage.getItem(opts.key) : null } catch(e){}
   el.innerHTML = `<div class="pyed"><div class="pybar"><span>🐍 Python</span><span class="spacer"></span><button type="button" class="btn small pyrun">▶ ${esc(opts.label || 'Run')}</button><button type="button" class="btn small pyreset" title="Start over with the original code">↺ Reset</button></div>
     <textarea spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Python code"></textarea>
-    <pre class="pyout" aria-live="polite" hidden></pre>${opts.sol ? '<button type="button" class="btn small pysol" hidden>Show a solution</button>' : ''}</div>`;
-  const ta = $('textarea', el), out = $('.pyout', el), runBtn = $('.pyrun', el);
+    <pre class="pyout" aria-live="polite" hidden></pre><div class="pyimgs"></div>${opts.sol ? '<button type="button" class="btn small pysol" hidden>Show a solution</button>' : ''}</div>`;
+  const ta = $('textarea', el), out = $('.pyout', el), runBtn = $('.pyrun', el), imgs = $('.pyimgs', el);
   ta.value = saved != null ? saved : start;
   const fit = () => { ta.style.height = 'auto'; ta.style.height = Math.max(90, ta.scrollHeight + 4) + 'px' };
   ta.addEventListener('input', () => { fit(); if(opts.key) try { localStorage.setItem(opts.key, ta.value) } catch(e){} });
@@ -440,12 +445,13 @@ function pyCell(el, start, opts = {}){
   let runs = 0;
   const show = (r, note) => { out.hidden = false; out.className = 'pyout' + (r.ok === false && r.error ? ' err' : '');
     out.textContent = (r.out || '') + (r.value ? r.value + '\n' : '') + (r.error ? (r.out ? '\n' : '') + r.error : '') || note || '(no output)';
+    imgs.innerHTML = (r.imgs || []).filter(Boolean).map(b => `<img alt="Chart made by the code" src="data:image/png;base64,${b}">`).join('');
     runs++; const sb = $('.pysol', el); if(sb && runs >= 3) sb.hidden = false };
   const go = async test => {
-    runBtn.disabled = true; out.hidden = false; out.className = 'pyout'; out.textContent = PY.loaded ? 'Running…' : 'Loading Python (first time only, about 10 seconds)…';
+    runBtn.disabled = true; out.hidden = false; out.className = 'pyout'; out.textContent = !PY.loaded ? 'Loading Python (first time only, about 10 seconds)…' : /^\s*(import|from)\s+(numpy|pandas|matplotlib)/m.test(ta.value) ? 'Running… (the first time a library is used it takes a few seconds to load)' : 'Running…'; imgs.innerHTML = '';
     const r = await PY.run(ta.value, test); runBtn.disabled = false; show(r, test && r.ok ? '(no output)' : ''); return r };
   runBtn.onclick = () => go('');
-  $('.pyreset', el).onclick = () => { ta.value = start; ta.dispatchEvent(new Event('input')); out.hidden = true };
+  $('.pyreset', el).onclick = () => { ta.value = start; ta.dispatchEvent(new Event('input')); out.hidden = true; imgs.innerHTML = '' };
   const sb = $('.pysol', el); if(sb) sb.onclick = () => { if(!confirm('Show a solution? You can still solve it yourself, but try your own idea first.')) return;
     sb.insertAdjacentHTML('afterend', `<div class="tip" style="margin-top:8px">💡 One solution:<pre class="pysolcode">${esc(opts.sol)}</pre></div>`); sb.remove() };
   return { run: go, lock(){ ta.readOnly = true; runBtn.disabled = false } };
