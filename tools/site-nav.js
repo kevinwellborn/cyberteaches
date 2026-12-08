@@ -8,14 +8,14 @@
 // menu behaviour: assets/site-nav.js. tools/build-lesson-pages.js runs this at the end (through site-footer.js).
 // Course pages keep their own course toolbar under this header (units, labs, exams...): don't add site-wide
 // links like "All courses" to those toolbars, the header has them.
-// Skipped: printables (slides, classwork, lesson plans, answer keys, booklets, certificates), redirect pages,
+// Skipped: printables (slides, classwork, lesson plans, teacher guides, answer keys, booklets, certificates), redirect pages,
 // the Award Tracker app itself and Firebase's sign-in helper pages.
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const V = 5; // bump when assets/site-nav.css or assets/site-nav.js change
-const SKIP_NAMES = /^(slides|classwork|lesson-plan|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
+const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
 const SKIP_FILES = ['award-tracker/index.html'];
 
@@ -25,6 +25,7 @@ const MENU = [
     { name: 'Classroom courses', kind: 'class', note: 'For teachers and their classes', links: [
       L('/academy/apcyber/', 'AP Cybersecurity Classroom Edition', 'Challenges, dashboard, teacher kit'),
       L('/academy/apcsp/', 'AP CSP Classroom Edition', 'Challenges, dashboard, teacher kit'),
+      L('/academy/aiolympiad/', 'AI Olympiad Classroom Edition', 'USAAIO Round 1 prep, real Python'),
       L('/academy/', 'Rover Coding', 'Block coding puzzles'),
       L('/academy/python/', 'Python Quest', 'Type real Python'),
       L('/app-builder/', 'App Builder', 'Build your own app'),
@@ -74,6 +75,7 @@ const EDITIONS = {
   'apcybersecurity/index.html': { kind: 'self', what: 'AP Cybersecurity self-study course', who: 'learn on your own at your pace. It goes with the book.', twin: ['/academy/apcyber/', 'Teaching a class? Classroom Edition'] },
   'academy/apcsp/index.html': { kind: 'class', what: 'AP CSP Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and a teacher kit.', twin: ['/apcsp/', 'Studying on your own? Free self-study course'] },
   'apcsp/index.html': { kind: 'self', what: 'AP CSP self-study course', who: 'learn on your own at your pace with topic videos and quick checks.', twin: ['/academy/apcsp/', 'Teaching a class? Classroom Edition'] },
+  'academy/aiolympiad/index.html': { kind: 'class', what: 'AI Olympiad Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and real Python challenges.', twin: ['/ai-olympiad/', 'Studying on your own? Free self-study version'] },
   'academy/index.html': { kind: 'class', what: 'Rover Coding', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'academy/python/index.html': { kind: 'class', what: 'Python Quest', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'app-builder/index.html': { kind: 'class', what: 'App Builder', who: 'a classroom course with a class gradebook. Anyone can also build on their own.' },
@@ -101,7 +103,7 @@ function section(rel) {
 
 // Breadcrumb names for folders (anything else uses the folder page's own <title>).
 const NAMES = {
-  'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition',
+  'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition', 'academy/aiolympiad/': 'AI Olympiad Classroom Edition',
   'academy/resources/': 'Teacher resources', 'academy/resources/python/': 'Python Quest', 'academy/resources/apcyber/': 'AP Cybersecurity Classroom', 'academy/resources/apcsp/': 'AP CSP Classroom',
   'cte-curriculum/': 'CTE pathway curriculum', 'computer-science-curriculum/': 'Computer science curriculum', 'cybersecurity-curriculum/': 'Cybersecurity curriculum', 'middle-school-coding/': 'Middle school coding', 'coding-for-kids/': 'Coding for kids and teens',
   'academy/quiz/': 'Quiz Battle', 'academy/teacher.html': 'Teacher Dashboard', 'academy/quiz/host.html': 'Host',
@@ -183,7 +185,7 @@ function header(rel, hasMain, hasSkip) {
 }
 
 const FOOTER = [
-  ['Classroom courses', [['/academy/apcyber/', 'AP Cybersecurity Classroom Edition'], ['/academy/apcsp/', 'AP CSP Classroom Edition'], ['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/#compare', 'Classroom or self-study?']]],
+  ['Classroom courses', [['/academy/apcyber/', 'AP Cybersecurity Classroom Edition'], ['/academy/apcsp/', 'AP CSP Classroom Edition'], ['/academy/aiolympiad/', 'AI Olympiad Classroom Edition'], ['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/#compare', 'Classroom or self-study?']]],
   ['Self-study courses', [['/apcybersecurity/', 'AP Cybersecurity (self-study)'], ['/apcsp/', 'AP CSP (self-study)'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking'], ['/securityplus/', 'Security+']]],
   ['Practice', [['/apcybersecurity/exam/', 'AP Cybersecurity exams'], ['/apcsp/exam/', 'AP CSP exam'], ['/apcsa/exam/', 'AP CSA exams'], ['/academy/quiz/', 'Join Quiz Battle'], ['/vocabulary/', 'Vocabulary lists'], ['/learn-cybersecurity/', 'Learn cybersecurity'], ['/learn-to-code/', 'Learn to code']]],
   ['Teachers', [['/academy/teacher.html', 'Teacher Dashboard'], ['/academy/resources/', 'Teacher resources'], ['/teachers/', 'Guide for teachers'], ['/cte/', 'CTE programs and districts'], ['/homeschool/', 'Homeschool']]],
