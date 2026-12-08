@@ -296,6 +296,16 @@
     Cloud.profile = {...Cloud.profile, csp: {...((Cloud.profile || {}).csp || {}), ...csp}};
   };
 
+  // AI Olympiad Classroom Edition (academy/aiolympiad/): same shape as AP CSP, in its own field aio = {stars, reviews}.
+  Cloud.saveAio = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), aio = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, aio}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, aio}, {merge: true});
+    Cloud.profile = {...Cloud.profile, aio: {...((Cloud.profile || {}).aio || {}), ...aio}};
+  };
+
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.
