@@ -66,7 +66,7 @@ function renderHome(){
         <h1>AI Olympiad<small>Get ready for USAAIO Round 1</small></h1>
         <p>Learn the Python, data skills and math behind machine learning, from your very first line of code. Every lesson is a 50-minute class with a short Learn step and 12 challenges, including real Python that runs right in your browser. Round 1 is on ${AIO.ROUND1.date}.</p>
         <div class="acts">${nextL ? `<a class="btn gold" href="#L${nextL.id}">${AIO.solved(data.stars, nextL.id) ? 'Continue' : 'Start'} Lesson ${nextL.id}</a>` : ''}
-          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide: Unit 1</a><a class="btn" href="teacher-guide-2.html">Unit 2</a><a class="btn" href="teacher-guide-3.html">Unit 3</a><a class="btn" href="../../ai-olympiad/">Self-study version</a></div></div>
+          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide: Unit 1</a><a class="btn" href="teacher-guide-2.html">Unit 2</a><a class="btn" href="teacher-guide-3.html">Unit 3</a><a class="btn" href="teacher-guide-4.html">Unit 4</a><a class="btn" href="../../ai-olympiad/">Self-study version</a></div></div>
       <div class="codecard" aria-hidden="true"><div class="cbar"><i></i><i></i><i></i></div><pre><span class="k">def</span> predict(x):
     <span class="k">return</span> m * x + b
 

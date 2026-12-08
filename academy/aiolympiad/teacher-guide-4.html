@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Olympiad Unit 4: First Machine Learning · Teacher guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching: a teacher's guide Kevin opens before and during a live class
+   IDEA a printed teacher edition: unit overview, lesson cards, then a run-sheet per lesson
+   PICTURE a Colab notebook window showing Lesson 1 working, with an overlapping lesson card
+   COLOUR white ground, blue-leaning neutrals, one deep security blue (#1f45c4 / #7d9dff)
+   TYPE Plus Jakarta Sans headings, Inter body, JetBrains Mono for code and small codes
+   LAYOUT laptop: title left, notebook right; phone: title, notebook, then cards in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1120);
+--ink:light-dark(#0f1a33,#e7ecf8);
+--mut:light-dark(#4a5672,#a3aecb);
+--acc:light-dark(#1f45c4,#7d9dff);
+--accs:light-dark(#e9eefc,#18234a);
+--sur:light-dark(#f5f7fc,#131a2e);
+--line:light-dark(#dfe5f2,#253050);
+--code:light-dark(#0f1a33,#0a0f1c);
+--codeink:#e7ecf8;
+--ok:light-dark(#11795a,#5fd3a6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+h3{font-size:21px}
+h4{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--sur)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border:2px solid var(--bg);border-radius:50%}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:15px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta a.t{font-weight:600;text-decoration:none}
+.nb{position:relative;padding-bottom:40px}
+.win{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(15,26,51,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sur)}
+.bar b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px;color:var(--mut)}
+.cell{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cell .run{width:26px;height:26px;border-radius:50%;background:var(--acc);position:relative;margin-top:2px}
+.cell .run::after{content:"";position:absolute;left:10px;top:7px;border-left:8px solid var(--bg);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cell pre{margin:0;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink)}
+.cell .out{margin-top:6px;color:var(--ok)}
+.md{padding:12px 14px 16px 56px;border-bottom:1px solid var(--line)}
+.md strong{font-family:"Plus Jakarta Sans";font-size:17px;display:block}
+.md em{font-family:"Times New Roman",serif;font-size:18px}
+.peek{position:absolute;right:-6px;bottom:0;width:min(250px,70%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -18px rgba(15,26,51,.45)}
+.peek .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px dashed var(--line)}
+.peek .row:first-of-type{border-top:0}
+.peek h4{margin:0 0 6px;font-size:15px}
+.kw{color:var(--acc)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:22px}
+.strip div{font-size:14px;color:var(--mut)}
+.strip b{display:block;font:700 24px "Plus Jakarta Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:28px}
+.sec-h p{color:var(--mut);margin:0}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.stop{position:relative;padding:44px 14px 0 0}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:var(--line)}
+.stop:first-child::before{background:var(--acc)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--acc)}
+.stop:first-child::after{background:var(--acc)}
+.stop h3{font-size:18px}
+.stop .d{font-weight:600;color:var(--acc);font-size:14px;margin:4px 0 6px;white-space:nowrap}
+.stop p{font-size:14px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
+.card .n{font:700 14px "Plus Jakarta Sans";color:var(--acc)}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--mut);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600;white-space:nowrap}
+.tag.g{background:var(--sur);color:var(--mut)}
+.later{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.later .card{background:transparent;border-style:dashed}
+.later ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.lesson{border-top:1px solid var(--line);padding-top:44px;margin-top:44px}
+.lhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-bottom:10px}
+.lhead .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.box{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h4{margin-top:0}
+.box ul,.lesson ul,.lesson ol{margin:0;padding-left:20px}
+.box li,.lesson li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.run-sheet{border-top:2px solid var(--ink);margin:6px 0 4px}
+.seg{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.seg .tm{font:700 18px "Plus Jakarta Sans";white-space:nowrap}
+.seg .tm small{display:block;font:500 12px Inter;color:var(--mut)}
+.seg b{display:block;margin-bottom:2px}
+.seg p{margin:0;color:var(--mut);font-size:15px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
+.code .lbl{font-size:13px;color:var(--mut);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:30px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid #3a4770;background:#1a2442;color:#e7ecf8;font:500 13px Inter;cursor:pointer}
+.copy:hover{background:#25325a}
+.c{color:#8fa3c9}
+.s{color:#9fe0b9}
+.k{color:#9db4ff}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center}
+.ans{font-size:15px;color:var(--mut);padding:8px 0 0}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.src{columns:2;font-size:14px;color:var(--mut);padding-left:18px}
+.src li{margin:4px 0;break-inside:avoid}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.later{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 40px}.stop::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.stop::after{top:2px}}
+@media (max-width:820px){.hero,.sec-h,.lhead,.cols,.qa{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.seg{grid-template-columns:minmax(0,1fr);gap:4px}.peek{position:relative;right:auto;width:100%;margin-top:-28px;margin-left:0}.nb{padding-bottom:0}}
+</style>
+<style>pre,code,.mono{font-variant-ligatures:none}</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><i></i>AI Olympiad Prep</a>
+<div class="links"><a href="#unit4">Unit 4</a><a href="#plans">Lesson plans</a><a href="#notes">Notes</a><a href="teacher-guide.html">Unit 1 guide</a><a href="teacher-guide-2.html">Unit 2 guide</a><a href="teacher-guide-3.html">Unit 3 guide</a></div>
+<a class="btn" href="#lesson-1">Start Lesson 4.1</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<h1>Beginner level, Unit 4: First Machine Learning</h1>
+<p class="sub">Four 50-minute classes where students train, test and score their first models with scikit-learn: training and test sets, linear regression, classification, and a mini mock Round 1 that reviews the whole beginner level.</p>
+<div class="cta"><a class="btn" href="#plans">Open the lesson plans</a><a class="t" href="#unit4">See the unit at a glance</a></div>
+</div>
+<div class="nb">
+<div class="win">
+<div class="bar"><b></b><b></b><b></b><span class="mono">lesson4_first_models.ipynb</span></div>
+<div class="cell"><div class="run"></div><div><pre>model = LinearRegression()
+model.fit(X_train, y_train)
+model.coef_, model.intercept_</pre><div class="out mono">(array([0.16]), 40.0)</div></div></div>
+<div class="cell"><div class="run"></div><div><pre>knn = KNeighborsClassifier(n_neighbors=3)
+knn.fit(X_train, y_train).score(X_test, y_test)</pre><div class="out mono">0.956</div></div></div>
+<div class="cell" style="border-bottom:0"><div class="run"></div><div><pre>confusion_matrix(y_true, y_pred).ravel()</pre><div class="out mono">array([3, 2, 1, 4])</div></div></div>
+</div>
+<div class="peek">
+<h4>Lesson 4.4 run sheet</h4>
+<div class="row"><span>How Round 1 works</span><span class="mono">5 min</span></div>
+<div class="row"><span>Pipeline, then non-coding round</span><span class="mono">15 min</span></div>
+<div class="row"><span>Coding round</span><span class="mono">24 min</span></div>
+<div class="row"><span>Contest question and exit ticket</span><span class="mono">6 min</span></div>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top:36px">
+<div class="strip">
+<div><b>4 lessons</b>Unit 4, the last of the beginner level</div>
+<div><b>50 min</b>each, taught live by you</div>
+<div><b>After Unit 3</b>needs pandas, w · x + b and the metrics</div>
+<div><b>48 challenges</b>in the Classroom Edition</div>
+<div><b>Feb 19, 2027</b>next USAAIO Round 1</div>
+</div>
+<p class="note" style="margin-top:10px">Students can do every challenge in the browser in the Classroom Edition (lessons 4.1 to 4.4) or the self-study course. All the code here also runs as-is in Google Colab.</p>
+</div>
+</header>
+
+<section class="band" id="unit4"><div class="wrap">
+<div class="sec-h"><h2>Unit 4 at a glance</h2><p>The USAAIO syllabus lists scikit-learn and classical models such as linear regression, logistic regression, k-nearest neighbors and decision trees, and the Round 1 coding part asks students to train and evaluate models in Colab. This unit gives students that full workflow, then a mock round that mixes all four units.</p></div>
+<div class="cards"><a class="card" href="#lesson-1"><span class="n">Lesson 4.1</span><h3>Training and testing: how machine learning works</h3><p>Students move from writing rules to learning them from examples.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: ML fundamentals</span></div></a><a class="card" href="#lesson-2"><span class="n">Lesson 4.2</span><h3>Linear regression: your first trained model</h3><p>Students train their first real model.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: linear models</span></div></a><a class="card" href="#lesson-3"><span class="n">Lesson 4.3</span><h3>Classification: logistic regression, KNN and trees</h3><p>Students predict categories with three classic models.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: classification</span></div></a><a class="card" href="#lesson-4"><span class="n">Lesson 4.4</span><h3>Mini mock Round 1: review and full pipelines</h3><p>The beginner level ends with a mixed review in the style of USAAIO Round 1.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Round 1 practice</span></div></a></div>
+</div></section>
+
+<section class="band alt" id="plans"><div class="wrap">
+<h2>Lesson plans</h2>
+<p style="color:var(--mut);margin-top:10px">Each plan gives objectives, a timed run sheet for 50 minutes, the code to live-type, practice with answers, a contest-style question and an exit ticket.</p>
+<div class="toc"><a href="#lesson-1">4.1 · Training and testing</a><a href="#lesson-2">4.2 · Linear regression</a><a href="#lesson-3">4.3 · Classification</a><a href="#lesson-4">4.4 · Mini mock Round 1</a></div>
+
+<!-- LESSON 4.1 -->
+<article class="lesson" id="lesson-1">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 4.1 · Unit 4</span><h2 style="margin-top:6px">Training and testing: how machine learning works</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: ML fundamentals</span><span class="tag g">Round 1 both parts</span></div>
+<p>Students move from writing rules to learning them from examples. They learn the vocabulary every later lesson uses (features, labels, regression, classification) and the most important habit in machine learning: train on one part of the data and test on another. A decision tree that memorizes its training set makes overfitting visible.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Name the features X and label y of a dataset</li><li>Tell regression from classification</li><li>Split data with train_test_split and explain test_size and random_state</li><li>Explain overfitting and underfitting from training and test scores</li><li>Describe k-fold cross-validation</li></ul>
+<h4>Vocabulary</h4><ul><li>machine learning, supervised learning, feature, label, regression, classification, training set, test set, overfitting, underfitting</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: rules or examples?</b><p>Ask how they would write a spam filter with if statements. List rules on the board, then show an email that breaks every one. Machine learning learns the rules from labeled examples instead.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: features, labels, train and test</b><p>Supervised vs unsupervised, regression vs classification, X and y. Compare the test set to a final exam the model has never seen: studying the answer key does not count.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code: split and overfit</b><p>Type the code below. Run the depth loop and read the table together: the deepest tree is perfect on training data and worst on test data.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: training and testing challenges</b><p>Pairs work through the Classroom Edition (Lesson 4.1) or the list below in Colab. The first scikit-learn run in the browser takes a few seconds to load.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.datasets import make_classification
+from sklearn.tree import DecisionTreeClassifier
+
+df = pd.DataFrame({&quot;hours&quot;: [1, 2, 3, 5, 6, 8],
+                   &quot;sleep&quot;: [5, 6, 8, 7, 8, 7],
+                   &quot;passed&quot;: [0, 0, 1, 1, 1, 1]})
+X = df[[&quot;hours&quot;, &quot;sleep&quot;]]      # features (double brackets)
+y = df[&quot;passed&quot;]                # label
+print(X.shape, y.shape)         # (6, 2) (6,)
+
+X, y = make_classification(n_samples=200, n_features=5, flip_y=0.2, random_state=1)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0)
+print(len(X_train), len(X_test))   # 140 60
+
+for depth in [1, 3, None]:
+    model = DecisionTreeClassifier(max_depth=depth, random_state=0)
+    model.fit(X_train, y_train)
+    print(depth, round(model.score(X_train, y_train), 2), round(model.score(X_test, y_test), 2))
+# None: train 1.0, test 0.73 -&gt; overfitting</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Pick X = hours and sleep, and y = passed, from a DataFrame.</li><li>Split 20 examples with test_size=0.25 and random_state=0. How many are in each set?</li><li>Fix a KNN model that was trained on all the data before being scored on the test set.</li><li>Train a decision tree with no depth limit and compare its training and test accuracy.</li><li>On paper: 5-fold cross-validation on 500 examples. How many train in each round?</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A dataset has 250 examples, split with test_size=0.2. How many are in the training set? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) X = df[["hours", "sleep"]], y = df["passed"]. 2) 15 training and 5 test. 3) model.fit(X_train, y_train) instead of model.fit(X, y). 4) Training accuracy is 1.0 and test accuracy is lower (about 0.73): overfitting. 5) 400. Contest: 250 − 50 = 200.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>A model scores 0.99 on training data and 0.65 on test data. What is happening?</li><li>Is predicting tomorrow's rainfall in millimeters regression or classification?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Overfitting: it memorized the training set. Regression, because the answer is a number.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 4.2 -->
+<article class="lesson" id="lesson-2">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 4.2 · Unit 4</span><h2 style="margin-top:6px">Linear regression: your first trained model</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: linear models</span><span class="tag g">Round 1 coding part</span></div>
+<p>Students train their first real model. Linear regression is the w · x + b from Unit 3, and gradient descent (or an exact formula) finds the weights, so this lesson ties the math to code. They learn the scikit-learn pattern every model uses (make, fit, predict, score) and score with MSE and R².</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Train LinearRegression with fit and predict with predict</li><li>Explain why X must be two-dimensional</li><li>Read and interpret coef_ and intercept_</li><li>Fit a model with more than one feature</li><li>Score on a test set with MSE and R²</li></ul>
+<h4>Vocabulary</h4><ul><li>linear regression, coefficient, intercept, fit, predict, R² score, residual</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: draw the line</b><p>Show the four house points (size, price) on a grid. Students draw the best line by eye and estimate the price of an 1800 square foot house.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: the scikit-learn pattern</b><p>Make, fit, predict, score. coef_ and intercept_ are the w and b from Unit 3. Why X is 2D: rows of examples, columns of features.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code: houses</b><p>Type the code below. Show the 2D error on purpose with X = [1000, 1500, ...], then fix it. Compare the model's 1800 sq ft prediction with the warm-up estimates.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: regression challenges</b><p>Pairs work through the Classroom Edition (Lesson 4.2) or the list below.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Review it together.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import numpy as np
+import pandas as pd
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+
+X = [[1000], [1500], [2000], [2500]]   # 2D: one row per house
+y = [200, 280, 360, 440]
+model = LinearRegression().fit(X, y)
+print(model.coef_, model.intercept_)   # [0.16] 40.0
+print(model.predict([[1800]]))         # [328.]
+
+df = pd.DataFrame({&quot;size&quot;: [10, 15, 20, 25, 12, 18],
+                   &quot;rooms&quot;: [2, 3, 3, 4, 2, 4],
+                   &quot;price&quot;: [240, 340, 430, 530, 276, 404]})
+model = LinearRegression().fit(df[[&quot;size&quot;, &quot;rooms&quot;]], df[&quot;price&quot;])
+print(model.coef_.round(2), round(model.intercept_, 2))   # [18. 10.] 40.0
+
+rng = np.random.default_rng(0)
+x = rng.uniform(0, 10, 50)
+y = 3 * x + 5 + rng.normal(0, 2, 50)
+X_train, X_test, y_train, y_test = train_test_split(x.reshape(-1, 1), y, test_size=0.3, random_state=0)
+model = LinearRegression().fit(X_train, y_train)
+preds = model.predict(X_test)
+print(mean_squared_error(y_test, preds), r2_score(y_test, preds))   # about 4.5 and 0.95</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Fit a line to x = 1 to 4, y = 3, 5, 7, 9 and read the slope and intercept.</li><li>Fix X = [1, 2, 3, 4] so the model trains.</li><li>Predict the price of an 1800 square foot house.</li><li>Fit price from size and rooms, and predict for size 20 with 3 rooms.</li><li>Score a model on the test set with MSE and R².</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A linear model is ŷ = 12x + 35. What does it predict for x = 8? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) slope 2, intercept 1. 2) X = [[1], [2], [3], [4]] or np.array(X).reshape(-1, 1). 3) 328 (thousand dollars). 4) 430; the weights are 18 and 10 with intercept 40. 5) MSE about 4.5, R² about 0.95. Contest: 96 + 35 = 131.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>A model learned coef_ = [5] and intercept_ = 2. What does it predict for x = 4?</li><li>What does an R² of 0 mean?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">5 × 4 + 2 = 22. The model is no better than always predicting the average.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 4.3 -->
+<article class="lesson" id="lesson-3">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 4.3 · Unit 4</span><h2 style="margin-top:6px">Classification: logistic regression, KNN and trees</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: classification</span><span class="tag g">Round 1 both parts</span></div>
+<p>Students predict categories with three classic models. Logistic regression reuses w · x + b and adds the sigmoid to get a probability. k-nearest neighbors votes by distance, and a decision tree asks yes/no questions. They score all three with accuracy and a confusion matrix, which connects back to precision and recall from Unit 3.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Train logistic regression and read predict_proba</li><li>Explain the sigmoid and the 0.5 threshold</li><li>Classify iris flowers with KNN and a decision tree</li><li>Score with accuracy_score and confusion_matrix</li><li>Explain why MSE does not fit a classifier</li></ul>
+<h4>Vocabulary</h4><ul><li>classifier, logistic regression, sigmoid, probability threshold, k-nearest neighbors, decision tree, confusion matrix</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: who is your nearest neighbor?</b><p>Put a few students' heights and shoe sizes on the board, labeled by sport. Add a new student and ask the class to guess the sport from the 3 closest points. That is KNN.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: three classifiers</b><p>Logistic regression (w · x + b, then the sigmoid), KNN (distance and voting) and decision trees (a flowchart of questions). Draw the sigmoid S-curve and mark 0.5.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code: pass or fail, then iris</b><p>Type the code below. Show predict_proba for 5 hours sitting at 0.5. Then train KNN and a tree on iris and compare.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: classification challenges</b><p>Pairs work through the Classroom Edition (Lesson 4.3) or the list below.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Review it together.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>from sklearn.linear_model import LogisticRegression
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+X = [[1], [2], [3], [4], [6], [7], [8], [9]]   # hours studied
+y = [0, 0, 0, 0, 1, 1, 1, 1]                   # passed?
+model = LogisticRegression().fit(X, y)
+print(model.predict([[1], [9]]))               # [0 1]
+print(model.predict_proba([[5]]).round(2))     # [[0.5 0.5]]
+
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=6)
+knn = KNeighborsClassifier(n_neighbors=3).fit(X_train, y_train)
+tree = DecisionTreeClassifier(max_depth=3, random_state=0).fit(X_train, y_train)
+print(knn.score(X_test, y_test), tree.score(X_test, y_test))
+
+y_true = [1, 0, 1, 1, 0, 0, 1, 0, 1, 0]
+y_pred = [1, 0, 0, 1, 0, 1, 1, 0, 1, 1]
+print(accuracy_score(y_true, y_pred))          # 0.7
+tn, fp, fn, tp = confusion_matrix(y_true, y_pred).ravel()
+print(tn, fp, fn, tp)                          # 3 2 1 4</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Train logistic regression on hours studied and predict for 1 and 9 hours.</li><li>Find the probability of passing for 5 hours with predict_proba.</li><li>Train KNN with k = 3 on iris and find its test accuracy.</li><li>Fix a classifier that is scored with mean_squared_error.</li><li>Get tn, fp, fn and tp from confusion_matrix.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A classifier is tested on 40 examples: TP = 18, TN = 15, FP = 3, FN = 4. What is its accuracy as a percent, rounded to a whole number? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) [0 1]. 2) About 0.5: predict_proba([[5]])[0][1]. 3) About 0.96 on this split. 4) accuracy_score(y_test, preds). 5) 3, 2, 1 and 4. Contest: 33 ÷ 40 = 82.5%, which rounds to 83, entered as 083.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What is σ(0), the sigmoid of 0?</li><li>KNN with k = 5: 3 neighbors say A and 2 say B. What does it predict?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">0.5. A, by a 3 to 2 vote.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 4.4 -->
+<article class="lesson" id="lesson-4">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 4.4 · Unit 4</span><h2 style="margin-top:6px">Mini mock Round 1: review and full pipelines</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Round 1 practice</span><span class="tag g">Units 1 to 4</span></div>
+<p>The beginner level ends with a mixed review in the style of USAAIO Round 1. Students answer quick questions from all four units, then build and debug complete pipelines: load, clean, split, train, score and tune. Run it as a timed practice so students feel the pace of the real contest.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Answer Round 1 style questions on Python, data, math and ML</li><li>Build a complete pipeline from raw data to a test score</li><li>Find a pipeline bug that scores the wrong data</li><li>Tune a hyperparameter with a loop and explain why the test set must stay untouched</li><li>Use exam habits: read twice, set random_state, check by estimating</li></ul>
+<h4>Vocabulary</h4><ul><li>pipeline, hyperparameter, tuning, baseline, data leakage, random_state</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: how Round 1 works</b><p>Describe the two parts (non-coding, and coding in Colab). Point students to usaaio.org for this year's exact rules and dates.</p></div></div><div class="seg"><div class="tm">5–10<small>5 min</small></div><div><b>The pipeline, by heart</b><p>Students write the five steps from memory: load, clean, split, train, score. Then add tune.</p></div></div><div class="seg"><div class="tm">10–20<small>10 min</small></div><div><b>Non-coding round</b><p>Students do the review questions (challenges 1 to 4, 7, 9 and 12 in the Classroom Edition, or the list below) on paper, about 2 minutes each. Go over the answers.</p></div></div><div class="seg"><div class="tm">20–44<small>24 min</small></div><div><b>Coding round</b><p>Students build the pipelines in challenges 5, 6, 8 and 10, about 6 minutes each. Circulate and point to the step that broke, not the fix.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Review it together.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket and next steps</b><p>See below. Tell students which topics to review before the real Round 1.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import pandas as pd
+import numpy as np
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import KNeighborsClassifier
+
+# load and clean
+df = pd.DataFrame({&quot;hours&quot;: [1, 2, 3, 4, 5, np.nan, 7, 8, 9, 10, 11],
+                   &quot;score&quot;: [52, 57, 61, 66, 70, 75, 79, 84, 88, 93, 97]})
+df[&quot;hours&quot;] = df[&quot;hours&quot;].fillna(df[&quot;hours&quot;].median())
+
+# split, train, score
+X_train, X_test, y_train, y_test = train_test_split(df[[&quot;hours&quot;]], df[&quot;score&quot;], test_size=0.3, random_state=0)
+model = LinearRegression().fit(X_train, y_train)
+print(&quot;test R2:&quot;, round(model.score(X_test, y_test), 3))
+
+# tune k on iris
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=6)
+for k in [1, 3, 5, 7, 9]:
+    acc = KNeighborsClassifier(n_neighbors=k).fit(X_train, y_train).score(X_test, y_test)
+    print(k, round(acc, 3))</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>What does sum([4, 8, 15, 16, 23, 42][1:4]) give?</li><li>An array has shape (40, 5). How many numbers does it hold?</li><li>Build the iris pipeline with a decision tree (max_depth=3) and report the test accuracy.</li><li>Fill a missing value with the median, train a linear regression and predict for 11 hours.</li><li>Loop over k = 1, 3, 5, 7, 9 and keep the k with the best test accuracy.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">KNN with k = 7: 4 neighbors are class A and 3 are class B. What percent of the votes did the winning class get, rounded to a whole number? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) 39. 2) 200. 3) About 0.93 with test_size=0.3 and random_state=6. 4) The median of the other hours is 3, and the model extends the trend to 11 hours. 5) best_k = 5 with test accuracy about 0.978 (k = 9 ties, and > keeps the smaller k). Contest: 4 ÷ 7 ≈ 57%, entered as 057.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>Name the five steps of the pipeline in order.</li><li>Why should the test set not be used to pick max_depth?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Load, clean, split, train, score. Picking with the test set leaks it into the model choice, so the final score looks better than it really is. Use a validation set or cross-validation.</div></details>
+</div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+<div class="sec-h"><h2>Teaching notes</h2><p>Things to know before you teach this unit.</p></div>
+<div class="qa">
+<div class="box"><h4>Common snags</h4><ul><li>X must be 2D: [[1], [2], [3]], not [1, 2, 3]. reshape(-1, 1) fixes a flat array.</li><li>train_test_split returns four things in a fixed order: X_train, X_test, y_train, y_test.</li><li>Fitting on all the data, then scoring on the test set, is data leakage. Fit on the training set only.</li><li>predict returns an array even for one input. Take [0] for a single number.</li><li>predict_proba gives one column per class; column 1 is the probability of class 1.</li><li>In the browser course, the first run that imports scikit-learn takes several seconds while it loads.</li></ul></div>
+<div class="box"><h4>Where this leads</h4><ul><li><b>Intermediate level:</b> more classical machine learning (feature scaling, cross-validation, regularization, clustering), then neural networks and PyTorch.</li><li><b>Round 1:</b> after this unit, students have seen every beginner topic. Use the mock lesson again as review in the weeks before the contest.</li></ul></div>
+</div>
+<h3 style="margin-top:40px">Sources</h3>
+<ul class="src">
+<li><a href="https://www.usaaio.org/usa-na-aio/syllabus">USA-NA-AIO syllabus</a>: scikit-learn and classical machine learning models</li>
+<li><a href="https://www.usaaio.org/2027-usa-na-aio#round-1">2027 Round 1 rules</a>: two parts, timing, scoring, Colab</li>
+<li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn: getting started</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/cross_validation.html">scikit-learn: cross-validation and train/test splits</a></li>
+</ul>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span>AI Olympiad Prep · Beginner level, Unit 4 · CyberTeaches</span><span>Lessons are 50 minutes, taught live</span></div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const txt = b.parentElement.querySelector('pre').innerText;
+      try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select text to copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>
