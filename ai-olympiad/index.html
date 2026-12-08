@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USA AI Olympiad Prep: Python for AI | CyberTeaches</title>
+<meta name="description" content="Free USA AI Olympiad prep for high school: learn Python for AI from zero with lessons you run in the browser, auto-checked exercises, and boss rounds scored like USAAIO Round 1.">
+<link rel="canonical" href="https://cyberteaches.com/ai-olympiad/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CyberTeaches">
+<meta property="og:title" content="USA AI Olympiad Prep: Python for AI | CyberTeaches">
+<meta property="og:description" content="Free USA AI Olympiad prep for high school: learn Python for AI from zero with lessons you run in the browser, auto-checked exercises, and boss rounds scored like USAAIO Round 1.">
+<meta property="og:url" content="https://cyberteaches.com/ai-olympiad/">
+<meta property="og:image" content="https://cyberteaches.com/yt-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a friendly, focused course a 9th grader works through alone or in class
+   IDEA an interactive Python course: lesson sidebar, readable steps, live code you can run and get checked
+   PICTURE the live code runner itself, plus a draggable line-fitting playground in Lesson 4
+   COLOUR white, blue-leaning neutrals, CyberTeaches deep blue #1f45c4 / #7d9dff, green for passed
+   TYPE Plus Jakarta Sans headings, Inter body, JetBrains Mono code
+   LAYOUT laptop: sticky lesson sidebar left, lesson column right; phone: lesson tabs on top, one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1120);
+--ink:light-dark(#0f1a33,#e7ecf8);
+--mut:light-dark(#4a5672,#a3aecb);
+--acc:light-dark(#1f45c4,#7d9dff);
+--accs:light-dark(#e9eefc,#18234a);
+--sur:light-dark(#f5f7fc,#131a2e);
+--line:light-dark(#dfe5f2,#253050);
+--ok:light-dark(#0f7a55,#5fd3a6);
+--oks:light-dark(#e3f6ee,#12352a);
+--bad:light-dark(#b42318,#ff8a80);
+--bads:light-dark(#fdecea,#3a1a1a);
+--ed:#0f1a33;--edink:#e7ecf8}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.2vw,46px);text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 12px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--sur);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+button{font:600 15px Inter,sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;gap:16px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.logo{font:800 17px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border:2px solid var(--bg);border-radius:50%}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);white-space:nowrap}
+.prog .track{width:140px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog .fill{height:100%;background:var(--ok);width:0;transition:width .4s}
+.py{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.py b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.py.on b{background:var(--ok)}
+.py.load b{background:#e0a100}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1240px;margin:0 auto}
+aside{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow:auto;padding:28px 18px 28px max(3vw,16px);border-right:1px solid var(--line)}
+aside .u{font-size:13px;color:var(--mut);margin-bottom:12px}
+.ln{display:block;text-decoration:none;color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:6px;border:1px solid transparent}
+.ln:hover{background:var(--sur)}
+.ln.cur{background:var(--accs);border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.ln .k{font:700 13px "Plus Jakarta Sans";color:var(--acc)}
+.ln .t{display:block;font-weight:600;line-height:1.3;margin:2px 0 6px}
+.ln .m{font-size:13px;color:var(--mut)}
+.ln .m.done{color:var(--ok);font-weight:600}
+main{padding:36px clamp(16px,4vw,56px) 80px;max-width:860px}
+.lead{font-size:19px;color:var(--mut);margin:14px 0 18px}
+.goals{background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0}
+.goals ul{margin:6px 0 0;padding-left:20px}
+.goals li{margin:3px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accs);color:var(--acc);white-space:nowrap}
+.cell{border:1px solid var(--line);border-radius:14px;margin:18px 0 22px;overflow:hidden;background:var(--bg)}
+.cell .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--sur);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cell .hd .lab{font-weight:600;font-size:14px}
+.cell .hd .st{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.cell.passed{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.cell.passed .hd{background:var(--oks)}
+.cell.passed .st{color:var(--ok)}
+.task{padding:14px 16px 4px}
+.task p:last-child{margin-bottom:10px}
+textarea{display:block;width:100%;border:0;margin:0;resize:vertical;background:var(--ed);color:var(--edink);font:14.5px/1.6 "JetBrains Mono",monospace;padding:14px 16px;tab-size:4;min-height:90px;white-space:pre;overflow-x:auto}
+.bar{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap;border-top:1px solid var(--line);align-items:center}
+.b{min-height:40px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.b:hover{border-color:var(--acc);color:var(--acc)}
+.b.pri{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.b.pri:hover{color:var(--bg);filter:brightness(1.1)}
+.b.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.b:disabled{opacity:.55;cursor:wait}
+.bar .sp{flex:1}
+.out{margin:0;padding:12px 16px;font:14px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line);background:var(--sur)}
+.out:empty{display:none}
+.out.err{color:var(--bad);background:var(--bads)}
+.out.good{color:var(--ok);background:var(--oks)}
+.hint{padding:10px 16px;border-top:1px dashed var(--line);font-size:15px;color:var(--mut)}
+.hint pre{margin:6px 0 0;font:13.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink)}
+.quiz{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 22px}
+.quiz .q{font-weight:600;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500}
+.opt:hover{border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:var(--oks);color:var(--ok);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bads);color:var(--bad)}
+.fb{margin-top:10px;font-size:15px;color:var(--mut)}
+.fill{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fill input{font:16px "JetBrains Mono",monospace;width:7em;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.callout{border-left:4px solid var(--acc);background:var(--accs);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout p:last-child{margin:0}
+.ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.ai div{border:1px solid var(--line);border-radius:12px;padding:14px}
+.ai div:nth-child(2){border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.ai div:nth-child(3){background:var(--accs)}
+.ai b{display:block;font-family:"Plus Jakarta Sans";font-size:17px}
+.ai span{font-size:14px;color:var(--mut)}
+.fit{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.ctl label{font-size:14px;color:var(--mut);display:flex;justify-content:space-between}
+.ctl label b{color:var(--ink);font-family:"JetBrains Mono"}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.mse{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.mse b{font:800 30px "Plus Jakarta Sans";white-space:nowrap}
+.mse span{color:var(--mut);font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.nav a.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.tabs{display:none}
+.note{font-size:13.5px;color:var(--mut)}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}aside{display:none}.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:57px;background:var(--bg);z-index:4}.tabs a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}.tabs a.cur{background:var(--acc);color:var(--bg);border-color:var(--acc)}}
+.sbar{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.sbar .sl{font-weight:600;color:var(--acc)}
+.sbar .sn{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.dots{display:flex;gap:4px;margin-bottom:28px}
+.dots a{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.dots a.past{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.dots a.on{background:var(--acc)}
+.slide{min-height:min(56vh,520px)}
+.slide>h2:first-child{margin-top:0}
+.exlist{list-style:none;padding-left:0!important}
+.exlist a{text-decoration:none;font-weight:500}
+.nav{position:sticky;bottom:0;background:var(--bg);padding-bottom:14px}
+.lv{font:700 13px "Plus Jakarta Sans";color:var(--acc);background:var(--accs);padding:4px 10px;border-radius:99px}
+.trolink{font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink)}
+.prog .fill{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 60%,var(--ok)))}
+.stars{letter-spacing:1px;font-size:13px}
+.star{color:var(--line)}
+.star.on{color:#f5b700}
+.stars.big{font-size:20px}
+.stars.huge{font-size:44px;margin:6px 0 0;letter-spacing:6px}
+.ln.tro{border:1px dashed var(--line);margin-top:10px}
+.qh{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
+.qh .lab{font-weight:700;color:var(--acc)}
+.qh .st,.bhd .st{color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
+.ro{margin:0 0 12px;background:var(--ed);color:var(--edink);border-radius:10px;padding:12px 14px;font:14.5px/1.6 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto}
+.outp{margin-top:10px;background:var(--oks);color:var(--ok)}
+.cell.bug .hd{background:var(--bads)}
+.cell.bug.passed .hd{background:var(--oks)}
+.olist{list-style:none;margin:0;padding:6px 14px 12px;display:grid;gap:8px}
+.oline{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:var(--bg)}
+.oline code{flex:1;background:none;border:0;font-size:14.5px;white-space:pre;overflow-x:auto}
+.oline.good{border-color:var(--ok);background:var(--oks)}
+.omv{display:flex;gap:6px}
+.b.sm{min-height:40px;min-width:44px;padding:0 10px}
+.b.big{min-height:52px;padding:0 26px;font-size:17px}
+.boss{border-radius:16px;margin:18px 0;overflow:hidden;background:linear-gradient(160deg,#1f45c4,#0f1a33);color:#fff}
+.bhd{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.15)}
+.bhd .lab{font-weight:700}
+.boss .bhd .st{color:#c9d5ff}
+.barea{padding:22px 22px 26px}
+.barea h2{margin:0 0 10px;color:#fff}
+.barea p{color:#dbe3ff}
+.boss .b.pri{background:#fff;color:#1f45c4;border-color:#fff}
+.boss .b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btop{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600;color:#dbe3ff;flex-wrap:wrap}
+.timer{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:conic-gradient(#ffd34d var(--p),rgba(255,255,255,.15) 0);color:#fff;font:800 15px "Plus Jakarta Sans";position:relative}
+.timer::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#16286e}
+.timer{isolation:isolate}
+.timer::before{z-index:-1}
+.bq{margin:18px 0;background:rgba(0,0,0,.25);border-radius:12px;padding:18px;font:600 22px/1.5 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto;color:#fff}
+.boss .fill input{background:#fff;color:#0f1a33;border-color:#fff;width:8em}
+.boss .fb{color:#ffd34d;font-weight:600}
+.bigscore{font:800 56px "Plus Jakarta Sans";color:#fff!important;margin:0}
+.bigscore span{font-size:22px;color:#c9d5ff}
+#toasts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{padding:10px 18px;border-radius:99px;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);box-shadow:0 10px 24px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(12px) scale(.96);transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.in{opacity:1;transform:none}
+.toast.xp{background:var(--ok)}
+.toast.lvl{background:var(--acc);font-size:16px}
+.toast.badge{background:#f5b700;color:#2a1f00}
+.trow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.tcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid}
+.tcard .tk{font-size:13px;color:var(--mut)}
+.tcard b{font:800 34px "Plus Jakarta Sans"}
+.tcard span:last-child{font-size:13.5px;color:var(--mut)}
+.slist{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.srow .note{grid-column:1/-1}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.badge{border:1px dashed var(--line);border-radius:14px;padding:14px;display:grid;gap:2px;opacity:.6}
+.badge.on{border-style:solid;border-color:#f5b700;opacity:1;background:color-mix(in srgb,#f5b700 10%,var(--bg))}
+.badge .medal{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--mut);font-weight:800;margin-bottom:6px}
+.badge.on .medal{background:#f5b700;color:#2a1f00}
+.badge span:last-child{font-size:13.5px;color:var(--mut)}
+.levels{display:flex;flex-wrap:wrap;gap:8px}
+.levels span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--mut)}
+.levels span.on{background:var(--accs);color:var(--acc);border-color:transparent}
+.levels small{font-weight:400}
+.linkbtn{background:none;border:0;color:var(--bad);text-decoration:underline;padding:0;font:inherit;min-height:32px}
+.game{background:color-mix(in srgb,#f5b700 8%,var(--bg))}
+@media (max-width:700px){.trow{grid-template-columns:repeat(2,minmax(0,1fr))}.trolink{display:none}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.turnin{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:28px;background:var(--sur)}
+.turnin h2{margin:0 0 8px;font-size:22px}
+#pcode{margin-top:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0;font-size:13px}
+.crumb{font-weight:600;font-size:15px;color:var(--mut);text-decoration:none;padding-left:12px;border-left:1px solid var(--line)}
+.ln.soon,.srow.soon{opacity:.55}
+@media (max-width:600px){.prog .track{width:70px}.py{display:none}.ai,.ctl{grid-template-columns:minmax(0,1fr)}textarea{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.prog .fill{transition:none}}
+</style>
+<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=5"><script defer src="/assets/site-nav.js?v=5"></script><!--/ct-nav-head-->
+</head>
+<body>
+<!--ct-nav--><div class="ctn" role="banner"><a class="ctn-skip" href="#main">Skip to main content</a><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd"><summary>Courses</summary><div class="ctn-panel ctn-wide"><div class="ctn-group ctn-class"><h3>Classroom courses<small>For teachers and their classes</small></h3><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/apcsp/">AP CSP Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/">Rover Coding<small>Block coding puzzles</small></a><a href="/academy/python/">Python Quest<small>Type real Python</small></a><a href="/app-builder/">App Builder<small>Build your own app</small></a></div><div class="ctn-group ctn-self"><h3>Self-study courses<small>Learn on your own, at your pace</small></h3><a href="/apcybersecurity/">AP Cybersecurity (self-study)<small>Goes with the book</small></a><a href="/apcsp/">AP CSP (self-study)<small>Topic videos and study guide</small></a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking</a><a href="/securityplus/">CompTIA Security+</a></div><div class="ctn-group"><h3>Practice and games<small>Use with either kind</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd"><summary>For teachers</summary><div class="ctn-panel"><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a><a href="/homeschool/">Homeschool</a><a href="/vocabulary/">Vocabulary lists</a></div></details><a class="" href="/cte/">For districts</a><details class="ctn-dd"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="/#book">Books</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></div></details><a class="ctn-award" href="/award-tracker/"><img src="/award-tracker-icon.png" alt="" width="22" height="22">Award Tracker</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div><nav class="ctn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Python for AI</span></li></ol></nav></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
+<header class="top"><div class="in">
+<a class="logo" href="../" title="CyberTeaches home"><img src="../logo.png" alt="" width="26" height="26" style="border-radius:7px">CyberTeaches</a><a class="crumb" href="#lesson-1">AI Olympiad Prep</a>
+<span class="py" id="py"><b></b><span>Python loads when you press Run</span></span>
+<div class="prog"><span class="lv" id="lvl">Lv 1 · Rookie</span><span id="progtxt">0 XP</span><div class="track"><div class="fill" id="progfill"></div></div><a class="trolink" href="#trophies">Trophies</a></div>
+</div></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="shell">
+<aside><div class="u">USA AI Olympiad prep · Beginner, Unit 1 · Grades 9 to 12</div><div id="side"></div>
+<p class="note" style="margin-top:18px">Progress, XP and badges are saved in this browser only.</p></aside>
+<div id="toasts" aria-live="polite"></div>
+<main id="main"><h1>Python for AI</h1><p class="lead">Loading lessons…</p></main>
+</div>
+
+<script>
+{
+const L = [
+{id:'lesson-1', boss:1, title:'What is AI? Your first Python code', mins:50,
+ lead:'Find out what AI really is, how the USA AI Olympiad works, and run your first lines of Python.',
+ goals:['Explain AI, machine learning and deep learning','Tell rules apart from learning from data','Run Python code and read its output'],
+ blocks:[
+ {t:'h',x:'AI, machine learning and deep learning'},
+ {t:'p',x:'<b>Artificial intelligence</b> is any computer system that does a task we would call smart, like recognizing a face or answering a question. Most modern AI is built with <b>machine learning</b>: instead of a person writing every rule, the computer learns patterns from lots of examples. <b>Deep learning</b> is machine learning with large neural networks, which is how tools like ChatGPT work.'},
+ {t:'raw',x:'<div class="ai"><div><b>AI</b><span>Machines doing smart tasks. A chess program with hand-written rules counts.</span></div><div><b>Machine learning</b><span>Learns from examples. A spam filter trained on millions of emails.</span></div><div><b>Deep learning</b><span>Many-layered neural networks. Image recognition, chatbots.</span></div></div>'},
+ {t:'quiz',q:'Which of these learns from data instead of following fixed rules?',o:['A thermostat that turns on at 68°F','A calculator','Your phone\'s autocomplete','A traffic light on a timer'],a:2,why:'Autocomplete learned which words usually come next by studying huge amounts of text. The others follow rules a person wrote.'},
+ {t:'callout',x:'<p><b>The Olympiad path.</b> USAAIO Round 1 is on Feb 19, 2027. It has a 60-minute non-coding part and a 75-minute coding part in Google Colab. Top scorers go to Round 2 at Harvard and MIT, then a June camp, where Team USA for the International Olympiad in AI is chosen.</p>'},
+ {t:'h',x:'Run your first code'},
+ {t:'p',x:'Below is a code cell, just like in Colab. Press <b>Run</b>. The first time, Python takes a few seconds to load. <code>print()</code> shows text on the screen. When the last line of a cell is a value, the cell shows it too.'},
+ {t:'run',code:'print("Hello, AI Olympiad!")\ndays = 15 * 365\nprint("I am about", days, "days old")\n2 + 3'},
+ {t:'p',x:'Change the 15 to your own age and run it again. You just used a <b>variable</b>: <code>days</code> stores a number so you can use it later.'},
+ {t:'quiz',kind:'predict',code:'print(3 + 4 * 2)',q:'What will this print?',o:['14','11','10','3 + 4 * 2'],a:1,out:'11',why:'Python follows math order: multiply first (4 * 2 = 8), then add 3.'},
+ {t:'quiz',kind:'predict',code:'x = 5\nx = x + 2\nprint(x)',q:'What will this print?',o:['5','7','52','An error'],a:1,out:'7',why:'The right side is worked out first (5 + 2), then stored back in x.'},
+ {t:'order',title:'Put the lines in order',task:'Rearrange the lines so the program prints <code>Hi Ada</code>.',lines:['name = "Ada"','greeting = "Hi " + name','print(greeting)']},
+ {t:'ex',bug:true,id:'1d',title:'Missing quote',task:'This code should print <code>Hello</code> but it crashes. Run it, read the error, and fix it.',start:'print("Hello)\n',test:'assert _out.strip() == "Hello", "It should print exactly: Hello"',hint:'Text needs a quote at the start AND the end.',sol:'print("Hello")'},
+ {t:'ex',id:'1a',title:'Say hello',task:'Make the cell print exactly <code>Hello, AI Olympiad!</code>',start:'# write one line of code below\n',test:'assert _out.strip() == "Hello, AI Olympiad!", "Your output should be exactly: Hello, AI Olympiad!"',hint:'Put the text inside quotes inside print( ).',sol:'print("Hello, AI Olympiad!")'},
+ {t:'ex',id:'1b',title:'Hours of sleep',task:'You sleep 8 hours a night. Store the number of hours you sleep in a year (365 days) in a variable called <code>sleep_hours</code>, then print it.',start:'sleep_hours = \nprint(sleep_hours)\n',test:'assert "sleep_hours" in dir(), "Create a variable named sleep_hours"\nassert sleep_hours == 2920, f"sleep_hours is {sleep_hours}, but 8 hours times 365 days is something else"',hint:'In Python, * means multiply.',sol:'sleep_hours = 8 * 365\nprint(sleep_hours)'},
+ {t:'ex',id:'1c',title:'Circle area',task:'The area of a circle is π r². Store the area of a circle with radius 7 in <code>area</code>. Use <code>3.14159</code> for π and <code>**</code> for powers.',start:'r = 7\narea = \nprint(area)\n',test:'assert abs(area - 153.938) < 0.01, f"area is {area}. Check: 3.14159 * r ** 2"',hint:'r ** 2 means r squared.',sol:'r = 7\narea = 3.14159 * r ** 2\nprint(area)'},
+ {t:'quiz',q:'In Colab, where would you type a written answer with a math formula like y = mx + b?',o:['In a code cell','In a text cell, using Markdown','In the file name','You cannot write math in Colab'],a:1,why:'Text cells use Markdown, and math goes between dollar signs, like $y = mx + b$. USAAIO asks for some answers written this way.'}
+ ]},
+{id:'lesson-2', boss:2, title:'Variables, numbers and math', mins:50,
+ lead:'Use Python as a powerful calculator and measure how accurate an AI model is.',
+ goals:['Create variables with good names','Know int, float, str and bool','Use + − * / // % ** correctly','Print results neatly with f-strings'],
+ blocks:[
+ {t:'h',x:'Variables and types'},
+ {t:'p',x:'A variable is a labeled box that holds a value. The <code>=</code> sign means "store this," not "is equal to." Every value has a <b>type</b>: <code>int</code> for whole numbers, <code>float</code> for decimals, <code>str</code> for text, and <code>bool</code> for True or False.'},
+ {t:'run',code:'# An AI model labeled 200 photos as cat or dog\ncorrect = 172\ntotal = 200\naccuracy = correct / total\nprint(accuracy)\nprint(type(correct), type(accuracy))\nmodel_name = "CatSpotter"\nprint(model_name, accuracy > 0.8)'},
+ {t:'h',x:'The math operators'},
+ {t:'p',x:'<code>/</code> always gives a decimal. <code>//</code> divides and drops the remainder. <code>%</code> gives only the remainder. <code>**</code> is a power. Run this and look closely.'},
+ {t:'run',code:'print(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)'},
+ {t:'quiz',q:'What is 20 // 6 ?',o:['3.33','3','2','4'],a:1,why:'// is whole-number division: 6 goes into 20 three full times.'},
+ {t:'quiz',q:'What is 20 % 6 ?',o:['3','0','2','6'],a:2,why:'6 × 3 = 18, and 20 − 18 leaves a remainder of 2.'},
+ {t:'quiz',kind:'predict',code:'print(type(3.0))',q:'Which type will this show?',o:['int','float','str','bool'],a:1,out:"<class 'float'>",why:'Any number with a decimal point is a float, even 3.0.'},
+ {t:'quiz',kind:'predict',code:'print(10 % 3 + 10 // 3)',q:'What will this print?',o:['4','3.33','1','6'],a:0,out:'4',why:'10 % 3 is 1 and 10 // 3 is 3, so 1 + 3 = 4.'},
+ {t:'h',x:'Neat output with f-strings'},
+ {t:'p',x:'Put an <code>f</code> before the quotes and variables inside <code>{ }</code>. Adding <code>:.1%</code> shows a number as a percent with one decimal.'},
+ {t:'run',code:'correct = 172\ntotal = 200\naccuracy = correct / total\nprint(f"{correct} of {total} right, accuracy {accuracy:.1%}")'},
+ {t:'p',x:'Errors are normal. Run this broken line and read the message at the bottom. Then fix it by changing <code>"5"</code> to <code>int("5")</code>.'},
+ {t:'run',code:'"5" + 3'},
+ {t:'ex',bug:true,id:'2d',title:'Text plus number',task:'This should print <code>Score: 90</code> but it crashes with a TypeError. Fix it without changing the value of <code>score</code>.',start:'score = 90\nprint("Score: " + score)\n',test:'assert score == 90, "Keep score = 90"\nassert "Score: 90" in _out, "It should print: Score: 90"',hint:'Turn the number into text with str(score), or use an f-string.',sol:'score = 90\nprint(f"Score: {score}")'},
+ {t:'order',title:'Put the lines in order',task:'Rearrange the lines so the program prints <code>11</code>.',lines:['x = 7','y = x * 2','z = y - 3','print(z)']},
+ {t:'ex',id:'2a',title:'Seconds in 3 hours',task:'Store the number of seconds in 3 hours in <code>seconds</code>.',start:'seconds = \nprint(seconds)\n',test:'assert seconds == 10800, f"seconds is {seconds}. There are 60 seconds in a minute and 60 minutes in an hour."',hint:'3 * 60 * 60',sol:'seconds = 3 * 60 * 60\nprint(seconds)'},
+ {t:'ex',id:'2b',title:'Average test score',task:'Your scores are 88, 95 and 79. Store their average in <code>avg</code> and print it with one decimal using an f-string.',start:'a = 88\nb = 95\nc = 79\navg = \nprint(f"{avg:.1f}")\n',test:'assert abs(avg - 87.3333) < 0.01, f"avg is {avg}. Add the three scores, then divide by 3. Watch your parentheses."\nassert "87.3" in _out, "Print the average with one decimal, like 87.3"',hint:'Use parentheses: (a + b + c) / 3',sol:'a = 88\nb = 95\nc = 79\navg = (a + b + c) / 3\nprint(f"{avg:.1f}")'},
+ {t:'ex',id:'2c',title:'Photo folders',task:'You have 1000 photos and each folder holds 7. Store the number of full folders in <code>folders</code> and the photos left over in <code>leftover</code>.',start:'photos = 1000\nfolders = \nleftover = \nprint(folders, leftover)\n',test:'assert folders == 142, f"folders is {folders}. Use // to count full folders."\nassert leftover == 6, f"leftover is {leftover}. Use % for the remainder."',hint:'folders uses //, leftover uses %.',sol:'photos = 1000\nfolders = photos // 7\nleftover = photos % 7\nprint(folders, leftover)'},
+ {t:'fill',q:'Contest-style question. In USAAIO Round 1, fill-in answers are three digits from 000 to 999. What does <code>print(17 // 5 + 17 % 5)</code> output? Enter it as three digits.',a:'005',why:'17 // 5 is 3 and 17 % 5 is 2, so the output is 5, entered as 005.'}
+ ]},
+{id:'lesson-3', boss:3, title:'Lists, loops and decisions', mins:50,
+ lead:'Work with many values at once, repeat steps with loops, make choices with if, and build a spam detector.',
+ goals:['Create and index lists (counting from 0)','Loop over a list with for','Make decisions with if, elif and else','Keep a running total'],
+ blocks:[
+ {t:'h',x:'Lists'},
+ {t:'p',x:'A list holds many values in order. Python counts positions from <b>0</b>, so <code>scores[0]</code> is the first item and <code>scores[-1]</code> is the last. A slice like <code>scores[1:3]</code> includes the start position but stops before the end position.'},
+ {t:'run',code:'scores = [88, 92, 79, 65, 95]\nprint(scores[0], scores[-1], len(scores))\nscores.append(70)\nprint(scores)\nprint(scores[1:3])'},
+ {t:'quiz',q:'For a = [4, 8, 15, 16, 23, 42], what is a[2] ?',o:['8','15','4','16'],a:1,why:'Counting from 0: a[0] is 4, a[1] is 8, a[2] is 15.'},
+ {t:'h',x:'Loops and decisions'},
+ {t:'p',x:'A <code>for</code> loop runs the indented lines once for each item. An <code>if</code> runs lines only when a condition is True. Do not forget the colon and the indent.'},
+ {t:'run',code:'scores = [88, 92, 79, 65, 95]\ntotal = 0\nfor s in scores:\n    total = total + s\n    if s >= 90:\n        print(s, "is an A")\nprint("Average:", total / len(scores))\n\nfor i in range(2, 10, 3):\n    print(i)'},
+ {t:'quiz',q:'Which numbers does range(2, 10, 3) give?',o:['2, 5, 8','2, 5, 8, 11','3, 6, 9','2, 10, 3'],a:0,why:'Start at 2, add 3 each time, and stop before 10.'},
+ {t:'quiz',kind:'predict',code:'nums = [10, 20, 30]\nprint(nums[1] + nums[-1])',q:'What will this print?',o:['30','40','50','An error'],a:2,out:'50',why:'nums[1] is 20 and nums[-1] is the last item, 30.'},
+ {t:'quiz',kind:'predict',code:'count = 0\nfor i in range(4):\n    count += i\nprint(count)',q:'What will this print?',o:['4','6','10','0'],a:1,out:'6',why:'range(4) gives 0, 1, 2, 3, and 0 + 1 + 2 + 3 = 6.'},
+ {t:'order',title:'Put the lines in order',task:'Rearrange the lines so the program adds up the list and prints <code>6</code>. Indentation is shown.',lines:['total = 0','for n in [1, 2, 3]:','    total += n','print(total)']},
+ {t:'ex',bug:true,id:'3d',title:'Lost indent',task:'This loop should print 1, 2 and 3 on separate lines, but it crashes. Fix it.',start:'for s in [1, 2, 3]:\nprint(s)\n',test:'assert _out.split() == ["1", "2", "3"], "It should print 1, 2 and 3 on separate lines"',hint:'Lines inside a loop must be indented with 4 spaces.',sol:'for s in [1, 2, 3]:\n    print(s)'},
+ {t:'ex',id:'3a',title:'Total without sum()',task:'Use a for loop to add up the numbers in <code>nums</code> and store the result in <code>total</code>. Do not use the built-in <code>sum()</code>.',start:'nums = [12, 7, 30, 1, 50]\ntotal = 0\n# your loop here\n\nprint(total)\n',test:'assert "sum(" not in _code, "Try it with a loop instead of sum()"\nassert total == 100, f"total is {total}, but the numbers add up to 100"',hint:'for n in nums:\n    total = total + n',sol:'nums = [12, 7, 30, 1, 50]\ntotal = 0\nfor n in nums:\n    total = total + n\nprint(total)'},
+ {t:'ex',id:'3b',title:'Who passed?',task:'Count how many scores are 70 or higher and store the count in <code>passed</code>.',start:'scores = [88, 92, 79, 65, 95, 70, 52]\npassed = 0\n# your loop here\n\nprint(passed)\n',test:'assert passed == 5, f"passed is {passed}. Remember that 70 counts as a pass (use >=)."',hint:'Inside the loop: if s >= 70: passed = passed + 1',sol:'scores = [88, 92, 79, 65, 95, 70, 52]\npassed = 0\nfor s in scores:\n    if s >= 70:\n        passed = passed + 1\nprint(passed)'},
+ {t:'ex',id:'3c',title:'Spam detector, version 0',task:'Count how many words in the message are in <code>spam_words</code>. Store the count in <code>count</code>. Then set <code>label</code> to <code>"SPAM"</code> if the count is 2 or more, otherwise <code>"OK"</code>.',start:'spam_words = ["free", "winner", "prize", "click", "urgent"]\nmessage = "URGENT you are a winner click for your free prize"\nwords = message.lower().split()\ncount = 0\n# loop over words here\n\n# set label here\nlabel = ""\nprint(count, label)\n',test:'assert count == 5, f"count is {count}. Check every word with: if w in spam_words"\nassert label == "SPAM", f"label is {label!r}. With 5 spam words it should be SPAM."',hint:'for w in words:\n    if w in spam_words:\n        count = count + 1\nThen: if count >= 2: label = "SPAM" else: label = "OK"',sol:'spam_words = ["free", "winner", "prize", "click", "urgent"]\nmessage = "URGENT you are a winner click for your free prize"\nwords = message.lower().split()\ncount = 0\nfor w in words:\n    if w in spam_words:\n        count = count + 1\nif count >= 2:\n    label = "SPAM"\nelse:\n    label = "OK"\nprint(count, label)'},
+ {t:'callout',x:'<p><b>Think about it.</b> Change the message to <code>"FR33 PR1ZE click h3re"</code>. Does your detector catch it? Writing rules for every trick is impossible. Machine learning lets the computer learn the patterns from thousands of labeled emails instead.</p>'}
+ ]},
+{id:'lesson-4', boss:4, title:'Functions: your first prediction model', mins:50,
+ lead:'Package code into functions, test them, and build the two pieces every ML model needs: a prediction and an error score.',
+ goals:['Define functions with parameters and return','Know why return is different from print','Test code with assert','Measure a model with mean squared error'],
+ blocks:[
+ {t:'h',x:'Writing a function'},
+ {t:'p',x:'A function is a reusable machine: inputs go in, an output comes out. <code>def</code> starts it and <code>return</code> sends the answer back. A <b>default</b> value like <code>m=2</code> is used when you do not pass one.'},
+ {t:'run',code:'def mean(nums):\n    """Return the average of a list."""\n    total = 0\n    for n in nums:\n        total += n\n    return total / len(nums)\n\ndef predict(x, m=2, b=1):\n    """A straight-line model: y = m*x + b."""\n    return m * x + b\n\nprint(mean([88, 95, 79]))\nprint(predict(3))\nprint(predict(3, m=5, b=0))'},
+ {t:'quiz',q:'A function uses print(answer) instead of return answer. What happens with result = my_function() ?',o:['result holds the answer','result is None, the answer was only shown','Python crashes','The answer prints twice'],a:1,why:'print only shows a value on screen. Without return, the function hands back None.'},
+ {t:'quiz',kind:'predict',code:'def f(x):\n    return x * 3\n\nprint(f(2) + f(1))',q:'What will this print?',o:['6','9','3','21'],a:1,out:'9',why:'f(2) is 6 and f(1) is 3, so 6 + 3 = 9.'},
+ {t:'quiz',kind:'predict',code:'def g(x):\n    print(x * 2)\n\ny = g(5)\nprint(y)',q:'What will this print?',o:['10, then 10','10, then None','None only','An error'],a:1,out:'10\nNone',why:'g prints 10 but has no return, so y is None.'},
+ {t:'order',title:'Put the lines in order',task:'Rearrange the lines so the program prints <code>8</code>.',lines:['def double(x):','    return x * 2','result = double(4)','print(result)']},
+ {t:'ex',bug:true,id:'4e',title:'Broken function',task:'This function should return the area of a circle, but it will not even run. Find the bug and fix it.',start:'def area(r)\n    return 3.14 * r ** 2\n\nprint(area(1))\n',test:'assert abs(area(1) - 3.14) < 1e-9, "area(1) should be 3.14"\nassert abs(area(2) - 12.56) < 1e-9, "area(2) should be 12.56"',hint:'Look at the end of the def line.',sol:'def area(r):\n    return 3.14 * r ** 2\n\nprint(area(1))'},
+ {t:'h',x:'How wrong is a model?'},
+ {t:'p',x:'To judge a model we compare its predictions with the real answers. For each one we take the miss, square it so big misses count more, and average them. That is the <b>mean squared error</b>, or MSE. Lower is better.'},
+ {t:'fitter'},
+ {t:'ex',id:'4a',title:'max_value',task:'Write <code>max_value(nums)</code> that returns the largest number in a list, without using <code>max()</code>.',start:'def max_value(nums):\n    best = nums[0]\n    # loop and update best\n\n    return best\n',test:'assert "max(" not in _code.replace("max_value(", ""), "Try it without the built-in max()"\nassert max_value([3, 9, 2]) == 9, "max_value([3, 9, 2]) should be 9"\nassert max_value([-5, -2, -8]) == -2, "max_value([-5, -2, -8]) should be -2"',hint:'for n in nums:\n    if n > best:\n        best = n',sol:'def max_value(nums):\n    best = nums[0]\n    for n in nums:\n        if n > best:\n            best = n\n    return best'},
+ {t:'ex',id:'4b',title:'squared_error',task:'Write <code>squared_error(y, y_hat)</code> that returns (y − y_hat) squared.',start:'def squared_error(y, y_hat):\n    return \n',test:'assert squared_error(5, 3) == 4, "squared_error(5, 3) should be 4"\nassert squared_error(3, 5) == 4, "squared_error(3, 5) should also be 4"',hint:'Use ** 2',sol:'def squared_error(y, y_hat):\n    return (y - y_hat) ** 2'},
+ {t:'ex',id:'4c',title:'mse',task:'Write <code>mse(ys, y_hats)</code>: the mean of the squared errors for two lists of the same length.',start:'def squared_error(y, y_hat):\n    return (y - y_hat) ** 2\n\ndef mse(ys, y_hats):\n    total = 0\n    # loop over positions with range(len(ys))\n\n    return total / len(ys)\n',test:'assert abs(mse([1, 2, 3], [1, 2, 5]) - 4/3) < 1e-9, "mse([1, 2, 3], [1, 2, 5]) should be 4/3"\nassert mse([10, 20], [10, 20]) == 0, "A perfect prediction has mse 0"',hint:'for i in range(len(ys)):\n    total += squared_error(ys[i], y_hats[i])',sol:'def squared_error(y, y_hat):\n    return (y - y_hat) ** 2\n\ndef mse(ys, y_hats):\n    total = 0\n    for i in range(len(ys)):\n        total += squared_error(ys[i], y_hats[i])\n    return total / len(ys)'},
+ {t:'ex',id:'4d',title:'Score a line',task:'Write <code>line_mse(xs, ys, m, b)</code>: predict every x with <code>m * x + b</code>, then return the MSE against ys. Then find an m and b that give an MSE under 160 on the house data.',start:'def line_mse(xs, ys, m, b):\n    total = 0\n    for i in range(len(xs)):\n        y_hat = \n        total += (ys[i] - y_hat) ** 2\n    return total / len(xs)\n\nsizes  = [10, 15, 20, 25]\nprices = [260, 340, 470, 540]\nbest_m = 20\nbest_b = 50\nprint(line_mse(sizes, prices, best_m, best_b))\n',test:'assert line_mse([1, 2], [3, 5], 2, 1) == 0, "line_mse([1, 2], [3, 5], 2, 1) should be 0"\nassert line_mse([10, 15, 20, 25], [260, 340, 470, 540], 20, 50) == 175, "With m=20, b=50 the MSE should be 175"\nassert line_mse([10, 15, 20, 25], [260, 340, 470, 540], best_m, best_b) < 160, "Your best_m and best_b give an MSE of 160 or more. Use the playground above to find better ones."',hint:'y_hat = m * xs[i] + b. For the challenge, try best_m = 19.4 and adjust best_b.',sol:'def line_mse(xs, ys, m, b):\n    total = 0\n    for i in range(len(xs)):\n        y_hat = m * xs[i] + b\n        total += (ys[i] - y_hat) ** 2\n    return total / len(xs)\n\nsizes  = [10, 15, 20, 25]\nprices = [260, 340, 470, 540]\nbest_m = 19.4\nbest_b = 63\nprint(line_mse(sizes, prices, best_m, best_b))'},
+ {t:'callout',x:'<p><b>You just did machine learning by hand.</b> You tried settings, measured the error, and kept the best. Later in the course, an algorithm called gradient descent will do this search for you automatically.</p>'}
+ ]}
+];
+
+L.forEach(l=>l.blocks.push({t:'speed',g:l.boss}));
+const OPEN=['lesson-1'];
+const isOpen=l=>OPEN.includes(l.id);
+const KEY='pyai-unit1-v2';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.xp=S.xp||0;S.got=S.got||{};S.badges=S.badges||{};S.first=S.first||{};S.boss=S.boss||{};S.days=S.days||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const allEx=L.flatMap(l=>l.blocks.filter(b=>b.t==='ex').map(b=>b.id));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+
+/* ---------- game layer ---------- */
+const LEVELS=[[0,'Rookie'],[100,'Coder'],[250,'Debugger'],[450,'Data Explorer'],[700,'Model Builder'],[1000,'Olympiad Ready']];
+const BADGES=[
+ ['hello','Hello, world','Run your first piece of code'],
+ ['l1','Lesson 1 complete','Pass every exercise in Lesson 1'],
+ ['l2','Lesson 2 complete','Pass every exercise in Lesson 2'],
+ ['l3','Lesson 3 complete','Pass every exercise in Lesson 3'],
+ ['l4','Lesson 4 complete','Pass every exercise in Lesson 4'],
+ ['bugs','Bug squasher','Fix all four bug hunts'],
+ ['sharp','Sharp eye','Get every question in a lesson right on the first try'],
+ ['order','Code architect','Solve all four line-order puzzles'],
+ ['speed','Speed demon','Score 60 or more in a boss round'],
+ ['perfect','Flawless','Score a perfect 75 in a boss round'],
+ ['streak','On a roll','Practice 3 days in a row'],
+ ['champ','Unit 1 champion','Earn all 12 stars']];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){
+  const set=new Set(S.days);let n=0;const d=new Date();
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function level(xp){let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});return i}
+function addXP(n,key,label){
+  if(key){if(S.got[key])return;S.got[key]=true}
+  if(n<=0)return;
+  const before=level(S.xp);S.xp+=n;
+  if(!S.days.includes(today()))S.days.push(today());
+  toast(`+${n} XP${label?' · '+label:''}`,'xp');
+  const after=level(S.xp);
+  if(after>before)toast(`Level up! You are now: ${LEVELS[after][1]}`,'lvl');
+  checkBadges();save();progress();
+}
+function quizzesOf(l){return l.blocks.map((b,i)=>[b,i]).filter(([b])=>b.t==='quiz')}
+function stars(l){
+  const ex=l.blocks.filter(b=>b.t==='ex').every(b=>S['ex'+b.id]);
+  const qz=quizzesOf(l).every(([b,i])=>S.first[l.id+':'+i]==='right');
+  const bs=(S.boss[l.id]||0)>=60;
+  return [ex,qz,bs];
+}
+function award(id){if(S.badges[id])return;S.badges[id]=true;const b=BADGES.find(x=>x[0]===id);toast(`Badge unlocked: ${b[1]}`,'badge')}
+function checkBadges(){
+  if(S.got.hello)award('hello');
+  L.forEach((l,i)=>{if(l.blocks.filter(b=>b.t==='ex').every(b=>S['ex'+b.id]))award('l'+(i+1));if(stars(l)[1])award('sharp')});
+  const bugs=L.flatMap(l=>l.blocks.filter(b=>b.bug));if(bugs.every(b=>S['ex'+b.id]))award('bugs');
+  const ords=L.flatMap(l=>l.blocks.map((b,i)=>[b,l.id+':'+i]).filter(([b])=>b.t==='order'));if(ords.every(([,k])=>S.got['order:'+k]))award('order');
+  if(Object.values(S.boss).some(v=>v>=60))award('speed');
+  if(Object.values(S.boss).some(v=>v>=75))award('perfect');
+  if(streak()>=3)award('streak');
+  if(L.every(l=>stars(l).every(Boolean)))award('champ');
+}
+let tq=Promise.resolve();
+function toast(text,kind){
+  tq=tq.then(()=>new Promise(r=>{const t=document.createElement('div');t.className='toast '+kind;t.textContent=text;document.getElementById('toasts').appendChild(t);
+    requestAnimationFrame(()=>t.classList.add('in'));setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),300)},kind==='xp'?1300:2600);setTimeout(r,kind==='xp'?350:900)}));
+}
+const starHTML=a=>a.map(x=>`<span class="star${x?' on':''}">★</span>`).join('');
+
+function progress(){
+  const lv=level(S.xp),cur=LEVELS[lv],nx=LEVELS[lv+1];
+  document.getElementById('lvl').textContent=`Lv ${lv+1} · ${cur[1]}`;
+  document.getElementById('progtxt').textContent=nx?`${S.xp} / ${nx[0]} XP`:`${S.xp} XP`;
+  document.getElementById('progfill').style.width=(nx?100*(S.xp-cur[0])/(nx[0]-cur[0]):100)+'%';
+  const c=current(),tro=location.hash==='#trophies';
+  document.getElementById('side').innerHTML=L.map((l,i)=>{
+    const ex=l.blocks.filter(b=>b.t==='ex');const d=ex.filter(b=>S['ex'+b.id]).length;
+    if(!isOpen(l))return `<div class="ln soon"><span class="k">Lesson ${i+1}</span><span class="t">${l.title}</span><span class="m">Coming soon</span></div>`;
+    return `<a class="ln${!tro&&l.id===c.id?' cur':''}" href="#${l.id}"><span class="k">Lesson ${i+1} <span class="stars">${starHTML(stars(l))}</span></span><span class="t">${l.title}</span><span class="m${d===ex.length?' done':''}">${d} of ${ex.length} exercises · ${l.mins} min</span></a>`}).join('')+
+    `<a class="ln tro${tro?' cur':''}" href="#trophies"><span class="t">Trophy room</span><span class="m">${Object.keys(S.badges).length} of ${BADGES.length} badges · ${streak()}-day streak</span></a>`;
+  document.getElementById('tabs').innerHTML=L.filter(isOpen).map((l,i)=>`<a class="${!tro&&l.id===c.id?'cur':''}" href="#${l.id}">Lesson ${i+1} · ${stars(l).filter(Boolean).length}★</a>`).join('')+`<a class="${tro?'cur':''}" href="#trophies">Trophies</a>`;
+}
+function current(){const m=location.hash.match(/^#(lesson-\d+)/);return L.find(l=>m&&l.id===m[1]&&isOpen(l))||L[0]}
+function slideNo(){const m=location.hash.match(/-s(\d+)$/);return m?+m[1]:1}
+const SOLO=['ex','quiz','fill','fitter','order','speed'];
+function slidesOf(l){
+  if(l._sl)return l._sl;
+  const sl=[{kind:'intro'}];let cur=null;
+  l.blocks.forEach((b,i)=>{
+    if(b.t==='h'||SOLO.includes(b.t)||!cur||SOLO.includes(l.blocks[cur.idx[cur.idx.length-1]].t)){cur={kind:'body',idx:[]};sl.push(cur)}
+    cur.idx.push(i);
+  });
+  sl.push({kind:'end'});
+  return l._sl=sl;
+}
+function slideLabel(l,sd){
+  if(sd.kind==='intro')return 'Start';if(sd.kind==='end')return 'Lesson complete';
+  const b=l.blocks[sd.idx[0]];
+  if(b.t==='h')return strip(b.x);
+  if(b.t==='ex')return b.bug?'Bug hunt':`Exercise ${b.id}`;
+  if(b.t==='quiz')return b.kind==='predict'?'Predict the output':'Quick check';
+  return {fill:'Contest question',fitter:'Playground',order:'Line puzzle',speed:'Boss round'}[b.t]||((b.x||'').match(/<b>([^<]+?)\.?<\/b>/)||[,'Think about it'])[1];
+}
+const go=(l,n)=>'#'+l.id+(n>1?'-s'+n:'');
+
+/* ---------- blocks ---------- */
+function shuffled(lines,seed){
+  let a=lines.map((x,i)=>i),s=seed*7919+13;
+  for(let k=0;k<6&&a.every((v,i)=>v===i);k++){for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}}
+  if(a.every((v,i)=>v===i))a.reverse();
+  return a;
+}
+function orderList(c,order,b){
+  c.querySelector('.olist').innerHTML=order.map((k,p)=>`<li class="oline" data-k="${k}"><code>${esc(b.lines[k]).replace(/^( +)/,m=>'&nbsp;'.repeat(m.length))}</code><span class="omv"><button class="b sm" data-act="up" data-p="${p}" aria-label="Move up"${p===0?' disabled':''}>▲</button><button class="b sm" data-act="down" data-p="${p}" aria-label="Move down"${p===order.length-1?' disabled':''}>▼</button></span></li>`).join('');
+}
+function block(b,i,l){
+  const id='c'+i;
+  if(b.t==='h')return `<h2>${b.x}</h2>`;
+  if(b.t==='p')return `<p>${b.x}</p>`;
+  if(b.t==='raw')return b.x;
+  if(b.t==='callout')return `<div class="callout">${b.x}</div>`;
+  if(b.t==='run')return `<div class="cell" id="${id}"><div class="hd"><span class="lab">Try it</span></div><textarea spellcheck="false" rows="${b.code.split('\n').length+1}" aria-label="Python code">${esc(b.code)}</textarea><div class="bar"><button class="b pri" data-act="run">Run</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre></div>`;
+  if(b.t==='ex'){const done=S['ex'+b.id];const code=S['code'+b.id]??b.start;
+    return `<div class="cell${done?' passed':''}${b.bug?' bug':''}" id="${id}"><div class="hd"><span class="lab">${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</span><span class="st">${done?'✓ Passed':'+50 XP'}</span></div><div class="task"><p>${b.task}</p></div><textarea spellcheck="false" rows="${Math.max(code.split('\n').length+1,4)}" aria-label="Your code">${esc(code)}</textarea><div class="bar"><button class="b" data-act="run">Run</button><button class="b pri" data-act="check">Check my answer</button><span class="sp"></span><button class="b" data-act="hint">Hint</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre><div class="hint" hidden></div></div>`}
+  if(b.t==='quiz'){const k=l.id+':'+i,f=S.first[k];
+    return `<div class="quiz${b.kind==='predict'?' pred':''}" id="${id}"><div class="qh"><span class="lab">${b.kind==='predict'?'Predict the output':'Quick check'}</span><span class="st">${f==='right'?'✓ First try':f?'Answered':'+10 XP on first try'}</span></div>${b.code?`<pre class="ro">${esc(b.code)}</pre>`:''}<div class="q">${b.q}</div><div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}
+  if(b.t==='fill')return `<div class="quiz" id="${id}"><div class="qh"><span class="lab">Contest question</span><span class="st">+20 XP</span></div><div class="q">${b.q}</div><div class="fill"><input id="${id}-in" inputmode="numeric" maxlength="3" placeholder="000" aria-label="Three-digit answer"><button class="b pri" data-act="fill">Check</button></div><div class="fb" aria-live="polite"></div></div>`;
+  if(b.t==='order'){const done=S.got['order:'+l.id+':'+i];
+    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Line puzzle · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div><ol class="olist"></ol><div class="bar"><button class="b pri" data-act="ocheck">Check order</button><button class="b" data-act="oshuffle">Shuffle</button></div><pre class="out" aria-live="polite"></pre></div>`}
+  if(b.t==='speed'){const best=S.boss[l.id]||0;
+    return `<div class="boss" id="${id}"><div class="bhd"><span class="lab">Boss round</span><span class="st">Best ${best} / 75</span></div><div class="barea"><h2>Beat the clock</h2><p>10 questions in 60 seconds, scored like USAAIO Round 1 Part 1: <b>7.5</b> for a right answer, <b>1.5</b> for a skip, <b>0</b> for a wrong one. Score 60 or more to earn this lesson's third star.</p><button class="b pri big" data-act="bstart">Start boss round</button></div></div>`}
+  if(b.t==='fitter')return `<div class="fit" id="fit"><h3>Playground: fit a line to house prices</h3><p class="note" style="margin:0 0 8px">Sample data: house size in hundreds of square feet and price in thousands of dollars. Drag the sliders to make the line pass close to the dots. Get the MSE under 160 for +30 XP.</p><div class="fig"><svg id="fitsvg" role="img" aria-label="Scatter plot of house sizes and prices with your line"></svg></div><div class="ctl"><div><label for="fm">Slope m <b id="fmv"></b></label><input type="range" id="fm" min="5" max="35" step="0.2" value="15"></div><div><label for="fb">Intercept b <b id="fbv"></b></label><input type="range" id="fb" min="-150" max="250" step="1" value="50"></div></div><div class="mse"><b id="msev"></b><span id="msenote"></span></div></div>`;
+  return '';
+}
+
+/* ---------- boss round ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const GEN={
+ 1:()=>{const op=['+','-','*','**'][R(0,3)];let a,b;if(op==='**'){a=R(2,5);b=R(2,3)}else{a=R(2,20);b=R(2,12)}if(op==='-'&&b>a)[a,b]=[b,a];return {q:`${a} ${op} ${b}`,a:op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a**b}},
+ 2:()=>{const a=R(10,60),b=R(3,9);return R(0,1)?{q:`${a} // ${b}`,a:Math.floor(a/b)}:{q:`${a} % ${b}`,a:a%b}},
+ 3:()=>{if(R(0,1)){const arr=Array.from({length:5},()=>R(1,50)),i=R(-5,4);return {q:`a = [${arr.join(', ')}]\na[${i}]`,a:arr[(i+5)%5]}}const s=R(0,5),e=s+R(1,12);return {q:`len(range(${s}, ${e}))`,a:e-s}},
+ 4:()=>{const m=R(1,6),b=R(0,9),x=R(1,9);return {q:`def f(x):\n    return ${m} * x + ${b}\n\nf(${x})`,a:m*x+b}}
+};
+let boss=null;
+function bossStart(c,l,b){
+  if(boss&&boss.timer)clearInterval(boss.timer);
+  boss={c,l,qs:Array.from({length:10},GEN[b.g]),n:0,score:0,right:0,end:Date.now()+60000};
+  boss.timer=setInterval(()=>{const left=Math.max(0,Math.ceil((boss.end-Date.now())/1000));const t=c.querySelector('.timer');if(t){t.textContent=left+'s';t.style.setProperty('--p',(left/60*100)+'%')}if(left<=0)bossEnd()},250);
+  bossQ();
+}
+function bossQ(){
+  const {c,qs,n}=boss;
+  c.querySelector('.barea').innerHTML=`<div class="btop"><span class="timer" style="--p:100%">60s</span><span>Question ${n+1} of 10</span><span>Score ${boss.score}</span></div><pre class="bq">${esc(qs[n].q)}</pre><form class="fill" id="bform"><input id="bin" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="b pri" type="submit">Submit</button><button class="b" type="button" data-act="bskip">Skip</button></form><div class="fb" id="bfb"></div>`;
+  c.querySelector('#bin').focus();
+}
+function bossAnswer(v){
+  const q=boss.qs[boss.n];let msg;
+  if(v===null){boss.score+=1.5;msg='Skipped: +1.5'}
+  else if(+v===q.a&&v.trim()!==''){boss.score+=7.5;boss.right++;msg='Right: +7.5'}
+  else msg=`Answer was ${q.a}`;
+  boss.n++;
+  if(boss.n>=10)return bossEnd();
+  bossQ();const f=boss.c.querySelector('#bfb');if(f)f.textContent=msg;
+}
+function bossEnd(){
+  if(!boss)return;clearInterval(boss.timer);
+  const b=boss;boss=null;
+  const left=10-b.n;const score=b.score+left*1.5;
+  const prev=S.boss[b.l.id]||0;
+  if(score>prev){S.boss[b.l.id]=score;save();addXP(Math.round(score-prev),null,'boss round')}
+  b.c.querySelector('.st').textContent=`Best ${Math.max(score,prev)} / 75`;
+  b.c.querySelector('.barea').innerHTML=`<h2>${score>=60?'Boss defeated!':'Round over'}</h2><p class="bigscore">${score} <span>/ 75</span></p><p>${b.right} right${left?`, ${left} unanswered (counted as skips)`:''}. ${score>=60?'You earned the third star for this lesson.':'Score 60 or more to earn the third star. Try again!'}</p><button class="b pri big" data-act="bstart">Play again</button>`;
+  checkBadges();save();progress();
+}
+
+/* ---------- turn in progress ---------- */
+function hash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return h.toString(36)}
+function progressCode(name){
+  const sum={v:1,n:name,t:Date.now(),xp:S.xp,lv:level(S.xp)+1,ex:allEx.filter(id=>S['ex'+id]),
+    st:L.map(l=>stars(l).map(x=>x?1:0)),b:L.map(l=>S.boss[l.id]||0),
+    q:L.map(l=>quizzesOf(l).filter(([b,i])=>S.first[l.id+':'+i]==='right').length),
+    qn:L.map(l=>quizzesOf(l).length),bd:Object.keys(S.badges),sk:streak(),d:S.days.length};
+  const pay=btoa(unescape(encodeURIComponent(JSON.stringify(sum)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return 'PYAI1.'+pay+'.'+hash(pay+'|ct-u1');
+}
+function turnIn(){
+  return `<div class="turnin"><h2>Turn in your progress</h2><p>Type your name, make your code, then paste it where your teacher asked (for example a Google Form or Google Classroom). You can turn in a new code any time; your teacher sees the newest one.</p>
+  <div class="fill"><input id="stname" maxlength="40" placeholder="First and last name" value="${esc(S.name||'')}" aria-label="Your name" style="width:16em;font-family:Inter"><button class="b pri" data-act="mkcode">Make my progress code</button></div>
+  <div id="codebox" hidden><textarea id="pcode" readonly rows="3" aria-label="Your progress code"></textarea><div class="bar" style="border:0;padding-left:0"><button class="b pri" data-act="copycode">Copy code</button><span class="note" id="copymsg"></span></div></div></div>`;
+}
+/* ---------- trophy room ---------- */
+function trophies(){
+  const lv=level(S.xp);
+  return `<h1>Trophy room</h1><p class="lead">Your level, stars and badges for Unit 1.</p>
+  <div class="trow"><div class="tcard"><span class="tk">Level</span><b>${lv+1}</b><span>${LEVELS[lv][1]}</span></div><div class="tcard"><span class="tk">Total XP</span><b>${S.xp}</b><span>${LEVELS[lv+1]?`${LEVELS[lv+1][0]-S.xp} to ${LEVELS[lv+1][1]}`:'Top level reached'}</span></div><div class="tcard"><span class="tk">Streak</span><b>${streak()}</b><span>days in a row</span></div><div class="tcard"><span class="tk">Stars</span><b>${L.reduce((n,l)=>n+stars(l).filter(Boolean).length,0)}</b><span>of 12</span></div></div>
+  <h2>Stars by lesson</h2><p class="note">Lessons 2 to 4 are coming soon. Each lesson has 3 stars: pass every exercise, get every question right on the first try, and score 60+ in the boss round.</p>
+  <div class="slist">${L.map((l,i)=>{if(!isOpen(l))return `<div class="srow soon"><span><b>Lesson ${i+1}</b> ${l.title}</span><span class="note">Coming soon</span></div>`;const s=stars(l);return `<a href="#${l.id}" class="srow"><span><b>Lesson ${i+1}</b> ${l.title}</span><span class="stars big">${starHTML(s)}</span><span class="note">${['Exercises','First-try questions','Boss 60+'].map((t,k)=>(s[k]?'✓ ':'○ ')+t).join(' · ')}</span></a>`}).join('')}</div>
+  <h2>Badges</h2><div class="badges">${BADGES.map(([id,n,d])=>`<div class="badge${S.badges[id]?' on':''}"><span class="medal">${S.badges[id]?'★':'?'}</span><b>${n}</b><span>${d}</span></div>`).join('')}</div>
+  <h2>Levels</h2><div class="levels">${LEVELS.map((x,k)=>`<span class="${k<=lv?'on':''}">${k+1}. ${x[1]} <small>${x[0]} XP</small></span>`).join('')}</div>
+  ${turnIn()}
+  <p class="note" style="margin-top:28px">Progress is saved in this browser only. <button class="linkbtn" data-act="wipe">Reset all progress</button></p>`;
+}
+
+function render(){
+  if(boss){clearInterval(boss.timer);boss=null}
+  const m=document.getElementById('main');
+  if(location.hash==='#trophies'){m.innerHTML=trophies();m._blocks=[];progress();window.scrollTo(0,0);return}
+  const l=current(),i=L.indexOf(l),sl=slidesOf(l);
+  const n=Math.min(Math.max(slideNo(),1),sl.length),sd=sl[n-1];
+  let inner='';
+  if(sd.kind==='intro')inner=`<div class="chips"><span class="chip">Lesson ${i+1} of ${L.length}</span><span class="chip">${l.mins} min</span><span class="chip">${sl.length} slides</span></div>
+    <h1 style="margin-top:14px">${l.title}</h1><p class="lead">${l.lead}</p>
+    <div class="goals"><b>By the end you can</b><ul>${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+    <div class="goals game"><b>Your stars for this lesson</b> <span class="stars big">${starHTML(stars(l))}</span><ul><li>Pass every exercise</li><li>Get every question right on the first try</li><li>Score 60+ in the boss round at the end</li></ul></div>
+    <p class="note">Use Next to go slide by slide, or press the right and left arrow keys.</p>`;
+  else if(sd.kind==='end'){const ex=l.blocks.filter(b=>b.t==='ex');const d=ex.filter(b=>S['ex'+b.id]);const st=stars(l);
+    inner=`<h1>Lesson ${i+1} complete</h1><p class="stars huge">${starHTML(st)}</p><p class="lead">${st.filter(Boolean).length} of 3 stars · ${d.length} of ${ex.length} exercises · boss best ${S.boss[l.id]||0} / 75</p>
+    <div class="goals"><b>Exercises</b><ul class="exlist">${ex.map(b=>{const k=sl.findIndex(x=>x.idx&&x.idx.includes(l.blocks.indexOf(b)))+1;return `<li><a href="${go(l,k)}">${S['ex'+b.id]?'✓':'○'} ${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</a></li>`}).join('')}</ul></div>
+    <p>${st.every(Boolean)?'All 3 stars. Amazing work.':'Go back for any missing stars, or move on and come back later.'} <a href="#trophies">See your trophies</a></p>${turnIn()}`}
+  else inner=sd.idx.map(k=>block(l.blocks[k],k,l)).join('');
+  const prev=n>1?go(l,n-1):(i>0?go(L[i-1],slidesOf(L[i-1]).length):null);
+  const more=i<L.length-1&&isOpen(L[i+1]);
+  const next=n<sl.length?go(l,n+1):(more?go(L[i+1],1):'#trophies');
+  const nextLabel=n===1?'Start lesson →':n<sl.length?'Next →':(more?`Lesson ${i+2} →`:'Trophy room →');
+  m.innerHTML=`<div class="sbar"><span class="sl">Lesson ${i+1} · ${esc(slideLabel(l,sd))}</span><span class="sn">${n} / ${sl.length}</span></div>
+  <div class="dots" aria-label="Slides">${sl.map((x,k)=>`<a href="${go(l,k+1)}" class="${k+1===n?'on':''}${k+1<n?' past':''}" aria-label="Slide ${k+1}: ${esc(slideLabel(l,x))}"></a>`).join('')}</div>
+  <section class="slide">${inner}</section>
+  <div class="nav">${prev?`<a href="${prev}" id="prevbtn">← Back</a>`:'<span></span>'}<a class="pri" href="${next}" id="nextbtn">${nextLabel}</a></div>`;
+  m._blocks=l.blocks;m._lesson=l;
+  m.querySelectorAll('.olist').forEach(ol=>{const c=ol.closest('.cell');const k=+c.id.slice(1);const b=l.blocks[k];const done=S.got['order:'+l.id+':'+k];c._order=done?b.lines.map((x,j)=>j):shuffled(b.lines,k+i*31);orderList(c,c._order,b)});
+  progress();
+  if(document.getElementById('fit'))fitter();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Python runtime ---------- */
+let pyP=null,pyo=null;
+function loadPy(){
+  if(pyP)return pyP;
+  const st=document.getElementById('py');st.className='py load';st.lastElementChild.textContent='Loading Python…';
+  pyP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=res;s.onerror=()=>rej(new Error('Could not download Python. Check your internet connection.'));document.head.appendChild(s)})
+   .then(()=>loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'}))
+   .then(p=>{pyo=p;st.className='py on';st.lastElementChild.textContent='Python ready';return p})
+   .catch(e=>{pyP=null;st.className='py';st.lastElementChild.textContent='Python failed to load';throw e});
+  return pyP;
+}
+function cleanErr(e){
+  const t=String(e.message||e);const lines=t.trim().split('\n');
+  const k=lines.findIndex(x=>x.includes('File "<exec>"'));
+  const last=lines[lines.length-1];
+  const ln=k>=0?(lines[k].match(/line (\d+)/)||[])[1]:null;
+  return (ln?`Line ${ln}: `:'')+last;
+}
+async function runCode(code,extra){
+  const p=await loadPy();
+  let out='';
+  p.setStdout({batched:s=>{out+=s+'\n'}});p.setStderr({batched:s=>{out+=s+'\n'}});
+  const ns=p.toPy({});
+  try{
+    const r=await p.runPythonAsync(code,{globals:ns});
+    if(r!==undefined&&r!==null){out+=(r.toString?r.toString():String(r))+'\n';if(r.destroy)r.destroy()}
+    let res={ok:true,out};
+    if(extra){
+      ns.set('_out',out);ns.set('_code',code);
+      try{await p.runPythonAsync(extra,{globals:ns});res.pass=true}
+      catch(e){const m=String(e.message||e).trim().split('\n').pop();res.pass=false;res.why=m.replace(/^AssertionError:?\s*/,'')||'Not quite yet. Check the task again.'}
+    }
+    ns.destroy();return res;
+  }catch(e){ns.destroy();return {ok:false,out,err:cleanErr(e)}}
+}
+
+/* ---------- events ---------- */
+const main=document.getElementById('main');
+main.addEventListener('submit',ev=>{if(ev.target.id==='bform'){ev.preventDefault();if(boss)bossAnswer(ev.target.querySelector('input').value)}});
+main.addEventListener('click',async ev=>{
+  const btn=ev.target.closest('button');if(!btn)return;
+  const act=btn.dataset.act;
+  if(act==='mkcode'){const n=document.getElementById('stname').value.trim();if(!n){document.getElementById('stname').focus();document.getElementById('stname').placeholder='Please type your name first';return}S.name=n;save();document.getElementById('pcode').value=progressCode(n);document.getElementById('codebox').hidden=false;return}
+  if(act==='copycode'){const t=document.getElementById('pcode');try{await navigator.clipboard.writeText(t.value);document.getElementById('copymsg').textContent='Copied. Now paste it where your teacher asked.'}catch(e){t.select();document.getElementById('copymsg').textContent='Press Ctrl+C (or Cmd+C) to copy.'}return}
+  if(act==='wipe'){if(btn.dataset.sure){S={xp:0,got:{},badges:{},first:{},boss:{},days:[]};save();render()}else{btn.dataset.sure='1';btn.textContent='Tap again to erase everything'}return}
+  const c=btn.closest('[id^=c]');if(!c)return;
+  const l=main._lesson,k=+c.id.slice(1),b=main._blocks[k];if(!b)return;
+  const ta=c.querySelector('textarea'),out=c.querySelector('.out');
+  if(btn.classList.contains('opt')){
+    const i=+btn.dataset.i,key=l.id+':'+k,ok=i===b.a;
+    c.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+    btn.classList.add(ok?'right':'wrong');
+    if(!S.first[key]){S.first[key]=ok?'right':'wrong';save();c.querySelector('.st').textContent=ok?'✓ First try':'Answered';if(ok)addXP(10,'q:'+key,'first try');else{checkBadges();progress()}}
+    c.querySelector('.fb').innerHTML=ok?`<b style="color:var(--ok)">Correct.</b> ${b.why}${b.out!=null?`<pre class="ro outp">Output:\n${esc(b.out)}</pre>`:''}`:'<b style="color:var(--bad)">Not quite.</b> Try again.';return;
+  }
+  if(act==='fill'){const v=c.querySelector('input').value.trim();const ok=v===b.a;c.querySelector('.fb').innerHTML=ok?`<b style="color:var(--ok)">Correct.</b> ${b.why}`:(v===String(+b.a)?'<b style="color:var(--bad)">Right number, wrong format.</b> Use three digits.':'<b style="color:var(--bad)">Not quite.</b> Work it out one operator at a time.');if(ok)addXP(20,'fill:'+l.id+':'+k,'contest question');return}
+  if(act==='up'||act==='down'){const p=+btn.dataset.p,q=act==='up'?p-1:p+1;[c._order[p],c._order[q]]=[c._order[q],c._order[p]];orderList(c,c._order,b);const nb=c.querySelector(`[data-act="${act}"][data-p="${q}"]`);if(nb&&!nb.disabled)nb.focus();return}
+  if(act==='oshuffle'){c._order=shuffled(b.lines,Date.now()%9973);orderList(c,c._order,b);out.textContent='';out.className='out';return}
+  if(act==='ocheck'){const ok=c._order.every((v,i)=>b.lines[v]===b.lines[i]);
+    c.querySelectorAll('.oline').forEach((li,p)=>li.classList.toggle('good',b.lines[c._order[p]]===b.lines[p]));
+    if(ok){out.className='out good';out.textContent='✓ Correct order!';c.classList.add('passed');c.querySelector('.st').textContent='✓ Solved';addXP(20,'order:'+l.id+':'+k,'line puzzle')}
+    else{const n=c._order.filter((v,i)=>b.lines[v]===b.lines[i]).length;out.className='out err';out.textContent=`${n} of ${b.lines.length} lines are in the right place (shown in green). Keep going.`}
+    return}
+  if(act==='bstart'){bossStart(c,l,b);return}
+  if(act==='bskip'){if(boss)bossAnswer(null);return}
+  if(act==='reset'){ta.value=b.t==='ex'?b.start:b.code;out.textContent='';out.className='out';if(b.t==='ex'){delete S['code'+b.id];save()}return}
+  if(act==='hint'){const h=c.querySelector('.hint');const tries=S['try'+b.id]||0;
+    h.hidden=!h.hidden;h.innerHTML=`<b>Hint:</b><pre>${esc(b.hint)}</pre>`+(tries>=2||S['ex'+b.id]?`<details style="margin-top:8px"><summary>Show a solution</summary><pre>${esc(b.sol)}</pre></details>`:'<p class="note" style="margin:6px 0 0">A full solution appears here after two checks.</p>');return}
+  if(act==='run'||act==='check'){
+    const btns=c.querySelectorAll('button');btns.forEach(x=>x.disabled=true);
+    out.className='out';out.textContent=pyo?'Running…':'Loading Python, this takes a few seconds the first time…';
+    if(b.t==='ex'){S['code'+b.id]=ta.value;save()}
+    try{
+      const r=await runCode(ta.value,act==='check'?b.test:null);
+      if(!S.got.hello){S.got.hello=true;addXP(5,null,'first run')}
+      if(!r.ok){out.className='out err';out.textContent=(r.out?r.out:'')+r.err}
+      else if(act==='check'){
+        S['try'+b.id]=(S['try'+b.id]||0)+1;
+        if(r.pass){S['ex'+b.id]=true;out.className='out good';out.textContent=(r.out?r.out+'\n':'')+'✓ Correct! Nice work.';c.classList.add('passed');c.querySelector('.st').textContent='✓ Passed';save();addXP(50,'ex:'+b.id,b.bug?'bug fixed':'exercise')}
+        else{out.className='out err';out.textContent=(r.out?r.out+'\n':'')+'✗ '+r.why}
+        save();
+      } else out.textContent=r.out||'(no output)';
+    }catch(e){out.className='out err';out.textContent=String(e.message||e)}
+    btns.forEach(x=>x.disabled=false);
+  }
+});
+main.addEventListener('keydown',ev=>{
+  const ta=ev.target;if(ta.tagName!=='TEXTAREA')return;
+  if(ev.key==='Tab'&&!ev.shiftKey){ev.preventDefault();const s=ta.selectionStart;ta.setRangeText('    ',s,ta.selectionEnd,'end')}
+  if(ev.key==='Enter'&&(ev.shiftKey||ev.ctrlKey||ev.metaKey)){ev.preventDefault();ta.closest('.cell').querySelector('[data-act=run]').click()}
+});
+main.addEventListener('input',ev=>{const ta=ev.target;if(ta.tagName==='TEXTAREA'){ta.rows=Math.max(ta.value.split('\n').length+1,4)}});
+
+/* ---------- line-fitting playground ---------- */
+function fitter(){
+  const X=[10,15,20,25],Y=[260,340,470,540];
+  const s=document.getElementById('fitsvg'),fm=document.getElementById('fm'),fb=document.getElementById('fb');
+  const draw=()=>{
+    const m=+fm.value,b=+fb.value,W=s.clientWidth,H=s.clientHeight;if(!W)return;
+    const pl=W<520?40:52,pr=16,pt=14,pbm=36,x0=5,x1=30,y0=0,y1=700;
+    const sx=x=>pl+(x-x0)/(x1-x0)*(W-pl-pr),sy=y=>H-pbm-(y-y0)/(y1-y0)*(H-pt-pbm);
+    let g='';
+    for(let y=0;y<=700;y+=100){g+=`<line x1="${pl}" x2="${W-pr}" y1="${sy(y)}" y2="${sy(y)}" stroke="var(--line)"/><text x="${pl-8}" y="${sy(y)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${(W<520&&y%200)?'':y}</text>`}
+    for(let x=5;x<=30;x+=5)g+=`<text x="${sx(x)}" y="${H-pbm+20}" text-anchor="middle" font-size="12" fill="var(--mut)">${x}</text>`;
+    g+=`<text x="${W-pr}" y="${H-4}" text-anchor="end" font-size="12" fill="var(--mut)">size (hundreds of sq ft)</text>`;
+    let se=0;
+    X.forEach((x,i)=>{const yh=m*x+b;se+=(Y[i]-yh)**2;g+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(Y[i])}" y2="${sy(Math.max(y0,Math.min(y1,yh)))}" stroke="var(--bad)" stroke-dasharray="5 3" stroke-width="2.5"/>`});
+    const clip=`<clipPath id="cl"><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pbm}"/></clipPath>`;
+    g+=`<g clip-path="url(#cl)"><line x1="${sx(x0)}" y1="${sy(m*x0+b)}" x2="${sx(x1)}" y2="${sy(m*x1+b)}" stroke="var(--acc)" stroke-width="3"/></g>`;
+    X.forEach((x,i)=>{g+=`<circle cx="${sx(x)}" cy="${sy(Y[i])}" r="5.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`});
+    s.innerHTML=`<defs>${clip}</defs>`+g;
+    const mse=se/X.length;
+    document.getElementById('fmv').textContent=m.toFixed(1);document.getElementById('fbv').textContent=b;
+    document.getElementById('msev').textContent='MSE '+mse.toFixed(1);
+    if(mse<160)addXP(30,'fit','playground');
+    document.getElementById('msenote').textContent=mse<160?'Under 160. Use these numbers in Exercise 4d.':'The red dashes are the misses. Get the MSE under 160.';
+  };
+  fm.oninput=draw;fb.oninput=draw;
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+
+window.addEventListener('hashchange',render);
+document.addEventListener('keydown',ev=>{if(/TEXTAREA|INPUT|BUTTON/.test(ev.target.tagName)&&ev.target.tagName!=='BUTTON'||ev.metaKey||ev.ctrlKey||ev.altKey||boss)return;if(ev.target.tagName==='BUTTON'&&ev.target.closest('.olist'))return;const k=ev.key==='ArrowRight'?'nextbtn':ev.key==='ArrowLeft'?'prevbtn':null;if(k){const a=document.getElementById(k);if(a){ev.preventDefault();location.hash=a.getAttribute('href')}}});
+if(S.xp===0&&!localStorage.getItem('pyai-unit1-v2')){try{const old=JSON.parse(localStorage.getItem('pyai-unit1-v1')||'{}');Object.keys(old).forEach(k=>{if(/^(ex|code|try)/.test(k))S[k]=old[k]});save()}catch(e){}}
+render();
+}
+</script>
+<script async src="/analytics.js?v=1"></script>
+<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/#book">Books</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
+</body>
+</html>
