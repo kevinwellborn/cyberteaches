@@ -1,0 +1,32 @@
+/* CyberTeaches AI learning helpers (assets/ai/ai.js). Uses the page's colors when it has them. */
+.ctai-frq{margin:12px 0 4px}
+.ctai-go{border-color:#7C5CFF !important}
+.ctai-go[disabled]{opacity:.7;cursor:wait}
+.ctai-note{display:block;font-size:.85em;color:var(--muted,#5C6B6B);margin:6px 0}
+.ctai-wait{color:var(--muted,#5C6B6B);font-style:italic}
+.ctai-err{color:#B3261E;font-weight:600}
+.ctai-card{border:2px solid #7C5CFF;border-radius:14px;padding:14px 16px;margin:10px 0;background:var(--panel-2,#F6F5FF)}
+.ctai-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+.ctai-score{font-weight:800;background:#7C5CFF;color:#fff;border-radius:999px;padding:2px 12px}
+.ctai-pts{margin:6px 0 10px;padding-left:22px}
+.ctai-pts li{margin:6px 0}
+.ctai-mark{font-weight:800;white-space:nowrap}
+.ctai-pts li.ok .ctai-mark{color:#1E7B34}
+.ctai-pts li.no .ctai-mark{color:#B3261E}
+:root[data-theme="dark"] .ctai-pts li.ok .ctai-mark{color:#6FD08A}
+:root[data-theme="dark"] .ctai-pts li.no .ctai-mark{color:#FF8A80}
+@media print{.ctai-frq .btn{display:none}}
+.ctai-hint{margin-top:10px}
+.ctai-ask{border-color:#7C5CFF !important}
+.ctai-ask[disabled]{opacity:.75;cursor:default}
+.ctai-tip{margin:8px 0 0;padding:10px 12px;border:2px solid #7C5CFF;border-radius:12px;background:#F6F5FF;color:#1C292C}
+:root[data-theme="dark"] .ctai-tip{background:#241E3D;color:#E6EEEC}
+/* Explain in my language (CTAI.ellBox) */
+.ctai-ell{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ctai-ell .ctai-eout{flex-basis:100%}
+.ctai-ellpick select{font:inherit;padding:6px 8px;border-radius:10px;border:2px solid #7C5CFF;background:#fff;color:#1C292C;max-width:100%}
+:root[data-theme="dark"] .ctai-ellpick select{background:#241E3D;color:#E6EEEC}
+.ctai-tip p{margin:0 0 6px}
+.ctai-words{margin:6px 0 0;padding-inline-start:20px}
+.ctai-words li{margin:2px 0}
+.ctai .sr-only,.ctai-ell .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

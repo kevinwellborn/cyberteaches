@@ -84,21 +84,26 @@
     </div></div>`;
   }
   // Answers for scored questions. it = {id, kind 'mc'|'num'|'fill', a, pts, why}; el is the question element (data-id).
+  // kind 'open' = a written answer (Part 4 of the quizzes, REVIEW.quizOpen): worth 0 of the 100 quiz points; the teacher
+  // grades it on the Teacher Dashboard (with the AI coach's help) and the grade shows here once the answers are published.
   const read = (el, it) => {
+    if (it.kind === 'open') { const v = el.querySelector('textarea').value.trim(); return v === '' ? null : v.slice(0, 1500) }
     if (it.kind === 'num') { const f = el.querySelector('input[type=number]'); return f.value.trim() === '' ? null : +f.value }
     if (it.kind === 'fill') { const v = [...el.querySelectorAll('select')].map(x => x.value); return v.some(x => !x) ? null : v }
     const c = el.querySelector('input[type=radio]:checked'); return c ? +c.value : null };
   const write = (el, it, v) => {
     if (v === null || v === undefined) return;
-    if (it.kind === 'num') el.querySelector('input[type=number]').value = v;
+    if (it.kind === 'open') el.querySelector('textarea').value = v;
+    else if (it.kind === 'num') el.querySelector('input[type=number]').value = v;
     else if (it.kind === 'fill') el.querySelectorAll('select').forEach((x, k) => { x.value = v[k] || '' });
     else { const r = el.querySelector(`input[type=radio][value="${v}"]`); if (r) r.checked = true } };
-  const earnedOf = (it, v) => v === null || v === undefined ? 0 : it.kind === 'fill'
+  const earnedOf = (it, v) => v === null || v === undefined || it.kind === 'open' ? 0 : it.kind === 'fill'
     ? v.filter((x, k) => x === it.a[k]).length * it.pts / it.a.length : (v === it.a ? it.pts : 0);
-  const lock = el => { el.querySelectorAll('input, select').forEach(f => { f.disabled = true }); const row = el.querySelector('.checkrow'); if (row) row.remove() };
+  const lock = el => { el.querySelectorAll('input, select, textarea').forEach(f => { f.disabled = true }); const row = el.querySelector('.checkrow'); if (row) row.remove() };
   const pts = n => `${n} point${n === 1 ? '' : 's'}`;
   // Show right or wrong, the points, the right answer and why. Returns the points earned.
   function reveal(el, it, v){
+    if (it.kind === 'open') return revealOpen(el, it, v);
     const earned = earnedOf(it, v); let html;
     if (it.kind === 'fill') {
       const right = it.a.map((x, k) => !!v && v[k] === x), n = right.filter(Boolean).length;
@@ -109,6 +114,23 @@
     el.classList.remove('ok', 'no', 'part'); el.classList.add(earned === it.pts ? 'ok' : earned ? 'part' : 'no');
     const fb = el.querySelector('.fb'); fb.hidden = false; fb.className = 'fb ' + (earned === it.pts ? 'ok' : earned ? 'part' : 'no'); fb.innerHTML = html;
     return earned;
+  }
+  // A written answer: shows the teacher's grade (it.graded = {score, max, fb}) or that it is not graded yet. Returns 0
+  // (written answers are scored on their own, not in the 100 quiz points).
+  function revealOpen(el, it, v){
+    lock(el); const g = it.graded, fb = el.querySelector('.fb'); fb.hidden = false;
+    el.classList.remove('ok', 'no', 'part');
+    if (!g) { fb.className = 'fb'; fb.innerHTML = v ? '✍️ Your teacher has not graded this answer yet.' : 'No answer.'; return 0 }
+    const c = g.score === g.max ? 'ok' : g.score ? 'part' : 'no'; el.classList.add(c); fb.className = 'fb ' + c;
+    fb.innerHTML = `✍️ <b>${g.score} / ${pts(g.max)}</b>${g.fb ? '. ' + escH(g.fb) : ''}`;
+    return 0;
+  }
+  function openQuestion(q, i, id){
+    return `<div class="q openq" data-id="${id}"><div class="qn">${i + 1}</div><div class="qb">
+      <p class="qt">${q.q} <span class="pts">${pts(q.points.length)} · graded by your teacher</span></p>
+      ${q.frame ? `<p class="frame"><b>Sentence starter:</b> <i>${escH(q.frame)}</i></p>` : ''}
+      <textarea rows="5" maxlength="1500" aria-label="Your answer to question ${i + 1}" placeholder="Write your answer in full sentences."></textarea>
+      <div class="fb" hidden></div><p class="key">Sample answer: ${escH(q.sample)}<br>Points: ${q.points.map(escH).join(' · ')}</p></div></div>`;
   }
   // A fill-in sentence: a menu of bank words for each ____. check adds the study guide's Check my answer button.
   function fillQuestion(f, i, id, bank, points, check){
@@ -148,5 +170,5 @@
     const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 };
     return list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
   }
-  window.Review = {parse, prog, board, blk, code, temple, question, scored, checkRow, fillQuestion, read, write, earnedOf, lock, reveal, lessonTag, shuffler, LETTERS: L};
+  window.Review = {parse, prog, board, blk, code, temple, question, scored, checkRow, fillQuestion, openQuestion, read, write, earnedOf, lock, reveal, lessonTag, shuffler, LETTERS: L};
 })();

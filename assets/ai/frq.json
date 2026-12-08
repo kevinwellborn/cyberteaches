@@ -1,0 +1,467 @@
+{
+ "apcyber-1": {
+  "exam": "AP Cybersecurity Practice Exam 1",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "Device Security Analysis\n\nNorthgate High School's yearbook club runs a photo-sharing web application on a Linux server named YB-SRV (IP address 10.30.2.15). Students upload photos, and club editors export lists of students who have photo permission forms. The account yb_editor belongs to the club's student editor and has administrator (sudo) rights on the server.\n\nThe district security team asks you to review the five sources below and answer the questions that follow.\n\nSource 1: Device policy for YB-SRV\n- Remote administration (SSH, TCP port 22) is allowed only from the staff network, 10.1.0.0/16.\n\n- The web application may be reached from any network, but only over HTTPS (TCP port 443).\n\n- Accounts are locked for 30 minutes after 5 failed sign-ins within 10 minutes. Accounts with administrator rights must use multifactor authentication (MFA).\n\n- Files that contain student personal information may be changed only by the file's owner and read only by the owner and members of the file's group. All other users have no access.\n\n- Security logs are kept for 90 days and reviewed every week.\n\nSource 2: Inbound firewall rules for YB-SRV\nRules are checked from top to bottom, and the first matching rule is applied.\n\n| Rule | Action | Source | Destination | Protocol | Port |\n| 1 | Allow | Any | 10.30.2.15 | TCP | 443 |\n| 2 | Allow | Any | 10.30.2.15 | TCP | 22 |\n| 3 | Allow | 10.1.0.0/16 | 10.30.2.15 | TCP | 22 |\n| 4 | Allow | Any | 10.30.2.15 | TCP | 80 |\n| 5 | Deny | Any | Any | Any | Any |\n\nSource 3: Authentication log (excerpt)\nNov 20 02:14:01 YB-SRV sshd: Failed password for invalid user admin from 185.220.41.7\nNov 20 02:14:02 YB-SRV sshd: Failed password for root from 185.220.41.7\nNov 20 02:14:02 YB-SRV sshd: Failed password for invalid user test from 185.220.41.7\nNov 20 02:14:03 YB-SRV sshd: Failed password for yb_editor from 185.220.41.7\nNov 20 02:14:04 YB-SRV sshd: Failed password for yb_editor from 185.220.41.7\n   ... 212 more failed attempts from 185.220.41.7 between 02:14:04 and 02:19:46 ...\nNov 20 02:19:47 YB-SRV sshd: Accepted password for yb_editor from 185.220.41.7\nNov 20 07:55:12 YB-SRV sshd: Accepted publickey for jlee from 10.1.6.31\n\nSource 4: Web application log (excerpt)\nNov 20 02:21:10 user=yb_editor action=export file=photo_release_list.csv rows=1840 src=185.220.41.7\nNov 20 02:23:55 user=yb_editor action=upload file=/var/www/uploads/thumb.php src=185.220.41.7\nNov 20 02:24:02 GET /uploads/thumb.php?cmd=whoami  status=200  src=185.220.41.7\nNov 20 02:24:09 GET /uploads/thumb.php?cmd=cat+/etc/passwd  status=200  src=185.220.41.7\nNov 20 09:12:44 user=mgarcia action=upload file=/var/www/uploads/prom_041.jpg src=10.1.9.77\n\nSource 5: Files in /srv/yearbook\nPERMISSIONS  OWNER      GROUP      FILE                     CONTENTS\n-rw-rw-rw-   yb_admin   yearbook   student_contacts.csv     names, emails, phone numbers\n-rw-r--r--   yb_editor  yearbook   photo_release_list.csv   names, grades, permission status\n-rw-r-----   yb_admin   yearbook   senior_list.csv          names, student ID numbers\n-rw-r--r--   yb_admin   yearbook   club_schedule.txt        meeting dates (public)\nPermission strings: after the first character, three groups of r (read), w (write), and x (execute) for the owner, the group, and all other users.",
+  "parts": {
+   "0": {
+    "title": "Part (a): Explain the policy",
+    "prompt": "Explain how enforcing policy item 3 would have stopped the attacker from signing in at 02:19:47. Address both the account lockout requirement and the MFA requirement.",
+    "points": [
+     "Explains that the lockout would have locked yb_editor after 5 failed attempts, long before the attacker's guessing (more than 200 attempts over about 6 minutes) reached the correct password.",
+     "Explains that because yb_editor has administrator rights, MFA would be required, so even a correctly guessed password would not be enough without the second factor (for example, a code from the editor's phone or a security key)."
+    ],
+    "sample": "Policy item 3 locks an account after 5 failed sign-ins in 10 minutes. The log shows yb_editor failing at 02:14:03 and 02:14:04 and over 200 more failed guesses before 02:19:47, so the account would have been locked after the fifth failure and the attacker could not have kept guessing until the password worked. Item 3 also requires MFA for administrator accounts. yb_editor has sudo rights, so even after guessing the right password, the attacker would also need the second factor, such as a code from the editor's authenticator app, which the attacker does not have."
+   },
+   "1": {
+    "title": "Part (b): Detect the attack",
+    "prompt": "Using Sources 3 and 4, identify the type of attack that gave the attacker access to YB-SRV and give evidence from the logs. Then describe two actions the attacker took after signing in, and explain why each is harmful.",
+    "points": [
+     "Identifies a brute-force (password-guessing or dictionary) attack against SSH, with evidence: many failed sign-ins from the single address 185.220.41.7 in a few minutes, followed by \"Accepted password for yb_editor\" from the same address.",
+     "Describes the export of photo_release_list.csv (1,840 rows) to 185.220.41.7 at 02:21:10 and explains that it exposes students' personal information (data exfiltration, a loss of confidentiality).",
+     "Describes the upload of thumb.php and the requests with cmd= at 02:24 and explains that it is a web shell that lets the attacker run commands on the server through the website (for example, reading /etc/passwd), giving a second way in that does not need the password."
+    ],
+    "sample": "The attacker used a brute-force password attack over SSH. Source 3 shows failed passwords for admin, root, test, and yb_editor, then 212 more failures, all from 185.220.41.7 within about six minutes, and finally \"Accepted password for yb_editor\" from that same address at 02:19:47. After signing in, the attacker exported photo_release_list.csv with 1,840 rows at 02:21:10. That file holds student names, grades, and permission status, so this is a data breach of students' personal information. Next, the attacker uploaded thumb.php into the uploads folder and called it with cmd=whoami and cmd=cat /etc/passwd. That file is a web shell: it lets the attacker run any command on the server through the website, even if the yb_editor password is changed."
+   },
+   "2": {
+    "title": "Part (c): Configure file permissions",
+    "prompt": "Identify each file in Source 5 that violates policy item 4 and explain why. Then write a permission string for student_contacts.csv that meets policy item 4.",
+    "points": [
+     "Identifies both student_contacts.csv (group members and all other users can write, and all other users can read) and photo_release_list.csv (all other users can read) as violations, and does not list senior_list.csv or club_schedule.txt.",
+     "Writes -rw-r----- for student_contacts.csv (owner read and write, group read only, others no access)."
+    ],
+    "sample": "student_contacts.csv (-rw-rw-rw-) violates item 4 because group members and all other users can change it and all other users can read it. photo_release_list.csv (-rw-r--r--) violates item 4 because all other users can read it. senior_list.csv already follows the policy, and club_schedule.txt has no personal information. A compliant permission string for student_contacts.csv is -rw-r-----."
+   },
+   "3": {
+    "title": "Part (d): Configure firewall rules",
+    "prompt": "Identify the firewall rule in Source 2 that allowed the attacker's SSH connection, and explain why rule 3 does not protect the server. Then identify one other rule that violates the device policy and describe how you would change the rule list so that it follows policy items 1 and 2.",
+    "points": [
+     "Identifies rule 2 and explains that because rules are applied first-match, SSH from any address (including 185.220.41.7) matches rule 2 before rule 3 is ever checked, so rule 3 has no effect.",
+     "Identifies rule 4 (HTTP, port 80, unencrypted) as violating policy item 2, and describes a corrected list: delete rules 2 and 4 (or change them to Deny), keeping rule 1 (HTTPS from any), rule 3 (SSH from 10.1.0.0/16 only), and the final Deny-all rule."
+    ],
+    "sample": "Rule 2 allowed the attacker's connection. It allows TCP port 22 from any source, and because the firewall applies the first matching rule, the attacker's SSH traffic matched rule 2 and was allowed. Rule 3 is never reached for SSH traffic, so it does nothing. Rule 4 also violates the policy, because it allows HTTP on port 80, which is unencrypted, but policy item 2 allows only HTTPS. The corrected list is: 1 Allow Any to 10.30.2.15 TCP 443; 2 Allow 10.1.0.0/16 to 10.30.2.15 TCP 22; 3 Deny Any Any Any Any."
+   },
+   "4": {
+    "title": "Part (e): Harden the device",
+    "prompt": "The policy does not address the photo upload feature. Recommend one hardening measure for the upload feature that would have stopped or limited the attack you described in part (b). Explain how it reduces risk, and describe how it would be put in place.",
+    "points": [
+     "Recommends a specific measure that addresses the web shell, such as allowing only image file types (checking both the extension and the file contents), storing uploads outside the web root, renaming uploaded files, or turning off script execution in the uploads folder, AND explains how it stops an uploaded script such as thumb.php from running.",
+     "Describes a concrete implementation step, for example a server-side check that rejects any file that is not a .jpg or .png image, or a web server setting that serves /uploads as static files and never runs .php files there."
+    ],
+    "sample": "I would turn off script execution in the uploads folder and accept only image files. The attacker's web shell worked because thumb.php was saved in /var/www/uploads and the web server ran it as code. If the server treats everything in /uploads as plain files, requesting thumb.php would download text instead of running commands. To put this in place, the administrator adds a web server rule that disables PHP for the uploads directory, and the application checks every upload on the server side, rejecting any file that is not a real JPG or PNG image, even if it has an image extension."
+   }
+  }
+ },
+ "apcyber-2": {
+  "exam": "AP Cybersecurity Practice Exam 2",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "Device Security Analysis\n\nThe following sources all come from ROBO-SRV, a Linux server at Lakeview High School with the IP address 10.40.8.25. The school's robotics team uses it to run a parts inventory website. The team's coach, mlopez, is the server's administrator. The district's monitoring server, 10.40.1.12, checks the health of every school server by connecting to TCP port 9100.\n\nUse the sources to answer parts A, B, C, D, and E. Label each subpart (i, ii, iii, iv) in your responses.\n\nSource 1: Firewall rules for ROBO-SRV\nRules are checked in order, and the first matching rule is applied.\n\n| Rule | Action | Source | Destination | Direction | Port | Protocol |\n| 1 | Allow | ALL | 10.40.8.25 | Inbound | 443 | HTTPS |\n| 2 | Allow | ALL | 10.40.8.25 | Inbound | 80 | HTTP |\n| 3 | Allow | 10.40.2.0/24 | 10.40.8.25 | Inbound | 22 | SSH |\n| 4 | Allow | ALL | 10.40.8.25 | Inbound | 22 | SSH |\n| 5 | Allow | ALL | 10.40.8.25 | Inbound | 23 | Telnet |\n| 6 | Deny | 10.40.1.0/24 | 10.40.8.25 | Inbound | ALL | ALL |\n| 7 | Allow | 10.40.1.12 | 10.40.8.25 | Inbound | 9100 | Metrics |\n| 8 | Allow | 10.40.2.0/24 | 10.40.8.25 | Inbound | 3306 | MySQL |\n| 9 | Deny | ALL | ALL | Inbound | ALL | ALL |\n\n10.40.2.0/24 is the staff network (10.40.2.0 to 10.40.2.255). 10.40.1.0/24 is the district data center network.\n\nSource 2: Administrator activity log (excerpt)\n1 - Nov 18 07:30:02 ROBO-SRV sshd: Accepted publickey for mlopez from 10.40.2.31\n 2 - Nov 18 07:30:15 ROBO-SRV sudo: mlopez : COMMAND=/usr/bin/apt update\n 3 - Nov 18 07:31:40 ROBO-SRV sudo: mlopez : COMMAND=/usr/bin/apt upgrade -y\n 4 - Nov 18 07:34:02 ROBO-SRV mlopez: executed command: systemctl restart nginx\n 5 - Nov 18 07:34:09 ROBO-SRV mlopez: executed command: curl -I https://localhost\n 6 - Nov 18 07:36:21 ROBO-SRV mlopez: executed command: ls -l /srv/robotics\n 7 - Nov 18 07:37:00 ROBO-SRV CRON[2210]: (root) CMD (/srv/robotics/backup.sh)\n 8 - Nov 18 07:37:44 ROBO-SRV mlopez: executed command: exit\n\nSource 3: Authentication and firewall log (excerpt)\n1 - Nov 18 13:02:10 ROBO-SRV sshd: Server listening on 0.0.0.0 port 22\n 2 - Nov 18 13:15:01 ROBO-SRV kernel: [FW BLOCK] SRC=10.40.1.12 DST=10.40.8.25 PROTO=TCP DPT=9100\n 3 - Nov 18 13:15:31 ROBO-SRV kernel: [FW BLOCK] SRC=10.40.1.12 DST=10.40.8.25 PROTO=TCP DPT=9100\n 4 - Nov 18 13:20:04 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50112\n 5 - Nov 18 13:20:05 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50114\n 6 - Nov 18 13:20:05 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50116\n 7 - Nov 18 13:20:06 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50118\n 8 - Nov 18 13:20:07 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50120\n 9 - Nov 18 13:20:07 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50122\n10 - Nov 18 13:20:08 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50124\n11 - Nov 18 13:20:09 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50126\n12 - Nov 18 13:20:10 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50128\n13 - Nov 18 13:20:10 ROBO-SRV sshd: Failed password for mlopez from 198.51.100.77 port 50130\n14 - Nov 18 13:20:31 ROBO-SRV sshd: Connection closed by 198.51.100.77 [preauth]\n15 - Nov 18 13:45:01 ROBO-SRV kernel: [FW BLOCK] SRC=10.40.1.12 DST=10.40.8.25 PROTO=TCP DPT=9100\n16 - Nov 18 14:02:55 ROBO-SRV sshd: Accepted publickey for mlopez from 10.40.2.31\n\nSource 4: Web server access log (excerpt)\n1 - 10.40.3.77    \"GET /parts?id=12 HTTP/1.1\"                                200  2140\n 2 - 10.40.3.77    \"GET /parts?id=15 HTTP/1.1\"                                200  2088\n 3 - 10.40.2.31    \"GET /admin/orders HTTP/1.1\"                               200  6610\n 4 - 203.0.113.80  \"GET /parts?id=15' HTTP/1.1\"                               500  412\n 5 - 203.0.113.80  \"GET /parts?id=15 OR 1=1-- HTTP/1.1\"                       200  97115\n 6 - 203.0.113.80  \"GET /parts?id=15 UNION SELECT username,password FROM users-- HTTP/1.1\"  200  3307\n 7 - 10.40.3.90    \"GET /parts?id=21 HTTP/1.1\"                                200  2301\n 8 - 10.40.3.90    \"GET /images/motor.png HTTP/1.1\"                           200  18822\n\nSource 5: File listing\n$ ls -l /srv/robotics\n-rw-rw-rw-  1 mlopez  robotics   5480  Nov 17 16:20  team_roster.csv\n-rwxr-xr-x  1 mlopez  mlopez      932  Nov 02 08:10  backup.sh\n-rw-r-----  1 mlopez  robotics  22016  Nov 18 07:36  parts_inventory.db\n-rw-------  1 mlopez  mlopez      411  Oct 30 12:05  db_password.txt\n-rw-r--r--  1 mlopez  robotics   1290  Nov 10 10:44  competition_dates.txt\nteam_roster.csv contains students' names, grades, and parent phone numbers.\n\nSource 6: Acceptable use policy for school servers\nRequired activities\n\n- Administrators must install operating system and software updates at least once a month.\n\n- Administrators must sign in to servers with SSH keys rather than passwords.\n\n- Files containing student information must be readable only by authorized staff.\n\nPermitted activities\n\n- Team members may upload photos and parts data through the inventory website.\n\n- Administrators may connect remotely from the staff network.\n\nProhibited activities\n\n- Installing software that is not needed for the server's purpose.\n\n- Sharing administrator passwords or SSH keys.\n\n- Using unencrypted remote access services.",
+  "parts": {
+   "0": {
+    "title": "Part A: Policy",
+    "prompt": "Consider the acceptable use policy in Source 6.\n- Explain how one part of the policy helps protect ROBO-SRV.\n- Explain how one rule in the current policy could be changed to make ROBO-SRV more secure. Include a specific example in your response.",
+    "points": [
+     "(i) Explains how one specific policy item protects the device, connecting the rule to the risk it reduces. Example: requiring SSH keys instead of passwords means password-guessing attacks such as the one in Source 3 cannot sign in. Simply restating a rule (\"updates are required\") does not earn the point.",
+     "(ii) Explains a specific change to an existing rule (not a brand-new rule) and how it improves security. Example: change \"updates at least once a month\" to \"security updates within 48 hours, installed automatically,\" which shortens the time known vulnerabilities can be exploited. A change that weakens security does not earn the point."
+    ],
+    "sample": "(i) The policy requires administrators to sign in with SSH keys rather than passwords. This protects ROBO-SRV because an adversary who guesses or steals a password still cannot sign in without the private key, so password attacks like the one in Source 3 cannot give access.\n(ii) The rule \"install updates at least once a month\" could be changed to \"install critical security updates within 48 hours using automatic updates.\" A vulnerability that is announced the day after an update could otherwise stay open for almost a month, so applying security patches faster reduces the window in which an adversary can exploit known vulnerabilities."
+   },
+   "1": {
+    "title": "Part B: Password attack",
+    "prompt": "Source 3 contains evidence of a password attack in rows 4 through 13.\n- Describe the evidence in the log that indicates a password attack. Include specific entries from the log in your response.\n- Identify the IP address of the adversary.",
+    "points": [
+     "(i) Describes repeated failed passwords for the same account (mlopez) from one address within seconds, citing specific rows, for example rows 4 through 13 (10 failures between 13:20:04 and 13:20:10). Pointing to the successful logins in rows 1 or 16 does not earn the point.",
+     "(ii) Identifies 198.51.100.77 as the adversary's IP address (one address only, not a port)."
+    ],
+    "sample": "(i) Rows 4 through 13 show ten \"Failed password for mlopez\" entries from the same address in about six seconds, from 13:20:04 to 13:20:10, each on a new source port. A person typing would not try that many passwords that quickly, so this is an automated attack guessing many passwords for one account (brute force).\n(ii) 198.51.100.77"
+   },
+   "2": {
+    "title": "Part C: File permissions",
+    "prompt": "Consider all of the sources.\n- Explain how the permission settings for one file in /srv/robotics determine the level of access for the owner, the group, and all other users. Include the name of the file in your response.\n- Other than removing all permissions from all users, describe one way the permission settings for one file could be changed to restrict access for some users. Include the name of the file in your response.\n- Using your description from part C (ii), write one or more chmod commands that set those permissions.",
+    "points": [
+     "(i) Names a file and correctly explains the access of all three classes. Example: parts_inventory.db (-rw-r-----): the owner mlopez can read and write, members of robotics can read only, and all other users have no access.",
+     "(ii) Names a file and describes a change that restricts some users while keeping needed access. Example: team_roster.csv should stay readable and writable by mlopez and readable by robotics, with no access for other users, which also meets the policy on student information.",
+     "(iii) Writes a correct chmod command that matches the description in (ii), in numeric or symbolic form. Example: chmod 640 /srv/robotics/team_roster.csv (or chmod o-rw,g-w team_roster.csv)."
+    ],
+    "sample": "(i) parts_inventory.db has the permissions -rw-r-----. The owner, mlopez, can read and write the file (rw-). Members of the robotics group can read it but cannot change it (r--). All other users on the server have no access at all (---).\n(ii) team_roster.csv is currently -rw-rw-rw-, so any user on the server can read or change student names, grades, and parent phone numbers. I would let the owner read and write it, let the robotics group read it only, and remove all access for other users.\n(iii) chmod 640 /srv/robotics/team_roster.csv"
+   },
+   "3": {
+    "title": "Part D: Firewall",
+    "prompt": "Consider all of the sources.\n- Explain how one connection attempt to ROBO-SRV was blocked by the firewall. Include evidence from a log in your response.\n- Other than allowing all traffic for all services, describe a change to one firewall rule that would allow the connection attempt you identified in part D (i).\n- Other than allowing that connection attempt, describe one effect of your change from part D (ii) on network traffic to or from ROBO-SRV.",
+    "points": [
+     "(i) Explains a blocked connection with log evidence and how the rules caused it. Example: rows 2, 3, and 15 of Source 3 show [FW BLOCK] for the monitoring server 10.40.1.12 on port 9100; rule 6 denies all traffic from 10.40.1.0/24 and is checked before rule 7, so rule 7 is never reached.",
+     "(ii) Describes a specific change to one rule that allows this connection without allowing everything. Example: move rule 7 above rule 6, or change rule 6 so it does not include 10.40.1.12.",
+     "(iii) Describes a reasonable effect of the change beyond allowing the attempt. Example: the district can now monitor ROBO-SRV's health and alert on problems; port 9100 is reachable only from 10.40.1.12, and the rest of the data center network is still denied by rule 6; or, if rule 6 were deleted instead, other data center devices could reach services like SSH through rule 4."
+    ],
+    "sample": "(i) Source 3, rows 2, 3, and 15, show \"[FW BLOCK] SRC=10.40.1.12 ... DPT=9100.\" The monitoring server is supposed to connect on port 9100, and rule 7 allows it, but rule 6 denies all traffic from 10.40.1.0/24, which includes 10.40.1.12. Because the first matching rule is applied, rule 6 blocks the connection before rule 7 is ever checked.\n(ii) Swap rule 6 and rule 7 so that the rule allowing 10.40.1.12 on port 9100 comes first.\n(iii) After the change, the district monitoring server can collect ROBO-SRV's health data, so staff are alerted if the server goes down. All other devices in the data center network are still denied by rule 6, so only port 9100 from that one address is opened."
+   },
+   "4": {
+    "title": "Part E: Another attack",
+    "prompt": "Apart from the password attack in part B, there is evidence of another attack on ROBO-SRV.\n- Determine the type of attack shown in a log.\n- Describe specific information in the log that indicates the attack you named in part E (i).\n- Describe one way an automated system could stop this type of attack in real time.\n- Identify a countermeasure, other than an automated system such as a firewall, IDS, IPS, or AI, that could mitigate, prevent, or deter this attack.",
+    "points": [
+     "(i) Determines that the attack is SQL injection.",
+     "(ii) Describes specific evidence from Source 4, such as 203.0.113.80 adding a quote that causes a 500 error (row 4), \"OR 1=1--\" returning 97,115 bytes instead of about 2,100 (row 5), or \"UNION SELECT username,password FROM users\" (row 6).",
+     "(iii) Describes how an automated system could stop it in real time, for example a web application firewall or IPS that recognizes SQL syntax in request parameters, drops those requests, and blocks the source address.",
+     "(iv) Identifies a non-automated countermeasure, such as parameterized queries (prepared statements), server-side input validation that accepts only numbers for id, or giving the website's database account least privilege so it cannot read the users table."
+    ],
+    "sample": "(i) SQL injection.\n(ii) In Source 4, 203.0.113.80 sends id=15' (row 4), which causes a 500 error, a sign that the quote broke the database query. In row 5, id=15 OR 1=1-- returns 97,115 bytes, about 45 times the size of a normal parts page, which suggests every row of the table was returned. In row 6, the request adds UNION SELECT username,password FROM users to try to read account passwords.\n(iii) A web application firewall could inspect each request and block any parameter containing SQL keywords or characters such as ' OR 1=1 or UNION SELECT, and then block 203.0.113.80 automatically after the first malicious request.\n(iv) The developers could rewrite the parts page to use parameterized queries, so the id value is always treated as data and never as part of the SQL command."
+   }
+  }
+ },
+ "apcsp-1": {
+  "exam": "AP CSP Practice Exam 1",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "Quiz Score Tracker\n\nOn the real exam, you answer the written response questions about your own Create performance task program, using your Personalized Project Reference (PPR). For this practice exam, use the sample program below instead. A student wrote it to keep track of practice quiz scores.\n\nProgram purpose: The user types quiz scores one at a time and types −1 when finished. The program shows the average of the passing scores (70 or more) and lists any scores that should be retaken.\n\nPersonalized Project Reference (sample program):\n\nProcedure part (i): Procedure definition\nPROCEDURE averageAtLeast(scores, minScore)\n{\n  total ← 0\n  count ← 0\n  index ← 1\n  REPEAT UNTIL (index > LENGTH(scores))\n  {\n    IF (scores[index] ≥ minScore)\n    {\n      total ← total + scores[index]\n      count ← count + 1\n    }\n    index ← index + 1\n  }\n  RETURN(total / count)\n}\n\nProcedure part (ii): Where the procedure is called\npassAvg ← averageAtLeast(quizScores, 70)\nDISPLAY(\"Average of passing quizzes:\")\nDISPLAY(passAvg)\n\nList part (i): Where data is stored in the list\nquizScores ← []\nnewScore ← INPUT()\nREPEAT UNTIL (newScore = -1)\n{\n  APPEND(quizScores, newScore)\n  newScore ← INPUT()\n}\n\nList part (ii): Where the data in the list is used\nFOR EACH score IN quizScores\n{\n  IF (score < 70)\n  {\n    DISPLAY(\"Retake:\")\n    DISPLAY(score)\n  }\n}",
+  "parts": {
+   "0": {
+    "title": "Written Response 1: Program Design, Function, and Purpose",
+    "prompt": "Another programmer is going to add a new feature to this program. Describe one piece of documentation that would be appropriate to include with this program. Then explain how the other programmer could use that documentation to understand the averageAtLeast procedure.",
+    "points": [
+     "Describes a specific, plausible piece of documentation (for example, a comment, a description of a procedure's parameters and return value, or a design note) AND explains how it would help another programmer understand the code (not just help a user run the program)."
+    ],
+    "sample": "A comment above averageAtLeast could say: \"Returns the average of the values in scores that are greater than or equal to minScore. scores is a list of numbers and minScore is the passing cutoff.\" A programmer adding a feature could read this comment to learn what each parameter means and what value comes back, so they could call the procedure correctly (for example, with a different cutoff) without having to trace every line of the loop."
+   },
+   "1": {
+    "title": "Written Response 2 (a): Algorithm Development",
+    "prompt": "Consider the first iteration statement in Procedure part (i). Identify the variable(s) and the specific value(s) that cause this loop to stop running, and explain why the loop stops.",
+    "points": [
+     "Identifies index as the variable and explains that the loop stops when index becomes greater than LENGTH(scores) (one more than the number of items), because the REPEAT UNTIL condition becomes true. The values named must actually stop the loop."
+    ],
+    "sample": "The loop is controlled by the variable index, which starts at 1 and increases by 1 at the end of every pass. The condition is index > LENGTH(scores). If scores holds 5 quiz scores, the loop stops when index becomes 6, because 6 > 5 makes the condition true. At that point every score in the list has been checked once."
+   },
+   "2": {
+    "title": "Written Response 2 (b): Errors and Testing",
+    "prompt": "Write a call to the averageAtLeast procedure, using specific arguments, that would cause the procedure to not work as intended. Describe what would happen, and explain why it happens based on the code.",
+    "points": [
+     "Gives a call with specific arguments that the procedure accepts, such as averageAtLeast([50, 60], 70) or averageAtLeast([], 70), AND describes the incorrect behavior (an error from dividing by zero) AND explains why: no score meets minScore, so count stays 0 and the return statement divides total by 0."
+    ],
+    "sample": "The call averageAtLeast([50, 60], 70) does not work as intended. Neither 50 nor 60 is greater than or equal to 70, so the IF statement never runs its block. count stays at 0, and the statement RETURN(total / count) divides 0 by 0. Dividing by zero causes an error and the program stops instead of showing an average or a message such as \"No passing scores yet.\""
+   },
+   "3": {
+    "title": "Written Response 2 (c): Data and Procedural Abstraction",
+    "prompt": "Consider the list quizScores in List part (i). Explain how this list manages complexity in the program. Then describe how the code in List part (ii) would need to be written to work the same way without using the list, or explain why it could not be written without the list.",
+    "points": [
+     "Explains how the list manages complexity (it stores any number of scores under one name so they can be processed with a loop) AND explains how part (ii) would change without the list, or why it could not work without it (the number of scores is not known in advance, so separate variables could not hold them all; a fixed number of variables, each with its own IF statement, would be needed)."
+    ],
+    "sample": "quizScores stores all the scores the user types under one name, no matter how many there are. Because of this, List part (ii) can use one FOR EACH loop to check every score. Without the list, the program would need a separate variable for each score (score1, score2, score3, and so on) and a separate IF statement for each variable. That would not work the same way, because the user can enter any number of scores, so the programmer cannot know ahead of time how many variables and IF statements to write."
+   }
+  }
+ },
+ "apcsa-1": {
+  "exam": "AP CSA Practice Exam 1",
+  "course": "AP Computer Science A (Java)",
+  "kind": "java",
+  "context": "",
+  "parts": {
+   "0-0": {
+    "title": "Question 1 part (a): Methods and Control Structures",
+    "context": "Question 1: Methods and Control Structures\n\nA reaction-time game gives players points based on how many seconds a round takes, and records each round as \"W\" (win) or \"L\" (loss). You will write two static methods of the GameStats class.\n\npublic class GameStats\n{\n    /** Returns the points earned for a round that took the given\n     *  number of seconds, as described in part (a).\n     *  Precondition: seconds >= 0\n     */\n    public static int pointsFor(int seconds)\n    { /* to be implemented in part (a) */ }\n\n    /** Returns the length of the longest run of consecutive \"W\"\n     *  characters in results, as described in part (b).\n     *  Precondition: results contains only \"W\" and \"L\" characters.\n     */\n    public static int longestWinStreak(String results)\n    { /* to be implemented in part (b) */ }\n}",
+    "prompt": "Write pointsFor. A round that takes 10 seconds or less earns 100 points. A round that takes more than 10 seconds but no more than 30 seconds earns 100 minus 3 points for each second over 10. A round that takes more than 30 seconds earns 20 points. For example, pointsFor(8) returns 100, pointsFor(14) returns 88, and pointsFor(45) returns 20.",
+    "points": [
+     "Correctly identifies the 10-second-or-less case and returns 100",
+     "Correctly computes 100 - 3 * (seconds - 10) for 11 to 30 seconds",
+     "Returns 20 for more than 30 seconds, and every case returns a value"
+    ],
+    "sample": "public static int pointsFor(int seconds)\n{\n    if (seconds <= 10)\n    {\n        return 100;\n    }\n    else if (seconds <= 30)\n    {\n        return 100 - 3 * (seconds - 10);\n    }\n    return 20;\n}"
+   },
+   "0-1": {
+    "title": "Question 1 part (b): Methods and Control Structures",
+    "context": "Question 1: Methods and Control Structures\n\nA reaction-time game gives players points based on how many seconds a round takes, and records each round as \"W\" (win) or \"L\" (loss). You will write two static methods of the GameStats class.\n\npublic class GameStats\n{\n    /** Returns the points earned for a round that took the given\n     *  number of seconds, as described in part (a).\n     *  Precondition: seconds >= 0\n     */\n    public static int pointsFor(int seconds)\n    { /* to be implemented in part (a) */ }\n\n    /** Returns the length of the longest run of consecutive \"W\"\n     *  characters in results, as described in part (b).\n     *  Precondition: results contains only \"W\" and \"L\" characters.\n     */\n    public static int longestWinStreak(String results)\n    { /* to be implemented in part (b) */ }\n}",
+    "prompt": "Write longestWinStreak. For example, longestWinStreak(\"WWLWWWL\") returns 3, longestWinStreak(\"LLL\") returns 0, and longestWinStreak(\"\") returns 0.",
+    "points": [
+     "Accesses every character of results without going out of bounds (for example with substring(i, i + 1))",
+     "Compares each character with \"W\" using equals",
+     "Counts the current streak and resets it to 0 at an \"L\"",
+     "Keeps the longest streak and returns it, including a streak that ends at the last character"
+    ],
+    "sample": "public static int longestWinStreak(String results)\n{\n    int best = 0;\n    int current = 0;\n    for (int i = 0; i < results.length(); i++)\n    {\n        if (results.substring(i, i + 1).equals(\"W\"))\n        {\n            current++;\n            if (current > best)\n            {\n                best = current;\n            }\n        }\n        else\n        {\n            current = 0;\n        }\n    }\n    return best;\n}"
+   },
+   "1-0": {
+    "title": "Question 2: Class Design",
+    "context": "Question 2: Class Design\n\nWrite the complete WaterBottle class. A WaterBottle has a capacity in milliliters and starts empty. It has the following behaviors.\n\n- The constructor takes the capacity as an int parameter.\n- fill(int ml) adds water, but never more than the bottle can hold, and returns the amount that was actually added.\n- drink(int ml) removes ml milliliters and returns true if the bottle has at least that much water. Otherwise it removes nothing and returns false.\n- getAmount() returns the amount of water now in the bottle.\nThe table shows an example.\n\n| Statement | Value returned | Amount after |\n| WaterBottle b = new WaterBottle(500); |  | 0 |\n| b.fill(300) | 300 | 300 |\n| b.fill(400) | 200 | 500 |\n| b.drink(150) | true | 350 |\n| b.drink(400) | false | 350 |\n| b.getAmount() | 350 | 350 |",
+    "prompt": "Write the complete WaterBottle class, including the instance variables, the constructor, and the three methods.",
+    "points": [
+     "Declares private instance variables for the capacity and the current amount",
+     "Constructor sets the capacity from its parameter and starts the amount at 0",
+     "fill adds no more than the space left (capacity - amount)",
+     "fill returns the amount actually added",
+     "drink checks whether there is enough water before removing it",
+     "drink removes the water and returns true, or changes nothing and returns false",
+     "getAmount returns the current amount; all method headers are public with correct return types"
+    ],
+    "sample": "public class WaterBottle\n{\n    private int capacity;\n    private int amount;\n\n    public WaterBottle(int cap)\n    {\n        capacity = cap;\n        amount = 0;\n    }\n\n    public int fill(int ml)\n    {\n        int added = Math.min(ml, capacity - amount);\n        amount += added;\n        return added;\n    }\n\n    public boolean drink(int ml)\n    {\n        if (ml <= amount)\n        {\n            amount -= ml;\n            return true;\n        }\n        return false;\n    }\n\n    public int getAmount()\n    {\n        return amount;\n    }\n}"
+   },
+   "2-0": {
+    "title": "Question 3: Data Analysis with ArrayList",
+    "context": "Question 3: Data Analysis with ArrayList\n\nA music app stores songs in a Playlist. The Song class is shown below. You will write one method of the Playlist class.\n\npublic class Song\n{\n    /** Returns the title of this song */\n    public String getTitle() { /* implementation not shown */ }\n\n    /** Returns the length of this song in seconds */\n    public int getSeconds() { /* implementation not shown */ }\n\n    // There may be instance variables, constructors, and methods that are not shown.\n}\n\npublic class Playlist\n{\n    /** The songs in this playlist. Guaranteed not to be null. */\n    private ArrayList<Song> songs;\n\n    /** Removes every song shorter than minSeconds and returns\n     *  the number of songs removed, as described below. */\n    public int removeShort(int minSeconds)\n    { /* to be implemented */ }\n\n    // There may be instance variables, constructors, and methods that are not shown.\n}",
+    "prompt": "Write removeShort. For example, if the songs have lengths 200, 90, 45, and 310 seconds, removeShort(100) removes the songs with lengths 90 and 45, leaves the other two in their original order, and returns 2.",
+    "points": [
+     "Accesses every song in songs (no out-of-bounds index)",
+     "Calls getSeconds() on a Song and compares it with minSeconds",
+     "Removes a song from songs when it is too short",
+     "Removes every short song without skipping any (for example by looping backward, or by not increasing the index after a removal)",
+     "Counts and returns the number of songs removed"
+    ],
+    "sample": "public int removeShort(int minSeconds)\n{\n    int removed = 0;\n    for (int i = songs.size() - 1; i >= 0; i--)\n    {\n        if (songs.get(i).getSeconds() < minSeconds)\n        {\n            songs.remove(i);\n            removed++;\n        }\n    }\n    return removed;\n}"
+   },
+   "3-0": {
+    "title": "Question 4: 2D Array",
+    "context": "Question 4: 2D Array\n\nA classroom seating chart is stored in a 2D array. Each element holds a student ID number, or 0 if the seat is empty. You will write one method of the SeatingChart class.\n\npublic class SeatingChart\n{\n    /** seats[r][c] is the ID of the student in row r, column c,\n     *  or 0 if that seat is empty. seats is rectangular with at\n     *  least one row and one column. */\n    private int[][] seats;\n\n    /** Returns the index of the first row, starting from row 0,\n     *  that has two empty seats next to each other in the same row.\n     *  Returns -1 if there is no such row. */\n    public int firstRowWithPair()\n    { /* to be implemented */ }\n\n    // There may be instance variables, constructors, and methods that are not shown.\n}",
+    "prompt": "Write firstRowWithPair. For example, if seats is { {4, 0, 7, 0}, {0, 0, 5, 9}, {0, 0, 0, 2} }, the method returns 1. Row 0 has two empty seats, but they are not next to each other.",
+    "points": [
+     "Traverses the rows of seats in order, starting at row 0",
+     "Traverses the columns of each row",
+     "Compares horizontally adjacent elements such as seats[r][c] and seats[r][c + 1] without going out of bounds",
+     "Checks that both seats in a pair are 0",
+     "Returns the row index of the first row with a pair, as soon as it is found",
+     "Returns -1 only after checking every row"
+    ],
+    "sample": "public int firstRowWithPair()\n{\n    for (int r = 0; r < seats.length; r++)\n    {\n        for (int c = 0; c < seats[r].length - 1; c++)\n        {\n            if (seats[r][c] == 0 && seats[r][c + 1] == 0)\n            {\n                return r;\n            }\n        }\n    }\n    return -1;\n}"
+   }
+  }
+ },
+ "apcsa-2": {
+  "exam": "AP CSA Practice Exam 2",
+  "course": "AP Computer Science A (Java)",
+  "kind": "java",
+  "context": "",
+  "parts": {
+   "0-0": {
+    "title": "Question 1 part (a): Methods and Control Structures",
+    "context": "Question 1: Methods and Control Structures\n\nA sign-up website checks passwords and hides most of each stored card number. You will write two static methods of the AccountTools class.\n\npublic class AccountTools\n{\n    /** Returns true if pw is a strong password, as described in part (a). */\n    public static boolean isStrong(String pw)\n    { /* to be implemented in part (a) */ }\n\n    /** Returns a masked copy of card, as described in part (b).\n     *  Precondition: card.length() >= 4\n     */\n    public static String mask(String card)\n    { /* to be implemented in part (b) */ }\n}",
+    "prompt": "Write isStrong. A password is strong if it has at least 8 characters and contains at least one digit (0 through 9). For example, isStrong(\"tiger2024\") returns true, isStrong(\"tigerlily\") returns false (no digit), and isStrong(\"ab3\") returns false (too short). Hint: \"0123456789\".indexOf(ch) is at least 0 when the one-character String ch is a digit.",
+    "points": [
+     "Checks that pw has at least 8 characters",
+     "Looks at every character of pw and correctly identifies a digit",
+     "Returns true only when both conditions hold, and false otherwise"
+    ],
+    "sample": "public static boolean isStrong(String pw)\n{\n    if (pw.length() < 8)\n    {\n        return false;\n    }\n    for (int i = 0; i < pw.length(); i++)\n    {\n        if (\"0123456789\".indexOf(pw.substring(i, i + 1)) >= 0)\n        {\n            return true;\n        }\n    }\n    return false;\n}"
+   },
+   "0-1": {
+    "title": "Question 1 part (b): Methods and Control Structures",
+    "context": "Question 1: Methods and Control Structures\n\nA sign-up website checks passwords and hides most of each stored card number. You will write two static methods of the AccountTools class.\n\npublic class AccountTools\n{\n    /** Returns true if pw is a strong password, as described in part (a). */\n    public static boolean isStrong(String pw)\n    { /* to be implemented in part (a) */ }\n\n    /** Returns a masked copy of card, as described in part (b).\n     *  Precondition: card.length() >= 4\n     */\n    public static String mask(String card)\n    { /* to be implemented in part (b) */ }\n}",
+    "prompt": "Write mask, which returns a String the same length as card in which every character except the last 4 is replaced by \"*\". The last 4 characters stay the same. For example, mask(\"4111222233334444\") returns \"************4444\" and mask(\"1234\") returns \"1234\".",
+    "points": [
+     "Builds a new String (Strings cannot be changed)",
+     "Adds exactly card.length() - 4 asterisks",
+     "Keeps the last 4 characters, for example with card.substring(card.length() - 4)",
+     "Returns the result, and the result has the same length as card"
+    ],
+    "sample": "public static String mask(String card)\n{\n    String result = \"\";\n    for (int i = 0; i < card.length() - 4; i++)\n    {\n        result += \"*\";\n    }\n    return result + card.substring(card.length() - 4);\n}"
+   },
+   "1-0": {
+    "title": "Question 2: Class Design",
+    "context": "Question 2: Class Design\n\nWrite the complete ParkingMeter class. A meter holds a number of paid minutes, up to a maximum, and starts at 0 minutes.\n\n- The constructor takes the maximum number of minutes as an int parameter.\n- addQuarters(int q) adds 15 minutes for each quarter, but the minutes never go above the maximum. It returns nothing.\n- tick() is called once a minute. It takes away 1 minute if any are left.\n- isExpired() returns true when no minutes are left.\n- getMinutes() returns the minutes left.\n\n| Statement | Value returned | Minutes after |\n| ParkingMeter m = new ParkingMeter(60); |  | 0 |\n| m.isExpired() | true | 0 |\n| m.addQuarters(3) |  | 45 |\n| m.addQuarters(2) |  | 60 |\n| m.tick() |  | 59 |\n| m.isExpired() | false | 59 |\n| m.getMinutes() | 59 | 59 |",
+    "prompt": "Write the complete ParkingMeter class, including the instance variables, the constructor, and the four methods.",
+    "points": [
+     "Declares private instance variables for the maximum and the minutes left",
+     "Constructor sets the maximum from its parameter and starts the minutes at 0",
+     "addQuarters adds 15 minutes for each quarter",
+     "addQuarters never lets the minutes go above the maximum",
+     "tick takes away 1 minute only when minutes are left (never below 0)",
+     "isExpired returns true exactly when no minutes are left",
+     "getMinutes returns the minutes left; all headers are public with correct return types"
+    ],
+    "sample": "public class ParkingMeter\n{\n    private int max;\n    private int minutes;\n\n    public ParkingMeter(int maxMinutes)\n    {\n        max = maxMinutes;\n        minutes = 0;\n    }\n\n    public void addQuarters(int q)\n    {\n        minutes += 15 * q;\n        if (minutes > max)\n        {\n            minutes = max;\n        }\n    }\n\n    public void tick()\n    {\n        if (minutes > 0)\n        {\n            minutes--;\n        }\n    }\n\n    public boolean isExpired()\n    {\n        return minutes == 0;\n    }\n\n    public int getMinutes()\n    {\n        return minutes;\n    }\n}"
+   },
+   "2-0": {
+    "title": "Question 3: Data Analysis with ArrayList",
+    "context": "Question 3: Data Analysis with ArrayList\n\nA teacher keeps test results in a GradeBook. The Result class is shown below. You will write one method of the GradeBook class.\n\npublic class Result\n{\n    /** Returns the student's name */\n    public String getName() { /* implementation not shown */ }\n\n    /** Returns the student's score */\n    public int getScore() { /* implementation not shown */ }\n\n    // There may be instance variables, constructors, and methods that are not shown.\n}\n\npublic class GradeBook\n{\n    /** The test results. Contains at least one Result. */\n    private ArrayList<Result> results;\n\n    /** Returns a new list of the names of the students whose score is\n     *  greater than the average score, as described below. */\n    public ArrayList<String> aboveAverage()\n    { /* to be implemented */ }\n\n    // There may be instance variables, constructors, and methods that are not shown.\n}",
+    "prompt": "Write aboveAverage. The names must be in the same order as in results, and results must not be changed. For example, if the results are Ana 90, Ben 70, Cy 85, and Dee 75, the average is 80 and the method returns [\"Ana\", \"Cy\"].",
+    "points": [
+     "Traverses results and adds up getScore() for every Result",
+     "Computes the average correctly as a double (no integer division)",
+     "Traverses results again and compares each score with the average",
+     "Creates a new ArrayList and adds the names of students above the average, in order",
+     "Returns the new list without changing results"
+    ],
+    "sample": "public ArrayList<String> aboveAverage()\n{\n    int total = 0;\n    for (Result r : results)\n    {\n        total += r.getScore();\n    }\n    double avg = (double) total / results.size();\n\n    ArrayList<String> names = new ArrayList<String>();\n    for (Result r : results)\n    {\n        if (r.getScore() > avg)\n        {\n            names.add(r.getName());\n        }\n    }\n    return names;\n}"
+   },
+   "3-0": {
+    "title": "Question 4: 2D Array",
+    "context": "Question 4: 2D Array\n\nA grayscale picture is stored as a 2D array of brightness values from 0 (black) to 255 (white). You will write one method of the Picture class.\n\npublic class Picture\n{\n    /** pixels[r][c] is the brightness of the pixel in row r, column c.\n     *  pixels is rectangular with at least one row and one column. */\n    private int[][] pixels;\n\n    /** Returns the index of the column with the greatest total brightness.\n     *  If two or more columns tie, returns the smallest of their indexes. */\n    public int brightestColumn()\n    { /* to be implemented */ }\n\n    // There may be instance variables, constructors, and methods that are not shown.\n}",
+    "prompt": "Write brightestColumn. For example, if pixels is { {10, 200, 30}, {20, 100, 250}, {30, 0, 20} }, the column totals are 60, 300, and 300, so the method returns 1.",
+    "points": [
+     "Traverses every column of pixels (column-major order)",
+     "Adds up all the values in one column without going out of bounds",
+     "Starts the total at 0 for each new column",
+     "Compares each column total with the best total found so far",
+     "Keeps the smallest index when there is a tie (uses > rather than >=)",
+     "Returns the index of the brightest column"
+    ],
+    "sample": "public int brightestColumn()\n{\n    int bestCol = 0;\n    int bestTotal = -1;\n    for (int c = 0; c < pixels[0].length; c++)\n    {\n        int total = 0;\n        for (int r = 0; r < pixels.length; r++)\n        {\n            total += pixels[r][c];\n        }\n        if (total > bestTotal)\n        {\n            bestTotal = total;\n            bestCol = c;\n        }\n    }\n    return bestCol;\n}"
+   }
+  }
+ },
+ "cyclass-1": {
+  "exam": "AP Cybersecurity Classroom Edition, Unit 1 Review: Introduction to Security",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "Maya gets a text that looks like it is from her school: \"Your student account will be closed in 1 hour. Log in now at schoo1-portal-login.com to keep it.\" Name two warning signs in this message. Then explain what Maya should do instead of tapping the link.",
+    "points": [
+     "Names one real warning sign, such as the time pressure (closed in 1 hour), the urgent threat, or an unexpected request to log in",
+     "Names a second, different warning sign, such as the fake or misspelled domain (schoo1 with the number 1, not the real school site) or a link sent by text",
+     "Says Maya should not tap the link and should verify through a separate, trusted channel (type the real school address herself, use the school app, or ask the school or a teacher) and/or report the message"
+    ],
+    "sample": "One warning sign is the pressure: the account will be closed in 1 hour, so Maya is pushed to act fast. Another warning sign is the address schoo1-portal-login.com, which uses the number 1 instead of the letter l and is not the real school website. Instead of tapping the link, Maya should open the school portal by typing the real address herself or ask her teacher, and then report the text, because a trusted channel shows if the message is real."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A student's grandfather gets a phone call. The voice sounds exactly like his grandson and says, \"I am in trouble, please send money right now and don't tell Mom.\" Explain how AI could make this attack possible, and describe two steps the grandfather can take to check if the call is real.",
+    "points": [
+     "Explains that AI can clone or copy a person's voice (deepfake audio) from short recordings, such as videos online, so a perfect voice is not proof",
+     "Describes one good check, such as hanging up and calling the grandson back on his known number, or calling another family member",
+     "Describes a second, different check or defense, such as asking a question only the real grandson knows, using a family code word, or not sending money and reporting the call"
+    ],
+    "sample": "AI can copy a person's voice from short videos or recordings, so attackers can make a fake call that sounds exactly like the grandson. First, the grandfather can hang up and call his grandson back on the number he already knows. Second, he can ask a question only the real grandson could answer, or use a family code word, and he should not send money until he is sure."
+   }
+  }
+ },
+ "cyclass-2": {
+  "exam": "AP Cybersecurity Classroom Edition, Unit 2 Review: Securing Spaces",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "At a small office, an attacker follows an employee through a locked door without using a badge. Later, the attacker finds printed customer lists in the recycling bin. Name the two physical attacks in this story. Then describe one control that would prevent each one.",
+    "points": [
+     "Names tailgating (or piggybacking) for following the employee through the locked door",
+     "Names dumpster diving for finding the customer lists in the recycling or trash",
+     "Gives a fitting prevention control for each attack, such as a mantrap or turnstile, a security guard, or training employees not to hold the door for tailgating, and shredding papers or locked shred bins for dumpster diving"
+    ],
+    "sample": "The first attack is tailgating, because the attacker walked in behind an employee without a badge. A control that prevents it is a mantrap or turnstile that lets only one badge in at a time, plus training so employees do not hold the door. The second attack is dumpster diving, because the attacker took papers from the recycling. A control that prevents it is shredding papers with private data or using locked shred bins."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A hospital's patient records system is attacked in three ways: someone reads patient files they should not see, someone changes a patient's allergy information, and a flood of traffic makes the system stop working. Match each event to confidentiality, integrity or availability, and explain which event you think is the most dangerous for patients and why.",
+    "points": [
+     "Matches reading the files to confidentiality",
+     "Matches changing the allergy information to integrity and the flood of traffic to availability",
+     "Picks one event and gives a reasonable reason about harm to patients, such as a changed allergy could lead to the wrong medicine, or doctors cannot see records in an emergency"
+    ],
+    "sample": "Reading the files harms confidentiality, because private data is seen by someone who should not see it. Changing the allergy information harms integrity, because the data is no longer correct. The flood of traffic harms availability, because doctors cannot use the system. The most dangerous event is the changed allergy, because a doctor could trust the wrong information and give a patient a medicine that hurts them."
+   }
+  }
+ },
+ "cyclass-3": {
+  "exam": "AP Cybersecurity Classroom Edition, Unit 3 Review: Securing Networks",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A school wants its guest Wi-Fi, student laptops and the server with grades on the same network. Explain why that is risky, and describe how network segmentation and a firewall could make it safer.",
+    "points": [
+     "Explains the risk: if one device (for example a guest device or a hacked laptop) is attacked, the attacker can reach every other device, including the grades server",
+     "Describes segmentation: split the network into separate zones (VLANs or subnets), such as guest, students and servers, grouped by trust",
+     "Describes the firewall's job: rules control what traffic can move between zones, allowing only what is needed (for example guests can reach only the internet, not the grades server) and denying the rest"
+    ],
+    "sample": "Putting everything on one network is risky because one hacked laptop or guest phone could reach every device, including the server with grades. Segmentation helps by splitting the network into zones, like a guest VLAN, a student VLAN and a server VLAN, so devices are grouped by trust. A firewall helps by checking rules between the zones: it lets guests reach only the internet, lets teachers reach the grades server, and denies everything else."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A security analyst sees this in the logs at 2:14 AM: one outside address tries to connect to ports 21, 22, 23, 25, 80, 443 and 3389 on many school computers in under a minute. Then, the same address makes 300 failed sign-ins on one server. Explain what the attacker is doing in each step, and describe what an IDS or IPS would do.",
+    "points": [
+     "Identifies the first step as a port scan (scanning or reconnaissance) to find open ports or services, using evidence such as many ports and many computers in a short time",
+     "Identifies the second step as a brute-force (password-guessing) attack, using the 300 failed sign-ins as evidence",
+     "Explains that an IDS detects and alerts (reports) on this activity, while an IPS can also block it (for example block the address)"
+    ],
+    "sample": "In the first step, the attacker is doing a port scan, because one address checks many ports on many computers in under a minute to find open doors. In the second step, the attacker is guessing passwords in a brute-force attack, because there are 300 failed sign-ins on one server. An IDS would detect this and send an alert to the analyst, and an IPS would also block the address automatically."
+   }
+  }
+ },
+ "cyclass-4": {
+  "exam": "AP Cybersecurity Classroom Edition, Unit 4 Review: Securing Devices",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "Jordan uses the password \"Soccer2024\" for school, email and gaming accounts. Explain two problems with this, and describe how a password manager and multi-factor authentication (MFA) would protect Jordan.",
+    "points": [
+     "Explains a problem with the password itself: it is short and easy to guess (a common word plus a year), so it can be cracked or guessed",
+     "Explains the problem of reusing one password on many accounts: if one site is breached, attackers can sign in to the other accounts (credential stuffing)",
+     "Explains the protection: a password manager creates and stores long, unique passwords for each account, and MFA adds a second, different factor (something you have or are), so a stolen password alone is not enough"
+    ],
+    "sample": "One problem is that Soccer2024 is short and easy to guess, because it is a common word with a year. Another problem is that Jordan uses it on many accounts, so if one site is hacked, attackers can use it to sign in everywhere. A password manager helps by making a long, unique password for each account and remembering it. MFA helps because the attacker would also need Jordan's phone code, so the password alone is not enough."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A teacher's laptop suddenly shows a note that all files are locked and asks for payment. The antivirus has been turned off, and there is a new administrator account nobody made. Name the type of malware, give two indicators of compromise from the story, and explain what the teacher or IT team should do first.",
+    "points": [
+     "Names ransomware, because the files are locked and payment is demanded",
+     "Gives two indicators of compromise from the story: antivirus or security tools turned off, and the new unknown administrator account (the locked files or ransom note can count as one)",
+     "Says the first step is to contain it: disconnect the laptop from the network (unplug or turn off Wi-Fi) so it cannot spread, then report to IT (not just pay the ransom)"
+    ],
+    "sample": "This is ransomware, because the files are locked and the note asks for payment. Two indicators of compromise are that the antivirus was turned off and that there is a new administrator account nobody made. The first thing to do is disconnect the laptop from the network, because that stops the malware from spreading to other computers. Then the teacher should report it to IT and restore files from a backup instead of paying."
+   }
+  }
+ },
+ "cyclass-5": {
+  "exam": "AP Cybersecurity Classroom Edition, Unit 5 Review: Securing Applications and Data",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A school website has a search box. When someone types ' OR 1=1 -- into it, the site shows every student's record. Name this attack, explain why it works, and describe two ways the developers can fix it.",
+    "points": [
+     "Names SQL injection",
+     "Explains that the site puts untrusted user input directly into the database query, so the input changes the query itself (1=1 is always true, so every row matches)",
+     "Gives two good fixes, such as parameterized queries (prepared statements), input validation with an allow list, least privilege for the database account, or showing only the user's own records (access checks)"
+    ],
+    "sample": "This attack is SQL injection. It works because the website puts what the user typed straight into the database query, so the input changes the query; 1=1 is always true, so every record matches. One fix is to use parameterized queries, so input is treated only as data and never as code. Another fix is to validate the input with an allow list and give the website's database account only the access it needs."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "Ana wants to send her teacher a private file and also prove the file really came from her. Using public and private keys, explain which key encrypts the file so only the teacher can read it, and which key Ana uses to sign it. Then explain why a certificate is important.",
+    "points": [
+     "Says Ana encrypts with the teacher's public key and only the teacher's private key can decrypt it",
+     "Says Ana signs with her own private key and the teacher verifies the signature with Ana's public key",
+     "Explains that a certificate proves the public key really belongs to that person (it is issued or signed by a trusted certificate authority), so an attacker cannot swap in a fake key"
+    ],
+    "sample": "To keep the file private, Ana encrypts it with the teacher's public key, and only the teacher's private key can decrypt it. To sign it, Ana uses her own private key, and the teacher checks the signature with Ana's public key. A certificate is important because a trusted certificate authority signs it to prove that the public key really belongs to that person, so an attacker cannot trick Ana into using a fake key."
+   }
+  }
+ },
+ "cspclass-1": {
+  "exam": "AP CSP Classroom Edition, Unit 1 Review: Creative Development",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A team of four students is building an app that helps classmates find a seat on the school bus. Explain one way that having teammates with different backgrounds could make the app better. Then describe how the team could use pair programming while writing the code.",
+    "points": [
+     "Explains a benefit of diverse perspectives, such as noticing needs of different users, more ideas, or reducing bias",
+     "Gives a concrete example connected to the bus app, such as a student who rides a different bus, uses a wheelchair, or is learning English noticing a problem others would miss",
+     "Describes pair programming correctly: a driver types the code and a navigator reviews and plans, and partners switch roles regularly"
+    ],
+    "sample": "Having teammates with different backgrounds helps because each person notices different problems and ideas, which reduces bias in the app. For example, a student who is learning English might notice that the app needs simple words or another language, and a student who uses a wheelchair might ask for a way to find accessible seats. In pair programming, one student is the driver and types the code while the other is the navigator who reviews each line and plans the next step, and they switch roles every 10 or 15 minutes."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A program should display \"Free shipping\" when an order total is 50 dollars or more. It uses the condition IF (total > 50). Name the kind of error in this program, give a test case that would reveal it, and explain how to fix it.",
+    "points": [
+     "Identifies it as a logic error (the program runs but gives a wrong result)",
+     "Gives the boundary test case of exactly 50 and explains the expected output (\"Free shipping\") versus what happens (no free shipping)",
+     "Explains the fix: change the condition to total >= 50 (total ≥ 50)"
+    ],
+    "sample": "This is a logic error because the program runs without stopping, but it gives the wrong result for one case. A test case that shows it is a total of exactly 50, because the customer should get free shipping but the condition total > 50 is false when total is 50. To fix it, change the condition to total ≥ 50 so that 50 dollars also gets free shipping."
+   }
+  }
+ }
+}

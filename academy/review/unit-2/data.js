@@ -231,5 +231,13 @@ const REVIEW = {
      why: 'Check the most important thing first. A tank counts as blocked, so check for it first and fire before trying to move.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "Explain how <b>if / else</b> is different from an <b>if</b> block by itself. Give a Rover example.", "frame": "An if block by itself ____. If / else ____. For example, ____.", "points": [ "Explains that an if by itself does something only when the condition is true and does nothing otherwise", "Explains that if / else always does one of two things: the if part when true, the else part when false", "Gives a Rover example, such as if path ahead move forward, else turn left (or if tank ahead fire, else move)" ], "sample": "An if block by itself only does something when the condition is true; when it is false, nothing happens. If / else always picks one of two choices: the first blocks when the condition is true and the else blocks when it is false. For example: if path ahead, move forward, else turn left." }, 
+ {"q": "A classmate's rover keeps crashing into walls on a twisty path. How could <b>if / else</b> with <b>path ahead</b> fix it? Explain your plan step by step.", "frame": "First, the rover should ____. If ____, then ____. Else, ____. This works because ____.", "points": [ "Uses a loop so the rover keeps checking until it reaches the flag", "Uses if path ahead to move forward, else turn (left or right) to go around the wall", "Explains that the rover checks before it moves, so it turns instead of crashing, wherever the walls are" ], "sample": "I would use repeat until at flag. Inside it, I put if path ahead: move forward, else: turn right. The rover checks in front of it every time before it moves. When there is a wall it turns instead of crashing, so it can follow the twisty path." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

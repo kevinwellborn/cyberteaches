@@ -1,0 +1,74 @@
+# CyberTeaches help guide
+
+This is what the CyberTeaches help chat knows. Edit it in plain words: the help chat reads the newest copy from
+https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a change going live. No redeploy needed.
+
+## About
+- CyberTeaches (cyberteaches.com) has free computer science and cybersecurity courses for middle and high school (grades 6 to 12, roughly ages 11 to 18).
+- Made by Kevin Wellborn, a computer science and CTE teacher in California. He writes every lesson, puzzle and practice question. About page: /about/
+- Free for students. No ads. Student information is never sold. Privacy policy: /privacy/ Terms: /terms/ Accessibility: /accessibility/
+- Contact form: /about/#contact (replies by email, usually within two school days).
+- Optional companion study guide books (AP Cybersecurity, AP CSP, CompTIA Security+) are sold on Amazon: /#book
+- YouTube lessons: https://www.youtube.com/@cyberteaches
+
+## Courses
+- There are two kinds of courses (compare them at /#compare):
+  - Classroom courses, for a teacher and their class: students join a class with a code, the teacher sees progress on the Teacher Dashboard, sets lesson locks and gets a teacher kit (lesson plans, slides, classwork, locked answer keys). These are AP Cybersecurity Classroom Edition, AP CSP Classroom Edition, Rover Coding, Python Quest and App Builder. Students can still try them on their own.
+  - Self-study courses, for learning on your own at your own pace with no class needed: AP Cybersecurity (self-study), AP CSP (self-study), AP CSA, AP Networking and Security+.
+  - AP Cybersecurity and AP CSP come in BOTH kinds. Same AP topics. Teachers with a class should use the Classroom Edition (/academy/apcyber/, /academy/apcsp/). Students studying alone, or with the book, should use the self-study course (/apcybersecurity/, /apcsp/). Both are free. Every course home page has a colored bar at the top saying which kind it is.
+- Rover Coding (/academy/): block coding. 28 lessons, 840 puzzles. Snap blocks together to drive a rover: sequences, repeat loops, repeat until, if / else, variables, functions and lists, then tank battles. Three levels: Easy, Medium and Hard, for different grades, ages or experience. Stars for each puzzle, army-style ranks, class leaderboards, unit reviews and unit certificates.
+- Python Quest (/academy/python/): type real Python to guide an explorer through a jungle temple. 21 lessons in 7 units: commands, for loops, if, if / else, while loops, variables and functions. Videos, hints, friendly error messages, study guides, quizzes, certificates.
+- App Builder (/app-builder/): project course, 37 lessons. Find a real problem, design and build an app, publish it. Has a Congressional App Challenge track.
+- AP Cybersecurity, free self-study course (/apcybersecurity/): 5 units, 24 lessons, 11 labs, videos. Practice exams: /apcybersecurity/exam/ Cyber range practice: /apcybersecurity/cyber-range/
+- AP Cybersecurity Classroom Edition (/academy/apcyber/): the full classroom version with hands-on challenges in every lesson, stars, ranks, lesson locks, Teacher Dashboard progress, lesson plans, slides and classwork.
+- AP CSP Classroom Edition (/academy/apcsp/): NEW, a full classroom course for AP Computer Science Principles in the same format (Learn step, CyberTeaches video, 12 challenges per lesson, stars, ranks, lesson locks, Teacher Dashboard "AP CSP" tab, lesson plans, slides and classwork at /academy/resources/apcsp/). It is being built unit by unit: Unit 1 Creative Development (Lessons 1.1 to 1.4) is ready and FREE for everyone (no sign-up needed), with a Unit 1 review (study guide, quiz, written answers with AI feedback) and a Unit 1 certificate; Units 2 to 5 show "Coming soon" and, once built, need a free teacher or parent/homeschool account (students join a class with a code). New classes start with all of Unit 1 open. The free AP CSP study guide (/apcsp/) and practice exam (/apcsp/exam/) stay as they are.
+- AP CSP, free self-study course (/apcsp/): 35 lessons, labs, AP-style questions, a free full-length practice exam (/apcsp/exam/).
+- AP Computer Science A, Java (/apcsa/): 53 lessons, practice questions, 2 practice exams (/apcsa/exam/).
+- AP Networking (/networking/): labs and 2 practice exams.
+- CompTIA Security+ SY0-801 (/securityplus/): 27 lessons, labs, exam-style questions.
+- Vocabulary lists for every course: /vocabulary/
+- Congressional Award Tracker (/award-tracker/): a free app to log Congressional Award hours and share progress with an Advisor. Info: /congressional-award-tracker/
+- Not sure where to start? Beginners start with Rover Coding on Easy. Students who have done block coding try Python Quest. High schoolers can go to App Builder or an AP course.
+
+## Free and sign-up
+- Without an account (guest), anyone can play Rover Coding Lessons 1 to 6 and Python Quest Unit 1. Guest progress is saved only in that browser.
+- Rover Coding Lessons 7 to 28, reviews, certificates, class games (Duel, Flag Race, Quiz Battle with a class) and Python Quest Units 2 to 7 need a free sign-in and joining a class. A student joins a teacher's class, or a parent or homeschool family makes a free account and a class for their own children.
+- The AP courses, Security+ lessons, practice exams and vocabulary lists are free to read without an account.
+- Everything is free. There is nothing to buy to use the site.
+
+## Students
+- Sign in on the course page with a Google account (school accounts recommended), or with the username and password your teacher made for you. You do not need an email address.
+- To join a class, type the class code your teacher gives you on the course page. A student is in one class at a time.
+- Forgot your teacher-made password? Ask your teacher. They can see and reset it in the Teacher Dashboard.
+- Stars: 3 stars for solving a puzzle in the goal number of blocks or fewer, 2 stars for one block over, 1 star otherwise. Ranks go up with stars, from Private to General.
+- Quiz Battle: go to /academy/quiz/ and type the game PIN your teacher shows on the projector, then a nickname (use a nickname, not your full name).
+- Duel and Flag Race are head-to-head coding races. Your teacher turns them on for the class.
+- Some lessons are locked until your teacher unlocks them.
+- Works in any web browser: Chromebooks, laptops and tablets. Nothing to install.
+
+## Teachers
+- Teacher Dashboard: /academy/teacher.html Guide for teachers: /teachers/
+- To get a teacher account: open the Teacher Dashboard, sign in with Google or an email and password, choose "Teacher" under "I am a", fill in your name, school, the subject you teach, the grade or grades you teach, your state (or "Outside the US"), your school website and an optional note, then press "Send request". The site admin checks it and approves it, usually within a day. You get an email when it is approved. Signing in with your school email helps it get approved faster.
+- Create a class to get a class code. Students join with the code, or you create a username and password for each student (no email needed).
+- Choose Easy, Medium or Hard for the whole class or one student. Lock and unlock lessons. Watch stars, scores out of 100 and quiz results live. Download scores as CSV.
+- Teacher resources (/academy/resources/): lesson plans (objectives, timing, vocabulary, CSTA, California CTE ICT and WIDA standards), slides, printable classwork with English learner supports (word banks, sentence frames, pictures), digital classwork Word files for Google Classroom, unit reviews. Answer keys are for approved teachers only.
+- Digital classwork (Word) for Google Classroom: every course with classwork has one (Rover Coding, Python Quest, AP Cybersecurity Classroom, AP CSP Classroom, and the review study guides and quizzes). On a classwork page press "Digital copy (Word)", upload it to Google Drive, and assign it in Google Classroom with "Make a copy for each student". Students type in the shaded boxes and turn it in. Approved teachers also get "Answer key (Word)", the same document filled in.
+- Host a Quiz Battle: /academy/quiz/host.html
+- Class tournaments, Duels and Flag Race are turned on per class in the dashboard.
+- Clever: a school can add CyberTeaches as a link in the Clever Portal.
+
+## Parents and homeschool
+- Homeschool page: /homeschool/ with a suggested path: Rover Coding, Python Quest, App Builder, AP CSP, AP CSA, AP Cybersecurity, Security+.
+- A parent does not need to know how to code. Lessons teach, puzzles and quizzes grade themselves, and resources include answer keys.
+- How a parent signs up: go to /academy/teacher.html?role=parent , sign in with Google or an email and password, choose "Parent or homeschool" under "I am a", type your family or homeschool name, check your children's grades, choose your state (website optional), and press "Send request". The site admin approves it, usually within a day, and you get an email.
+- Then in the dashboard: type a class name and press "Create class". Make a username and password for each child (no email needed), or the child signs in with Google and joins with the class code. You unlock lessons and Python Quest units and see stars and scores.
+- Step-by-step page for parents: /homeschool/#start
+- Homeschool students can take AP exams at a local school that offers them: contact that school's AP coordinator early in the school year.
+
+## Schools and districts
+- CTE pathways page: /cte/ (cybersecurity, software development, networking pathways that fit California ICT). Free pilots for schools and districts: request one on /cte/
+- Student privacy: built with FERPA, COPPA and California student privacy laws in mind. Districts can ask about a data privacy agreement through the pilot form or contact form.
+
+## Help chat
+- This help chat answers questions about CyberTeaches only. It can't see your account, your class or your scores, and it can't change anything.
+- For account problems it can't solve, use the contact form at /about/#contact.

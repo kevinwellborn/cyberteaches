@@ -186,5 +186,13 @@ const REVIEW = {
      why: 'Each step is 2 longer than the last.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "What is an <b>input</b> (the n) in <b>define my function (n)</b>? Explain why a function with an input is more useful than one without.", "frame": "An input is ____. A function with an input is more useful because ____.", "points": [ "Explains that the input is a number you give the function when you call it (call my function with 3)", "Explains that the blocks inside use n, for example repeat n times, so the function does a different amount each time", "Says one function can be reused for different distances or jobs instead of writing many functions" ], "sample": "The input n is a number I give the function when I call it, like call my function with 3. Inside the function, blocks such as repeat n times use that number. So one function can move 2 steps one time and 5 steps the next time, and I do not need a different function for each distance." }, 
+ {"q": "Describe a path where you would use <b>call my function with</b> different numbers. What would your function do, and which numbers would you call it with?", "frame": "My function would ____. I would call it with ____ because ____.", "points": [ "Describes what the function does with n (for example move n steps then collect, or move n then turn)", "Gives at least two calls with different numbers", "Connects the numbers to the path (for example the gaps between crystals are 2, 4 and 1 steps)" ], "sample": "My function would repeat n times move forward, then collect crystal. The crystals are 2, then 4, then 1 steps apart, so I would call my function with 2, then with 4, then with 1. The same function fits every gap because the input changes the number of steps." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

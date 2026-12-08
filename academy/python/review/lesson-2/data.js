@@ -232,5 +232,13 @@ const REVIEW = {
     ],
   },
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "Explain what this loop does: <code>for i in range(4):</code> with <code>hero.run(1)</code> and <code>hero.take()</code> pushed in under it.", "frame": "This loop ____. The lines pushed in ____. range(4) means ____.", "points": [ "Says the loop repeats 4 times", "Says the indented (pushed in) lines are the ones that repeat: run 1 step and take", "Says the explorer ends up running 4 steps and taking 4 times (or collecting 4 things)" ], "sample": "The loop runs the lines under it 4 times, because range(4) means 4 times. Only the lines that are pushed in repeat: run 1 step, then take. So the explorer runs one step and takes something, four times in a row, and collects 4 treasures." }, 
+ {"q": "Why does <b>indentation</b> (pushing lines in) matter in a Python <code>for</code> loop? What happens if a line is not pushed in?", "frame": "Indentation matters because ____. If a line is not pushed in, ____.", "points": [ "Explains that pushed in lines belong to the loop and repeat", "Explains that a line that is not pushed in runs only once, after the loop finishes", "Gives an example or says this changes what the explorer does (for example takes only once)" ], "sample": "Python uses indentation to know which lines are inside the loop. Lines pushed in repeat every time. A line that is not pushed in is outside the loop, so it runs only once after the loop is done. For example, if hero.take() is not pushed in, the explorer takes only one treasure at the end." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

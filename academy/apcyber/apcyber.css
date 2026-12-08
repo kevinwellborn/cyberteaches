@@ -99,6 +99,10 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .vocab small{color:var(--muted)}
 .video{aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:6px 0 8px}
 .video iframe{width:100%;height:100%;border:0}
+.introvid{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0}
+.introvid h2{margin:0 0 4px;font-size:clamp(20px,2.6vw,26px)}
+.introvid p{margin:0 0 10px}
+.introvid .video{max-width:900px;margin:0}
 .tip{background:#FFF7DD;border:1px solid #EBD38A;border-radius:12px;padding:10px 14px;margin:10px 0}
 .example{border:2px dashed var(--u);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--panel-2)}
 
@@ -119,6 +123,7 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .check{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
 .fb{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:17px;display:none}
 .fb.show{display:block}
+.aihelp:not(:empty){margin-top:12px}
 .fb.ok{background:var(--good-soft);border:2px solid #9BD4B5}
 .fb.no{background:var(--bad-soft);border:2px solid #EBB0A6}
 .fb .earn{font-family:var(--f-display);font-weight:800;font-size:22px;color:#B7791F;margin-right:8px}
@@ -220,3 +225,7 @@ details.guide p{margin:8px 0}
   .lhead .btn,#quiz,header,footer,nav{display:none!important}
   details.guide{break-inside:avoid}
 }
+/* Unit review Part 2: written answers (AI feedback + teacher grading) */
+.wq-h{margin:22px 0 4px}
+.wq textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:inherit;resize:vertical}
+.wq-grade{margin:8px 0 12px;border-left:6px solid #2E9363}

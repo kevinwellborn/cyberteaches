@@ -123,15 +123,56 @@
   Cloud.watchTeacherStatus = cb => db.collection('teachers').doc(Cloud.user.uid)
     .onSnapshot(s => cb(s.exists ? s.data() : null), e => { console.error(e); cb(null, e) });
   // notes = the optional "Anything else?" box (special requests, questions). Only sent when filled in.
-  Cloud.requestTeacher = (name, school, website, notes) => {
+  // role = 'teacher' or 'parent' (parent or homeschool family; website optional for them).
+  // extra = {subject, grades, state} from the request form (what they teach, or their children's grades, and where).
+  Cloud.requestTeacher = async (name, school, website, notes, role, extra) => {
     const d = {
       name: String(name).trim().slice(0, 60), school: String(school).trim().slice(0, 80), website: String(website || '').trim().slice(0, 120),
       email: Cloud.user.email || '', status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
     };
     const n = String(notes || '').trim().slice(0, 1000);
     if (n) d.notes = n;
-    return db.collection('teachers').doc(Cloud.user.uid).set(d);
+    if (role === 'parent') d.role = 'parent';
+    const x = extra || {};
+    const subject = String(x.subject || '').trim().slice(0, 80), state = String(x.state || '').trim().slice(0, 40);
+    const grades = Cloud.GRADES.filter(g => (x.grades || []).includes(g));
+    if (subject) d.subject = subject;
+    if (grades.length) d.grades = grades;
+    if (state) d.state = state;
+    const ref = db.collection('teachers').doc(Cloud.user.uid);
+    try { return await ref.set(d) }
+    catch (e) {
+      // Older Firestore rules don't know these fields yet: send the request anyway, with them at the start of the note.
+      if (e.code !== 'permission-denied' || !(d.role || d.subject || d.grades || d.state)) throw e;
+      const tag = [d.role ? 'Parent / homeschool' : '', d.subject ? 'Subject: ' + d.subject : '',
+        d.grades ? 'Grades: ' + Cloud.gradesText(d.grades) : '', d.state ? 'State: ' + d.state : ''].filter(Boolean).join(' | ');
+      delete d.role; delete d.subject; delete d.grades; delete d.state;
+      d.notes = ('[' + tag + '] ' + n).trim().slice(0, 1000);
+      return ref.set(d);
+    }
   };
+  // Grades a teacher can pick on the request form (more than one), in order.
+  Cloud.GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'];
+  // ['6','7','8','10','Adult'] -> "6-8, 10, Adult" (K counts as the grade before 1).
+  Cloud.gradesText = list => {
+    const order = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+    const idx = (list || []).map(g => order.indexOf(String(g))).filter(i => i >= 0).sort((a, b) => a - b);
+    const out = [];
+    for (let i = 0; i < idx.length; i++) {
+      let j = i; while (j + 1 < idx.length && idx[j + 1] === idx[j] + 1) j++;
+      out.push(j - i >= 2 ? order[idx[i]] + '-' + order[idx[j]] : j > i ? order[idx[i]] + ', ' + order[idx[j]] : order[idx[i]]);
+      i = j;
+    }
+    if ((list || []).includes('Adult')) out.push('College / adult');
+    return out.join(', ');
+  };
+  // US states (and DC, territories) for the request form, plus a choice for teachers outside the US.
+  Cloud.US_STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'District of Columbia', 'Florida',
+    'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan',
+    'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina',
+    'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah',
+    'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming', 'American Samoa', 'Guam', 'Northern Mariana Islands', 'Puerto Rico',
+    'U.S. Virgin Islands', 'Outside the US'];
   // School website typed on the request form: adds https:// when missing. Returns '' when it isn't a web address.
   Cloud.normalizeSite = v => {
     v = String(v || '').trim(); if(!v) return '';
@@ -245,6 +286,16 @@
     Cloud.profile = {...Cloud.profile, cy: {...((Cloud.profile || {}).cy || {}), ...cy}};
   };
 
+  // AP CSP Classroom Edition (academy/apcsp/): same shape as AP Cybersecurity, in its own field csp = {stars, reviews}.
+  Cloud.saveCsp = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), csp = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, csp}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, csp}, {merge: true});
+    Cloud.profile = {...Cloud.profile, csp: {...((Cloud.profile || {}).csp || {}), ...csp}};
+  };
+
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.
@@ -255,9 +306,11 @@
       at: firebase.firestore.FieldValue.serverTimestamp()};
     if(answers) entry.answers = answers;
     const base = who();
-    await db.collection('users').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
+    // A new turn-in clears the teacher's grade for the written answers (review.uN.written, saved by the learnHelp function).
+    const stored = answers ? {...entry, written: firebase.firestore.FieldValue.delete()} : entry;
+    await db.collection('users').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
-    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };

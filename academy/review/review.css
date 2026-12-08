@@ -164,3 +164,9 @@ pre.pyc{margin:0;background:#14261E;color:#E8F5EC;font:600 14px/1.5 'JetBrains M
 .recap .row pre.pyc{font-size:13px}
 @media (max-width:640px){ .recap .row{grid-template-columns:auto 1fr} .recap .row pre.pyc{grid-column:1/-1} .cmds td:first-child{white-space:normal} .cmds pre.pyc{white-space:pre-wrap} .opt{min-width:0;max-width:100%} .opt pre.pyc{min-width:0} .idea{min-width:0} .idea .show>*{min-width:0;max-width:100%} .words td,.words th{overflow-wrap:anywhere} }
 @media print{ pre.pyc{background:#fff;color:#000;border:1px solid #999} }
+
+/* Part 4: written answers (REVIEW.quizOpen), graded by the teacher with the AI coach */
+.openq textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;line-height:1.45;padding:10px 12px;border:2px solid var(--line,#D5DCD4);border-radius:10px;resize:vertical;min-height:110px;background:#fff}
+.openq textarea:disabled{background:#F6F8F4;color:inherit}
+.openq .frame{margin:4px 0 8px;font-size:15px;color:#41505A}
+@media print{.openq textarea{min-height:160px;border:1px solid #999}}

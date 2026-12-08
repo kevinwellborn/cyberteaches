@@ -244,5 +244,13 @@ const REVIEW = {
      why: 'Every call runs the same body, so you fix it in one place.'},
   ],
 };
+// Part 4 of the quiz: written answers. The AI coach on the Teacher Dashboard suggests a score (1 point for each item in points)
+// and feedback; the teacher can change any score. frame = sentence frame for English learners. assets/ai/reviews.json is built
+// from this by node tools/ai/build-reviews.js.
+REVIEW.quizOpen = [ 
+ {"q": "What does <code>def</code> do in Python? Why does nothing happen until you <b>call</b> the function?", "frame": "def ____. Nothing happens until I call it because ____. I call a function by ____.", "points": [ "Explains that def makes (defines) a function: a name for a group of lines", "Explains that defining only teaches Python the steps; the lines run only when the function is called", "Says you call it by writing its name with parentheses, like hop()" ], "sample": "def makes a function, which is a name for a group of lines. Writing def only teaches Python the steps, like writing a recipe, so the explorer does not move yet. The lines run when I call the function by writing its name with parentheses, like hop()." }, 
+ {"q": "Why is it helpful to make your own function like <code>hop()</code> when a level has the same moves many times?", "frame": "A function is helpful because ____. For example, ____.", "points": [ "Says you write the repeated steps once and reuse them by calling the function", "Gives a benefit: shorter code, fewer mistakes, easier to read or change in one place", "Gives an example of steps that would go inside the function and how often it is called" ], "sample": "A function lets me write the repeated steps once and then just call it. The code is shorter and easier to read, and if I need to fix the steps I change them in one place. For example, hop() can hold hero.jump() and hero.take(), and I call hop() three times for three pits." }
+];
+
 if (typeof module !== 'undefined') module.exports = REVIEW; else window.REVIEW = REVIEW;
 })();

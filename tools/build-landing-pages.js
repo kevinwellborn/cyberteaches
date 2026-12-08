@@ -15,6 +15,7 @@ const strip = s => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+
 // When the LLC is formed, change OPERATOR (e.g. 'CyberTeaches LLC') and POLICY_DATE, then run node tools/build-lesson-pages.js.
 const OPERATOR = 'Kevin Wellborn';
 const POLICY_DATE = 'December 4, 2026';
+const PRIVACY_DATE = 'December 5, 2026'; // privacy policy changed for the AI helpers
 
 module.exports = function build({ ROOT, SITE, vocabHub, lessonIndex }) {
   // Link to a lesson page by course and topic id, e.g. L('apcybersecurity', '1.1').
@@ -23,7 +24,6 @@ module.exports = function build({ ROOT, SITE, vocabHub, lessonIndex }) {
     if (!t) throw new Error(`No lesson ${dir} ${id}`);
     return `<a href="../${t.href}">${esc(text || t.title)}</a>`;
   };
-  const navItems = [['cte/', 'CTE programs'], ['teachers/', 'Teachers'], ['homeschool/', 'Homeschool'], ['learn-to-code/', 'Learn to code'], ['learn-cybersecurity/', 'Cybersecurity'], ['vocabulary/', 'Vocabulary']];
 
   function layout({ slug, title, desc, h1, eyebrow, lead, ctas, shot, body, faq, crumb }) {
     const url = SITE + slug;
@@ -58,13 +58,6 @@ ${data.map(ld).join('\n')}
 <script async src="/analytics.js?v=1"></script>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site"><div class="wrap bar">
-  <a class="brand" href="../"><img src="../logo.png" alt="" width="32" height="32">CyberTeaches</a>
-  <nav class="nav" aria-label="Main">
-    ${navItems.map(([href, name]) => `<a href="../${href}"${href === slug ? ' aria-current="page"' : ''}>${name}</a>`).join('\n    ')}
-    <a href="../#courses">All courses</a>
-  </nav>
-</div></header>
 <main id="main">
 <section class="hero${shot ? '' : ' solo'}"><div class="wrap">
   <div>
@@ -81,15 +74,6 @@ ${faq ? `<section class="block faq"><div class="wrap">
   ${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join('\n  ')}
 </div></section>` : ''}
 </main>
-<footer class="site"><div class="wrap">
-  <div class="cols">
-    <div><a class="brand" href="../"><img src="../logo.png" alt="" width="32" height="32">CyberTeaches</a><p style="margin:14px 0 0;max-width:32ch">Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn.</p></div>
-    <div><h2>Courses</h2><ul><li><a href="../academy/">Rover Coding</a></li><li><a href="../academy/python/">Python Quest</a></li><li><a href="../app-builder/">App Builder</a></li><li><a href="../apcsp/">AP CSP</a></li><li><a href="../apcsa/">AP CSA (Java)</a></li><li><a href="../apcybersecurity/">AP Cybersecurity</a></li><li><a href="../networking/">AP Networking</a></li><li><a href="../securityplus/">Security+</a></li></ul></div>
-    <div><h2>Who it's for</h2><ul><li><a href="../cte/">CTE programs and districts</a></li><li><a href="../teachers/">Teachers</a></li><li><a href="../homeschool/">Homeschool families</a></li><li><a href="../learn-to-code/">Students learning to code</a></li><li><a href="../learn-cybersecurity/">Cybersecurity learners</a></li></ul></div>
-    <div><h2>Study</h2><ul><li><a href="../vocabulary/">Vocabulary lists</a></li><li><a href="../apcybersecurity/exam/">AP Cybersecurity practice exams</a></li><li><a href="../apcsp/exam/">AP CSP practice exam</a></li><li><a href="../apcsa/exam/">AP CSA practice exams</a></li><li><a href="../academy/resources/">Teacher resources</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></li></ul></div>
-  </div>
-  <div class="legal"><span>© CyberTeaches · ${OPERATOR}</span><span class="ct-legal-links"><a href="../about/">About</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../accessibility/">Accessibility</a> · <a href="../about/#contact">Contact</a></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div>
-</div></footer>
 </body></html>
 `;
     fs.mkdirSync(path.join(ROOT, slug), { recursive: true });
@@ -104,6 +88,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
     csp: card('--c-csp', '../apcsp/', 'AP course · 35 lessons', 'AP Computer Science Principles', 'All five Big Ideas with pseudocode, labs, AP-style questions and a free full-length practice exam.', 'Start AP CSP'),
     cyber: card('--c-cyber', '../apcybersecurity/', 'AP course · 24 lessons · 11 labs', 'AP Cybersecurity', 'Social engineering, physical security, networks, devices, cryptography and AI in security, unit by unit, with videos.', 'Start AP Cybersecurity'),
     net: card('--c-net', '../networking/', 'AP course · 4 labs · 2 exams', 'AP Networking', 'How devices connect and move data, from Wi-Fi to IP addresses and routing, with two full practice exams.', 'Start AP Networking'),
+    cspClass: card('--c-csp', '../academy/apcsp/', 'AP Classroom Edition · teacher dashboard', 'AP CSP Classroom Edition', 'A free AP Computer Science Principles curriculum for teachers: hands-on challenges, class progress, lesson plans, slides and classwork.', 'See the AP CSP curriculum'),
+    cyberClass: card('--c-cyber', '../academy/apcyber/', 'AP Classroom Edition · 24 lessons', 'AP Cybersecurity Classroom Edition', 'A free AP Cybersecurity curriculum for teachers: phishing, firewalls, logs and encryption challenges with lesson plans and a teacher dashboard.', 'See the AP Cybersecurity curriculum'),
     sec: card('--c-sec', '../securityplus/', 'Certification · SY0-801 · 27 lessons', 'CompTIA Security+', 'Prepare for the SY0-801 exam domain by domain, with labs and exam-style practice questions.', 'Start Security+'),
   };
 
@@ -120,7 +106,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
     body: `
 <section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Courses</span><h2>A course for every class you teach</h2><p>Start middle schoolers with block coding, move to Python and app design, then teach AP Computer Science Principles, AP Cybersecurity, AP Networking or CompTIA Security+.</p></div>
-  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.csp, courseCards.cyber, courseCards.sec].join('')}</div>
+  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.cspClass, courseCards.cyberClass, courseCards.sec].join('')}</div>
+  <p style="margin-top:18px">See every lesson before you teach it: <a href="../academy/lessons/">Rover Coding block coding curriculum (28 lessons)</a> · <a href="../academy/python/lessons/">Python Quest curriculum (21 lessons)</a> · <a href="../academy/resources/">lesson plans and slides</a>.</p>
 </div></section>
 
 <section class="block alt"><div class="wrap split">
@@ -161,6 +148,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Choose a level and unlock lessons</b>Pick Easy, Medium or Hard for the class or for one student, and lock lessons until you are ready.</li>
     <li><b>Watch progress live</b>See stars, scores out of 100 and quiz results for every student and every lesson.</li>
   </ol>
+  <p style="margin-top:18px">Parent or homeschool family? You can use the dashboard too: <a href="../homeschool/#start">see the steps for families</a>.</p>
+  <p>Planning a program? See the <a href="../computer-science-curriculum/">computer science curriculum</a>, the <a href="../cybersecurity-curriculum/">cybersecurity curriculum</a>, <a href="../middle-school-coding/">middle school coding</a> and the <a href="../cte-curriculum/">CTE pathway curriculum</a>.</p>
 </div></section>
 
 <section class="block"><div class="wrap">
@@ -184,6 +173,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
       ['Does it work on Chromebooks and with Google Classroom?', 'Yes. Everything runs in the web browser, so Chromebooks, laptops and tablets work. Digital classwork comes as Word files you can post in Google Classroom, and you can share course links in any LMS.'],
       ['Are the lessons aligned to standards?', 'The coding lesson plans list CSTA K-12 Computer Science Standards, California CTE Model Curriculum Standards for the ICT sector and WIDA English Language Development Standards. The AP courses follow the College Board course units.'],
       ['Can I use it with Clever?', 'Yes, your school can add CyberTeaches as a link in the Clever Portal.'],
+      ['Is there a free AP CSP or AP Cybersecurity curriculum?', 'Yes. The <a href="../academy/apcsp/">AP CSP Classroom Edition</a> and the <a href="../academy/apcyber/">AP Cybersecurity Classroom Edition</a> are free full courses for classes, with hands-on challenges, lesson plans, slides, classwork and the Teacher Dashboard.'],
+      ['Can I try it before I sign up?', 'Yes. Rover Coding Lessons 1 to 6 and Python Quest Unit 1 work without an account, so you can play them as a student would. You can also read every lesson on the <a href="../academy/lessons/">Rover Coding curriculum</a> and <a href="../academy/python/lessons/">Python Quest curriculum</a> pages.'],
     ],
   });
 
@@ -223,6 +214,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
       <ol class="seq">${step('Intro', 'AP CSP (Internet unit)', 'apcsp/', 'How the Internet works')}${step('Concentrator', 'AP Networking', 'networking/', '4 labs · 2 practice exams')}${step('Capstone', 'CompTIA Network+ prep', '', 'Planned')}</ol>
       <p class="cred">Certifications: <b>CompTIA Tech+</b> and <b>Network+</b> ${soon}</p></div>
   </div>
+  <p style="margin-top:18px"><a class="btn" href="../cte-curriculum/">See every course in each CTE pathway</a></p>
   <p class="note" style="margin-top:18px">Coding lesson plans already list CSTA computer science standards and WIDA English language development standards. Every Rover Coding lesson plan now also lists the matching California CTE Model Curriculum Standards for the ICT sector (anchor standards and the Software and Systems Development pathway). Using another state's standards? Tell us in the pilot form.</p>
 </div></section>
 
@@ -340,7 +332,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     eyebrow: 'For homeschool families',
     h1: 'Free homeschool coding and cybersecurity curriculum, from first program to AP',
     lead: 'Self-paced computer science for middle and high school. Your student plays, codes and checks their own work, and you can follow every lesson in a free progress dashboard. You do not need to know how to code.',
-    ctas: '<a class="btn primary" href="../academy/">Try the first lesson free</a><a class="btn" href="#path">See a suggested path</a>',
+    ctas: '<a class="btn primary" href="../academy/">Try Lessons 1-6 free</a><a class="btn" href="#start">How to start at home</a>',
     shot: { src: 'img/landing/python-quest.webp', h: 750, href: '../academy/python/', alt: 'Python Quest: a student writes Python to move an explorer through a jungle temple' },
     body: `
 <section class="block"><div class="wrap">
@@ -352,13 +344,27 @@ ${faq ? `<section class="block faq"><div class="wrap">
   </div>
 </div></section>
 
-<section class="block alt" id="path"><div class="wrap">
+<section class="block alt" id="start"><div class="wrap">
+  <div class="head"><span class="eyebrow">Getting started</span><h2>How to start at home, step by step</h2><p>Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free for everyone with no account. A free parent account opens everything else and lets you follow your child's progress.</p></div>
+  <ol class="steps">
+    <li><b>Try it first, no account needed</b>Open <a href="../academy/">Rover Coding</a> and play Lessons 1 to 6, or start <a href="../academy/python/">Python Quest</a> Unit 1. Pick Easy, Medium or Hard to fit your child.</li>
+    <li><b>Ask for a free parent account</b>Go to the <a href="../academy/teacher.html?role=parent">dashboard sign-up</a>, sign in with Google or an email and password, choose <i>Parent or homeschool</i>, and type your family or homeschool name. A website is optional.</li>
+    <li><b>Wait for a quick check</b>We look at each request to keep students safe, usually within a day. You get an email when your account is approved.</li>
+    <li><b>Make a class for your family</b>In the dashboard, type a class name (for example your family name) and press Create class. Siblings can share one class and still work at different levels.</li>
+    <li><b>Add your children</b>Make a username and password for each child (no email needed), or let them sign in with Google and join with your class code.</li>
+    <li><b>Open lessons and follow along</b>Unlock lessons and Python Quest units when your child is ready, and see stars, scores and quiz results for every lesson. Print slides, classwork and lesson plans from <a href="../academy/resources/">teacher resources</a> if you like paper too.</li>
+  </ol>
+  <p style="margin-top:22px"><a class="btn primary" href="../academy/teacher.html?role=parent">Get a free parent account</a></p>
+  <p>Not sure where to start? Read <a href="../coding-for-kids/">coding for kids and teens</a> to pick a course by age.</p>
+</div></section>
+
+<section class="block" id="path"><div class="wrap">
   <div class="head"><span class="eyebrow">Suggested path</span><h2>A homeschool computer science sequence</h2><p>Start where your student is. Younger or brand-new coders begin with blocks, and high schoolers with some experience can jump to Python, App Builder or an AP course.</p></div>
   <table class="path">
     <thead><tr><th>Step</th><th>Course</th><th>What your student learns</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td><a href="../academy/">Rover Coding</a></td><td>Block coding: sequences, loops, if / else, variables, functions and lists, in 28 lessons of puzzles.</td></tr>
-      <tr><td>2</td><td><a href="../academy/python/">Python Quest</a></td><td>Typing real Python: commands, loops and more, in an adventure game.</td></tr>
+      <tr><td>1</td><td><a href="../academy/">Rover Coding</a></td><td>Block coding: sequences, loops, if / else, variables, functions and lists, in 28 lessons of puzzles. <a href="../academy/lessons/">See all lessons</a></td></tr>
+      <tr><td>2</td><td><a href="../academy/python/">Python Quest</a></td><td>Typing real Python: commands, loops, if / else, while loops, variables and functions, in 21 lessons of an adventure game. <a href="../academy/python/lessons/">See all lessons</a></td></tr>
       <tr><td>3</td><td><a href="../app-builder/">App Builder</a></td><td>Designing and building an app for a real problem. Good for a project-based semester.</td></tr>
       <tr><td>4</td><td><a href="../apcsp/">AP Computer Science Principles</a></td><td>A full AP course: data, algorithms, the internet and the impact of computing, with a practice exam.</td></tr>
       <tr><td>5</td><td><a href="../apcsa/">AP Computer Science A</a></td><td>Java programming the AP way: objects, loops, classes, arrays and ArrayLists, with two full practice exams.</td></tr>
@@ -368,22 +374,22 @@ ${faq ? `<section class="block faq"><div class="wrap">
   </table>
 </div></section>
 
-<section class="block"><div class="wrap split">
+<section class="block alt"><div class="wrap split">
   <div>
     <span class="eyebrow">Parent dashboard</span>
     <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">See progress without looking over their shoulder</h2>
     <ul class="checks">
-      <li>Request a free teacher account and create a class for your family.</li>
+      <li>Ask for a free parent account and create a class for your family (<a href="#start">see the steps</a>).</li>
       <li>Students join with your class code, or you make a username and password for them.</li>
       <li>See stars, scores and quiz results for every lesson, and unlock lessons when you are ready.</li>
       <li>Print lesson plans, slides and classwork from <a href="../academy/resources/">teacher resources</a> if you like paper too.</li>
     </ul>
-    <p style="margin-top:22px"><a class="btn" href="../academy/teacher.html">Open the dashboard</a></p>
+    <p style="margin-top:22px"><a class="btn" href="../academy/teacher.html?role=parent">Open the dashboard</a></p>
   </div>
   <a class="shot" href="../academy/teacher.html"><img src="../img/home/teacher-dashboard.png" alt="Progress dashboard with scores for each lesson" width="1280" height="580" loading="lazy"></a>
 </div></section>
 
-<section class="block alt"><div class="wrap">
+<section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Courses</span><h2>Every course is free</h2></div>
   <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.csp, courseCards.cyber, courseCards.sec].join('')}</div>
 </div></section>`,
@@ -394,6 +400,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
       ['Can it count as a high school credit?', 'Many families count a full course, such as AP Computer Science Principles or AP Cybersecurity, as one computer science credit. Check the homeschool rules in your state.'],
       ['Can homeschool students take the AP exam?', 'Yes. Homeschool students can take AP Exams at a school that offers them. Contact a local school\'s AP coordinator early in the school year to arrange it.'],
       ['Does my child need an email address?', 'No. They can sign in with Google, or you can create a username and password for them in the dashboard.'],
+      ['What can we use without an account?', 'Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free for everyone without signing in. A free parent account opens every other lesson, the reviews, certificates and games, and the progress dashboard.'],
+      ['Why do parent accounts need approval?', 'The dashboard can see student progress and answer keys, so we check each request, usually within a day. You do not need a school or a website.'],
     ],
   });
 
@@ -411,6 +419,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 <section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Pick a game</span><h2>Block coding, Python and real apps</h2></div>
   <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app].join('')}</div>
+  <div class="chips"><a href="../academy/lessons/">All 28 Rover Coding lessons</a><a href="../academy/lessons/lesson-1-repeat-and-collect/">Lesson 1: your first loop</a><a href="../academy/python/lessons/">All 21 Python Quest lessons</a><a href="../academy/python/lessons/lesson-1-first-steps/">Python Lesson 1: first steps</a></div>
 </div></section>
 
 <section class="block alt"><div class="wrap split">
@@ -435,7 +444,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     faq: [
       ['Is it free?', 'Yes. Every game and course on CyberTeaches is free.'],
       ['Do I need to download anything?', 'No. It runs in a web browser on Chromebooks, Windows, Mac, iPad and phones. Python Quest runs real Python right in the browser.'],
-      ['Can I play without an account?', 'You can try the first Rover Coding lesson without signing in. Sign in with Google or with the login your teacher gave you to unlock every lesson and save your stars.'],
+      ['Can I play without an account?', 'Yes. Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free without signing in. Sign in with Google or with the login your teacher gave you to unlock every lesson and save your stars.'],
       ['I have never coded. Where do I start?', 'Start with Rover Coding on the Easy level. When loops and if / else feel easy, try Python Quest.'],
     ],
   });
@@ -489,6 +498,249 @@ ${faq ? `<section class="block faq"><div class="wrap">
     ],
   });
 
+  // ---------- Search-phrase landing pages (2026-12-07) ----------
+  // Pages for the words teachers, CTE programs, parents and students type into Google:
+  // "CTE computer science curriculum", "ICT pathway curriculum", "free computer science curriculum for high school",
+  // "high school cybersecurity curriculum", "middle school coding curriculum", "coding for kids and teens".
+  // Each page has its own copy and FAQ (no copy-paste between pages), and links to the real courses.
+  const rows = list => `<table class="path"><thead><tr><th>Course</th><th>Level</th><th>What students do</th></tr></thead><tbody>
+      ${list.map(([href, name, lvl, what]) => `<tr><td><a href="../${href}">${name}</a></td><td>${lvl}</td><td>${what}</td></tr>`).join('\n      ')}
+    </tbody></table>`;
+  const curriculumLinks = `<div class="chips">
+    <a href="../academy/lessons/">Rover Coding curriculum (28 lessons)</a><a href="../academy/python/lessons/">Python Quest curriculum (21 lessons)</a>
+    <a href="../academy/apcsp/">AP CSP Classroom Edition</a><a href="../academy/apcyber/">AP Cybersecurity Classroom Edition</a>
+    <a href="../academy/resources/">Lesson plans, slides and classwork</a><a href="../vocabulary/">Vocabulary lists</a></div>`;
+
+  layout({
+    slug: 'cte-curriculum/', crumb: 'CTE curriculum',
+    title: 'CTE Computer Science and ICT Pathway Curriculum (Free) | CyberTeaches',
+    desc: 'Free CTE curriculum for ICT, IT and computer science pathways: software development, cybersecurity and networking courses with lesson plans, labs, standards and certification prep.',
+    eyebrow: 'CTE pathway curriculum',
+    h1: 'CTE curriculum for ICT, information technology and computer science pathways',
+    lead: 'Complete course sequences for Career Technical Education programs in Information and Communication Technologies (ICT), Information Technology and computer science. Introductory, concentrator and capstone courses with lesson plans, slides, labs, auto-graded practice and industry certification prep. Free during early access.',
+    ctas: '<a class="btn primary" href="../cte/#pilot">Request a free district pilot</a><a class="btn" href="#sequences">See the course sequences</a>',
+    shot: { src: 'img/landing/teacher-resources.webp', h: 982, href: '../academy/resources/', alt: 'Teacher resources with a lesson plan, slides and classwork for each lesson' },
+    body: `
+<section class="block" id="sequences"><div class="wrap">
+  <div class="head"><span class="eyebrow">Course sequences</span><h2>Three CTE pathways, each from first course to capstone</h2><p>Use one course as an elective, or the whole sequence as a CTE program of study. Pathways fit the California ICT industry sector and the Information Technology (Digital Technology) career cluster used in other states.</p></div>
+  <h3 style="margin:8px 0 12px">Software and Systems Development pathway</h3>
+  ${rows([
+    ['academy/lessons/', 'Rover Coding', 'Introductory (middle school or grade 9)', 'Block coding: loops, if / else, variables, functions and lists in 28 lessons.'],
+    ['academy/python/lessons/', 'Python Quest', 'Introductory', 'Real Python in 21 lessons: for and while loops, if / elif / else, variables and functions.'],
+    ['app-builder/', 'App Builder', 'Concentrator', 'Design, build and publish an app for a real problem. Includes a Congressional App Challenge track.'],
+    ['academy/apcsp/', 'AP Computer Science Principles', 'Concentrator', 'The five Big Ideas, with hands-on challenges and a full practice exam.'],
+    ['apcsa/', 'AP Computer Science A (Java)', 'Capstone', 'Java objects, loops, classes, arrays and ArrayLists with two practice exams.'],
+  ])}
+  <h3 style="margin:26px 0 12px">Cybersecurity pathway (Information Support and Services, Networking)</h3>
+  ${rows([
+    ['learn-cybersecurity/', 'Cybersecurity basics', 'Introductory', 'Phishing, passwords, safe devices and digital citizenship.'],
+    ['academy/apcyber/', 'AP Cybersecurity Classroom Edition', 'Concentrator', '24 lessons with labs on social engineering, firewalls, logs, authentication and encryption.'],
+    ['securityplus/', 'CompTIA Security+ prep (SY0-801)', 'Capstone', '27 lessons with labs and exam-style practice questions for an industry certification.'],
+  ])}
+  <h3 style="margin:26px 0 12px">Networking pathway</h3>
+  ${rows([
+    ['apcsp/', 'AP CSP (Internet unit)', 'Introductory', 'How the Internet works: packets, protocols, IP addresses and fault tolerance.'],
+    ['networking/', 'AP Networking', 'Concentrator', 'Wi-Fi, IP addressing, routing and network troubleshooting with 4 labs and 2 practice exams.'],
+  ])}
+</div></section>
+
+<section class="block alt"><div class="wrap split">
+  <div>
+    <span class="eyebrow">What a CTE program needs</span>
+    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Standards, credentials and data in one place</h2>
+    <ul class="checks">
+      <li><b>Standards-aligned lesson plans</b> with CSTA K-12 Computer Science Standards, California CTE Model Curriculum Standards (ICT anchor and pathway standards) and WIDA ELD standards.</li>
+      <li><b>Industry certification prep</b> for CompTIA Security+ now, with more IT and Python credentials planned. Credentials count toward Perkins V program quality.</li>
+      <li><b>Work-based skills:</b> debugging, testing, documentation, teamwork and app projects that fit SkillsUSA, FBLA, CyberPatriot and the Congressional App Challenge.</li>
+      <li><b>Progress data</b> per student and lesson, with a CSV download for program reports.</li>
+      <li><b>ELL and special-education supports:</b> word banks with Spanish, sentence frames, pictures and three levels (Easy, Medium, Hard) for different grades, ages or experience.</li>
+    </ul>
+    <p style="margin-top:22px"><a class="btn" href="../cte/">For CTE directors and districts</a></p>
+  </div>
+  <a class="shot" href="../academy/teacher.html"><img src="../img/home/teacher-dashboard.png" alt="Teacher Dashboard with class progress for every lesson" width="1280" height="580" loading="lazy"></a>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Look inside</span><h2>Read every lesson before you adopt it</h2><p>All course content, lesson plans and slides are open to preview. Teacher-only answer keys unlock with a free teacher account.</p></div>
+  ${curriculumLinks}
+</div></section>`,
+    faq: [
+      ['What is a CTE computer science pathway?', 'A CTE pathway is a sequence of two or more courses in one career area, from an introductory course to a capstone. CyberTeaches has sequences for software development, cybersecurity and networking that schools use as CTE programs of study.'],
+      ['Does it fit the California ICT industry sector?', 'Yes. The pathways map to the ICT sector pathways Software and Systems Development, Networking, and Information Support and Services, and lesson plans list the matching California CTE Model Curriculum Standards.'],
+      ['We are not in California. Can we use it?', 'Yes. The same sequences fit the Information Technology (Digital Technology) career cluster in other states. Tell us your state standards in the <a href="../cte/#pilot">pilot form</a>.'],
+      ['Is there a cost for districts?', 'No. Every course and tool is free during early access, including district pilots.'],
+      ['Can middle schools start the pathway?', 'Yes. Rover Coding and Python Quest are introductory courses that work well in middle school CTE wheels and exploratory classes.'],
+    ],
+  });
+
+  layout({
+    slug: 'computer-science-curriculum/', crumb: 'Computer science curriculum',
+    title: 'Free Computer Science Curriculum for Middle and High School | CyberTeaches',
+    desc: 'Free K-12 computer science curriculum for grades 6-12: block coding, Python, app design, AP CSP and AP CSA (Java) with lesson plans, slides, classwork and a teacher dashboard.',
+    eyebrow: 'Computer science curriculum',
+    h1: 'Free computer science curriculum for middle and high school',
+    lead: 'A full CS program for grades 6 to 12, from a first block-coding puzzle to AP Computer Science A in Java. Every course runs in the browser, grades itself, and comes with teacher materials. Good for new CS teachers, intro to programming classes, electives, CTE programs and homeschools.',
+    ctas: '<a class="btn primary" href="../academy/lessons/">Start with the free coding curriculum</a><a class="btn" href="../teachers/">How to set up a class</a>',
+    shot: { src: 'img/home/academy-puzzle.png', h: 459, href: '../academy/lessons/', alt: 'A Rover Coding block coding puzzle' },
+    body: `
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Scope and sequence</span><h2>One sequence for grades 6 to 12</h2><p>Each course builds on the one before. Students can also start at any course that fits their experience.</p></div>
+  ${rows([
+    ['academy/lessons/', 'Rover Coding', 'Intro to programming', 'Block-based coding: sequences, loops, conditionals, variables, functions and lists.'],
+    ['academy/python/lessons/', 'Python Quest', 'Intro to text coding', 'Python programming for beginners in an adventure game.'],
+    ['app-builder/', 'App Builder', 'Project course', 'App design and development, user testing and publishing.'],
+    ['academy/apcsp/', 'AP Computer Science Principles', 'AP', 'Creative development, data, algorithms and programming, computer systems and networks, impact of computing.'],
+    ['apcsa/', 'AP Computer Science A', 'AP', 'Object-oriented programming in Java.'],
+    ['academy/apcyber/', 'AP Cybersecurity', 'AP', 'How attacks work and how to defend people, networks, devices and data.'],
+  ])}
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="head"><span class="eyebrow">For CS teachers</span><h2>Ready to teach, even if you are new to computer science</h2></div>
+  <div class="grid">
+    <div class="card"><h3>Lesson plans and slides</h3><p>Objectives, vocabulary, timing, common mistakes and CSTA standards for every coding lesson, with slides to project.</p></div>
+    <div class="card"><h3>Classwork and answer keys</h3><p>Printable ELL-friendly classwork, Word copies for Google Classroom, and teacher-only answer keys.</p></div>
+    <div class="card"><h3>Auto-graded practice</h3><p>Puzzles, challenges, quizzes and practice exams score themselves, and the Teacher Dashboard shows every student's progress.</p></div>
+  </div>
+  ${curriculumLinks}
+</div></section>`,
+    faq: [
+      ['Is this a complete computer science curriculum?', 'Yes. It covers introductory programming (blocks and Python), app development, AP Computer Science Principles, AP Computer Science A and AP Cybersecurity, each with lessons, practice and teacher materials.'],
+      ['Which standards does it follow?', 'Coding lesson plans list CSTA K-12 Computer Science Standards, California CTE (ICT) standards and WIDA ELD standards. The AP courses follow the College Board course units.'],
+      ['What programming languages do students learn?', 'Block-based coding first, then Python, pseudocode for AP CSP, and Java for AP CSA.'],
+      ['Is it free?', 'Yes. All courses, lesson plans and the Teacher Dashboard are free.'],
+    ],
+  });
+
+  layout({
+    slug: 'cybersecurity-curriculum/', crumb: 'Cybersecurity curriculum',
+    title: 'Free High School Cybersecurity Curriculum with Labs and Lesson Plans | CyberTeaches',
+    desc: 'Free cybersecurity curriculum for high school: AP Cybersecurity lessons with hands-on labs, practice exams, Security+ prep, lesson plans, slides and a teacher dashboard.',
+    eyebrow: 'Cybersecurity curriculum',
+    h1: 'Free cybersecurity curriculum for high school, with labs',
+    lead: 'Teach cybersecurity with hands-on labs students enjoy: spot phishing, set firewall rules, read logs, crack weak passwords and encrypt messages. From a first digital-safety lesson to AP Cybersecurity and CompTIA Security+ certification prep.',
+    ctas: '<a class="btn primary" href="../academy/apcyber/">See the AP Cybersecurity curriculum</a><a class="btn" href="../apcybersecurity/exam/">Free practice exams</a>',
+    shot: { src: 'img/home/teacher-dashboard.png', h: 544, href: '../academy/apcyber/', alt: 'Teacher Dashboard showing class progress in the cybersecurity course' },
+    body: `
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Courses</span><h2>A cybersecurity sequence for grades 9 to 12</h2></div>
+  ${rows([
+    ['learn-cybersecurity/', 'Cybersecurity basics', 'Intro', 'Online safety, phishing, strong passwords, MFA and safe Wi-Fi.'],
+    ['academy/apcyber/', 'AP Cybersecurity Classroom Edition', 'AP / CTE concentrator', '24 lessons in 5 units: social engineering, physical security, networks, devices, data and applications.'],
+    ['apcybersecurity/exam/', 'AP Cybersecurity practice exams', 'Test prep', 'Two full-length practice exams with scenario sets and free-response questions.'],
+    ['apcybersecurity/cyber-range/', 'Cyber range guide', 'Labs', 'What a cyber range is, safe free practice ranges for classes, and setup tips for teachers.'],
+    ['securityplus/', 'CompTIA Security+ prep', 'Certification', 'SY0-801 exam prep in 27 lessons with labs and practice questions.'],
+  ])}
+</div></section>
+
+<section class="block alt"><div class="wrap split">
+  <div>
+    <span class="eyebrow">Hands-on</span>
+    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Cyber labs that run in the browser</h2>
+    <ul class="checks">
+      <li><b>Phishing and fake login pages:</b> find the clues in emails, links and websites.</li>
+      <li><b>Firewalls and network segmentation:</b> write rules that block attacks and let good traffic through.</li>
+      <li><b>Log analysis:</b> read authentication and web logs to detect attacks.</li>
+      <li><b>Passwords, MFA and encryption:</b> see why weak passwords fall and how keys protect data.</li>
+      <li><b>No installs:</b> everything works on school Chromebooks, with nothing for IT to set up.</li>
+    </ul>
+  </div>
+  <a class="shot" href="../academy/resources/apcyber/"><img src="../img/landing/teacher-resources.webp" alt="AP Cybersecurity lesson plans, slides and classwork" width="1200" height="982" loading="lazy"></a>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Free study tools</span><h2>Lessons, vocabulary and practice</h2></div>
+  <div class="chips"><a href="../apcybersecurity/lessons/">AP Cybersecurity lessons</a><a href="../apcybersecurity/vocabulary/">AP Cybersecurity vocabulary</a><a href="../securityplus/lessons/">Security+ lessons</a><a href="../academy/resources/apcyber/">Lesson plans and slides</a><a href="../cte-curriculum/">CTE cybersecurity pathway</a></div>
+</div></section>`,
+    faq: [
+      ['Is there a free AP Cybersecurity curriculum?', 'Yes. The AP Cybersecurity Classroom Edition is a free full course with 24 lessons, labs, lesson plans, slides, classwork and a Teacher Dashboard.'],
+      ['Do I need a cybersecurity background to teach it?', 'No. Lessons explain each idea for students, labs check their work, and lesson plans include teacher notes and answer keys.'],
+      ['Is it safe to run on a school network?', 'Yes. All labs are simulations in the browser. Students never attack real systems.'],
+      ['Can it be part of a CTE cybersecurity pathway?', 'Yes. See the <a href="../cte-curriculum/">CTE pathway curriculum</a>: basics, then AP Cybersecurity, then CompTIA Security+ prep.'],
+    ],
+  });
+
+  layout({
+    slug: 'middle-school-coding/', crumb: 'Middle school coding',
+    title: 'Free Middle School Coding Curriculum and Coding Games | CyberTeaches',
+    desc: 'Free coding curriculum for middle school: block coding puzzles, Python for beginners and app design, with lesson plans, slides, ELL-friendly classwork and class games. No installs.',
+    eyebrow: 'Middle school coding',
+    h1: 'Free coding curriculum for middle school',
+    lead: 'Middle schoolers learn to code by playing: they drive a rover with blocks, then type real Python in a jungle temple adventure. Teachers get lesson plans, slides, classwork and a live dashboard. Lessons 1 to 6 work right now with no account.',
+    ctas: '<a class="btn primary" href="../academy/">Try the first lesson free</a><a class="btn" href="../academy/lessons/">See all 28 lessons</a>',
+    shot: { src: 'img/home/academy-puzzle.png', h: 459, href: '../academy/', alt: 'Middle school students drag blocks to drive a rover' },
+    body: `
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Courses</span><h2>From blocks to Python</h2></div>
+  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app].join('')}</div>
+</div></section>
+
+<section class="block alt"><div class="wrap split">
+  <div>
+    <span class="eyebrow">Made for middle school</span>
+    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Works for a 6-week wheel, a semester elective or a full year</h2>
+    <ul class="checks">
+      <li><b>Short lessons</b> of 10 puzzles each, so one lesson fits one class period.</li>
+      <li><b>Three levels</b> (Easy, Medium, Hard) for different grades, ages or experience in the same room.</li>
+      <li><b>English learners welcome:</b> word banks with Spanish, sentence frames, pictures and an "Explain in my language" button.</li>
+      <li><b>Games students ask for:</b> Quiz Battle, coding Duels, Flag Race, class leaderboards and rank badges.</li>
+      <li><b>Unit certificates</b> students can print or share with family.</li>
+    </ul>
+  </div>
+  <a class="shot" href="../academy/python/"><img src="../img/landing/python-quest.webp" alt="Python Quest: Python code moves an explorer" width="1200" height="750" loading="lazy"></a>
+</div></section>
+
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">Topics</span><h2>Computer science concepts students learn</h2></div>
+  <div class="chips"><a href="../academy/lessons/lesson-1-repeat-and-collect/">Loops</a><a href="../academy/lessons/lesson-4-repeat-until/">Repeat until</a><a href="../academy/lessons/lesson-7-if-statements-tank-battle/">If statements</a><a href="../academy/lessons/lesson-11-if-else/">If / else</a><a href="../academy/lessons/lesson-14-variables/">Variables</a><a href="../academy/lessons/lesson-17-functions/">Functions</a><a href="../academy/lessons/lesson-21-and-or-not/">And, or, not</a><a href="../academy/lessons/lesson-26-lists/">Lists</a><a href="../academy/python/lessons/lesson-4-loops/">Python for loops</a><a href="../academy/python/lessons/lesson-19-your-own-commands/">Python functions</a></div>
+</div></section>`,
+    faq: [
+      ['What is the best way to teach coding in middle school?', 'Start with block coding so students learn the ideas (loops, if / else, variables) without typing errors, then move to a text language like Python. Rover Coding and Python Quest follow that order.'],
+      ['Do students need accounts?', 'Not to start: Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are open to everyone. Teachers can make usernames and passwords for students who do not have email.'],
+      ['Does it work on Chromebooks and iPads?', 'Yes. It runs in any modern browser, with nothing to install.'],
+      ['Is it free?', 'Yes, for teachers, students and families.'],
+    ],
+  });
+
+  layout({
+    slug: 'coding-for-kids/', crumb: 'Coding for kids and teens',
+    title: 'Free Coding for Kids and Teens (Ages 11-18): Games and Lessons | CyberTeaches',
+    desc: 'Free coding lessons for kids and teens ages 11 to 18: block coding games, Python for beginners, app building and cybersecurity. Self-paced at home, with a free parent dashboard.',
+    eyebrow: 'For parents',
+    h1: 'Free coding for kids and teens, at home or at school',
+    lead: 'Online coding games and lessons for ages 11 to 18 that kids actually want to play. They start with block puzzles, move to real Python, and can go all the way to AP courses. You can follow their progress in a free parent dashboard, and you do not need to know how to code.',
+    ctas: '<a class="btn primary" href="../academy/">Play Lessons 1-6 free</a><a class="btn" href="../homeschool/#start">Get a free parent account</a>',
+    shot: { src: 'img/landing/python-quest.webp', h: 750, href: '../academy/python/', alt: 'A teen writes Python to move an explorer through a jungle temple' },
+    body: `
+<section class="block"><div class="wrap">
+  <div class="head"><span class="eyebrow">By age and experience</span><h2>Where should my child start?</h2></div>
+  ${rows([
+    ['academy/lessons/', 'Rover Coding', 'New to coding (about ages 11 to 14)', 'Drag-and-drop block coding puzzles with a rover and tank battles. Easy, Medium and Hard levels.'],
+    ['academy/python/lessons/', 'Python Quest', 'Ready to type code', 'Real Python in an adventure game, with hints and friendly error messages.'],
+    ['app-builder/', 'App Builder', 'Likes making things', 'Plan, design and build a real app.'],
+    ['learn-cybersecurity/', 'Cybersecurity basics', 'Curious about hacking and safety', 'How phishing, passwords and attacks work, and how to stay safe online.'],
+    ['apcsp/', 'AP courses', 'High schoolers aiming for college credit', 'AP CSP, AP CSA (Java) and AP Cybersecurity with practice exams.'],
+  ])}
+</div></section>
+
+<section class="block alt"><div class="wrap">
+  <div class="head"><span class="eyebrow">Why parents choose it</span><h2>Screen time that builds real skills</h2></div>
+  <div class="grid">
+    <div class="card"><h3>Free and ad-free</h3><p>No ads, no in-app purchases and no selling data. Lessons 1 to 6 work without an account.</p></div>
+    <div class="card"><h3>Self-paced</h3><p>Each lesson teaches itself with pictures, demos and hints, and checks the work. Kids earn stars, ranks and certificates.</p></div>
+    <div class="card"><h3>Parent dashboard</h3><p>A free parent account shows stars and scores for every lesson and lets siblings work at different levels.</p></div>
+  </div>
+  <p style="margin-top:18px">Homeschooling? See the <a href="../homeschool/">homeschool computer science curriculum</a> and the <a href="../homeschool/#path">suggested course path</a>.</p>
+</div></section>`,
+    faq: [
+      ['What age is good to start coding?', 'CyberTeaches is made for ages 11 to 18 (grades 6 to 12). Younger beginners who read well can try Rover Coding on the Easy level.'],
+      ['Is it really free?', 'Yes. There are no fees, ads or in-app purchases. Optional companion books are sold separately.'],
+      ['Does my child need an email address?', 'No. You can create a username and password for your child in the parent dashboard.'],
+      ['Is it safe for kids?', 'Yes. There is no chat with strangers and no ads, and we collect no personal information from children who play without an account. Read the <a href="../privacy/">privacy policy</a>.'],
+      ['Do they learn a real programming language?', 'Yes. After block coding, kids type real Python in Python Quest, and older students can learn Java in AP CSA.'],
+    ],
+  });
+
   // ---------- Vocabulary hub ----------
   layout({
     slug: 'vocabulary/', crumb: 'Vocabulary',
@@ -507,7 +759,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 
   // ---------- About, Privacy, Terms, Accessibility (plain-language policy pages for schools, districts and grants) ----------
   const contactLink = '<a href="../about/#contact">contact form</a>';
-  const policyHero = (eyebrow, h1, lead) => ({ eyebrow, h1, lead: lead + `</p><p class="updated">Last updated ${POLICY_DATE}`, ctas: '' });
+  const policyHero = (eyebrow, h1, lead, date = POLICY_DATE) => ({ eyebrow, h1, lead: lead + `</p><p class="updated">Last updated ${date}`, ctas: '' });
   const prose = (inner, cls = '') => `<section class="block${cls}"><div class="wrap"><div class="prose">${inner}</div></div></section>`;
 
   // About + contact form. The form reuses the CTE pilot request collection (pilotRequests) so no rules change is needed:
@@ -583,7 +835,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     slug: 'privacy/', crumb: 'Privacy policy',
     title: 'Privacy Policy and Student Data Privacy | CyberTeaches',
     desc: 'How CyberTeaches protects student data: what we collect, who can see it, no ads and no selling data, and our COPPA, FERPA and California student privacy (SOPIPA, AB 1584) commitments.',
-    ...policyHero('Privacy policy', 'Privacy policy and student data', `This plain-language policy explains what information CyberTeaches (cyberteaches.com), run by ${esc(OPERATOR)}, collects, why, and how we protect it. It applies to the whole site, including the Teacher Dashboard and every course.`),
+    ...policyHero('Privacy policy', 'Privacy policy and student data', `This plain-language policy explains what information CyberTeaches (cyberteaches.com), run by ${esc(OPERATOR)}, collects, why, and how we protect it. It applies to the whole site, including the Teacher Dashboard and every course.`, PRIVACY_DATE),
     body: prose(`
   <nav class="toc" aria-label="On this page">${privToc.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
   <div class="tldr" id="summary" style="margin-top:22px"><h2>The short version</h2><ul>
@@ -600,6 +852,10 @@ ${faq ? `<section class="block faq"><div class="wrap">
   <ul>
     <li><b>Progress on your own device.</b> Lessons played without signing in are saved in your browser (local storage), not on our servers.</li>
     <li><b>Anonymous usage statistics.</b> Google Analytics 4 counts page views, the type of device and browser, and approximate region (city or country), so we know which lessons are used. Google signals and ad personalization are turned off, and we never send names, emails, usernames or student IDs.</li>
+    <li><b>Help chat questions.</b> If you use the "Help" chat bubble, your question and the chat so far are sent to our server and to Anthropic's Claude AI to write the answer. We remove email addresses and phone numbers first, and we don't save the questions or answers. To stop misuse we keep only a daily question count under a scrambled code made from your connection, not your IP address itself. The chat can't see your account or progress. Please don't type names, passwords or private information in it.</li>
+    <li><b>AI feedback and helpers.</b> If you click an AI button, such as "Get AI feedback" on a practice exam answer or "Ask the AI coach" on a puzzle, the text you wrote (or your puzzle program) is sent to our server and to Anthropic's Claude AI to write the feedback, the same way as the help chat: email addresses and phone numbers are removed first, nothing you wrote or the feedback is saved, and we keep only daily counts under a scrambled code. Nothing is sent unless you click the button. "Explain in my language" sends only which puzzle it is and the language you pick (remembered in your browser), nothing you wrote.</li>
+    <li><b>Written quiz answers.</b> Some review quizzes have short written answers. If your teacher grades them with the AI coach, your answers (with email addresses and phone numbers removed) are sent to Anthropic's Claude AI to suggest a score and feedback. The score and feedback are saved with your quiz so you and your teacher can see them, and your teacher can change them.</li>
+    <li><b>Teacher helper.</b> Approved teachers can ask the AI for practice questions or a sub plan for a lesson. Only the lesson they pick and an optional short note are sent to Anthropic's Claude AI; no student information is sent, and nothing is saved.</li>
   </ul>
   <h3>Students who sign in</h3>
   <ul>
@@ -653,6 +909,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Google Analytics 4</b>: anonymous usage statistics as described above.</li>
     <li><b>GitHub Pages</b>: hosts the site's pages. Like any web host, it receives your IP address when pages load.</li>
     <li><b>Gmail</b>: sends emails about teacher access requests.</li>
+    <li><b>Anthropic</b> (Claude API): writes the help chat's answers and the AI feedback. It receives only the text you send, does not use it to train its AI models, and keeps it for a short time for safety checks.</li>
     <li><b>YouTube</b>: lesson videos play in privacy-enhanced mode (youtube-nocookie.com). <b>Google Fonts</b> serves the site's fonts.</li>
   </ul>
 

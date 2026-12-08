@@ -233,6 +233,9 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;margin-top:10px}
 .vocab b{font-family:var(--f-display)}
 .video{max-width:1000px;margin:0 auto}
+.tourvid{max-width:760px;margin:14px 0 4px}
+.tourvid summary{cursor:pointer;font-weight:700;padding:6px 0}
+.tourvid .video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block}
 .vstage{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#0E2A22,#1F4B36);border-radius:20px;overflow:hidden;color:#F2F7F4;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 22px 70px}
 .vstage.lava{background:linear-gradient(160deg,#1A0A07,#4A1A0C)}
 .vleft{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
@@ -270,10 +273,12 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "CyberTeaches Python Quest", "alternateName": "Python Quest: The Jungle Temple", "description": "Free Python coding game for middle and high school: write real Python to guide an explorer through a jungle temple, learning commands, for loops, objects, if / else, while loops and functions.", "url": "https://cyberteaches.com/academy/python/", "inLanguage": "en", "isAccessibleForFree": true, "educationalLevel": "Middle school and high school (grades 6 to 12)", "teaches": ["Python", "Sequences", "For loops", "Objects and methods", "Conditionals", "While loops", "Functions and parameters", "Debugging"], "audience": {"@type": "EducationalAudience", "educationalRole": "student"}, "provider": {"@type": "Organization", "name": "CyberTeaches", "url": "https://cyberteaches.com/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT5H"}}</script>
 <script async src="/analytics.js?v=1"></script>
+<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=5"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"><script defer src="/assets/site-nav.js?v=5"></script><!--/ct-nav-head-->
 </head><body>
+<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd ctn-on"><summary>Courses</summary><div class="ctn-panel ctn-wide"><div class="ctn-group ctn-class"><h3>Classroom courses<small>For teachers and their classes</small></h3><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/apcsp/">AP CSP Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/">Rover Coding<small>Block coding puzzles</small></a><a href="/academy/python/" aria-current="page">Python Quest<small>Type real Python</small></a><a href="/app-builder/">App Builder<small>Build your own app</small></a></div><div class="ctn-group ctn-self"><h3>Self-study courses<small>Learn on your own, at your pace</small></h3><a href="/apcybersecurity/">AP Cybersecurity (self-study)<small>Goes with the book</small></a><a href="/apcsp/">AP CSP (self-study)<small>Topic videos and study guide</small></a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking</a><a href="/securityplus/">CompTIA Security+</a></div><div class="ctn-group"><h3>Practice and games<small>Use with either kind</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd"><summary>For teachers</summary><div class="ctn-panel"><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a><a href="/homeschool/">Homeschool</a><a href="/vocabulary/">Vocabulary lists</a></div></details><a class="" href="/cte/">For districts</a><details class="ctn-dd"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="/#book">Books</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></div></details><a class="ctn-award" href="/award-tracker/"><img src="/award-tracker-icon.png" alt="" width="22" height="22">Award Tracker</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div><nav class="ctn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Python Quest</span></li></ol></nav><div class="ctn-ed ctn-ed-class"><div class="ctn-ed-in"><span class="ctn-ed-badge">Classroom course</span><span class="ctn-ed-txt"><b>Python Quest</b>: a classroom course that works with the Teacher Dashboard. Students can also play on their own.</span><a class="ctn-ed-cmp" href="/#compare">Which one is for me?</a></div></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
 <header class="top">
-  <a class="brand" href="../../"><img src="../../logo.png" alt="">CyberTeaches</a>
-  <span class="crumb"><a href="../../#courses">Courses</a> / <a href="#" id="homeLink">Python Quest</a></span>
+  <span class="brand"><img src="../../logo.png" alt=""></span>
+  <span class="crumb"><a href="#" id="homeLink">Python Quest</a></span>
   <span class="spacer"></span>
   <span class="who" id="who"></span>
   <button class="iconbtn" id="musicBtn" title="Music on/off" aria-label="Music on or off">🎵</button>
@@ -292,6 +297,8 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
     </div>
     <canvas id="heroArt" width="480" height="300" aria-label="The explorer in the jungle temple"></canvas>
   </section>
+  <!-- Intro video: set data-yt to the 11-character YouTube id once the Python Quest explainer is uploaded. Stays hidden while empty. -->
+  <details class="tourvid" id="introVideo" data-yt="UDNQxzaebOI" hidden><summary>Watch: Python Quest in a few minutes</summary><div class="video"></div></details>
   <p class="lock-note" id="lockNote" hidden></p>
   <section class="pyrank" id="rankBox"></section>
   <section class="quest" id="questBox"></section>
@@ -299,6 +306,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
   <section class="gear" id="gearBox"></section>
 </main>
 
+<script>(function(){var d=document.getElementById('introVideo');if(!d)return;var id=(d.getAttribute('data-yt')||'').trim();if(!/^[\w-]{11}$/.test(id))return;d.querySelector('.video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Python Quest: write real Python in a jungle temple game" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';d.hidden=false;try{d.open=!localStorage.getItem('pq-intro-seen')}catch(e){d.open=true}d.addEventListener('toggle',function(){try{localStorage.setItem('pq-intro-seen','1')}catch(e){}})})()</script>
 <main id="learn" class="wrap" hidden>
   <div class="learn">
     <div class="learn-top"><button class="btn small" id="learnBack">← Lessons</button><h1 id="learnTitle"></h1><span class="spacer"></span><div class="sdots" id="sdots"></div></div>
@@ -351,6 +359,8 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
         <canvas id="stage"></canvas>
         <div class="goal"><span>🎯</span><div><b>Goal:</b> <span id="goalText"></span></div></div>
         <details class="tipbox" id="tipBox"><summary>Need a hint?</summary><div id="tipText"></div></details>
+        <div id="aiHint"></div>
+        <div id="aiEll"></div>
         <div class="intro" id="introBox" hidden></div>
       </div>
     </section>
@@ -399,8 +409,9 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
 <script src="game.js?v=20"></script>
 <script src="sound.js?v=4"></script>
 <script src="../firebase-config.js"></script>
-<script src="../cloud.js?v=29"></script>
+<script src="../cloud.js?v=33"></script>
 <script src="pyduel.js?v=1"></script>
+<script src="/assets/ai/ai.js?v=6"></script>
 <script>
 (function(){
 const $ = s => document.querySelector(s);
@@ -715,7 +726,8 @@ function insertCommand(code){
   else { ta.setSelectionRange(lineEnd, lineEnd); insertText('\n' + ind + code) }
 }
 
-function showMsg(kind, html){ const m = $('#msg'); m.className = 'msg show ' + kind; m.innerHTML = html }
+function showMsg(kind, html){ const m = $('#msg'); m.className = 'msg show ' + kind; m.innerHTML = html; if(kind === 'error' || kind === 'fail') lastMsg = m.textContent }
+let lastMsg = '';   // the last error or "Not yet" message, for the AI coach
 function hideMsg(){ $('#msg').className = 'msg' }
 function showOut(text){ const o = $('#out'); o.classList.add('show'); o.textContent += text + '\n'; o.scrollTop = o.scrollHeight }
 
@@ -735,12 +747,19 @@ function openLevel(id, lv){
   $('#lvlName').textContent = cur.name;
   $('#goalText').textContent = cur.goal + (cur.variants ? '  🔀 This temple changes every time you press Run (' + (cur.variants.length + 1) + ' versions). Your code must work on all of them.' : '');
   $('#tipText').textContent = cur.tip; $('#tipBox').open = false;
+  // The AI coach (assets/ai/ai.js): a hint about this student's own code. Not in duels or story stops.
+  lastMsg = ''; $('#aiHint').innerHTML = $('#aiEll').innerHTML = ''; if(window.CTAI && !cur.duel && PQ_LEVELS.includes(cur)) { CTAI.hintBox($('#aiHint'), () => ({course: 'python', level: cur.id, program: ta.value, result: lastMsg})); CTAI.ellBox($('#aiEll'), () => ({course: 'python', level: cur.id})); }
   const ls = PQ_LESSONS.find(x => x.n === cur.lesson) || {};
   const intro = $('#introBox');
   if(cur.k === 1 && ls.intro){
     intro.hidden = false;
     intro.innerHTML = '<b>New to Python?</b> ' + esc(ls.intro) + ' Example: <code>hero.run(3)</code> makes the explorer run 3 squares. Type your code on the right and press <b>Run</b>.' + (PQ_LEARN[ls.n] ? ' <a href="#learn-' + ls.n + '">📖 Review the lesson</a>' : '');
   } else intro.hidden = true;
+  // Visitors on Lesson 1, Level 1: say what is free and how to open the rest.
+  if(cur.lesson === 1 && cur.k === 1 && !cur.duel && !cur.story && Cloud && !Cloud.user){
+    intro.hidden = false;
+    intro.insertAdjacentHTML('afterbegin', '<p class="guest-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #2E9363;background:rgba(46,147,99,.10)"><b>👋 Welcome! Unit 1 is free for everyone</b>, no account needed. To open Units 2 to 7, <a href="../?next=python">sign in</a> and join a class. Teachers and parents: get a free dashboard account to make a class (<a href="../teacher.html">teachers</a> · <a href="../../homeschool/#start">parents and homeschools</a>).</p>');
+  }
   ta.value = cur.duel ? '' : data.code[cur.id] != null ? data.code[cur.id] : cur.start;
   player.setLevel(cur); player.speed = speed; player.gear = wear(); player.points = myPoints(); player.gain = null;
   hideMsg(); $('#out').className = 'out'; $('#out').textContent = '';
@@ -1043,7 +1062,7 @@ let pyLocked = new Set(), pyUnlocked = new Set(), pyUnits = new Set(), staff = f
 let locksReady = !Cloud;
 // Units 2 to 7 open only when the class's teacher unlocks them (classes/{code}.pyUnits). Teachers and the admin see everything.
 const unitLocked = n => !staff && !PQ_UNIT_OPEN({pyUnits: [...pyUnits]}, n);
-const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: sign in and join your class.'
+const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 7 open for students in a class: sign in and join your class. Teachers and parents can get a free dashboard account to make a class.'
   : !inClass ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens the locked units for your class when you are ready. Ask your teacher!';
 const isLocked = n => pyLocked.has(n) || unitLocked(n);
@@ -1065,6 +1084,7 @@ function watchLocks(){
 
 let lastDuelKey = '';
 if(Cloud) Cloud.onChange(c => {
+  if(c.user){ const g = document.querySelector(".guest-note"); if(g) g.remove() }
   const u = c.user, who = $('#who');
   if(u && c.profile && lastUid !== u.uid){
     lastUid = u.uid;
@@ -1094,9 +1114,5 @@ window.addEventListener('hashchange', route);
 route();
 })();
 </script>
-<!--ct-legal--><style>:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid #2563EB;outline-offset:2px}
-.ct-legal{clear:both;margin:28px auto 0;padding:14px 16px 18px;max-width:1100px;border-top:1px solid rgba(128,128,128,.3);font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:inherit;text-align:center}
-.ct-legal a{color:inherit;text-decoration:underline;text-underline-offset:2px;margin:0 6px;display:inline-block;padding:2px 0}
-@media print{.ct-legal{display:none}}</style>
-<footer class="ct-legal" aria-label="Site information">© CyberTeaches · <a href="../../about/">About</a><a href="../../privacy/">Privacy</a><a href="../../terms/">Terms</a><a href="../../accessibility/">Accessibility</a><a href="../../about/#contact">Contact</a></footer><!--/ct-legal-->
+<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/#book">Books</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
 </body></html>

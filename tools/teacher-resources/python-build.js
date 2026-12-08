@@ -4,6 +4,9 @@
 // Every program in the classwork runs in the real game (academy/python/game.js), so the build stops if an answer is wrong:
 // "read the code" answers come from the game, "fix the bug" programs must fail before and win after, "write the code" answers must win.
 // The answer key page is encrypted before committing, the same way as Rover's: node tools/answer-key/lock-keys.js lock
+// It also writes classwork-digital.docx (typed Word copy for Google Classroom, public) and classwork-key.docx (the same copy
+// filled in, which lock-keys.js encrypts for approved teachers). Needs pandoc and Playwright (temple pictures). Full order:
+//   node tools/answer-key/lock-keys.js unlock python -> node tools/teacher-resources/python-build.js -> node tools/answer-key/lock-keys.js lock python
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..'), PY = path.join(ROOT, 'academy/python');
 global.window = global; global.performance = global.performance || { now: () => 0 }; global.requestAnimationFrame = () => {};
@@ -19,6 +22,7 @@ const lines = code => code.split('\n').filter(l => l.trim() && !l.trim().startsW
 const pre = code => `<pre class="py">${esc(code)}</pre>`;
 const pic = lv => `<div class="pqpic" data-lv="${attr(JSON.stringify(lv))}"></div>`;
 const ERR = [];
+const DIGITAL = [], PICS = [];   // Word copies to write, temple pictures they use
 function check(cond, msg) { if (!cond) ERR.push(msg) }
 const run = (lv, code) => PQ.simulateAll({ par: 99, ...lv }, code).run;
 const win = (lv, code) => { const r = run(lv, code); return r.result.result === 'win' };
@@ -175,6 +179,34 @@ function build(L) {
   <h2>Exit ticket</h2>
   <p>${L.exit.a}</p>
 </section>`;
+  // ---------- digital classwork (Word) ----------
+  // The same questions to type in: answers go in shaded boxes (BOXTABLE / ANSWERCELL markers, finished by docx-finish.py).
+  // withKey = teacher copy with every box filled in (answers red, notes gray). Pictures: PIC<n> placeholders, drawn later.
+  function digitalHtml(withKey){
+    let n = 0; const P = lv => `<p><img src="PIC${PICS.push(lv) - 1}" width="300"></p>`;
+    const typeIt = t => String(t).replace(/Circle one:?/gi, 'Type one:').replace(/\bCircle\b/g, 'Type').replace(/\bcircle\b/g, 'type').replace(/Draw a line/g, 'Type the letter');
+    const codeBox = c => `<pre>${esc(c)}</pre>`;
+    const box = (lines, ans) => `<p>BOXTABLE</p><table><tr><td>${withKey && ans ? ans : '&nbsp;<br>'.repeat(lines - 1) + '&nbsp;'}</td></tr></table>`;
+    const red = t => `<b>${t}</b>`, gray = t => t ? ` <i>${plain(t)}</i>` : '';
+    const head = `<h1>Python Quest · ${esc(tag)}: ${esc(info.title)}${withKey ? ' · Answer key' : ''}</h1>
+<p>${withKey ? '<b>Teacher answer key.</b> Answers are in red, notes in gray. Questions match the digital student copy.' : 'CyberTeaches · Python Quest · Classwork (digital). Type your answers in the shaded boxes.'}</p>
+${withKey ? '' : '<p><b>Name:</b> ______________________ &nbsp; <b>Date:</b> ____________</p>'}
+<p><b>Commands:</b> ${L.commands.map(c => `<code>${esc(c[0])}</code> ${c[1]}`).join(' · ')}</p>`;
+    const partA = `<h2>Part A · Words to know</h2><p><i>Type the letter of the matching meaning next to each word.</i></p>
+<p><b>Meanings</b></p>${order.map((i, k) => `<p><b>${letters[k]})</b> ${voc[i][1]}</p>`).join('')}
+<p>GRIDTABLE</p><table><tr><th>#</th><th>Word</th><th>Letter</th></tr>${voc.map((v, i) => `<tr><td>${i + 1}</td><td><b>${esc(v[0])}</b> (${v[2]})</td><td>ANSWERCELL${withKey ? red(letters[order.indexOf(i)]) : '&nbsp;'}</td></tr>`).join('')}</table>`;
+    const partB = `<h2>Part B · Read the code</h2><p><i>Look at the temple. Follow the code one line at a time.</i></p>` + L.read.map(t => { n++; const won = win(t.lv, t.code);
+      return `<p><b>${n}.</b></p>${P(t.lv)}${codeBox(t.code)}<p>${typeIt(t.q || 'Does the explorer reach the door? Type <b>Yes</b> or <b>No</b>. If no, what goes wrong?')}</p>${box(2, red(won ? 'Yes.' : 'No.') + gray(t.why))}` }).join('');
+    const partC = `<h2>Part C · Fix the bug</h2><p><i>Each program has one mistake. Type the fixed program in the box.</i></p>` + L.fix.map(t => { n++;
+      return `<p><b>${n}.</b></p>${P(t.lv)}${codeBox(t.bad)}<p>${typeIt(t.q)}</p>${box(lines(t.good) + 2, red(plain(t.answer)) + codeBox(t.good))}` }).join('');
+    const partD = `<h2>Part D · Write the code</h2><p><i>Write a Python program for the temple. Type it in the box.</i></p>` + L.write.map(t => { n++; const k = lines(t.sol);
+      return `<p><b>${n}.</b> ${typeIt(t.q)}</p>${P(t.lv)}${box(Math.min(7, k + 1), codeBox(t.sol) + gray(t.alt))}<p><i>Goal: ${k} lines or fewer.</i> Lines I used: ______</p>` }).join('');
+    const partE = `<h2>Part E · Words and sentences</h2><p><i>Type the letter of the best answer.</i></p>` + choices.map(c => `<p><b>${c.q}.</b> ${c.text}</p><p>&nbsp;&nbsp;&nbsp;${c.opts.map((o, i) => `<b>${letters[i]})</b> ${o}`).join(' &nbsp; ')}</p>${box(1, red(letters[c.a] + ') ' + plain(c.opts[c.a])))}`).join('') +
+      `<p><i>Finish each sentence. Use the word bank:</i> ${bank.map(w => `[ ${w} ]`).join(' ')}</p>` + frames.map(f => `<p><b>${f.q}.</b> ${f.f[0].replace(/____/g, '______')}</p>${box(1, red(f.f[1]))}`).join('') +
+      `<h2>Talk with a partner</h2><p><i>Take turns. Use the sentence frames. Then type one sentence you said.</i></p>${L.talk.map(t => `<p>• “${t}”</p>`).join('')}${box(2, '')}
+<h2>Exit ticket</h2><p>${typeIt(L.exit.q)}</p>${L.exit.code ? codeBox(L.exit.code) : ''}${box(3, red(plain(L.exit.a)))}`;
+    return `<!doctype html><html><head><meta charset="utf-8"></head><body>${head}${partA}${partB}<p>PAGEBREAK</p>${partC}${partD}<p>PAGEBREAK</p>${partE}</body></html>`;
+  }
   const scripts = `<script src="../../../python/pyrun.js?v=${VER.pyrun}"></script>
 <script src="../../../python/levels.js?v=${VER.levels}"></script>
 <script src="../../../python/game.js?v=${VER.game}"></script>
@@ -183,6 +215,8 @@ function build(L) {
   const classwork = HEAD(`${title} · Python Quest classwork`, 'classwork.css', unit.color) + `<div class="toolbar">
   <a class="btn" href="../">← Python lessons</a><span class="label">Python Quest · ${esc(tag)}</span><span class="spacer"></span>
   <a class="btn" href="lesson-plan.html">Lesson plan</a>
+  <a class="btn" href="classwork-digital.docx" download="python-${folder}-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a>
+  <button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button>
   <button class="btn" id="pStudents">Print student pages</button>
   <button class="btn primary" id="pAll">Print with answer key</button>
 </div>
@@ -200,6 +234,7 @@ ${scripts}
 <script>
 // The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers.
 document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./'); PQR.draw() } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','python-${folder}-answer-key.docx'));
 document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
 </script>
 </body></html>
@@ -336,6 +371,8 @@ ${P.misconceptions.map(m => `        <li>${m}</li>`).join('\n')}
 `;
   const dir = path.join(OUT, folder); fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'classwork.html'), classwork);
+  // Word copies (built after every lesson, once the temple pictures are drawn): student copy + filled-in teacher key.
+  DIGITAL.push({ dir, html: digitalHtml(false), key: digitalHtml(true) });
   fs.writeFileSync(path.join(dir, 'lesson-plan.html'), plan);
   return { n: L.n, folder, tag: info.tag, label: tag, title: info.title, topic: info.topic, unit: unit.u, color: info.color || unit.color, quiz: !!(global.QUIZZES || {})['py' + L.n], items: q };
 }
@@ -351,3 +388,36 @@ for (const L of LESSONS) {
 if (!only) fs.writeFileSync(path.join(OUT, 'lessons.js'), '// Built by tools/teacher-resources/python-build.js: the Python lessons that have a lesson plan and classwork.\nwindow.PY_RES = ' + JSON.stringify(built.map(({ items, quiz, ...b }) => b)) + ';\n');
 if (ERR.length) { console.error(ERR.join('\n')); console.error(ERR.length + ' problems: fix the lesson file'); process.exit(1) }
 console.log(built.length, 'Python lessons built');
+writeWord().catch(e => { console.error(e); process.exit(1) });
+
+// Draws every temple picture with the game's own art (a local server + Playwright), then writes the Word copies with pandoc.
+async function writeWord(){
+  const { chromium } = require('playwright'), http = require('http'), os = require('os'), { execFileSync } = require('child_process');
+  const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'pydoc-'));
+  const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.mp3': 'audio/mpeg' };
+  const server = http.createServer((req, res) => { const f = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+    if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end() }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' }); res.end(fs.readFileSync(f)) });
+  await new Promise(r => server.listen(0, r));
+  // Pictures in groups of 8, drawn a group at a time (each picture runs the game's animation loop for a moment).
+  const groups = []; for (let i = 0; i < PICS.length; i += 8) groups.push(PICS.slice(i, i + 8));
+  const page = `<!doctype html><meta charset="utf-8"><body style="background:#fff">${groups.map(g => `<div class="grp">${g.map(lv => `<div class="pqpic" data-lv="${attr(JSON.stringify(lv))}" style="width:560px;margin:4px"></div>`).join('')}</div>`).join('')}
+<script src="/academy/python/pyrun.js"></script><script src="/academy/python/levels.js"></script><script src="/academy/python/game.js"></script><script src="/academy/python/review/pyreview.js"></script>`;
+  fs.writeFileSync(path.join(ROOT, 'academy/python/.digital-pics.html'), page);
+  const b = await chromium.launch({ args: ['--no-proxy-server'] });   // localhost, not through a proxy
+  try {
+    const p = await b.newPage({ viewport: { width: 600, height: 800 }, deviceScaleFactor: 2 });
+    await p.goto(`http://127.0.0.1:${server.address().port}/academy/python/.digital-pics.html`, { waitUntil: "domcontentloaded" });
+    for (let g = 0; g < groups.length; g++) { await p.evaluate(g => PQR.draw(document.querySelectorAll('.grp')[g]), g); await p.waitForTimeout(450) }
+    const urls = await p.evaluate(() => [...document.querySelectorAll('.pqpic canvas')].map(c => c.toDataURL('image/png')));
+    if (urls.length !== PICS.length) throw new Error(`drew ${urls.length} of ${PICS.length} temple pictures`);
+    urls.forEach((u, i) => fs.writeFileSync(path.join(TMP, `pic${i}.png`), Buffer.from(u.split(',')[1], 'base64')));
+  } finally { await b.close(); server.close(); fs.rmSync(path.join(ROOT, 'academy/python/.digital-pics.html'), { force: true }) }
+  const pics = h => h.replace(/PIC(\d+)/g, (_, i) => path.join(TMP, `pic${i}.png`));
+  for (const d of DIGITAL) for (const [html, out, k] of [[d.html, 'classwork-digital.docx', false], [d.key, 'classwork-key.docx', true]]) {
+    const f = path.join(TMP, 'c.html'); fs.writeFileSync(f, pics(html));
+    execFileSync('python3', [path.join(__dirname, 'docx-finish.py'), f, path.join(d.dir, out), ...(k ? ['key'] : [])], { cwd: TMP });
+  }
+  fs.rmSync(TMP, { recursive: true, force: true });
+  console.log('Word copies written for', DIGITAL.length, 'lessons (classwork-digital.docx; classwork-key.docx is locked by lock-keys.js lock python).');
+}
