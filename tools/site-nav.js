@@ -15,7 +15,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const V = 5; // bump when assets/site-nav.css or assets/site-nav.js change
-const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
+const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide(-\d+)?|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
 const SKIP_FILES = ['award-tracker/index.html'];
 
@@ -76,6 +76,8 @@ const EDITIONS = {
   'academy/apcsp/index.html': { kind: 'class', what: 'AP CSP Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and a teacher kit.', twin: ['/apcsp/', 'Studying on your own? Free self-study course'] },
   'apcsp/index.html': { kind: 'self', what: 'AP CSP self-study course', who: 'learn on your own at your pace with topic videos and quick checks.', twin: ['/academy/apcsp/', 'Teaching a class? Classroom Edition'] },
   'academy/aiolympiad/index.html': { kind: 'class', what: 'AI Olympiad Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and real Python challenges.', twin: ['/ai-olympiad/', 'Studying on your own? Free self-study version'] },
+  'ai-olympiad/index.html': { kind: 'self', what: 'AI Olympiad self-study course', who: 'learn on your own at your pace, with Python you run in the browser.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-2/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 2', who: 'learn on your own at your pace, with Python you run in the browser.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
   'academy/index.html': { kind: 'class', what: 'Rover Coding', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'academy/python/index.html': { kind: 'class', what: 'Python Quest', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'app-builder/index.html': { kind: 'class', what: 'App Builder', who: 'a classroom course with a class gradebook. Anyone can also build on their own.' },
