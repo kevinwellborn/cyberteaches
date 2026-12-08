@@ -12,6 +12,7 @@ and small ad spots (edit `CT_ADS` in `index.html`).
 | `networking/` | AP Networking (companion site for the book: labs, practice exams, syllabus, teacher keys) |
 | `academy/` | CyberTeaches Academy block coding (grades 6 to 12) |
 | `app-builder/` | App Builder: design and build your own app, with a Congressional App Challenge track (grades 6 to 12) |
+| `ai-olympiad/` | USA AI Olympiad Prep: Python for AI, beginner level (grades 9 to 12) |
 
 Old links keep working: `ap-cyber/` and `teacher.html` redirect, and the hub forwards `?class=CODE` join links
 and `#puzzle-N` links to `academy/`.
@@ -21,6 +22,19 @@ and `#puzzle-N` links to `academy/`.
 `apcybersecurity/` covers all five units and 24 topics of the College Board course framework. Each topic has a short
 paragraph, vocabulary, a video, and AP-style practice questions (`questions.js`). There are six quick labs and a
 pretend-terminal mission for each unit (`missions.js`). Lesson text lives in `apcybersecurity/content.js`.
+
+## USA AI Olympiad Prep (grades 9 to 12)
+
+`ai-olympiad/index.html` is a self-contained, slide-by-slide course that prepares high school students for USAAIO Round 1,
+starting from zero. Python runs in the browser with Pyodide (loaded from cdn.jsdelivr.net the first time a student presses
+Run). Each lesson has readings, Try it cells, quick checks, predict-the-output questions, a line-order puzzle, a bug hunt,
+auto-checked exercises (Python `assert` tests in the lesson data) and a 60-second boss round scored like Round 1 Part 1
+(7.5 right, 1.5 skip, 0 wrong). Students earn XP, levels, badges, a streak and 3 stars per lesson; progress is saved in the
+browser (`localStorage` key `pyai-unit1-v2`).
+
+- Lessons live in the `L` array near the top of the script. Unit 1 has 4 lessons; only the ids in `OPEN` are playable, the
+  rest show as "Coming soon". Add a lesson id to `OPEN` to release it.
+- Students can turn in a progress code (`PYAI1.` + data + check value) from the Trophy room for the teacher's records.
 
 ## AP Computer Science A (high school)
 
