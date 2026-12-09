@@ -194,7 +194,8 @@ ${toolbar(L, 'plan')}
       <h2>Next lesson</h2>
       <p>${(() => { const lab = (APN.LABS || {})[L.unit], last = !next || next.unit !== L.unit;
         const labTxt = lab ? `Unit ${L.unit} team lab: <a href="https://cyberteaches.com${lab.url}" target="_blank" rel="noopener">Lab ${lab.n}, ${esc(lab.title)}</a> (teams of 4, about ${lab.periods} class periods; key and setup notes in the <a href="https://cyberteaches.com${APN.LAB_KEYS}" target="_blank" rel="noopener">AP Networking teacher area</a>). ` : '';
-        return last ? labTxt + `Then the Unit ${L.unit} Review (study guide and quiz on the course page) and your unit test.${next ? ` After that, Lesson ${next.id}: ${esc(next.title)}.` : ''}` : `Lesson ${next.id}: ${esc(next.title)}.` })()}</p>
+        const simTxt = lab && lab.sim ? `Unit ${L.unit} browser lab: <a href="https://cyberteaches.com/academy/apnetworking/lab.html?unit=${L.unit}" target="_blank" rel="noopener">${esc(lab.sim)}</a> (each student, about 1 class period; scores show on the Teacher Dashboard). ` : '';
+        return last ? simTxt + labTxt + `Then the Unit ${L.unit} Review (study guide and quiz on the course page) and your unit test.${next ? ` After that, Lesson ${next.id}: ${esc(next.title)}.` : ''}` : `Lesson ${next.id}: ${esc(next.title)}.` })()}</p>
     </div>
   </section>
   <footer class="pfoot">${FOOT}</footer>
