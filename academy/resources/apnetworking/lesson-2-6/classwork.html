@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 2.6 Classwork · Firewalls and Segmentation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 2.6</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-2-6-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 2.6 classwork</span><h1>Firewalls and Segmentation</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> firewall</span><span>rule</span><span>inbound</span><span>outbound</span><span>port</span><span>default deny</span><span>segmentation</span><span>VLAN</span><span>least privilege</span></div>
+  <h2>Part A · Allowed or denied? <span class="pts">Secure</span></h2>
+  <p class="instr">Use the rules below (checked top to bottom) to decide each connection. Rules: 1) Allow outbound to Any on 443 and 80. 2) Allow inbound from Any to Game console on 3074. 3) Deny all inbound.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Connection</th><th>Allowed or denied?</th><th>Which rule?</th></tr></thead>
+    <tbody><tr><td>1</td><td>A laptop opens an HTTPS website</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Someone on the internet connects to the printer</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>A game server connects to the console on port 3074</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Someone on the internet connects to the console on port 22</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>A phone opens an HTTP website (port 80)</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Segment the office <span class="pts">Design</span></h2>
+  <table class="pat"><thead><tr><th>Device</th><th>Owner / notes</th></tr></thead><tbody><tr><td>4 staff laptops</td><td>Company owned, updated</td></tr><tr><td>Office printer</td><td>Used by staff</td></tr><tr><td>Accounting PC</td><td>Payroll and bank records</td></tr><tr><td>2 smart TVs (lobby)</td><td>Show ads</td></tr><tr><td>Security camera</td><td>No updates since 2022</td></tr><tr><td>Customer Wi-Fi</td><td>Up to 20 phones</td></tr></tbody></table>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Group the devices into segments and explain each group.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Write two firewall rules for your design and explain them.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Fix the rules <span class="pts">Secure</span></h2>
+  <p class="instr">Explain what is wrong and how to fix it.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Rule 1: Deny all inbound. Rule 2: Allow inbound to game console on 3074.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Allow inbound from Any to the file server on all ports.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">All devices, including guests and cameras, are on one network.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> A laptop at home connecting to a website is which kind of traffic?</p><ol type="A"><li>Inbound</li><li>Outbound</li><li>Loopback</li><li>Guest</li></ol></div>
+  <div class="mc"><p><b>12.</b> Firewall rules are usually checked in what order?</p><ol type="A"><li>Bottom to top, last match wins</li><li>Top to bottom, first match wins</li><li>Random order</li><li>Alphabetical order</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which device belongs on an IoT network?</p><ol type="A"><li>A parent&#39;s work laptop</li><li>A smart thermostat</li><li>The family printer</li><li>A file server</li></ol></div>
+  <div class="mc"><p><b>14.</b> What is the main security benefit of segmentation?</p><ol type="A"><li>Faster downloads</li><li>It limits how far an attack can spread</li><li>It removes the need for passwords</li><li>It gives devices public addresses</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Think about the devices in your home. How would you group them into main, IoT and guest networks? Which device was hardest to decide?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>firewall</b> <span class="es" lang="es">(cortafuegos (firewall))</span></li><li><b>rule</b> <span class="es" lang="es">(regla)</span></li><li><b>inbound</b> <span class="es" lang="es">(entrante)</span></li><li><b>outbound</b> <span class="es" lang="es">(saliente)</span></li><li><b>port</b> <span class="es" lang="es">(puerto)</span></li></ol>
+    <ol class="mm" type="a"><li>traffic coming into the network from outside</li><li>a number that identifies a service, like 443 for HTTPS</li><li>one line in a firewall that says which traffic to allow or deny</li><li>a device or program that allows or denies traffic based on rules</li><li>traffic going out of the network</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🧱 This allows or denies traffic. It is a…</p><div class="opts"><span><b>a)</b> firewall</span><span><b>b)</b> modem</span><span><b>c)</b> cable</span></div></div>
+  <div class="mc"><p><b>16.</b> 🏘️ Splitting a network into parts is…</p><div class="opts"><span><b>a)</b> segmentation</span><span><b>b)</b> ping</span><span><b>c)</b> DHCP</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>firewall</span><span>segmentation</span><span>inbound</span><span>guest</span></div>
+  <p class="frame"><b>17.</b> A <span class="gap"></span> allows or denies traffic.</p>
+  <p class="frame"><b>18.</b> Visitors use the <span class="gap"></span> network.</p>
+  <p class="frame"><b>19.</b> Traffic from the internet into my home is <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> <span class="gap"></span> keeps groups of devices apart.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-2-6-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

@@ -108,8 +108,8 @@ function reviewRow(u){
 function labRow(u){
   const lab = (APN.LABS || {})[u]; if(!lab) return '';
   const r = data.reviews['lab' + u], ls = APN.LESSONS.filter(L => L.unit === u);
-  const sim = !lab.sim || !ls.length ? '' : !reviewOpen(u) ? `<div class="lessonrow locked review"><span class="num">💻</span><span class="t"><b>Unit ${u} browser lab: ${esc(lab.sim)}</b><small>Troubleshoot pretend laptops with real tools</small></span><span class="st">🔒 Locked</span></div>`
-    : `<a class="lessonrow review${r && r.done >= 4 && r.best >= 80 ? ' done' : ''}" href="lab.html?unit=${u}"><span class="num">💻</span><span class="t"><b>Unit ${u} browser lab: ${esc(lab.sim)}</b><small>Fix pretend laptops with Task Manager, storage, ping, ipconfig and Wi-Fi tools, then verify and write up the ticket</small></span>
+  const sim = !lab.sim || !ls.length ? '' : !reviewOpen(u) ? `<div class="lessonrow locked review"><span class="num">💻</span><span class="t"><b>Unit ${u} browser lab: ${esc(lab.sim)}</b><small>${esc(lab.simShort || 'Troubleshoot with real tools')}</small></span><span class="st">🔒 Locked</span></div>`
+    : `<a class="lessonrow review${r && r.done >= 4 && r.best >= 80 ? ' done' : ''}" href="lab.html?unit=${u}"><span class="num">💻</span><span class="t"><b>Unit ${u} browser lab: ${esc(lab.sim)}</b><small>${esc(lab.simBlurb || '')}</small></span>
     <span class="st">${r ? `${r.done || 0}/4 cases <span class="sc" title="Lab score out of 100">${r.best || 0}</span>` : 'Not started'}</span></a>`;
   return sim + `<a class="lessonrow review" href="${lab.url}" target="_blank" rel="noopener"><span class="num">🧪</span><span class="t"><b>Unit ${u} team lab: ${esc(lab.title)}</b><small>${esc(lab.blurb)} Teams of 4 · about ${lab.periods} class periods · opens in a new tab</small></span>
     <span class="st">Lab ${lab.n} ↗</span></a>`;

@@ -768,5 +768,43 @@
     "sample": "One threat is that attackers guess the short password or use it after it leaks from one site, which could lead to someone taking over all of the student's accounts. A control is using a long, unique passphrase for every account with a password manager. Another threat is joining an evil twin network, which could lead to an attacker seeing or changing what the student sends. A control is turning off auto-join and using a VPN on public Wi-Fi. MFA helps because the attacker would also need something the student has, like the code on their phone, so the stolen password alone would not let them log in."
    }
   ]
+ },
+ "uapn2": {
+  "name": "Unit 2 Review",
+  "title": "Managing My Shared Connections",
+  "course": "AP Networking Classroom Edition (AP Networking for high school students)",
+  "lessons": [
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "2.5",
+   "2.6"
+  ],
+  "page": "/academy/apnetworking/#R2",
+  "questions": [
+   {
+    "q": "In a family home, no device can load any website. Every laptop has a normal address like 192.168.1.40 and can ping the router at 192.168.1.1, but pings to internet addresses time out. The modem's Online light is blinking orange, and the ISP's outage page shows no outage. Explain where the root cause most likely is, the steps you would take to fix it, and how you would verify and document the fix.",
+    "frame": "The root cause is most likely ____ because ____. I can rule out ____ because ____. To fix it I would ____. To verify, I would ____. In my notes I would write ____.",
+    "points": [
+     "Places the root cause between the router and the ISP (the modem or the cables to it), using the failed internet pings and the blinking Online light",
+     "Rules out the devices and the inside of the network (normal addresses, router answers) and rules out an ISP outage (no outage reported)",
+     "Describes a reasonable fix in order: check and reseat the modem cables, then restart the modem first and the router second (not a factory reset)",
+     "Describes verifying (steady Online light, WAN connected, several devices load websites) and documenting (scope, evidence, steps, result)"
+    ],
+    "sample": "The root cause is most likely the modem or the cable between the modem and the wall or the router, because every device fails, pings to the internet time out, and the modem's Online light is blinking orange. I can rule out the laptops and the home network because they have normal addresses and can reach the router, and I can rule out an ISP outage because the outage page shows none. To fix it I would check and reseat the modem's cables, then unplug the modem and router, plug in the modem first, wait for a steady Online light, and then plug in the router. To verify, I would check the router's WAN status says Connected and load websites on several devices. In my notes I would write the scope, the ping and light evidence, the steps I took and the result."
+   },
+   {
+    "q": "A small office has six staff laptops, an accounting computer with payroll records, a shared printer, two smart TVs in the lobby, a security camera that no longer gets updates, and free Wi-Fi for customers. The router still uses its default admin password. Describe two vulnerabilities and their possible impact, then explain how you would use segmentation and firewall rules to protect the accounting computer.",
+    "frame": "One vulnerability is ____, which could lead to ____. Another is ____, which could lead to ____. I would group the devices into ____. A firewall rule I would add is ____ because ____.",
+    "points": [
+     "Identifies the default router admin password as a vulnerability with a clear impact (an attacker takes control of the router, changes settings or watches traffic)",
+     "Identifies a second vulnerability, such as the unpatched camera, customers on the same network, or IoT devices, with an impact",
+     "Describes segments based on trust and need: staff and accounting (trusted), IoT (TVs, camera), guest (customers, internet only)",
+     "Gives at least one firewall rule that protects the accounting computer, such as denying the guest and IoT segments from reaching the staff segment, plus default deny inbound"
+    ],
+    "sample": "One vulnerability is the default admin password on the router, which could lead to an attacker logging in, taking control of the router and changing its settings. Another is the security camera that no longer gets updates, which could be taken over and used to attack other devices on the network. I would group the devices into a staff segment for the laptops, printer and accounting computer, an IoT segment for the smart TVs and camera, and a guest segment for customers with internet only and client isolation. A firewall rule I would add is to deny all traffic from the guest and IoT segments to the staff segment, because then an infected camera or a customer's phone cannot reach the payroll records. I would also deny new inbound connections from the internet by default and change the admin password."
+   }
+  ]
  }
 }

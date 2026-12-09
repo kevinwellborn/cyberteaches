@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 2.4 Lesson Plan · AI Suggestions and Media Servers</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 2.4</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 2: Managing My Shared Connections</span><h1>Lesson 2.4: AI Suggestions and Media Servers</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 2 · Managing My Shared Connections<br><b>Online</b> Lesson 2.4: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students evaluate AI-generated network designs and suggestions and configure a home media server. They check AI output against the user&#39;s requirements, verify facts with trusted sources, catch hallucinations, reject suggestions that weaken security, and protect private details when using AI tools. They then set up a media server or NAS: wired connection, fixed address, user accounts and permissions, updates, and a careful choice about remote access, port forwarding and UPnP.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Evaluate an AI-generated network design against requirements, accuracy, security and cost.</li><li>Identify hallucinations and unsafe suggestions in AI output.</li><li>Explain what information should never be shared with an AI tool.</li><li>Configure a media server with a wired connection, a fixed address and appropriate permissions.</li><li>Explain the risks of port forwarding and UPnP, and choose safer options for remote access.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Evaluate:</b> evaluate an AI-generated network design or suggestion.</li><li><b>Configure:</b> configure a media server.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-IC-24</b> Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</li><li><b>3A-NI-06</b> Recommend security measures to address various scenarios based on factors such as efficiency, feasibility, and ethical impacts.</li><li><b>3B-NI-03</b> Describe the issues that impact network functionality (e.g., bandwidth, load, delay, topology).</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 7.0</b> </li><li><b>Anchor 11.0</b> </li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: evaluate an AI suggestion orally using the words requirement and unsafe.</li><li><b>ELD-SC.Explain</b> Explain a judgment with the frame &quot;The AI suggestion meets the requirement ___ but not ___.&quot;.</li><li><b>ELD-SC.Argue</b> Write a short setup checklist for a media server</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>AI-generated</b></td><td>made by an artificial intelligence tool, like a chatbot</td><td lang="es">generado por IA</td></tr><tr><td><b>hallucination</b></td><td>an AI answer that sounds confident but is false</td><td lang="es">alucinación (de la IA)</td></tr><tr><td><b>requirement</b></td><td>something a design must do or include, like a budget or number of devices</td><td lang="es">requisito</td></tr><tr><td><b>media server</b></td><td>a device that stores movies, music and photos and streams them to other devices</td><td lang="es">servidor multimedia</td></tr><tr><td><b>NAS</b></td><td>network-attached storage: a storage box shared on the network</td><td lang="es">almacenamiento en red (NAS)</td></tr><tr><td><b>permissions</b></td><td>rules about who can read, change or delete files</td><td lang="es">permisos</td></tr><tr><td><b>port forwarding</b></td><td>a router rule that sends traffic from the internet to one device inside</td><td lang="es">redirección de puertos</td></tr><tr><td><b>UPnP</b></td><td>a feature that lets devices open ports on the router by themselves</td><td lang="es">UPnP</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 2.4 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=RYAiWXFs1KA" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 2.4 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 2.4 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 2.4 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Would you trust it? <span class="sl">Slide 3</span></td><td>Write yes or no and one reason. Then write one way you could check the answer. Reveal: No. The answer is false and unsafe: encryption does not noticeably slow modern Wi-Fi, and an open network lets anyone join. Always check AI answers against trusted sources.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 2.4 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Four checks for AI advice; Hallucinations and privacy; Set it up right; Think before you forward. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Accept, fix or reject? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 2.4 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Treat AI network advice as a draft: check it against the requirements, verify the facts, reject anything that weakens security, and check cost and fit. A media server should be wired, have a fixed address, use accounts and permissions, stay updated, and keep remote access off unless it is needed and secured.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>Name one problem with this suggestion. What address setting should the server have? What is a safer way to watch from outside the home?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;AI answers are always correct.&quot; AI tools can be confidently wrong; verify important facts.</li><li>&quot;If a suggestion works, it is safe.&quot; A plan can work and still be insecure, like an open Wi-Fi network.</li><li>&quot;Remote access is free convenience.&quot; Port forwarding exposes the server to the whole internet.</li></ul>
+      <h2>Career connection</h2>
+      <p>Network technicians and IT consultants increasingly use AI tools to draft designs and troubleshoot, but they are responsible for checking the results. Home technology installers set up media servers and NAS devices for families and small businesses.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “The AI suggestion meets the requirement ___ but not ___.” “This line is unsafe because ___.” “I checked the fact by ___.” “The media server should have ___ because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 2.5: Security Needs of a Home Network.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>
