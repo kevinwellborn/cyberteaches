@@ -391,7 +391,8 @@ body{border-top:8px solid var(--lv,var(--accent))}
 
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=34"></script>
+<script src="cloud.js?v=35"></script>
+<script src="/academy/assigned.js?v=1" data-course="rover"></script>
 <script src="sound.js?v=1"></script>
 <script src="duel.js?v=4"></script>
 <script src="race.js?v=3"></script>
@@ -1455,7 +1456,9 @@ async function doJoin(){
     const cls=await Cloud.findClass(code);
     if(!cls){ err.textContent='No class has that code. Check it with your teacher.'; return }
     await Cloud.joinClass(cls,{progress, bonus, programs:JSON.stringify(programs)});
-    if(nextPage){ showMsg('You joined '+esc(cls.name||code), `<p>Your teacher can now see your progress. Taking you back to ${esc(NEXT_NAMES[nextKey]||'your course')}…</p>`); setTimeout(()=>location.replace(nextPage),1200); return }
+    // The class's assigned course (classes/{code}.course) wins over the page the student came from.
+    const goKey=(cls.course && cls.course!=='rover' && NEXT_URLS[cls.course]) ? cls.course : (cls.course==='rover' ? '' : nextKey), goUrl=NEXT_URLS[goKey]||'';
+    if(goUrl){ showMsg('You joined '+esc(cls.name||code), `<p>Your teacher can now see your progress. Taking you to ${esc(NEXT_NAMES[goKey]||'your course')}…</p>`); setTimeout(()=>location.replace(goUrl),1200); return }
     showMsg('You joined '+esc(cls.name||code), `<p>Your teacher can now see your progress. Keep going!</p>`);
   }catch(e){ console.error(e); err.textContent='Could not join right now. Try again in a moment.' }
 }
@@ -1476,7 +1479,8 @@ function renderAccount(){
 // header) opens sign-in and then the Join box from any page.
 const nextKey=new URLSearchParams(location.search).get('next')||'';
 const NEXT_NAMES={python:'Python Quest', apcyber:'AP Cybersecurity Classroom Edition', apcsp:'AP CSP Classroom Edition', aiolympiad:'AI Olympiad Classroom Edition', apnetworking:'AP Networking Classroom Edition'};
-const nextPage=({python:'python/', apcyber:'apcyber/', apcsp:'apcsp/', aiolympiad:'aiolympiad/', apnetworking:'apnetworking/'})[nextKey]||'';
+const NEXT_URLS={python:'python/', apcyber:'apcyber/', apcsp:'apcsp/', aiolympiad:'aiolympiad/', apnetworking:'apnetworking/'};
+const nextPage=NEXT_URLS[nextKey]||'';
 const wantJoin=new URLSearchParams(location.search).has('join');
 async function isStaff(u){
   if(Cloud.isAdmin(u)) return true;
