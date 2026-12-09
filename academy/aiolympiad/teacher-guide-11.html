@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Olympiad Unit 11: Mock Exams · Teacher guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching: a teacher's guide Kevin opens before and during a live class
+   IDEA a printed teacher edition: unit overview, lesson cards, then a run-sheet per lesson
+   PICTURE a Colab notebook window showing Lesson 1 working, with an overlapping lesson card
+   COLOUR white ground, blue-leaning neutrals, one deep security blue (#1f45c4 / #7d9dff)
+   TYPE Plus Jakarta Sans headings, Inter body, JetBrains Mono for code and small codes
+   LAYOUT laptop: title left, notebook right; phone: title, notebook, then cards in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1120);
+--ink:light-dark(#0f1a33,#e7ecf8);
+--mut:light-dark(#4a5672,#a3aecb);
+--acc:light-dark(#1f45c4,#7d9dff);
+--accs:light-dark(#e9eefc,#18234a);
+--sur:light-dark(#f5f7fc,#131a2e);
+--line:light-dark(#dfe5f2,#253050);
+--code:light-dark(#0f1a33,#0a0f1c);
+--codeink:#e7ecf8;
+--ok:light-dark(#11795a,#5fd3a6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+h3{font-size:21px}
+h4{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--sur)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border:2px solid var(--bg);border-radius:50%}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:15px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta a.t{font-weight:600;text-decoration:none}
+.nb{position:relative;padding-bottom:40px}
+.win{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(15,26,51,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sur)}
+.bar b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px;color:var(--mut)}
+.cell{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cell .run{width:26px;height:26px;border-radius:50%;background:var(--acc);position:relative;margin-top:2px}
+.cell .run::after{content:"";position:absolute;left:10px;top:7px;border-left:8px solid var(--bg);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cell pre{margin:0;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink)}
+.cell .out{margin-top:6px;color:var(--ok)}
+.md{padding:12px 14px 16px 56px;border-bottom:1px solid var(--line)}
+.md strong{font-family:"Plus Jakarta Sans";font-size:17px;display:block}
+.md em{font-family:"Times New Roman",serif;font-size:18px}
+.peek{position:absolute;right:-6px;bottom:0;width:min(250px,70%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -18px rgba(15,26,51,.45)}
+.peek .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px dashed var(--line)}
+.peek .row:first-of-type{border-top:0}
+.peek h4{margin:0 0 6px;font-size:15px}
+.kw{color:var(--acc)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:22px}
+.strip div{font-size:14px;color:var(--mut)}
+.strip b{display:block;font:700 24px "Plus Jakarta Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:28px}
+.sec-h p{color:var(--mut);margin:0}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.stop{position:relative;padding:44px 14px 0 0}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:var(--line)}
+.stop:first-child::before{background:var(--acc)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--acc)}
+.stop:first-child::after{background:var(--acc)}
+.stop h3{font-size:18px}
+.stop .d{font-weight:600;color:var(--acc);font-size:14px;margin:4px 0 6px;white-space:nowrap}
+.stop p{font-size:14px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
+.card .n{font:700 14px "Plus Jakarta Sans";color:var(--acc)}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--mut);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600;white-space:nowrap}
+.tag.g{background:var(--sur);color:var(--mut)}
+.later{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.later .card{background:transparent;border-style:dashed}
+.later ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.lesson{border-top:1px solid var(--line);padding-top:44px;margin-top:44px}
+.lhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-bottom:10px}
+.lhead .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.box{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h4{margin-top:0}
+.box ul,.lesson ul,.lesson ol{margin:0;padding-left:20px}
+.box li,.lesson li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.run-sheet{border-top:2px solid var(--ink);margin:6px 0 4px}
+.seg{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.seg .tm{font:700 18px "Plus Jakarta Sans";white-space:nowrap}
+.seg .tm small{display:block;font:500 12px Inter;color:var(--mut)}
+.seg b{display:block;margin-bottom:2px}
+.seg p{margin:0;color:var(--mut);font-size:15px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
+.code .lbl{font-size:13px;color:var(--mut);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:30px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid #3a4770;background:#1a2442;color:#e7ecf8;font:500 13px Inter;cursor:pointer}
+.copy:hover{background:#25325a}
+.c{color:#8fa3c9}
+.s{color:#9fe0b9}
+.k{color:#9db4ff}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center}
+.ans{font-size:15px;color:var(--mut);padding:8px 0 0}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.src{columns:2;font-size:14px;color:var(--mut);padding-left:18px}
+.src li{margin:4px 0;break-inside:avoid}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.later{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 40px}.stop::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.stop::after{top:2px}}
+@media (max-width:820px){.hero,.sec-h,.lhead,.cols,.qa{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.seg{grid-template-columns:minmax(0,1fr);gap:4px}.peek{position:relative;right:auto;width:100%;margin-top:-28px;margin-left:0}.nb{padding-bottom:0}}
+</style>
+<style>pre,code,.mono{font-variant-ligatures:none}.links .glab{color:#64748b;font-size:.85em;margin-right:-.4em}</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><i></i>AI Olympiad Prep</a>
+<div class="links"><a href="#unit11">Unit 11</a><a href="#plans">Lesson plans</a><a href="#notes">Notes</a><span class="glab">Guides</span><a href="teacher-guide.html" title="Unit 1 teacher guide">1</a><a href="teacher-guide-2.html" title="Unit 2 teacher guide">2</a><a href="teacher-guide-3.html" title="Unit 3 teacher guide">3</a><a href="teacher-guide-4.html" title="Unit 4 teacher guide">4</a><a href="teacher-guide-5.html" title="Unit 5 teacher guide">5</a><a href="teacher-guide-6.html" title="Unit 6 teacher guide">6</a><a href="teacher-guide-7.html" title="Unit 7 teacher guide">7</a><a href="teacher-guide-8.html" title="Unit 8 teacher guide">8</a><a href="teacher-guide-9.html" title="Unit 9 teacher guide">9</a><a href="teacher-guide-10.html" title="Unit 10 teacher guide">10</a></div>
+<a class="btn" href="#lesson-1">Start Lesson 11.1</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<h1>Advanced level, Unit 11: Mock Exams</h1>
+<p class="sub">Four 50-minute classes of contest practice: a timed Round 1 non-coding mock, a coding mock in Colab, a harder Round 2-style mock and a final review of every unit.</p>
+<div class="cta"><a class="btn" href="#plans">Open the lesson plans</a><a class="t" href="#unit11">See the unit at a glance</a></div>
+</div>
+<div class="nb">
+<div class="win">
+<div class="bar"><b></b><b></b><b></b><span class="mono">unit11-lesson2.ipynb</span></div>
+<div class="cell"><div class="run"></div><div><pre>base.score(X_test, y_test)   # Task 2 baseline</pre><div class="out mono">0.9370629370629371</div></div></div>
+<div class="cell"><div class="run"></div><div><pre>scaler = StandardScaler().fit(X_train)   # Task 4</pre><div class="out mono">Task 4: correct</div></div></div>
+<div class="cell" style="border-bottom:0"><div class="run"></div><div><pre>print(f"{done} of 7 tasks correct")</pre><div class="out mono">7 of 7 tasks correct</div></div></div>
+</div>
+<div class="peek">
+<h4>Lesson 11.2 run sheet</h4>
+<div class="row"><span>Warm-up: the run-all test</span><span class="mono">5 min</span></div>
+<div class="row"><span>A scoring workflow</span><span class="mono">5 min</span></div>
+<div class="row"><span>Timed coding mock in Colab</span><span class="mono">32 min</span></div>
+<div class="row"><span>Debrief</span><span class="mono">4 min</span></div>
+<div class="row"><span>Contest question and exit ticket</span><span class="mono">6 min</span></div>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top:36px">
+<div class="strip">
+<div><b>4 lessons</b>Unit 11, the final unit</div>
+<div><b>50 min</b>each, taught live by you</div>
+<div><b>After Units 1–10</b>mixes problems from every unit</div>
+<div><b>48 challenges</b>in the Classroom Edition</div>
+<div><b>Feb 19, 2027</b>next USAAIO Round 1</div>
+</div>
+<p class="note" style="margin-top:10px">Students do the mocks in the Classroom Edition (lessons 11.1 to 11.4) or the self-study course. Lesson 11.2 also comes as a Colab notebook so students practice in the same tool the contest uses. The live code here runs in Colab or in the course's browser cells.</p>
+</div>
+</header>
+
+<section class="band" id="unit11"><div class="wrap">
+<div class="sec-h"><h2>Unit 11 at a glance</h2><p>This unit turns everything students have learned into contest performance. Round 1 has a 60-minute non-coding part (20 problems, five-option multiple choice or 000 to 999 fill-ins, scored 7.5 right, 0 wrong, 1.5 blank) and a 75-minute coding part in Colab on CPUs. Lessons 11.1 and 11.2 mock those two parts, Lesson 11.3 previews the harder Round 2, and Lesson 11.4 reviews every unit and ends with a personal study plan. All problems are original and written in the contest style; check the official rules page for the latest format.</p></div>
+<div class="cards"><a class="card" href="#lesson-1"><span class="n">Lesson 11.1</span><h3>Mock Round 1: non-coding</h3><p>Students sit a timed mock of Round 1 Part 1.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Round 1 Part 1 format</span></div></a><a class="card" href="#lesson-2"><span class="n">Lesson 11.2</span><h3>Mock Round 1: coding</h3><p>Students practice Round 1 Part 2: 75 minutes of coding in Colab on CPUs.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Round 1 Part 2 format</span></div></a><a class="card" href="#lesson-3"><span class="n">Lesson 11.3</span><h3>Mock Round 2</h3><p>Students who aim past Round 1 meet harder problems in the style of Round 2: the softmax cross-entropy gradient p − onehot(y), Conv2d and multi-head attention parameter counts, BatchNorm in eval mode, debugging nan losses, gradients that pile up, learning-rate schedules and early stopping.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Round 2 style</span></div></a><a class="card" href="#lesson-4"><span class="n">Lesson 11.4</span><h3>Final review</h3><p>The last lesson of the course pulls everything together: a formula sheet in students' own words, then a mixed review of metrics, the confusion matrix, R², scaling with training statistics, entropy, SVMs, supervised versus unsupervised methods, leakage and parameter counts.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Every unit</span></div></a></div>
+</div></section>
+
+<section class="band alt" id="plans"><div class="wrap">
+<h2>Lesson plans</h2>
+<p style="color:var(--mut);margin-top:10px">Each plan gives objectives, a timed run sheet for 50 minutes, the code to live-type, practice with answers, a contest-style question and an exit ticket.</p>
+<div class="toc"><a href="#lesson-1">11.1 · Mock Round 1</a><a href="#lesson-2">11.2 · Mock Round 1</a><a href="#lesson-3">11.3 · Mock Round 2</a><a href="#lesson-4">11.4 · Final review</a></div>
+
+<!-- LESSON 11.1 -->
+<article class="lesson" id="lesson-1">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 11.1 · Unit 11</span><h2 style="margin-top:6px">Mock Round 1: non-coding</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Round 1 Part 1 format</span><span class="tag g">Mixed: every unit</span></div>
+<p>Students sit a timed mock of Round 1 Part 1. They learn the format (20 problems in 60 minutes, five-option multiple choice or 000 to 999 fill-ins) and the scoring (7.5 right, 0 wrong, 1.5 blank), work out when a guess beats a blank, and solve 12 mixed problems from every unit: metrics, calculus, regularization, trees, networks, convolutions, attention and Bayes.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Describe the Part 1 format and scoring</li><li>Use expected value to decide between a guess and a blank</li><li>Budget about 3 minutes a problem with a first pass</li><li>Solve mixed hand-calculation and concept problems from every unit</li><li>Turn missed problems into a review list by unit</li></ul>
+<h4>Vocabulary</h4><ul><li>Part 1, fill-in, expected value, elimination, first pass</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: guess or blank?</b><p>A blank is 1.5 points; a right answer is 7.5. Is a blind guess on five options worth it? What if you can rule one out?</p></div></div><div class="seg"><div class="tm">5–10<small>5 min</small></div><div><b>Mini-lecture: contest rules</b><p>Format, scoring, timing and the three-digit fill-in. Show the official rules page.</p></div></div><div class="seg"><div class="tm">10–40<small>30 min</small></div><div><b>Timed mock</b><p>Students do the 12 challenges in Lesson 11.1 on paper first, then type answers. Optional: add 8 problems from Units 3 to 6 on paper for a full 20-problem mock (extend over two classes for the full 60 minutes).</p></div></div><div class="seg"><div class="tm">40–46<small>6 min</small></div><div><b>Go over the hardest three</b><p>Usually the Bayes question, the parameter count and recall. Have students explain them.</p></div></div><div class="seg"><div class="tm">46–48<small>2 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>right, wrong, blank = 14, 3, 3
+print(&quot;score:&quot;, right * 7.5 + wrong * 0 + blank * 1.5)   # 109.5 out of 150
+
+# expected points of a guess on a five-option question
+for left in [5, 4, 3, 2]:
+    print(left, &quot;options left:&quot;, round(7.5 / left, 2), &quot;vs blank 1.5&quot;)
+
+# Bayes, the hardest problem in the mock
+p = 0.9 * 0.01 / (0.9 * 0.01 + 0.09 * 0.99)
+print(round(p * 1000))                                     # 92, entered as 092</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Overfitting from a 99% train / 70% test gap.</li><li>Recall × 1000 from TP 40, FN 20.</li><li>Derivative of x³ − 4x at 3.</li><li>Gini impurity of a 2 / 8 node.</li><li>Parameters of a 10 → 20 → 5 network.</li><li>Bayes: P(condition | positive test).</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A tree node holds 2 examples of class A and 8 of class B. What is its Gini impurity × 1000? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) Overfitting. 2) 40 ÷ 60 → 667. 3) 3 · 9 − 4 = 23 → 023. 4) 1 − 0.04 − 0.64 = 0.32 → 320. 5) 220 + 105 = 325. 6) 0.009 ÷ 0.0981 ≈ 0.0917 → 092. Contest: 320.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>When is guessing better than leaving a blank?</li><li>Which unit do you need to review most? Name one problem you missed.</li></ol>
+<details><summary>Answer notes</summary><div class="ans">After ruling out at least one option (7.5 ÷ 4 ≈ 1.9 > 1.5). Answers vary: collect them to plan the review in Lesson 11.4.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 11.2 -->
+<article class="lesson" id="lesson-2">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 11.2 · Unit 11</span><h2 style="margin-top:6px">Mock Round 1: coding</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Round 1 Part 2 format</span><span class="tag g">Colab notebook</span></div>
+<p>Students practice Round 1 Part 2: 75 minutes of coding in Colab on CPUs. Seven contest-style tasks cover cleaning data with pandas, a quick scikit-learn baseline, F1 from scratch, a leaky scaler, choosing k with cross-validation, logistic regression by hand, and submitting labels in the right format. The same tasks are in the Lesson 11.2 notebook with check cells and a score counter.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Submit a simple working baseline early</li><li>Write a metric from scratch and check it against scikit-learn</li><li>Find and fix data leakage</li><li>Tune a hyperparameter with cross-validation</li><li>Submit exactly the requested format</li></ul>
+<h4>Vocabulary</h4><ul><li>Part 2, baseline, data leakage, pipeline, submission format</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: the run-all test</b><p>Why can a notebook work while you write it and fail after Restart and run all?</p></div></div><div class="seg"><div class="tm">5–10<small>5 min</small></div><div><b>Mini-lecture: a scoring workflow</b><p>Read every task, submit a baseline, improve on validation data, restart and run all.</p></div></div><div class="seg"><div class="tm">10–42<small>32 min</small></div><div><b>Timed coding mock</b><p>Students open the Lesson 11.2 notebook in Colab (or do the tasks in the course). Each task has a check cell; the last cell counts the score.</p></div></div><div class="seg"><div class="tm">42–46<small>4 min</small></div><div><b>Debrief</b><p>Which task took longest? Show the leakage fix and the max(d, key=d.get) trick.</p></div></div><div class="seg"><div class="tm">46–48<small>2 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LogisticRegression
+
+X, y = load_breast_cancer(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=0, stratify=y)
+
+base = LogisticRegression(max_iter=5000).fit(X_train, y_train)
+print(base.score(X_test, y_test))                    # baseline first: 0.937
+
+pipe = make_pipeline(StandardScaler(), LogisticRegression())
+print(cross_val_score(pipe, X_train, y_train, cv=5).mean())   # scaler fit inside each fold</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Task 1: fill missing ages with the median, count people over 30.</li><li>Task 2: logistic regression baseline above 0.93.</li><li>Task 3: F1 from scratch, checked against f1_score.</li><li>Task 4: fit the scaler on X_train only.</li><li>Task 5: best k for KNN by 5-fold cross-validation.</li><li>Task 6: gradients for logistic regression by hand; Task 7: submit labels, not probabilities.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">train_test_split with test_size=0.2 on 569 rows puts how many rows in the test set? (scikit-learn rounds the test size up.) Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) fillna(df["age"].median()); 5 people. 2) LogisticRegression(max_iter=5000).fit(X_train, y_train), accuracy 0.937. 3) precision = tp/(tp+fp), recall = tp/(tp+fn), 2pr/(p+r). 4) StandardScaler().fit(X_train). 5) best_k = max(scores, key=scores.get), which is 3. 6) dw = X.T @ (p − y) / n, db = mean(p − y); model.predict(X_test). Contest: 114.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>Why fit the scaler on the training data only?</li><li>What should you submit in the first ten minutes of a coding task?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Fitting on all the data leaks test-set information and overstates the score. A simple working baseline in the right format.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 11.3 -->
+<article class="lesson" id="lesson-3">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 11.3 · Unit 11</span><h2 style="margin-top:6px">Mock Round 2</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Round 2 style</span><span class="tag g">Deep learning review</span></div>
+<p>Students who aim past Round 1 meet harder problems in the style of Round 2: the softmax cross-entropy gradient p − onehot(y), Conv2d and multi-head attention parameter counts, BatchNorm in eval mode, debugging nan losses, gradients that pile up, learning-rate schedules and early stopping. Round 2 is by invitation in spring, has the same format as Round 1, and some problems may need a GPU.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Derive and use the gradient p − onehot(y)</li><li>Count convolution and attention parameters</li><li>Debug training in a reliable order</li><li>Apply step schedules and early stopping</li><li>Judge when a task needs a GPU</li></ul>
+<h4>Vocabulary</h4><ul><li>Round 2, logit, learning-rate schedule, early stopping, overfit a small batch</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: one clean gradient</b><p>Softmax gives [0.7, 0.2, 0.1] and the answer is class 0. Which logit should go up, and by how much?</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: Round 2 and debugging</b><p>What Round 2 is. The debugging order: data, overfit one batch, learning rate, regularization. Schedules and early stopping.</p></div></div><div class="seg"><div class="tm">15–23<small>8 min</small></div><div><b>Live code</b><p>Type the code below: check the gradient numerically and find the early-stopping epoch.</p></div></div><div class="seg"><div class="tm">23–44<small>21 min</small></div><div><b>Practice: Round 2 challenges</b><p>Pairs work through Lesson 11.3.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import numpy as np
+
+z = np.array([2.0, 1.0, 0.1])
+p = np.exp(z) / np.exp(z).sum()
+grad = p.copy(); grad[0] -= 1                  # true class 0
+print(grad.round(3))                           # [-0.341  0.242  0.099]
+
+val_loss = [0.90, 0.71, 0.60, 0.55, 0.56, 0.54, 0.57, 0.58, 0.59, 0.61]
+print(int(np.argmin(val_loss)))                # 5: keep these weights
+
+for epoch in [0, 10, 25]:
+    print(epoch, 0.1 * 0.5 ** (epoch // 10))   # halve every 10 epochs</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>∂L/∂z for the true class when p = 0.7.</li><li>Gradient of mean cross-entropy, checked numerically.</li><li>Parameters of nn.Conv2d(3, 64, 7).</li><li>Fix gradients that pile up across steps.</li><li>Parameters of nn.MultiheadAttention(128, 4).</li><li>Learning rate in epoch 25 with halving every 10.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">How many parameters does nn.Conv2d(1, 8, 3) have? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) −0.3. 2) (P − np.eye(3)[y]) / n. 3) 9,408 + 64 = 9,472. 4) Reset the gradient each step instead of adding to it. 5) 4 × (128 · 128 + 128) = 66,048. 6) 0.025. Contest: 72 + 8 = 80 → 080.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What is the gradient of softmax plus cross-entropy with respect to the logits?</li><li>What is the first check when the loss becomes nan?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">p − onehot(y). Look for nan or huge values in the inputs and labels, then lower the learning rate.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 11.4 -->
+<article class="lesson" id="lesson-4">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 11.4 · Unit 11</span><h2 style="margin-top:6px">Final review</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Every unit</span><span class="tag g">Contest-day plan</span></div>
+<p>The last lesson of the course pulls everything together: a formula sheet in students' own words, then a mixed review of metrics, the confusion matrix, R², scaling with training statistics, entropy, SVMs, supervised versus unsupervised methods, leakage and parameter counts. Students finish with a personal study plan and a contest-day checklist.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Compute metrics from a confusion matrix</li><li>Scale test data with training statistics</li><li>Recall the key ideas of trees, SVMs and clustering</li><li>Name the common causes of leakage</li><li>Make a personal review plan for contest day</li></ul>
+<h4>Vocabulary</h4><ul><li>confusion matrix, R², entropy, support vector, data leakage</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–8<small>8 min</small></div><div><b>Warm-up: formula sheet</b><p>From memory, students write accuracy, precision, recall, MSE, R², Gini, entropy, the Conv2d parameter formula and attention. Then compare with a partner.</p></div></div><div class="seg"><div class="tm">8–14<small>6 min</small></div><div><b>Mini-lecture: contest day</b><p>Rules check, Colab warm-up, first pass, guess-or-blank, baseline first, restart and run all.</p></div></div><div class="seg"><div class="tm">14–20<small>6 min</small></div><div><b>Live code</b><p>Type the code below.</p></div></div><div class="seg"><div class="tm">20–42<small>22 min</small></div><div><b>Practice: final review challenges</b><p>Pairs work through Lesson 11.4.</p></div></div><div class="seg"><div class="tm">42–48<small>6 min</small></div><div><b>Study plan</b><p>Each student lists their three weakest units from the mocks and picks challenges to redo.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import numpy as np
+from sklearn.metrics import confusion_matrix, r2_score
+
+y_true = np.array([1, 0, 1, 1, 0, 0, 1, 0, 1, 0])
+y_pred = np.array([1, 0, 0, 1, 1, 0, 1, 0, 0, 0])
+tn, fp, fn, tp = confusion_matrix(y_true, y_pred).ravel()
+print(tp, fp, fn, tn)                          # 3 1 2 4
+print(&quot;precision&quot;, tp / (tp + fp), &quot;recall&quot;, tp / (tp + fn))
+
+y = np.array([3.0, 5.0, 7.0, 9.0]); pred = np.array([2.5, 5.5, 7.0, 8.0])
+print(r2_score(y, pred))                       # 0.925</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>MSE of errors 1, −2, 3.</li><li>Standardize train and test with the training mean and sd.</li><li>Entropy of a 4 / 4 split.</li><li>Fix R² (subtract the mean in SS_tot).</li><li>Count TP, FP, FN, TN.</li><li>Parameters of a 784 → 128 → 10 network.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A model's errors are 2, −3 and 4. What is the sum of squared errors? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) 14/3 ≈ 4.67. 2) (X − mu) / sd for both, with the training mu and sd. 3) 1 bit. 4) ss_tot = np.sum((y − y.mean()) ** 2), R² = 0.925. 5) 3, 1, 2, 4. 6) 100,480 + 1,290 = 101,770. Contest: 4 + 9 + 16 = 29 → 029.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What are your three weakest units, and what will you redo first?</li><li>Name two things to do in the last five minutes of Part 2.</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Answers vary. Restart and run all, and check that the submission has the right format and length.</div></details>
+</div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+<div class="sec-h"><h2>Teaching notes</h2><p>Things to know before you teach this unit.</p></div>
+<div class="qa">
+<div class="box"><h4>Common snags</h4><ul><li>A blind guess on five options is worth the same as a blank (1.5 points). Guess only after ruling something out, and never guess a fill-in.</li><li>Fill-ins are three digits: 23 is entered as 023. The course accepts both.</li><li>Students who polish one coding task run out of time. Insist on a baseline for every task first.</li><li>Leakage hides in preprocessing: scalers, imputers and encoders must be fit on training data only.</li><li>Labels versus probabilities: read the submission format twice.</li><li>Notebooks that only work because of an old variable fail after Restart and run all. Make it a habit.</li></ul></div>
+<div class="box"><h4>After the course</h4><ul><li><b>Before Round 1 (Feb 19, 2027):</b> redo missed challenges by unit, retake the mocks under time, and repeat each unit's boss round.</li><li><b>Round 2 and beyond:</b> by invitation, in spring, with some problems needing a GPU. Students who qualify should revisit Units 7 to 10 and train small PyTorch models in Colab with a GPU runtime.</li><li><b>Certificates:</b> students who finish all units can print a course certificate from the Classroom Edition.</li></ul></div><div class="box"><h4>The notebooks</h4><ul><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit11-lesson2.ipynb">Lesson 11.2 coding mock in Colab</a> (or <a href="notebooks/unit11-lesson2.ipynb" download>download it</a>). Seven tasks, each with a check cell, and a final cell that counts the score.</li><li>Lessons 11.1, 11.3 and 11.4 need no notebook: students work on paper and in the browser.</li></ul></div>
+</div>
+<h3 style="margin-top:40px">Sources</h3>
+<ul class="src">
+<li><a href="https://www.usaaio.org/usa-na-aio/syllabus">USA-NA-AIO syllabus</a>: every topic, from Python and data tools to transformers</li>
+<li><a href="https://www.usaaio.org/2027-usa-na-aio#round-1">2027 Round 1 rules</a>: two parts, timing, scoring, Colab</li>
+<li><a href="https://www.usaaio.org/2027-usa-na-aio">2027 USA-NA-AIO page</a>: Round 2, camp and team selection</li>
+<li><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: common pitfalls (data leakage)</a></li>
+</ul>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span>AI Olympiad Prep · Advanced level, Unit 11 · CyberTeaches</span><span>Lessons are 50 minutes, taught live</span></div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const txt = b.parentElement.querySelector('pre').innerText;
+      try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select text to copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>

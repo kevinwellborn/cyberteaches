@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USA AI Olympiad Prep, Unit 11: Mock Exams | CyberTeaches</title>
+<meta name="description" content="Free USA AI Olympiad prep for high school, Unit 11: mock exams in the Round 1 format, a non-coding mock, a coding mock with a Colab notebook, a harder Round 2-style mock, and a final review of every unit.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://cyberteaches.com/ai-olympiad/unit-11/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CyberTeaches">
+<meta property="og:title" content="USA AI Olympiad Prep, Unit 11: Mock Exams | CyberTeaches">
+<meta property="og:description" content="Free USA AI Olympiad prep for high school, Unit 11: mock exams in the Round 1 format, a non-coding mock, a coding mock with a Colab notebook, a harder Round 2-style mock, and a final review of every unit.">
+<meta property="og:url" content="https://cyberteaches.com/ai-olympiad/unit-11/">
+<meta property="og:image" content="https://cyberteaches.com/yt-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: a friendly, focused course a 9th grader works through alone or in class
+   IDEA an interactive Python course: lesson sidebar, readable steps, live code you can run and get checked
+   PICTURE the live code runner itself, plus a draggable line-fitting playground in Lesson 4
+   COLOUR white, blue-leaning neutrals, CyberTeaches deep blue #1f45c4 / #7d9dff, green for passed
+   TYPE Plus Jakarta Sans headings, Inter body, JetBrains Mono code
+   LAYOUT laptop: sticky lesson sidebar left, lesson column right; phone: lesson tabs on top, one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1120);
+--ink:light-dark(#0f1a33,#e7ecf8);
+--mut:light-dark(#4a5672,#a3aecb);
+--acc:light-dark(#1f45c4,#7d9dff);
+--accs:light-dark(#e9eefc,#18234a);
+--sur:light-dark(#f5f7fc,#131a2e);
+--line:light-dark(#dfe5f2,#253050);
+--ok:light-dark(#0f7a55,#5fd3a6);
+--oks:light-dark(#e3f6ee,#12352a);
+--bad:light-dark(#b42318,#ff8a80);
+--bads:light-dark(#fdecea,#3a1a1a);
+--ed:#0f1a33;--edink:#e7ecf8}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.2vw,46px);text-wrap:balance}
+h2{font-size:clamp(24px,2.6vw,30px);margin:44px 0 12px}
+h3{font-size:19px;margin:0 0 6px}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:var(--sur);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+button{font:600 15px Inter,sans-serif;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .in{display:flex;align-items:center;gap:16px;padding:10px max(3vw,16px);flex-wrap:wrap}
+.logo{font:800 17px "Plus Jakarta Sans",sans-serif;display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border:2px solid var(--bg);border-radius:50%}
+.prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);white-space:nowrap}
+.prog .track{width:140px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog .fill{height:100%;background:var(--ok);width:0;transition:width .4s}
+.py{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;white-space:nowrap}
+.py b{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.py.on b{background:var(--ok)}
+.py.load b{background:#e0a100}
+.shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1240px;margin:0 auto}
+aside{position:sticky;top:57px;align-self:start;height:calc(100vh - 57px);overflow:auto;padding:28px 18px 28px max(3vw,16px);border-right:1px solid var(--line)}
+aside .u{font-size:13px;color:var(--mut);margin-bottom:12px}
+.ln{display:block;text-decoration:none;color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:6px;border:1px solid transparent}
+.ln:hover{background:var(--sur)}
+.ln.cur{background:var(--accs);border-color:color-mix(in srgb,var(--acc) 30%,transparent)}
+.ln .k{font:700 13px "Plus Jakarta Sans";color:var(--acc)}
+.ln .t{display:block;font-weight:600;line-height:1.3;margin:2px 0 6px}
+.ln .m{font-size:13px;color:var(--mut)}
+.ln .m.done{color:var(--ok);font-weight:600}
+main{padding:36px clamp(16px,4vw,56px) 80px;max-width:860px}
+.lead{font-size:19px;color:var(--mut);margin:14px 0 18px}
+.goals{background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:20px 0}
+.goals ul{margin:6px 0 0;padding-left:20px}
+.goals li{margin:3px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--accs);color:var(--acc);white-space:nowrap}
+.cell{border:1px solid var(--line);border-radius:14px;margin:18px 0 22px;overflow:hidden;background:var(--bg)}
+.cell .hd{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--sur);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cell .hd .lab{font-weight:600;font-size:14px}
+.cell .hd .st{margin-left:auto;font-size:13px;font-weight:600;white-space:nowrap}
+.cell.passed{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.cell.passed .hd{background:var(--oks)}
+.cell.passed .st{color:var(--ok)}
+.task{padding:14px 16px 4px}
+.task p:last-child{margin-bottom:10px}
+textarea{display:block;width:100%;border:0;margin:0;resize:vertical;background:var(--ed);color:var(--edink);font:14.5px/1.6 "JetBrains Mono",monospace;padding:14px 16px;tab-size:4;min-height:90px;white-space:pre;overflow-x:auto}
+.bar{display:flex;gap:8px;padding:10px 12px;flex-wrap:wrap;border-top:1px solid var(--line);align-items:center}
+.b{min-height:40px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.b:hover{border-color:var(--acc);color:var(--acc)}
+.b.pri{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.b.pri:hover{color:var(--bg);filter:brightness(1.1)}
+.b.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.b:disabled{opacity:.55;cursor:wait}
+.bar .sp{flex:1}
+.out{margin:0;padding:12px 16px;font:14px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;border-top:1px solid var(--line);background:var(--sur)}
+.out:empty{display:none}
+.out.err{color:var(--bad);background:var(--bads)}
+.out.good{color:var(--ok);background:var(--oks)}
+.hint{padding:10px 16px;border-top:1px dashed var(--line);font-size:15px;color:var(--mut)}
+.hint pre{margin:6px 0 0;font:13.5px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink)}
+.quiz{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:18px 0 22px}
+.quiz .q{font-weight:600;margin-bottom:10px}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:500}
+.opt:hover{border-color:var(--acc)}
+.opt.right{border-color:var(--ok);background:var(--oks);color:var(--ok);font-weight:600}
+.opt.wrong{border-color:var(--bad);background:var(--bads);color:var(--bad)}
+.fb{margin-top:10px;font-size:15px;color:var(--mut)}
+.fill{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fill input{font:16px "JetBrains Mono",monospace;width:7em;min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.callout{border-left:4px solid var(--acc);background:var(--accs);padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.callout p:last-child{margin:0}
+.ai{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.ai div{border:1px solid var(--line);border-radius:12px;padding:14px}
+.ai div:nth-child(2){border-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.ai div:nth-child(3){background:var(--accs)}
+.ai b{display:block;font-family:"Plus Jakarta Sans";font-size:17px}
+.ai span{font-size:14px;color:var(--mut)}
+.fit{border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
+.fig{position:relative;height:300px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.ctl label{font-size:14px;color:var(--mut);display:flex;justify-content:space-between}
+.ctl label b{color:var(--ink);font-family:"JetBrains Mono"}
+input[type=range]{width:100%;accent-color:var(--acc);height:32px}
+.mse{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-top:8px}
+.mse b{font:800 30px "Plus Jakarta Sans";white-space:nowrap}
+.mse span{color:var(--mut);font-size:14px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font-weight:600}
+.nav a.pri{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.tabs{display:none}
+.note{font-size:13.5px;color:var(--mut)}
+@media (max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}aside{display:none}.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px max(3vw,16px);border-bottom:1px solid var(--line);position:sticky;top:57px;background:var(--bg);z-index:4}.tabs a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}.tabs a.cur{background:var(--acc);color:var(--bg);border-color:var(--acc)}}
+.sbar{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.sbar .sl{font-weight:600;color:var(--acc)}
+.sbar .sn{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+.dots{display:flex;gap:4px;margin-bottom:28px}
+.dots a{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.dots a.past{background:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.dots a.on{background:var(--acc)}
+.slide{min-height:min(56vh,520px)}
+.slide>h2:first-child{margin-top:0}
+.exlist{list-style:none;padding-left:0!important}
+.exlist a{text-decoration:none;font-weight:500}
+.nav{position:sticky;bottom:0;background:var(--bg);padding-bottom:14px}
+.lv{font:700 13px "Plus Jakarta Sans";color:var(--acc);background:var(--accs);padding:4px 10px;border-radius:99px}
+.trolink{font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;color:var(--ink)}
+.prog .fill{background:linear-gradient(90deg,var(--acc),color-mix(in srgb,var(--acc) 60%,var(--ok)))}
+.stars{letter-spacing:1px;font-size:13px}
+.star{color:var(--line)}
+.star.on{color:#f5b700}
+.stars.big{font-size:20px}
+.stars.huge{font-size:44px;margin:6px 0 0;letter-spacing:6px}
+.ln.tro{border:1px dashed var(--line);margin-top:10px}
+.qh{display:flex;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
+.qh .lab{font-weight:700;color:var(--acc)}
+.qh .st,.bhd .st{color:var(--mut);font-size:13px;font-weight:600;white-space:nowrap}
+.ro{margin:0 0 12px;background:var(--ed);color:var(--edink);border-radius:10px;padding:12px 14px;font:14.5px/1.6 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto}
+.outp{margin-top:10px;background:var(--oks);color:var(--ok)}
+.cell.bug .hd{background:var(--bads)}
+.cell.bug.passed .hd{background:var(--oks)}
+.olist{list-style:none;margin:0;padding:6px 14px 12px;display:grid;gap:8px}
+.oline{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:6px 8px 6px 12px;background:var(--bg)}
+.oline code{flex:1;background:none;border:0;font-size:14.5px;white-space:pre;overflow-x:auto}
+.oline.good{border-color:var(--ok);background:var(--oks)}
+.omv{display:flex;gap:6px}
+.b.sm{min-height:40px;min-width:44px;padding:0 10px}
+.b.big{min-height:52px;padding:0 26px;font-size:17px}
+.boss{border-radius:16px;margin:18px 0;overflow:hidden;background:linear-gradient(160deg,#1f45c4,#0f1a33);color:#fff}
+.bhd{display:flex;justify-content:space-between;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,.15)}
+.bhd .lab{font-weight:700}
+.boss .bhd .st{color:#c9d5ff}
+.barea{padding:22px 22px 26px}
+.barea h2{margin:0 0 10px;color:#fff}
+.barea p{color:#dbe3ff}
+.boss .b.pri{background:#fff;color:#1f45c4;border-color:#fff}
+.boss .b{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btop{display:flex;justify-content:space-between;gap:12px;align-items:center;font-weight:600;color:#dbe3ff;flex-wrap:wrap}
+.timer{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:conic-gradient(#ffd34d var(--p),rgba(255,255,255,.15) 0);color:#fff;font:800 15px "Plus Jakarta Sans";position:relative}
+.timer::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#16286e}
+.timer{isolation:isolate}
+.timer::before{z-index:-1}
+.bq{margin:18px 0;background:rgba(0,0,0,.25);border-radius:12px;padding:18px;font:600 22px/1.5 "JetBrains Mono",monospace;white-space:pre;overflow-x:auto;color:#fff}
+.boss .fill input{background:#fff;color:#0f1a33;border-color:#fff;width:8em}
+.boss .fb{color:#ffd34d;font-weight:600}
+.bigscore{font:800 56px "Plus Jakarta Sans";color:#fff!important;margin:0}
+.bigscore span{font-size:22px;color:#c9d5ff}
+#toasts{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;display:grid;gap:8px;justify-items:center;pointer-events:none}
+.toast{padding:10px 18px;border-radius:99px;font-weight:700;font-size:15px;background:var(--ink);color:var(--bg);box-shadow:0 10px 24px -10px rgba(0,0,0,.4);opacity:0;transform:translateY(12px) scale(.96);transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.in{opacity:1;transform:none}
+.toast.xp{background:var(--ok)}
+.toast.lvl{background:var(--acc);font-size:16px}
+.toast.badge{background:#f5b700;color:#2a1f00}
+.trow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.tcard{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid}
+.tcard .tk{font-size:13px;color:var(--mut)}
+.tcard b{font:800 34px "Plus Jakarta Sans"}
+.tcard span:last-child{font-size:13.5px;color:var(--mut)}
+.slist{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:var(--ink)}
+.srow .note{grid-column:1/-1}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.badge{border:1px dashed var(--line);border-radius:14px;padding:14px;display:grid;gap:2px;opacity:.6}
+.badge.on{border-style:solid;border-color:#f5b700;opacity:1;background:color-mix(in srgb,#f5b700 10%,var(--bg))}
+.badge .medal{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--mut);font-weight:800;margin-bottom:6px}
+.badge.on .medal{background:#f5b700;color:#2a1f00}
+.badge span:last-child{font-size:13.5px;color:var(--mut)}
+.levels{display:flex;flex-wrap:wrap;gap:8px}
+.levels span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--mut)}
+.levels span.on{background:var(--accs);color:var(--acc);border-color:transparent}
+.levels small{font-weight:400}
+.linkbtn{background:none;border:0;color:var(--bad);text-decoration:underline;padding:0;font:inherit;min-height:32px}
+.game{background:color-mix(in srgb,#f5b700 8%,var(--bg))}
+@media (max-width:700px){.trow{grid-template-columns:repeat(2,minmax(0,1fr))}.trolink{display:none}}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.turnin{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-top:28px;background:var(--sur)}
+.turnin h2{margin:0 0 8px;font-size:22px}
+#pcode{margin-top:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0;font-size:13px}
+.crumb{font-weight:600;font-size:15px;color:var(--mut);text-decoration:none;padding-left:12px;border-left:1px solid var(--line)}
+.ln.soon,.srow.soon{opacity:.55}
+@media (max-width:600px){.prog .track{width:70px}.py{display:none}.ai,.ctl{grid-template-columns:minmax(0,1fr)}textarea{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.prog .fill{transition:none}}
+</style>
+<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=5"><script defer src="/assets/site-nav.js?v=5"></script><!--/ct-nav-head-->
+</head>
+<body>
+<!--ct-nav--><div class="ctn" role="banner"><a class="ctn-skip" href="#main">Skip to main content</a><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd"><summary>Courses</summary><div class="ctn-panel ctn-wide"><div class="ctn-group ctn-class"><h3>Classroom courses<small>For teachers and their classes</small></h3><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/apcsp/">AP CSP Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition<small>USAAIO Round 1 prep, real Python</small></a><a href="/academy/apnetworking/">AP Networking Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/">Rover Coding<small>Block coding puzzles</small></a><a href="/academy/python/">Python Quest<small>Type real Python</small></a><a href="/app-builder/">App Builder<small>Build your own app</small></a></div><div class="ctn-group ctn-self"><h3>Self-study courses<small>Learn on your own, at your pace</small></h3><a href="/apcybersecurity/">AP Cybersecurity (self-study)<small>Goes with the book</small></a><a href="/apcsp/">AP CSP (self-study)<small>Topic videos and study guide</small></a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking (self-study)<small>Labs, practice exams, syllabus</small></a><a href="/securityplus/">CompTIA Security+</a></div><div class="ctn-group"><h3>Practice and games<small>Use with either kind</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd"><summary>For teachers</summary><div class="ctn-panel"><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a><a href="/homeschool/">Homeschool</a><a href="/vocabulary/">Vocabulary lists</a></div></details><a class="" href="/cte/">For districts</a><details class="ctn-dd"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="/#book">Books</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></div></details><a class="ctn-award" href="/award-tracker/"><img src="/award-tracker-icon.png" alt="" width="22" height="22">Award Tracker</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div><nav class="ctn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ai-olympiad/">Python for AI</a></li><li><span aria-current="page">Mock Exams</span></li></ol></nav><div class="ctn-ed ctn-ed-self"><div class="ctn-ed-in"><span class="ctn-ed-badge">Self-study course</span><span class="ctn-ed-txt"><b>AI Olympiad self-study course, Unit 11</b>: locked for now. Unit 1 is free; Units 2 and up open in a teacher's class.</span><a class="ctn-ed-twin" href="/academy/aiolympiad/">Teaching a class? Classroom Edition →</a><a class="ctn-ed-cmp" href="/#compare">Which one is for me?</a></div></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
+<header class="top"><div class="in">
+<a class="logo" href="../../" title="CyberTeaches home"><img src="../../logo.png" alt="" width="26" height="26" style="border-radius:7px">CyberTeaches</a><a class="crumb" href="#lesson-1">AI Olympiad Prep</a>
+<span class="py" id="py"><b></b><span>Python loads when you press Run</span></span>
+<div class="prog"><span class="lv" id="lvl">Lv 1 · Rookie</span><span id="progtxt">0 XP</span><div class="track"><div class="fill" id="progfill"></div></div><a class="trolink" href="#trophies">Trophies</a></div>
+</div></header>
+<nav class="tabs" id="tabs"></nav>
+<div class="shell">
+<aside><div class="u">USA AI Olympiad prep · Advanced, Unit 11: Mock Exams · Grades 9 to 12</div><div id="side"></div>
+<p style="margin-top:18px"><a href="../unit-10/">← Unit 10, Language and Transformers</a></p><p class="note" style="margin-top:18px">Progress, XP and badges are saved in this browser only.</p></aside>
+<div id="toasts" aria-live="polite"></div>
+<main id="main"><h1>Mock Exams</h1><p class="lead">Loading lessons…</p></main>
+</div>
+
+<script>
+{
+const L = [{"id":"lesson-1","boss":1,"title":"Mock Round 1: Non-Coding","mins":50,"lead":"Practice Round 1 Part 1 under contest rules: 20 problems in 60 minutes, five-option multiple choice or 000 to 999 fill-ins, with 1.5 points for a blank.","goals":["Know the Part 1 format and scoring","Decide when to guess and when to leave a blank","Budget about 3 minutes a problem","Solve mixed problems from every unit"],"blocks":[{"t":"h","x":"The format of Part 1"},{"t":"raw","x":"<p>Round 1 has two parts. <b>Part 1</b> is non-coding: <b>60 minutes</b> for <b>20 problems</b>, taken in the contest app with lockdown on. Each problem is either <b>multiple choice with five options</b> or a <b>fill-in</b> whose answer is a whole number from <b>000 to 999</b>, typed with three digits.</p>\n      <p>Scoring: <b>7.5 points</b> for a right answer, <b>0</b> for a wrong one, and <b>1.5</b> for a blank, out of 150. Check the official <a href=\"https://www.usaaio.org/2027-usa-na-aio\" target=\"_blank\" rel=\"noopener\">USAAIO rules page</a> for the current details.</p>"},{"t":"quiz","q":"A model scores 99% on its training data and 70% on test data. What is the most likely problem?","o":["Overfitting","Underfitting","The learning rate is too small","The test set is too large","The classes are perfectly balanced"],"a":0,"why":"A big gap between training and test scores means the model memorized the training data. (Unit 4)"},{"t":"h","x":"To guess or to leave it blank?"},{"t":"raw","x":"<p>A blank is worth 1.5 points. A pure guess among 5 options is right 1 time in 5, so it is worth 7.5 ÷ 5 = 1.5 points on average: the same as a blank. But if you can <b>rule out even one option</b>, a guess among the other 4 is worth 7.5 ÷ 4 ≈ 1.9 points, more than the blank. So:</p>\n      <ul><li>No idea at all: leaving it blank is just as good, and less risky.</li><li>Ruled out one or more options: guess.</li><li>Fill-in answers cannot be guessed, so a blank beats a wild number.</li></ul>\n      <p>Timing: 60 minutes for 20 problems is 3 minutes each. Do a first pass for the quick ones, mark the rest, and come back.</p>"},{"t":"run","code":"right, wrong, blank = 14, 3, 3\nprint(\"score:\", right * 7.5 + wrong * 0 + blank * 1.5)\nprint(\"value of a pure guess:\", 7.5 / 5, \" after ruling out one:\", round(7.5 / 4, 2))"},{"t":"quiz","q":"Which method is <b>unsupervised</b>?","o":["k-means clustering","Logistic regression","A random forest classifier","Linear regression","A support vector machine"],"a":0,"why":"k-means finds groups without labels. The others all learn from labeled examples. (Unit 5)"},{"t":"h","x":"How to use this mock"},{"t":"raw","x":"<p>The 12 challenges below are Round 1-style problems from every unit: metrics, calculus, regularization, trees, networks, convolutions, attention and probability. Your teacher may add 8 paper problems to make a full 20-problem, 60-minute mock.</p>\n      <p>Work on paper first, as on contest day, then type your answer. For fill-ins, the course accepts the number with or without leading zeros.</p>"},{"t":"callout","x":"<p>After the mock, redo every problem you missed without a time limit, and write down which unit it came from. That list is your review plan.</p>"},{"t":"quiz","q":"Compared with Ridge (L2), what does Lasso (L1) regularization tend to do?","o":["Set some weights exactly to zero","Make every weight larger","Remove the bias term","Turn regression into classification","Add more features"],"a":0,"why":"The L1 penalty pushes small weights all the way to 0, which also selects features. (Unit 5)"},{"t":"quiz","q":"How does the number of attention scores in one head grow as the sequence gets longer?","o":["With the square of the length","Linearly with the length","It stays the same","With the square root of the length","Exponentially with the length"],"a":0,"why":"Every token is scored against every token: n × n. Double the length, four times the scores. (Unit 10)"},{"t":"order","title":"Put the lines in order","task":"Put the steps of 5-fold cross-validation in order.","lines":["Split the training data into 5 folds","Train on 4 of the folds","Score the model on the fold that was left out","Repeat so every fold is left out once, then average the 5 scores"]},{"t":"fill","q":"Contest-style question. A tree node holds 2 examples of class A and 8 of class B. What is its Gini impurity × 1000? Enter it as three digits.","a":"320","why":"1 − (0.2² + 0.8²) = 0.32, so 320."},{"t":"callout","x":"<p><b>Remember.</b> Part 1 is 20 problems in 60 minutes: five-option multiple choice or 000–999 fill-ins, scored 7.5 right, 0 wrong, 1.5 blank. A blind guess is worth the same as a blank, so guess only after ruling something out. Budget 3 minutes a problem and make a first pass for the quick ones.</p>"}]},
+{"id":"lesson-2","boss":2,"title":"Mock Round 1: Coding","mins":50,"lead":"Practice Round 1 Part 2: 75 minutes of coding in Colab on CPUs. Clean data, submit a baseline, write a metric, avoid leakage, tune and submit the right format.","goals":["Submit a working baseline early","Write a metric from scratch","Avoid data leakage","Tune with cross-validation and submit the requested format"],"blocks":[{"t":"h","x":"The format of Part 2"},{"t":"raw","x":"<p><b>Part 2</b> is coding: <b>75 minutes</b>. You read the tasks and submit answers on the contest site, and you write and run code in <b>Google Colab</b>. All code must run on <b>CPUs</b>: GPUs are neither needed nor allowed in Round 1.</p>\n      <p>The 7 coding challenges below are in the same style, and you can also do them in Colab, the way the contest works:</p>\n      <p><a href=\"https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit11-lesson2.ipynb\" target=\"_blank\" rel=\"noopener\" style=\"display:inline-block;padding:9px 14px;border-radius:10px;background:#334155;color:#fff;font-weight:700;text-decoration:none\">Open the coding mock in Colab ↗</a></p>\n      <p style=\"font-size:.9em\">If the link is blocked, <a href=\"/academy/aiolympiad/notebooks/unit11-lesson2.ipynb\" download>download the notebook</a> and use File → Upload notebook in Colab.</p>"},{"t":"quiz","q":"Where and how does Round 1 Part 2 run?","o":["In Google Colab, on CPUs only","On your own laptop with any software","In Colab with a required GPU","On paper","In a chatbot"],"a":0,"why":"Round 1 code must run on CPUs, so keep models small enough to train in minutes."},{"t":"h","x":"A workflow that scores points"},{"t":"raw","x":"<ol><li><b>Read every task first</b>, including how it is scored and what format the answer must be in.</li>\n      <li><b>Get a simple baseline working and submitted</b> (for example, logistic regression or a random forest with default settings). A working answer beats a perfect one that is not finished.</li>\n      <li><b>Improve</b> with scaling, tuning or a better model, checking on a validation split or with cross-validation, never on the test set.</li>\n      <li>Set <code>random_state</code> so results repeat, and before time runs out use <b>Runtime → Restart and run all</b> to make sure your notebook works top to bottom.</li></ol>"},{"t":"run","code":"import time\nstart = time.time()\nfrom sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.linear_model import LogisticRegression\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nbase = LogisticRegression(max_iter=5000).fit(X_train, y_train)\nprint(\"baseline accuracy:\", round(base.score(X_test, y_test), 3), \" time:\", round(time.time() - start, 1), \"s\")"},{"t":"quiz","q":"A cell fails with \"shapes (100,30) and (20,) not aligned\". What should you do first?","o":["Print the shapes of the arrays in that line","Restart Colab and hope","Switch to a different model","Delete the cell","Lower the learning rate"],"a":0,"why":"Shape errors are fixed by looking at shapes. Here 30 features meet 20 weights."},{"t":"h","x":"Habits that prevent lost points"},{"t":"raw","x":"<ul><li>Print <code>.shape</code> whenever something breaks. Most errors are shape errors.</li><li>Fit scalers, encoders and imputers on the <b>training</b> data only, or use a pipeline.</li><li>Submit exactly what is asked: labels, not probabilities; the right length; the right order.</li><li>Keep a cell that recomputes your final answer from scratch, so you can trust it.</li></ul>"},{"t":"callout","x":"<p>Time yourself: try to finish all seven coding challenges in 75 minutes.</p>"},{"t":"ex","bug":true,"id":"6a","title":"Task 4: a leak in the scaler","task":"This code fits the scaler on <b>all</b> of X, so test-set information leaks into training. Fix the bug so the scaler is fit on <code>X_train</code> only.","start":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nscaler = StandardScaler().fit(X)\nmodel = LogisticRegression(max_iter=5000).fit(scaler.transform(X_train), y_train)\nprint(model.score(scaler.transform(X_test), y_test))\n","test":"import numpy as np\nassert np.allclose(scaler.mean_, X_train.mean(axis=0)), \"The scaler should be fit on X_train only\"","hint":"scaler = StandardScaler().fit(X_train)","sol":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import LogisticRegression\n\nscaler = StandardScaler().fit(X_train)\nmodel = LogisticRegression(max_iter=5000).fit(scaler.transform(X_train), y_train)\nprint(model.score(scaler.transform(X_test), y_test))\n"},{"t":"ex","bug":true,"id":"6b","title":"Task 7: wrong submission format","task":"The task asks for an array of <b>0/1 labels</b>, but this code submits probabilities. Fix the bug.","start":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.ensemble import RandomForestClassifier\nimport numpy as np\n\nmodel = RandomForestClassifier(n_estimators=100, random_state=0).fit(X_train, y_train)\n# The task says: submit an array of 0/1 labels for X_test\nsubmission = model.predict_proba(X_test)[:, 1]\nprint(submission[:10], len(submission))\n","test":"import numpy as np\nsub = np.asarray(submission)\nassert len(sub) == len(X_test), \"There should be one label per test example\"\nassert set(np.unique(sub)) <= {0, 1}, f\"The submission has values like {sub[:3]}. Submit labels with model.predict(X_test)\"","hint":"submission = model.predict(X_test)","sol":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.ensemble import RandomForestClassifier\nimport numpy as np\n\nmodel = RandomForestClassifier(n_estimators=100, random_state=0).fit(X_train, y_train)\n# The task says: submit an array of 0/1 labels for X_test\nsubmission = model.predict(X_test)\nprint(submission[:10], len(submission))\n"},{"t":"order","title":"Put the lines in order","task":"Put a strong Part 2 workflow in order.","lines":["Read every task and how it is scored","Get a simple baseline working and submitted","Improve the model, checking on validation data","Restart and run all cells before time is up"]},{"t":"ex","bug":false,"id":"6c","title":"Task 1: clean the ages","task":"Fill the missing ages with the <b>median</b> age, then store how many people are <b>older than 30</b> in <code>n_older</code>.","start":"import numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"Ana\", \"Ben\", \"Cy\", \"Dee\", \"Eli\", \"Fay\", \"Gus\"],\n                   \"age\": [25, np.nan, 41, 33, np.nan, 29, 52],\n                   \"score\": [88, 92, 75, 80, 95, 70, 85]})\n\ndf[\"age\"] = df[\"age\"]   # fill the missing values with the median\nn_older = 0\nprint(df)\nprint(n_older)\n","test":"assert df[\"age\"].isna().sum() == 0, \"There are still missing ages. Use df['age'].fillna(df['age'].median())\"\nassert df[\"age\"].tolist()[1] == 33.0, f\"The median age is 33, but the first missing value became {df['age'].tolist()[1]}\"\nassert n_older == 5, f\"n_older is {n_older}. Count (df['age'] > 30)\"","hint":"df[\"age\"] = df[\"age\"].fillna(df[\"age\"].median())\nn_older = int((df[\"age\"] > 30).sum())","sol":"import numpy as np\nimport pandas as pd\n\ndf = pd.DataFrame({\"name\": [\"Ana\", \"Ben\", \"Cy\", \"Dee\", \"Eli\", \"Fay\", \"Gus\"],\n                   \"age\": [25, np.nan, 41, 33, np.nan, 29, 52],\n                   \"score\": [88, 92, 75, 80, 95, 70, 85]})\n\ndf[\"age\"] = df[\"age\"].fillna(df[\"age\"].median())\nn_older = int((df[\"age\"] > 30).sum())\nprint(df)\nprint(n_older)"},{"t":"ex","bug":false,"id":"6d","title":"Task 2: a quick baseline","task":"Train <code>LogisticRegression(max_iter=5000)</code> on the training data and store its <b>test</b> accuracy in <code>acc</code>. It must be above 0.93.","start":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = None   # create and fit the model\nacc = 0\nprint(acc)\n","test":"from sklearn.linear_model import LogisticRegression\nassert isinstance(model, LogisticRegression), \"model should be a fitted LogisticRegression\"\nassert abs(acc - model.score(X_test, y_test)) < 1e-12, \"Store model.score(X_test, y_test) in acc\"\nassert acc > 0.93, f\"acc is {acc}\"","hint":"model = LogisticRegression(max_iter=5000).fit(X_train, y_train)\nacc = model.score(X_test, y_test)","sol":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.linear_model import LogisticRegression\n\nmodel = LogisticRegression(max_iter=5000).fit(X_train, y_train)\nacc = model.score(X_test, y_test)\nprint(acc)"},{"t":"ex","bug":false,"id":"6e","title":"Task 3: F1 from scratch","task":"Write <code>f1(y_true, y_pred)</code> without scikit-learn: F1 = 2 · precision · recall ÷ (precision + recall), with class 1 as positive.","start":"import numpy as np\n\ndef f1(y_true, y_pred):\n    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)\n    tp = np.sum((y_true == 1) & (y_pred == 1))\n    fp = np.sum((y_true == 0) & (y_pred == 1))\n    fn = np.sum((y_true == 1) & (y_pred == 0))\n    return 0   # replace\n\nprint(f1([1, 1, 0, 1, 0, 0], [1, 0, 0, 1, 1, 0]))\n","test":"from sklearn.metrics import f1_score\nimport numpy as np\nfor seed in range(3):\n    r = np.random.default_rng(seed)\n    a, b = r.integers(0, 2, 50), r.integers(0, 2, 50)\n    assert abs(f1(a, b) - f1_score(a, b)) < 1e-9, f\"f1 gives {f1(a, b):.4f} but the answer is {f1_score(a, b):.4f}\"","hint":"precision = tp / (tp + fp); recall = tp / (tp + fn)\n    return 2 * precision * recall / (precision + recall)","sol":"import numpy as np\n\ndef f1(y_true, y_pred):\n    y_true, y_pred = np.asarray(y_true), np.asarray(y_pred)\n    tp = np.sum((y_true == 1) & (y_pred == 1))\n    fp = np.sum((y_true == 0) & (y_pred == 1))\n    fn = np.sum((y_true == 1) & (y_pred == 0))\n    precision = tp / (tp + fp)\n    recall = tp / (tp + fn)\n    return 2 * precision * recall / (precision + recall)\n\nprint(f1([1, 1, 0, 1, 0, 0], [1, 0, 0, 1, 1, 0]))"},{"t":"ex","bug":false,"id":"6f","title":"Task 5: pick k with cross-validation","task":"For k in [1, 3, 5, 7, 9], compute the mean 5-fold cross-validation accuracy of <code>make_pipeline(StandardScaler(), KNeighborsClassifier(k))</code> on the <b>training</b> data. Store the best k in <code>best_k</code>.","start":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\n\nscores = {}\nfor k in [1, 3, 5, 7, 9]:\n    pass   # scores[k] = mean CV accuracy\nbest_k = 1\nprint(scores, best_k)\n","test":"from sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\nref = {k: cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(k)), X_train, y_train, cv=5).mean() for k in [1, 3, 5, 7, 9]}\nassert len(scores) == 5, \"Fill scores for all five values of k\"\nassert best_k == max(ref, key=ref.get), f\"best_k is {best_k}, but the best mean CV score is at k = {max(ref, key=ref.get)}\"","hint":"scores[k] = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(k)), X_train, y_train, cv=5).mean()\nbest_k = max(scores, key=scores.get)","sol":"from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\n\nX, y = load_breast_cancer(return_X_y=True)\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=0, stratify=y)\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\n\nscores = {}\nfor k in [1, 3, 5, 7, 9]:\n    scores[k] = cross_val_score(make_pipeline(StandardScaler(), KNeighborsClassifier(k)), X_train, y_train, cv=5).mean()\nbest_k = max(scores, key=scores.get)\nprint(scores, best_k)"},{"t":"ex","bug":false,"id":"6g","title":"Task 6: logistic regression by hand","task":"The task forbids scikit-learn models. Fill in the gradients of the average cross-entropy loss: <code>dw = X.T @ (p − y) / n</code> and <code>db = mean(p − y)</code>. Training accuracy must reach 0.85.","start":"import numpy as np\nfrom sklearn.datasets import make_classification\n\nX, y = make_classification(n_samples=400, n_features=5, n_informative=3, random_state=1)\nX = (X - X.mean(axis=0)) / X.std(axis=0)\nw, b, lr = np.zeros(5), 0.0, 0.5\nfor step in range(500):\n    p = 1 / (1 + np.exp(-(X @ w + b)))\n    dw = np.zeros(5)   # replace\n    db = 0.0           # replace\n    w -= lr * dw\n    b -= lr * db\nacc = ((X @ w + b > 0).astype(int) == y).mean()\nprint(acc)\n","test":"assert acc > 0.85, f\"acc is {acc}. Use dw = X.T @ (p - y) / len(y) and db = np.mean(p - y)\"","hint":"dw = X.T @ (p - y) / len(y)\n    db = np.mean(p - y)","sol":"import numpy as np\nfrom sklearn.datasets import make_classification\n\nX, y = make_classification(n_samples=400, n_features=5, n_informative=3, random_state=1)\nX = (X - X.mean(axis=0)) / X.std(axis=0)\nw, b, lr = np.zeros(5), 0.0, 0.5\nfor step in range(500):\n    p = 1 / (1 + np.exp(-(X @ w + b)))\n    dw = X.T @ (p - y) / len(y)\n    db = np.mean(p - y)\n    w -= lr * dw\n    b -= lr * db\nacc = ((X @ w + b > 0).astype(int) == y).mean()\nprint(acc)\n"},{"t":"fill","q":"Contest-style question. train_test_split with test_size=0.2 on 569 rows puts how many rows in the test set? (It rounds up.) Enter it as three digits.","a":"114","why":"0.2 × 569 = 113.8, rounded up to 114."},{"t":"callout","x":"<p><b>Remember.</b> Part 2 is 75 minutes of coding in Colab on CPUs. Read every task, submit a baseline early, then improve using validation, never the test set. Fit preprocessing on training data only, submit exactly the requested format, set random_state, and restart and run all before time is up.</p>"}]},
+{"id":"lesson-3","boss":3,"title":"Mock Round 2","mins":50,"lead":"Harder Round 2-style problems: softmax gradients, parameter counts, debugging training, learning-rate schedules and early stopping.","goals":["Use the softmax cross-entropy gradient p − onehot(y)","Count convolution and attention parameters","Debug training in a reliable order","Apply schedules and early stopping"],"blocks":[{"t":"h","x":"What Round 2 is"},{"t":"raw","x":"<p><b>Round 2</b> is by invitation, based on Round 1 results, and takes place in spring. The USAAIO page says its format is the same as Round 1 except that <b>some problems may need GPUs</b> (through Colab), and it covers <b>all</b> syllabus topics. Top students go on to the summer camp, where Team USA is chosen.</p>\n      <p>Expect deeper questions on neural networks, PyTorch, vision and language, and longer coding tasks. Check the <a href=\"https://www.usaaio.org/2027-usa-na-aio\" target=\"_blank\" rel=\"noopener\">official page</a> for current details.</p>"},{"t":"quiz","q":"What does a BatchNorm layer use in <b>eval</b> mode?","o":["Running averages of the mean and variance saved during training","The mean and variance of the current test batch","No normalization at all","Random values","The first training batch only"],"a":0,"why":"In eval mode, predictions must not depend on what else is in the batch, so saved statistics are used."},{"t":"h","x":"A key result: softmax plus cross-entropy"},{"t":"raw","x":"<p>Many Round 2 questions lean on one clean result. For logits z, softmax probabilities p and a true class y, the gradient of the cross-entropy loss is</p>\n      <p style=\"text-align:center\"><b>∂L/∂z = p − onehot(y)</b></p>\n      <p>So the true class's logit gets pushed up by (1 − p<sub>y</sub>), and every other logit gets pushed down by its probability. It is the multi-class version of Unit 7's a − y.</p>"},{"t":"run","code":"import numpy as np\n\nz = np.array([2.0, 1.0, 0.1])\np = np.exp(z) / np.exp(z).sum()\ny = 0\ngrad = p.copy(); grad[y] -= 1\nprint(\"p:\", p.round(3), \" gradient:\", grad.round(3))"},{"t":"quiz","q":"With Adam and lr = 1e-3, the loss is nan after the first few steps. Which check comes first?","o":["Look for nan or huge values in the input data and labels","Add more layers","Train for more epochs","Switch from CPU to GPU","Remove the test set"],"a":0,"why":"At a normal learning rate, nan usually means bad data (nan, inf or unscaled huge values) or a log of 0 in the loss."},{"t":"h","x":"When training goes wrong"},{"t":"raw","x":"<p>A reliable debugging order: check the data and labels, then try to <b>overfit one small batch</b> (if the model cannot, there is a bug), then tune the learning rate, and only then add regularization.</p>\n      <p>Learning rates often follow a <b>schedule</b>, such as halving every 10 epochs, and <b>early stopping</b> keeps the weights from the epoch with the best validation loss.</p>"},{"t":"run","code":"val_loss = [0.90, 0.71, 0.60, 0.55, 0.56, 0.54, 0.57, 0.58, 0.59, 0.61]\nbest = min(range(len(val_loss)), key=val_loss.__getitem__)\nprint(\"best epoch:\", best, \"with loss\", val_loss[best])\nfor epoch in [0, 9, 10, 25]:\n    print(\"epoch\", epoch, \"lr\", 0.1 * 0.5 ** (epoch // 10))"},{"t":"ex","bug":true,"id":"7a","title":"Gradients that pile up","task":"This gradient descent never settles near w = 2, because the gradient is <b>added</b> to the old one every step instead of replacing it (like forgetting zero_grad). Fix the bug.","start":"import numpy as np\n\n# fit y = 2x with gradient descent on the mean squared error\nx = np.array([1.0, 2.0, 3.0, 4.0])\ny = 2 * x\nw, lr, grad = 0.0, 0.02, 0.0\nfor step in range(200):\n    grad += np.mean(2 * (w * x - y) * x)\n    w -= lr * grad\nprint(round(w, 4))\n","test":"assert abs(w - 2) < 1e-3, f\"w ended at {w:.4f}. Compute a fresh gradient each step: grad = ...\"","hint":"grad = np.mean(2 * (w * x - y) * x)","sol":"import numpy as np\n\n# fit y = 2x with gradient descent on the mean squared error\nx = np.array([1.0, 2.0, 3.0, 4.0])\ny = 2 * x\nw, lr, grad = 0.0, 0.02, 0.0\nfor step in range(200):\n    grad = np.mean(2 * (w * x - y) * x)\n    w -= lr * grad\nprint(round(w, 4))\n"},{"t":"order","title":"Put the lines in order","task":"Put the steps for debugging a network that will not learn in order.","lines":["Check that the data and labels look right","Try to overfit one small batch","Tune the learning rate","Add regularization if it now overfits"]},{"t":"ex","bug":false,"id":"7b","title":"Softmax cross-entropy gradient","task":"Store the gradient of the <b>mean</b> cross-entropy with respect to the logits in <code>grad</code>: (p − onehot(y)) ÷ n, where each row of <code>p</code> is a softmax.","start":"import numpy as np\n\nrng = np.random.default_rng(0)\nZ = rng.normal(size=(4, 3))\ny = np.array([0, 2, 1, 2])\nn = len(y)\nP = np.exp(Z) / np.exp(Z).sum(axis=1, keepdims=True)\ngrad = np.zeros_like(P)   # replace\nprint(grad.round(3))\n","test":"import numpy as np\ndef L(Zm):\n    Pm = np.exp(Zm) / np.exp(Zm).sum(axis=1, keepdims=True)\n    return -np.log(Pm[np.arange(n), y]).mean()\nh = 1e-6; num = np.zeros_like(Z)\nfor i in range(4):\n    for j in range(3):\n        E = np.zeros_like(Z); E[i, j] = h\n        num[i, j] = (L(Z + E) - L(Z - E)) / (2 * h)\nassert np.allclose(grad, num, atol=1e-6), \"grad should be (P - onehot(y)) / n. Try (P - np.eye(3)[y]) / n\"","hint":"grad = (P - np.eye(3)[y]) / n","sol":"import numpy as np\n\nrng = np.random.default_rng(0)\nZ = rng.normal(size=(4, 3))\ny = np.array([0, 2, 1, 2])\nn = len(y)\nP = np.exp(Z) / np.exp(Z).sum(axis=1, keepdims=True)\ngrad = (P - np.eye(3)[y]) / n\nprint(grad.round(3))"},{"t":"ex","bug":false,"id":"7c","title":"Early stopping","task":"Training stops when the validation loss has not improved for <code>patience</code> epochs in a row. Store the epoch at which training <b>stops</b> in <code>stop</code> and the best epoch in <code>best</code>.","start":"val_loss = [0.90, 0.71, 0.60, 0.55, 0.56, 0.54, 0.57, 0.58, 0.59, 0.61, 0.50]\npatience = 3\nbest, best_loss, stop = 0, float(\"inf\"), len(val_loss) - 1\nfor epoch, loss in enumerate(val_loss):\n    pass   # update best and best_loss, or stop after patience bad epochs\nprint(\"best\", best, \"stop\", stop)\n","test":"assert best == 5, f\"best is {best}. Epoch 5 has the lowest loss before training stops\"\nassert stop == 8, f\"stop is {stop}. Epochs 6, 7 and 8 do not improve on epoch 5, so training stops at 8\"","hint":"if loss < best_loss: best, best_loss = epoch, loss\n    elif epoch - best >= patience: stop = epoch; break","sol":"val_loss = [0.90, 0.71, 0.60, 0.55, 0.56, 0.54, 0.57, 0.58, 0.59, 0.61, 0.50]\npatience = 3\nbest, best_loss, stop = 0, float(\"inf\"), len(val_loss) - 1\nfor epoch, loss in enumerate(val_loss):\n    if loss < best_loss:\n        best, best_loss = epoch, loss\n    elif epoch - best >= patience:\n        stop = epoch\n        break\nprint(\"best\", best, \"stop\", stop)"},{"t":"fill","q":"Contest-style question. How many parameters does nn.Conv2d(1, 8, 3) have? Enter it as three digits.","a":"080","why":"3 × 3 × 1 × 8 = 72 weights plus 8 biases = 80, entered as 080."},{"t":"callout","x":"<p><b>Remember.</b> Round 2 covers the whole syllabus, and some problems may need GPUs. The softmax-plus-cross-entropy gradient is p − onehot(y). Debug in order: data, overfit a small batch, learning rate, regularization. Schedules lower the learning rate over time, and early stopping keeps the best validation epoch.</p>"}]},
+{"id":"lesson-4","boss":4,"title":"Final Review","mins":50,"lead":"A final mixed review of every unit, from metrics and calculus to trees, SVMs and neural networks, to find what to study before contest day.","goals":["Review metrics and the confusion matrix","Scale data with training statistics","Recall trees, SVMs and clustering","Count network parameters"],"blocks":[{"t":"h","x":"Formula sheet: data and classical ML"},{"t":"raw","x":"<ul><li><b>Metrics:</b> MSE = mean((y − ŷ)²), RMSE = √MSE, R² = 1 − SS<sub>res</sub> ÷ SS<sub>tot</sub>. Precision = TP ÷ (TP + FP), recall = TP ÷ (TP + FN), F1 = 2PR ÷ (P + R).</li>\n      <li><b>Probability:</b> Bayes: P(A | B) = P(B | A) P(A) ÷ P(B).</li>\n      <li><b>Scaling:</b> z = (x − mean) ÷ std, with the mean and std from the training data.</li>\n      <li><b>Trees:</b> Gini = 1 − Σp², entropy = −Σ p log₂ p, gain = parent − weighted children.</li>\n      <li><b>Calculus:</b> (xⁿ)′ = n·xⁿ⁻¹, chain rule: multiply the slopes. Gradient descent: w ← w − lr · dw.</li></ul>"},{"t":"quiz","q":"What does precision measure?","o":["Of everything the model flagged positive, the fraction that really is positive","Of all real positives, the fraction the model found","The fraction of all predictions that are right","How fast the model runs","The number of features"],"a":0,"why":"Precision = TP ÷ (TP + FP). The second option is recall. (Unit 3)"},{"t":"h","x":"Formula sheet: deep learning"},{"t":"raw","x":"<ul><li><b>Linear layer:</b> in·out + out parameters. <b>Conv2d:</b> k·k·C<sub>in</sub>·C<sub>out</sub> + C<sub>out</sub>. <b>Embedding:</b> V·d.</li>\n      <li><b>Output size:</b> ⌊(n + 2p − k) ÷ s⌋ + 1.</li>\n      <li><b>Activations:</b> sigmoid′ = s(1 − s) ≤ 0.25, ReLU′ = 1 or 0. <b>Softmax + cross-entropy</b> gradient: p − onehot(y).</li>\n      <li><b>Attention:</b> softmax(QKᵀ ÷ √d) V, with an n × n score table.</li>\n      <li><b>Dropout:</b> kept values × 1 ÷ (1 − p). <b>Batches per epoch:</b> ⌈N ÷ batch size⌉.</li></ul>"},{"t":"run","code":"print(\"Linear(784, 128):\", 784 * 128 + 128)\nprint(\"Conv2d(3, 16, 3):\", 3 * 3 * 3 * 16 + 16)\nprint(\"out size 32, k=3, p=1, s=2:\", (32 + 2 - 3) // 2 + 1)\nprint(\"batches, 1000 rows, size 64:\", -(-1000 // 64))"},{"t":"quiz","q":"In a support vector machine, what are the support vectors?","o":["The training points closest to the decision boundary, which decide where it goes","All the training points","The points farthest from the boundary","The weights of the model","The test points"],"a":0,"why":"Move any other point a little and the boundary stays put; move a support vector and it shifts. (Unit 6)"},{"t":"h","x":"Contest-day checklist"},{"t":"raw","x":"<ul><li>Know your test site, your login and the start window for each part.</li><li>Part 1: first pass for quick problems, guess only after ruling options out, fill-ins as three digits.</li><li>Part 2: read all tasks, submit a baseline early, fit on training data only, match the submission format, restart and run all.</li><li>Sleep well. A rested brain does better math than a crammed one.</li></ul>"},{"t":"callout","x":"<p>Go back through your list of missed mock problems from Lessons 11.1 to 11.3, and redo each one before contest day.</p>"},{"t":"ex","bug":true,"id":"8a","title":"R² with a bug","task":"R² = 1 − SS<sub>res</sub> ÷ SS<sub>tot</sub>, where SS<sub>tot</sub> = Σ(y − mean(y))². This code computes SS<sub>tot</sub> wrong. Fix the bug.","start":"import numpy as np\n\ny = np.array([3.0, 5.0, 7.0, 9.0])\npred = np.array([2.5, 5.5, 7.0, 8.0])\nss_res = np.sum((y - pred) ** 2)\nss_tot = np.sum(y ** 2)\nr2 = 1 - ss_res / ss_tot\nprint(round(r2, 4))\n","test":"from sklearn.metrics import r2_score\nassert abs(r2 - r2_score(y, pred)) < 1e-12, f\"r2 is {r2:.4f} but should be {r2_score(y, pred):.4f}. Subtract the mean in ss_tot\"","hint":"ss_tot = np.sum((y - y.mean()) ** 2)","sol":"import numpy as np\n\ny = np.array([3.0, 5.0, 7.0, 9.0])\npred = np.array([2.5, 5.5, 7.0, 8.0])\nss_res = np.sum((y - pred) ** 2)\nss_tot = np.sum((y - y.mean()) ** 2)\nr2 = 1 - ss_res / ss_tot\nprint(round(r2, 4))"},{"t":"order","title":"Put the lines in order","task":"Put the steps of a machine learning project in order.","lines":["Split off a test set","Explore and clean the training data","Train and tune with cross-validation","Evaluate once on the test set"]},{"t":"ex","bug":false,"id":"8b","title":"Scale with training statistics","task":"Standardize both sets with the <b>training</b> mean and standard deviation. Store the results in <code>Z_train</code> and <code>Z_test</code>.","start":"import numpy as np\n\nrng = np.random.default_rng(0)\nX_train = rng.normal(50, 10, size=(80, 3))\nX_test = rng.normal(50, 10, size=(20, 3))\nmu = X_train.mean(axis=0)\nsd = X_train.std(axis=0)\nZ_train = X_train   # replace\nZ_test = X_test     # replace\nprint(Z_train.mean(axis=0).round(3), Z_test.mean(axis=0).round(3))\n","test":"import numpy as np\nassert np.allclose(Z_train, (X_train - mu) / sd), \"Z_train should be (X_train - mu) / sd\"\nassert np.allclose(Z_test, (X_test - mu) / sd), \"Scale the test set with the training mu and sd, not its own\"","hint":"Z_train = (X_train - mu) / sd\nZ_test = (X_test - mu) / sd","sol":"import numpy as np\n\nrng = np.random.default_rng(0)\nX_train = rng.normal(50, 10, size=(80, 3))\nX_test = rng.normal(50, 10, size=(20, 3))\nmu = X_train.mean(axis=0)\nsd = X_train.std(axis=0)\nZ_train = (X_train - mu) / sd\nZ_test = (X_test - mu) / sd\nprint(Z_train.mean(axis=0).round(3), Z_test.mean(axis=0).round(3))"},{"t":"ex","bug":false,"id":"8c","title":"Count the confusion matrix","task":"From <code>y_true</code> and <code>y_pred</code>, store the counts <code>tp</code>, <code>fp</code>, <code>fn</code> and <code>tn</code> (class 1 is positive).","start":"import numpy as np\n\ny_true = np.array([1, 0, 1, 1, 0, 0, 1, 0, 1, 0])\ny_pred = np.array([1, 0, 0, 1, 1, 0, 1, 0, 0, 0])\ntp = fp = fn = tn = 0   # replace\nprint(tp, fp, fn, tn)\n","test":"assert (tp, fp, fn, tn) == (3, 1, 2, 4), f\"You have tp={tp}, fp={fp}, fn={fn}, tn={tn}\"","hint":"tp = np.sum((y_true == 1) & (y_pred == 1))  and similarly for the others","sol":"import numpy as np\n\ny_true = np.array([1, 0, 1, 1, 0, 0, 1, 0, 1, 0])\ny_pred = np.array([1, 0, 0, 1, 1, 0, 1, 0, 0, 0])\ntp = np.sum((y_true == 1) & (y_pred == 1))\nfp = np.sum((y_true == 0) & (y_pred == 1))\nfn = np.sum((y_true == 1) & (y_pred == 0))\ntn = np.sum((y_true == 0) & (y_pred == 0))\nprint(tp, fp, fn, tn)"},{"t":"fill","q":"Contest-style question. A model's errors are 2, −3 and 4. What is the sum of squared errors? Enter it as three digits.","a":"029","why":"4 + 9 + 16 = 29, entered as 029."},{"t":"callout","x":"<p><b>Remember.</b> Know the formulas: metrics, Bayes, scaling, impurity, derivatives and gradient descent; layer, convolution and embedding parameter counts; output sizes; activation slopes; softmax cross-entropy gradients; attention; dropout and batches. Avoid leakage, match formats, and use the Part 1 guessing rule. Then rest.</p>"}]}];
+
+L.forEach(l=>l.blocks.push({t:'speed',g:l.boss}));
+// Locked: only Unit 1 is open to everyone. Units 2 and up open in a teacher's class (Classroom Edition).
+const OPEN=[];
+const isOpen=l=>OPEN.includes(l.id);
+const KEY='pyai-unit11-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+S.xp=S.xp||0;S.got=S.got||{};S.badges=S.badges||{};S.first=S.first||{};S.boss=S.boss||{};S.days=S.days||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const allEx=L.flatMap(l=>l.blocks.filter(b=>b.t==='ex').map(b=>b.id));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'');
+
+/* ---------- game layer ---------- */
+const LEVELS=[[0,'Rookie'],[100,'Coder'],[250,'Debugger'],[450,'Data Explorer'],[700,'Model Builder'],[1000,'Olympiad Ready']];
+const BADGES=[
+ ['hello','Exam ready','Run your first code in this unit'],
+ ['l1','Lesson 1 complete','Pass every exercise in Lesson 1'],
+ ['l2','Lesson 2 complete','Pass every exercise in Lesson 2'],
+ ['l3','Lesson 3 complete','Pass every exercise in Lesson 3'],
+ ['l4','Lesson 4 complete','Pass every exercise in Lesson 4'],
+ ['bugs','Bug squasher','Fix all four bug hunts'],
+ ['sharp','Sharp eye','Get every question in a lesson right on the first try'],
+ ['order','Code architect','Solve all four line-order puzzles'],
+ ['speed','Speed demon','Score 60 or more in a boss round'],
+ ['perfect','Flawless','Score a perfect 75 in a boss round'],
+ ['streak','On a roll','Practice 3 days in a row'],
+ ['champ','Unit 11 champion','Earn all 12 stars']];
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function streak(){
+  const set=new Set(S.days);let n=0;const d=new Date();
+  if(!set.has(today()))d.setDate(d.getDate()-1);
+  for(;;){const k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');if(!set.has(k))break;n++;d.setDate(d.getDate()-1)}
+  return n;
+}
+function level(xp){let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});return i}
+function addXP(n,key,label){
+  if(key){if(S.got[key])return;S.got[key]=true}
+  if(n<=0)return;
+  const before=level(S.xp);S.xp+=n;
+  if(!S.days.includes(today()))S.days.push(today());
+  toast(`+${n} XP${label?' · '+label:''}`,'xp');
+  const after=level(S.xp);
+  if(after>before)toast(`Level up! You are now: ${LEVELS[after][1]}`,'lvl');
+  checkBadges();save();progress();
+}
+function quizzesOf(l){return l.blocks.map((b,i)=>[b,i]).filter(([b])=>b.t==='quiz')}
+function stars(l){
+  const ex=l.blocks.filter(b=>b.t==='ex').every(b=>S['ex'+b.id]);
+  const qz=quizzesOf(l).every(([b,i])=>S.first[l.id+':'+i]==='right');
+  const bs=(S.boss[l.id]||0)>=60;
+  return [ex,qz,bs];
+}
+function award(id){if(S.badges[id])return;S.badges[id]=true;const b=BADGES.find(x=>x[0]===id);toast(`Badge unlocked: ${b[1]}`,'badge')}
+function checkBadges(){
+  if(S.got.hello)award('hello');
+  L.forEach((l,i)=>{if(l.blocks.filter(b=>b.t==='ex').every(b=>S['ex'+b.id]))award('l'+(i+1));if(stars(l)[1])award('sharp')});
+  const bugs=L.flatMap(l=>l.blocks.filter(b=>b.bug));if(bugs.every(b=>S['ex'+b.id]))award('bugs');
+  const ords=L.flatMap(l=>l.blocks.map((b,i)=>[b,l.id+':'+i]).filter(([b])=>b.t==='order'));if(ords.every(([,k])=>S.got['order:'+k]))award('order');
+  if(Object.values(S.boss).some(v=>v>=60))award('speed');
+  if(Object.values(S.boss).some(v=>v>=75))award('perfect');
+  if(streak()>=3)award('streak');
+  if(L.every(l=>stars(l).every(Boolean)))award('champ');
+}
+let tq=Promise.resolve();
+function toast(text,kind){
+  tq=tq.then(()=>new Promise(r=>{const t=document.createElement('div');t.className='toast '+kind;t.textContent=text;document.getElementById('toasts').appendChild(t);
+    requestAnimationFrame(()=>t.classList.add('in'));setTimeout(()=>{t.classList.remove('in');setTimeout(()=>t.remove(),300)},kind==='xp'?1300:2600);setTimeout(r,kind==='xp'?350:900)}));
+}
+const starHTML=a=>a.map(x=>`<span class="star${x?' on':''}">★</span>`).join('');
+
+function progress(){
+  const lv=level(S.xp),cur=LEVELS[lv],nx=LEVELS[lv+1];
+  document.getElementById('lvl').textContent=`Lv ${lv+1} · ${cur[1]}`;
+  document.getElementById('progtxt').textContent=nx?`${S.xp} / ${nx[0]} XP`:`${S.xp} XP`;
+  document.getElementById('progfill').style.width=(nx?100*(S.xp-cur[0])/(nx[0]-cur[0]):100)+'%';
+  const c=current(),tro=location.hash==='#trophies';
+  document.getElementById('side').innerHTML=L.map((l,i)=>{
+    const ex=l.blocks.filter(b=>b.t==='ex');const d=ex.filter(b=>S['ex'+b.id]).length;
+    if(!isOpen(l))return `<div class="ln soon"><span class="k">Lesson 11.${i+1}</span><span class="t">${l.title}</span><span class="m">🔒 Locked</span></div>`;
+    return `<a class="ln${!tro&&l.id===c.id?' cur':''}" href="#${l.id}"><span class="k">Lesson 11.${i+1} <span class="stars">${starHTML(stars(l))}</span></span><span class="t">${l.title}</span><span class="m${d===ex.length?' done':''}">${d} of ${ex.length} exercises · ${l.mins} min</span></a>`}).join('')+
+    `<a class="ln tro${tro?' cur':''}" href="#trophies"><span class="t">Trophy room</span><span class="m">${Object.keys(S.badges).length} of ${BADGES.length} badges · ${streak()}-day streak</span></a>`;
+  document.getElementById('tabs').innerHTML=L.filter(isOpen).map((l,i)=>`<a class="${!tro&&l.id===c.id?'cur':''}" href="#${l.id}">Lesson 11.${i+1} · ${stars(l).filter(Boolean).length}★</a>`).join('')+`<a class="${tro?'cur':''}" href="#trophies">Trophies</a>`;
+}
+function current(){const m=location.hash.match(/^#(lesson-\d+)/);return L.find(l=>m&&l.id===m[1]&&isOpen(l))||L[0]}
+function slideNo(){const m=location.hash.match(/-s(\d+)$/);return m?+m[1]:1}
+const SOLO=['ex','quiz','fill','fitter','order','speed'];
+function slidesOf(l){
+  if(l._sl)return l._sl;
+  const sl=[{kind:'intro'}];let cur=null;
+  l.blocks.forEach((b,i)=>{
+    if(b.t==='h'||SOLO.includes(b.t)||!cur||SOLO.includes(l.blocks[cur.idx[cur.idx.length-1]].t)){cur={kind:'body',idx:[]};sl.push(cur)}
+    cur.idx.push(i);
+  });
+  sl.push({kind:'end'});
+  return l._sl=sl;
+}
+function slideLabel(l,sd){
+  if(sd.kind==='intro')return 'Start';if(sd.kind==='end')return 'Lesson complete';
+  const b=l.blocks[sd.idx[0]];
+  if(b.t==='h')return strip(b.x);
+  if(b.t==='ex')return b.bug?'Bug hunt':`Exercise ${b.id}`;
+  if(b.t==='quiz')return b.kind==='predict'?'Predict the output':'Quick check';
+  return {fill:'Contest question',fitter:'Playground',order:'Line puzzle',speed:'Boss round'}[b.t]||((b.x||'').match(/<b>([^<]+?)\.?<\/b>/)||[,'Think about it'])[1];
+}
+const go=(l,n)=>'#'+l.id+(n>1?'-s'+n:'');
+
+/* ---------- blocks ---------- */
+function shuffled(lines,seed){
+  let a=lines.map((x,i)=>i),s=seed*7919+13;
+  for(let k=0;k<6&&a.every((v,i)=>v===i);k++){for(let i=a.length-1;i>0;i--){s=s*16807%2147483647;const j=s%(i+1);[a[i],a[j]]=[a[j],a[i]]}}
+  if(a.every((v,i)=>v===i))a.reverse();
+  return a;
+}
+function orderList(c,order,b){
+  c.querySelector('.olist').innerHTML=order.map((k,p)=>`<li class="oline" data-k="${k}"><code>${esc(b.lines[k]).replace(/^( +)/,m=>'&nbsp;'.repeat(m.length))}</code><span class="omv"><button class="b sm" data-act="up" data-p="${p}" aria-label="Move up"${p===0?' disabled':''}>▲</button><button class="b sm" data-act="down" data-p="${p}" aria-label="Move down"${p===order.length-1?' disabled':''}>▼</button></span></li>`).join('');
+}
+function block(b,i,l){
+  const id='c'+i;
+  if(b.t==='h')return `<h2>${b.x}</h2>`;
+  if(b.t==='p')return `<p>${b.x}</p>`;
+  if(b.t==='raw')return b.x;
+  if(b.t==='callout')return `<div class="callout">${b.x}</div>`;
+  if(b.t==='run')return `<div class="cell" id="${id}"><div class="hd"><span class="lab">Try it</span></div><textarea spellcheck="false" rows="${b.code.split('\n').length+1}" aria-label="Python code">${esc(b.code)}</textarea><div class="bar"><button class="b pri" data-act="run">Run</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre></div>`;
+  if(b.t==='ex'){const done=S['ex'+b.id];const code=S['code'+b.id]??b.start;
+    return `<div class="cell${done?' passed':''}${b.bug?' bug':''}" id="${id}"><div class="hd"><span class="lab">${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</span><span class="st">${done?'✓ Passed':'+50 XP'}</span></div><div class="task"><p>${b.task}</p></div><textarea spellcheck="false" rows="${Math.max(code.split('\n').length+1,4)}" aria-label="Your code">${esc(code)}</textarea><div class="bar"><button class="b" data-act="run">Run</button><button class="b pri" data-act="check">Check my answer</button><span class="sp"></span><button class="b" data-act="hint">Hint</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre><div class="hint" hidden></div></div>`}
+  if(b.t==='quiz'){const k=l.id+':'+i,f=S.first[k];
+    return `<div class="quiz${b.kind==='predict'?' pred':''}" id="${id}"><div class="qh"><span class="lab">${b.kind==='predict'?'Predict the output':'Quick check'}</span><span class="st">${f==='right'?'✓ First try':f?'Answered':'+10 XP on first try'}</span></div>${b.code?`<pre class="ro">${esc(b.code)}</pre>`:''}<div class="q">${b.q}</div><div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}
+  if(b.t==='fill')return `<div class="quiz" id="${id}"><div class="qh"><span class="lab">Contest question</span><span class="st">+20 XP</span></div><div class="q">${b.q}</div><div class="fill"><input id="${id}-in" inputmode="numeric" maxlength="3" placeholder="000" aria-label="Three-digit answer"><button class="b pri" data-act="fill">Check</button></div><div class="fb" aria-live="polite"></div></div>`;
+  if(b.t==='order'){const done=S.got['order:'+l.id+':'+i];
+    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Line puzzle · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div><ol class="olist"></ol><div class="bar"><button class="b pri" data-act="ocheck">Check order</button><button class="b" data-act="oshuffle">Shuffle</button></div><pre class="out" aria-live="polite"></pre></div>`}
+  if(b.t==='speed'){const best=S.boss[l.id]||0;
+    return `<div class="boss" id="${id}"><div class="bhd"><span class="lab">Boss round</span><span class="st">Best ${best} / 75</span></div><div class="barea"><h2>Beat the clock</h2><p>10 questions in 60 seconds, scored like USAAIO Round 1 Part 1: <b>7.5</b> for a right answer, <b>1.5</b> for a skip, <b>0</b> for a wrong one. Score 60 or more to earn this lesson's third star.</p><button class="b pri big" data-act="bstart">Start boss round</button></div></div>`}
+  if(b.t==='fitter')return `<div class="fit" id="fit"><h3>Playground: fit a line to house prices</h3><p class="note" style="margin:0 0 8px">Sample data: house size in hundreds of square feet and price in thousands of dollars. Drag the sliders to make the line pass close to the dots. Get the MSE under 160 for +30 XP.</p><div class="fig"><svg id="fitsvg" role="img" aria-label="Scatter plot of house sizes and prices with your line"></svg></div><div class="ctl"><div><label for="fm">Slope m <b id="fmv"></b></label><input type="range" id="fm" min="5" max="35" step="0.2" value="15"></div><div><label for="fb">Intercept b <b id="fbv"></b></label><input type="range" id="fb" min="-150" max="250" step="1" value="50"></div></div><div class="mse"><b id="msev"></b><span id="msenote"></span></div></div>`;
+  return '';
+}
+
+/* ---------- boss round ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const GEN={
+ 1:()=>{if(R(0,1)){const a=R(1,9),b=R(1,9),n=a+b;return {q:`# a tree node holds ${a} of class A, ${b} of class B\n# Gini impurity × 1000, rounded?`,a:Math.round(1000*(1-(a/n)**2-(b/n)**2))}}const r=R(5,20),w=R(0,20-r),bl=20-r-w;return {q:`# Part 1: ${r} right, ${w} wrong, ${bl} blank\n# score × 2 (7.5 right, 0 wrong, 1.5 blank)?`,a:Math.round(2*(r*7.5+bl*1.5))}},
+ 2:()=>{if(R(0,1)){const n=R(100,999),t=[0.1,0.2,0.25][R(0,2)];return {q:`# train_test_split, ${n} rows, test_size=${t}\n# rows in the test set (rounded up)?`,a:Math.ceil(n*t-1e-9)}}const tp=R(1,40),fn=R(1,40);return {q:`# TP = ${tp}, FN = ${fn}\n# recall × 1000, rounded?`,a:Math.round(1000*tp/(tp+fn))}},
+ 3:()=>{if(R(0,1)){const i=R(1,3),k=[3,5][R(0,1)],o=R(2,k===3?16:12);return {q:`# nn.Conv2d(${i}, ${o}, kernel_size=${k})\n# number of parameters?`,a:i*o*k*k+o}}const s=R(2,6),e=R(0,s);return {q:`# lr starts at 0.8, halved every ${s} epochs\n# (after epochs ${s-1}, ${2*s-1}, ...)\n# lr × 1000 during epoch ${e+2*s}?`,a:Math.round(800*0.5**Math.floor((e+2*s)/s))}},
+ 4:()=>{if(R(0,1)){const a=R(2,30),b=R(2,30);return {q:`# nn.Linear(${a}, ${b})\n# number of parameters?`,a:a*b+b}}const e=[R(-5,5),R(-5,5),R(-5,5),R(-5,5)];return {q:`errors = [${e.join(', ')}]\n# sum of squared errors?`,a:e.reduce((s,x)=>s+x*x,0)}}
+};
+let boss=null;
+function bossStart(c,l,b){
+  if(boss&&boss.timer)clearInterval(boss.timer);
+  boss={c,l,qs:Array.from({length:10},GEN[b.g]),n:0,score:0,right:0,end:Date.now()+60000};
+  boss.timer=setInterval(()=>{const left=Math.max(0,Math.ceil((boss.end-Date.now())/1000));const t=c.querySelector('.timer');if(t){t.textContent=left+'s';t.style.setProperty('--p',(left/60*100)+'%')}if(left<=0)bossEnd()},250);
+  bossQ();
+}
+function bossQ(){
+  const {c,qs,n}=boss;
+  c.querySelector('.barea').innerHTML=`<div class="btop"><span class="timer" style="--p:100%">60s</span><span>Question ${n+1} of 10</span><span>Score ${boss.score}</span></div><pre class="bq">${esc(qs[n].q)}</pre><form class="fill" id="bform"><input id="bin" inputmode="numeric" autocomplete="off" aria-label="Your answer"><button class="b pri" type="submit">Submit</button><button class="b" type="button" data-act="bskip">Skip</button></form><div class="fb" id="bfb"></div>`;
+  c.querySelector('#bin').focus();
+}
+function bossAnswer(v){
+  const q=boss.qs[boss.n];let msg;
+  if(v===null){boss.score+=1.5;msg='Skipped: +1.5'}
+  else if(+v===q.a&&v.trim()!==''){boss.score+=7.5;boss.right++;msg='Right: +7.5'}
+  else msg=`Answer was ${q.a}`;
+  boss.n++;
+  if(boss.n>=10)return bossEnd();
+  bossQ();const f=boss.c.querySelector('#bfb');if(f)f.textContent=msg;
+}
+function bossEnd(){
+  if(!boss)return;clearInterval(boss.timer);
+  const b=boss;boss=null;
+  const left=10-b.n;const score=b.score+left*1.5;
+  const prev=S.boss[b.l.id]||0;
+  if(score>prev){S.boss[b.l.id]=score;save();addXP(Math.round(score-prev),null,'boss round')}
+  b.c.querySelector('.st').textContent=`Best ${Math.max(score,prev)} / 75`;
+  b.c.querySelector('.barea').innerHTML=`<h2>${score>=60?'Boss defeated!':'Round over'}</h2><p class="bigscore">${score} <span>/ 75</span></p><p>${b.right} right${left?`, ${left} unanswered (counted as skips)`:''}. ${score>=60?'You earned the third star for this lesson.':'Score 60 or more to earn the third star. Try again!'}</p><button class="b pri big" data-act="bstart">Play again</button>`;
+  checkBadges();save();progress();
+}
+
+/* ---------- turn in progress ---------- */
+function hash(str){let h=5381;for(let i=0;i<str.length;i++)h=((h<<5)+h+str.charCodeAt(i))>>>0;return h.toString(36)}
+function progressCode(name){
+  const sum={v:1,n:name,t:Date.now(),xp:S.xp,lv:level(S.xp)+1,ex:allEx.filter(id=>S['ex'+id]),
+    st:L.map(l=>stars(l).map(x=>x?1:0)),b:L.map(l=>S.boss[l.id]||0),
+    q:L.map(l=>quizzesOf(l).filter(([b,i])=>S.first[l.id+':'+i]==='right').length),
+    qn:L.map(l=>quizzesOf(l).length),bd:Object.keys(S.badges),sk:streak(),d:S.days.length};
+  const pay=btoa(unescape(encodeURIComponent(JSON.stringify(sum)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  return 'PYAI11.'+pay+'.'+hash(pay+'|ct-u11');
+}
+function turnIn(){
+  return `<div class="turnin"><h2>Turn in your progress</h2><p>Type your name, make your code, then paste it where your teacher asked (for example a Google Form or Google Classroom). You can turn in a new code any time; your teacher sees the newest one.</p>
+  <div class="fill"><input id="stname" maxlength="40" placeholder="First and last name" value="${esc(S.name||'')}" aria-label="Your name" style="width:16em;font-family:Inter"><button class="b pri" data-act="mkcode">Make my progress code</button></div>
+  <div id="codebox" hidden><textarea id="pcode" readonly rows="3" aria-label="Your progress code"></textarea><div class="bar" style="border:0;padding-left:0"><button class="b pri" data-act="copycode">Copy code</button><span class="note" id="copymsg"></span></div></div></div>`;
+}
+/* ---------- trophy room ---------- */
+function trophies(){
+  const lv=level(S.xp);
+  return `<h1>Trophy room</h1><p class="lead">Your level, stars and badges for Unit 11.</p>
+  <div class="trow"><div class="tcard"><span class="tk">Level</span><b>${lv+1}</b><span>${LEVELS[lv][1]}</span></div><div class="tcard"><span class="tk">Total XP</span><b>${S.xp}</b><span>${LEVELS[lv+1]?`${LEVELS[lv+1][0]-S.xp} to ${LEVELS[lv+1][1]}`:'Top level reached'}</span></div><div class="tcard"><span class="tk">Streak</span><b>${streak()}</b><span>days in a row</span></div><div class="tcard"><span class="tk">Stars</span><b>${L.reduce((n,l)=>n+stars(l).filter(Boolean).length,0)}</b><span>of 12</span></div></div>
+  <h2>Stars by lesson</h2><p class="note">Each lesson has 3 stars: pass every exercise, get every question right on the first try, and score 60+ in the boss round.</p>
+  <div class="slist">${L.map((l,i)=>{if(!isOpen(l))return `<div class="srow soon"><span><b>Lesson 11.${i+1}</b> ${l.title}</span><span class="note">🔒 Locked</span></div>`;const s=stars(l);return `<a href="#${l.id}" class="srow"><span><b>Lesson 11.${i+1}</b> ${l.title}</span><span class="stars big">${starHTML(s)}</span><span class="note">${['Exercises','First-try questions','Boss 60+'].map((t,k)=>(s[k]?'✓ ':'○ ')+t).join(' · ')}</span></a>`}).join('')}</div>
+  <h2>Badges</h2><div class="badges">${BADGES.map(([id,n,d])=>`<div class="badge${S.badges[id]?' on':''}"><span class="medal">${S.badges[id]?'★':'?'}</span><b>${n}</b><span>${d}</span></div>`).join('')}</div>
+  <h2>Levels</h2><div class="levels">${LEVELS.map((x,k)=>`<span class="${k<=lv?'on':''}">${k+1}. ${x[1]} <small>${x[0]} XP</small></span>`).join('')}</div>
+  ${turnIn()}
+  <p class="note" style="margin-top:28px">Progress is saved in this browser only. <button class="linkbtn" data-act="wipe">Reset all progress</button></p>`;
+}
+
+function render(){
+  if(boss){clearInterval(boss.timer);boss=null}
+  const m=document.getElementById('main');
+  if(!OPEN.length){document.title='Unit 11 is locked | CyberTeaches';m.innerHTML=`<h1>🔒 Unit 11 is locked</h1><p class="lead">Unit 1 is free for everyone. Unit 11 and the units after it open in a teacher's class, in the AI Olympiad Classroom Edition.</p><p>Ask your teacher for a class code. Your teacher registers for a free teacher account, then you sign in and join the class.</p><p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><a class="b pri" href="/academy/aiolympiad/">Open the Classroom Edition</a><a class="b" href="/ai-olympiad/">Start with Unit 1, free</a></p>`;m._blocks=[];progress();window.scrollTo(0,0);return}
+  if(location.hash==='#trophies'){m.innerHTML=trophies();m._blocks=[];progress();window.scrollTo(0,0);return}
+  const l=current(),i=L.indexOf(l),sl=slidesOf(l);
+  const n=Math.min(Math.max(slideNo(),1),sl.length),sd=sl[n-1];
+  let inner='';
+  if(sd.kind==='intro')inner=`<div class="chips"><span class="chip">Lesson 11.${i+1} of ${L.length}</span><span class="chip">${l.mins} min</span><span class="chip">${sl.length} slides</span></div>
+    <h1 style="margin-top:14px">${l.title}</h1><p class="lead">${l.lead}</p>
+    <div class="goals"><b>By the end you can</b><ul>${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
+    <div class="goals game"><b>Your stars for this lesson</b> <span class="stars big">${starHTML(stars(l))}</span><ul><li>Pass every exercise</li><li>Get every question right on the first try</li><li>Score 60+ in the boss round at the end</li></ul></div>
+    <p class="note">Use Next to go slide by slide, or press the right and left arrow keys.</p>`;
+  else if(sd.kind==='end'){const ex=l.blocks.filter(b=>b.t==='ex');const d=ex.filter(b=>S['ex'+b.id]);const st=stars(l);
+    inner=`<h1>Lesson 11.${i+1} complete</h1><p class="stars huge">${starHTML(st)}</p><p class="lead">${st.filter(Boolean).length} of 3 stars · ${d.length} of ${ex.length} exercises · boss best ${S.boss[l.id]||0} / 75</p>
+    <div class="goals"><b>Exercises</b><ul class="exlist">${ex.map(b=>{const k=sl.findIndex(x=>x.idx&&x.idx.includes(l.blocks.indexOf(b)))+1;return `<li><a href="${go(l,k)}">${S['ex'+b.id]?'✓':'○'} ${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</a></li>`}).join('')}</ul></div>
+    <p>${st.every(Boolean)?'All 3 stars. Amazing work.':'Go back for any missing stars, or move on and come back later.'} <a href="#trophies">See your trophies</a></p>${turnIn()}`}
+  else inner=sd.idx.map(k=>block(l.blocks[k],k,l)).join('');
+  const prev=n>1?go(l,n-1):(i>0?go(L[i-1],slidesOf(L[i-1]).length):null);
+  const more=i<L.length-1&&isOpen(L[i+1]);
+  const next=n<sl.length?go(l,n+1):(more?go(L[i+1],1):'#trophies');
+  const nextLabel=n===1?'Start lesson →':n<sl.length?'Next →':(more?`Lesson ${i+2} →`:'Trophy room →');
+  m.innerHTML=`<div class="sbar"><span class="sl">Lesson 11.${i+1} · ${esc(slideLabel(l,sd))}</span><span class="sn">${n} / ${sl.length}</span></div>
+  <div class="dots" aria-label="Slides">${sl.map((x,k)=>`<a href="${go(l,k+1)}" class="${k+1===n?'on':''}${k+1<n?' past':''}" aria-label="Slide ${k+1}: ${esc(slideLabel(l,x))}"></a>`).join('')}</div>
+  <section class="slide">${inner}</section>
+  <div class="nav">${prev?`<a href="${prev}" id="prevbtn">← Back</a>`:'<span></span>'}<a class="pri" href="${next}" id="nextbtn">${nextLabel}</a></div>`;
+  m._blocks=l.blocks;m._lesson=l;
+  m.querySelectorAll('.olist').forEach(ol=>{const c=ol.closest('.cell');const k=+c.id.slice(1);const b=l.blocks[k];const done=S.got['order:'+l.id+':'+k];c._order=done?b.lines.map((x,j)=>j):shuffled(b.lines,k+i*31);orderList(c,c._order,b)});
+  progress();
+  if(document.getElementById('fit'))fitter();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Python runtime ---------- */
+let pyP=null,pyo=null;
+function loadPy(){
+  if(pyP)return pyP;
+  const st=document.getElementById('py');st.className='py load';st.lastElementChild.textContent='Loading Python…';
+  pyP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=res;s.onerror=()=>rej(new Error('Could not download Python. Check your internet connection.'));document.head.appendChild(s)})
+   .then(()=>loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'}))
+   .then(p=>{pyo=p;st.className='py on';st.lastElementChild.textContent='Python ready';return p})
+   .catch(e=>{pyP=null;st.className='py';st.lastElementChild.textContent='Python failed to load';throw e});
+  return pyP;
+}
+function cleanErr(e){
+  const t=String(e.message||e);const lines=t.trim().split('\n');
+  const k=lines.findIndex(x=>x.includes('File "<exec>"'));
+  const last=lines[lines.length-1];
+  const ln=k>=0?(lines[k].match(/line (\d+)/)||[])[1]:null;
+  return (ln?`Line ${ln}: `:'')+last;
+}
+const PRE='import os, warnings\nos.environ["MPLBACKEND"] = "AGG"\nwarnings.filterwarnings("ignore", message=".*non-interactive.*")\nwarnings.filterwarnings("ignore", message=".*FigureCanvasAgg.*")\nwarnings.filterwarnings("ignore", message=".*non-GUI backend.*")';
+const SNAP='import sys\n_imgs = []\nif "matplotlib.pyplot" in sys.modules:\n    import io, base64\n    import matplotlib.pyplot as _plt\n    for _n in _plt.get_fignums():\n        _b = io.BytesIO()\n        _plt.figure(_n).savefig(_b, format="png", dpi=90, bbox_inches="tight")\n        _imgs.append(base64.b64encode(_b.getvalue()).decode())\n    _plt.close("all")\n",".join(_imgs)';
+let preDone=false;
+async function pics(p){try{const r=await p.runPythonAsync(SNAP);return r?String(r).split(','):[]}catch(e){return []}}
+async function runCode(code,extra){
+  const p=await loadPy();
+  if(!preDone){p.runPython(PRE);preDone=true}
+  try{await p.loadPackagesFromImports(code+'\n'+(extra||''))}catch(e){}
+  let out='';
+  p.setStdout({batched:s=>{out+=s+'\n'}});p.setStderr({batched:s=>{out+=s+'\n'}});
+  const ns=p.toPy({});
+  try{
+    const r=await p.runPythonAsync(code,{globals:ns});
+    if(r!==undefined&&r!==null){out+=(r.toString?r.toString():String(r))+'\n';if(r.destroy)r.destroy()}
+    let res={ok:true,out};
+    if(extra){
+      ns.set('_out',out);ns.set('_code',code);
+      try{await p.runPythonAsync(extra,{globals:ns});res.pass=true}
+      catch(e){const m=String(e.message||e).trim().split('\n').pop();res.pass=false;res.why=m.replace(/^AssertionError:?\s*/,'')||'Not quite yet. Check the task again.'}
+    }
+    ns.destroy();res.imgs=await pics(p);return res;
+  }catch(e){ns.destroy();return {ok:false,out,err:cleanErr(e),imgs:await pics(p)}}
+}
+
+/* ---------- events ---------- */
+const main=document.getElementById('main');
+main.addEventListener('submit',ev=>{if(ev.target.id==='bform'){ev.preventDefault();if(boss)bossAnswer(ev.target.querySelector('input').value)}});
+main.addEventListener('click',async ev=>{
+  const btn=ev.target.closest('button');if(!btn)return;
+  const act=btn.dataset.act;
+  if(act==='mkcode'){const n=document.getElementById('stname').value.trim();if(!n){document.getElementById('stname').focus();document.getElementById('stname').placeholder='Please type your name first';return}S.name=n;save();document.getElementById('pcode').value=progressCode(n);document.getElementById('codebox').hidden=false;return}
+  if(act==='copycode'){const t=document.getElementById('pcode');try{await navigator.clipboard.writeText(t.value);document.getElementById('copymsg').textContent='Copied. Now paste it where your teacher asked.'}catch(e){t.select();document.getElementById('copymsg').textContent='Press Ctrl+C (or Cmd+C) to copy.'}return}
+  if(act==='wipe'){if(btn.dataset.sure){S={xp:0,got:{},badges:{},first:{},boss:{},days:[]};save();render()}else{btn.dataset.sure='1';btn.textContent='Tap again to erase everything'}return}
+  const c=btn.closest('[id^=c]');if(!c)return;
+  const l=main._lesson,k=+c.id.slice(1),b=main._blocks[k];if(!b)return;
+  const ta=c.querySelector('textarea'),out=c.querySelector('.out');
+  if(btn.classList.contains('opt')){
+    const i=+btn.dataset.i,key=l.id+':'+k,ok=i===b.a;
+    c.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+    btn.classList.add(ok?'right':'wrong');
+    if(!S.first[key]){S.first[key]=ok?'right':'wrong';save();c.querySelector('.st').textContent=ok?'✓ First try':'Answered';if(ok)addXP(10,'q:'+key,'first try');else{checkBadges();progress()}}
+    c.querySelector('.fb').innerHTML=ok?`<b style="color:var(--ok)">Correct.</b> ${b.why}${b.out!=null?`<pre class="ro outp">Output:\n${esc(b.out)}</pre>`:''}`:'<b style="color:var(--bad)">Not quite.</b> Try again.';return;
+  }
+  if(act==='fill'){const v=c.querySelector('input').value.trim();const ok=v===b.a;c.querySelector('.fb').innerHTML=ok?`<b style="color:var(--ok)">Correct.</b> ${b.why}`:(v===String(+b.a)?'<b style="color:var(--bad)">Right number, wrong format.</b> Use three digits.':'<b style="color:var(--bad)">Not quite.</b> Work it out one operator at a time.');if(ok)addXP(20,'fill:'+l.id+':'+k,'contest question');return}
+  if(act==='up'||act==='down'){const p=+btn.dataset.p,q=act==='up'?p-1:p+1;[c._order[p],c._order[q]]=[c._order[q],c._order[p]];orderList(c,c._order,b);const nb=c.querySelector(`[data-act="${act}"][data-p="${q}"]`);if(nb&&!nb.disabled)nb.focus();return}
+  if(act==='oshuffle'){c._order=shuffled(b.lines,Date.now()%9973);orderList(c,c._order,b);out.textContent='';out.className='out';return}
+  if(act==='ocheck'){const ok=c._order.every((v,i)=>b.lines[v]===b.lines[i]);
+    c.querySelectorAll('.oline').forEach((li,p)=>li.classList.toggle('good',b.lines[c._order[p]]===b.lines[p]));
+    if(ok){out.className='out good';out.textContent='✓ Correct order!';c.classList.add('passed');c.querySelector('.st').textContent='✓ Solved';addXP(20,'order:'+l.id+':'+k,'line puzzle')}
+    else{const n=c._order.filter((v,i)=>b.lines[v]===b.lines[i]).length;out.className='out err';out.textContent=`${n} of ${b.lines.length} lines are in the right place (shown in green). Keep going.`}
+    return}
+  if(act==='bstart'){bossStart(c,l,b);return}
+  if(act==='bskip'){if(boss)bossAnswer(null);return}
+  if(act==='reset'){ta.value=b.t==='ex'?b.start:b.code;out.textContent='';out.className='out';if(b.t==='ex'){delete S['code'+b.id];save()}return}
+  if(act==='hint'){const h=c.querySelector('.hint');const tries=S['try'+b.id]||0;
+    h.hidden=!h.hidden;h.innerHTML=`<b>Hint:</b><pre>${esc(b.hint)}</pre>`+(tries>=2||S['ex'+b.id]?`<details style="margin-top:8px"><summary>Show a solution</summary><pre>${esc(b.sol)}</pre></details>`:'<p class="note" style="margin:6px 0 0">A full solution appears here after two checks.</p>');return}
+  if(act==='run'||act==='check'){
+    const btns=c.querySelectorAll('button');btns.forEach(x=>x.disabled=true);
+    out.className='out';out.textContent=pyo?'Running… (a library like scikit-learn takes a few seconds to load the first time)':'Loading Python, this takes a few seconds the first time…';{const pc=c.querySelector('.pics');if(pc)pc.innerHTML=''}
+    if(b.t==='ex'){S['code'+b.id]=ta.value;save()}
+    try{
+      const r=await runCode(ta.value,act==='check'?b.test:null);
+      if(!S.got.hello){S.got.hello=true;addXP(5,null,'first run')}
+      if(!r.ok){out.className='out err';out.textContent=(r.out?r.out:'')+r.err}
+      else if(act==='check'){
+        S['try'+b.id]=(S['try'+b.id]||0)+1;
+        if(r.pass){S['ex'+b.id]=true;out.className='out good';out.textContent=(r.out?r.out+'\n':'')+'✓ Correct! Nice work.';c.classList.add('passed');c.querySelector('.st').textContent='✓ Passed';save();addXP(50,'ex:'+b.id,b.bug?'bug fixed':'exercise')}
+        else{out.className='out err';out.textContent=(r.out?r.out+'\n':'')+'✗ '+r.why}
+        save();
+      } else out.textContent=r.out||((r.imgs||[]).length?'':'(no output)');
+      let pics=c.querySelector('.pics');if(!pics){pics=document.createElement('div');pics.className='pics';out.after(pics)}
+      pics.innerHTML=(r.imgs||[]).filter(Boolean).map(x=>`<img alt="Chart made by the code" src="data:image/png;base64,${x}" style="display:block;max-width:100%;max-height:300px;margin:8px auto;background:#fff;border-radius:8px">`).join('');
+    }catch(e){out.className='out err';out.textContent=String(e.message||e)}
+    btns.forEach(x=>x.disabled=false);
+  }
+});
+main.addEventListener('keydown',ev=>{
+  const ta=ev.target;if(ta.tagName!=='TEXTAREA')return;
+  if(ev.key==='Tab'&&!ev.shiftKey){ev.preventDefault();const s=ta.selectionStart;ta.setRangeText('    ',s,ta.selectionEnd,'end')}
+  if(ev.key==='Enter'&&(ev.shiftKey||ev.ctrlKey||ev.metaKey)){ev.preventDefault();ta.closest('.cell').querySelector('[data-act=run]').click()}
+});
+main.addEventListener('input',ev=>{const ta=ev.target;if(ta.tagName==='TEXTAREA'){ta.rows=Math.max(ta.value.split('\n').length+1,4)}});
+
+/* ---------- line-fitting playground ---------- */
+function fitter(){
+  const X=[10,15,20,25],Y=[260,340,470,540];
+  const s=document.getElementById('fitsvg'),fm=document.getElementById('fm'),fb=document.getElementById('fb');
+  const draw=()=>{
+    const m=+fm.value,b=+fb.value,W=s.clientWidth,H=s.clientHeight;if(!W)return;
+    const pl=W<520?40:52,pr=16,pt=14,pbm=36,x0=5,x1=30,y0=0,y1=700;
+    const sx=x=>pl+(x-x0)/(x1-x0)*(W-pl-pr),sy=y=>H-pbm-(y-y0)/(y1-y0)*(H-pt-pbm);
+    let g='';
+    for(let y=0;y<=700;y+=100){g+=`<line x1="${pl}" x2="${W-pr}" y1="${sy(y)}" y2="${sy(y)}" stroke="var(--line)"/><text x="${pl-8}" y="${sy(y)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${(W<520&&y%200)?'':y}</text>`}
+    for(let x=5;x<=30;x+=5)g+=`<text x="${sx(x)}" y="${H-pbm+20}" text-anchor="middle" font-size="12" fill="var(--mut)">${x}</text>`;
+    g+=`<text x="${W-pr}" y="${H-4}" text-anchor="end" font-size="12" fill="var(--mut)">size (hundreds of sq ft)</text>`;
+    let se=0;
+    X.forEach((x,i)=>{const yh=m*x+b;se+=(Y[i]-yh)**2;g+=`<line x1="${sx(x)}" x2="${sx(x)}" y1="${sy(Y[i])}" y2="${sy(Math.max(y0,Math.min(y1,yh)))}" stroke="var(--bad)" stroke-dasharray="5 3" stroke-width="2.5"/>`});
+    const clip=`<clipPath id="cl"><rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pbm}"/></clipPath>`;
+    g+=`<g clip-path="url(#cl)"><line x1="${sx(x0)}" y1="${sy(m*x0+b)}" x2="${sx(x1)}" y2="${sy(m*x1+b)}" stroke="var(--acc)" stroke-width="3"/></g>`;
+    X.forEach((x,i)=>{g+=`<circle cx="${sx(x)}" cy="${sy(Y[i])}" r="5.5" fill="var(--ink)" stroke="var(--bg)" stroke-width="2"/>`});
+    s.innerHTML=`<defs>${clip}</defs>`+g;
+    const mse=se/X.length;
+    document.getElementById('fmv').textContent=m.toFixed(1);document.getElementById('fbv').textContent=b;
+    document.getElementById('msev').textContent='MSE '+mse.toFixed(1);
+    if(mse<160)addXP(30,'fit','playground');
+    document.getElementById('msenote').textContent=mse<160?'Under 160. Use these numbers in Exercise 4d.':'The red dashes are the misses. Get the MSE under 160.';
+  };
+  fm.oninput=draw;fb.oninput=draw;
+  const ro=new ResizeObserver(draw);ro.observe(s);
+}
+
+window.addEventListener('hashchange',render);
+document.addEventListener('keydown',ev=>{if(/TEXTAREA|INPUT|BUTTON/.test(ev.target.tagName)&&ev.target.tagName!=='BUTTON'||ev.metaKey||ev.ctrlKey||ev.altKey||boss)return;if(ev.target.tagName==='BUTTON'&&ev.target.closest('.olist'))return;const k=ev.key==='ArrowRight'?'nextbtn':ev.key==='ArrowLeft'?'prevbtn':null;if(k){const a=document.getElementById(k);if(a){ev.preventDefault();location.hash=a.getAttribute('href')}}});
+render();
+}
+</script>
+<script async src="/analytics.js?v=1"></script>
+<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition</a></li><li><a href="/academy/apnetworking/">AP Networking Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking (self-study)</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/#book">Books</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
+</body>
+</html>
