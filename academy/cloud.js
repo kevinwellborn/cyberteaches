@@ -438,6 +438,7 @@
     await db.collection('classes').doc(code).collection('logins').doc(login.uid).delete();
   };
 
+  Cloud.setClassCourse = (code, course) => db.collection('classes').doc(code).update({course: course || firebase.firestore.FieldValue.delete()});
   Cloud.archiveClass = (code, archived) => db.collection('classes').doc(code).update({archived: !!archived});
   // Deletes a class for good: its student logins (and their accounts), roster, leaderboard, then the class itself.
   Cloud.deleteClass = async (code, onStep) => {
@@ -457,13 +458,15 @@
     await ref.delete();
   };
 
-  Cloud.createClass = async name => {
+  Cloud.createClass = async (name, course) => {
     const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     for(let attempt = 0; attempt < 3; attempt++){
       let code = ''; for(let i = 0; i < 6; i++) code += ABC[Math.floor(Math.random() * ABC.length)];
       try {
         await db.collection('classes').doc(code).set({
           name, teacherUid: Cloud.user.uid, teacherName: Cloud.user.displayName || '',
+          // course = the one course this class uses (rover, python, apcyber, apcsp, apnetworking, aiolympiad); students see only it. Missing = every course (older classes).
+          ...(course ? {course} : {}),
           // New classes start with every lesson locked except Lesson 1 (and the review study guides); the teacher unlocks them on the dashboard.
           locked: typeof UNITS !== 'undefined' ? [...UNITS.filter(u => u.n !== 1).map(u => u.n), ...(typeof REVIEWS !== 'undefined' ? REVIEWS.map(q => q.guideId) : [])] : [],
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
