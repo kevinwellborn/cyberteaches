@@ -90,7 +90,8 @@
   AIO.FIRST = '1.1';
   AIO.freeIds = () => AIO.OUTLINE.filter(o => o.unit === AIO.FREE_UNIT).map(o => o.id);
   AIO.openList = cls => (cls && Array.isArray(cls.aioOpen)) ? cls.aioOpen.map(String) : AIO.freeIds();
-  AIO.VIDEOS = {};
+  // Lesson videos come from /ai-olympiad/videos.js (shared with the self-study course).
+  AIO.VIDEOS = Object.fromEntries(Object.entries(window.AIO_LESSON_VIDEOS || {}).filter(e => e[1]).map(([k, v]) => [k, { short: v }]));
   AIO.UNIT_VIDEOS = {};
   // Round 1 facts shown on the home page (check each year: usaaio.org).
   AIO.ROUND1 = { date: 'February 19, 2027', reg: 'January 31, 2027' };
