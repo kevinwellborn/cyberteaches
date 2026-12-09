@@ -27,10 +27,10 @@ function renderCsp(err){
   const short = nm => { const w = String(nm || 'Student').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w[w.length - 1][0] + '.' : w[0] };
   const board = roster.map(s => ({name: short(s.name), stars: CSPC.total(cspStars(s))})).filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
   let place = 0, prev = -1;
-  const link = new URL('./apcsp/', location.href).href;
+  const link = new URL('./?class=' + encodeURIComponent(c.code) + '&next=apcsp', location.href).href;  // signs the student in, fills in the class code, then opens the course
   view.innerHTML = `<div class="top2">
     <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="coderow"><div class="code">${esc(c.code)}</div><button class="btn primary" data-copy="${esc(c.code)}" data-copied="Code copied">Copy code</button></div>
-      <p class="muted" style="margin:0 0 8px">Same class and code as your other CyberTeaches courses. Students open the <b>AP CSP Classroom Edition</b> while signed in:</p>
+      <p class="muted" style="margin:0 0 8px">Same class and code as your other CyberTeaches courses. Students open the <b>AP CSP Classroom Edition</b> . Share this link: it signs students in, fills in the class code and opens the course:</p>
       <div class="linkrow"><code id="cyl">${esc(link)}</code><button class="btn" data-copy="${esc(link)}">Copy link</button></div>
       <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="resources/apcsp/" target="_blank" rel="noopener">📚 Lesson plans, slides and classwork</a><a class="btn" href="apcsp/" target="_blank" rel="noopener">💻 Open the course</a></p></section>
     <section class="panel" data-foldpanel="summary"><span class="label">AP CSP summary</span>
