@@ -1492,13 +1492,14 @@ if(Cloud && joinFlow!=='done') Cloud.onChange(async c=>{
   joinFlow='busy';
   const p=c.profile;
   if(wantJoin) try{ const q=new URLSearchParams(location.search); q.delete('join'); history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash) }catch(e){}
-  if(p.classCode && (nextPage || joinSignedIn || Cloud.isStudentLogin(u))){
+  const otherClass=joinParam && p.classCode && p.classCode!==joinParam && !Cloud.isStudentLogin(u);
+  if(p.classCode && !otherClass && (nextPage || joinSignedIn || Cloud.isStudentLogin(u))){
     joinFlow='done';
     if(nextPage) return location.replace(nextPage);
     if(joinSignedIn) return showMsg('You are in '+esc(p.className||p.classCode), '<p>You are signed in and in your class. Pick a lesson to start.</p>');
     return;
   }
-  if(nextPage && await isStaff(u)){ joinFlow='done'; return location.replace(nextPage) }
+  if(nextPage && !otherClass && await isStaff(u)){ joinFlow='done'; return location.replace(nextPage) }
   joinFlow='done';
   if(!(joinParam && $('#joinCode'))) openJoin(joinParam);
 });

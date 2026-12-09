@@ -228,10 +228,10 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="apcyber/lessons/u3.js?v=1"></script>
 <script src="apcyber/lessons/u4.js?v=1"></script>
 <script src="apcyber/lessons/u5.js?v=1"></script>
-<script src="apcyber/teacher-tab.js?v=6"></script>
+<script src="apcyber/teacher-tab.js?v=7"></script>
 <script src="apcsp/units.js?v=3"></script>
 <script src="apcsp/lessons/u1.js?v=2"></script>
-<script src="apcsp/teacher-tab.js?v=3"></script>
+<script src="apcsp/teacher-tab.js?v=4"></script>
 <script src="aiolympiad/units.js?v=2"></script>
 <script src="aiolympiad/lessons/u1.js?v=1"></script>
 <script src="aiolympiad/lessons/u2.js?v=1"></script>
@@ -244,11 +244,11 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="aiolympiad/lessons/u9.js?v=1"></script>
 <script src="aiolympiad/lessons/u10.js?v=1"></script>
 <script src="aiolympiad/lessons/u11.js?v=1"></script>
-<script src="aiolympiad/teacher-tab.js?v=12"></script>
+<script src="aiolympiad/teacher-tab.js?v=13"></script>
 <script src="apnetworking/units.js?v=4"></script>
 <script src="apnetworking/lessons/u1.js?v=2"></script>
 <script src="apnetworking/lessons/u2.js?v=1"></script>
-<script src="apnetworking/teacher-tab.js?v=4"></script>
+<script src="apnetworking/teacher-tab.js?v=5"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 // Copy buttons: <button data-copy="text" data-copied="Code copied">. Works on school Chromebooks where the
@@ -651,8 +651,8 @@ function renderPython(err){
   let place=0, prev=-1;
   view.innerHTML=`<div class="top2">
     <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="coderow"><div class="code">${esc(c.code)}</div><button class="btn primary" data-copy="${esc(c.code)}" data-copied="Code copied">Copy code</button></div>
-      <p class="muted" style="margin:0 0 8px">Same class and code as the Coding Academy. Students open <b>Python Quest</b> from the Academy home page (or this link) while signed in:</p>
-      <div class="linkrow"><code id="jl">${esc(new URL('./python/', location.href).href)}</code><button class="btn" data-copy="${esc(new URL('./python/', location.href).href)}">Copy link</button></div>
+      <p class="muted" style="margin:0 0 8px">Same class and code as the Coding Academy. Share this link: it signs students in, fills in the class code and opens <b>Python Quest</b>:</p>
+      <div class="linkrow"><code id="jl">${esc(joinLink(c.code)+'&next=python')}</code><button class="btn" data-copy="${esc(joinLink(c.code)+'&next=python')}">Copy link</button></div>
       <p style="margin:10px 0 0"><a class="btn" href="resources/python/" target="_blank" rel="noopener">📚 Python lesson plans and classwork</a></p>
       <p class="muted" style="margin:10px 0 0">🎓 Students get a printable certificate when they finish a unit. Preview: ${(window.PQ_UNITS||[]).map(u=>`<a href="python/certificate.html?unit=${u.u}&preview=1" target="_blank" rel="noopener">Unit ${u.u}</a>`).join(' · ')}</p></section>
     <section class="panel" data-foldpanel="summary"><span class="label">Python Quest summary</span>
