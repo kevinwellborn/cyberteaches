@@ -34,6 +34,18 @@ window.AIO_LESSON_VIDEOS = {
   '8.2': { id: '8DE6MWuosZ4', at: '2027-01-08T22:00:00Z' },
   '8.3': { id: '1uLjLN_zCu0', at: '2027-01-09T22:00:00Z' },
   '8.4': { id: 'xel4pTagfrQ', at: '2027-01-10T22:00:00Z' },
+  '9.1': { id: 'cJ3kctWO_hA', at: '2027-01-11T22:00:00Z' },
+  '9.2': { id: '18ZE-84LlHc', at: '2027-01-12T22:00:00Z' },
+  '9.3': { id: 'ZeLqIC6KMQo', at: '2027-01-13T22:00:00Z' },
+  '9.4': { id: 'C5LVogG23_w', at: '2027-01-14T22:00:00Z' },
+  '10.1': { id: 'z0jNUr0Al-o', at: '2027-01-15T22:00:00Z' },
+  '10.2': { id: 'QyXhwqfS7MU', at: '2027-01-16T22:00:00Z' },
+  '10.3': { id: '-NzR57FMNq0', at: '2027-01-17T22:00:00Z' },
+  '10.4': { id: 'XSTcZyiqf-c', at: '2027-01-18T22:00:00Z' },
+  '11.1': { id: 'xcEPgh2OZgY', at: '2027-01-19T22:00:00Z' },
+  '11.2': { id: 'zsdCOBlef_8', at: '2027-01-20T22:00:00Z' },
+  '11.3': { id: '-NZBOjHSXCU', at: '2027-01-21T22:00:00Z' },
+  '11.4': { id: 'Yao7GQTbIvM', at: '2027-01-22T22:00:00Z' },
 };
 window.aioVid = function (k) {
   var v = (window.AIO_LESSON_VIDEOS || {})[k];
