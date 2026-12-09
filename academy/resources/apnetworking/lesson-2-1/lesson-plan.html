@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 2.1 Lesson Plan · Troubleshooting a Home Network</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 2.1</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 2: Managing My Shared Connections</span><h1>Lesson 2.1: Troubleshooting a Home Network</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 2 · Managing My Shared Connections<br><b>Online</b> Lesson 2.1: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students troubleshoot a home or small office (SOHO) network. They learn the parts of a SOHO network (modem, router with built-in switch and access point, endpoint devices, ISP), narrow a problem by scope (one device, everyone, one service), and test from the device outward with ipconfig, ping to the gateway and to the internet, indicator lights and the router admin page. They recognize APIPA addresses, wrong static settings, frozen equipment, loose cables and ISP outages, and choose the simplest fix that matches the evidence. The Unit 2 browser lab builds directly on this lesson.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Name the parts of a SOHO network and what each one does.</li><li>Narrow a network problem by its scope: one device, every device, or one service.</li><li>Use ipconfig, ping and indicator lights to find where along the path a connection fails.</li><li>Explain what a 169.254 (APIPA) address means.</li><li>Choose and justify a solution for common SOHO root causes, then verify and document it.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Troubleshoot:</b> determine the root cause of a SOHO network issue.</li><li><b>Troubleshoot:</b> determine a solution to a SOHO network issue.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-04</b> Evaluate the scalability and reliability of networks, by describing the relationship between routers, switches, servers, topology, and addressing.</li><li><b>3A-CS-03</b> Develop guidelines that convey systematic troubleshooting strategies that others can use to identify and fix errors.</li><li><b>2-NI-04</b> Model the role of protocols in transmitting data across networks and the Internet.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 4.0</b> Technology: use existing and emerging technology to explore, research and solve problems.</li><li><b>Anchor 2.0</b> Communications: acquire and use accurate vocabulary and communicate clearly in oral, written and visual forms.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: describe the path from a device to the internet using the words modem, router and ISP.</li><li><b>ELD-SC.Explain</b> Explain a test result to a partner with the frame &quot;The ping to the gateway ___, which means ___.&quot;.</li><li><b>ELD-SC.Argue</b> Write a short note that documents the scope, evidence and fix of a network problem</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>SOHO</b></td><td>small office / home office: a small network like the one in a home</td><td lang="es">red de oficina pequeña o de casa</td></tr><tr><td><b>modem</b></td><td>the device that connects a home to the internet service provider</td><td lang="es">módem</td></tr><tr><td><b>router</b></td><td>the device that connects home devices to each other and to the internet</td><td lang="es">enrutador (router)</td></tr><tr><td><b>ISP</b></td><td>internet service provider: the company that sells internet service</td><td lang="es">proveedor de internet</td></tr><tr><td><b>default gateway</b></td><td>the router address a device sends traffic to when it leaves the local network</td><td lang="es">puerta de enlace predeterminada</td></tr><tr><td><b>ipconfig</b></td><td>a command that shows a device&#39;s IP address, subnet mask and default gateway</td><td lang="es">ipconfig</td></tr><tr><td><b>APIPA</b></td><td>a 169.254 address a device gives itself when it cannot get one from the router</td><td lang="es">APIPA (dirección automática)</td></tr><tr><td><b>indicator light</b></td><td>a small light on a device that shows power, link or internet status</td><td lang="es">luz indicadora</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 2.1 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=hQCu99uQT-0" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 2.1 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 2.1 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 2.1 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>The internet is down! <span class="sl">Slide 3</span></td><td>Write your three questions. Share with a partner and circle the one that tells you the most. Reveal: The most useful question is about scope: is it only his device, every device, or one game or website? The answer tells you where to look first.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 2.1 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Inside a SOHO network; How big is the problem?; ipconfig, ping, lights; Match the evidence to a fix. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Where is the problem? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 2.1 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Find out how big the problem is (one device, everyone, one website), then test from the device outward: ipconfig, ping the gateway, ping the internet, check the router and modem lights. Fix the root cause with the simplest solution that matches the evidence.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>The router answers but the internet does not. Where is the problem? Name one thing you would check next. In what order do you restart the modem and router?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;The Wi-Fi is down&quot; and &quot;the internet is down&quot; are the same thing. Devices can be connected to Wi-Fi with full bars while the router&#39;s link to the ISP is down.</li><li>&quot;Resetting the router fixes everything.&quot; A factory reset erases every setting and rarely fixes the root cause.</li><li>&quot;Order does not matter when restarting.&quot; The modem must be online before the router starts.</li></ul>
+      <h2>Career connection</h2>
+      <p>Desktop support technicians and ISP field technicians troubleshoot home and small office networks every day. Phone support agents walk customers through these same checks: lights, restarting in order, and ipconfig.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “The problem affects ___, so I will check ___ first.” “The ping to the gateway ___, which means ___.” “The address 169.254 tells me ___.” “The best fix is ___ because the evidence shows ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 2.2: MAC and IP Addresses.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

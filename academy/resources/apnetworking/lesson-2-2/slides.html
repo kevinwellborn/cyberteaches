@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 2.2 Slides · MAC and IP Addresses</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Networking · Unit 2 · Lesson 2.2</span>
+  <h1 style="margin:18px 0 22px">MAC and IP Addresses</h1>
+  <p style="font-size:32px;max-width:940px">How devices are identified on a network, and how to document a network</p>
+  <div class="foot"><span>cyberteaches.com/academy/apnetworking</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Compare MAC addresses and IP addresses.</li><li>Read an IPv4 address and decide whether it is valid.</li><li>Classify IPv4 addresses as private, public, loopback or APIPA.</li><li>Use a subnet mask of 255.255.255.0 to decide if two devices are on the same local network.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Fingerprint and mailing address</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">You have a fingerprint and a mailing address.
+Which one changes if you move to a new city?
+Which one stays the same your whole life?</div>
+  <p style="font-size:28px;margin:14px 0 0">Answer both questions, then guess: which one is like a MAC address, and which one is like an IP address?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">A MAC address is like a fingerprint: it is built in and stays with the device. An IP address is like a mailing address: it depends on where (which network) the device is right now.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/u1qfJ_IA-ig" title="CyberTeaches video: AP Networking 2.2" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/u1qfJ_IA-ig</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Unit review video before the unit test: youtu.be/kq9Vcha5rpk.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Two addresses</span>
+  <h2>MAC vs. IP</h2>
+  <div class="types"><div><b>MAC (physical)</b>48 bits, 12 hex digits, set by the maker, used inside the LAN</div><div><b>IP (logical)</b>Given by the network, changes between networks, used to route between networks</div></div>
+  <div class="note">Have students run ipconfig /all (or check Wi-Fi details on a phone) and find both addresses.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Read it</span>
+  <h2>IPv4 and the subnet mask</h2>
+  <div style="font-size:30px"><p><b>192.168.1.37</b>: four octets, each 0 to 255.</p><p>Mask <b>255.255.255.0</b>: first three octets = network, last octet = host.</p><p>192.168.1.37 and 192.168.1.120: <b>same network</b>. 192.168.2.5: different network.</p></div>
+  <div class="note">Quick check: hold up an address card; students show thumbs up (valid) or down (not valid).</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Types</span>
+  <h2>Kinds of IPv4 addresses</h2>
+  <div class="types"><div><b>Private</b>10.x · 172.16 to 172.31 · 192.168</div><div><b>Public</b>Used on the internet; one per home from the ISP</div><div><b>Loopback</b>127.0.0.1 = this device</div><div><b>APIPA</b>169.254 = no DHCP answer</div></div>
+  <div class="note">NAT on the router lets all the private devices share the one public address.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Document</span>
+  <h2>A network table</h2>
+  <div class="types"><div><b>Name and type</b>Laptop-Ana, laptop</div><div><b>MAC and IP</b>From ipconfig /all and the router</div><div><b>Connection</b>Wi-Fi or Ethernet port 2; location</div><div><b>Dynamic or static</b>Assigned automatically or set by hand</div></div>
+  <div class="note">Show a router&#39;s connected devices page (a screenshot is fine) and build a table together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Name the address</h2>
+  <p class="sc"><b>1.</b> A4:83:E7:12:6B:C0 <span class="reveal"><span class="tag">MAC address (12 hex digits)</span></span></p>
+  <p class="sc"><b>2.</b> 192.168.1.54 <span class="reveal"><span class="tag">Private IPv4 address</span></span></p>
+  <p class="sc"><b>3.</b> 127.0.0.1 <span class="reveal"><span class="tag">Loopback: this device</span></span></p>
+  <p class="sc"><b>4.</b> 169.254.9.2 <span class="reveal"><span class="tag">APIPA: no address from DHCP</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apnetworking</b> → Lesson <b>2.2</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Classify the address</li><li><b>Part B</b> Document the network</li><li><b>Part C</b> Same network or not?</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which address is a MAC address?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>192.168.1.1</li><li>7C:BB:8A:20:5D:01</li><li>255.255.255.0</li><li>127.0.0.1</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> 7C:BB:8A:20:5D:01</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <table class="pat"><thead><tr><th>Address</th><th>Type?</th></tr></thead><tbody><tr><td>172.18.0.5</td><td>?</td></tr><tr><td>127.0.0.1</td><td>?</td></tr><tr><td>10.1.1.400</td><td>?</td></tr></tbody></table>
+  <p style="font-size:28px;margin-top:16px">1. What type is 172.18.0.5? &nbsp; 2. What does 127.0.0.1 mean? &nbsp; 3. Is 10.1.1.400 valid? Why?</p>
+  <p class="reveal" style="font-size:26px">Private · loopback, this device · no, 400 is more than 255.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 2.1 Classwork · Troubleshooting a Home Network</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 2.1</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-2-1-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 2.1 classwork</span><h1>Troubleshooting a Home Network</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> SOHO</span><span>modem</span><span>router</span><span>ISP</span><span>default gateway</span><span>ipconfig</span><span>APIPA</span><span>indicator light</span></div>
+  <h2>Part A · Scope it <span class="pts">Troubleshoot</span></h2>
+  <p class="instr">For each problem, write the scope (one device, every device, or one service) and the first thing you would check.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Problem</th><th>Scope</th><th>First check</th></tr></thead>
+    <tbody><tr><td>1</td><td>Only the smart TV cannot stream; phones and laptops work fine</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>No device can load any website; the modem&#39;s Online light is off</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>One messaging app is down on every phone; everything else works</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>A new laptop shows a 169.254 address</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Every device is very slow at 7 PM every night</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Read the evidence <span class="pts">Troubleshoot</span></h2>
+  <table class="pat"><thead><tr><th>Evidence</th><th>Result</th></tr></thead><tbody><tr><td>Scope</td><td>Every device in the house</td></tr><tr><td>Laptop ipconfig</td><td>IP 192.168.1.42, gateway 192.168.1.1</td></tr><tr><td>ping 192.168.1.1</td><td>4 replies, 2 ms</td></tr><tr><td>ping 8.8.8.8</td><td>Request timed out (4 of 4)</td></tr><tr><td>Modem lights</td><td>Power green, Online blinking orange</td></tr><tr><td>ISP outage page</td><td>No outage in your area</td></tr></tbody></table>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Where is the root cause most likely? Use three pieces of evidence.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Describe the fix, how you would verify it, and what you would document.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · What should the technician do? <span class="pts">Troubleshoot</span></h2>
+  <p class="instr">Write the next step and why.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A technician wants to factory reset the router because the internet is down. The ISP app shows an outage.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Only one desktop is offline. It has the address 10.0.0.25 and every other device has 192.168.1.x.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A laptop shows full Wi-Fi bars but cannot load anything. Other devices are fine.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> A device has the IP address 169.254.12.80. What does this most likely mean?</p><ol type="A"><li>It has a normal home address</li><li>It could not get an address from the DHCP server on the router</li><li>It is directly on the internet</li><li>It is the router</li></ol></div>
+  <div class="mc"><p><b>12.</b> A ping to the default gateway works, but a ping to an internet address fails on every device. Where is the problem?</p><ol type="A"><li>On one laptop</li><li>Between the router and the internet</li><li>In the website</li><li>In the keyboard</li></ol></div>
+  <div class="mc"><p><b>13.</b> When restarting home network equipment, which should be turned on first?</p><ol type="A"><li>The router</li><li>The modem</li><li>The laptop</li><li>It does not matter</li></ol></div>
+  <div class="mc"><p><b>14.</b> Only one device on a home network cannot get online, and all others work. Where should you look first?</p><ol type="A"><li>The ISP</li><li>The modem</li><li>That one device</li><li>The power company</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Think about the last time the internet was &quot;down&quot; for you. Was it one device, every device, or one app? What do you think the root cause was?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>SOHO</b> <span class="es" lang="es">(red de oficina pequeña o de casa)</span></li><li><b>modem</b> <span class="es" lang="es">(módem)</span></li><li><b>router</b> <span class="es" lang="es">(enrutador (router))</span></li><li><b>ISP</b> <span class="es" lang="es">(proveedor de internet)</span></li><li><b>default gateway</b> <span class="es" lang="es">(puerta de enlace predeterminada)</span></li></ol>
+    <ol class="mm" type="a"><li>the device that connects a home to the internet service provider</li><li>internet service provider: the company that sells internet service</li><li>the router address a device sends traffic to when it leaves the local network</li><li>small office / home office: a small network like the one in a home</li><li>the device that connects home devices to each other and to the internet</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 📡 This box connects your home to the ISP. It is a…</p><div class="opts"><span><b>a)</b> modem</span><span><b>b)</b> printer</span><span><b>c)</b> switch</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔢 169.254.x.x means the device…</p><div class="opts"><span><b>a)</b> did not get an address</span><span><b>b)</b> is fast</span><span><b>c)</b> is the router</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>modem</span><span>router</span><span>gateway</span><span>ipconfig</span></div>
+  <p class="frame"><b>17.</b> The <span class="gap"></span> connects my home to the ISP.</p>
+  <p class="frame"><b>18.</b> The <span class="gap"></span> connects all the devices in my home.</p>
+  <p class="frame"><b>19.</b> I type <span class="gap"></span> to see my IP address.</p>
+  <p class="frame"><b>20.</b> The router is the default <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-2-1-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>
