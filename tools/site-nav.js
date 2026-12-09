@@ -1,5 +1,5 @@
 // Shared site header (logo = home, Courses / For teachers / For districts / About menus, Award Tracker,
-// Teacher Dashboard), breadcrumbs and the full site footer, added to every page of the site.
+// Join a class for students, Teacher Dashboard), breadcrumbs and the full site footer, added to every page of the site.
 //   node tools/site-nav.js          add or refresh the header + footer on every page
 //   node tools/site-nav.js --check  list pages that are missing them (exit code 1 if any)
 // Safe to run again and again: blocks sit between markers and are replaced each time:
@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const V = 5; // bump when assets/site-nav.css or assets/site-nav.js change
+const V = 6; // bump when assets/site-nav.css or assets/site-nav.js change
 const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide(-\d+)?|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
 const SKIP_FILES = ['award-tracker/index.html'];
@@ -194,6 +194,7 @@ function header(rel, hasMain, hasSkip) {
     + `<nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a>${items}`
     + `<a class="ctn-award${sec === '' && /award-tracker/.test(rel) ? ' ctn-on' : ''}" href="/award-tracker/"><img src="/award-tracker-icon.png" alt="" width="22" height="22">Award Tracker</a>`
     + `<a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav>`
+    + `<a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a>`
     + `<a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div>${crumbHtml}${editionBar(rel)}</div>${FIT}<!--/ct-nav-->`;
 }
 

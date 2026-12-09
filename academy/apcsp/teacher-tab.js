@@ -27,11 +27,11 @@ function renderCsp(err){
   const short = nm => { const w = String(nm || 'Student').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w[w.length - 1][0] + '.' : w[0] };
   const board = roster.map(s => ({name: short(s.name), stars: CSPC.total(cspStars(s))})).filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
   let place = 0, prev = -1;
-  const link = new URL('./apcsp/', location.href).href;
+  const link = new URL('./?class=' + encodeURIComponent(c.code) + '&next=apcsp', location.href).href;  // signs the student in, fills in the class code, then opens the course
   view.innerHTML = `<div class="top2">
-    <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="code">${esc(c.code)}</div>
-      <p class="muted" style="margin:0 0 8px">Same class and code as your other CyberTeaches courses. Students open the <b>AP CSP Classroom Edition</b> while signed in:</p>
-      <div class="linkrow"><code id="cyl">${esc(link)}</code><button class="btn" id="cspCopy">Copy link</button></div>
+    <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="coderow"><div class="code">${esc(c.code)}</div><button class="btn primary" data-copy="${esc(c.code)}" data-copied="Code copied">Copy code</button></div>
+      <p class="muted" style="margin:0 0 8px">Same class and code as your other CyberTeaches courses. Students open the <b>AP CSP Classroom Edition</b> . Share this link: it signs students in, fills in the class code and opens the course:</p>
+      <div class="linkrow"><code id="cyl">${esc(link)}</code><button class="btn" data-copy="${esc(link)}">Copy link</button></div>
       <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="resources/apcsp/" target="_blank" rel="noopener">📚 Lesson plans, slides and classwork</a><a class="btn" href="apcsp/" target="_blank" rel="noopener">💻 Open the course</a></p></section>
     <section class="panel" data-foldpanel="summary"><span class="label">AP CSP summary</span>
       <p class="foldmini" data-foldmini>${started} of ${n} students started · ${CSPC.LESSONS.length} lessons ready</p>
@@ -58,7 +58,6 @@ function renderCsp(err){
       return `<a class="lockbtn" href="apcsp/certificate.html?unit=${u.u}&preview=1" target="_blank" rel="noopener" style="text-decoration:none"><span class="lnum" style="background:${u.color}">U${u.u}</span><span class="ltitle">${esc(u.title)}</span><span class="lstate">🎓 ${got} earned · Preview</span></a>` }).join('')}</div>` : ''}
     ${board.length ? `<div class="toolbar"><h2>AP CSP leaderboard</h2></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Student</th><th>Stars</th><th>Rank</th></tr></thead><tbody>${board.map((r, i) => { if(r.stars !== prev){ place = i + 1; prev = r.stars } const rk = CSPC.rank(r.stars); return `<tr><td><b>${place === 1 ? '👑' : place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${rk.icon} ${esc(rk.name)}</td></tr>` }).join('')}</tbody></table></div></section>` : ''}`;
   foldify(view);
-  $('#cspCopy').onclick = async () => { try { await navigator.clipboard.writeText(link); $('#cspCopy').textContent = 'Copied' } catch(e){} };
   const tw = $('#cspTable'); tw.onclick = e => { const b = e.target.closest('[data-cyl]'); if(!b) return; const id = b.dataset.cyl;
     cspOpenRows.has(id) ? cspOpenRows.delete(id) : cspOpenRows.add(id); const x = tw.scrollLeft; tw.innerHTML = cspTable(); tw.scrollLeft = x; const nb = tw.querySelector(`[data-cyl="${id}"]`); if(nb) nb.focus() };
   // Saved through the SDK and the REST route (school web filters), like the other courses' locks. The whole list is written each time.
