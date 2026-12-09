@@ -85,7 +85,7 @@
 
   // Free tier, like the AP Classroom Editions: all of Unit 1 is free for everyone. Later units need a teacher's class.
   // Class lesson locks: classes/{code}.aioOpen = lesson ids the teacher opened; a class that never set it has all of Unit 1 open.
-  AIO.INTRO_VIDEO = '';
+  AIO.INTRO_VIDEO = window.AIO_INTRO_VIDEO || '';
   AIO.FREE_UNIT = 1;
   AIO.FIRST = '1.1';
   AIO.freeIds = () => AIO.OUTLINE.filter(o => o.unit === AIO.FREE_UNIT).map(o => o.id);

@@ -47,6 +47,8 @@ window.AIO_LESSON_VIDEOS = {
   '11.3': { id: '-NZBOjHSXCU', at: '2027-01-21T22:00:00Z' },
   '11.4': { id: 'Yao7GQTbIvM', at: '2027-01-22T22:00:00Z' },
 };
+// Course intro video (Start Here), shown on Lesson 1's first slide and the Classroom Edition home.
+window.AIO_INTRO_VIDEO = 'INTRO_ID';
 window.aioVid = function (k) {
   var v = (window.AIO_LESSON_VIDEOS || {})[k];
   if (!v) return '';
