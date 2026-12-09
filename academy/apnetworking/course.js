@@ -88,7 +88,7 @@ Gateway  . : <span class="s">192.168.1.1</span>
       const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + APN.solved(data.stars, L.id), 0);
       return `<section class="unit" style="${uStyle(u.u)}"><div class="uhead"><span class="ubadge">U${u.u}</span><div><h2>Unit ${u.u}: ${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
         <div class="uprog">${tot ? `${sol}/${tot} challenges<div class="bar"><i style="width:${tot ? sol / tot * 100 : 0}%"></i></div>` : 'Coming soon'}</div></div>
-        ${os.map(lessonRow).join('')}${reviewRow(u.u)}${certRow(u.u)}</section>` }).join('')}`;
+        ${os.map(lessonRow).join('')}${labRow(u.u)}${reviewRow(u.u)}${certRow(u.u)}</section>` }).join('')}`;
 }
 
 // ---------- unit review: study guide + quiz ----------
@@ -103,6 +103,12 @@ function reviewRow(u){
   if(!reviewOpen(u)) return `<div class="lessonrow locked review"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and unit quiz</small></span><span class="st">🔒 Locked</span></div>`;
   return `<a class="lessonrow review${r && r.best >= 80 ? ' done' : ''}" href="#R${u}"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and a ${reviewQs(u).length}-question unit quiz</small></span>
     <span class="st">${r ? `Best <span class="sc" title="Best quiz score out of 100">${r.best}</span>` : 'Not taken yet'}</span></a>`;
+}
+// Unit team lab (APN.LABS): the project lab from the self-study course, done in teams of four over a few class periods.
+function labRow(u){
+  const lab = (APN.LABS || {})[u]; if(!lab) return '';
+  return `<a class="lessonrow review" href="${lab.url}" target="_blank" rel="noopener"><span class="num">🧪</span><span class="t"><b>Unit ${u} team lab: ${esc(lab.title)}</b><small>${esc(lab.blurb)} Teams of 4 · about ${lab.periods} class periods · opens in a new tab</small></span>
+    <span class="st">Lab ${lab.n} ↗</span></a>`;
 }
 // Unit certificate row: earned when every challenge of the unit is solved.
 function certRow(u){
