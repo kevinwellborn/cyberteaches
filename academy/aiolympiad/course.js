@@ -545,6 +545,7 @@ if(Cloud) Cloud.onChange(c => {
   if(c.ready && !u && !locksReady){ locksReady = true; route() }
   who.innerHTML = '';
   if(u) who.insertAdjacentHTML('beforeend', `<span>👤 ${esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))}${c.profile && c.profile.className ? ' · ' + esc(c.profile.className) : ''}</span>`);
+  if(u && !(c.profile && c.profile.classCode) && !staff) who.insertAdjacentHTML('beforeend', ` <a class="btn small primary" href="../?next=aiolympiad" title="Type the class code from your teacher">Join class</a>`);
   else if(c.ready) who.insertAdjacentHTML('beforeend', `<a class="btn small" href="../?next=aiolympiad" title="Sign in with Google or your student login, join your class, and come back here">Sign in to save</a>`);
 });
 route();
