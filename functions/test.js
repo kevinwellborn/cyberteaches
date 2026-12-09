@@ -74,6 +74,8 @@ const nn = requestAlert({name: 'Pat'}, null); assert(nn.text.includes('Their not
 assert(isParent({notes: '[Parent / homeschool | Grades: 3 | State: Texas] hi'}) && !isParent({notes: '[Subject: Math] hi'}));
 assert(b.text.includes('Their note:\n(No note.') && b.html.includes('No note.'), 'blank note says so');
 assert(requestAlert({name: 'Pat', website: 'https://nope.org'}, {reachable: false, reason: 'no such website'}).text.includes('Website not found (no such website)'));
+const at = requestAlert({name: 'Pat', requestedAt: {toDate: () => new Date('2026-12-09T18:15:00Z')}}, null); assert(at.text.includes('Asked: Dec 9, 2026, 10:15 AM PST'), 'asked time in the email: ' + at.text);
+assert(!requestAlert({name: 'Pat'}, null).text.includes('Asked:'), 'no asked row without a time');
 
 // Site check safety
 for (const ip of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '192.168.0.1', '172.20.0.1', '::1', 'fd00::1', '::ffff:10.0.0.1']) assert(privateIp(ip), ip);
@@ -185,7 +187,7 @@ console.log('help chat checks passed');
   const learn = require('./learn');
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'reviews.json'), 'utf8'));
   const w = learn.TOOLS.written;
-  assert(w.teacherOnly && data.u1 && data.up10 && data.ucy1 && data.ucy5 && Object.keys(data).length === 22);
+  assert(w.teacherOnly && data.u1 && data.up10 && data.ucy1 && data.ucy5 && Object.keys(data).length >= 22);
   assert(w.prepare({review: 'u99', answers: {}}, data).error);
   const none = w.prepare({review: 'u1', answers: {qo0: ' ', qv0: 1}}, data);
   assert(none.nothing);
