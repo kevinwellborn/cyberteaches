@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Olympiad Unit 10: Language and Transformers · Teacher guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching: a teacher's guide Kevin opens before and during a live class
+   IDEA a printed teacher edition: unit overview, lesson cards, then a run-sheet per lesson
+   PICTURE a Colab notebook window showing Lesson 1 working, with an overlapping lesson card
+   COLOUR white ground, blue-leaning neutrals, one deep security blue (#1f45c4 / #7d9dff)
+   TYPE Plus Jakarta Sans headings, Inter body, JetBrains Mono for code and small codes
+   LAYOUT laptop: title left, notebook right; phone: title, notebook, then cards in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1120);
+--ink:light-dark(#0f1a33,#e7ecf8);
+--mut:light-dark(#4a5672,#a3aecb);
+--acc:light-dark(#1f45c4,#7d9dff);
+--accs:light-dark(#e9eefc,#18234a);
+--sur:light-dark(#f5f7fc,#131a2e);
+--line:light-dark(#dfe5f2,#253050);
+--code:light-dark(#0f1a33,#0a0f1c);
+--codeink:#e7ecf8;
+--ok:light-dark(#11795a,#5fd3a6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+h3{font-size:21px}
+h4{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--sur)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border:2px solid var(--bg);border-radius:50%}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:15px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta a.t{font-weight:600;text-decoration:none}
+.nb{position:relative;padding-bottom:40px}
+.win{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(15,26,51,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sur)}
+.bar b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px;color:var(--mut)}
+.cell{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cell .run{width:26px;height:26px;border-radius:50%;background:var(--acc);position:relative;margin-top:2px}
+.cell .run::after{content:"";position:absolute;left:10px;top:7px;border-left:8px solid var(--bg);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cell pre{margin:0;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink)}
+.cell .out{margin-top:6px;color:var(--ok)}
+.md{padding:12px 14px 16px 56px;border-bottom:1px solid var(--line)}
+.md strong{font-family:"Plus Jakarta Sans";font-size:17px;display:block}
+.md em{font-family:"Times New Roman",serif;font-size:18px}
+.peek{position:absolute;right:-6px;bottom:0;width:min(250px,70%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -18px rgba(15,26,51,.45)}
+.peek .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px dashed var(--line)}
+.peek .row:first-of-type{border-top:0}
+.peek h4{margin:0 0 6px;font-size:15px}
+.kw{color:var(--acc)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:22px}
+.strip div{font-size:14px;color:var(--mut)}
+.strip b{display:block;font:700 24px "Plus Jakarta Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:28px}
+.sec-h p{color:var(--mut);margin:0}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.stop{position:relative;padding:44px 14px 0 0}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:var(--line)}
+.stop:first-child::before{background:var(--acc)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--acc)}
+.stop:first-child::after{background:var(--acc)}
+.stop h3{font-size:18px}
+.stop .d{font-weight:600;color:var(--acc);font-size:14px;margin:4px 0 6px;white-space:nowrap}
+.stop p{font-size:14px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
+.card .n{font:700 14px "Plus Jakarta Sans";color:var(--acc)}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--mut);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600;white-space:nowrap}
+.tag.g{background:var(--sur);color:var(--mut)}
+.later{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.later .card{background:transparent;border-style:dashed}
+.later ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.lesson{border-top:1px solid var(--line);padding-top:44px;margin-top:44px}
+.lhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-bottom:10px}
+.lhead .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.box{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h4{margin-top:0}
+.box ul,.lesson ul,.lesson ol{margin:0;padding-left:20px}
+.box li,.lesson li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.run-sheet{border-top:2px solid var(--ink);margin:6px 0 4px}
+.seg{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.seg .tm{font:700 18px "Plus Jakarta Sans";white-space:nowrap}
+.seg .tm small{display:block;font:500 12px Inter;color:var(--mut)}
+.seg b{display:block;margin-bottom:2px}
+.seg p{margin:0;color:var(--mut);font-size:15px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
+.code .lbl{font-size:13px;color:var(--mut);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:30px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid #3a4770;background:#1a2442;color:#e7ecf8;font:500 13px Inter;cursor:pointer}
+.copy:hover{background:#25325a}
+.c{color:#8fa3c9}
+.s{color:#9fe0b9}
+.k{color:#9db4ff}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center}
+.ans{font-size:15px;color:var(--mut);padding:8px 0 0}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.src{columns:2;font-size:14px;color:var(--mut);padding-left:18px}
+.src li{margin:4px 0;break-inside:avoid}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.later{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 40px}.stop::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.stop::after{top:2px}}
+@media (max-width:820px){.hero,.sec-h,.lhead,.cols,.qa{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.seg{grid-template-columns:minmax(0,1fr);gap:4px}.peek{position:relative;right:auto;width:100%;margin-top:-28px;margin-left:0}.nb{padding-bottom:0}}
+</style>
+<style>pre,code,.mono{font-variant-ligatures:none}.links .glab{color:#64748b;font-size:.85em;margin-right:-.4em}</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><i></i>AI Olympiad Prep</a>
+<div class="links"><a href="#unit10">Unit 10</a><a href="#plans">Lesson plans</a><a href="#notes">Notes</a><span class="glab">Guides</span><a href="teacher-guide.html" title="Unit 1 teacher guide">1</a><a href="teacher-guide-2.html" title="Unit 2 teacher guide">2</a><a href="teacher-guide-3.html" title="Unit 3 teacher guide">3</a><a href="teacher-guide-4.html" title="Unit 4 teacher guide">4</a><a href="teacher-guide-5.html" title="Unit 5 teacher guide">5</a><a href="teacher-guide-6.html" title="Unit 6 teacher guide">6</a><a href="teacher-guide-7.html" title="Unit 7 teacher guide">7</a><a href="teacher-guide-8.html" title="Unit 8 teacher guide">8</a><a href="teacher-guide-9.html" title="Unit 9 teacher guide">9</a></div>
+<a class="btn" href="#lesson-1">Start Lesson 10.1</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<h1>Advanced level, Unit 10: Language and Transformers</h1>
+<p class="sub">Four 50-minute classes on how machines read and write: tokens, embeddings, attention and the transformers behind large language models. Each lesson has a Colab notebook.</p>
+<div class="cta"><a class="btn" href="#plans">Open the lesson plans</a><a class="t" href="#unit10">See the unit at a glance</a></div>
+</div>
+<div class="nb">
+<div class="win">
+<div class="bar"><b></b><b></b><b></b><span class="mono">unit10-lesson3.ipynb</span></div>
+<div class="cell"><div class="run"></div><div><pre>torch.softmax(Q @ K.T / math.sqrt(4), dim=-1).sum(dim=-1)</pre><div class="out mono">tensor([1., 1., 1.])</div></div></div>
+<div class="cell"><div class="run"></div><div><pre>F.scaled_dot_product_attention(Q, K, V).shape</pre><div class="out mono">torch.Size([3, 4])</div></div></div>
+<div class="cell" style="border-bottom:0"><div class="run"></div><div><pre>sum(p.numel() for p in mha.parameters())</pre><div class="out mono">16640</div></div></div>
+</div>
+<div class="peek">
+<h4>Lesson 10.3 run sheet</h4>
+<div class="row"><span>Warm-up: what does "it" mean?</span><span class="mono">5 min</span></div>
+<div class="row"><span>Queries, keys and values</span><span class="mono">12 min</span></div>
+<div class="row"><span>Live code in Colab</span><span class="mono">10 min</span></div>
+<div class="row"><span>Attention challenges</span><span class="mono">17 min</span></div>
+<div class="row"><span>Contest question and exit ticket</span><span class="mono">6 min</span></div>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top:36px">
+<div class="strip">
+<div><b>4 lessons</b>Unit 10, the last teaching unit</div>
+<div><b>50 min</b>each, taught live by you</div>
+<div><b>After Unit 8</b>needs tensors, nn.Module and softmax</div>
+<div><b>48 challenges</b>in the Classroom Edition</div>
+<div><b>Feb 19, 2027</b>next USAAIO Round 1</div>
+</div>
+<p class="note" style="margin-top:10px">Students in the Classroom Edition (lessons 10.1 to 10.4) or the self-study course do the NumPy challenges in the browser and the Colab checks in four notebooks. The live code here is PyTorch: type it in Colab.</p>
+</div>
+</header>
+
+<section class="band" id="unit10"><div class="wrap">
+<div class="sec-h"><h2>Unit 10 at a glance</h2><p>Natural language processing and transformers close the USAAIO syllabus, and they are the ideas behind today's large language models. Round 1 can ask students to compute attention by hand, count attention and embedding parameters, apply masks or reason about sampling, and the coding part can ask them to use embeddings or attention layers in PyTorch. The browser challenges build every piece in NumPy, and the notebooks run the PyTorch versions, ending with a tiny GPT students can train in a minute.</p></div>
+<div class="cards"><a class="card" href="#lesson-1"><span class="n">Lesson 10.1</span><h3>Text as numbers</h3><p>Students learn how text becomes numbers.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: natural language processing</span></div></a><a class="card" href="#lesson-2"><span class="n">Lesson 10.2</span><h3>Embeddings and sequences</h3><p>Students replace one-hot vectors with embeddings: a learned table with one short vector per token.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: natural language processing, embeddings</span></div></a><a class="card" href="#lesson-3"><span class="n">Lesson 10.3</span><h3>Attention</h3><p>The key lesson of the unit.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: attention, transformers</span></div></a><a class="card" href="#lesson-4"><span class="n">Lesson 10.4</span><h3>Transformers and LLMs</h3><p>Students put the pieces together.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: transformers, language models</span></div></a></div>
+</div></section>
+
+<section class="band alt" id="plans"><div class="wrap">
+<h2>Lesson plans</h2>
+<p style="color:var(--mut);margin-top:10px">Each plan gives objectives, a timed run sheet for 50 minutes, the code to live-type, practice with answers, a contest-style question and an exit ticket.</p>
+<div class="toc"><a href="#lesson-1">10.1 · Text as numbers</a><a href="#lesson-2">10.2 · Embeddings and sequences</a><a href="#lesson-3">10.3 · Attention</a><a href="#lesson-4">10.4 · Transformers and LLMs</a></div>
+
+<!-- LESSON 10.1 -->
+<article class="lesson" id="lesson-1">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 10.1 · Unit 10</span><h2 style="margin-top:6px">Text as numbers</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: natural language processing</span><span class="tag g">Round 1 both parts</span></div>
+<p>Students learn how text becomes numbers. They build a word-level vocabulary and ids, make one-hot vectors, compare bag of words with TF-IDF, and run one step of byte-pair encoding to see how subword tokenizers are built. The notebook ends with an optional look at GPT-2's real tokenizer.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Tokenize text and map tokens to ids</li><li>Build one-hot vectors and explain their weaknesses</li><li>Explain bag of words and TF-IDF</li><li>Describe how BPE builds subword tokens</li><li>Spot tokenization pitfalls such as case</li></ul>
+<h4>Vocabulary</h4><ul><li>token, tokenizer, vocabulary, one-hot vector, TF-IDF, subword, BPE</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: secret code</b><p>Give each word in a sentence a number. Decode a number string back into words. That is a tokenizer.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: tokens to vectors</b><p>Word, character and subword tokens. One-hot, bag of words and TF-IDF on a three-sentence example.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code in Colab</b><p>Type the code below in the Lesson 10.1 notebook. If Hugging Face downloads work at school, run the optional GPT-2 tokenizer cell.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: text challenges</b><p>Pairs work through Lesson 10.1 with the notebook open.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+import torch.nn.functional as F
+from collections import Counter
+
+text = &quot;the cat sat on the mat&quot;
+tokens = text.split()
+vocab = sorted(set(tokens))
+stoi = {w: i for i, w in enumerate(vocab)}
+ids = torch.tensor([stoi[w] for w in tokens])
+print(vocab, ids)                               # 5 words; ids [4, 0, 3, 2, 4, 1]
+print(F.one_hot(ids, num_classes=len(vocab)).shape)   # (6, 5)
+
+pairs = Counter(zip(list(&quot;low lower lowest&quot;), list(&quot;low lower lowest&quot;)[1:]))
+print(pairs.most_common(2))                     # the pair BPE would merge first</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Build stoi and the ids of a sentence.</li><li>One-hot vectors with np.eye(V)[ids].</li><li>Colab Check 1: the character vocabulary of "hello world".</li><li>Fix a vocabulary that treats "The" and "the" as different.</li><li>Find the most frequent neighboring pair (one BPE step).</li><li>On paper: zeros in a one-hot vector over 50,000 tokens.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A vocabulary has 500 tokens. How many zeros are in one token's one-hot vector? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) {w: i for i, w in enumerate(vocab)} and [stoi[w] for w in tokens]. 2) np.eye(V)[ids]. 3) 8. 4) text.lower().split(), giving 5 words. 5) ("a", "n") or ("n", "a"), 4 times each. 6) 49,999. Contest: 499.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>Why can a subword tokenizer handle a word it has never seen?</li><li>What does bag of words throw away?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">It splits the word into known pieces. Word order.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 10.2 -->
+<article class="lesson" id="lesson-2">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 10.2 · Unit 10</span><h2 style="margin-top:6px">Embeddings and sequences</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: natural language processing, embeddings</span><span class="tag g">Round 1 both parts</span></div>
+<p>Students replace one-hot vectors with embeddings: a learned table with one short vector per token. They look up and average embeddings, write cosine similarity (and fix a buggy version), and solve king − man + woman ≈ queen with toy vectors. The last part shows how an RNN reads a sentence token by token, and why that is slow and forgetful, setting up attention.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Look up embeddings by id and count embedding parameters</li><li>Compute cosine similarity</li><li>Solve a vector analogy with cosine similarity</li><li>Explain how an RNN updates its hidden state</li><li>Explain why RNNs struggle with long text</li></ul>
+<h4>Vocabulary</h4><ul><li>embedding, embedding table, cosine similarity, analogy, RNN, hidden state, sequence</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: word map</b><p>Place cat, dog, car and truck on a 2-D map of the board. Which should be close? That is an embedding.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: vectors with meaning</b><p>Embedding tables, cosine similarity and analogies. Then the RNN loop on the board.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code in Colab</b><p>Type the code below: nn.Embedding, cosine similarity and an nn.RNN.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: embedding challenges</b><p>Pairs work through Lesson 10.2 with the notebook open.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+from torch import nn
+import torch.nn.functional as F
+
+emb = nn.Embedding(10, 4)                       # 10 tokens, 4 numbers each
+print(emb.weight.shape, emb(torch.tensor([3, 3, 7])).shape)
+
+a = torch.tensor([[3.0, 4.0]]); b = torch.tensor([[4.0, 3.0]])
+print(F.cosine_similarity(a, b))                # 0.96
+
+torch.manual_seed(0)
+rnn = nn.RNN(input_size=4, hidden_size=8, batch_first=True)
+out, h = rnn(torch.randn(2, 5, 4))              # 2 sentences of 5 tokens
+print(out.shape, h.shape)</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Look up four ids and average them into a sentence vector.</li><li>Write cosine(a, b).</li><li>Colab Check 1: an embedding lookup with a filled-in table.</li><li>Fix a cosine that adds the norms instead of multiplying.</li><li>Solve king − man + woman with toy vectors.</li><li>On paper: the cosine similarity of [1, 2, 2] and [2, 1, 2].</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">How many parameters does nn.Embedding(40, 20) have? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) E[ids] and vecs.mean(axis=0) = [4.5, 5.5, 6.5]. 2) a @ b / (norm(a) * norm(b)). 3) 51. 4) Multiply the norms. 5) queen. 6) 8/9 ≈ 0.89. Contest: 800.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What shape is the table of nn.Embedding(1000, 64)?</li><li>What does cosine similarity of 0 mean?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">(1000, 64). The vectors are perpendicular: unrelated.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 10.3 -->
+<article class="lesson" id="lesson-3">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 10.3 · Unit 10</span><h2 style="margin-top:6px">Attention</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: attention, transformers</span><span class="tag g">Round 1 both parts</span></div>
+<p>The key lesson of the unit. Students meet queries, keys and values through the "what does it refer to?" example, then write scaled dot-product attention in three lines of NumPy, check it against PyTorch, build a causal mask, fix a softmax over the wrong axis and fill in sinusoidal positional encodings. They also count attention scores (n²) and the parameters of a multi-head attention layer.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Explain attention as a weighted average driven by query–key matches</li><li>Compute softmax(QKᵀ/√d)V</li><li>Build and apply a causal mask</li><li>Describe multi-head attention and count its parameters</li><li>Explain why positional encodings are needed</li></ul>
+<h4>Vocabulary</h4><ul><li>attention, query, key, value, attention weights, causal mask, multi-head attention, positional encoding</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: what does "it" mean?</b><p>"The trophy did not fit in the suitcase because it was too big." Which word is "it"? How did you decide?</p></div></div><div class="seg"><div class="tm">5–17<small>12 min</small></div><div><b>Mini-lecture: Q, K, V</b><p>Draw the n × n score table. Scale, softmax each row, average the values. Then masks and heads.</p></div></div><div class="seg"><div class="tm">17–27<small>10 min</small></div><div><b>Live code in Colab</b><p>Type the code below and compare the hand-written attention with F.scaled_dot_product_attention.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: attention challenges</b><p>Pairs work through Lesson 10.3 with the notebook open.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+from torch import nn
+import torch.nn.functional as F
+import math
+
+torch.manual_seed(0)
+Q, K, V = torch.randn(3, 4), torch.randn(3, 4), torch.randn(3, 4)
+w = torch.softmax(Q @ K.T / math.sqrt(4), dim=-1)       # each row sums to 1
+print(torch.allclose(w @ V, F.scaled_dot_product_attention(Q, K, V), atol=1e-6))
+
+n = 4
+mask = torch.triu(torch.ones(n, n, dtype=torch.bool), diagonal=1)
+print(torch.softmax(torch.zeros(n, n).masked_fill(mask, float(&quot;-inf&quot;)), dim=-1))
+
+mha = nn.MultiheadAttention(embed_dim=64, num_heads=8)
+print(sum(p.numel() for p in mha.parameters()))         # 16640</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Finish attention with w = softmax(scores).</li><li>Build a causal mask with np.triu(..., k=1).</li><li>Colab Check 1: attention with zero queries.</li><li>Fix a softmax taken over the wrong axis.</li><li>Colab Check 2: parameters of nn.MultiheadAttention(64, 8).</li><li>Fill in the cosine half of a positional encoding.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">One attention head reads 30 tokens. How many attention scores are in its score table? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) w = softmax(scores). 2) np.triu(np.ones((n, n), dtype=bool), k=1), 10 True values for n = 5. 3) 15. 4) Use axis=-1. 5) 16,640. 6) PE[:, 1::2] = np.cos(angle). Contest: 900.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>Why divide the scores by √d?</li><li>In a causal model, can token 5 attend to token 7?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">So the scores do not grow with d and saturate softmax. No: token 7 is in the future.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 10.4 -->
+<article class="lesson" id="lesson-4">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 10.4 · Unit 10</span><h2 style="margin-top:6px">Transformers and LLMs</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: transformers, language models</span><span class="tag g">Round 1 both parts</span></div>
+<p>Students put the pieces together. They write layer normalization, see a residual connection, and count the parameters of a real transformer encoder layer. They build a bigram language model from counts and generate text greedily, then control randomness with temperature (fixing a version that multiplies instead of divides) and top-k sampling. The notebook's optional cell trains a tiny character-level GPT in about a minute.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Describe a transformer block: attention, feed-forward, residuals, layer norm</li><li>Contrast GPT-style decoders and BERT-style encoders</li><li>Build next-token probabilities from counts</li><li>Implement layer norm, temperature and top-k sampling</li><li>Explain pretraining, fine-tuning and the context window</li></ul>
+<h4>Vocabulary</h4><ul><li>transformer, residual connection, layer normalization, language model, temperature, top-k sampling, context window</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: finish the sentence</b><p>"Peanut butter and ___." Everyone predicts the next word. That is a language model.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: the block and the loop</b><p>Draw a transformer block. Then next-token training with shifted text, and the generation loop.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code in Colab</b><p>Count the encoder layer's parameters, try temperatures, then start the optional tiny GPT and look at its output at the end of class.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: transformer challenges</b><p>Pairs work through Lesson 10.4 with the notebook open.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+from torch import nn
+from collections import Counter, defaultdict
+
+layer = nn.TransformerEncoderLayer(d_model=32, nhead=4, dim_feedforward=64)
+print(sum(p.numel() for p in layer.parameters()))       # 8544
+
+logits = torch.tensor([2.0, 1.0, 0.0])
+for T in [0.5, 1.0, 2.0]:
+    print(T, torch.softmax(logits / T, dim=0))
+
+text = &quot;the cat sat on the mat the cat ate the fish&quot;.split()
+nxt = defaultdict(Counter)
+for a, b in zip(text, text[1:]):
+    nxt[a][b] += 1
+word, out = &quot;the&quot;, [&quot;the&quot;]
+for _ in range(5):
+    word = nxt[word].most_common(1)[0][0]
+    out.append(word)
+print(&quot; &quot;.join(out))</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Write layer_norm.</li><li>Count the words that follow "the" and compute P(cat | the).</li><li>Colab Check 1: parameters of a TransformerEncoderLayer.</li><li>Fix temperature that multiplies instead of divides.</li><li>Top-k sampling with k = 2.</li><li>On paper: the size of a 50,000 × 768 embedding table.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">In the training text "a b a c a b", the word a is followed by b twice and by c once. What is P(b | a) × 1000, rounded to a whole number? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) (x - mu) / np.sqrt(var + eps). 2) cat 2, mat 1, fish 1, so P = 0.5. 3) 8,544. 4) z = logits / T. 5) Keep indices 1 and 3; probabilities about 0.73 and 0.27. 6) 38,400,000. Contest: 667.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>Name the two main parts of a transformer block.</li><li>What happens to the output as temperature goes up?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Self-attention and a feed-forward network (each with a residual connection and layer norm). It becomes more random.</div></details>
+</div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+<div class="sec-h"><h2>Teaching notes</h2><p>Things to know before you teach this unit.</p></div>
+<div class="qa">
+<div class="box"><h4>Common snags</h4><ul><li>Attention softmax runs over the keys: each row (query) must add up to 1. Use dim=-1.</li><li>The score table is n × n, so cost grows with the square of the length.</li><li>A causal mask hides positions above the diagonal (the future), with −∞ before the softmax.</li><li>nn.Embedding(V, d) has V × d parameters and no bias.</li><li>Temperature divides the logits. Higher means more random; near 0 means greedy.</li><li>The Hugging Face cells are optional and need internet access to download models; the Check cells never do.</li></ul></div>
+<div class="box"><h4>Where this leads</h4><ul><li><b>Unit 11, mock exams:</b> full Round 1 practice in both parts, mixing questions from every unit, then a final review.</li><li><b>Beyond the course:</b> Hugging Face models, fine-tuning pretrained transformers, and vision transformers, which cut images into patches and use the same attention.</li></ul></div><div class="box"><h4>The notebooks</h4><ul><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit10-lesson1.ipynb">Lesson 10.1 notebook in Colab</a> (or <a href="notebooks/unit10-lesson1.ipynb" download>download it</a>)</li><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit10-lesson2.ipynb">Lesson 10.2 notebook in Colab</a> (or <a href="notebooks/unit10-lesson2.ipynb" download>download it</a>)</li><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit10-lesson3.ipynb">Lesson 10.3 notebook in Colab</a> (or <a href="notebooks/unit10-lesson3.ipynb" download>download it</a>)</li><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit10-lesson4.ipynb">Lesson 10.4 notebook in Colab</a> (or <a href="notebooks/unit10-lesson4.ipynb" download>download it</a>)</li></ul></div>
+</div>
+<h3 style="margin-top:40px">Sources</h3>
+<ul class="src">
+<li><a href="https://www.usaaio.org/usa-na-aio/syllabus">USA-NA-AIO syllabus</a>: natural language processing: embeddings, attention and transformers</li>
+<li><a href="https://www.usaaio.org/2027-usa-na-aio#round-1">2027 Round 1 rules</a>: two parts, timing, scoring, Colab</li>
+<li><a href="https://arxiv.org/abs/1706.03762">Vaswani et al., "Attention Is All You Need" (2017)</a></li>
+<li><a href="https://pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch: scaled_dot_product_attention</a></li>
+<li><a href="https://huggingface.co/learn/llm-course/chapter1/1">Hugging Face LLM course</a></li>
+</ul>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span>AI Olympiad Prep · Advanced level, Unit 10 · CyberTeaches</span><span>Lessons are 50 minutes, taught live</span></div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const txt = b.parentElement.querySelector('pre').innerText;
+      try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select text to copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>
