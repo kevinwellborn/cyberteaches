@@ -50,6 +50,19 @@ function build() {
         questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
     }
   }
+  // AP Networking Classroom Edition unit reviews (#R1-#R4): written questions in academy/apnetworking/written.js, saved as review.uapnN.
+  {
+    const vm = require('vm'), ctx = {window: {}};
+    vm.createContext(ctx);
+    for (const f of ['academy/apnetworking/units.js', 'academy/apnetworking/written.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
+    const APN = ctx.window.APN;
+    for (const [u, qs] of Object.entries(APN.WRITTEN)) {
+      const unit = APN.UNITS.find(x => x.u === +u);
+      out['uapn' + u] = {name: `Unit ${u} Review`, title: unit.title, course: 'AP Networking Classroom Edition (AP Networking for high school students)',
+        lessons: APN.OUTLINE.filter(o => o.unit === +u).map(o => o.id), page: `/academy/apnetworking/#R${u}`,
+        questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 const json = build();
