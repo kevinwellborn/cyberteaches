@@ -76,6 +76,16 @@ function build() {
       out[`cspclass-${u}`] = {exam: `AP CSP Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Computer Science Principles', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
     }
   }
+  {
+    // AP Networking Classroom Edition: the written questions of each unit review (academy/apnetworking/written.js).
+    const APN = load(['academy/apnetworking/units.js', 'academy/apnetworking/written.js'], 'APN');
+    for (const [u, qs] of Object.entries(APN.WRITTEN)) {
+      const unit = APN.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`apnclass-${u}`] = {exam: `AP Networking Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Networking', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 
