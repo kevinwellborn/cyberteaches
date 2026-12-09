@@ -468,7 +468,7 @@ function render(){
   let inner='';
   if(sd.kind==='intro')inner=`<div class="chips"><span class="chip">Lesson 4.${i+1} of ${L.length}</span><span class="chip">${l.mins} min</span><span class="chip">${sl.length} slides</span></div>
     <h1 style="margin-top:14px">${l.title}</h1><p class="lead">${l.lead}</p>
-    ${(window.AIO_LESSON_VIDEOS||{})['4.'+(i+1)]?`<div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/${window.AIO_LESSON_VIDEOS['4.'+(i+1)]}" title="Video: ${esc(l.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:''}
+    ${aioVid('4.'+(i+1))?`<div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/${aioVid('4.'+(i+1))}" title="Video: ${esc(l.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`:''}
     <div class="goals"><b>By the end you can</b><ul>${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
     <div class="goals game"><b>Your stars for this lesson</b> <span class="stars big">${starHTML(stars(l))}</span><ul><li>Pass every exercise</li><li>Get every question right on the first try</li><li>Score 60+ in the boss round at the end</li></ul></div>
     <p class="note">Use Next to go slide by slide, or press the right and left arrow keys.</p>`;
