@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const V = 7; // bump when assets/site-nav.css or assets/site-nav.js change
+const V = 8; // bump when assets/site-nav.css or assets/site-nav.js change
 const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide(-\d+)?|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
 const SKIP_FILES = ['award-tracker/index.html'];

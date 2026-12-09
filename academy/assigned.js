@@ -4,7 +4,7 @@
 // Simple student view: on their OWN course page, such students get a plain page: no site menus, breadcrumbs, footer,
 // course-kind bar, teacher/parent links or links to other courses; just a small bar with their course, class and Sign out.
 // The flag localStorage 'ct-student' = {name, url} lets assets/site-nav.js show "Back to my course" on other pages.
-// Load after cloud.js:  <script src="/academy/assigned.js?v=2" data-course="apcyber"></script>
+// Load after cloud.js:  <script src="/academy/assigned.js?v=3" data-course="apcyber"></script>
 (function(){
   const me = document.currentScript, HERE = me && me.dataset.course;
   const Cloud = window.Cloud;
@@ -66,7 +66,7 @@ html.ct-student .ct-sbar{display:flex;align-items:center;gap:10px;margin-left:au
     const root = document.documentElement;
     try { if(on) localStorage.setItem('ct-student', JSON.stringify({name: COURSES[HERE][0], url: COURSES[HERE][1]})); else localStorage.removeItem('ct-student') } catch(e){}
     root.classList.toggle('ct-student', !!on);
-    if(on){ const back = document.querySelector('.ct-back'); if(back) back.remove() }
+    if(on){ const back = document.querySelector('.ct-back,.ct-lock'); if(back){ back.remove(); root.style.overflow = '' } }
     if(!on) return;
     if(!document.getElementById('ct-student-css')){ const st = document.createElement('style'); st.id = 'ct-student-css'; st.textContent = CSS; document.head.appendChild(st) }
     const bar = document.querySelector('.ctn-bar');
@@ -79,7 +79,11 @@ html.ct-student .ct-sbar{display:flex;align-items:center;gap:10px;margin-left:au
       sb.querySelector('button').onclick = () => { studentMode(false); Cloud.signOut() };
     }
   }
+  // ?signout=1 (from the lock screen on other pages): sign out here, then show the course signed out.
+  let signingOut = /[?&]signout=1/.test(location.search);
+  if(signingOut) try { const q = new URLSearchParams(location.search); q.delete('signout'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash) } catch(e){}
   Cloud.onChange(async c => {
+    if(signingOut && c.ready){ signingOut = false; studentMode(false); if(c.user){ Cloud.signOut(); return } }
     const u = c.user, code = u && c.profile && c.profile.classCode;
     const k = (u ? u.uid : '') + '|' + (code || '');
     if(!c.ready) return;
