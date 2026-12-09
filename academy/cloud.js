@@ -306,6 +306,16 @@
     Cloud.profile = {...Cloud.profile, aio: {...((Cloud.profile || {}).aio || {}), ...aio}};
   };
 
+  // AP Networking Classroom Edition (academy/apnetworking/): same shape as AP CSP, in its own field apn = {stars, reviews}.
+  Cloud.saveApn = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), apn = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, apn}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, apn}, {merge: true});
+    Cloud.profile = {...Cloud.profile, apn: {...((Cloud.profile || {}).apn || {}), ...apn}};
+  };
+
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.

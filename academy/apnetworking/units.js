@@ -1,0 +1,90 @@
+// AP Networking Classroom Edition: units, lesson list, ranks and scoring helpers.
+// Shared by the course page (academy/apnetworking/), the Teacher Dashboard tab and the teacher-resources generator (Node).
+// Units and topics follow the order of the AP Networking course framework (4 units, 22 topics), like the self-study
+// course at /networking/. Every explanation, challenge and question in this course is original CyberTeaches writing.
+// The lesson content is in lessons/u1.js ... u4.js, which call APN.lesson({...}).
+(function(root){
+  const APN = root.APN = root.APN || {};
+  APN.NAME = 'AP Networking Classroom Edition';
+  APN.UNITS = [
+    { u: 1, title: 'Managing My Connections', color: '#0E7C86', soft: '#DDF1F2',
+      blurb: 'One device and its connection: troubleshooting a slow device, getting the best Wi-Fi, threats to my device, and locking it down.' },
+    { u: 2, title: 'Managing My Shared Connections', color: '#2F6FDE', soft: '#E3ECFC',
+      blurb: 'A small office or home network: fixing connections, MAC and IP addresses, cables and upgrades, AI suggestions, and securing the network.' },
+    { u: 3, title: 'Managing Many Connections', color: '#D97E16', soft: '#FBEBD7',
+      blurb: 'Bigger networks: planning devices, switching and topologies, configuring IP addresses, subnets, VLANs, firewalls, and fixing a segmented LAN.' },
+    { u: 4, title: 'Managing Our Global Connections', color: '#7A4FD0', soft: '#ECE4FA',
+      blurb: 'The internet and large networks: the CIA triad, protocols and the OSI model, the command line, routing, IDS/IPS, IPv6 and reliability.' }
+  ];
+  // Every lesson of the course, one per topic of the course framework. Lessons without a unit file entry yet are shown
+  // as "Coming soon".
+  APN.OUTLINE = [
+    ['1.1', 'Troubleshooting My Device'], ['1.2', 'Getting the Most Out of My Wi-Fi'], ['1.3', 'Threats to My Device'], ['1.4', 'Securing My Device'],
+    ['2.1', 'Troubleshooting a Home Network'], ['2.2', 'MAC and IP Addresses'], ['2.3', 'Upgrading My Network'], ['2.4', 'AI Suggestions and Media Servers'],
+    ['2.5', 'Security Needs of a Home Network'], ['2.6', 'Firewalls and Segmentation'],
+    ['3.1', 'Planning a Network'], ['3.2', 'Switching and Topologies'], ['3.3', 'Configuring and Verifying a LAN'], ['3.4', 'Subnetting and Segmentation Security'],
+    ['3.5', 'Firewall Rules and Filtering'], ['3.6', 'Fixing a Segmented LAN'],
+    ['4.1', 'When Networks Break: the CIA Triad'], ['4.2', 'Protocols and the OSI Model'], ['4.3', 'The Command Line and SFTP'], ['4.4', 'Routing Across the Internet'],
+    ['4.5', 'Monitoring and Defending a Large Network'], ['4.6', 'IPv6 and Reliable Networks']
+  ].map(([id, title]) => ({ id, title, unit: +id.split('.')[0] }));
+  APN.LESSONS = APN.LESSONS || [];   // full lessons, in course order, added by the unit files
+  APN.lesson = L => {
+    L.unit = +L.id.split('.')[0];
+    L.challenges.forEach((c, i) => { c.n = i + 1; c.key = L.id + '-' + (i + 1) });
+    const at = APN.LESSONS.findIndex(x => x.id === L.id);
+    if (at >= 0) APN.LESSONS[at] = L; else APN.LESSONS.push(L);
+    APN.LESSONS.sort((a, b) => APN.order(a.id) - APN.order(b.id));
+    return L;
+  };
+  APN.order = id => { const [u, t] = String(id).split('.').map(Number); return u * 100 + t };
+  APN.unitOf = u => APN.UNITS.find(x => x.u === +u);
+  APN.get = id => APN.LESSONS.find(L => L.id === id);
+  APN.ready = id => !!APN.get(id);
+
+  // Scoring. stars = {'1.1-3': 3, ...}: 3 stars = right on the first try, 2 = second try, 1 = later.
+  // Lesson score out of 100 like the other courses: 3 stars = 100, 2 = 90, 1 = 80 per challenge, not done = 0.
+  APN.score = (stars, id) => {
+    const L = APN.get(id); if (!L) return 0;
+    return Math.round(L.challenges.reduce((t, c) => { const s = (stars || {})[c.key] || 0; return t + (s === 3 ? 100 : s === 2 ? 90 : s === 1 ? 80 : 0) }, 0) / L.challenges.length);
+  };
+  APN.done = (stars, id) => { const L = APN.get(id); return !!L && L.challenges.every(c => (stars || {})[c.key] > 0) };
+  APN.solved = (stars, id) => { const L = APN.get(id); return L ? L.challenges.filter(c => (stars || {})[c.key] > 0).length : 0 };
+  APN.total = stars => Object.values(stars || {}).map(Number).filter(v => v > 0).reduce((a, b) => a + b, 0);
+  APN.count = () => APN.LESSONS.reduce((t, L) => t + L.challenges.length, 0);
+  APN.unitDone = (stars, u) => { const ls = APN.LESSONS.filter(L => L.unit === +u); return ls.length > 0 && ls.length === APN.OUTLINE.filter(o => o.unit === +u).length && ls.every(L => APN.done(stars, L.id)) };
+
+  // Ranks by stars, from a help desk trainee to the chief information officer (22 lessons x 12 challenges x 3 stars = 792).
+  APN.RANKS = [
+    [0, 'Help Desk Trainee', '🎒'], [12, 'Help Desk Tech', '🎧'], [36, 'Cable Runner', '🔌'], [72, 'Desktop Support', '🖥️'],
+    [120, 'Network Technician', '🛠️'], [180, 'Wi-Fi Specialist', '📶'], [250, 'Network Administrator', '🗄️'], [330, 'Security Analyst', '🛡️'],
+    [420, 'Network Engineer', '🌐'], [520, 'Senior Network Engineer', '⚙️'], [630, 'Network Architect', '🏗️'], [730, 'Chief Information Officer', '👑']
+  ];
+  APN.rank = stars => {
+    let i = 0; APN.RANKS.forEach((r, k) => { if (stars >= r[0]) i = k });
+    const r = APN.RANKS[i], next = APN.RANKS[i + 1];
+    return { i, min: r[0], name: r[1], icon: r[2], next: next ? { at: next[0], name: next[1], icon: next[2] } : null };
+  };
+
+  // Free tier (same as AP CSP Classroom Edition): all of Unit 1 is free for everyone. Units 2-4 need a teacher's class
+  // (teachers and parents/homeschools register for a free account first). Class lesson locks: classes/{code}.apnOpen =
+  // lesson ids the teacher opened; a class that never set it has all of Unit 1 open.
+  APN.INTRO_VIDEO = 'LFnSGUQLbM4'; // "AP Networking: Start Here" (CyberTeaches)
+  APN.FREE_UNIT = 1;
+  APN.FIRST = '1.1';
+  APN.freeIds = () => APN.OUTLINE.filter(o => o.unit === APN.FREE_UNIT).map(o => o.id);
+  APN.openList = cls => (cls && Array.isArray(cls.apnOpen)) ? cls.apnOpen.map(String) : APN.freeIds();
+  // Videos from the CyberTeaches "AP Networking Study Guide Videos" playlist: one video per topic (watched in class).
+  APN.VIDEOS = {
+    '1.1': { short: 'Xs_909aDK_Q' }, '1.2': { short: 'UFmS61Wkf5g' }, '1.3': { short: 'IU4FrfvxGMw' }, '1.4': { short: 'sCCQLCMRwWY' },
+    '2.1': { short: 'hQCu99uQT-0' }, '2.2': { short: 'u1qfJ_IA-ig' }, '2.3': { short: '7zFDEYKy8Xk' }, '2.4': { short: 'RYAiWXFs1KA' },
+    '2.5': { short: '816eb_N2Y5k' }, '2.6': { short: 'gaDvsA2gokU' },
+    '3.1': { short: 'pi5_Y5qzWIU' }, '3.2': { short: 'FUaiWE72D44' }, '3.3': { short: 'Zp0emubd1BE' }, '3.4': { short: 'jSkO5oXvHZA' },
+    '3.5': { short: 'cmBJ25KlHHg' }, '3.6': { short: 'Uaf49fkSnnk' },
+    '4.1': { short: 'xYdYtIlMEAg' }, '4.2': { short: '2XF1BUMHZ9Y' }, '4.3': { short: 'qQa7k-taf4g' }, '4.4': { short: '0tkc9iBmxYs' },
+    '4.5': { short: 'SW5xuR0tO0I' }, '4.6': { short: 'EoVeFztPigY' }
+  };
+  APN.UNIT_VIDEOS = { 1: 'eGnixcxZDX0', 2: 'kq9Vcha5rpk', 3: 'AvAjijpaVUk', 4: 'bwXPEc5PHGo' };
+  // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
+  // assets/ai/apnetworking.json support. Turn on after: firebase deploy --only functions
+  APN.AI_HINTS = false;
+})(typeof window !== 'undefined' ? window : globalThis);
