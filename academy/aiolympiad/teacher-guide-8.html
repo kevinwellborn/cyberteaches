@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Olympiad Unit 8: Deep Learning with PyTorch · Teacher guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching: a teacher's guide Kevin opens before and during a live class
+   IDEA a printed teacher edition: unit overview, lesson cards, then a run-sheet per lesson
+   PICTURE a Colab notebook window showing Lesson 1 working, with an overlapping lesson card
+   COLOUR white ground, blue-leaning neutrals, one deep security blue (#1f45c4 / #7d9dff)
+   TYPE Plus Jakarta Sans headings, Inter body, JetBrains Mono for code and small codes
+   LAYOUT laptop: title left, notebook right; phone: title, notebook, then cards in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1120);
+--ink:light-dark(#0f1a33,#e7ecf8);
+--mut:light-dark(#4a5672,#a3aecb);
+--acc:light-dark(#1f45c4,#7d9dff);
+--accs:light-dark(#e9eefc,#18234a);
+--sur:light-dark(#f5f7fc,#131a2e);
+--line:light-dark(#dfe5f2,#253050);
+--code:light-dark(#0f1a33,#0a0f1c);
+--codeink:#e7ecf8;
+--ok:light-dark(#11795a,#5fd3a6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+h3{font-size:21px}
+h4{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--sur)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border:2px solid var(--bg);border-radius:50%}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:15px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta a.t{font-weight:600;text-decoration:none}
+.nb{position:relative;padding-bottom:40px}
+.win{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(15,26,51,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sur)}
+.bar b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px;color:var(--mut)}
+.cell{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cell .run{width:26px;height:26px;border-radius:50%;background:var(--acc);position:relative;margin-top:2px}
+.cell .run::after{content:"";position:absolute;left:10px;top:7px;border-left:8px solid var(--bg);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cell pre{margin:0;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink)}
+.cell .out{margin-top:6px;color:var(--ok)}
+.md{padding:12px 14px 16px 56px;border-bottom:1px solid var(--line)}
+.md strong{font-family:"Plus Jakarta Sans";font-size:17px;display:block}
+.md em{font-family:"Times New Roman",serif;font-size:18px}
+.peek{position:absolute;right:-6px;bottom:0;width:min(250px,70%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -18px rgba(15,26,51,.45)}
+.peek .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px dashed var(--line)}
+.peek .row:first-of-type{border-top:0}
+.peek h4{margin:0 0 6px;font-size:15px}
+.kw{color:var(--acc)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:22px}
+.strip div{font-size:14px;color:var(--mut)}
+.strip b{display:block;font:700 24px "Plus Jakarta Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:28px}
+.sec-h p{color:var(--mut);margin:0}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.stop{position:relative;padding:44px 14px 0 0}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:var(--line)}
+.stop:first-child::before{background:var(--acc)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--acc)}
+.stop:first-child::after{background:var(--acc)}
+.stop h3{font-size:18px}
+.stop .d{font-weight:600;color:var(--acc);font-size:14px;margin:4px 0 6px;white-space:nowrap}
+.stop p{font-size:14px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
+.card .n{font:700 14px "Plus Jakarta Sans";color:var(--acc)}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--mut);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600;white-space:nowrap}
+.tag.g{background:var(--sur);color:var(--mut)}
+.later{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.later .card{background:transparent;border-style:dashed}
+.later ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.lesson{border-top:1px solid var(--line);padding-top:44px;margin-top:44px}
+.lhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-bottom:10px}
+.lhead .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.box{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h4{margin-top:0}
+.box ul,.lesson ul,.lesson ol{margin:0;padding-left:20px}
+.box li,.lesson li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.run-sheet{border-top:2px solid var(--ink);margin:6px 0 4px}
+.seg{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.seg .tm{font:700 18px "Plus Jakarta Sans";white-space:nowrap}
+.seg .tm small{display:block;font:500 12px Inter;color:var(--mut)}
+.seg b{display:block;margin-bottom:2px}
+.seg p{margin:0;color:var(--mut);font-size:15px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
+.code .lbl{font-size:13px;color:var(--mut);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:30px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid #3a4770;background:#1a2442;color:#e7ecf8;font:500 13px Inter;cursor:pointer}
+.copy:hover{background:#25325a}
+.c{color:#8fa3c9}
+.s{color:#9fe0b9}
+.k{color:#9db4ff}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center}
+.ans{font-size:15px;color:var(--mut);padding:8px 0 0}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.src{columns:2;font-size:14px;color:var(--mut);padding-left:18px}
+.src li{margin:4px 0;break-inside:avoid}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.later{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 40px}.stop::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.stop::after{top:2px}}
+@media (max-width:820px){.hero,.sec-h,.lhead,.cols,.qa{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.seg{grid-template-columns:minmax(0,1fr);gap:4px}.peek{position:relative;right:auto;width:100%;margin-top:-28px;margin-left:0}.nb{padding-bottom:0}}
+</style>
+<style>pre,code,.mono{font-variant-ligatures:none}.links .glab{color:#64748b;font-size:.85em;margin-right:-.4em}</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><i></i>AI Olympiad Prep</a>
+<div class="links"><a href="#unit8">Unit 8</a><a href="#plans">Lesson plans</a><a href="#notes">Notes</a><span class="glab">Guides</span><a href="teacher-guide.html" title="Unit 1 teacher guide">1</a><a href="teacher-guide-2.html" title="Unit 2 teacher guide">2</a><a href="teacher-guide-3.html" title="Unit 3 teacher guide">3</a><a href="teacher-guide-4.html" title="Unit 4 teacher guide">4</a><a href="teacher-guide-5.html" title="Unit 5 teacher guide">5</a><a href="teacher-guide-6.html" title="Unit 6 teacher guide">6</a><a href="teacher-guide-7.html" title="Unit 7 teacher guide">7</a></div>
+<a class="btn" href="#lesson-1">Start Lesson 8.1</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<h1>Advanced level, Unit 8: Deep Learning with PyTorch</h1>
+<p class="sub">Four 50-minute classes that move the course to PyTorch: tensors, autograd, models and the training loop, and the tricks that make deep networks train. Each lesson has a Colab notebook.</p>
+<div class="cta"><a class="btn" href="#plans">Open the lesson plans</a><a class="t" href="#unit8">See the unit at a glance</a></div>
+</div>
+<div class="nb">
+<div class="win">
+<div class="bar"><b></b><b></b><b></b><span class="mono">unit8-lesson2.ipynb</span></div>
+<div class="cell"><div class="run"></div><div><pre>torch.arange(12).reshape(3, 4).sum(dim=0)</pre><div class="out mono">tensor([12, 15, 18, 21])</div></div></div>
+<div class="cell"><div class="run"></div><div><pre>y = x ** 2 + 2 * x; y.backward(); x.grad</pre><div class="out mono">tensor(8.)</div></div></div>
+<div class="cell" style="border-bottom:0"><div class="run"></div><div><pre>sum(p.numel() for p in model.parameters())</pre><div class="out mono">131</div></div></div>
+</div>
+<div class="peek">
+<h4>Lesson 8.2 run sheet</h4>
+<div class="row"><span>Warm-up: slope by hand</span><span class="mono">5 min</span></div>
+<div class="row"><span>The computational graph</span><span class="mono">10 min</span></div>
+<div class="row"><span>Live code in Colab</span><span class="mono">12 min</span></div>
+<div class="row"><span>Autograd challenges</span><span class="mono">17 min</span></div>
+<div class="row"><span>Contest question and exit ticket</span><span class="mono">6 min</span></div>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top:36px">
+<div class="strip">
+<div><b>4 lessons</b>Unit 8, the first of the advanced level</div>
+<div><b>50 min</b>each, taught live by you</div>
+<div><b>After Unit 7</b>needs forward passes, backprop and the training loop</div>
+<div><b>48 challenges</b>in the Classroom Edition</div>
+<div><b>Feb 19, 2027</b>next USAAIO Round 1</div>
+</div>
+<p class="note" style="margin-top:10px">Students can do every challenge in the browser in the Classroom Edition (lessons 8.1 to 8.4) or the self-study course do the NumPy challenges in the browser and the Colab checks in four notebooks. The live code here is PyTorch: type it in Colab.</p>
+</div>
+</header>
+
+<section class="band" id="unit8"><div class="wrap">
+<div class="sec-h"><h2>Unit 8 at a glance</h2><p>The USAAIO coding part runs in Google Colab, and PyTorch is the framework the contest expects for deep learning. PyTorch cannot run inside a web page, so every lesson has two halves: NumPy challenges in the browser that rebuild each idea by hand (checked automatically), and a Colab notebook whose Check cells print answers students type back into the course. Have students sign in to Colab with a school Google account before Lesson 8.1.</p></div>
+<div class="cards"><a class="card" href="#lesson-1"><span class="n">Lesson 8.1</span><h3>Tensors</h3><p>The advanced level starts here, and contest code switches to PyTorch.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning frameworks</span></div></a><a class="card" href="#lesson-2"><span class="n">Lesson 8.2</span><h3>Autograd</h3><p>Students see PyTorch compute the gradients they wrote by hand in Unit 7.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning frameworks, backpropagation</span></div></a><a class="card" href="#lesson-3"><span class="n">Lesson 8.3</span><h3>Models and the training loop</h3><p>Students write the PyTorch program they will write in every contest: a model from nn.Sequential, a loss, an optimizer and the five-line loop.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning frameworks</span></div></a><a class="card" href="#lesson-4"><span class="n">Lesson 8.4</span><h3>Making deep networks train</h3><p>Students learn why deep networks are hard to train and the standard fixes.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning, optimization, regularization</span></div></a></div>
+</div></section>
+
+<section class="band alt" id="plans"><div class="wrap">
+<h2>Lesson plans</h2>
+<p style="color:var(--mut);margin-top:10px">Each plan gives objectives, a timed run sheet for 50 minutes, the code to live-type, practice with answers, a contest-style question and an exit ticket.</p>
+<div class="toc"><a href="#lesson-1">8.1 · Tensors</a><a href="#lesson-2">8.2 · Autograd</a><a href="#lesson-3">8.3 · Models and the training loop</a><a href="#lesson-4">8.4 · Making deep networks train</a></div>
+
+<!-- LESSON 8.1 -->
+<article class="lesson" id="lesson-1">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 8.1 · Unit 8</span><h2 style="margin-top:6px">Tensors</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning frameworks</span><span class="tag g">Round 1 coding part</span></div>
+<p>The advanced level starts here, and contest code switches to PyTorch. Students meet the tensor and map everything they know from NumPy onto it: dim for axis, unsqueeze for None, the same broadcasting, float32 features and .to(device). PyTorch does not run in the browser, so students do NumPy challenges in the course and run PyTorch in the Lesson 8.1 Colab notebook, typing the answers of its Check cells back into the course.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Create tensors and convert between NumPy and PyTorch</li><li>Use dim, reshape and unsqueeze</li><li>Predict shapes under broadcasting and matrix multiplication</li><li>Explain int64 vs float32 and fix dtype errors</li><li>Move tensors to a GPU in Colab</li></ul>
+<h4>Vocabulary</h4><ul><li>tensor, dim, unsqueeze, dtype, float32, GPU, device</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: open Colab</b><p>Everyone opens the Lesson 8.1 notebook from the course and runs the first cell. Fix sign-in problems now, not mid-lesson.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: NumPy to PyTorch</b><p>Put a two-column table on the board: np.array / torch.tensor, axis / dim, x[:, None] / x.unsqueeze(1), .astype(float) / .float().</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code in Colab</b><p>Type the code below in the notebook, projecting it. Switch the runtime to a T4 GPU and run the last cell again.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: browser challenges and Colab checks</b><p>Pairs work through Lesson 8.1 in the Classroom Edition, with the notebook open in a second tab.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+import numpy as np
+
+a = torch.tensor([1, 2, 3]); b = torch.tensor([1.0, 2.0])
+print(a.dtype, b.dtype)                   # int64, float32
+
+t = torch.arange(12).reshape(3, 4)
+print(t.sum(dim=0))                       # tensor([12, 15, 18, 21])
+
+x = torch.tensor([1.0, 2.0, 3.0])
+print(x.unsqueeze(1).shape)               # (3, 1)
+print(x.unsqueeze(1) + torch.tensor([10.0, 20.0]))
+
+X = torch.tensor(np.random.rand(5, 4), dtype=torch.float32)
+device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+print(X.to(device).device)</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Reshape np.arange(12) to 3 × 4 and sum down the columns (browser).</li><li>Colab Check 1: the last column total of the same tensor.</li><li>Fix an integer array that cannot hold 0.5.</li><li>Build an addition table with x[:, None] + y.</li><li>Colab Check 2: broadcast torch.ones(2, 3) + torch.arange(3).</li><li>On paper: how many numbers in a tensor of shape (8, 3, 32, 32)?</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A tensor has shape (2, 3, 4, 5). How many numbers does it hold? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) [12, 15, 18, 21]. 2) 21. 3) np.array([1, 2, 3], dtype=float). 4) x[:, None] + y, shape (3, 4). 5) 3. 6) 24,576. Contest: 120.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What is NumPy's axis called in PyTorch?</li><li>What shape does x.unsqueeze(0) give for x of shape (4,)?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">dim. (1, 4).</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 8.2 -->
+<article class="lesson" id="lesson-2">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 8.2 · Unit 8</span><h2 style="margin-top:6px">Autograd</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning frameworks, backpropagation</span><span class="tag g">Round 1 both parts</span></div>
+<p>Students see PyTorch compute the gradients they wrote by hand in Unit 7. They use requires_grad, backward() and .grad, discover that gradients add up until cleared, and learn where torch.no_grad() belongs. In the browser they build a tiny autograd engine (a Value class) and write the backward step for multiplication, which shows there is no magic: every value remembers its parents and passes gradients back with the chain rule.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Get a gradient with requires_grad, backward() and .grad</li><li>Explain why zero_grad() is needed</li><li>Use torch.no_grad() for updates and evaluation</li><li>Write the backward rule for multiplication in a tiny autograd engine</li><li>Fit a line with autograd and an optimizer</li></ul>
+<h4>Vocabulary</h4><ul><li>autograd, requires_grad, backward(), .grad, computational graph, zero_grad, no_grad</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: slope by hand</b><p>y = x² + 2x. What is the slope at x = 3? Then: what if a computer did this for every weight?</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: the graph</b><p>Draw the graph for d = a × b + c with a = 2, b = −3, c = 10. Pass gradients backward on the board: a gets −3, b gets 2, c gets 1.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code in Colab</b><p>Type the code below. Run the backward cell twice and ask why the gradient doubled.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: autograd challenges</b><p>Pairs work through Lesson 8.2. The Value class challenge is the heart of the lesson; give it time.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+
+x = torch.tensor(3.0, requires_grad=True)
+y = x ** 2 + 2 * x
+y.backward()
+print(x.grad)                      # tensor(8.)
+
+torch.manual_seed(0)
+X = torch.linspace(-1, 1, 50)
+Y = 3 * X + 1 + 0.1 * torch.randn(50)
+w = torch.zeros((), requires_grad=True)
+b = torch.zeros((), requires_grad=True)
+opt = torch.optim.SGD([w, b], lr=0.1)
+for step in range(300):
+    loss = ((w * X + b - Y) ** 2).mean()
+    opt.zero_grad()
+    loss.backward()
+    opt.step()
+print(round(w.item(), 2), round(b.item(), 2))   # about 3 and 1</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Colab Check 1: x.grad for y = x² + 2x at x = 3.</li><li>Write dw and db for a line fit and pass the numerical check (browser).</li><li>Colab Check 2: x.grad after two backward() calls.</li><li>Fix a loop that updates w with db and b with dw.</li><li>Write the multiplication backward rule in the Value class.</li><li>On paper: df/dw at w = 1 for f(w) = (3w − 6)².</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">x = torch.tensor(5.0, requires_grad=True) and y = x ** 3 + 2 * x. After y.backward(), what is x.grad? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) 8. 2) dw = 2 * np.mean(err * x) and db = 2 * np.mean(err). 3) 16. 4) w uses dw and b uses db. 5) self.grad += other.data * out.grad and other.grad += self.data * out.grad. 6) −18. Contest: 3 × 25 + 2 = 77, entered as 077.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What does loss.backward() fill in?</li><li>Why do we call zero_grad() every step?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">The .grad of every tensor with requires_grad=True. Gradients add up across backward() calls.</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 8.3 -->
+<article class="lesson" id="lesson-3">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 8.3 · Unit 8</span><h2 style="margin-top:6px">Models and the training loop</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning frameworks</span><span class="tag g">Round 1 coding part</span></div>
+<p>Students write the PyTorch program they will write in every contest: a model from nn.Sequential, a loss, an optimizer and the five-line loop. They learn that nn.Linear stores its weight as (out, in), count parameters, give CrossEntropyLoss logits and int64 labels, cut mini-batches and evaluate in eval mode under no_grad. The notebook trains a real iris classifier to about 100% test accuracy.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Build a model with nn.Linear and nn.Sequential and count its parameters</li><li>Choose MSELoss, CrossEntropyLoss or BCEWithLogitsLoss</li><li>Set up SGD or Adam with model.parameters()</li><li>Write the training loop with a DataLoader</li><li>Evaluate with model.eval(), torch.no_grad() and argmax(dim=1)</li></ul>
+<h4>Vocabulary</h4><ul><li>nn.Module, nn.Linear, nn.Sequential, optimizer, logits, DataLoader, model.eval()</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: count the parameters</b><p>nn.Linear(4, 16) then nn.Linear(16, 3). How many parameters? (131.)</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: the five lines</b><p>Write the loop on the board and label each line with what it does: forward, loss, zero_grad, backward, step.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code in Colab</b><p>Train the iris network below. Print the loss every 50 epochs and the test accuracy at the end.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: model challenges</b><p>Pairs work through Lesson 8.3 with the notebook open.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+from torch import nn
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)
+sc = StandardScaler().fit(X_train)
+X_train = torch.tensor(sc.transform(X_train), dtype=torch.float32)
+X_test = torch.tensor(sc.transform(X_test), dtype=torch.float32)
+y_train, y_test = torch.tensor(y_train), torch.tensor(y_test)
+
+torch.manual_seed(0)
+model = nn.Sequential(nn.Linear(4, 16), nn.ReLU(), nn.Linear(16, 3))
+print(sum(p.numel() for p in model.parameters()))      # 131
+loss_fn = nn.CrossEntropyLoss()
+opt = torch.optim.Adam(model.parameters(), lr=0.01)
+for epoch in range(200):
+    model.train()
+    loss = loss_fn(model(X_train), y_train)
+    opt.zero_grad(); loss.backward(); opt.step()
+
+model.eval()
+with torch.no_grad():
+    pred = model(X_test).argmax(dim=1)
+print((pred == y_test).float().mean().item())</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Colab Check 1: the parameter count of the iris model.</li><li>Write a NumPy Linear layer that computes x @ W.T + b.</li><li>Cut 105 shuffled indices into batches of 32.</li><li>Fix accuracy code that takes argmax over the wrong axis.</li><li>Colab Check 2: the iris test accuracy.</li><li>On paper: parameters in Linear(784, 64), ReLU, Linear(64, 10).</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">How many parameters does nn.Sequential(nn.Linear(10, 20), nn.ReLU(), nn.Linear(20, 5)) have? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) 131. 2) return x @ self.W.T + self.b. 3) 4 batches: 32, 32, 32 and 9. 4) argmax(axis=1). 5) About 0.9 to 1.0 (1.0 when we ran it). 6) 50,890. Contest: 220 + 105 = 325.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What is the shape of nn.Linear(3, 5).weight?</li><li>Name the five lines of a training step.</li></ol>
+<details><summary>Answer notes</summary><div class="ans">(5, 3). Forward (pred = model(X)), loss, zero_grad(), backward(), step().</div></details>
+</div>
+</div>
+</article>
+<!-- LESSON 8.4 -->
+<article class="lesson" id="lesson-4">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 8.4 · Unit 8</span><h2 style="margin-top:6px">Making deep networks train</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Syllabus: deep learning, optimization, regularization</span><span class="tag g">Round 1 both parts</span></div>
+<p>Students learn why deep networks are hard to train and the standard fixes. The notebook shows a 20-layer sigmoid network whose first layer gets a gradient around 10⁻¹², next to a ReLU network with He initialization that trains fine. In the browser they write dropout, He initialization, batch normalization and momentum in NumPy, so each nn layer they use afterwards is something they have built.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Explain vanishing gradients and why ReLU and He initialization help</li><li>Implement dropout with inverted scaling and explain train vs eval mode</li><li>Implement batch normalization over the batch axis</li><li>Describe momentum and Adam</li><li>Choose regularization tools: dropout, weight decay, early stopping</li></ul>
+<h4>Vocabulary</h4><ul><li>vanishing gradient, He initialization, momentum, Adam, dropout, batch normalization, weight decay</li></ul></div>
+</div>
+<div class="run-sheet"><div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Warm-up: the whisper game</b><p>A message passed through 20 people gets lost. A gradient passed through 20 sigmoid layers does too: 0.25 per layer.</p></div></div><div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lecture: the toolbox</b><p>Initialization, ReLU, batch norm, dropout, Adam and weight decay. For each: what problem it fixes.</p></div></div><div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Live code in Colab</b><p>Run the vanishing-gradient cell below, then dropout in train and eval mode.</p></div></div><div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Practice: deep training challenges</b><p>Pairs work through Lesson 8.4 with the notebook open.</p></div></div><div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Contest-style question</b><p>Work it on paper.</p></div></div><div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div></div>
+<div class="cols">
+<div>
+<h4>Live-type with the class</h4>
+<div class="code"><span class="lbl">Code cell</span><pre><code>import torch
+from torch import nn
+
+def first_grad(act, init):
+    torch.manual_seed(0)
+    layers = []
+    for _ in range(20):
+        lin = nn.Linear(64, 64); init(lin.weight)
+        layers += [lin, act()]
+    net = nn.Sequential(*layers)
+    net(torch.randn(32, 64)).sum().backward()
+    return net[0].weight.grad.abs().mean().item()
+
+print(&quot;sigmoid:&quot;, first_grad(nn.Sigmoid, nn.init.xavier_normal_))    # about 1e-12
+print(&quot;ReLU + He:&quot;, first_grad(nn.ReLU, nn.init.kaiming_normal_))    # healthy
+
+d = nn.Dropout(0.5); x = torch.ones(8)
+d.train(); print(d(x))          # 0s and 2s
+d.eval();  print(d(x))          # all 1s</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Practice</h4>
+<ol><li>Write dropout with inverted scaling.</li><li>Draw He-initialized weights for a 256-input layer.</li><li>Colab Check 1: the sum after dropout in eval mode.</li><li>Fix batch norm that normalizes rows instead of columns.</li><li>Replace plain gradient descent with momentum.</li><li>On paper: the scale factor for dropout with p = 0.2.</li></ol>
+<div class="box" style="margin-top:14px"><h4>Contest-style question</h4><p style="margin:0">A dropout layer has p = 0.75 and uses inverted scaling. Kept activations are multiplied by 1 ÷ (1 − p). What is that number × 100? Give a three-digit answer.</p></div>
+<details><summary>Answers</summary><div class="ans">1) return x * mask / (1 - p). 2) rng.normal(0, np.sqrt(2 / n_in), (n_in, n_out)). 3) 8. 4) axis=0 in both mean and std. 5) v = beta * v + g, then w = w - lr * v; the first steps are 4, 2.3 and 0.31. 6) 1.25. Contest: 1 ÷ 0.25 = 4, entered as 400.</div></details>
+<h4>Exit ticket</h4>
+<ol><li>What does model.eval() do to dropout?</li><li>Name one fix for vanishing gradients.</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Turns it off. ReLU, He or Xavier initialization, or batch normalization.</div></details>
+</div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+<div class="sec-h"><h2>Teaching notes</h2><p>Things to know before you teach this unit.</p></div>
+<div class="qa">
+<div class="box"><h4>Common snags</h4><ul><li>Colab needs a Google sign-in. If the GitHub link is blocked, download the notebook and use File → Upload notebook.</li><li>Check answers depend on running the notebook's cells in order. "Runtime → Run all" fixes most wrong answers.</li><li>torch.tensor([1, 2, 3]) is int64. Features need dtype=torch.float32, and CrossEntropyLoss labels must be int64.</li><li>nn.Linear(in, out).weight has shape (out, in).</li><li>CrossEntropyLoss takes logits. Do not apply softmax first.</li><li>Forgetting zero_grad() makes gradients add up; forgetting model.eval() leaves dropout on during testing.</li></ul></div>
+<div class="box"><h4>Where this leads</h4><ul><li><b>Unit 9, computer vision:</b> images as tensors, convolutions, CNNs in PyTorch and transfer learning, with the same browser-plus-Colab format.</li><li><b>Unit 10:</b> embeddings, attention and transformers, built on nn.Module.</li></ul></div><div class="box"><h4>The notebooks</h4><ul><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit8-lesson1.ipynb">Lesson 8.1 notebook in Colab</a> (or <a href="notebooks/unit8-lesson1.ipynb" download>download it</a>)</li><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit8-lesson2.ipynb">Lesson 8.2 notebook in Colab</a> (or <a href="notebooks/unit8-lesson2.ipynb" download>download it</a>)</li><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit8-lesson3.ipynb">Lesson 8.3 notebook in Colab</a> (or <a href="notebooks/unit8-lesson3.ipynb" download>download it</a>)</li><li><a href="https://colab.research.google.com/github/kevinwellborn/cyberteaches/blob/main/academy/aiolympiad/notebooks/unit8-lesson4.ipynb">Lesson 8.4 notebook in Colab</a> (or <a href="notebooks/unit8-lesson4.ipynb" download>download it</a>)</li></ul></div>
+</div>
+<h3 style="margin-top:40px">Sources</h3>
+<ul class="src">
+<li><a href="https://www.usaaio.org/usa-na-aio/syllabus">USA-NA-AIO syllabus</a>: deep learning frameworks (PyTorch), optimization and regularization</li>
+<li><a href="https://www.usaaio.org/2027-usa-na-aio#round-1">2027 Round 1 rules</a>: two parts, timing, scoring, Colab</li>
+<li><a href="https://pytorch.org/tutorials/beginner/basics/intro.html">PyTorch: Learn the Basics</a></li>
+<li><a href="https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html">PyTorch: automatic differentiation with torch.autograd</a></li>
+<li><a href="https://pytorch.org/docs/stable/nn.html">PyTorch: torch.nn reference</a></li>
+</ul>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span>AI Olympiad Prep · Advanced level, Unit 8 · CyberTeaches</span><span>Lessons are 50 minutes, taught live</span></div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const txt = b.parentElement.querySelector('pre').innerText;
+      try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select text to copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>
