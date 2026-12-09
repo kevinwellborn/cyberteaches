@@ -39,7 +39,7 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 
 ## Students
 - Sign in on the course page with a Google account (school accounts recommended), or with the username and password your teacher made for you. You do not need an email address.
-- To join a class, type the class code your teacher gives you on the course page. A student is in one class at a time.
+- To join a class: press "Join a class" at the top of any page (or the "Join class" button on a course page), sign in with Google or the student login, then type the 6-letter class code your teacher gives you. A student is in one class at a time; Google sign-in students can switch with "Change class" on the Rover Coding page. Teachers: the class code and a "Copy code" button are at the top of each class on the Teacher Dashboard.
 - Forgot your teacher-made password? Ask your teacher. They can see and reset it in the Teacher Dashboard.
 - Stars: 3 stars for solving a puzzle in the goal number of blocks or fewer, 2 stars for one block over, 1 star otherwise. Ranks go up with stars, from Private to General.
 - Quiz Battle: go to /academy/quiz/ and type the game PIN your teacher shows on the projector, then a nickname (use a nickname, not your full name).
