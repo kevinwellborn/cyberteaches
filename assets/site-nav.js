@@ -43,6 +43,24 @@
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/help/chat.css' + q; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = '/assets/help/chat.js' + q; js.defer = true; document.head.appendChild(js);
   }
-  function start() { init(); helpChat(); }
+  // A student whose class has an assigned course (academy/assigned.js sets localStorage 'ct-student') gets a
+  // "Back to my course" bar on every other page, so the site stays simple for them.
+  function studentBack() {
+    var st = null; try { st = JSON.parse(localStorage.getItem('ct-student') || 'null'); } catch (e) {}
+    if (!st || !st.url || !st.name) return;
+    var p = location.pathname, u = st.url;
+    var mine = u === '/academy/' ? (p === '/academy/' || p === '/academy/index.html') : p.indexOf(u) === 0;
+    if (mine || /^\/academy\/teacher\.html/.test(p) || /[?&](join|class)=/.test(location.search)) return;
+    var bar = document.createElement('div');
+    bar.className = 'ct-back';
+    bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', 'Your course');
+    bar.style.cssText = 'position:sticky;top:0;z-index:8000;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;background:#0F766E;color:#fff;font:600 15px/1.3 system-ui,sans-serif;text-align:center';
+    var t = document.createElement('span'); t.textContent = 'You are signed in as a student. Your class uses ' + st.name + '.';
+    var a = document.createElement('a'); a.href = u; a.textContent = 'Go to my course';
+    a.style.cssText = 'background:#fff;color:#0F766E;padding:6px 14px;border-radius:10px;text-decoration:none;font-weight:700';
+    bar.appendChild(t); bar.appendChild(a);
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  function start() { init(); helpChat(); studentBack(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

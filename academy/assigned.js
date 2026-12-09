@@ -1,7 +1,10 @@
 // Assigned course: a teacher picks ONE course for each class (classes/{code}.course). A student in that class who
 // opens a different course page sees a "Your class uses ..." screen with a button to their course.
 // Teachers, the admin, visitors, students with no class and classes with no course (made before this) see every course.
-// Load after cloud.js:  <script src="/academy/assigned.js?v=1" data-course="apcyber"></script>
+// Simple student view: on their OWN course page, such students get a plain page: no site menus, breadcrumbs, footer,
+// course-kind bar, teacher/parent links or links to other courses; just a small bar with their course, class and Sign out.
+// The flag localStorage 'ct-student' = {name, url} lets assets/site-nav.js show "Back to my course" on other pages.
+// Load after cloud.js:  <script src="/academy/assigned.js?v=2" data-course="apcyber"></script>
 (function(){
   const me = document.currentScript, HERE = me && me.dataset.course;
   const Cloud = window.Cloud;
@@ -50,15 +53,46 @@
     if(Cloud.isStudentLogin(u) || !Cloud.restGet) return false;
     try { const t = await Cloud.restGet('teachers/' + u.uid); return !!(t && t.status === 'approved') } catch(e){ return false }
   }
+  const OTHER = Object.keys(COURSES).filter(k => k !== 'rover' && k !== HERE);
+  const CSS = `html.ct-student .ctn-menu,html.ct-student .ctn-burger,html.ct-student .ctn-cta,html.ct-student .ctn-crumbs,html.ct-student .ctn-ed,
+html.ct-student .ctf,html.ct-student .freenote,html.ct-student .guest-note,
+html.ct-student a[href*="teacher.html"],html.ct-student a[href*="/resources/"],html.ct-student a[href*="homeschool"],html.ct-student a[href*="apcybersecurity/"],
+${OTHER.map(k => `html.ct-student a[href*="${k}/"]`).join(',')}{display:none!important}
+.ct-sbar{display:none}
+html.ct-student .ct-sbar{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:14px;color:#475569;flex-wrap:wrap;justify-content:flex-end}
+.ct-sbar b{color:#0f172a}
+.ct-sbar button{font:inherit;font-weight:600;padding:7px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;cursor:pointer}`;
+  function studentMode(on, cls, u){
+    const root = document.documentElement;
+    try { if(on) localStorage.setItem('ct-student', JSON.stringify({name: COURSES[HERE][0], url: COURSES[HERE][1]})); else localStorage.removeItem('ct-student') } catch(e){}
+    root.classList.toggle('ct-student', !!on);
+    if(on){ const back = document.querySelector('.ct-back'); if(back) back.remove() }
+    if(!on) return;
+    if(!document.getElementById('ct-student-css')){ const st = document.createElement('style'); st.id = 'ct-student-css'; st.textContent = CSS; document.head.appendChild(st) }
+    const bar = document.querySelector('.ctn-bar');
+    if(bar){
+      const brand = bar.querySelector('.ctn-brand'); if(brand){ brand.href = COURSES[HERE][1]; brand.setAttribute('aria-label', COURSES[HERE][0] + ' home') }
+      let sb = bar.querySelector('.ct-sbar');
+      if(!sb){ sb = document.createElement('div'); sb.className = 'ct-sbar'; bar.appendChild(sb) }
+      const who = u.displayName || 'Student';
+      sb.innerHTML = `<span><b>${esc(COURSES[HERE][0])}</b> · ${esc(cls.name || cls.code)} · ${esc(who)}</span><button type="button">Sign out</button>`;
+      sb.querySelector('button').onclick = () => { studentMode(false); Cloud.signOut() };
+    }
+  }
   Cloud.onChange(async c => {
     const u = c.user, code = u && c.profile && c.profile.classCode;
     const k = (u ? u.uid : '') + '|' + (code || '');
+    if(!c.ready) return;
     if(k === key) return;
     key = k; hide();
-    if(!code || joining()) return;
+    if(!code){ studentMode(false); return }
+    if(joining()) return;
     const cls = await classOf(code);
-    if(k !== key || !cls || !COURSES[cls.course] || cls.course === HERE) return;
-    if(await isStaff(u)) return;
-    if(k === key && !joining()) show(cls, u);
+    if(k !== key) return;
+    if(!cls || !COURSES[cls.course]){ studentMode(false); return }
+    if(await isStaff(u)){ studentMode(false); return }
+    if(k !== key || joining()) return;
+    if(cls.course === HERE) studentMode(true, cls, u);
+    else { studentMode(false); show(cls, u) }
   });
 })();
