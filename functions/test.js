@@ -227,10 +227,24 @@ console.log('help chat checks passed');
   assert(Object.keys(cy).length >= 280 && Object.values(cy).every(c => c.lesson && c.q && c.answer));
   const c = h.prepare({course: 'apcyber', level: '1.1-1', program: 'Picked: Curiosity', result: 'That one is not the best answer. Call 555-123-4567'}, cy);
   const cu = c.messages[0].content;
-  assert(c.system === learn.CY_HINT_RULES && cu.includes('Lesson 1.1') && cu.includes('usps-redeliver-help.com') && cu.includes('Right answer (private): Urgency')
+  assert(c.system.includes('AP Cybersecurity Classroom Edition') && c.system.includes('security words') && !c.system.includes('{') && cu.includes('Lesson 1.1') && cu.includes('usps-redeliver-help.com') && cu.includes('Right answer (private): Urgency')
     && cu.includes('Picked: Curiosity') && !cu.includes('555-123-4567'));
   assert(h.prepare({course: 'apcyber', level: '9.9-1'}, cy).error);
   assert(h.prepare({course: 'apcyber', level: '1.1-1'}, cy).messages[0].content.includes('(nothing picked or typed yet)'));
+  // AP CSP and AP Networking Classroom Editions use the same challenge format
+  for (const [course, name, word] of [['apcsp', 'AP Computer Science Principles Classroom Edition', 'computer science words'], ['apnetworking', 'AP Networking Classroom Edition', 'networking words']]) {
+    const d = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', course + '.json'), 'utf8'));
+    assert.strictEqual(h.data(course), course + '.json');
+    assert(Object.keys(d).length >= 40 && Object.values(d).every(x => x.lesson && x.q && x.answer), course + ' data');
+    const q = h.prepare({course, level: '1.1-1', program: 'Picked: something', result: 'Not quite.'}, d);
+    assert(!q.error && q.system.includes(name) && q.system.includes(word) && !q.system.includes('{') && q.messages[0].content.startsWith('<challenge>\n' + name) && q.messages[0].content.includes('Right answer (private)'), course + ' hint');
+    const el = learn.TOOLS.ell.prepare({course, level: '1.1-1', lang: 'vi'}, d);
+    assert(!el.error && el.system.includes(name) && !el.messages[0].content.includes('private') && el.cacheKey.startsWith({apcsp: 'csp', apnetworking: 'apn'}[course] + ':1.1-1:vi:'), course + ' ell');
+  }
+  // scenes only these courses use (code, command window) reach the coach
+  const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
+  const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));
+  assert(Object.values(csp).some(x => x.scene.startsWith('Code:')) && Object.values(apn).some(x => / window:\n/.test(x.scene)), 'code + terminal scenes');
   console.log('hint checks passed');
 }
 
@@ -250,7 +264,7 @@ console.log('help chat checks passed');
   assert.strictEqual(e.finish({explain: '', words: []}, r), null); assert.strictEqual(e.finish(null, r), null);
   const cy = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcyber.json'), 'utf8'));
   const c = e.prepare({course: 'apcyber', level: '1.1-1', lang: 'es'}, cy), cu = c.messages[0].content;
-  assert(c.system === learn.CY_ELL_RULES && cu.includes('usps-redeliver-help.com') && cu.includes('in Spanish') && !cu.includes('Right answer') && !cu.includes('private'));
+  assert(c.system.includes('AP Cybersecurity Classroom Edition') && !c.system.includes('{') && cu.includes('usps-redeliver-help.com') && cu.includes('in Spanish') && !cu.includes('Right answer') && !cu.includes('private'));
   assert(c.cacheKey.startsWith('cy:1.1-1:es:'));
   const js = fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'ai.js'), 'utf8');
   for (const code of Object.keys(learn.LANGS)) assert(js.includes("['" + code + "'"), 'ai.js language list is missing ' + code);

@@ -1,4 +1,4 @@
-// Builds assets/ai/rover.json, assets/ai/python.json and assets/ai/apcyber.json: what the AI hint coach and "Explain in
+// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json and apnetworking.json: what the AI hint coach and "Explain in
 // my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
 // functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
@@ -42,11 +42,13 @@ function python() {
 
 // AP Cybersecurity Classroom Edition challenges, keyed like the course's stars ('1.1-3' = Lesson 1.1, challenge 3).
 // Plain text only; the right answer is included so the coach can steer toward it without saying it.
-function apcyber() {
+// AP CSP (CSPC) and AP Networking (APN) Classroom Editions use the same challenge format; every lessons/*.js file is read.
+function classroom(dir, global) {
   const ctx = {console};
   ctx.window = ctx;
   vm.createContext(ctx);
-  for (const f of ['units.js', 'lessons/u1.js', 'lessons/u2.js', 'lessons/u3.js', 'lessons/u4.js', 'lessons/u5.js']) vm.runInContext(read('academy/apcyber/' + f), ctx);
+  const lessons = fs.readdirSync(path.join(ROOT, 'academy', dir, 'lessons')).filter(f => /^u\d+\.js$/.test(f)).sort((a, b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+  for (const f of ['units.js', ...lessons.map(f => 'lessons/' + f)]) vm.runInContext(read(`academy/${dir}/${f}`), ctx);
   const ent = {amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ', rarr: '→', larr: '←', middot: '·', hellip: '…', mdash: '-', ndash: '-'};
   const txt = h => String(h == null ? '' : h).replace(/<br\s*\/?>|<\/(p|li|div|tr)>/gi, '\n').replace(/<[^>]*>/g, '')
     .replace(/&(#?\w+);/g, (m, e) => ent[e] != null ? ent[e] : m).replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
@@ -59,13 +61,16 @@ function apcyber() {
     if (s.url) return 'Web address: ' + s.url;
     if (s.log) return 'Log:\n' + s.log.join('\n');
     if (s.chat) return 'Chat:\n' + s.chat.map(m => m[0] + ': ' + m[1]).join('\n');
+    if (s.term) return (s.term.title || 'Command Prompt') + ' window:\n' + s.term.lines.map(l => l.startsWith('>') ? (s.term.prompt || 'C:\\>') + ' ' + l.slice(1).trim() : l).join('\n');
     if (s.table) return 'Table:\n' + s.table.map(r => r.join(' | ')).join('\n');
+    if (s.code) return 'Code:\n' + s.code;
+    if (s.note) return s.note;
     if (s.paper) return s.paper;
     return '';
   };
   const TYPES = {mc: 'Choose one', multi: 'Choose all that apply', sort: 'Sort it', order: 'Put in order', spot: 'Spot the clues', type: 'Type the answer', term: 'Terminal command'};
   const out = {};
-  for (const L of ctx.CY.LESSONS) for (const c of L.challenges) {
+  for (const L of ctx[global].LESSONS) for (const c of L.challenges) {
     const x = {lesson: `Lesson ${L.id}: ${L.title}`, type: TYPES[c.t] || c.t, title: txt(c.title), scene: scene(c.scene), q: txt(c.q)};
     if (c.t === 'mc') { x.choices = c.a.map(txt); x.answer = txt(c.a[c.c]); }
     else if (c.t === 'multi') { x.choices = c.a.map(txt); x.answer = c.c.map(i => txt(c.a[i])).join('; '); }
@@ -83,7 +88,8 @@ function apcyber() {
   return out;
 }
 
-const files = {'assets/ai/rover.json': rover(), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': apcyber()};
+const files = {'assets/ai/rover.json': rover(), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
+  'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN')};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {
   const json = JSON.stringify(d) + '\n', p = path.join(ROOT, f);

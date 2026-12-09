@@ -95,6 +95,6 @@
   // sim = a browser lab (lab.html?unit=N, data in labs/unitN.js), scored out of 100 and saved as reviews.labN.
   APN.UNIT_VIDEOS = { 1: 'eGnixcxZDX0', 2: 'kq9Vcha5rpk', 3: 'AvAjijpaVUk', 4: 'bwXPEc5PHGo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
-  // assets/ai/apnetworking.json support. Turn on after: firebase deploy --only functions
-  APN.AI_HINTS = false;
+  // assets/ai/apnetworking.json support. Rebuild with node tools/ai/build-puzzles.js after challenge edits.
+  APN.AI_HINTS = true;
 })(typeof window !== 'undefined' ? window : globalThis);
