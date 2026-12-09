@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 1.1 Lesson Plan · Troubleshooting My Device</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=1"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 1.1</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 1: Managing My Connections</span><h1>Lesson 1.1: Troubleshooting My Device</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 1 · Managing My Connections<br><b>Online</b> Lesson 1.1: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn the troubleshooting process network technicians use for every problem: identify the problem, make a theory, test it, plan and fix, verify, and document. They tell symptoms apart from root causes, decide whether a problem is in the device or the network, and read evidence from diagnostic tools (Task Manager or Activity Monitor, storage settings, ping, speed tests) to find the root cause of a slow device and choose the best solution. This lesson sets up the troubleshooting routine students will use all year, including in the first unit lab.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>List and order the steps of a troubleshooting process.</li><li>Tell the difference between a symptom and a root cause.</li><li>Choose the right diagnostic tool (Task Manager or Activity Monitor, storage settings, ping) to collect evidence.</li><li>Use evidence such as CPU, memory and storage readings to find the most likely root cause of a slow device.</li><li>Choose and justify a solution that fixes the root cause, then verify and document it.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Troubleshoot:</b> identify problems and choose diagnostic tools.</li><li><b>Troubleshoot:</b> determine the root cause and a solution.</li><li><b>Troubleshoot:</b> implement, verify and document a fix.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-CS-03</b> Develop guidelines that convey systematic troubleshooting strategies that others can use to identify and fix errors.</li><li><b>2-CS-03</b> Systematically identify and fix problems with computing devices and their components.</li><li><b>3A-CS-02</b> Compare levels of abstraction and interactions between application software, system software, and hardware layers.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 4.0</b> Technology: use existing and emerging technology to explore, research and solve problems.</li><li><b>Anchor 2.0</b> Communications: acquire and use accurate vocabulary and communicate clearly in oral, written and visual forms.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: describe a device problem orally using the words symptom and root cause.</li><li><b>ELD-SC.Explain</b> Explain a theory to a partner with the frame &quot;My theory is ___ because the evidence shows ___.&quot;.</li><li><b>ELD-SC.Argue</b> Write a short help desk note that documents the problem, the fix and the result</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>troubleshooting</b></td><td>finding and fixing the cause of a problem step by step</td><td lang="es">solución de problemas</td></tr><tr><td><b>symptom</b></td><td>what the user notices, like slowness or an error message</td><td lang="es">síntoma</td></tr><tr><td><b>root cause</b></td><td>the real reason a problem happens</td><td lang="es">causa raíz</td></tr><tr><td><b>diagnostic tool</b></td><td>a program or device that gives evidence about what is wrong</td><td lang="es">herramienta de diagnóstico</td></tr><tr><td><b>CPU</b></td><td>the processor, the part of a computer that runs instructions</td><td lang="es">CPU (procesador)</td></tr><tr><td><b>memory (RAM)</b></td><td>short-term working space for programs that are open right now</td><td lang="es">memoria (RAM)</td></tr><tr><td><b>storage</b></td><td>long-term space for files and programs, like an SSD or hard drive</td><td lang="es">almacenamiento</td></tr><tr><td><b>ping</b></td><td>a command that checks if another device answers and how long it takes</td><td lang="es">ping</td></tr><tr><td><b>document</b></td><td>to write down what you found, what you did and the result</td><td lang="es">documentar</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 1.1 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=Xs_909aDK_Q" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 1.1 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 1.1 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 1.1 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>What would you try first? <span class="sl">Slide 3</span></td><td>Write two questions you would ask and one thing you would check. Share with a partner. Reveal: Good technicians do not guess. They ask questions (When did it start? What changed? Is it slow offline too?) and collect evidence with tools before they decide on a cause.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 1.1 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Six steps, every time; Symptom vs. root cause; Diagnostic tools; Match the evidence to a fix. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Read the evidence <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 1.1 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Follow the process: identify, theory, test, plan and fix, verify, document. Use tools like Task Manager, storage settings and ping to find the root cause, not just the symptom, then fix the root cause.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>What is the most likely root cause? Name one solution. Which step comes right after you fix the problem?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;A slow computer always has a virus.&quot; Most slowness comes from full memory, full storage, startup programs or old software. Malware is only one possible cause.</li><li>&quot;Restarting fixes everything.&quot; Restarting can hide a symptom for a while, but the root cause comes back.</li><li>&quot;Changing a lot of things at once is faster.&quot; Change one thing at a time so you know what really fixed it.</li></ul>
+      <h2>Career connection</h2>
+      <p>Help desk technicians and IT support specialists follow this process all day: they take a ticket, ask questions, use diagnostic tools, fix the root cause and document the fix so teammates can solve the same problem faster next time.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “The symptom is ___, but the root cause is ___.” “My theory is ___ because the evidence shows ___.” “I will test my theory with ___.” “The best solution is ___ because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 1.2: Getting the Most Out of My Wi-Fi.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>
