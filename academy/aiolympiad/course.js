@@ -42,8 +42,8 @@ const isLocked = id => {
   if(!inClass) return +id.split('.')[0] !== AIO.FREE_UNIT;
   return !classOpen.has(id);
 };
-const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 4 open in a teacher\'s class: your teacher registers for a free teacher account, then you sign in and join the class.'
-  : !inClass ? 'Unit 1 is free for everyone. Units 2 to 4 open in a teacher\'s class: join your class with the code from your teacher.'
+const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 and up open in a teacher\'s class: your teacher registers for a free teacher account, then you sign in and join the class.'
+  : !inClass ? 'Unit 1 is free for everyone. Units 2 and up open in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens each lesson for your class when it is time. Ask your teacher!';
 
 // ---------- home ----------
@@ -66,7 +66,7 @@ function renderHome(){
         <h1>AI Olympiad<small>Get ready for USAAIO Round 1</small></h1>
         <p>Learn the Python, data skills and math behind machine learning, from your very first line of code. Every lesson is a 50-minute class with a short Learn step and 12 challenges, including real Python that runs right in your browser. Round 1 is on ${AIO.ROUND1.date}.</p>
         <div class="acts">${nextL ? `<a class="btn gold" href="#L${nextL.id}">${AIO.solved(data.stars, nextL.id) ? 'Continue' : 'Start'} Lesson ${nextL.id}</a>` : ''}
-          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide: Unit 1</a><a class="btn" href="teacher-guide-2.html">Unit 2</a><a class="btn" href="teacher-guide-3.html">Unit 3</a><a class="btn" href="teacher-guide-4.html">Unit 4</a><a class="btn" href="../../ai-olympiad/">Self-study version</a></div></div>
+          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide: Unit 1</a><a class="btn" href="teacher-guide-2.html">Unit 2</a><a class="btn" href="teacher-guide-3.html">Unit 3</a><a class="btn" href="teacher-guide-4.html">Unit 4</a><a class="btn" href="teacher-guide-5.html">Unit 5</a><a class="btn" href="../../ai-olympiad/">Self-study version</a></div></div>
       <div class="codecard" aria-hidden="true"><div class="cbar"><i></i><i></i><i></i></div><pre><span class="k">def</span> predict(x):
     <span class="k">return</span> m * x + b
 
@@ -81,7 +81,7 @@ print(<span class="s">"Round 1 ready"</span>)</pre></div>
       <div class="stars" title="Stars earned">${stars} ★</div></section>
     ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=aiolympiad">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
     ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=aiolympiad">Join your class</a> with the code from your teacher. Unit 1 is free for everyone.</p>` : ''}
-    ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 to 4, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Parents and homeschools:</b> <a href="../../homeschool/#start">get a free account</a>. <b>Students:</b> <a href="../?next=aiolympiad">sign in and join your class</a>.</div>` : ''}
+    ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 and up, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Parents and homeschools:</b> <a href="../../homeschool/#start">get a free account</a>. <b>Students:</b> <a href="../?next=aiolympiad">sign in and join your class</a>.</div>` : ''}
     <p class="muted" style="margin:0">⭐ 3 stars = right on the first try · 2 stars = second try · 1 star = solved later. Your lesson score is out of 100.</p>
     ${AIO.UNITS.map(u => {
       const os = AIO.OUTLINE.filter(o => o.unit === u.u), ls = os.map(o => AIO.get(o.id)).filter(Boolean);
@@ -485,14 +485,14 @@ function renderDone(L){
 
 // ---------- router ----------
 function route(){
-  const rv = location.hash.match(/^#R(\d)$/);
+  const rv = location.hash.match(/^#R(\d+)$/);
   if(rv && unitReady(+rv[1])){
     if(!reviewOpen(+rv[1])){
       if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
       app.innerHTML = `<div class="locknote card"><h1>🔒 Unit ${rv[1]} Review is locked</h1><p>It opens when your teacher opens a lesson in Unit ${rv[1]}.</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
     return renderReview(+rv[1]);
   }
-  const m = location.hash.match(/^#L(\d\.\d+)(?:\/(\d+|done))?$/);
+  const m = location.hash.match(/^#L(\d+\.\d+)(?:\/(\d+|done))?$/);
   if(!m){ renderHome(); return }
   const L = AIO.get(m[1]);
   if(!L){ location.hash = 'home'; return }
