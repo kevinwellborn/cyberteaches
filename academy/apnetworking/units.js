@@ -86,12 +86,13 @@
   // Team labs, one per unit, from the self-study course (/networking/), each built on the unit scenario of the course
   // framework. Shown as a "Unit lab" row on the course page and in the teacher kit. Keys and setup notes: /networking/teachers/.
   APN.LABS = {
-    1: { n: 1, title: 'The Case of the Sluggish Device', url: '/networking/lab-1/', periods: 3, blurb: 'Diagnose a slow laptop from CPU, RAM, storage, Wi-Fi and ping readings, then record a device recovery walkthrough.' },
+    1: { n: 1, title: 'The Case of the Sluggish Device', url: '/networking/lab-1/', periods: 3, sim: 'Help Desk: Fix the Laptop', blurb: 'Diagnose a slow laptop from CPU, RAM, storage, Wi-Fi and ping readings, then record a device recovery walkthrough.' },
     2: { n: 2, title: 'Computer Lab Disconnected', url: '/networking/lab-2/', periods: 4, blurb: 'Work six help desk tickets from indicator lights, ipconfig and ping, document the room\'s network, then secure and segment it.' },
     3: { n: 3, title: 'Game Day Network Design', url: '/networking/lab-3/', periods: 5, blurb: 'Design a tournament network: devices by role, switches and WAPs, VLANs and subnets, firewall rules, and a simulator build.' },
     4: { n: 4, title: 'Grocery Store Downtime', url: '/networking/lab-4/', periods: 4, blurb: 'Investigate an incident with SFTP, IDS logs and tracert, analyze the CIA impact, and fix a flat network with VLANs.' }
   };
   APN.LAB_KEYS = '/networking/teachers/';
+  // sim = a browser lab (lab.html?unit=N, data in labs/unitN.js), scored out of 100 and saved as reviews.labN.
   APN.UNIT_VIDEOS = { 1: 'eGnixcxZDX0', 2: 'kq9Vcha5rpk', 3: 'AvAjijpaVUk', 4: 'bwXPEc5PHGo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
   // assets/ai/apnetworking.json support. Turn on after: firebase deploy --only functions
