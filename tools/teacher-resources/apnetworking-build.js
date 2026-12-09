@@ -192,7 +192,9 @@ ${toolbar(L, 'plan')}
         <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
       </ul>
       <h2>Next lesson</h2>
-      <p>${next ? `Lesson ${next.id}: ${esc(next.title)}.` : 'Unit review and test.'}</p>
+      <p>${(() => { const lab = (APN.LABS || {})[L.unit], last = !next || next.unit !== L.unit;
+        const labTxt = lab ? `Unit ${L.unit} team lab: <a href="https://cyberteaches.com${lab.url}" target="_blank" rel="noopener">Lab ${lab.n}, ${esc(lab.title)}</a> (teams of 4, about ${lab.periods} class periods; key and setup notes in the <a href="https://cyberteaches.com${APN.LAB_KEYS}" target="_blank" rel="noopener">AP Networking teacher area</a>). ` : '';
+        return last ? labTxt + `Then the Unit ${L.unit} Review (study guide and quiz on the course page) and your unit test.${next ? ` After that, Lesson ${next.id}: ${esc(next.title)}.` : ''}` : `Lesson ${next.id}: ${esc(next.title)}.` })()}</p>
     </div>
   </section>
   <footer class="pfoot">${FOOT}</footer>
@@ -499,10 +501,11 @@ table.pace th{background:#F3F6F9}
   ${APN.UNITS.map(u => `<div class="unit"><i style="background:${u.color}"></i>Unit ${u.u}: ${esc(u.title)}</div>
   <div class="grid">${APN.OUTLINE.filter(o => o.unit === u.u).map(o => { const L = APN.get(o.id);
     return `<div class="card" style="--c:${u.color}"><span class="num">${o.id}</span><div><h2>${esc(o.title)}</h2>${L ? `<p>${esc(L.tagline)} · ${L.challenges.length} online challenges</p>
-      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a></div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}</div>`).join('\n  ')}
+      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a></div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}${(() => { const lab = (APN.LABS || {})[u.u]; return lab ? `<div class="card" style="--c:${u.color}"><span class="num">🧪</span><div><h2>Unit ${u.u} team lab: ${esc(lab.title)}</h2><p>${esc(lab.blurb)} Teams of 4 · about ${lab.periods} class periods.</p>
+      <div class="acts"><a class="btn" href="https://cyberteaches.com${lab.url}" target="_blank" rel="noopener">Student lab</a><a class="btn" href="https://cyberteaches.com${APN.LAB_KEYS}" target="_blank" rel="noopener">Key and setup notes</a></div></div></div>` : '' })()}</div>`).join('\n  ')}
   <div class="unit"><i style="background:#0E7C86"></i>Pacing guide</div>
-  <p class="muted" style="margin:0 0 10px">Each lesson takes about two class periods. Leave a day per unit for review and a unit test.</p>
-  <table class="pace"><thead><tr><th>Unit</th><th>Lessons</th><th>Class periods</th></tr></thead><tbody>${APN.UNITS.map(u => { const k = APN.OUTLINE.filter(o => o.unit === u.u).length; return `<tr><td>Unit ${u.u}: ${esc(u.title)}</td><td>${k}</td><td>about ${k * 2 + 2}</td></tr>` }).join('')}</tbody></table>
+  <p class="muted" style="margin:0 0 10px">Each lesson takes about two class periods. Add the team lab periods for each unit, and leave a day per unit for review and a unit test.</p>
+  <table class="pace"><thead><tr><th>Unit</th><th>Lessons</th><th>Class periods</th></tr></thead><tbody>${APN.UNITS.map(u => { const k = APN.OUTLINE.filter(o => o.unit === u.u).length; return `<tr><td>Unit ${u.u}: ${esc(u.title)}</td><td>${k}</td><td>about ${k * 2 + 2 + (((APN.LABS || {})[u.u] || {}).periods || 0)} (with the lab)</td></tr>` }).join('')}</tbody></table>
   <p class="muted" data-rfstop style="margin-top:24px;font-size:14px">${FOOT} Want the free self-study guide with topic videos or a full practice exam? See <a href="../../../networking/">cyberteaches.com/networking</a> and <a href="../../../networking/exam-1/">the AP Networking practice exam</a>.</p>
 </div>
 <script src="../fold.js?v=1"></script>

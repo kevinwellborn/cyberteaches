@@ -32,7 +32,7 @@ function renderApn(err){
     <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="code">${esc(c.code)}</div>
       <p class="muted" style="margin:0 0 8px">Same class and code as your other CyberTeaches courses. Students open the <b>AP Networking Classroom Edition</b> while signed in:</p>
       <div class="linkrow"><code id="cyl">${esc(link)}</code><button class="btn" id="apnCopy">Copy link</button></div>
-      <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="resources/apnetworking/" target="_blank" rel="noopener">📚 Lesson plans, slides and classwork</a><a class="btn" href="apnetworking/" target="_blank" rel="noopener">💻 Open the course</a></p></section>
+      <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="resources/apnetworking/" target="_blank" rel="noopener">📚 Lesson plans, slides and classwork</a><a class="btn" href="apnetworking/" target="_blank" rel="noopener">💻 Open the course</a><a class="btn" href="../networking/teachers/" target="_blank" rel="noopener">🧪 Team lab keys and setup</a></p></section>
     <section class="panel" data-foldpanel="summary"><span class="label">AP Networking summary</span>
       <p class="foldmini" data-foldmini>${started} of ${n} students started · ${APN.LESSONS.length} lessons ready</p>
       <div class="stats" data-foldbody><div class="stat"><b>${started}</b><span class="muted">of ${n} students started</span></div>
