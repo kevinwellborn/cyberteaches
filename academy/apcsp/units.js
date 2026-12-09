@@ -86,6 +86,6 @@ CSPC.FREE_UNIT = 1;
   };
   CSPC.UNIT_VIDEOS = { 1: '224FikLOwsY', 2: 'wWikkcIrvWs', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
-  // assets/ai/apcsp.json support. Turn on after: firebase deploy --only functions
-  CSPC.AI_HINTS = false;
+  // assets/ai/apcsp.json support . Rebuild with node tools/ai/build-puzzles.js after challenge edits.
+  CSPC.AI_HINTS = true;
 })(typeof window !== 'undefined' ? window : globalThis);
