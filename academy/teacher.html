@@ -1208,12 +1208,120 @@ function contactsWire(){
     const csv=[CT_COLS.map(c=>q(c[1])).join(','),...rows.map(r=>CT_COLS.map(([k])=>q(ctText(r,k))).join(','))].join('\r\n');
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download='cyberteaches-teachers-'+ctDay(new Date())+'.csv'; document.body.appendChild(a); a.click(); a.remove() };
 }
+// ---------- admin: statistics by teacher, school, class and course (counts only, never student names) ----------
+// Reads teachers, classes and users once when Kevin presses Show statistics (the admin may read all three under the current rules).
+// A student belongs to the class in users/{uid}.classCode (one class at a time); teachers and the admin are not counted as students.
+const ST_VIEWS={
+  teacher:{label:'By teacher',cols:[['teacher','Teacher'],['email','Email'],['school','School / family'],['state','State'],['classes','Classes'],['courses','Courses'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]},
+  school:{label:'By school',cols:[['school','School / family'],['state','State'],['teachers','Teachers'],['classes','Classes'],['courses','Courses'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]},
+  cls:{label:'By class',cols:[['name','Class'],['code','Code'],['teacher','Teacher'],['school','School / family'],['state','State'],['courses','Course'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved'],['created','Created']]},
+  course:{label:'By course',cols:[['courses','Course'],['schools','Schools'],['teachers','Teachers'],['classes','Classes'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]}
+};
+const ST_NUM=new Set(['classes','students','active7','active30','solved','teachers','schools']);
+let stData=null, stView='teacher', stSort={k:'students',dir:-1};
+const courseName=k=>k?((COURSES.find(c=>c[0]===k)||[])[1]||k):'Not assigned yet';
+async function statsLoad(){
+  const [ts,cs,us]=await Promise.all(['teachers','classes','users'].map(c=>Cloud.db.collection(c).get()));
+  const teachers=new Map(ts.docs.map(d=>[d.id,contactRow({uid:d.id,...d.data()})]));
+  const wk=Date.now()-7*864e5, mo=Date.now()-30*864e5;
+  const classes=new Map(cs.docs.map(d=>{ const c=d.data(), t=teachers.get(c.teacherUid);
+    const admin=!t&&c.teacherUid===(Cloud.user&&Cloud.user.uid);
+    return [d.id,{code:d.id, name:c.name||'', course:c.course||'', archived:!!c.archived, teacherUid:c.teacherUid||'',
+      teacher:t?t.name:(c.teacherName||'Unknown teacher')+(admin?' (admin)':''), email:t?t.email:'', school:t?t.school.trim():(admin?'CyberTeaches (admin)':''), state:t?t.state:'',
+      created:c.createdAt&&c.createdAt.toDate?c.createdAt.toDate():null, students:0, active7:0, active30:0, solved:0}] }));
+  const tot={students:0, inClass:0, noClass:0, active7:0};
+  us.docs.forEach(d=>{ const u=d.data();
+    if(teachers.has(d.id)||Cloud.isAdmin({email:u.email})) return;
+    const solved=solvedIn(u.progress)+solvedIn(u.py&&u.py.stars)+solvedIn(u.cy&&u.cy.stars)+solvedIn(u.csp&&u.csp.stars)+solvedIn(u.aio&&u.aio.stars)+solvedIn(u.apn&&u.apn.stars);
+    if(!solved&&!u.classCode) return;   // signed in once but never played or joined a class
+    const t=u.updatedAt&&u.updatedAt.toDate?u.updatedAt.toDate().getTime():0;
+    tot.students++; if(t>=wk) tot.active7++;
+    const c=u.classCode&&classes.get(u.classCode);
+    if(!c){ tot.noClass++; return }
+    tot.inClass++; c.students++; c.solved+=solved; if(t>=wk) c.active7++; if(t>=mo) c.active30++;
+  });
+  stData={classes:[...classes.values()], tot, at:new Date()};
+}
+// Adds up a list of classes into one row (a teacher, a school or a course).
+function stSum(list,extra){
+  const r={...extra, classes:list.length, students:0, active7:0, active30:0, solved:0};
+  const crs=new Set(), tch=new Set(), sch=new Set();
+  list.forEach(c=>{ r.students+=c.students; r.active7+=c.active7; r.active30+=c.active30; r.solved+=c.solved; crs.add(courseName(c.course)); tch.add(c.teacherUid); if(c.school) sch.add(c.school.toLowerCase()+'|'+c.state) });
+  r.courses=[...crs].sort().join(', '); r.teachers=tch.size; r.schools=sch.size; return r;
+}
+const stGroup=(list,keyOf,extraOf)=>{ const m=new Map(); list.forEach(c=>{ const k=keyOf(c); if(!m.has(k)) m.set(k,[]); m.get(k).push(c) });
+  return [...m.values()].map(g=>stSum(g,extraOf(g[0]))) };
+function stClassesShown(){
+  const crs=($('#stCourse')||{}).value||'', sa=($('#stState')||{}).value||'', arch=($('#stArch')||{}).checked;
+  return stData.classes.filter(c=>(arch||!c.archived)&&(!crs||(crs==='none'?!c.course:c.course===crs))&&(!sa||c.state===sa));
+}
+const stText=(r,k)=>k==='created'?ctDay(r.created):k==='name'?r.name+(r.archived?' (archived)':''):String(r[k]==null?'':r[k]);
+function stRows(){
+  const list=stClassesShown();
+  let rows= stView==='cls'?list.map(c=>({...c, courses:courseName(c.course)}))
+    : stView==='teacher'?stGroup(list,c=>c.teacherUid,c=>({teacher:c.teacher,email:c.email,school:c.school,state:c.state}))
+    : stView==='school'?stGroup(list,c=>c.school?c.school.toLowerCase()+'|'+c.state:'?'+c.teacherUid,c=>({school:c.school||('No school given ('+c.teacher+')'),state:c.state}))
+    : stGroup(list,c=>c.course,c=>({courses:courseName(c.course)}));
+  const words=(($('#stSearch')||{}).value||'').toLowerCase().split(/\s+/).filter(Boolean), cols=ST_VIEWS[stView].cols;
+  rows=rows.filter(r=>words.every(w=>cols.some(([k])=>stText(r,k).toLowerCase().includes(w))));
+  const {k,dir}=stSort, num=ST_NUM.has(k)||k==='created';
+  if(!cols.some(c=>c[0]===k)) return rows.sort((a,b)=>b.students-a.students);
+  return rows.sort((a,b)=>(num?((k==='created'?(a.created?a.created.getTime():0):a[k]||0)-(k==='created'?(b.created?b.created.getTime():0):b[k]||0)):stText(a,k).localeCompare(stText(b,k),undefined,{sensitivity:'base'}))*dir || b.students-a.students);
+}
+function statsDraw(){
+  const el=$('#statsBox'); if(!el||!stData) return;
+  const t=stData.tot, list=stClassesShown(), all=stSum(list,{}), n=v=>Number(v||0).toLocaleString();
+  const card=(v,l)=>`<div style="flex:1 1 130px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)"><div style="font-size:26px;font-weight:800">${n(v)}</div><div class="muted" style="font-size:13px">${l}</div></div>`;
+  $('#stCards').innerHTML=card(all.schools,'Schools / families')+card(all.teachers,'Teachers with classes')+card(all.classes,'Classes')+card(all.students,'Students in these classes')+card(all.active7,'Active this week')+card(t.noClass,'Students not in a class (all)');
+  $('#stTabs').querySelectorAll('[data-stview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stview===stView));
+  const rows=stRows(), cols=ST_VIEWS[stView].cols;
+  $('#stMsg').textContent=`${rows.length} row${rows.length===1?'':'s'} · counted ${stData.at.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`;
+  el.innerHTML=rows.length?`<div class="tablewrap"><table id="stTable"><thead><tr>${cols.map(([k,l])=>`<th class="l"><button type="button" class="linkbtn" data-stsort="${k}" style="font:inherit;font-weight:700;color:inherit;white-space:nowrap" aria-label="Sort by ${l}">${l}${stSort.k===k?(stSort.dir>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${cols.map(([k])=>{ const v=stText(r,k);
+      if(ST_NUM.has(k)) return `<td>${k==='students'?`<b>${n(v)}</b>`:n(v)}</td>`;
+      if(k==='email') return `<td class="l">${v?`<a href="mailto:${esc(v)}">${esc(v)}</a>`:'<span class="muted">–</span>'}</td>`;
+      if(k==='code') return `<td class="l"><code>${esc(v)}</code></td>`;
+      return `<td class="l" style="${k==='courses'||k==='school'?'min-width:14ch;white-space:normal':'white-space:nowrap'}">${k==='teacher'||k==='name'||(k==='school'&&stView==='school')||(k==='courses'&&stView==='course')?`<b>${esc(v)}</b>`:v?esc(v):'<span class="muted">–</span>'}</td>` }).join('')}</tr>`).join('')}
+    <tr style="border-top:2px solid var(--line)">${cols.map(([k],i)=>`<td class="l"><b>${i===0?'Total':ST_NUM.has(k)&&k!=='teachers'&&k!=='schools'&&k!=='classes'?n(rows.reduce((s,r)=>s+(r[k]||0),0)):''}</b></td>`).join('')}</tr></tbody></table></div>`:'<p class="muted">Nothing matches these filters.</p>';
+}
+function statsWire(){
+  $('#stGo').onclick=async()=>{ const b=$('#stGo'); b.disabled=true; $('#stMsg').textContent='Counting…';
+    try{ await statsLoad();
+      const sel=$('#stState'), keep=sel.value, states=[...new Set(stData.classes.map(c=>c.state).filter(Boolean))].sort();
+      sel.innerHTML='<option value="">All states</option>'+states.map(v=>`<option>${esc(v)}</option>`).join(''); if(states.includes(keep)) sel.value=keep;
+      $('#stBody').hidden=false; b.textContent='Count again'; statsDraw() }
+    catch(e){ console.error(e); $('#stMsg').textContent='Could not count. Check your connection and try again.' }
+    b.disabled=false };
+  $('#stCourse').innerHTML='<option value="">All courses</option>'+COURSES.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')+'<option value="none">Not assigned yet</option>';
+  ['#stSearch','#stCourse','#stState','#stArch'].forEach(id=>$(id).addEventListener(id==='#stSearch'?'input':'change',statsDraw));
+  $('#stTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-stview]'); if(!b) return; stView=b.dataset.stview; statsDraw() });
+  $('#statsBox').addEventListener('click',e=>{ const b=e.target.closest('[data-stsort]'); if(!b) return; const k=b.dataset.stsort;
+    stSort=stSort.k===k?{k,dir:-stSort.dir}:{k,dir:ST_NUM.has(k)||k==='created'?-1:1}; statsDraw() });
+  $('#stCsv').onclick=()=>{ if(!stData) return; const rows=stRows(), cols=ST_VIEWS[stView].cols, q=v=>`"${String(v).replace(/"/g,'""')}"`;
+    const csv=[cols.map(c=>q(c[1])).join(','),...rows.map(r=>cols.map(([k])=>q(stText(r,k))).join(','))].join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));
+    a.download='cyberteaches-stats-'+({teacher:'teachers',school:'schools',cls:'classes',course:'courses'}[stView])+'-'+ctDay(new Date())+'.csv'; document.body.appendChild(a); a.click(); a.remove() };
+}
 let stopTeachers=null;
 function adminPanel(){
   const box=$('#adminview'); if(!box) return;
   box.innerHTML=`<div class="toolbar"><h2>Admin · Teacher access</h2></div>
     <p class="muted" style="margin:0 0 8px">Teachers and parents / homeschool families who sign in ask for access here (parents are marked, and a website is optional for them). Approve real teachers and families; reject anyone else. Only approved teachers can create classes and read the answer key.</p>
     <div id="teacherList"><p class="muted">Loading…</p></div>
+    <h3 style="margin:18px 0 6px" id="statsHead">Statistics: students by teacher, school, class and course</h3>
+    <p class="muted" style="margin:0 0 8px">How many students each teacher, school and class has, and which course each class uses. Counts only, no student names. A student counts in the class they are in now. Active = saved progress in that time. Press <b>Show statistics</b> when you want fresh numbers (it reads every account once).</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn primary" id="stGo">Show statistics</button><span id="stMsg" class="muted" role="status"></span></div>
+    <div id="stBody" hidden>
+      <div id="stCards" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+      <nav class="courseswitch" id="stTabs" aria-label="Group statistics" style="margin:0 0 8px">${Object.entries(ST_VIEWS).map(([k,v])=>`<button type="button" class="tab" data-stview="${k}" aria-pressed="${k===stView}">${v.label}</button>`).join('')}</nav>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+        <input class="field" id="stSearch" type="search" placeholder="Search teacher, school, class…" style="max-width:260px;margin:0" aria-label="Search the statistics">
+        <select class="field" id="stCourse" style="max-width:230px;margin:0" aria-label="Course"></select>
+        <select class="field" id="stState" style="max-width:170px;margin:0" aria-label="State"><option value="">All states</option></select>
+        <label style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="stArch"> Include archived classes</label>
+        <button class="btn" id="stCsv">Download CSV</button></div>
+      <div id="statsBox"></div>
+    </div>
     <h3 style="margin:18px 0 6px" id="contactsHead">Teacher contact list</h3>
     <p class="muted" style="margin:0 0 8px">Everything each teacher and family answered on the request form, in one chart. Search or filter it, click a column title to sort, then copy the emails (for a BCC mailing) or download it for Google Sheets or Excel.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
@@ -1234,7 +1342,7 @@ function adminPanel(){
     <h3 style="margin:18px 0 6px">Answer key secret</h3>
     <p class="muted" style="margin:0 0 8px">The answer key on this page is encrypted. Approved teachers unlock it with this secret. <span id="secretState"></span></p>
     <form class="row" id="secretForm" style="gap:8px;flex-wrap:wrap"><input class="field" id="secretIn" style="max-width:420px" placeholder="Paste the secret" autocomplete="off"><button class="btn" id="secretGo">Save secret</button><span id="secretMsg" class="muted"></span></form>`;
-  loadPilots(); usagePanel(); contactsWire();
+  loadPilots(); usagePanel(); contactsWire(); statsWire();
   Cloud.getConfig('answerKey').then(c=>{ $('#secretState').textContent=c&&c.secret?'A secret is saved.':'No secret saved yet, so the answer key cannot be opened.' }).catch(()=>{});
   $('#secretForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=$('#secretIn').value.trim(); if(!v) return;
     try{ await Cloud.setConfig('answerKey',{secret:v}); keyData=null; $('#secretMsg').textContent='Saved.'; $('#secretState').textContent='A secret is saved.'; $('#secretIn').value='' }catch(err){ console.error(err); $('#secretMsg').textContent='Could not save.' } });
