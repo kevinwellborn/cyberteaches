@@ -52,7 +52,8 @@
       + '<form class="cth-form"><label class="cth-sr" for="cth-q">Your question</label>'
       + '<textarea id="cth-q" rows="1" maxlength="' + MAX + '" placeholder="Type your question"></textarea>'
       + '<button type="submit" class="cth-send" aria-label="Send">&#10148;</button></form>'
-      + '<p class="cth-note">AI answers can be wrong. Please don\'t type your name, email or passwords. <button type="button" class="cth-clear">Start over</button></p>';
+      + '<p class="cth-note">AI answers can be wrong. Please don\'t type your name, email or passwords. <button type="button" class="cth-clear">Start over</button></p>'
+      + '<p class="cth-note cth-human">Need a person? <a href="/about/?topic=general#contact">Ask Kevin</a>, the teacher who makes CyberTeaches.</p>';
     document.body.appendChild(panel);
     list = panel.querySelector('.cth-list'); form = panel.querySelector('form'); box = panel.querySelector('textarea'); sendBtn = panel.querySelector('.cth-send');
     panel.querySelector('.cth-x').addEventListener('click', close);
@@ -102,7 +103,7 @@
       .catch(function () { return ''; })
       .then(function (reply) {
         clearTimeout(timer); wait.remove(); busy = false; sendBtn.disabled = false;
-        if (!reply) { bubble('assistant cth-err', '<p>Sorry, the help chat could not be reached. Check your connection and try again, or use the <a href="/about/#contact">contact form</a>.</p>'); return; }
+        if (!reply) { bubble('assistant cth-err', '<p>Sorry, the help chat could not be reached. Check your connection and try again, or <a href="/about/?topic=support#contact">ask Kevin with the contact form</a>.</p>'); return; }
         var m = load(); m.push({role: 'assistant', text: reply}); save(m);
         bubble('assistant', format(reply));
         box.focus();

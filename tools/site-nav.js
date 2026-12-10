@@ -209,7 +209,7 @@ const FOOTER = [
 function footer() {
   const a = ([h, t]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
   return `<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols">`
-    + `<div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn.</p></div>`
+    + `<div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn. Questions? <a href="/about/?topic=general#contact">Ask Kevin</a>.</p></div>`
     + FOOTER.map(([h, links]) => `<div><h2>${h}</h2><ul>${links.map(l => `<li>${a(l)}</li>`).join('')}</ul></div>`).join('')
     + `</div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links">${[['/privacy/', 'Privacy'], ['/terms/', 'Terms'], ['/accessibility/', 'Accessibility']].map(a).join('')}</span></span>`
     + `<span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->`;
