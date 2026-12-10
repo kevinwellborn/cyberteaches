@@ -182,3 +182,52 @@ Then set `var ON = true` in `assets/ai/ai.js`.
 - Emulator: as for the help chat, and add `LEARN_DATA_BASE=http://127.0.0.1:8090/assets/ai/` to `functions/.env.local`.
   In the page, run `localStorage.setItem('cyberteaches:aiEndpoint','http://127.0.0.1:5001/demo-cyberteaches/us-central1/learnHelp')`
   and open the exam with `?ai=1`.
+
+# AI Olympiad full access (paid self-study)
+
+Units 2 to 11 of the AI Olympiad self-study course are sold as **full access for 12 months** ($149, or $199 with the
+study book). Unit 1 stays free, and class students still get in through their teacher.
+
+| Step | Where |
+| --- | --- |
+| A parent pays with a Stripe **Payment Link** (Stripe Managed Payments: Stripe is the seller of record and handles sales tax) | Links and prices: `ai-olympiad/store.js` |
+| Stripe calls `stripeWebhook`. It checks Stripe's signature, makes one access code per order (`aioCodes/{code}`, `aioOrders/{session id}`), emails the code to the buyer and a sale note to Kevin (bundles: "send the book") | `functions/index.js`, texts in `functions/store.js` |
+| The student signs in at `/ai-olympiad/redeem/` and types the code. `redeemAioCode` writes `entitlements/{uid}` = `{aio: true, until}` (12 months, added to any time left). A code works for one account; 20 tries per account per day | `functions/index.js` |
+| The unit pages load the lessons; the Firestore rules check the entitlement | `firestore.rules`, `academy/aiolympiad/paid.js` |
+| Free codes (scholarships, reviewers) and a list of every code | `academy/aiolympiad/admin-content.html` (admin only) |
+
+## One-time setup (Kevin)
+
+Do it all in Stripe's **test mode** first (the "Test mode" switch in the Dashboard), buy with card `4242 4242 4242 4242`,
+check the email and redeem the code. Then repeat steps 2 to 5 in live mode.
+
+1. Create a Stripe account at stripe.com and finish the business and bank details. Turn on **Managed Payments**
+   (search "Managed Payments" in the Dashboard) and give each product the tax code for online courses when it asks.
+2. **Products** > Add product, one-time price: "AI Olympiad Full Course" $149, and "AI Olympiad Course + Study Book" $199.
+   Copy each product id (`prod_...`).
+3. **Payment Links** > New, one per product. Under "After payment", show a confirmation message such as
+   "Thank you! Check your email for the access code (it can take a minute)." Paste the two `https://buy.stripe.com/...`
+   links into `ai-olympiad/store.js` (or send them to Claude).
+4. **Developers > API keys** > Create restricted key with **Checkout Sessions: Read** (nothing else). Copy it (`rk_...`).
+5. **Developers > Webhooks** > Add endpoint `https://us-central1-cyberteaches-c7316.cloudfunctions.net/stripeWebhook`,
+   events `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Copy the signing secret (`whsec_...`).
+6. In Terminal, in `~/Documents/cyberteaches`:
+
+   ```sh
+   git checkout main && git pull
+   firebase deploy --only firestore:rules --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+   cd functions && npm install && cd ..
+   firebase functions:secrets:set STRIPE_SECRET_KEY --project cyberteaches-c7316 --account kevinwellborn714@gmail.com      # paste rk_...
+   firebase functions:secrets:set STRIPE_WEBHOOK_SECRET --project cyberteaches-c7316 --account kevinwellborn714@gmail.com  # paste whsec_...
+   firebase deploy --only functions --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+   ```
+
+   The deploy asks for `AIO_STRIPE_PRODUCTS`: type `course=prod_AAA,bundle=prod_BBB` with your two product ids.
+   The CLI saves that answer in `functions/.env.cyberteaches-c7316`. When you switch to live mode, set the two secrets
+   again with the live values, put the live product ids in that file, and deploy the functions again.
+
+## Test
+
+- `node functions/test.js` checks codes, dates, product matching and the email text.
+- Emulator: `redeemAioCode` and the webhook's signature check run in the Functions emulator (put dummy values in
+  `functions/.secret.local`, which git ignores).

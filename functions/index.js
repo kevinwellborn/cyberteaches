@@ -300,3 +300,85 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
     return res.status(502).json({error: learn.MSG.error});
   }
 });
+
+// ---------------- AI Olympiad full access (functions/store.js) ----------------
+// stripeWebhook: Stripe calls it after a Payment Link checkout. We check Stripe's signature, make one access code per
+// paid order (aioOrders/{session id} stops repeats when Stripe retries), and email the code to the buyer and a note to Kevin.
+// redeemAioCode: a signed-in student turns a code into 12 months of access (entitlements/{uid}).
+// Setup (Stripe keys, product ids, webhook): functions/README.md, "AI Olympiad full access".
+const {defineString} = require('firebase-functions/params');
+const store = require('./store');
+const STRIPE_SECRET_KEY = defineSecret('STRIPE_SECRET_KEY');
+const STRIPE_WEBHOOK_SECRET = defineSecret('STRIPE_WEBHOOK_SECRET');
+const AIO_STRIPE_PRODUCTS = defineString('AIO_STRIPE_PRODUCTS', {default: '', description: 'course=prod_...,bundle=prod_...'});
+let stripeClient;
+const stripe = () => stripeClient || (stripeClient = require('stripe')(STRIPE_SECRET_KEY.value()));
+
+exports.stripeWebhook = onRequest({region: 'us-central1', secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, GMAIL_APP_PASSWORD],
+  maxInstances: 2, memory: '256MiB', timeoutSeconds: 60}, async (req, res) => {
+  if (req.method !== 'POST') return res.status(405).end();
+  let event;
+  try { event = stripe().webhooks.constructEvent(req.rawBody, req.get('stripe-signature') || '', STRIPE_WEBHOOK_SECRET.value()); }
+  catch (e) { logger.warn('Stripe signature check failed', {message: e.message}); return res.status(400).send('Bad signature'); }
+  if (event.type !== 'checkout.session.completed' && event.type !== 'checkout.session.async_payment_succeeded') return res.json({ignored: event.type});
+  const s = event.data.object;
+  if (s.payment_status !== 'paid') return res.json({waiting: s.payment_status});
+  const items = await stripe().checkout.sessions.listLineItems(s.id, {limit: 20});
+  const kind = store.kindOf(items.data.map(li => li.price && li.price.product).filter(Boolean), store.parseProducts(AIO_STRIPE_PRODUCTS.value()));
+  if (!kind) { logger.info('Checkout is not an AI Olympiad product', {session: s.id}); return res.json({ignored: 'product'}); }
+  const email = (s.customer_details && s.customer_details.email) || s.customer_email || '';
+  const name = (s.customer_details && s.customer_details.name) || '';
+  const db = getFirestore(), orderRef = db.doc(`aioOrders/${s.id}`);
+  const code = await db.runTransaction(async tx => {
+    const o = await tx.get(orderRef);
+    if (o.exists) return null;   // Stripe sent this one before
+    let c, ref;
+    for (let i = 0; i < 5; i++) { c = store.newCode(); ref = db.doc(`aioCodes/${c}`); if (!(await tx.get(ref)).exists) break; }
+    tx.set(ref, {kind, order: s.id, email, name, createdAt: new Date(), usedBy: null});
+    tx.set(orderRef, {code: c, kind, email, name, amount: s.amount_total, currency: s.currency, livemode: !!s.livemode, createdAt: new Date()});
+    return c;
+  });
+  if (!code) return res.json({duplicate: true});
+  const to = usable(email);
+  if (to) await send(to, {...store.codeEmail({code, kind, name}), replyTo: ADMIN_EMAIL}).catch(e => logger.error('Could not email the access code', {order: s.id, message: e.message}));
+  else logger.warn('Paid order has no usable email', {order: s.id});
+  await send(ADMIN_EMAIL, store.saleAlert({code, kind, email, name, amount: s.amount_total, currency: s.currency})).catch(e => logger.warn('Could not send the sale alert', e));
+  res.json({ok: true});
+});
+
+const REDEEM_TRIES_PER_DAY = 20;
+exports.redeemAioCode = onRequest({region: 'us-central1', maxInstances: 3, concurrency: 20, memory: '256MiB', timeoutSeconds: 30}, async (req, res) => {
+  if (!cors(req, res, {error: store.MSG.error}, 4000)) return;
+  const body = req.body || {};
+  let user;
+  try { user = await getAuth().verifyIdToken(String(body.idToken || '')); }
+  catch (e) { return res.status(401).json({error: store.MSG.signIn}); }
+  const code = store.cleanCode(body.code);
+  if (!code) return res.status(400).json({error: store.MSG.bad});
+  const db = getFirestore(), triesRef = db.doc(`redeemTries/${user.uid}_${new Date().toISOString().slice(0, 10)}`);
+  const tries = await db.runTransaction(async tx => {
+    const n = ((await tx.get(triesRef)).data() || {}).count || 0;
+    tx.set(triesRef, {count: n + 1}, {merge: true});
+    return n + 1;
+  });
+  if (tries > REDEEM_TRIES_PER_DAY) return res.status(429).json({error: store.MSG.tooMany});
+  const codeRef = db.doc(`aioCodes/${code}`), entRef = db.doc(`entitlements/${user.uid}`);
+  try {
+    const until = await db.runTransaction(async tx => {
+      const [c, ent] = await Promise.all([tx.get(codeRef), tx.get(entRef)]);
+      if (!c.exists) throw Object.assign(new Error('unknown'), {http: 404, msg: store.MSG.unknown});
+      const d = c.data(), cur = ent.exists && ent.data().until ? ent.data().until.toDate() : null;
+      if (d.usedBy && d.usedBy !== user.uid) throw Object.assign(new Error('used'), {http: 409, msg: store.MSG.used});
+      if (d.usedBy === user.uid) return cur;   // pressed Redeem twice: nothing more to add
+      const next = store.newUntil(cur);
+      tx.update(codeRef, {usedBy: user.uid, usedEmail: user.email || '', usedAt: new Date()});
+      tx.set(entRef, {aio: true, until: next, codes: FieldValue.arrayUnion(code), updatedAt: new Date()}, {merge: true});
+      return next;
+    });
+    return res.json({ok: true, until: until ? until.toISOString() : null});
+  } catch (e) {
+    if (e.http) return res.status(e.http).json({error: e.msg});
+    logger.error('Redeem failed', {message: e.message});
+    return res.status(500).json({error: store.MSG.error});
+  }
+});
