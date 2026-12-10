@@ -38,6 +38,30 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // ---- AI Olympiad, Units 2 and up (academy/aiolympiad/paid.js) ----
+    // Full access bought by a self-study student. Only Cloud Functions (and the admin) write it: {aio: true, until: timestamp}.
+    match /entitlements/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+    function aioPaid() {
+      return exists(/databases/$(database)/documents/entitlements/$(request.auth.uid))
+        && get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.get('aio', false) == true
+        && get(/databases/$(database)/documents/entitlements/$(request.auth.uid)).data.get('until', request.time) > request.time;
+    }
+    // A student on the roster of a class whose teacher opened a lesson of this unit (ids = the unit's lesson ids).
+    function aioClassOpen(ids) {
+      let code = get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('classCode', '');
+      return code is string && code.matches('^[A-Z0-9]{6}$')
+        && exists(/databases/$(database)/documents/classes/$(code)/students/$(request.auth.uid))
+        && get(/databases/$(database)/documents/classes/$(code)).data.get('aioOpen', []).hasAny(ids);
+    }
+    // Lesson content: class-uN (Classroom Edition) and self-uN (self-study pages). {unit, ids, js or json}. Only the admin uploads it.
+    match /aioContent/{key} {
+      allow get: if signedIn() && (approvedTeacher() || aioPaid() || aioClassOpen(resource.data.ids));
+      allow list, write: if isAdmin();
+    }
+
     // A student's own progress. Only that student can read or change it.
     match /users/{uid} {
       allow read, write: if signedIn() && request.auth.uid == uid;
@@ -45,9 +69,11 @@ service cloud.firestore {
       allow read: if signedIn() && request.auth.token.email == "kevinwellborn714@gmail.com";
     }
 
-    // Classes are created by teachers. Any signed-in student can look one up by its code to join.
+    // Classes are created by teachers. Any signed-in student can look one up by its code to join,
+    // but only the class's teacher (or the admin) can list classes, so class codes can't be harvested.
     match /classes/{code} {
-      allow read: if signedIn();
+      allow get: if signedIn();
+      allow list: if isAdmin() || (signedIn() && resource.data.teacherUid == request.auth.uid);
       allow create: if approvedTeacher()
         && request.resource.data.teacherUid == request.auth.uid
         && code.matches('^[A-Z0-9]{6}$');
