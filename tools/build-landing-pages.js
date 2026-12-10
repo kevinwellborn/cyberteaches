@@ -252,7 +252,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <div class="card"><h3>No student email needed</h3><p>Teachers can create a username and password for each student. Students can also sign in with a school Google account.</p></div>
     <div class="card"><h3>Only the teacher sees progress</h3><p>A student's work is visible only to that student and their teacher. Runs in any browser, including Chromebooks, with nothing to install.</p></div>
   </div>
-  <p class="note" style="margin-top:18px">Built with FERPA, COPPA and California student privacy laws (SOPIPA and AB 1584) in mind: read the <a href="../privacy/">student data privacy policy</a>. Need a data privacy agreement for your district? Ask in the pilot form.</p>
+  <p class="note" style="margin-top:18px">Built with FERPA, COPPA and California student privacy laws (SOPIPA and AB 1584) in mind: read the <a href="../privacy/">student data privacy policy</a> and the one-page <a href="../privacy/districts/">privacy and security summary for district IT reviews</a>. Need a data privacy agreement for your district? Ask in the pilot form.</p>
 </div></section>
 
 <section class="block" id="plans"><div class="wrap">
