@@ -32,7 +32,7 @@ const MENU = [
       L('/app-builder/', 'App Builder', 'Build your own app'),
     ] },
     { name: 'Self-study courses', kind: 'self', note: 'Learn on your own, at your pace', links: [
-      L('/apcybersecurity/', 'AP Cybersecurity (self-study)', 'Goes with the book'),
+      L('/apcybersecurity/', 'AP Cybersecurity (self-study)', 'Videos and labs'),
       L('/apcsp/', 'AP CSP (self-study)', 'Topic videos and study guide'),
       L('/apcsa/', 'AP CSA (Java)'),
       L('/networking/', 'AP Networking (self-study)', 'Labs, practice exams, syllabus'),
@@ -62,7 +62,6 @@ const MENU = [
   { id: 'about', name: 'About', links: [
     L('/about/', 'About CyberTeaches'),
     L('/about/#contact', 'Contact'),
-    L('/#book', 'Books'),
     L('https://www.youtube.com/@cyberteaches', 'YouTube lessons'),
   ] },
 ];
@@ -73,7 +72,7 @@ const MENU = [
 const COMPARE = '/#compare';
 const EDITIONS = {
   'academy/apcyber/index.html': { kind: 'class', what: 'AP Cybersecurity Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and a teacher kit.', twin: ['/apcybersecurity/', 'Studying on your own? Free self-study course'] },
-  'apcybersecurity/index.html': { kind: 'self', what: 'AP Cybersecurity self-study course', who: 'learn on your own at your pace. It goes with the book.', twin: ['/academy/apcyber/', 'Teaching a class? Classroom Edition'] },
+  'apcybersecurity/index.html': { kind: 'self', what: 'AP Cybersecurity self-study course', who: 'learn on your own at your pace with videos and labs.', twin: ['/academy/apcyber/', 'Teaching a class? Classroom Edition'] },
   'academy/apcsp/index.html': { kind: 'class', what: 'AP CSP Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and a teacher kit.', twin: ['/apcsp/', 'Studying on your own? Free self-study course'] },
   'apcsp/index.html': { kind: 'self', what: 'AP CSP self-study course', who: 'learn on your own at your pace with topic videos and quick checks.', twin: ['/academy/apcsp/', 'Teaching a class? Classroom Edition'] },
   'academy/aiolympiad/index.html': { kind: 'class', what: 'AI Olympiad Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and real Python challenges.', twin: ['/ai-olympiad/', 'Studying on your own? Free self-study version'] },
@@ -204,7 +203,7 @@ const FOOTER = [
   ['Practice', [['/apcybersecurity/exam/', 'AP Cybersecurity exams'], ['/apcsp/exam/', 'AP CSP exam'], ['/apcsa/exam/', 'AP CSA exams'], ['/academy/quiz/', 'Join Quiz Battle'], ['/vocabulary/', 'Vocabulary lists'], ['/learn-cybersecurity/', 'Learn cybersecurity'], ['/learn-to-code/', 'Learn to code']]],
   ['Teachers', [['/academy/teacher.html', 'Teacher Dashboard'], ['/academy/resources/', 'Teacher resources'], ['/teachers/', 'Guide for teachers'], ['/cte/', 'CTE programs and districts'], ['/homeschool/', 'Homeschool']]],
   ['Curriculum', [['/academy/lessons/', 'Block coding curriculum'], ['/academy/python/lessons/', 'Python curriculum'], ['/computer-science-curriculum/', 'Computer science curriculum'], ['/cybersecurity-curriculum/', 'Cybersecurity curriculum'], ['/cte-curriculum/', 'CTE pathway curriculum'], ['/middle-school-coding/', 'Middle school coding'], ['/coding-for-kids/', 'Coding for kids and teens']]],
-  ['More', [['/about/', 'About'], ['/about/#contact', 'Contact'], ['/#book', 'Books'], ['https://www.youtube.com/@cyberteaches', 'YouTube'], ['/congressional-award-tracker/', 'Congressional Award Tracker']]],
+  ['More', [['/about/', 'About'], ['/about/#contact', 'Contact'], ['/privacy/', 'Student privacy'], ['https://www.youtube.com/@cyberteaches', 'YouTube'], ['/congressional-award-tracker/', 'Congressional Award Tracker']]],
 ];
 function footer() {
   const a = ([h, t]) => `<a href="${h}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ''}>${t}</a>`;
