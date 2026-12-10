@@ -1178,7 +1178,9 @@ async function usagePanel(){
 // What they teach (or their children's grades) and their state, under the name on the Admin panel.
 function teachInfo(t){
   const bits=[t.subject?esc(t.subject):'', t.grades&&t.grades.length?(t.role==='parent'?'Children: grade ':t.grades.length>1?'Grades ':'Grade ')+esc(Cloud.gradesText(t.grades)):'', t.state?esc(t.state):''].filter(Boolean);
-  return bits.length?`<small style="display:block;white-space:normal;margin-top:2px">${bits.join(' · ')}</small>`:'';
+  // No state on file (older requests): let the admin pick one, so the home page map can count this teacher.
+  const pick=!contactRow(t).state?`<label style="display:block;margin-top:4px;font-size:12px">State missing: <select class="field" data-setstate="${esc(t.uid)}" style="max-width:170px;margin:0;padding:2px 6px;font-size:12px"><option value="">Choose…</option>${Cloud.US_STATES.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`:'';
+  return (bits.length?`<small style="display:block;white-space:normal;margin-top:2px">${bits.join(' · ')}</small>`:'')+pick;
 }
 // What the admin sees under the school: its website, whether it answered (checked by the server), and whether the email matches it.
 function schoolCheck(t){
@@ -1428,6 +1430,8 @@ function adminPanel(){
       <td class="name"><b>${esc(t.name)}</b>${t.role==='parent'?' <span class="tstat approved" title="Parent or homeschool family">Parent / homeschool</span>':''}<small>${esc(t.email)}</small>${teachInfo(t)}${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
       <td><span class="tstat ${esc(t.status)}">${t.status==='pending'?'Waiting':t.status==='approved'?'Approved':'Rejected'}</span></td><td>${ago(t.requestedAt)}</td>
       <td style="white-space:nowrap">${t.status!=='approved'?`<button class="btn" data-act="approved" data-uid="${esc(t.uid)}">Approve</button> `:''}${t.status!=='rejected'?`<button class="btn" data-act="rejected" data-uid="${esc(t.uid)}">Reject</button> `:''}<button class="btn" data-act="remove" data-uid="${esc(t.uid)}" title="Delete the request; the teacher can ask again">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
+    el.onchange=async e=>{ const sel=e.target.closest('select[data-setstate]'); if(!sel||!sel.value) return; sel.disabled=true;
+      try{ await Cloud.db.collection('teachers').doc(sel.dataset.setstate).update({state:sel.value}) }catch(err){ console.error(err); sel.disabled=false; alert('Could not save the state. Try again.') } };
     el.onclick=async e=>{ const b=e.target.closest('button[data-act]'); if(!b) return; b.disabled=true;
       try{ if(b.dataset.act==='remove') await Cloud.removeTeacher(b.dataset.uid); else await Cloud.setTeacherStatus(b.dataset.uid,b.dataset.act) }catch(err){ console.error(err); b.disabled=false; alert('Could not save. Try again.') } };
   });
