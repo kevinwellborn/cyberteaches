@@ -152,9 +152,12 @@ a.card:hover,.card.wide:hover{transform:translateY(-3px);box-shadow:var(--shadow
 .usmap h3{font-size:22px}
 .usmap p{margin:8px 0 0;color:var(--muted)}
 .usmap .usmap-note{font-size:13px}
-.usmap-grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;max-width:560px;width:100%;justify-self:end}
-.usmap-grid span{aspect-ratio:1;display:grid;place-items:center;border-radius:6px;font:700 clamp(9px,1.1vw,13px)/1 var(--f-h);background:var(--line);color:var(--muted)}
-.usmap-grid span.on{background:var(--teal);color:#fff}
+.usmap-svg svg{display:block;width:100%;height:auto}
+.usmap-svg path{fill:var(--line);stroke:var(--panel);stroke-width:1.2;stroke-linejoin:round;transition:filter .15s}
+.usmap-svg path.on{stroke-width:1.5}
+.usmap-svg path.on:hover{filter:brightness(1.12)}
+.usmap-top{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.usmap-top li{font-size:13px;font-weight:600;color:#fff;border-radius:999px;padding:4px 10px}
 @media (max-width:1040px){ .usmap{grid-template-columns:minmax(0,1fr)} }
 .cta{background:linear-gradient(120deg,#0F7B78,#0B5E8A);color:#fff;border-radius:20px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
 .cta h2{font-size:30px}
@@ -502,8 +505,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <a class="card" style="--c:var(--c-award)" href="about/"><h3>Made by a teacher</h3><p>Written by Kevin Wellborn, a computer science and cybersecurity teacher for nearly 20 years and an AP CSP Reader. Free for teachers and students.</p><span class="go">About CyberTeaches →</span></a>
   </div>
   <div class="usmap" id="usmap" hidden>
-    <div class="usmap-text"><h3>Teachers across the country</h3><p id="usmapLine"></p><p class="usmap-note">Verified teachers by state. We show counts only, never names or schools.</p></div>
-    <div class="usmap-grid" id="usmapGrid" role="img"></div>
+    <div class="usmap-text"><h3>Teachers across the country</h3><p id="usmapLine"></p><ul class="usmap-top" id="usmapTop"></ul><p class="usmap-note">Verified teachers by state. We show counts only, never names or schools.</p></div>
+    <div class="usmap-svg" id="usmapSvg" role="img"></div>
   </div>
   <div class="ctas" style="margin-top:24px"><a class="btn primary" href="privacy/districts/">Privacy details for districts</a><a class="btn line" href="teachers/">Guide for teachers</a></div>
 </div></section>
@@ -512,32 +515,43 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 </main>
 
 <script>
-// "Teachers across the country" map: reads the public, counts-only document stats/usMap (approved teachers by state).
-// The Admin panel on the Teacher Dashboard keeps it up to date. Stays hidden until enough states have a teacher.
+// "Teachers across the country" map: reads the public, counts-only document stats/usMap (approved teachers by state)
+// and colors those states on assets/img/us-states.svg (US Census shapes via the us-atlas package, ISC license).
+// The Admin panel on the Teacher Dashboard keeps the counts up to date. Stays hidden until MIN_STATES states have a teacher.
 (function(){
-  var MIN_STATES = 3;
-  var T = {AK:[0,0],ME:[0,10],VT:[1,9],NH:[1,10],WA:[2,0],ID:[2,1],MT:[2,2],ND:[2,3],MN:[2,4],WI:[2,5],MI:[2,6],NY:[2,8],MA:[2,9],RI:[2,10],
-    OR:[3,0],NV:[3,1],WY:[3,2],SD:[3,3],IA:[3,4],IL:[3,5],IN:[3,6],OH:[3,7],PA:[3,8],NJ:[3,9],CT:[3,10],
-    CA:[4,0],UT:[4,1],CO:[4,2],NE:[4,3],MO:[4,4],KY:[4,5],WV:[4,6],VA:[4,7],MD:[4,8],DE:[4,9],
-    AZ:[5,1],NM:[5,2],KS:[5,3],AR:[5,4],TN:[5,5],NC:[5,6],SC:[5,7],DC:[5,8],OK:[6,3],LA:[6,4],MS:[6,5],AL:[6,6],GA:[6,7],HI:[7,0],TX:[7,3],FL:[7,7]};
-  var N = {Alabama:'AL',Alaska:'AK',Arizona:'AZ',Arkansas:'AR',California:'CA',Colorado:'CO',Connecticut:'CT',Delaware:'DE','District of Columbia':'DC',Florida:'FL',Georgia:'GA',Hawaii:'HI',Idaho:'ID',Illinois:'IL',Indiana:'IN',Iowa:'IA',Kansas:'KS',Kentucky:'KY',Louisiana:'LA',Maine:'ME',Maryland:'MD',Massachusetts:'MA',Michigan:'MI',Minnesota:'MN',Mississippi:'MS',Missouri:'MO',Montana:'MT',Nebraska:'NE',Nevada:'NV','New Hampshire':'NH','New Jersey':'NJ','New Mexico':'NM','New York':'NY','North Carolina':'NC','North Dakota':'ND',Ohio:'OH',Oklahoma:'OK',Oregon:'OR',Pennsylvania:'PA','Rhode Island':'RI','South Carolina':'SC','South Dakota':'SD',Tennessee:'TN',Texas:'TX',Utah:'UT',Vermont:'VT',Virginia:'VA',Washington:'WA','West Virginia':'WV',Wisconsin:'WI',Wyoming:'WY'};
+  var MIN_STATES = 10;
+  var COLORS = ['#0F7B78', '#2F6FDE', '#7A4FD0', '#C2417A', '#D97E16', '#1F7A55', '#C0502A', '#A8741A'];   // CyberTeaches course colors
   var url = 'https://firestore.googleapis.com/v1/projects/cyberteaches-c7316/databases/(default)/documents/stats/usMap?key=AIzaSyA5Hcf67w1ePvj8OY3p-8GO_AxnM93Glj8';
+  var num = function(v){ return v ? Number(v.integerValue || v.doubleValue || 0) : 0 };
+  var esc = function(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) };
   fetch(url, {credentials: 'omit'}).then(function(r){ return r.ok ? r.json() : null }).then(function(d){
     if (!d || !d.fields) return;
-    var f = d.fields, num = function(v){ return v ? Number(v.integerValue || v.doubleValue || 0) : 0 };
-    var st = (f.states && f.states.mapValue && f.states.mapValue.fields) || {}, on = {}, names = [];
-    Object.keys(st).forEach(function(k){ var n = num(st[k]); if (n > 0) { names.push(k); if (N[k]) on[N[k]] = n } });
+    var f = d.fields, st = (f.states && f.states.mapValue && f.states.mapValue.fields) || {}, counts = {};
+    Object.keys(st).forEach(function(k){ var n = num(st[k]); if (n > 0) counts[k] = n });
+    var names = Object.keys(counts);
     if (names.length < MIN_STATES) return;
-    var teachers = num(f.teachers), outside = num(f.outside);
-    var grid = document.getElementById('usmapGrid'), html = '';
-    Object.keys(T).forEach(function(a){ var p = T[a], n = on[a];
-      html += '<span class="' + (n ? 'on' : '') + '" style="grid-row:' + (p[0] + 1) + ';grid-column:' + (p[1] + 1) + '"' + (n ? ' title="' + a + ': ' + n + ' teacher' + (n > 1 ? 's' : '') + '"' : '') + '>' + a + '</span>' });
-    grid.innerHTML = html;
-    names.sort();
-    grid.setAttribute('aria-label', 'Map of the United States. States with CyberTeaches teachers: ' + names.join(', ') + '.');
-    document.getElementById('usmapLine').textContent = teachers + ' verified teachers in ' + names.length + (names.length > 1 ? ' states' : ' state')
-      + (outside ? ', plus ' + outside + ' outside the US' : '') + ' are signed up to teach with CyberTeaches.';
-    document.getElementById('usmap').hidden = false;
+    return fetch('/assets/img/us-states.svg').then(function(r){ return r.text() }).then(function(svg){
+      var box = document.getElementById('usmapSvg');
+      box.innerHTML = svg;
+      // Biggest states first, so they get the first colors.
+      names.sort(function(a, b){ return counts[b] - counts[a] || a.localeCompare(b) });
+      var color = {};
+      names.forEach(function(n, i){ color[n] = COLORS[i % COLORS.length] });
+      box.querySelectorAll('path[data-state]').forEach(function(p){
+        var n = p.getAttribute('data-state'), c = counts[n];
+        var t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+        t.textContent = n + (c ? ': ' + c + ' teacher' + (c > 1 ? 's' : '') : '');
+        p.appendChild(t);
+        if (c) { p.classList.add('on'); p.style.fill = color[n] }
+      });
+      var teachers = num(f.teachers), outside = num(f.outside), inUS = names.reduce(function(s, n){ return s + counts[n] }, 0);
+      box.setAttribute('aria-label', 'Map of the United States. States with CyberTeaches teachers: ' + names.slice().sort().join(', ') + '.');
+      document.getElementById('usmapLine').textContent = inUS + ' verified teachers in ' + names.length + ' states'
+        + (outside ? ', plus ' + outside + ' outside the US,' : '') + ' are signed up to teach with CyberTeaches.';
+      document.getElementById('usmapTop').innerHTML = names.slice(0, 6).map(function(n){
+        return '<li style="background:' + color[n] + '">' + esc(n) + ' · ' + counts[n] + '</li>' }).join('');
+      document.getElementById('usmap').hidden = false;
+    });
   }).catch(function(){});
 })();
 </script>
