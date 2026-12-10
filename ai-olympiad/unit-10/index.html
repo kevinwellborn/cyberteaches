@@ -250,7 +250,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 <script src="/academy/cloud.js?v=35"></script>
 <script src="/academy/aiolympiad/paid.js?v=1"></script>
 <script src="/ai-olympiad/videos.js"></script>
-<script src="/ai-olympiad/lock.js?v=1"></script>
+<script src="/ai-olympiad/store.js?v=1"></script>
+<script src="/ai-olympiad/lock.js?v=2"></script>
 <script>
 // Lessons load after sign-in (lock.js). STUB = titles only, for the locked view.
 const STUB = [{"id": "lesson-1", "boss": 1, "title": "Text as Numbers", "mins": 50, "lead": "Before a model can read, text must become numbers. Split text into tokens, build a vocabulary, and see why subwords won.", "goals": ["Turn text into tokens and ids", "Build one-hot and bag-of-words vectors", "Explain TF-IDF", "Describe subword tokenizers like BPE"], "blocks": []}, {"id": "lesson-2", "boss": 2, "title": "Embeddings and Sequences", "mins": 50, "lead": "Give every token a short learned vector. Measure meaning with cosine similarity, solve an analogy, and see how RNNs read in order.", "goals": ["Look up embeddings by id", "Compute cosine similarity", "Solve a vector analogy", "Explain RNNs and their limits"], "blocks": []}, {"id": "lesson-3", "boss": 3, "title": "Attention", "mins": 50, "lead": "Attention lets every token look at every other token and decide what matters. Build softmax(QKᵀ/√d)V yourself.", "goals": ["Explain queries, keys and values", "Compute scaled dot-product attention", "Build a causal mask", "Add positional encodings"], "blocks": []}, {"id": "lesson-4", "boss": 4, "title": "Transformers and LLMs", "mins": 50, "lead": "Stack attention into transformer blocks, train them to predict the next token, and control how they write.", "goals": ["Describe a transformer block", "Contrast GPT-style and BERT-style models", "Build a next-token model from counts", "Use temperature and top-k sampling"], "blocks": []}];

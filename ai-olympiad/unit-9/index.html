@@ -250,7 +250,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 <script src="/academy/cloud.js?v=35"></script>
 <script src="/academy/aiolympiad/paid.js?v=1"></script>
 <script src="/ai-olympiad/videos.js"></script>
-<script src="/ai-olympiad/lock.js?v=1"></script>
+<script src="/ai-olympiad/store.js?v=1"></script>
+<script src="/ai-olympiad/lock.js?v=2"></script>
 <script>
 // Lessons load after sign-in (lock.js). STUB = titles only, for the locked view.
 const STUB = [{"id": "lesson-1", "boss": 1, "title": "Images as Numbers", "mins": 50, "lead": "To a computer, a picture is a grid of numbers. Learn the shapes, scale and normalize pixels, and classify digits from their pixels.", "goals": ["Describe images as arrays", "Convert between (H, W, C) and (C, H, W)", "Scale and normalize pixels", "Choose safe augmentations"], "blocks": []}, {"id": "lesson-2", "boss": 2, "title": "Convolutions", "mins": 50, "lead": "Slide a small filter across an image and you can find edges, blur, and any pattern a network learns. Master the output-size formula.", "goals": ["Compute a convolution by hand", "Explain edge and blur kernels", "Use padding, stride and the output-size formula", "Apply max pooling"], "blocks": []}, {"id": "lesson-3", "boss": 3, "title": "Convolutional Networks", "mins": 50, "lead": "Stack convolutions, ReLU and pooling into a CNN. Track every shape, count every parameter, and train one in Colab.", "goals": ["Describe the conv → ReLU → pool pattern", "Track shapes layer by layer", "Count CNN parameters", "Fix flatten-size errors"], "blocks": []}, {"id": "lesson-4", "boss": 4, "title": "Transfer Learning", "mins": 50, "lead": "Why train from scratch? Reuse a network trained on millions of photos and retrain only its last layer.", "goals": ["Explain pretrained models and transfer learning", "Freeze a backbone and replace its head", "Preprocess like ImageNet", "Measure top-k accuracy"], "blocks": []}];

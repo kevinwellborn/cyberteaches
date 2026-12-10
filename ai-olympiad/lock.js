@@ -23,12 +23,18 @@
   };
   g.aioSelfLock = function(u){
     const C = g.Cloud, who = C && C.user ? (C.user.displayName || C.user.email || 'your account') : '';
-    const signIn = state === 'out' ? `<button class="b pri" type="button" onclick="aioSelfSignIn()">Sign in</button>` : '';
+    const S = g.AIO_STORE || {}, opts = ['course', 'bundle'].map(k => S[k]).filter(o => o && o.link);
+    const signIn = state === 'out' ? `<button class="b" type="button" onclick="aioSelfSignIn()">Sign in</button>` : '';
     const note = state === 'none'
-      ? `<p>You are signed in as <b>${esc(who)}</b>, but Unit ${u} is not open for this account yet.</p>`
-      : state === 'out' ? `<p>Already in a class? <b>Sign in</b> with the account you use in class, and the units your teacher opened will appear here.</p>` : '';
-    return `<h1>🔒 Unit ${u} is locked</h1><p class="lead">Unit 1 is free for everyone. Unit ${u} and the units after it are open to students in a teacher's class, in the AI Olympiad Classroom Edition.</p>
-      ${note}<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">${signIn}<a class="b${signIn ? '' : ' pri'}" href="/academy/aiolympiad/">Open the Classroom Edition</a><a class="b" href="/ai-olympiad/">Start with Unit 1, free</a></p>`;
+      ? `<p>You are signed in as <b>${esc(who)}</b>, but Unit ${u} is not open for this account. If you bought full access, <a href="/ai-olympiad/redeem/">redeem your code</a> while signed in with this account.</p>`
+      : state === 'out' ? `<p>Already in a class, or already bought full access? <b>Sign in</b> with the student's account and your units will appear here.</p>` : '';
+    const buy = opts.length ? `<div style="border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0 4px">
+        <p style="margin:0 0 4px"><b>Studying on your own?</b> Get full access to Units 2 to 11: every lesson, exercise, boss round and mock exam.</p>
+        <p style="display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 4px">${opts.map((o, i) => `<a class="b${i ? '' : ' pri'}" href="${esc(o.link)}">${esc(o.name)}: $${esc(o.price)}</a>`).join('')}</p>
+        <p class="note" style="margin:8px 0 0">One-time payment for 12 months of access. After paying you get a code by email. <a href="/ai-olympiad/access/">What's included</a> · <a href="/ai-olympiad/redeem/">Have a code? Redeem it</a></p></div>`
+      : `<p class="note"><a href="/ai-olympiad/redeem/">Have an access code? Redeem it</a></p>`;
+    return `<h1>🔒 Unit ${u} is locked</h1><p class="lead">Unit 1 is free for everyone. Unit ${u} and the units after it are open to students in a teacher's class (the AI Olympiad Classroom Edition) and to students with full access.</p>
+      ${note}${buy}<p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">${signIn}<a class="b" href="/ai-olympiad/">Start with Unit 1, free</a><a class="b" href="/academy/aiolympiad/">Classroom Edition</a></p>`;
   };
   g.aioSelfSignIn = function(){
     const C = g.Cloud; if(!C || !C.signIn) return;

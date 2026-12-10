@@ -56,6 +56,14 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/classes/$(code)/students/$(request.auth.uid))
         && get(/databases/$(database)/documents/classes/$(code)).data.get('aioOpen', []).hasAny(ids);
     }
+    // Access codes (made by stripeWebhook after a sale, or by the admin as free codes) and orders. Only the admin reads them;
+    // students redeem codes through the redeemAioCode function, never directly.
+    match /aioCodes/{code} {
+      allow read, write: if isAdmin();
+    }
+    match /aioOrders/{id} {
+      allow read: if isAdmin();
+    }
     // Lesson content: class-uN (Classroom Edition) and self-uN (self-study pages). {unit, ids, js or json}. Only the admin uploads it.
     match /aioContent/{key} {
       allow get: if signedIn() && (approvedTeacher() || aioPaid() || aioClassOpen(resource.data.ids));

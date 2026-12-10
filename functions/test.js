@@ -289,3 +289,31 @@ console.log('help chat checks passed');
   assert.strictEqual(t.finish({title: 'x', sections: []}, r), null); assert.strictEqual(t.finish(null, r), null);
   console.log('teacher helper checks passed');
 }
+
+// AI Olympiad store (functions/store.js)
+{
+  const st = require('./store');
+  for (let i = 0; i < 200; i++) { const c = st.newCode(); assert(/^AIO-[2-9A-HJKMNP-Z]{4}-[2-9A-HJKMNP-Z]{4}$/.test(c), c); assert.strictEqual(st.cleanCode(c), c); }
+  assert.strictEqual(st.cleanCode(' aio 7kq2 m9xd '), 'AIO-7KQ2-M9XD');
+  assert.strictEqual(st.cleanCode('7KQ2-M9XD'), 'AIO-7KQ2-M9XD');
+  assert.strictEqual(st.cleanCode('AIO-7KQ2-M9X0'), '', 'no zero');
+  assert.strictEqual(st.cleanCode('AIO-7KQ2-M9X'), '');
+  assert.strictEqual(st.cleanCode(null), '');
+  const now = new Date('2027-01-01T00:00:00Z');
+  assert.strictEqual(st.newUntil(null, now).toISOString(), '2028-01-01T00:00:00.000Z');
+  assert.strictEqual(st.newUntil(new Date('2027-06-01T00:00:00Z'), now).toISOString(), '2028-05-31T00:00:00.000Z', 'adds to time left');
+  assert.strictEqual(st.newUntil(new Date('2026-06-01T00:00:00Z'), now).toISOString(), '2028-01-01T00:00:00.000Z', 'expired starts now');
+  const pr = st.parseProducts(' course=prod_A1 , bundle=prod_B2, junk=prod_C, course=nope');
+  assert.deepStrictEqual(pr, {prod_A1: 'course', prod_B2: 'bundle'});
+  assert.strictEqual(st.kindOf(['prod_A1'], pr), 'course');
+  assert.strictEqual(st.kindOf(['prod_X', 'prod_B2'], pr), 'bundle');
+  assert.strictEqual(st.kindOf(['prod_X'], pr), null);
+  assert.strictEqual(st.kindOf(['prod_A1'], st.parseProducts('')), null);
+  const e = st.codeEmail({code: 'AIO-7KQ2-M9XD', kind: 'bundle', name: 'Pat <b>\r\nX'});
+  assert(e.text.includes('AIO-7KQ2-M9XD') && e.text.includes(st.REDEEM_PAGE + '?code=AIO-7KQ2-M9XD') && e.text.includes('study book'));
+  assert(!e.html.includes('<b>\r') && e.html.includes('Pat &lt;b&gt;'));
+  assert(!st.codeEmail({code: 'AIO-7KQ2-M9XD', kind: 'course'}).text.includes('study book') && st.codeEmail({code: 'x'}).text.startsWith('Hi,'));
+  const sa = st.saleAlert({code: 'AIO-7KQ2-M9XD', kind: 'bundle', email: 'p@x.org', name: 'Pat\r\nBcc: y', amount: 19900, currency: 'usd'});
+  assert(!/[\r\n]/.test(sa.subject) && sa.subject.includes('send the book') && sa.text.includes('199.00 USD') && sa.replyTo === 'p@x.org');
+  console.log('store checks passed');
+}

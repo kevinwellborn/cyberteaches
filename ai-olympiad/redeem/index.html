@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Redeem your access code | AI Olympiad | CyberTeaches</title>
+<meta name="description" content="Turn your CyberTeaches AI Olympiad access code into 12 months of Units 2 to 11.">
+<link rel="icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0c1120);--card:light-dark(#fff,#141b30);--ink:light-dark(#141a2e,#e8ecf8);--mut:light-dark(#5a637a,#9aa5c2);
+--line:light-dark(#e2e6f0,#263052);--acc:light-dark(#1f45c4,#7d9dff);--accs:light-dark(#e9eefc,#18234a);--ok:light-dark(#0f7a4a,#5fd39b);--bad:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif}
+header{padding:16px 20px}header a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font:700 17px "Plus Jakarta Sans",sans-serif}
+main{max-width:560px;margin:4vh auto 60px;padding:0 18px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px}
+h1{font:800 28px/1.2 "Plus Jakarta Sans",sans-serif;margin:0 0 8px}.mut{color:var(--mut)}
+label{display:block;font-weight:600;margin:22px 0 6px}
+input{width:100%;font:600 22px/1.2 ui-monospace,Menlo,monospace;letter-spacing:2px;text-transform:uppercase;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+input:focus{outline:none;border-color:var(--acc)}
+.b{display:inline-block;border:0;border-radius:12px;padding:12px 20px;font:700 16px Inter,sans-serif;cursor:pointer;text-decoration:none;background:var(--accs);color:var(--acc)}
+.b.pri{background:var(--acc);color:#fff}.b[disabled]{opacity:.55;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;align-items:center}
+.msg{margin-top:16px;font-weight:600}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.who{background:var(--accs);border-radius:12px;padding:10px 14px;margin-top:18px;font-size:15px}
+</style>
+</head>
+<body>
+<header><a href="/"><img src="/logo.png" alt="" width="28" height="28" style="border-radius:7px">CyberTeaches</a></header>
+<main><div class="card" id="app">
+<h1>Redeem your access code</h1>
+<p class="mut">Your code came by email after the purchase. It opens Units 2 to 11 of the AI Olympiad course for 12 months, on any computer where the student signs in.</p>
+<div id="body"><p class="mut">Loading…</p></div>
+</div>
+<p class="mut" style="margin-top:18px;font-size:14px">Need help? Reply to your receipt email. <a href="/ai-olympiad/">Unit 1 is free</a> for everyone.</p>
+</main>
+<script src="/academy/firebase-config.js"></script>
+<script src="/academy/cloud.js?v=35"></script>
+<script src="/ai-olympiad/store.js?v=1"></script>
+<script>
+(function(){
+const $ = s => document.querySelector(s), body = $('#body');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fromLink = new URLSearchParams(location.search).get('code') || '';
+let typed = fromLink;
+function view(c){
+  if(!c.ready){ body.innerHTML = '<p class="mut">Loading…</p>'; return }
+  const u = c.user;
+  body.innerHTML = `<label for="code">Access code</label><input id="code" autocomplete="off" spellcheck="false" placeholder="AIO-XXXX-XXXX" value="${esc(typed)}">
+    ${u ? `<div class="who">Signed in as <b>${esc(u.displayName || u.email || 'Student')}</b>${u.email ? ' (' + esc(u.email) + ')' : ''}. The course opens for this account. <a href="#" id="out">Not the student?</a></div>`
+        : `<p class="mut" style="margin-top:14px">First, sign in with the Google account the student will use for the course.</p>`}
+    <div class="row">${u ? '<button class="b pri" id="go">Redeem</button>' : '<button class="b pri" id="in">Sign in with Google</button>'}</div><div class="msg" id="msg" role="status"></div>`;
+  $('#code').oninput = e => { typed = e.target.value };
+  if(!u){ $('#in').onclick = () => Cloud.signIn().catch(e => { console.error(e); say('Sign-in did not work. A school account may block it: try a personal Google account.', 'bad') }); return }
+  $('#out').onclick = e => { e.preventDefault(); Cloud.signOut() };
+  $('#go').onclick = redeem;
+  $('#code').onkeydown = e => { if(e.key === 'Enter') redeem() };
+}
+function say(t, k){ const m = $('#msg'); if(m){ m.className = 'msg ' + (k || ''); m.textContent = t } }
+async function redeem(){
+  const btn = $('#go'), code = $('#code').value.trim();
+  if(!code){ say('Type the code from the email.', 'bad'); return }
+  btn.disabled = true; say('Checking…');
+  try {
+    const idToken = await Cloud.user.getIdToken();
+    const r = await fetch(AIO_STORE.redeemUrl, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({idToken, code})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || !j.ok){ say(j.error || 'Something went wrong. Please try again in a minute.', 'bad'); btn.disabled = false; return }
+    const until = j.until ? new Date(j.until).toLocaleDateString('en-US', {year: 'numeric', month: 'long', day: 'numeric'}) : '';
+    $('#app').innerHTML = `<h1>🎉 You're in!</h1><p>Units 2 to 11 are open for <b>${esc(Cloud.user.displayName || Cloud.user.email || 'this account')}</b>${until ? ' until <b>' + esc(until) + '</b>' : ''}.</p>
+      <p class="mut">Sign in with this same account on any computer to keep going.</p><div class="row"><a class="b pri" href="/ai-olympiad/unit-2/">Start Unit 2</a><a class="b" href="/ai-olympiad/">Unit 1</a></div>`;
+  } catch(e){ console.error(e); say('Could not reach CyberTeaches. Check your internet connection and try again.', 'bad'); btn.disabled = false }
+}
+if(!window.Cloud || !Cloud.enabled){ body.innerHTML = '<p class="msg bad">Sign-in is not available right now. Please try again later.</p>' }
+else Cloud.onChange(view);
+})();
+</script>
+</body>
+</html>

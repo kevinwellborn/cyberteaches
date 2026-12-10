@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Upload AI Olympiad lessons (admin) | CyberTeaches</title>
+<title>AI Olympiad lessons and access codes (admin) | CyberTeaches</title>
 <link rel="icon" href="/favicon.png">
 <style>
 body{font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;background:#F6F4EE;color:#1B2430;margin:0;padding:32px 18px}
@@ -50,7 +50,11 @@ async function list(){
 }
 function view(){
   app.innerHTML = `<div class="drop"><p><b>Choose the lesson files</b> (you can pick all 20 at once)</p><input type="file" id="files" multiple accept=".js,.json"></div>
-    <div id="plan"></div><p><button class="btn" id="go" disabled>Upload</button></p><h2 style="font-size:19px;margin-top:28px">In Firestore now</h2><div id="have"><p class="muted">Loading…</p></div>`;
+    <div id="plan"></div><p><button class="btn" id="go" disabled>Upload</button></p><h2 style="font-size:19px;margin-top:28px">In Firestore now</h2><div id="have"><p class="muted">Loading…</p></div>
+    <h2 style="font-size:19px;margin-top:36px">Access codes</h2>
+    <p class="muted">Each code gives one student account 12 months of Units 2 to 11 on the self-study course. Paid codes are made and emailed automatically after a Stripe sale. Make free ones here for scholarships, reviewers or friends, then send them yourself. Students redeem at <a href="/ai-olympiad/redeem/">cyberteaches.com/ai-olympiad/redeem/</a>.</p>
+    <p><label>How many <input type="number" id="nfree" min="1" max="50" value="1" style="width:70px"></label> <label>Note <input id="freenote" maxlength="80" placeholder="e.g. scholarship, Jane's family" style="width:240px"></label> <button class="btn" id="mkfree">Make free codes</button></p>
+    <div id="newcodes"></div><div id="codes"><p class="muted">Loading…</p></div>`;
   let ready = [];
   $('#files').onchange = async e => {
     ready = [];
@@ -73,6 +77,29 @@ function view(){
     $('#plan').insertAdjacentHTML('beforeend', `<p class="ok">Uploaded ${ok} of ${ready.length} files.</p>`); ready = []; list();
   };
   list();
+  codes();
+  $('#mkfree').onclick = async () => {
+    const n = Math.max(1, Math.min(50, +$('#nfree').value || 1)), note = $('#freenote').value.trim().slice(0, 80), made = [];
+    $('#mkfree').disabled = true;
+    for(let i = 0; i < n; i++){
+      const c = newCode();
+      try { await Cloud.db.collection('aioCodes').doc(c).set({kind: 'free', note, createdAt: firebase.firestore.FieldValue.serverTimestamp(), usedBy: null}); made.push(c) }
+      catch(e){ console.error(e); $('#newcodes').insertAdjacentHTML('beforeend', `<p class="bad">Could not make a code: ${esc(e.message)}</p>`); break }
+    }
+    $('#mkfree').disabled = false;
+    if(made.length) $('#newcodes').innerHTML = `<p class="ok">New codes (copy them now):</p><textarea readonly rows="${Math.min(made.length, 10)}" style="width:100%;font:15px ui-monospace,monospace">${made.join('\n')}</textarea>`;
+    codes();
+  };
+}
+// Same letters as functions/store.js (no 0, O, 1, I, L).
+const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
+function newCode(){ const b = crypto.getRandomValues(new Uint8Array(8)); let s = ''; b.forEach(x => s += ABC[x % ABC.length]); return 'AIO-' + s.slice(0, 4) + '-' + s.slice(4) }
+async function codes(){
+  try {
+    const s = await Cloud.db.collection('aioCodes').orderBy('createdAt', 'desc').limit(100).get();
+    const rows = s.docs.map(d => ({code: d.id, ...d.data()}));
+    $('#codes').innerHTML = rows.length ? `<table><tr><th>Code</th><th>Type</th><th>Bought by / note</th><th>Used by</th></tr>${rows.map(r => `<tr><td style="font-family:ui-monospace,monospace">${esc(r.code)}</td><td>${esc(r.kind || '')}</td><td>${esc(r.email || r.note || '')}</td><td>${r.usedBy ? esc(r.usedEmail || 'yes') : '<span class="muted">not yet</span>'}</td></tr>`).join('')}</table>` : '<p class="muted">No codes yet.</p>';
+  } catch(e){ $('#codes').innerHTML = `<p class="bad">Could not read the codes: ${esc(e.message)}</p>` }
 }
 if(!window.Cloud || !Cloud.enabled){ app.innerHTML = '<p class="bad">Sign-in is not set up on this site.</p>' }
 else Cloud.onChange(c => {
