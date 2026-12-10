@@ -758,6 +758,14 @@ ${faq ? `<section class="block faq"><div class="wrap">
   });
 
   // ---------- About, Privacy, Terms, Accessibility (plain-language policy pages for schools, districts and grants) ----------
+  // Contact form topics: [group, [[key, label], ...]]. The key lets a link pick the topic: /about/?topic=bug#contact
+  // (the help chat guide and other pages use these). The label is saved as role "Contact: <label>" and is the email subject.
+  const CONTACT_TOPICS = [
+    ['Help with the site', [['support', 'Technical support (something is not working)'], ['bug', 'Report a bug or a wrong answer'], ['account', 'Account or sign-in help'], ['accessibility', 'Accessibility problem']]],
+    ['Teaching', [['teacher', 'Teacher access or class help'], ['resources', 'Teacher resources (slides, classwork, lesson plans, answer keys)'], ['courses', 'Question about a course or lesson'], ['pilot', 'School or district pilot'], ['parent', 'Parent or homeschool question']]],
+    ['Privacy', [['privacy', 'Privacy or student data'], ['delete', 'Delete or see my information']]],
+    ['Other', [['grant', 'Grant or partnership'], ['idea', 'Idea or feedback'], ['general', 'General question'], ['other', 'Something else']]],
+  ];
   const contactLink = '<a href="../about/#contact">contact form</a>';
   const policyHero = (eyebrow, h1, lead, date = POLICY_DATE) => ({ eyebrow, h1, lead: lead + `</p><p class="updated">Last updated ${date}`, ctas: '' });
   const prose = (inner, cls = '') => `<section class="block${cls}"><div class="wrap"><div class="prose">${inner}</div></div></section>`;
@@ -790,15 +798,16 @@ ${faq ? `<section class="block faq"><div class="wrap">
 <section class="block alt" id="contact"><div class="wrap split top">
   <div>
     <span class="eyebrow">Contact</span>
-    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Send us a message</h2>
-    <p>Questions about privacy or student data, an accessibility problem, a partnership or grant, or anything else. We reply by email, usually within two school days.</p>
-    <ul class="checks"><li>Schools and districts asking for a pilot can also use the <a href="../cte/#pilot">pilot form</a>.</li><li>Parents and students: you can ask us to show or delete the information we keep about you.</li></ul>
+    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Questions? Ask Kevin</h2>
+    <p>Every message goes straight to Kevin Wellborn, the teacher who builds CyberTeaches. Ask about anything: technical support, teacher resources, a bug or a wrong answer, signing in, classes, pilots, privacy or something else. He replies by email, usually within two school days.</p>
+    <ul class="checks"><li>Reporting a problem? Tell us the page or lesson, what you did and what happened.</li><li>Schools and districts asking for a pilot can also use the <a href="../cte/#pilot">pilot form</a>.</li><li>Parents and students: you can ask us to show or delete the information we keep about you.</li><li>Quick question about how the site works? Try the <b>Help</b> button at the bottom of any page first.</li></ul>
   </div>
   <form class="pilot" id="contactForm" novalidate>
     <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
     <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-    <label>Topic<select name="topic" required><option value="">Choose one</option><option>Privacy or student data</option><option>Delete or see my information</option><option>Accessibility problem</option><option>Grant or partnership</option><option>Teacher or class help</option><option>Something else</option></select></label>
+    <label>What is it about?<select name="topic" required><option value="">Choose a topic</option>${CONTACT_TOPICS.map(([g, list]) => `<optgroup label="${esc(g)}">${list.map(([k, t]) => `<option data-k="${k}">${esc(t)}</option>`).join('')}</optgroup>`).join('')}</select></label>
     <label>School, district or organization (optional)<input name="org" maxlength="120" autocomplete="organization"></label>
+    <label>Page, lesson or course (optional)<input name="page" maxlength="200" placeholder="For example: Rover Coding Lesson 5, Hard"></label>
     <label>Message<textarea name="message" rows="5" required maxlength="1000"></textarea></label>
     <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button class="btn primary" id="contactGo">Send message</button>
@@ -809,6 +818,9 @@ ${faq ? `<section class="block faq"><div class="wrap">
 <script>
 (function(){
   var f = document.getElementById('contactForm'), msg = document.getElementById('contactMsg'), go = document.getElementById('contactGo');
+  // Pick the topic from the link, e.g. /about/?topic=bug#contact (keys in CONTACT_TOPICS in tools/build-landing-pages.js).
+  var want = (location.search.match(/[?&]topic=([a-z-]+)/) || [])[1];
+  if (want) [].forEach.call(f.topic.options, function(o){ if (o.getAttribute('data-k') === want) f.topic.value = o.value });
   var URL = 'https://firestore.googleapis.com/v1/projects/cyberteaches-c7316/databases/(default)/documents/pilotRequests?key=AIzaSyA5Hcf67w1ePvj8OY3p-8GO_AxnM93Glj8';
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -817,10 +829,10 @@ ${faq ? `<section class="block faq"><div class="wrap">
     if (bad.length){ msg.className = 'formmsg err'; msg.textContent = 'Please fill in your name, a valid email, a topic and your message.'; f[bad[0]].focus(); return }
     var s = function(v){ return { stringValue: String(v).trim() } };
     var body = { fields: { name: s(f.name.value), email: s(f.email.value), role: s('Contact: ' + f.topic.value), district: s(f.org.value.trim() || 'Not given'),
-      state: s(''), message: s(f.message.value), at: s(new Date().toISOString()) } };
+      state: s(''), message: s((f.page.value.trim() ? 'Page: ' + f.page.value.trim() + '\\n\\n' : '') + f.message.value), at: s(new Date().toISOString()) } };
     go.disabled = true; msg.className = 'formmsg'; msg.textContent = 'Sending…';
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); f.reset(); msg.className = 'formmsg ok'; msg.textContent = 'Thank you! Your message was sent. We will reply by email.'; if (window.gtag) gtag('event', 'contact_message') })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); var t = f.topic.value; f.reset(); msg.className = 'formmsg ok'; msg.textContent = 'Thank you! Your message went to Kevin. He will reply by email, usually within two school days.'; if (window.gtag) gtag('event', 'contact_message', { topic: t }) })
       .catch(function(){ msg.className = 'formmsg err'; msg.textContent = 'Sorry, the message did not go through. Please try again in a minute.' })
       .then(function(){ go.disabled = false });
   });
@@ -1047,7 +1059,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li>Some older printable materials (PDF and Word files) may not be fully tagged for screen readers. Ask us and we will send an accessible version.</li>
   </ul>
   <h2>Report a problem</h2>
-  <p>If something on CyberTeaches is hard to use with your device or assistive technology, please tell us with the ${contactLink} and choose "Accessibility problem." Tell us the page and what happened. We aim to reply within two school days and to fix problems or offer another way to get the content as quickly as we can.</p>
+  <p>If something on CyberTeaches is hard to use with your device or assistive technology, please tell us with the <a href="../about/?topic=accessibility#contact">contact form</a> and choose "Accessibility problem." Tell us the page and what happened. We aim to reply within two school days and to fix problems or offer another way to get the content as quickly as we can.</p>
   <h2>Technical details</h2>
   <p>CyberTeaches is built with standard HTML, CSS and JavaScript and works in current versions of Chrome, Edge, Safari and Firefox, including on Chromebooks, with screen readers such as ChromeVox, NVDA and VoiceOver.</p>
 `),
