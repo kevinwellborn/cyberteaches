@@ -1195,6 +1195,29 @@ function schoolCheck(t){
 // ---------- admin: public "teachers by state" map on the home page (counts only, never names or schools) ----------
 // Each time the Admin panel loads the teacher list, count APPROVED teachers (not parents) by state and, if the counts
 // changed, save them to stats/usMap. The home page reads that one public document. Rule: anyone reads, admin writes.
+// One-time fill (Dec 2026): 8 approved teachers asked for access before the form had a State question. Kevin looked
+// up their schools' states. Matched by a SHA-256 of the email so no names, emails or schools are in this public file.
+// Runs when the Admin panel loads and only sets a state that is still empty. Safe to delete after it has run once.
+const KNOWN_STATES={
+    'cb0f36762bec69c2ba33851d983259c8b7c41fa2a988052cf3095493bdda6a19':'Pennsylvania',
+    '4c47d99a60dc4ebcb7288733d7da651cd0e234e8e668898e23775f423b548128':'Florida',
+    '5f20f0c4216cc87dba99370266d954e13a47b27fbe1b949058b481e4a3584e62':'Connecticut',
+    '388de1311f527f926f5649613ad5bb94fbeb50d09afcc9284458893b7a74f0c9':'New Jersey',
+    '3f8979c97bc3a84e9672c2ba3c16e0768b5c7175297cc5b30f6bcf611cbff9f7':'Massachusetts',
+    '68ed49698a588d8a769c652dd2cbd8efc20829dc7bb85e7ab6f2c0fead639662':'New York',
+    'afc2f8f038826610c58d69540e48865b53d5d12b2306b8e4e7feb7817fc5d283':'Colorado',
+    '51e699d5597224b05106e58de84eb12f3fc3a5a3d2c019ff3ca45db2d7fbc23e':'California'
+};
+let knownStatesDone=false;
+async function fillKnownStates(list){
+  if(knownStatesDone||!window.crypto||!crypto.subtle) return; knownStatesDone=true;
+  for(const t of list){
+    if(t.status!=='approved'||contactRow(t).state||!t.email) continue;
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(t.email).trim().toLowerCase()));
+    const h=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(KNOWN_STATES[h]) await Cloud.db.collection('teachers').doc(t.uid).update({state:KNOWN_STATES[h]}).catch(err=>console.error('State not saved',err));
+  }
+}
 let usMapLast='';
 function publishUsMap(list){
   const states={}; let outside=0, teachers=0;
@@ -1421,7 +1444,7 @@ function adminPanel(){
     const el=$('#teacherList'); if(!el) return;
     if(err){ el.innerHTML='<p class="err">Could not load teacher requests. Check that the Firestore rules are published.</p>'; return }
     contactsSet(list);
-    publishUsMap(list);
+    fillKnownStates(list); publishUsMap(list);
     const nWait=list.filter(t=>t.status==='pending').length, wb=$('#waitBadge'); if(wb) wb.innerHTML=nWait?`<span class="tstat pending" style="font-size:13px;vertical-align:middle">${nWait} waiting</span>`:'';
     if(!list.length){ el.innerHTML='<p class="muted">No teacher requests yet.</p>'; return }
     const order={pending:0,approved:1,rejected:2};
