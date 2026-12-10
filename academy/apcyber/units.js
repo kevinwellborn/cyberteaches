@@ -76,14 +76,14 @@
     '1.3': { short: 'bOFPI8XkjzM', long: '3N3jH85aUtw' }, '1.4': { short: 'xS1c9JsYWkY', long: 'QFn3t6HZzDE' },
     '1.5': { short: 'WWfbUp8B-NI', long: 'eDbiZ9xM-V4' }, '2.1': { short: 'jwJAtdEA494', long: 'fKbkm9IuPqw' },
     '2.2': { short: 'rvqNgftIpow', long: 'Z4Ww5pNqb1U' }, '2.3': { short: '4GrkAyGsWcY', long: 'GGUpd-LAC_w' },
-    '2.4': { short: '2NOYEgqdx94', long: 'W2hz-Lgn_70' }, '3.1': { short: 'ctOYN73xNhY', long: 'uFBa-2CK_Gw' },
-    '3.2': { short: 'amjrPynONo8', long: '-ItdV9A1p0o' }, '3.3': { short: 'OgzsWc00zaA', long: 'AcuHUfga8hs' },
-    '3.4': { short: 'VzvG_ty33xo', long: 'xCtUs05Oies' }, '3.5': { short: 'bafzECoPbzA', long: 'FeykARjypJk' },
+    '2.4': { short: '2NOYEgqdx94', long: 'W2hz-Lgn_70' }, '3.1': { short: 'Ctsi6FgZVrc', long: 'Ctsi6FgZVrc' },
+    '3.2': { short: 'amjrPynONo8', long: '69Elj1yXAGU' }, '3.3': { short: 'OgzsWc00zaA', long: 'ZpyCTM9dqIo' },
+    '3.4': { short: 'VzvG_ty33xo', long: 'Zg1w6D6AezY' }, '3.5': { short: 'bafzECoPbzA', long: '0Woa68ezgZc' },
     '4.1': { short: 'Vu4mbULHH-Q', long: 'ugByjAs0-IY' }, '4.2': { short: 'okdu8-JsjQE', long: 'NHiDGZR3NFo' },
     '4.3': { short: 'cD7nCjhCT9Q', long: 'QKgNqB3GL4k' }, '4.4': { short: 'UDA4yDvBChk', long: 'A7EDpMbo7nw' },
-    '5.1': { short: 'CnPrMU_w0Yc', long: '-SzzS_6paAE' }, '5.2': { short: 'RlW8BpbVx38', long: 'jv58jFElY2w' },
+    '5.1': { short: 'CnPrMU_w0Yc', long: '-SzzS_6paAE' }, '5.2': { short: 'zcJ98cxQVBs', long: 'jv58jFElY2w' },
     '5.3': { short: 'XVhPSRG65ys', long: '674fCF6BnWE' }, '5.4': { short: '1IH07yh8wQI', long: '14tG2vUdY6s' },
     '5.5': { short: 'HJ4QXPkBBac', long: 'RRacQ_qQMVU' }, '5.6': { short: 'aKvTQhoxJog', long: '4di1VJ90GDc' }
   };
-  CY.UNIT_VIDEOS = { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: '10Sb7CDZvqo', 4: '6EQ5pVs1vOY', 5: 'LDIoyKuS6AQ' };
+  CY.UNIT_VIDEOS = { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: 'ioiBFcQEYWw', 4: '6EQ5pVs1vOY', 5: 'LDIoyKuS6AQ' };
 })(typeof window !== 'undefined' ? window : globalThis);
