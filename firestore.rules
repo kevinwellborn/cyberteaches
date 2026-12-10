@@ -52,6 +52,8 @@ service cloud.firestore {
         && request.resource.data.teacherUid == request.auth.uid
         && code.matches('^[A-Z0-9]{6}$');
       allow delete: if signedIn() && resource.data.teacherUid == request.auth.uid;
+      // The admin may archive or unarchive any class (for example one whose owner no longer has teacher access). Nothing else changes.
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['archived']);
       // pyUnits = the Python Quest units (2 to 7) the teacher opened for this class. Unit 1 is always open.
       // Only an approved teacher (or the admin) can open units, so a student can't unlock them with their own class.
       allow update: if signedIn() && resource.data.teacherUid == request.auth.uid

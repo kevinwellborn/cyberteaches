@@ -1215,7 +1215,7 @@ function contactsWire(){
 const ST_VIEWS={
   teacher:{label:'By teacher',cols:[['teacher','Teacher'],['email','Email'],['school','School / family'],['state','State'],['classes','Classes'],['courses','Courses'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]},
   school:{label:'By school',cols:[['school','School / family'],['state','State'],['teachers','Teachers'],['classes','Classes'],['courses','Courses'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]},
-  cls:{label:'By class',cols:[['name','Class'],['code','Code'],['teacher','Teacher'],['school','School / family'],['state','State'],['courses','Course'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved'],['created','Created']]},
+  cls:{label:'By class',cols:[['name','Class'],['code','Code'],['arch',''],['teacher','Teacher'],['school','School / family'],['state','State'],['courses','Course'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved'],['created','Created']]},
   course:{label:'By course',cols:[['courses','Course'],['schools','Schools'],['teachers','Teachers'],['classes','Classes'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]}
 };
 const ST_NUM=new Set(['classes','students','active7','active30','solved','teachers','schools']);
@@ -1256,11 +1256,11 @@ function stClassesShown(){
   const crs=($('#stCourse')||{}).value||'', sa=($('#stState')||{}).value||'', arch=($('#stArch')||{}).checked;
   return stData.classes.filter(c=>(arch||!c.archived)&&(!crs||(crs==='none'?!c.course:c.course===crs))&&(!sa||c.state===sa));
 }
-const stText=(r,k)=>k==='created'?ctDay(r.created):k==='name'?r.name+(r.archived?' (archived)':''):String(r[k]==null?'':r[k]);
+const stText=(r,k)=>k==='arch'?'':k==='created'?ctDay(r.created):k==='name'?r.name+(r.archived?' (archived)':''):String(r[k]==null?'':r[k]);
 function stRows(){
   const list=stClassesShown();
   let rows= stView==='cls'?list.map(c=>({...c, courses:courseName(c.course)}))
-    : stView==='teacher'?stGroup(list,c=>c.teacherUid,c=>({teacher:c.teacher,email:c.email,school:c.school,state:c.state}))
+    : stView==='teacher'?stGroup(list,c=>c.teacherUid,c=>({teacher:c.teacher,email:c.email,school:c.school,state:c.state,noReq:c.noReq}))
     : stView==='school'?stGroup(list,c=>c.school&&!c.noReq?c.school.toLowerCase()+'|'+c.state:'?'+c.teacherUid,c=>({school:c.noReq?c.school+' ('+c.teacher+')':c.school||('No school given ('+c.teacher+')'),state:c.state}))
     : stGroup(list,c=>c.course,c=>({courses:courseName(c.course)}));
   const words=(($('#stSearch')||{}).value||'').toLowerCase().split(/\s+/).filter(Boolean), cols=ST_VIEWS[stView].cols;
@@ -1277,11 +1277,12 @@ function statsDraw(){
   $('#stTabs').querySelectorAll('[data-stview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stview===stView));
   const rows=stRows(), cols=ST_VIEWS[stView].cols;
   $('#stMsg').textContent=`${rows.length} row${rows.length===1?'':'s'} · counted ${stData.at.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`;
-  el.innerHTML=rows.length?`<div class="tablewrap"><table id="stTable"><thead><tr>${cols.map(([k,l])=>`<th class="l"><button type="button" class="linkbtn" data-stsort="${k}" style="font:inherit;font-weight:700;color:inherit;white-space:nowrap" aria-label="Sort by ${l}">${l}${stSort.k===k?(stSort.dir>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r=>`<tr>${cols.map(([k])=>{ const v=stText(r,k);
+  el.innerHTML=rows.length?`<div class="tablewrap"><table id="stTable"><thead><tr>${cols.map(([k,l])=>!l?'<th></th>':`<th class="l"><button type="button" class="linkbtn" data-stsort="${k}" style="font:inherit;font-weight:700;color:inherit;white-space:nowrap" aria-label="Sort by ${l}">${l}${stSort.k===k?(stSort.dir>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr${r.noReq?' style="background:rgba(245,158,11,.10)"':''}>${cols.map(([k])=>{ const v=stText(r,k);
       if(ST_NUM.has(k)) return `<td>${k==='students'?`<b>${n(v)}</b>`:n(v)}</td>`;
       if(k==='email') return `<td class="l">${v?`<a href="mailto:${esc(v)}">${esc(v)}</a>`:'<span class="muted">–</span>'}</td>`;
       if(k==='code') return `<td class="l"><code>${esc(v)}</code></td>`;
+      if(k==='arch') return `<td><button class="btn small" data-starch="${esc(r.code)}" title="${r.archived?'Show this class in its teacher\'s list again':'Hide this class from its teacher\'s list. Nothing is deleted.'}">${r.archived?'Unarchive':'Archive'}</button></td>`;
       return `<td class="l" style="${k==='courses'||k==='school'?'min-width:14ch;white-space:normal':'white-space:nowrap'}">${k==='teacher'||k==='name'||(k==='school'&&stView==='school')||(k==='courses'&&stView==='course')?`<b>${esc(v)}</b>`:v?esc(v):'<span class="muted">–</span>'}</td>` }).join('')}</tr>`).join('')}
     <tr style="border-top:2px solid var(--line)">${cols.map(([k],i)=>`<td class="l"><b>${i===0?'Total':ST_NUM.has(k)&&k!=='teachers'&&k!=='schools'&&k!=='classes'?n(rows.reduce((s,r)=>s+(r[k]||0),0)):''}</b></td>`).join('')}</tr></tbody></table></div>`:'<p class="muted">Nothing matches these filters.</p>';
 }
@@ -1296,9 +1297,12 @@ function statsWire(){
   $('#stCourse').innerHTML='<option value="">All courses</option>'+COURSES.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')+'<option value="none">Not assigned yet</option>';
   ['#stSearch','#stCourse','#stState','#stArch'].forEach(id=>$(id).addEventListener(id==='#stSearch'?'input':'change',statsDraw));
   $('#stTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-stview]'); if(!b) return; stView=b.dataset.stview; statsDraw() });
-  $('#statsBox').addEventListener('click',e=>{ const b=e.target.closest('[data-stsort]'); if(!b) return; const k=b.dataset.stsort;
+  $('#statsBox').addEventListener('click',async e=>{ const ab=e.target.closest('[data-starch]'); if(ab){ const c=stData.classes.find(x=>x.code===ab.dataset.starch); if(!c) return; ab.disabled=true;
+      try{ await Cloud.archiveClass(c.code,!c.archived); c.archived=!c.archived; statsDraw(); $('#stMsg').textContent=`${c.name||c.code} ${c.archived?'archived':'unarchived'}.` }
+      catch(err){ console.error(err); ab.disabled=false; $('#stMsg').textContent=err.code==='permission-denied'?'Not allowed yet: publish the new Firestore rules first.':'Could not save. Try again.' } return }
+    const b=e.target.closest('[data-stsort]'); if(!b) return; const k=b.dataset.stsort;
     stSort=stSort.k===k?{k,dir:-stSort.dir}:{k,dir:ST_NUM.has(k)||k==='created'?-1:1}; statsDraw() });
-  $('#stCsv').onclick=()=>{ if(!stData) return; const rows=stRows(), cols=ST_VIEWS[stView].cols, q=v=>`"${String(v).replace(/"/g,'""')}"`;
+  $('#stCsv').onclick=()=>{ if(!stData) return; const rows=stRows(), cols=ST_VIEWS[stView].cols.filter(c=>c[1]), q=v=>`"${String(v).replace(/"/g,'""')}"`;
     const csv=[cols.map(c=>q(c[1])).join(','),...rows.map(r=>cols.map(([k])=>q(stText(r,k))).join(','))].join('\r\n');
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));
     a.download='cyberteaches-stats-'+({teacher:'teachers',school:'schools',cls:'classes',course:'courses'}[stView])+'-'+ctDay(new Date())+'.csv'; document.body.appendChild(a); a.click(); a.remove() };
@@ -1311,7 +1315,7 @@ function adminPanel(){
     <p class="muted" style="margin:0 0 8px">Teachers and parents / homeschool families who sign in ask for access here (parents are marked, and a website is optional for them). Approve real teachers and families; reject anyone else. Only approved teachers can create classes and read the answer key.</p>
     <div id="teacherList"><p class="muted">Loading…</p></div>
     <div class="toolbar" data-fold="admin-stats" id="statsHead"><h2>Statistics: students by teacher, school, class and course</h2></div>
-    <p class="muted" style="margin:0 0 8px">How many students each teacher, school and class has, and which course each class uses. Counts only, no student names. A student counts in the class they are in now. “No teacher request on file” = the class owner's teacher request was removed (or never made), so they are not in the teacher list but their class still works. Active = saved progress in that time. Press <b>Show statistics</b> when you want fresh numbers (it reads every account once).</p>
+    <p class="muted" style="margin:0 0 8px">How many students each teacher, school and class has, and which course each class uses. Counts only, no student names. A student counts in the class they are in now. “No teacher request on file” = the class owner's teacher request was removed (or never made), so they are not in the teacher list but their class still works (rows shaded yellow). In <b>By class</b> you can Archive a class: it leaves its teacher's class list, students can still sign in and play, nothing is deleted, and Unarchive brings it back. Active = saved progress in that time. Press <b>Show statistics</b> when you want fresh numbers (it reads every account once).</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn primary" id="stGo">Show statistics</button><span id="stMsg" class="muted" role="status"></span></div>
     <div id="stBody" hidden>
       <div id="stCards" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
