@@ -289,3 +289,22 @@ console.log('help chat checks passed');
   assert.strictEqual(t.finish({title: 'x', sections: []}, r), null); assert.strictEqual(t.finish(null, r), null);
   console.log('teacher helper checks passed');
 }
+
+// Student logins: request checks and class matching (functions/student-logins.js)
+{
+  const L = require('./student-logins');
+  assert.strictEqual(L.loginEmail('ABC234', 'mayaj'), 'mayaj.abc234@students.cyberteaches.com');
+  assert(L.belongsToClass('mayaj.abc234@students.cyberteaches.com', 'ABC234'));
+  assert(!L.belongsToClass('mayaj.abc999@students.cyberteaches.com', 'ABC234'), 'other class');
+  assert(!L.belongsToClass('teacher@school.org', 'ABC234'), 'not a student login');
+  assert(!L.belongsToClass('', ''), 'empty');
+  assert.deepStrictEqual(L.parse({action: 'reset', code: 'ABC234', uid: 'abcdef123', password: 'rover42'}), {action: 'reset', code: 'ABC234', uid: 'abcdef123', password: 'rover42'});
+  assert(L.parse({action: 'reset', code: 'ABC234', uid: 'abcdef123', password: 'abc'}).error, 'short password');
+  assert(L.parse({action: 'reset', code: 'abc234', uid: 'abcdef123', password: 'rover42'}).error, 'code must be upper case');
+  assert(L.parse({action: 'remove', code: 'ABC234', uid: '../x'}).error, 'bad uid');
+  assert.strictEqual(L.parse({action: 'remove', code: 'ABC234', uid: 'abcdef123'}).password, undefined);
+  assert.deepStrictEqual(L.parse({action: 'scrub', code: 'ABC234'}), {action: 'scrub', code: 'ABC234'});
+  assert.deepStrictEqual(L.parse({action: 'scrubAll'}), {action: 'scrubAll'});
+  assert(L.parse({action: 'show', code: 'ABC234'}).error, 'unknown action');
+}
+console.log('student login checks passed');

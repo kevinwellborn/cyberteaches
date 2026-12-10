@@ -60,9 +60,7 @@ module.exports = function build({ ROOT, SITE }) {
 <meta name="twitter:card" content="summary_large_image">
 ${all.map(ld).join('\n')}
 <link rel="icon" type="image/png" href="/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-3f463e.css">
 <link rel="stylesheet" href="/assets/landing.css?v=3">
 <style>
 .lp table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15.5px}
@@ -76,7 +74,7 @@ ${all.map(ld).join('\n')}
 .lp .pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px}
 .lp code{background:var(--panel-2);padding:1px 6px;border-radius:6px}
 </style>
-<script async src="/analytics.js?v=1"></script>
+<script async src="/analytics.js?v=2"></script>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main" class="lp">

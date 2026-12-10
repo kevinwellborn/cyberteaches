@@ -66,12 +66,11 @@ const HEAD = (title, css, color) => `<!doctype html>
 <title>${esc(title)}</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="../../../../favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
 <link rel="stylesheet" href="../../resources.css">
 <link rel="stylesheet" href="../../${css}">
 <link rel="stylesheet" href="../python.css?v=1">
-<script async src="/analytics.js?v=1"></script>
+<script async src="/analytics.js?v=2"></script>
 </head>
 <body class="pyres" style="--lv:${color};--lv-soft:#F4F7F5">
 `;

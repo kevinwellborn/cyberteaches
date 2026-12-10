@@ -344,9 +344,11 @@ service cloud.firestore {
         }
       }
 
-      // Student logins the teacher made (name, username, password). Only the class's teacher can see or change them.
+      // Student logins the teacher made (name, username). Only the class's teacher can see or change them.
+      // Passwords are never stored here (new passwords are set by the studentLogin function), so a write with one is refused.
       match /logins/{uid} {
-        allow read, write: if signedIn() && teacherOf(code);
+        allow read, delete: if signedIn() && teacherOf(code);
+        allow create, update: if signedIn() && teacherOf(code) && !('password' in request.resource.data);
       }
     }
 

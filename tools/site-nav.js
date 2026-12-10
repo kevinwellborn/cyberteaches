@@ -230,7 +230,7 @@ const RE_FOOT = /<!--ct-legal-->[\s\S]*?<!--\/ct-legal-->\n?/;
 
 function apply(h, rel) {
   h = h.replace(RE_HEAD, '').replace(RE_NAV, '').replace(RE_FOOT, '');
-  const fonts = /Plus\+Jakarta\+Sans/.test(h) ? '' : '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">';
+  const fonts = /Plus\+Jakarta\+Sans|plusjakartasans/.test(h) ? '' : '<link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-52323b.css">';
   const head = `<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=${V}">${fonts}<script defer src="/assets/site-nav.js?v=${V}"></script><!--/ct-nav-head-->\n`;
   h = h.replace(/<\/head>/i, head + '</head>');
   const hasMain = /id=["']main["']/.test(h);
