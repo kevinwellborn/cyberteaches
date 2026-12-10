@@ -36,13 +36,16 @@ function award(c, stars){
 // ---------- locks ----------
 // Signed out or not in a class: Unit 1 is open. In a class: only the lessons the teacher opened (classes/{code}.aioOpen,
 // Lesson 1.1 by default). Approved teachers and the admin see every lesson.
+let paidBusy = false;
 let staff = false, inClass = false, classOpen = new Set(AIO.freeIds()), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
 const isLocked = id => {
+  const SL = AIO.get(id); if(SL && SL.stub) return true;   // Units 2+ until their lessons load from Firestore (paid.js)
   if(staff) return false;
   if(!inClass) return +id.split('.')[0] !== AIO.FREE_UNIT;
   return !classOpen.has(id);
 };
-const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 and up open in a teacher\'s class: your teacher registers for a free teacher account, then you sign in and join the class.'
+const lockMsg = id => Cloud && Cloud.user && (staff || (inClass && classOpen.has(id))) ? 'This lesson did not load. Check your internet connection and reload the page.'
+  : !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 and up open in a teacher\'s class: your teacher registers for a free teacher account, then you sign in and join the class.'
   : !inClass ? 'Unit 1 is free for everyone. Units 2 and up open in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens each lesson for your class when it is time. Ask your teacher!';
 
@@ -497,7 +500,7 @@ function route(){
   const L = AIO.get(m[1]);
   if(!L){ location.hash = 'home'; return }
   if(isLocked(L.id)){
-    if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
+    if(!locksReady || paidBusy){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
     app.innerHTML = `<div class="locknote card"><h1>🔒 Lesson ${L.id} is locked</h1><p>${esc(lockMsg(L.id))}</p>
       ${!inClass ? `<div class="acts"><a class="btn primary" href="../teacher.html">I'm a teacher: register free</a><a class="btn" href="../../homeschool/#start">Parent or homeschool</a><a class="btn" href="../?next=aiolympiad">Student: sign in and join</a><a class="btn" href="#home">All lessons</a></div>` : '<a class="btn primary" href="#home">All lessons</a>'}</div>`; return;
   }
@@ -517,10 +520,20 @@ function watchLocks(){
   if(!code || !Cloud.restGet){ classOpen = new Set(AIO.freeIds()); done(); return }
   const check = () => Cloud.restGet('classes/' + code).then(c => {
     const next = new Set(AIO.openList(c)), same = next.size === classOpen.size && [...next].every(x => classOpen.has(x));
-    classOpen = next; if(!locksReady) done(); else if(!same && !/^#L.*\/\d+$/.test(location.hash)) route();
+    classOpen = next; if(!locksReady) done(); else if(!same) fetchPaid().then(() => { if(!/^#L.*\/\d+$/.test(location.hash)) route() });
   }).catch(e => { console.error('Could not check lesson locks', e); done() });
   check(); lockTimer = setInterval(() => { if(!document.hidden) check() }, 60000);
-  function done(){ if(!locksReady && !staffPending){ locksReady = true; route() } }
+  function done(){ if(!locksReady && !staffPending) fetchPaid().then(() => { locksReady = true; route() }) }
+}
+// Units 2 and up load from Firestore (paid.js): every unit for teachers, the opened units for a class student.
+// The Firestore rules decide who may read each unit, so asking for one this person can't open just returns nothing.
+function fetchPaid(){
+  if(!Cloud || !Cloud.user || !AIO.loadPaid) return Promise.resolve();
+  const want = (staff ? AIO.PAID_UNITS : [...new Set([...classOpen].map(id => +String(id).split('.')[0]))])
+    .filter(u => u !== AIO.FREE_UNIT && !AIO.paidLoaded(u));
+  if(!want.length) return Promise.resolve();
+  paidBusy = true;
+  return AIO.loadPaid(want).catch(e => console.error(e)).then(() => { paidBusy = false });
 }
 let lastUid = null;
 if(Cloud) Cloud.onChange(c => {

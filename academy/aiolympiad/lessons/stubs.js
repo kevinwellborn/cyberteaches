@@ -1,0 +1,44 @@
+// AI Olympiad Classroom Edition: titles of the Unit 2 to 11 lessons, so the home page can list them while they are locked.
+// The lessons themselves load from Firestore after sign-in (see paid.js). A stub lesson is always locked.
+(function(AIO){
+AIO.lesson({id: "2.1", title: "NumPy Arrays", tagline: "Fast arrays, math on every item at once, shapes, indexing and masks", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "2.2", title: "pandas Tables", tagline: "DataFrames, columns, filtering, sorting and new columns", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "2.3", title: "Cleaning Data", tagline: "Missing values, duplicates, wrong types and messy labels", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "2.4", title: "Charts and Patterns", tagline: "Mean, median and spread, groupby, correlation and matplotlib charts", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "3.1", title: "Vectors and Matrices", tagline: "Vectors, the dot product, length, matrices and predictions for a whole dataset", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "3.2", title: "Probability and Statistics", tagline: "Chance, AND and NOT, conditional probability, Bayes and simulation", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "3.3", title: "Slopes and Gradient Descent", tagline: "Slope, derivatives, loss and how a model learns by stepping downhill", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "3.4", title: "Measuring Error", tagline: "MAE, MSE and RMSE, accuracy, the confusion matrix, precision and recall", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "4.1", title: "Training and Testing", tagline: "Features and labels, train and test sets, and why a model must be tested on new data", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "4.2", title: "Linear Regression", tagline: "Fit a line with scikit-learn, read its slope and intercept, predict, and score it", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "4.3", title: "Classification", tagline: "Logistic regression, k-nearest neighbors and decision trees, scored with accuracy and a confusion matrix", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "4.4", title: "Mini Mock Round 1", tagline: "A mixed review of Units 1 to 4 in the style of USAAIO Round 1, with full machine learning pipelines", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "5.1", title: "Feature Scaling and Pipelines", tagline: "Put features on the same scale, avoid leakage, chain steps with a pipeline, and one-hot encode categories", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "5.2", title: "Cross-Validation and Tuning", tagline: "Score a model on several folds, use a validation set, and search for the best hyperparameters", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "5.3", title: "Regularization and Curves", tagline: "Fit curves with polynomial features, see overfitting, and control it with Ridge and Lasso", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "5.4", title: "Clustering and PCA", tagline: "Unsupervised learning: group data with k-means and shrink many features to a few with PCA", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "6.1", title: "How Trees Choose Splits", tagline: "Gini impurity, entropy and information gain: the math a decision tree uses to pick each question", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "6.2", title: "Random Forests and Boosting", tagline: "Combine many trees: bagging and random forests vote, boosting learns from mistakes", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "6.3", title: "Support Vector Machines", tagline: "The widest street between classes, support vectors, the C setting, and kernels for curved boundaries", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "6.4", title: "Naive Bayes and Text", tagline: "Bayes' rule, turning text into word counts, and a spam filter that learns from examples", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "7.1", title: "Neurons and Activations", tagline: "A weighted sum, a bias and a squashing function: the building block of every neural network", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "7.2", title: "Forward Pass and Loss", tagline: "Layers as matrix multiplies, counting parameters, softmax and cross-entropy", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "7.3", title: "Backpropagation", tagline: "The chain rule, run backward: how a network finds the slope of the loss for every weight", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "7.4", title: "Training a Network", tagline: "Forward, loss, backward, update: train a network that solves XOR, then use scikit-learn's MLPClassifier", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "8.1", title: "Tensors", tagline: "PyTorch's arrays: NumPy you already know, plus GPUs and gradients", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "8.2", title: "Autograd", tagline: "PyTorch does backpropagation for you: requires_grad, backward() and .grad", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "8.3", title: "Models and the Training Loop", tagline: "nn.Module, loss functions, optimizers and DataLoaders: the shape of every PyTorch program", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "8.4", title: "Making Deep Networks Train", tagline: "Initialization, batch normalization, dropout and Adam: the tricks behind every deep network", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "9.1", title: "Images as Numbers", tagline: "Pixels, channels and shapes: how a computer stores a picture, and how to prepare it for a model", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "9.2", title: "Convolutions", tagline: "Slide a small filter across an image: edges, padding, stride and pooling", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "9.3", title: "Convolutional Networks", tagline: "Stack convolutions, ReLU and pooling into a CNN, track every shape, and train it on digits", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "9.4", title: "Transfer Learning", tagline: "Start from a network trained on millions of images and retrain only what you need", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "10.1", title: "Text as Numbers", tagline: "Tokens, vocabularies, one-hot vectors, bag of words and subwords", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "10.2", title: "Embeddings and Sequences", tagline: "Learned word vectors, cosine similarity, analogies, and reading text one token at a time", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "10.3", title: "Attention", tagline: "Queries, keys and values: every token looks at every other token and decides what matters", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "10.4", title: "Transformers and LLMs", tagline: "Stack attention into transformer blocks, train them to predict the next token, and sample text", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "11.1", title: "Mock Round 1: Non-Coding", tagline: "A timed, mixed set of contest-style problems with Round 1 scoring", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "11.2", title: "Mock Round 1: Coding", tagline: "Contest-style coding tasks with pandas, scikit-learn and NumPy, the way Part 2 asks them", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "11.3", title: "Mock Round 2", tagline: "Harder mixed problems on deep learning, the kind that appear after Round 1", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+AIO.lesson({id: "11.4", title: "Final Review", tagline: "Every formula, every habit and a last mixed check before contest day", stub: true, challenges: Array.from({length: 12}, () => ({}))});
+})(window.AIO);
