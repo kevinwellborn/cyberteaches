@@ -237,11 +237,11 @@ window.AP_BOOK = {
 window.AP_VIDEOS = {
   channelUrl: 'https://www.youtube.com/@cyberteaches',
   topics: {
-    '1.1': 'https://www.youtube.com/watch?v=vVh1zAwasdM',
-    '1.2': 'https://www.youtube.com/watch?v=C4eqrh0q6t4',
-    '1.3': 'https://www.youtube.com/watch?v=9Un8c3uMypw',
-    '1.4': 'https://www.youtube.com/watch?v=tcdfjQ8Daic',
-    '1.5': 'https://www.youtube.com/watch?v=FfcYIwPeH5c',
+    '1.1': 'https://www.youtube.com/watch?v=XX8NA2dA9QA',
+    '1.2': 'https://www.youtube.com/watch?v=qnUEGd0f8Nw',
+    '1.3': 'https://www.youtube.com/watch?v=3N3jH85aUtw',
+    '1.4': 'https://www.youtube.com/watch?v=QFn3t6HZzDE',
+    '1.5': 'https://www.youtube.com/watch?v=eDbiZ9xM-V4',
     '2.1': 'https://www.youtube.com/watch?v=DUYl9SJHteo',
     '2.2': 'https://www.youtube.com/watch?v=BHgwrGbkrzQ',
     '2.3': 'https://www.youtube.com/watch?v=MbXRvQv3T_U',
@@ -290,5 +290,5 @@ window.AP_VIDEOS = {
     '5.6': ['aKvTQhoxJog']
   },
   // Unit review videos: shown on the last topic of each unit and on the unit cards.
-  units: { 1: 'DwZiTmwjmOQ', 2: 'pfDilcyNk5Q', 3: '10Sb7CDZvqo', 4: '6EQ5pVs1vOY', 5: 'LDIoyKuS6AQ' }
+  units: { 1: 'M0ve3RCVx5A', 2: 'pfDilcyNk5Q', 3: '10Sb7CDZvqo', 4: '6EQ5pVs1vOY', 5: 'LDIoyKuS6AQ' }
 };
