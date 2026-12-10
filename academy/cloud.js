@@ -40,11 +40,26 @@
           Cloud.profileFailed = !Cloud.profile;
           if(Cloud.profile && Cloud.profile.classCode) rememberClass(u.uid, Cloud.profile);
           if(!Cloud.profile) Cloud.profile = {...recallClass(u.uid)};
-        }
+          await classAI(u, Cloud.profile.classCode);
+        } else classAI(null);
         Cloud.ready = true; emit();
       });
     })
     .catch(e => { console.error('Sign-in is unavailable', e); Cloud.enabled = false; Cloud.ready = true; emit() });
+
+  // The teacher's "AI helpers" switch (classes/{code}.aiOff). A student in a class with AI turned off gets the flag
+  // localStorage 'ct-ai-off', which assets/ai/ai.js and assets/help/chat.js read on every page, even pages without sign-in.
+  async function classAI(u, code){
+    let off = false;
+    if(u && code && isStudentAcct(u)){
+      try { const s = await db.collection('classes').doc(code).get(); off = !!(s.exists && s.data().aiOff) } catch(e){ console.error(e); return }
+    }
+    try { if(off) localStorage.setItem('ct-ai-off', code); else localStorage.removeItem('ct-ai-off') } catch(e){}
+    document.documentElement.classList.toggle('ctai-off', off);
+  }
+  // The admin always sees the AI tools; anyone who joined a class (classCode on their account) follows that class.
+  const isStudentAcct = u => !(u.email && u.email.toLowerCase() === ADMIN_EMAIL);
+  Cloud.setClassAI = (code, off) => db.collection('classes').doc(code).update({aiOff: !!off});
 
   Cloud.signIn = async () => {
     const p = new firebase.auth.GoogleAuthProvider();
@@ -418,25 +433,25 @@
       await sdb.collection('classes').doc(cls.code).collection('students').doc(u.uid).set({name, email: '', username, progress: {}, bonus: {}, updatedAt: at});
       return u.uid;
     }, true);
+    // The password is NOT saved: the teacher sees it once on the dashboard (to print cards), then only a new one can be made.
     await db.collection('classes').doc(cls.code).collection('logins').doc(uid).set({
-      name, username, password, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      name, username, createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     return uid;
   };
-  Cloud.resetStudentPassword = async (code, login, password) => {
-    await asStudent(loginEmail(code, login.username), login.password, u => u.updatePassword(password));
-    await db.collection('classes').doc(code).collection('logins').doc(login.uid).update({password});
+  // New passwords and removals run on the server (functions/index.js, studentLogin), so no password has to be kept.
+  const LOGIN_FN = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/studentLogin';
+  const loginCall = async body => {
+    const idToken = await Cloud.user.getIdToken();
+    const r = await fetch(LOGIN_FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...body, idToken})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || !j.ok) throw Object.assign(new Error(j.error || ('HTTP ' + r.status)), {status: r.status});
+    return j;
   };
-  Cloud.removeStudentLogin = async (code, login) => {
-    await asStudent(loginEmail(code, login.username), login.password, async (u, sdb) => {
-      await sdb.collection('users').doc(u.uid).delete();
-      await u.delete();
-    });
-    await db.collection('classes').doc(code).collection('students').doc(login.uid).delete();
-    await db.collection('classes').doc(code).collection('board').doc(login.uid).delete().catch(() => {});
-    await db.collection('classes').doc(code).collection('pyBoard').doc(login.uid).delete().catch(() => {});
-    await db.collection('classes').doc(code).collection('logins').doc(login.uid).delete();
-  };
+  Cloud.resetStudentPassword = (code, login, password) => loginCall({action: 'reset', code, uid: login.uid, password});
+  Cloud.removeStudentLogin = (code, login) => loginCall({action: 'remove', code, uid: login.uid});
+  // Removes passwords that older versions of the site saved for this class (or, for the admin with no code, every class).
+  Cloud.scrubStoredPasswords = code => loginCall(code ? {action: 'scrub', code} : {action: 'scrubAll'});
 
   Cloud.setClassCourse = (code, course) => db.collection('classes').doc(code).update({course: course || firebase.firestore.FieldValue.delete()});
   Cloud.archiveClass = (code, archived) => db.collection('classes').doc(code).update({archived: !!archived});

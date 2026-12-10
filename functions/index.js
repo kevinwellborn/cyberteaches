@@ -238,6 +238,7 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
     const db = getFirestore();
     const [cls, stu] = await Promise.all([db.doc(`classes/${code}`).get(), db.doc(`classes/${code}/students/${uid}`).get()]);
     if (!cls.exists || (cls.data().teacherUid !== teacher.uid && teacher.email !== ADMIN_EMAIL)) return res.status(403).json({error: 'Only this class\'s teacher can grade it.'});
+    if (cls.data().aiOff && body.action !== 'save') return res.status(403).json({error: 'AI helpers are turned off for this class. Turn them on in the class settings to use AI grading.'});
     const r = stu.exists && (stu.data().review || {})[rk];
     if (!r || !r.answers) return res.status(404).json({error: 'This student has not turned in this quiz.'});
     row = {code, uid, rk, r};
@@ -298,5 +299,60 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
   } catch (e) {
     logger.error('AI helper API error', {tool: name, status: e.status, type: e.error && e.error.error && e.error.error.type});
     return res.status(502).json({error: learn.MSG.error});
+  }
+});
+
+// ---------- Student logins (functions/student-logins.js) ----------
+// The class's teacher (or the admin) sets a new password or removes a student login. Passwords are never stored:
+// the teacher sees a new one once on the dashboard. "scrub" removes passwords that older versions of the site saved
+// in classes/{code}/logins; "scrubAll" (admin only) does that for every class.
+const logins = require('./student-logins');
+exports.studentLogin = onRequest({region: 'us-central1', maxInstances: 2, concurrency: 20, memory: '256MiB', timeoutSeconds: 120}, async (req, res) => {
+  const fail = {error: 'That did not work. Please try again.'};
+  if (!cors(req, res, fail, 4000)) return;
+  const p = logins.parse(req.body);
+  if (p.error) return res.status(400).json(fail);
+  let caller;
+  try { caller = await getAuth().verifyIdToken(String((req.body || {}).idToken || '')); }
+  catch (e) { return res.status(401).json({error: 'Please sign in again, then try once more.'}); }
+  const isAdmin = caller.email === ADMIN_EMAIL, db = getFirestore();
+  const scrub = async snap => {
+    const old = snap.docs.filter(d => d.get('password') !== undefined);
+    for (let i = 0; i < old.length; i += 400) {
+      const batch = db.batch();
+      old.slice(i, i + 400).forEach(d => batch.update(d.ref, {password: FieldValue.delete()}));
+      await batch.commit();
+    }
+    return old.length;
+  };
+  try {
+    if (p.action === 'scrubAll') {
+      if (!isAdmin) return res.status(403).json(fail);
+      return res.json({ok: true, removed: await scrub(await db.collectionGroup('logins').get())});
+    }
+    const cls = await db.doc(`classes/${p.code}`).get();
+    if (!cls.exists || (cls.data().teacherUid !== caller.uid && !isAdmin)) return res.status(403).json({error: 'Only this class\'s teacher can change its logins.'});
+    if (p.action === 'scrub') return res.json({ok: true, removed: await scrub(await db.collection(`classes/${p.code}/logins`).get())});
+    const login = await db.doc(`classes/${p.code}/logins/${p.uid}`).get();
+    if (!login.exists) return res.status(404).json({error: 'That student login was not found.'});
+    let user = null;
+    try { user = await getAuth().getUser(p.uid); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; }
+    // Only accounts that are this class's teacher-made logins, never a Google or teacher account.
+    if (user && !logins.belongsToClass(user.email, p.code)) return res.status(403).json(fail);
+    if (p.action === 'reset') {
+      if (!user) return res.status(404).json({error: 'That student login was not found.'});
+      await getAuth().updateUser(p.uid, {password: p.password});
+      await login.ref.update({password: FieldValue.delete(), passwordSetAt: FieldValue.serverTimestamp()});
+      return res.json({ok: true});
+    }
+    // remove: the account, its saved progress, its class rows, then the login row.
+    await db.doc(`users/${p.uid}`).delete();
+    if (user) await getAuth().deleteUser(p.uid);
+    await Promise.all(['students', 'board', 'pyBoard'].map(s => db.doc(`classes/${p.code}/${s}/${p.uid}`).delete()));
+    await login.ref.delete();
+    return res.json({ok: true});
+  } catch (e) {
+    logger.error('studentLogin failed', {action: p.action, err: String(e)});
+    return res.status(503).json(fail);
   }
 });

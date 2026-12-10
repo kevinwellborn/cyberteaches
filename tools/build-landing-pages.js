@@ -51,11 +51,9 @@ module.exports = function build({ ROOT, SITE, vocabHub, lessonIndex }) {
 <meta name="twitter:card" content="summary_large_image">
 ${data.map(ld).join('\n')}
 <link rel="icon" type="image/png" href="../favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-3f463e.css">
 <link rel="stylesheet" href="../assets/landing.css?v=3">
-<script async src="/analytics.js?v=1"></script>
+<script async src="/analytics.js?v=2"></script>
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
 <main id="main">

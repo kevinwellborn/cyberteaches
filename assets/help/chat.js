@@ -3,6 +3,13 @@
 // The conversation stays in this browser tab only (sessionStorage). Nothing is sent until the visitor asks.
 (function () {
   if (window.top !== window || document.getElementById('cth-btn')) return;
+  // A student whose teacher turned AI helpers off for the class gets no AI chat (academy/cloud.js sets this flag).
+  try { if (localStorage.getItem('ct-ai-off')) return; } catch (e) {}
+  if (!document.getElementById('cth-off-css')) {
+    var st = document.createElement('style'); st.id = 'cth-off-css';
+    st.textContent = 'html.ctai-off .cth-btn,html.ctai-off .cth-panel{display:none!important}';
+    document.head.appendChild(st);
+  }
   var ENDPOINT = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/helpChat';
   try { var dev = localStorage.getItem('cyberteaches:helpEndpoint'); if (dev && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(dev)) ENDPOINT = dev; } catch (e) {}
   var KEY = 'cyberteaches:help', MAX = 500;

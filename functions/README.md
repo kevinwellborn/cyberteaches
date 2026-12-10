@@ -182,3 +182,19 @@ Then set `var ON = true` in `assets/ai/ai.js`.
 - Emulator: as for the help chat, and add `LEARN_DATA_BASE=http://127.0.0.1:8090/assets/ai/` to `functions/.env.local`.
   In the page, run `localStorage.setItem('cyberteaches:aiEndpoint','http://127.0.0.1:5001/demo-cyberteaches/us-central1/learnHelp')`
   and open the exam with `?ai=1`.
+
+## Student logins (no stored passwords)
+
+`studentLogin` sets a new password for a teacher-made student login, or removes one, on the server. The site no longer keeps student passwords: the teacher sees a new password once on the Teacher Dashboard (to print cards), and "New password" makes another. Only the class's teacher (or the admin) can call it, and only for that class's `@students.cyberteaches.com` accounts.
+
+It also removes passwords that older versions saved in `classes/{code}/logins`: for one class when its teacher opens Student logins, and for every class the first time the admin opens the Teacher Dashboard.
+
+Turn it on, in this order (before the site change goes live):
+
+1. `firebase deploy --only functions --project cyberteaches-c7316 --account kevinwellborn714@gmail.com`
+2. `firebase deploy --only firestore:rules --project cyberteaches-c7316 --account kevinwellborn714@gmail.com` (the rules now refuse a `password` field on logins)
+3. Merge the site change, then open the Teacher Dashboard once as the admin.
+
+## AI helpers switch per class
+
+`classes/{code}.aiOff = true` (the "AI helpers for this class" box on the Teacher Dashboard) hides every AI helper and the help chat for students in that class, and `learnHelp` refuses AI grading for that class. No deploy is needed for the switch itself; the grading check ships with the functions deploy above.

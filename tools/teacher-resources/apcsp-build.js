@@ -16,7 +16,7 @@ const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&am
 const strip = h => String(h).replace(/<[^>]+>/g, '');
 const slug = id => 'lesson-' + id.replace('.', '-');   // 3.10 -> lesson-3-10
 const LV = '--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB';
-const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">';
+const FONTS = '\n<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">';
 
 const CSTA = {
   '3A-AP-13': 'Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests.',
@@ -77,7 +77,7 @@ ${FONTS}
 <link rel="stylesheet" href="../../resources.css">
 ${css.map(c => `<link rel="stylesheet" href="../../${c}.css">`).join('\n')}
 ${extra}
-<script async src="/analytics.js?v=1"></script>
+<script async src="/analytics.js?v=2"></script>
 </head>`;
 const FOOT = 'CyberTeaches · AP CSP Classroom Edition · cyberteaches.com/academy/apcsp · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.';
 
@@ -471,7 +471,7 @@ table.pace{border-collapse:collapse;width:100%;background:var(--panel);font-size
 table.pace th,table.pace td{border:1px solid var(--line);padding:8px 10px;text-align:left}
 table.pace th{background:#F3F6F9}
 </style>
-<script async src="/analytics.js?v=1"></script>
+<script async src="/analytics.js?v=2"></script>
 </head><body>
 <div class="wrap">
   <header class="topbar">
