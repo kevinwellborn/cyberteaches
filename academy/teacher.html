@@ -161,7 +161,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 .th-form fieldset{border:0;padding:0;margin:0;display:flex;gap:12px} .th-form fieldset label{flex-direction:row;font-weight:500} .th-form legend{font-weight:600;font-size:14px} .th-note{flex:1 1 260px} .th-note input{width:100%}
 .th-doc{border:1px solid var(--line,#ddd);border-radius:12px;padding:12px 16px;margin-top:8px;background:var(--panel-2,#fafafa)} .th-doc h4{margin:14px 0 4px} .th-doc ul{margin:0;padding-left:4px;list-style:none} .th-doc li{margin:3px 0} .th-actions{display:flex;gap:8px;margin-top:8px}
 .tstat{font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--panel-2)} .tstat.pending{background:#FFF1C9;color:#7A5200} .tstat.approved{background:#D8F3E4;color:#0B5E3C} .tstat.rejected{background:#FBDAD5;color:#8A1C10}
-#adminview select.field,#adminview input.field{padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink);font-size:15px} #ctTable td,#ctTable th{text-align:left;vertical-align:top}
+#adminview .toolbar h2{font-size:19px} #adminview .toolbar.fold{margin:8px 0 4px} #adminview select.field,#adminview input.field{padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink);font-size:15px} #ctTable td,#ctTable th{text-align:left;vertical-align:top}
 .stulvl{display:block;margin-top:4px;font:inherit;font-size:12px;border:1px solid var(--c,var(--line));border-radius:8px;padding:2px 6px;background:var(--cs,var(--panel));color:var(--c,var(--muted));font-weight:700;max-width:170px}
 .note{margin-top:18px;font-size:14px}
 .err{color:var(--bad);font-weight:700}
@@ -1065,6 +1065,7 @@ async function loadPilots(){
   try{
     const snap=await Cloud.db.collection('pilotRequests').get();
     const list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+    const pb=$('#pilotBadge'); if(pb) pb.innerHTML=list.length?`<span class="tstat" style="font-size:13px;vertical-align:middle">${list.length}</span>`:'';
     if(!list.length){ el.innerHTML='<p class="muted">No pilot requests yet.</p>'; return }
     el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Contact</th><th>District / school</th><th>Pathways</th><th>Students</th><th>Sent</th><th></th></tr></thead><tbody>${list.map(p=>`<tr>
       <td class="name"><b>${esc(p.name)}</b><small><a href="mailto:${esc(p.email)}">${esc(p.email)}</a> · ${esc(p.role)}</small></td>
@@ -1305,10 +1306,11 @@ function statsWire(){
 let stopTeachers=null;
 function adminPanel(){
   const box=$('#adminview'); if(!box) return;
-  box.innerHTML=`<div class="toolbar"><h2>Admin · Teacher access</h2></div>
+  box.innerHTML=`<span class="label">Admin panel</span> <span class="muted" style="font-size:13px">Click a title to open or close it.</span>
+    <div class="toolbar" data-fold="admin-teachers"><h2>Teacher access <span id="waitBadge"></span></h2></div>
     <p class="muted" style="margin:0 0 8px">Teachers and parents / homeschool families who sign in ask for access here (parents are marked, and a website is optional for them). Approve real teachers and families; reject anyone else. Only approved teachers can create classes and read the answer key.</p>
     <div id="teacherList"><p class="muted">Loading…</p></div>
-    <h3 style="margin:18px 0 6px" id="statsHead">Statistics: students by teacher, school, class and course</h3>
+    <div class="toolbar" data-fold="admin-stats" id="statsHead"><h2>Statistics: students by teacher, school, class and course</h2></div>
     <p class="muted" style="margin:0 0 8px">How many students each teacher, school and class has, and which course each class uses. Counts only, no student names. A student counts in the class they are in now. Active = saved progress in that time. Press <b>Show statistics</b> when you want fresh numbers (it reads every account once).</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn primary" id="stGo">Show statistics</button><span id="stMsg" class="muted" role="status"></span></div>
     <div id="stBody" hidden>
@@ -1322,7 +1324,7 @@ function adminPanel(){
         <button class="btn" id="stCsv">Download CSV</button></div>
       <div id="statsBox"></div>
     </div>
-    <h3 style="margin:18px 0 6px" id="contactsHead">Teacher contact list</h3>
+    <div class="toolbar" data-fold="admin-contacts" id="contactsHead"><h2>Teacher contact list</h2></div>
     <p class="muted" style="margin:0 0 8px">Everything each teacher and family answered on the request form, in one chart. Search or filter it, click a column title to sort, then copy the emails (for a BCC mailing) or download it for Google Sheets or Excel.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
       <input class="field" id="ctSearch" type="search" placeholder="Search name, email, school, note…" style="max-width:260px;margin:0" aria-label="Search the contact list">
@@ -1332,16 +1334,17 @@ function adminPanel(){
       <label style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="ctNotes"> Has a note</label></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn" id="ctCopy">Copy emails</button><button class="btn" id="ctCsv">Download CSV</button><span id="ctMsg" class="muted" role="status"></span></div>
     <div id="contactList"><p class="muted">Loading…</p></div>
-    <h3 style="margin:18px 0 6px">CTE pilot requests and contact messages</h3>
+    <div class="toolbar" data-fold="admin-pilots"><h2>CTE pilot requests and contact messages <span id="pilotBadge"></span></h2></div>
     <p class="muted" style="margin:0 0 8px">Districts that asked for a free pilot on <a href="../cte/#pilot" target="_blank" rel="noopener">cyberteaches.com/cte</a>, and messages from the <a href="../about/#contact" target="_blank" rel="noopener">contact form</a> (role starts with “Contact:”). Reply to them by email.</p>
     <div id="pilotList"><p class="muted">Loading…</p></div>
-    <h3 style="margin:18px 0 6px">Usage for grant reports</h3>
+    <div class="toolbar" data-fold="admin-usage"><h2>Usage for grant reports</h2></div>
     <p class="muted" style="margin:0 0 8px">Totals only, no names. Press <b>Count now</b> once a month (for example on the 1st): it saves that month's numbers, so the table builds a monthly history for grant applications. Counting reads every account once, so don't press it many times a day.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="usageGo">Count now</button><button class="btn" id="usageCsv" disabled>Download CSV</button><span id="usageMsg" class="muted" role="status"></span></div>
     <div id="usageBox"><p class="muted">Loading saved months…</p></div>
-    <h3 style="margin:18px 0 6px">Answer key secret</h3>
+    <div class="toolbar" data-fold="admin-secret"><h2>Answer key secret</h2></div>
     <p class="muted" style="margin:0 0 8px">The answer key on this page is encrypted. Approved teachers unlock it with this secret. <span id="secretState"></span></p>
     <form class="row" id="secretForm" style="gap:8px;flex-wrap:wrap"><input class="field" id="secretIn" style="max-width:420px" placeholder="Paste the secret" autocomplete="off"><button class="btn" id="secretGo">Save secret</button><span id="secretMsg" class="muted"></span></form>`;
+  foldify(box);
   loadPilots(); usagePanel(); contactsWire(); statsWire();
   Cloud.getConfig('answerKey').then(c=>{ $('#secretState').textContent=c&&c.secret?'A secret is saved.':'No secret saved yet, so the answer key cannot be opened.' }).catch(()=>{});
   $('#secretForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=$('#secretIn').value.trim(); if(!v) return;
@@ -1351,6 +1354,7 @@ function adminPanel(){
     const el=$('#teacherList'); if(!el) return;
     if(err){ el.innerHTML='<p class="err">Could not load teacher requests. Check that the Firestore rules are published.</p>'; return }
     contactsSet(list);
+    const nWait=list.filter(t=>t.status==='pending').length, wb=$('#waitBadge'); if(wb) wb.innerHTML=nWait?`<span class="tstat pending" style="font-size:13px;vertical-align:middle">${nWait} waiting</span>`:'';
     if(!list.length){ el.innerHTML='<p class="muted">No teacher requests yet.</p>'; return }
     const order={pending:0,approved:1,rejected:2};
     list.sort((a,b)=>(order[a.status]??3)-(order[b.status]??3) || (a.name||'').localeCompare(b.name||''));
