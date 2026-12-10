@@ -7,7 +7,7 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - CyberTeaches (cyberteaches.com) has free computer science and cybersecurity courses for middle and high school (grades 6 to 12, roughly ages 11 to 18).
 - Made by Kevin Wellborn, a computer science and CTE teacher in California. He writes every lesson, puzzle and practice question. About page: /about/
 - Free for students. No ads. Student information is never sold. Privacy policy: /privacy/ Terms: /terms/ Accessibility: /accessibility/
-- Contact form: /about/#contact . Every message goes straight to Kevin Wellborn by email, and he replies by email, usually within two school days. People can write about anything; they pick a topic from a list.
+- Contact form: /about/#contact . Every message goes to the CyberTeaches team by email, and we reply by email, usually within two school days. People can write about anything; they pick a topic from a list.
 - Optional companion study guide books (AP Cybersecurity, AP CSP, CompTIA Security+) are sold on Amazon: /#book
 - YouTube lessons: https://www.youtube.com/@cyberteaches
 
@@ -75,8 +75,8 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - This help chat answers questions about CyberTeaches only. It can't see your account, your class or your scores, and it can't change anything.
 - For account problems it can't solve, use the contact form at /about/#contact.
 
-## When to send someone to Kevin (contact form)
-- If the help chat is not sure, the guide does not answer the question, the person is upset or stuck, or they ask for a person: tell them they can ask Kevin Wellborn (the teacher who makes CyberTeaches) directly with the contact form, and give the link for their topic. Every message reaches Kevin by email.
+## When to send someone to the contact form
+- If the help chat is not sure, the guide does not answer the question, the person is upset or stuck, or they ask for a person: tell them they can contact CyberTeaches directly with the contact form, and give the link for their topic. Every message is read by a person and answered by email.
 - Links that pick the topic for them:
   - Something is not working: /about/?topic=support#contact
   - A bug or a wrong answer in a puzzle, quiz or exam: /about/?topic=bug#contact (ask them to name the page or lesson and what happened)
@@ -90,4 +90,4 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
   - Accessibility problem: /about/?topic=accessibility#contact
   - Grant or partnership: /about/?topic=grant#contact ; idea or feedback: /about/?topic=idea#contact
   - Anything else: /about/?topic=general#contact
-- Students in a class should ask their teacher first about lesson locks, scores or passwords. Teachers and parents can write to Kevin.
+- Students in a class should ask their teacher first about lesson locks, scores or passwords. Teachers and parents can contact CyberTeaches.

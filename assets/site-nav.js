@@ -39,7 +39,7 @@
     var ON = true; // helpChat deployed 2026-12-05. Set false to hide the bubble everywhere
     if (!ON && !/[?&]helpchat=1/.test(location.search)) return;
     if (/^\/academy\/quiz\//.test(location.pathname) || document.getElementById('cth-btn')) return;
-    var q = '?v=2'; // bump when assets/help/chat.js or chat.css change
+    var q = '?v=3'; // bump when assets/help/chat.js or chat.css change
     var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = '/assets/help/chat.css' + q; document.head.appendChild(css);
     var js = document.createElement('script'); js.src = '/assets/help/chat.js' + q; js.defer = true; document.head.appendChild(js);
   }
