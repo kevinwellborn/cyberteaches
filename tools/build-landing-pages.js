@@ -165,7 +165,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
   </div>
 </div></section>`,
     faq: [
-      ['Is CyberTeaches really free for teachers?', 'Yes. The courses, lesson plans, slides, classwork, Teacher Dashboard and games are free. Optional companion books are sold on Amazon.'],
+      ['Is CyberTeaches really free for teachers?', 'Yes. The courses, lesson plans, slides, classwork, Teacher Dashboard and games are free. There are no third-party ads, and student data is never sold.'],
       ['Which grades is it for?', 'Middle and high school, grades 6 to 12. Rover Coding and Python Quest work for beginners, and the AP courses and Security+ are for high school.'],
       ['Do my students need an email address?', 'No. Students can sign in with Google, or you can create a username and password for each student in the Teacher Dashboard.'],
       ['Does it work on Chromebooks and with Google Classroom?', 'Yes. Everything runs in the web browser, so Chromebooks, laptops and tablets work. Digital classwork comes as Word files you can post in Google Classroom, and you can share course links in any LMS.'],
@@ -486,7 +486,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
       <li><b>Video lessons</b> on the <a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">CyberTeaches YouTube channel</a>.</li>
     </ul>
   </div>
-  <div class="card" style="--c:var(--c-sec)"><span class="tag">Study guide on Amazon</span><h3>CompTIA Security+ SY0-801 Study Guide</h3><p>The companion book by Kevin Wellborn, with 136 figures, realistic scenarios and a 90-question practice exam.</p><a class="go" href="https://www.amazon.com/dp/B0HNDS8HNL" target="_blank" rel="noopener">See the book →</a></div>
+  <a class="card" style="--c:var(--c-sec)" href="../academy/apcyber/"><span class="tag">For teachers</span><h3>AP Cybersecurity Classroom Edition</h3><p>Teaching a class? Hands-on challenges in every lesson, a Teacher Dashboard with lesson locks and progress, plus lesson plans, slides and classwork.</p><span class="go">Open the Classroom Edition →</span></a>
 </div></section>`,
     faq: [
       ['Can I learn cybersecurity with no experience?', 'Yes. AP Cybersecurity starts from zero with everyday attacks like phishing and weak passwords, and builds up to networks, devices and cryptography.'],

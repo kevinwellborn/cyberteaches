@@ -1,8 +1,8 @@
 # CyberTeaches
 
 Free lessons from Kevin Wellborn, served at https://cyberteaches.com (GitHub Pages, custom domain in `CNAME`).
-The home page (`index.html`) is a hub with a card per course, the AP Cybersecurity book, the YouTube channel,
-and small ad spots (edit `CT_ADS` in `index.html`).
+The home page (`index.html`) is a hub with a card per course, a "Why teachers trust CyberTeaches" section
+(Quiz Battle, AP framework, student privacy) and the YouTube channel. The site shows no book or third-party ads.
 
 | Folder | Course |
 | --- | --- |

@@ -32,6 +32,12 @@ service cloud.firestore {
           && request.resource.data.grades.hasOnly(['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'])));
       allow update, delete: if isAdmin();
     }
+    // Public, counts-only site stats (the home page's "teachers by state" map). Anyone can read; only the admin writes.
+    // Never put names, emails or schools here.
+    match /stats/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
     // Site settings for approved teachers (the secret that unlocks the answer key). Only the admin writes them.
     match /config/{doc} {
       allow read: if approvedTeacher();

@@ -8,7 +8,6 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - Made by Kevin Wellborn, a computer science and CTE teacher in California. He writes every lesson, puzzle and practice question. About page: /about/
 - Free for students. No ads. Student information is never sold. Privacy policy: /privacy/ Terms: /terms/ Accessibility: /accessibility/
 - Contact form: /about/#contact . Every message goes to the CyberTeaches team by email, and we reply by email, usually within two school days. People can write about anything; they pick a topic from a list.
-- Optional companion study guide books (AP Cybersecurity, AP CSP, CompTIA Security+) are sold on Amazon: /#book
 - YouTube lessons: https://www.youtube.com/@cyberteaches
 
 ## Courses
