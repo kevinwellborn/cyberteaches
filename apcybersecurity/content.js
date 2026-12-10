@@ -251,10 +251,10 @@ window.AP_VIDEOS = {
     '3.3': 'https://www.youtube.com/watch?v=ZpyCTM9dqIo',
     '3.4': 'https://www.youtube.com/watch?v=Zg1w6D6AezY',
     '3.5': 'https://www.youtube.com/watch?v=0Woa68ezgZc',
-    '4.1': 'https://www.youtube.com/watch?v=ugByjAs0-IY',
-    '4.2': 'https://www.youtube.com/watch?v=NHiDGZR3NFo',
-    '4.3': 'https://www.youtube.com/watch?v=QKgNqB3GL4k',
-    '4.4': 'https://www.youtube.com/watch?v=A7EDpMbo7nw',
+    '4.1': 'https://www.youtube.com/watch?v=8_ehy25hHGc',
+    '4.2': 'https://www.youtube.com/watch?v=3Z8TzXQJOb4',
+    '4.3': 'https://www.youtube.com/watch?v=s1y89J26jhE',
+    '4.4': 'https://www.youtube.com/watch?v=E5VCnUY2ZuU',
     '5.1': 'https://www.youtube.com/watch?v=-SzzS_6paAE',
     '5.2': 'https://www.youtube.com/watch?v=jv58jFElY2w',
     '5.3': 'https://www.youtube.com/watch?v=674fCF6BnWE',
@@ -290,5 +290,5 @@ window.AP_VIDEOS = {
     '5.6': ['aKvTQhoxJog']
   },
   // Unit review videos: shown on the last topic of each unit and on the unit cards.
-  units: { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: 'ioiBFcQEYWw', 4: '6EQ5pVs1vOY', 5: 'LDIoyKuS6AQ' }
+  units: { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: 'ioiBFcQEYWw', 4: '3FydmhkKYow', 5: 'LDIoyKuS6AQ' }
 };
