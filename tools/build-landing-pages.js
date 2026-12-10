@@ -798,8 +798,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
 <section class="block alt" id="contact"><div class="wrap split top">
   <div>
     <span class="eyebrow">Contact</span>
-    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Questions? Ask Kevin</h2>
-    <p>Every message goes straight to Kevin Wellborn, the teacher who builds CyberTeaches. Ask about anything: technical support, teacher resources, a bug or a wrong answer, signing in, classes, pilots, privacy or something else. He replies by email, usually within two school days.</p>
+    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Questions? Contact CyberTeaches</h2>
+    <p>Ask CyberTeaches about anything: technical support, teacher resources, a bug or a wrong answer, signing in, classes, pilots, privacy or something else. We reply by email, usually within two school days.</p>
     <ul class="checks"><li>Reporting a problem? Tell us the page or lesson, what you did and what happened.</li><li>Schools and districts asking for a pilot can also use the <a href="../cte/#pilot">pilot form</a>.</li><li>Parents and students: you can ask us to show or delete the information we keep about you.</li><li>Quick question about how the site works? Try the <b>Help</b> button at the bottom of any page first.</li></ul>
   </div>
   <form class="pilot" id="contactForm" novalidate>
@@ -832,7 +832,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
       state: s(''), message: s((f.page.value.trim() ? 'Page: ' + f.page.value.trim() + '\\n\\n' : '') + f.message.value), at: s(new Date().toISOString()) } };
     go.disabled = true; msg.className = 'formmsg'; msg.textContent = 'Sending…';
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); var t = f.topic.value; f.reset(); msg.className = 'formmsg ok'; msg.textContent = 'Thank you! Your message went to Kevin. He will reply by email, usually within two school days.'; if (window.gtag) gtag('event', 'contact_message', { topic: t }) })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); var t = f.topic.value; f.reset(); msg.className = 'formmsg ok'; msg.textContent = 'Thank you! Your message was sent to CyberTeaches. We will reply by email, usually within two school days.'; if (window.gtag) gtag('event', 'contact_message', { topic: t }) })
       .catch(function(){ msg.className = 'formmsg err'; msg.textContent = 'Sorry, the message did not go through. Please try again in a minute.' })
       .then(function(){ go.disabled = false });
   });
