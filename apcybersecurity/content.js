@@ -255,12 +255,12 @@ window.AP_VIDEOS = {
     '4.2': 'https://www.youtube.com/watch?v=3Z8TzXQJOb4',
     '4.3': 'https://www.youtube.com/watch?v=s1y89J26jhE',
     '4.4': 'https://www.youtube.com/watch?v=E5VCnUY2ZuU',
-    '5.1': 'https://www.youtube.com/watch?v=-SzzS_6paAE',
-    '5.2': 'https://www.youtube.com/watch?v=jv58jFElY2w',
-    '5.3': 'https://www.youtube.com/watch?v=674fCF6BnWE',
-    '5.4': 'https://www.youtube.com/watch?v=14tG2vUdY6s',
-    '5.5': 'https://www.youtube.com/watch?v=RRacQ_qQMVU',
-    '5.6': 'https://www.youtube.com/watch?v=4di1VJ90GDc'
+    '5.1': 'https://www.youtube.com/watch?v=ccrQdqozDJ4',
+    '5.2': 'https://www.youtube.com/watch?v=BHhZTQMtp2g',
+    '5.3': 'https://www.youtube.com/watch?v=UbNoLR8iT1I',
+    '5.4': 'https://www.youtube.com/watch?v=Km2E5e1EAdo',
+    '5.5': 'https://www.youtube.com/watch?v=NIf8b2bT15M',
+    '5.6': 'https://www.youtube.com/watch?v=NE7t4vTLB88'
   },
   // Other CyberTeaches videos for the same topic (shown under the main video).
   more: {
@@ -290,5 +290,5 @@ window.AP_VIDEOS = {
     '5.6': ['aKvTQhoxJog']
   },
   // Unit review videos: shown on the last topic of each unit and on the unit cards.
-  units: { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: 'ioiBFcQEYWw', 4: '3FydmhkKYow', 5: 'LDIoyKuS6AQ' }
+  units: { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: 'ioiBFcQEYWw', 4: '3FydmhkKYow', 5: '-_kSNBFyHgY' }
 };
