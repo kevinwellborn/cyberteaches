@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 4.1 Lesson Plan · The Internet</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 4.1</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP CSP Classroom Edition · Unit 4: Computer Systems and Networks</span><h1>Lesson 4.1: The Internet</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 4 · Computer Systems and Networks<br><b>Online</b> Lesson 4.1: Learn step + 12 challenges</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students build a working model of the Internet: a network of networks where data is split into packets, routed along different paths and reassembled. They learn what protocols are and the jobs of IP, TCP, UDP and HTTP, define bandwidth, and separate the Internet (the network) from the World Wide Web (a system that uses it).</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Define computing device, computer network and the Internet.</li><li>Explain how packets and routing move data.</li><li>Describe the jobs of IP, TCP, UDP and HTTP.</li><li>Define bandwidth.</li><li>Distinguish the Internet from the World Wide Web.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Computing innovations:</b> explain how the Internet works.</li><li><b>Abstraction in program development:</b> describe the layers of protocols as abstractions.</li><li><b>Responsible computing:</b> explain why open standards matter.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-04</b> Evaluate the scalability and reliability of networks, by describing the relationship between routers, switches, servers, topology, and addressing.</li><li><b>3B-NI-03</b> Describe the issues that impact network functionality (e.g., bandwidth, load, delay, topology).</li><li><b>3A-CS-01</b> Explain how abstractions hide the underlying implementation details of computing systems embedded in everyday objects.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Software and Systems Development pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 10.0</b> Technical Knowledge and Skills: apply the technical knowledge and skills of the industry sector.</li><li><b>Anchor 4.0</b> Technology: use existing and emerging technology to explore, research and solve problems.</li><li><b>Anchor 2.0</b> Communications: acquire and use accurate vocabulary and communicate clearly in oral, written and visual forms.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: sequence the journey of a packet with &quot;first, next, then, finally&quot;.</li><li><b>ELD-SC.Explain</b> Match protocol names to their jobs with cards.</li><li><b>ELD-SC.Argue</b> Use the frame &quot;The Internet is ___, but the Web is ___&quot;</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>computer network</b></td><td>connected computing devices that can send and receive data</td><td lang="es">red de computadoras</td></tr><tr><td><b>Internet</b></td><td>a network of networks that uses open protocols</td><td lang="es">Internet</td></tr><tr><td><b>packet</b></td><td>a small piece of data sent across a network, with metadata for delivery</td><td lang="es">paquete</td></tr><tr><td><b>routing</b></td><td>finding a path for packets from sender to receiver</td><td lang="es">enrutamiento</td></tr><tr><td><b>protocol</b></td><td>an agreed set of rules for communication</td><td lang="es">protocolo</td></tr><tr><td><b>IP address</b></td><td>the unique number that identifies a device on the Internet</td><td lang="es">dirección IP</td></tr><tr><td><b>bandwidth</b></td><td>the maximum amount of data sent in a fixed time, in bits per second</td><td lang="es">ancho de banda</td></tr><tr><td><b>World Wide Web</b></td><td>linked pages and files that are accessed over the Internet with HTTP</td><td lang="es">World Wide Web (la web)</td></tr><tr><td><b>scalable</b></td><td>able to grow to handle more devices and more data</td><td lang="es">escalable</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 4.1 slides</a> </li>
+        
+        <li>Printed <a href="classwork.html">Lesson 4.1 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcsp</b>, Lesson 4.1 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 4.1 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP CSP tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Pass the note <span class="sl">Slide 3</span></td><td>What would you write on each slip so your friend can rebuild the message? Reveal: Who it is for, who sent it, and a number like &quot;2 of 5&quot;. Packets carry the same metadata so the receiver can put the message back together.</td></tr>
+      <tr><td>10 min</td><td><b>Read</b><br>Learn step 4.1 <span class="sl">Slide 4</span></td><td>Students read the first card of the online Learn step with a partner and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>A network of networks; Packets and routing; Protocols; Internet ≠ Web. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Which is it? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 4.1 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: The Internet is a network of networks using open protocols. Data travels in packets that are routed along different paths and reassembled. IP addresses devices, TCP makes delivery reliable, HTTP carries the Web, which is only one use of the Internet.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>Which protocol notices and asks for packet 57 again? Why might the packets arrive out of order? Is a video call part of the World Wide Web?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;The Internet and the Web are the same.&quot; The Web is one service that uses the Internet.</li><li>&quot;A message travels as one piece on one path.&quot; It is split into packets that can take different paths.</li><li>&quot;Open protocols mean no privacy.&quot; Open means the rules are public so anyone can build compatible devices.</li></ul>
+      <h2>Career connection</h2>
+      <p>Network engineers design and maintain the routers and links that carry packets, and web developers use HTTP every day to connect apps to servers.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “Data is broken into ___ so that ___.” “The protocol ___ is used to ___.” “The Internet is ___, but the World Wide Web is ___.” “Packets can arrive out of order because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 4.2: Fault Tolerance.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP CSP Classroom Edition · cyberteaches.com/academy/apcsp · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>
