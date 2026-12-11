@@ -68,20 +68,20 @@
   // Free tier (same as AP CSP Classroom Edition): all of Unit 1 is free for everyone. Units 2-4 need a teacher's class
   // (teachers and parents/homeschools register for a free account first). Class lesson locks: classes/{code}.apnOpen =
   // lesson ids the teacher opened; a class that never set it has all of Unit 1 open.
-  APN.INTRO_VIDEO = 'LFnSGUQLbM4'; // "AP Networking: Start Here" (CyberTeaches)
+  APN.INTRO_VIDEO = 'VHHWw8bSQO4'; // "AP Networking: Start Here" (CyberTeaches)
   APN.FREE_UNIT = 1;
   APN.FIRST = '1.1';
   APN.freeIds = () => APN.OUTLINE.filter(o => o.unit === APN.FREE_UNIT).map(o => o.id);
   APN.openList = cls => (cls && Array.isArray(cls.apnOpen)) ? cls.apnOpen.map(String) : APN.freeIds();
   // Videos from the CyberTeaches "AP Networking Study Guide Videos" playlist: one video per topic (watched in class).
   APN.VIDEOS = {
-    '1.1': { short: 'Xs_909aDK_Q' }, '1.2': { short: 'UFmS61Wkf5g' }, '1.3': { short: 'IU4FrfvxGMw' }, '1.4': { short: 'sCCQLCMRwWY' },
-    '2.1': { short: 'hQCu99uQT-0' }, '2.2': { short: 'u1qfJ_IA-ig' }, '2.3': { short: '7zFDEYKy8Xk' }, '2.4': { short: 'RYAiWXFs1KA' },
-    '2.5': { short: '816eb_N2Y5k' }, '2.6': { short: 'gaDvsA2gokU' },
-    '3.1': { short: 'pi5_Y5qzWIU' }, '3.2': { short: 'FUaiWE72D44' }, '3.3': { short: 'Zp0emubd1BE' }, '3.4': { short: 'jSkO5oXvHZA' },
-    '3.5': { short: 'cmBJ25KlHHg' }, '3.6': { short: 'Uaf49fkSnnk' },
-    '4.1': { short: 'xYdYtIlMEAg' }, '4.2': { short: '2XF1BUMHZ9Y' }, '4.3': { short: 'qQa7k-taf4g' }, '4.4': { short: '0tkc9iBmxYs' },
-    '4.5': { short: 'SW5xuR0tO0I' }, '4.6': { short: 'EoVeFztPigY' }
+    '1.1': { short: '6cj6NVQJM5k' }, '1.2': { short: 's9IGZATVupg' }, '1.3': { short: 'CA1tsmrqhh4' }, '1.4': { short: '7M5oex6NXss' },
+    '2.1': { short: 'TD8kSN6jMrY' }, '2.2': { short: 'Iwu5jVxhWSs' }, '2.3': { short: 'Vo_nt0S4RHo' }, '2.4': { short: 'hjpBf8YnRUU' },
+    '2.5': { short: 'E8ZMFhdeCaI' }, '2.6': { short: 'Knk4_RxHca4' },
+    '3.1': { short: 'g4tiOcS9ap0' }, '3.2': { short: 'iF2EID71N5w' }, '3.3': { short: '3pWmihH95PA' }, '3.4': { short: 'PZ-hZbC_wmY' },
+    '3.5': { short: '-tQ74DjmtK4' }, '3.6': { short: 'MbVlsRCu8jA' },
+    '4.1': { short: 'wq-3JorQ0iM' }, '4.2': { short: 'IfDcWDGdIzY' }, '4.3': { short: 'zHXm1jx2EaI' }, '4.4': { short: 'P5DXiI3nqd8' },
+    '4.5': { short: 'TbietugZvTc' }, '4.6': { short: '7VsHr9oyRV0' }
   };
   // Team labs, one per unit, from the self-study course (/networking/), each built on the unit scenario of the course
   // framework. Shown as a "Unit lab" row on the course page and in the teacher kit. Keys and setup notes: /networking/teachers/.
@@ -93,7 +93,7 @@
   };
   APN.LAB_KEYS = '/networking/teachers/';
   // sim = a browser lab (lab.html?unit=N, data in labs/unitN.js), scored out of 100 and saved as reviews.labN.
-  APN.UNIT_VIDEOS = { 1: 'eGnixcxZDX0', 2: 'kq9Vcha5rpk', 3: 'AvAjijpaVUk', 4: 'bwXPEc5PHGo' };
+  APN.UNIT_VIDEOS = { 1: 'MVMnDmaN914', 2: 's42axRh3K3I', 3: 'x8lsFXba5Xg', 4: 'jMyvRzbc2Ow' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
   // assets/ai/apnetworking.json support. Rebuild with node tools/ai/build-puzzles.js after challenge edits.
   APN.AI_HINTS = true;
