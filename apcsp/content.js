@@ -161,10 +161,10 @@ window.AP_VIDEOS = {
     '1.2': '7RswqCwS4t0',
     '1.3': 'c0TWsFoZOc4',
     '1.4': 'yXGbNeXjEHE',
-    '2.1': 'VhO8gKfw4Hc',
-    '2.2': 'Vh90Y0onKoQ',
-    '2.3': 'QzPJ3N2PhRQ',
-    '2.4': 'lBbSXQ8cw5c',
+    '2.1': 'YkUGr4LcWDI',
+    '2.2': 'BrvowMxIsMo',
+    '2.3': 'pfKFkd9CKTc',
+    '2.4': 'bQG9bvpoyEk',
     '3.1': 'CA7016GA9x0',
     '3.2': '95THuCWQvwQ',
     '3.3': 'XOGBMPci4wU',
@@ -188,8 +188,8 @@ window.AP_VIDEOS = {
     '1.1': ['50pHRq0RJaM'],
     '1.2': ['voZljQtUiuU'],
     '1.3': ['cG_l37VE_6w'],
-    '2.1': ['eJ-xChlgzsE']
+    '2.1': ['7bs--V-mHAI']
   },
   // Review video for each Big Idea, shown on its card and under its last topic.
-  units: { 1: '03P7zSqePew', 2: 'wWikkcIrvWs', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' }
+  units: { 1: '03P7zSqePew', 2: 'erTLU5dGASU', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' }
 };
