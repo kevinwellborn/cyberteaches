@@ -72,18 +72,18 @@
   CY.openList = cls => (cls && Array.isArray(cls.cyOpen)) ? cls.cyOpen.map(String) : [CY.FIRST];
   // Videos from the CyberTeaches YouTube channel: short = in class (Watch slide / Learn step), long = homework.
   CY.VIDEOS = {
-    '1.1': { short: 'prpLC7ohABg', long: 'XX8NA2dA9QA' }, '1.2': { short: 'j4xlJywICwU', long: 'qnUEGd0f8Nw' },
-    '1.3': { short: 'bOFPI8XkjzM', long: '3N3jH85aUtw' }, '1.4': { short: 'xS1c9JsYWkY', long: 'QFn3t6HZzDE' },
-    '1.5': { short: 'WWfbUp8B-NI', long: 'eDbiZ9xM-V4' }, '2.1': { short: 'jwJAtdEA494', long: 'fKbkm9IuPqw' },
-    '2.2': { short: 'rvqNgftIpow', long: 'Z4Ww5pNqb1U' }, '2.3': { short: '4GrkAyGsWcY', long: 'GGUpd-LAC_w' },
-    '2.4': { short: '2NOYEgqdx94', long: 'W2hz-Lgn_70' }, '3.1': { short: 'Ctsi6FgZVrc', long: 'Ctsi6FgZVrc' },
-    '3.2': { short: 'amjrPynONo8', long: '69Elj1yXAGU' }, '3.3': { short: 'OgzsWc00zaA', long: 'ZpyCTM9dqIo' },
-    '3.4': { short: 'VzvG_ty33xo', long: 'Zg1w6D6AezY' }, '3.5': { short: 'bafzECoPbzA', long: '0Woa68ezgZc' },
-    '4.1': { short: 'Vu4mbULHH-Q', long: '8_ehy25hHGc' }, '4.2': { short: 'okdu8-JsjQE', long: '3Z8TzXQJOb4' },
-    '4.3': { short: 'cD7nCjhCT9Q', long: 's1y89J26jhE' }, '4.4': { short: 'UDA4yDvBChk', long: 'E5VCnUY2ZuU' },
-    '5.1': { short: 'CnPrMU_w0Yc', long: 'ccrQdqozDJ4' }, '5.2': { short: 'zcJ98cxQVBs', long: 'BHhZTQMtp2g' },
-    '5.3': { short: 'XVhPSRG65ys', long: 'UbNoLR8iT1I' }, '5.4': { short: '1IH07yh8wQI', long: 'Km2E5e1EAdo' },
-    '5.5': { short: 'HJ4QXPkBBac', long: 'NIf8b2bT15M' }, '5.6': { short: 'aKvTQhoxJog', long: 'NE7t4vTLB88' }
+    '1.1': { short: 'XX8NA2dA9QA' }, '1.2': { short: 'qnUEGd0f8Nw' },
+    '1.3': { short: '3N3jH85aUtw' }, '1.4': { short: 'QFn3t6HZzDE' },
+    '1.5': { short: 'eDbiZ9xM-V4' }, '2.1': { short: 'fKbkm9IuPqw' },
+    '2.2': { short: 'Z4Ww5pNqb1U' }, '2.3': { short: 'GGUpd-LAC_w' },
+    '2.4': { short: 'W2hz-Lgn_70' }, '3.1': { short: 'Ctsi6FgZVrc' },
+    '3.2': { short: '69Elj1yXAGU' }, '3.3': { short: 'ZpyCTM9dqIo' },
+    '3.4': { short: 'Zg1w6D6AezY' }, '3.5': { short: '0Woa68ezgZc' },
+    '4.1': { short: '8_ehy25hHGc' }, '4.2': { short: '3Z8TzXQJOb4' },
+    '4.3': { short: 's1y89J26jhE' }, '4.4': { short: 'E5VCnUY2ZuU' },
+    '5.1': { short: 'ccrQdqozDJ4' }, '5.2': { short: 'BHhZTQMtp2g' },
+    '5.3': { short: 'UbNoLR8iT1I' }, '5.4': { short: 'Km2E5e1EAdo' },
+    '5.5': { short: 'NIf8b2bT15M' }, '5.6': { short: 'NE7t4vTLB88' }
   };
   CY.UNIT_VIDEOS = { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: 'ioiBFcQEYWw', 4: '3FydmhkKYow', 5: '-_kSNBFyHgY' };
 })(typeof window !== 'undefined' ? window : globalThis);

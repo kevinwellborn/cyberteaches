@@ -264,30 +264,8 @@ window.AP_VIDEOS = {
   },
   // Other CyberTeaches videos for the same topic (shown under the main video).
   more: {
-    '1.1': ['prpLC7ohABg'],
-    '1.2': ['j4xlJywICwU'],
-    '1.3': ['bOFPI8XkjzM', 'OSlaLqERus4'],
-    '1.4': ['xS1c9JsYWkY'],
-    '1.5': ['WWfbUp8B-NI', 'w0SKEGIioJY'],
-    '2.1': ['jwJAtdEA494'],
-    '2.2': ['rvqNgftIpow'],
-    '2.3': ['4GrkAyGsWcY'],
-    '2.4': ['2NOYEgqdx94'],
-    '3.1': [],
-    '3.2': ['amjrPynONo8'],
-    '3.3': ['OgzsWc00zaA'],
-    '3.4': ['VzvG_ty33xo'],
-    '3.5': ['bafzECoPbzA'],
-    '4.1': ['Vu4mbULHH-Q'],
-    '4.2': ['okdu8-JsjQE'],
-    '4.3': ['cD7nCjhCT9Q'],
-    '4.4': ['UDA4yDvBChk'],
-    '5.1': ['CnPrMU_w0Yc'],
-    '5.2': ['zcJ98cxQVBs'],
-    '5.3': ['XVhPSRG65ys'],
-    '5.4': ['1IH07yh8wQI'],
-    '5.5': ['HJ4QXPkBBac'],
-    '5.6': ['aKvTQhoxJog']
+    // Older CyberTeaches videos were removed so each topic shows its book-free lesson video.
+
   },
   // Unit review videos: shown on the last topic of each unit and on the unit cards.
   units: { 1: 'M0ve3RCVx5A', 2: 'Ssy4H5yttmY', 3: 'ioiBFcQEYWw', 4: '3FydmhkKYow', 5: '-_kSNBFyHgY' }

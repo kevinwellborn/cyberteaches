@@ -185,10 +185,8 @@ window.AP_VIDEOS = {
   },
   // Other CyberTeaches videos for the same topic, shown under the main video.
   more: {
-    '1.1': ['50pHRq0RJaM'],
-    '1.2': ['voZljQtUiuU'],
-    '1.3': ['cG_l37VE_6w'],
-    '2.1': ['7bs--V-mHAI']
+    // Older CyberTeaches videos were removed so each topic shows its book-free lesson video.
+
   },
   // Review video for each Big Idea, shown on its card and under its last topic.
   units: { 1: '03P7zSqePew', 2: 'erTLU5dGASU', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' }
