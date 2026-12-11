@@ -41,8 +41,8 @@ const isLocked = id => {
   if(!inClass) return +id.split('.')[0] !== CSPC.FREE_UNIT;
   return !classOpen.has(id);
 };
-const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 5 open in a teacher\'s class: your teacher registers for a free teacher account, then you sign in and join the class.'
-  : !inClass ? 'Unit 1 is free for everyone. Units 2 to 5 open in a teacher\'s class: join your class with the code from your teacher.'
+const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 6 open in a teacher\'s class: your teacher registers for a free teacher account, then you sign in and join the class.'
+  : !inClass ? 'Unit 1 is free for everyone. Units 2 to 6 open in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens each lesson for your class when it is time. Ask your teacher!';
 
 // ---------- home ----------
@@ -82,7 +82,7 @@ function renderHome(){
       <div class="stars" title="Stars earned">${stars} ★</div></section>
     ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=apcsp">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
     ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=apcsp">Join your class</a> with the code from your teacher. Unit 1 is free for everyone.</p>` : ''}
-    ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 to 5, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Parents and homeschools:</b> <a href="../../homeschool/#start">get a free account</a>. <b>Students:</b> <a href="../?next=apcsp">sign in and join your class</a>.</div>` : ''}
+    ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 to 6, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Parents and homeschools:</b> <a href="../../homeschool/#start">get a free account</a>. <b>Students:</b> <a href="../?next=apcsp">sign in and join your class</a>.</div>` : ''}
     <p class="muted" style="margin:0">⭐ 3 stars = right on the first try · 2 stars = second try · 1 star = solved later. Your lesson score is out of 100.</p>
     ${CSPC.UNITS.map(u => {
       const os = CSPC.OUTLINE.filter(o => o.unit === u.u), ls = os.map(o => CSPC.get(o.id)).filter(Boolean);

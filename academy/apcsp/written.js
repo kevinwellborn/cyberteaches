@@ -54,6 +54,16 @@
         frame: 'This attack is called ___. It works by ___. Two ways to stay safe are ___ and ___.',
         points: ['Names the attack as phishing', 'Explains that it tricks the user into giving personal information such as a password, often with a fake link and a rushed message', 'Gives two reasonable protections (for example do not click the link and go to the real site, report the email, use multifactor authentication, use a strong unique password)'],
         sample: 'This attack is called phishing. It works by tricking a person into typing personal information, like a password, into a fake page, and it uses a scary deadline so the person does not stop to think. Two ways to stay safe are to not click the link and instead go to the real school site or ask a teacher, and to turn on multifactor authentication so a stolen password alone is not enough.'}
+    ],
+    6: [
+      { q: 'A "Reading Log" program stores the minutes read on each day in a list named minutes. A procedure countGoalDays(log, goal) loops through the list and counts the days with at least goal minutes. Describe two calls to countGoalDays that use different arguments. For each call, give the expected result and explain why the two calls give different results.',
+        frame: 'First call: ___, which returns ___ because ___. Second call: ___, which returns ___ because ___.',
+        points: ['Describes a first call with specific arguments (a list of values and a goal) and its correct expected result', 'Describes a second call with different arguments and its correct expected result', 'Explains the difference using the condition: a day is counted only when its minutes are greater than or equal to the goal'],
+        sample: 'First call: countGoalDays([30, 10, 45], 20), which returns 2 because 30 and 45 are at least 20, so the IF is true two times. Second call: countGoalDays([30, 10, 45], 50), which returns 0 because no value is at least 50, so the IF is never true and count stays 0. The results differ because the goal argument changes which days pass the condition.'},
+      { q: 'In the same Reading Log program, explain how the list minutes manages complexity. Describe what the program would need if it did not use a list, and what would have to change to track 30 days instead of 5.',
+        frame: 'The list minutes stores ___. Without it, the program would need ___. To track 30 days, ___.',
+        points: ['States what the list stores (the minutes read on each day) under one name', 'Explains that without the list the program would need a separate variable and separate comparison code for each day', 'Explains that with the list the same loop works for 30 days, while without it many variables and statements would have to be added'],
+        sample: 'The list minutes stores the minutes read on every day under one name. Without it, the program would need a separate variable for each day, such as day1 to day5, and a separate IF statement to check each one. To track 30 days with the list, only the number of inputs changes and the same FOR EACH loop still works, but without the list I would have to add 25 more variables and 25 more IF statements.'}
     ]
   };
 })();
