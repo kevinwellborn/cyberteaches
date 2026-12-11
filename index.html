@@ -148,8 +148,10 @@ a.card:hover,.card.wide:hover{transform:translateY(-3px);box-shadow:var(--shadow
 .shot img{display:block;width:100%;height:auto}
 
 
-.usmap{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
-.usmap h3{font-size:22px}
+.usmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.mapblock{padding:48px 0 0}
+.mapblock[hidden]{display:none}
+.usmap h3{font-size:26px}
 .usmap p{margin:8px 0 0;color:var(--muted)}
 .usmap .usmap-note{font-size:13px}
 .usmap .usmap-thanks{color:var(--ink-2);font-weight:600;margin-top:14px}
@@ -269,6 +271,13 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
   <div class="stat"><b>700+</b><span>Practice and exam questions</span></div>
   <div class="stat"><b>43</b><span>Hands-on labs</span></div>
 </div></div>
+
+<section class="block mapblock" id="usmap" hidden><div class="wrap">
+  <div class="usmap">
+    <div class="usmap-text"><h3>Teachers across the country</h3><p id="usmapLine"></p><ul class="usmap-top" id="usmapTop"></ul><p class="usmap-thanks">We are growing every day. Thank you to every teacher who has joined us. Happy teaching, and enjoy bringing cybersecurity to your students with CyberTeaches!</p><p class="usmap-note">Verified teachers by state. We show counts only, never names or schools.</p></div>
+    <div class="usmap-svg" id="usmapSvg" role="img"></div>
+  </div>
+</div></section>
 
 <section class="block vidblock" id="intro-videos"><div class="wrap">
   <div class="head"><span class="eyebrow">Watch</span><h2>See our newest courses in a few minutes</h2><p>Short intro videos for teachers, students and families. Press play right here, then open the course.</p></div>
@@ -504,10 +513,6 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <a class="card" style="--c:var(--c-cyber)" href="academy/apcyber/"><h3>Follows the AP framework</h3><p>The AP courses follow the College Board course framework unit by unit, with AP-style practice questions and full practice exams.</p><span class="go">See the AP Cybersecurity course →</span></a>
     <a class="card" style="--c:var(--c-sec)" href="privacy/"><h3>Student privacy first</h3><p>No third-party ads and no selling student data. Pages students learn on load no analytics or trackers. Districts can read our privacy details and request a data privacy agreement.</p><span class="go">Read our privacy promise →</span></a>
     <a class="card" style="--c:var(--c-award)" href="about/"><h3>Made by a teacher</h3><p>Written by Kevin Wellborn, a computer science and cybersecurity teacher for nearly 20 years and an AP CSP Reader. Free for teachers and students.</p><span class="go">About CyberTeaches →</span></a>
-  </div>
-  <div class="usmap" id="usmap" hidden>
-    <div class="usmap-text"><h3>Teachers across the country</h3><p id="usmapLine"></p><ul class="usmap-top" id="usmapTop"></ul><p class="usmap-thanks">We are growing every day. Thank you to every teacher who has joined us. Happy teaching, and enjoy bringing cybersecurity to your students with CyberTeaches!</p><p class="usmap-note">Verified teachers by state. We show counts only, never names or schools.</p></div>
-    <div class="usmap-svg" id="usmapSvg" role="img"></div>
   </div>
   <div class="ctas" style="margin-top:24px"><a class="btn primary" href="privacy/districts/">Privacy details for districts</a><a class="btn line" href="teachers/">Guide for teachers</a></div>
 </div></section>
