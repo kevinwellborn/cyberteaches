@@ -118,7 +118,7 @@ ${toolbar(L, 'plan')}
       <h2>Materials</h2>
       <ul>
         <li>Projector and the <a href="slides.html">Lesson ${L.id} slides</a> (the class video is built into slide 4)</li>
-        ${v.short ? `<li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=${v.short}" target="_blank" rel="noopener">short lesson video</a> (in class)${v.long ? ` and <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">the longer "explained" video</a> (homework)` : ''}</li>` : ''}
+        ${v.short ? `<li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=${v.short}" target="_blank" rel="noopener">lesson video</a> (in class)${v.long ? ` and <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">the longer "explained" video</a> (homework)` : ''}</li>` : ''}
         <li>Printed <a href="classwork.html">Lesson ${L.id} classwork</a>, one per student (answer key for the teacher)</li>
         <li>Student devices signed in at <b>cyberteaches.com/academy/apcyber</b>, Lesson ${L.id} (${n} challenges)</li>
       </ul>
