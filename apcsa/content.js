@@ -205,12 +205,12 @@ window.AP_VIDEOS = {
   channelUrl: 'https://www.youtube.com/@cyberteaches',
   // Main CyberTeaches video for each topic (newest upload).
   topics: {
-    '1.1': 'yfyUabf1c0A',
-    '1.2': 'DAXGo2MsSzw',
-    '1.3': 'X5TnU42Og_4',
-    '1.4': 'JVZ_c5Rkca0',
-    '1.5': 'rVKMSQm-nEM',
-    '1.6': 'PYLSjDnfs5k'
+    '1.1': 'dFnyu6XmZ5k',
+    '1.2': 'Mncr8A07djA',
+    '1.3': 'jQ_vLGNIxvE',
+    '1.4': 'aoFOvXRW5eQ',
+    '1.5': 'OwaiSDt5LHA',
+    '1.6': 'QLZkoWGvOzc'
   },
   // Other CyberTeaches videos for the same topic, shown under the main video.
   more: {
