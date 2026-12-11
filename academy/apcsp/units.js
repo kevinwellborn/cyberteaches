@@ -83,7 +83,12 @@ CSPC.FREE_UNIT = 1;
     '1.1': { short: 'xygmP-YHbdg' },   // short = shorter review video (in class), long = "... Explained" (homework)
     '1.2': { short: '7RswqCwS4t0' }, '1.3': { short: 'c0TWsFoZOc4' },
     '1.4': { short: 'yXGbNeXjEHE' },
-    '2.1': { short: 'YkUGr4LcWDI' }, '2.2': { short: 'BrvowMxIsMo' }, '2.3': { short: '5h7yF_SltLc' }, '2.4': { short: 'bQG9bvpoyEk' }
+    '2.1': { short: 'YkUGr4LcWDI' }, '2.2': { short: 'BrvowMxIsMo' }, '2.3': { short: '5h7yF_SltLc' }, '2.4': { short: 'bQG9bvpoyEk' },
+    '3.1': { short: 'iugwRoSYVKs' }, '3.2': { short: 'rE5OKReLTQM' }, '3.3': { short: 'FEtYdM11XNE' }, '3.4': { short: '_2_mu2gaSkU' },
+    '3.5': { short: 'aQ8RrholY5k' }, '3.6': { short: 'wiKOFHGvx78' }, '3.7': { short: 'G2fFQFAdHvY' }, '3.8': { short: 'LPO_98fEJ0E' },
+    '3.9': { short: 'rzQudcB_SMA' }, '3.10': { short: 'ViruKjXtUTs' }, '3.11': { short: 'n6T2wXd-SDs' }, '3.12': { short: '8P5aFsLoNm0' },
+    '3.13': { short: 'ZS1dArf--is' }, '3.14': { short: '3AuEhC9JW1A' }, '3.15': { short: 'e91Ix7SsACU' }
+    // 3.16-3.18 have no book-free lesson video on the channel yet: the lesson page and slides then use the Learn step instead.
   };
   CSPC.UNIT_VIDEOS = { 1: '03P7zSqePew', 2: 'erTLU5dGASU', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.11 Lesson Plan · Binary Search</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 3.11</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP CSP Classroom Edition · Unit 3: Algorithms and Programming</span><h1>Lesson 3.11: Binary Search</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 3 · Algorithms and Programming<br><b>Online</b> Lesson 3.11: Learn step + 12 challenges, CyberTeaches video</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn binary search through the number guessing game and then on sorted lists. They step through searches by checking the middle and discarding half, explain why sorted data is required, and compare the worst case number of checks with linear search for growing list sizes.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Describe the steps of binary search.</li><li>Carry out a binary search on a small sorted list.</li><li>Explain why the list must be sorted.</li><li>Estimate the maximum number of checks for a list of a given size.</li><li>Choose between linear and binary search for a situation.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Algorithms and program development:</b> explain how a search algorithm works.</li><li><b>Code analysis:</b> compare the number of steps algorithms take.</li><li><b>Computational solution design:</b> choose an algorithm that fits the data.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3B-AP-10</b> Use and adapt classic algorithms to solve computational problems.</li><li><b>3B-AP-11</b> Evaluate algorithms in terms of their efficiency, correctness, and clarity.</li><li><b>3A-AP-13</b> Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Software and Systems Development pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 10.0</b> Technical Knowledge and Skills: apply the technical knowledge and skills of the industry sector.</li><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 2.0</b> Communications: acquire and use accurate vocabulary and communicate clearly in oral, written and visual forms.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: play the guessing game using &quot;higher&quot;, &quot;lower&quot;, &quot;middle&quot;.</li><li><b>ELD-SC.Explain</b> Use the frame &quot;The middle is ___, so I keep the ___ half&quot;.</li><li><b>ELD-SC.Argue</b> Compare the two searches using &quot;faster&quot; and &quot;works when&quot;</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>binary search</b></td><td>a search that repeatedly checks the middle of a sorted list and discards half</td><td lang="es">búsqueda binaria</td></tr><tr><td><b>linear search</b></td><td>a search that checks each element in order</td><td lang="es">búsqueda lineal</td></tr><tr><td><b>sorted</b></td><td>arranged in order, such as smallest to largest or A to Z</td><td lang="es">ordenado</td></tr><tr><td><b>target</b></td><td>the value being searched for</td><td lang="es">objetivo</td></tr><tr><td><b>middle element</b></td><td>the element halfway through the part being searched</td><td lang="es">elemento del medio</td></tr><tr><td><b>worst case</b></td><td>the input that makes an algorithm do the most work</td><td lang="es">peor caso</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 3.11 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=n6T2wXd-SDs" target="_blank" rel="noopener">lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 3.11 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcsp</b>, Lesson 3.11 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 3.11 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP CSP tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Guess my number <span class="sl">Slide 3</span></td><td>Play with a partner. Count your guesses. What strategy needs the fewest? Reveal: Guess the middle every time. You need at most 7 guesses for 1 to 100, because each guess removes half of the numbers.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 3.11 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 7</span></td><td>Binary search; Sorted data only; Halving is powerful. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>How many checks at most? <span class="sl">Slide 8</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 9</span></td><td>Students read the Learn step for Lesson 3.11 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Binary search checks the middle of a sorted list and throws away half each time. It only works on sorted data, and it needs far fewer checks than linear search on large lists.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 9</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 10</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 11</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 12</span></td><td>Searching for 5: which value is checked first? Which half is kept? Why must the list be sorted?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;Binary search works on any list.&quot; Only on sorted data.</li><li>&quot;Binary search is only for numbers.&quot; It works for anything that can be put in order, like names.</li><li>&quot;Binary search always finds it on the first try.&quot; It may take several halvings, but far fewer than linear search.</li></ul>
+      <h2>Career connection</h2>
+      <p>Databases and search tools use sorted indexes and binary search style lookups to find one record among millions in an instant.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “The middle element is ___, so I keep the ___ half.” “Binary search needs the list to be ___ because ___.” “Binary search is faster because ___.” “Linear search is the only choice when ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 3.12: Calling Procedures.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP CSP Classroom Edition · cyberteaches.com/academy/apcsp · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

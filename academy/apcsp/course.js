@@ -113,9 +113,13 @@ function certRow(u){
     <span class="st">${got ? '🏅 Earned' : `${sol}/${tot}`}</span></a>`;
 }
 function reviewQs(u){
-  const out = [];
-  CSPC.LESSONS.filter(L => L.unit === u).forEach(L => {
-    ((L.teacher || {}).classwork || {}).D && L.teacher.classwork.D.forEach((d, i) => out.push({id: L.id + '-d' + i, lesson: L.id, q: d.q, a: d.a, c: d.c}));
+  // A long unit (Unit 3 has 18 lessons) would make a 90-question quiz, so it takes one exam question per lesson and a
+  // vocabulary question for every other lesson (about 27 questions). Units of 6 lessons or fewer use every question.
+  const out = [], ls = CSPC.LESSONS.filter(L => L.unit === u), long = ls.length > 6;
+  ls.forEach((L, k) => {
+    const D = ((L.teacher || {}).classwork || {}).D || [], pick = hash(L.id + 'd') % (D.length || 1);
+    D.forEach((d, i) => { if(!long || i === pick) out.push({id: L.id + '-d' + i, lesson: L.id, q: d.q, a: d.a, c: d.c}) });
+    if(long && k % 2) return;
     const v = L.vocab[hash(L.id) % L.vocab.length], others = shuffle(L.vocab.filter(w => w !== v), hash(L.id + 'v')).slice(0, 3).map(w => w[0]);
     out.push({id: L.id + '-v', lesson: L.id, q: `Which word means: "${v[1]}"?`, a: [v[0], ...others], c: 0});
   });
