@@ -815,6 +815,75 @@
    }
   ]
  },
+ "ucsp4": {
+  "name": "Unit 4 Review",
+  "title": "Computer Systems and Networks",
+  "course": "AP CSP Classroom Edition (AP Computer Science Principles for high school students)",
+  "lessons": [
+   "4.1",
+   "4.2",
+   "4.3"
+  ],
+  "page": "/academy/apcsp/#R4",
+  "questions": [
+   {
+    "q": "A video call between two cities keeps working even after a storm cuts one of the cables between them. Explain what fault tolerance is and how the design of the Internet made the call keep working. Then give one cost of building a network this way.",
+    "frame": "Fault tolerance means ___. The call kept working because ___. One cost is ___.",
+    "points": [
+     "Defines fault tolerance as a system continuing to work when part of it fails",
+     "Explains that redundancy (more than one path) lets routers send packets along a different route",
+     "Gives a reasonable cost, such as extra cables, devices or money needed for redundant paths"
+    ],
+    "sample": "Fault tolerance means a system keeps working even when a part of it fails. The call kept working because the Internet is redundant: there is more than one path between the two cities, so routers sent the packets along a different route. One cost is that redundancy needs extra cables and routers, which cost more money to build and maintain."
+   },
+   {
+    "q": "A program needs to resize 1,000 photos. A student says, \"If I use 4 processors at the same time instead of 1, it will always be exactly 4 times faster.\" Explain what parallel computing is and why the student is not completely right.",
+    "frame": "Parallel computing means ___. The student is not completely right because ___.",
+    "points": [
+     "Defines parallel computing as splitting a program into parts that run at the same time on more than one processor",
+     "Explains that some part of the work is sequential (must run in order, such as loading the list or combining results) and is not sped up",
+     "Concludes that the speedup is limited, so it is less than 4 times"
+    ],
+    "sample": "Parallel computing means breaking a program into smaller parts and running some of them at the same time on more than one processor. The student is not completely right because some steps are sequential, such as reading the list of photos and saving the final report, and those steps take the same time no matter how many processors are used. The total time is the sequential part plus the parallel part, so the program is faster but less than 4 times faster."
+   }
+  ]
+ },
+ "ucsp5": {
+  "name": "Unit 5 Review",
+  "title": "Impact of Computing",
+  "course": "AP CSP Classroom Edition (AP Computer Science Principles for high school students)",
+  "lessons": [
+   "5.1",
+   "5.2",
+   "5.3",
+   "5.4",
+   "5.5",
+   "5.6"
+  ],
+  "page": "/academy/apcsp/#R5",
+  "questions": [
+   {
+    "q": "A city makes a free app that shows the location of every bus in real time. Describe one beneficial effect and one harmful effect of this computing innovation, and explain how the digital divide could affect who gets the benefit.",
+    "frame": "One benefit is ___. One harm is ___. The digital divide matters because ___.",
+    "points": [
+     "Describes a reasonable beneficial effect (for example riders save time or plan trips better)",
+     "Describes a reasonable harmful effect (for example privacy of driver or rider location data, less help for people at stops, or people depending on the app)",
+     "Explains that people without a smartphone, data plan or reliable Internet cannot use the app, so they do not get the benefit"
+    ],
+    "sample": "One benefit is that riders can see when the bus will come, so they waste less time waiting. One harm is that location data about buses and riders could be collected and used to track people. The digital divide matters because people who do not have a smartphone or a data plan cannot use the app, so the people who may need the bus most could get the least benefit."
+   },
+   {
+    "q": "A student gets an email that says, \"Your school account will be deleted today. Click this link and type your password to keep it.\" Name this kind of attack, explain how it works, and describe two things the student can do to keep the account safe.",
+    "frame": "This attack is called ___. It works by ___. Two ways to stay safe are ___ and ___.",
+    "points": [
+     "Names the attack as phishing",
+     "Explains that it tricks the user into giving personal information such as a password, often with a fake link and a rushed message",
+     "Gives two reasonable protections (for example do not click the link and go to the real site, report the email, use multifactor authentication, use a strong unique password)"
+    ],
+    "sample": "This attack is called phishing. It works by tricking a person into typing personal information, like a password, into a fake page, and it uses a scary deadline so the person does not stop to think. Two ways to stay safe are to not click the link and instead go to the real school site or ask a teacher, and to turn on multifactor authentication so a stolen password alone is not enough."
+   }
+  ]
+ },
  "uapn1": {
   "name": "Unit 1 Review",
   "title": "Managing My Connections",
