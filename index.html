@@ -274,7 +274,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 
 <section class="block mapblock" id="usmap" hidden><div class="wrap">
   <div class="usmap">
-    <div class="usmap-text"><h3>Teachers across the country</h3><p id="usmapLine"></p><ul class="usmap-top" id="usmapTop"></ul><p class="usmap-thanks">We are growing every day. Thank you to every teacher who has joined us. Happy teaching, and enjoy bringing cybersecurity to your students with CyberTeaches!</p><p class="usmap-note">Verified teachers by state. We show counts only, never names or schools.</p></div>
+    <div class="usmap-text"><h3>Teachers across the country</h3><p>Teachers across the country have already started using CyberTeaches in their classrooms.</p><p class="usmap-thanks">We are growing every day. Thank you to every teacher who has joined us. Happy teaching, and enjoy bringing cybersecurity to your students with CyberTeaches!</p><p class="usmap-note">Verified teachers only. We never show names, schools or cities.</p></div>
     <div class="usmap-svg" id="usmapSvg" role="img"></div>
   </div>
 </div></section>
@@ -546,16 +546,11 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
       box.querySelectorAll('path[data-state]').forEach(function(p){
         var n = p.getAttribute('data-state'), c = counts[n];
         var t = document.createElementNS('http://www.w3.org/2000/svg', 'title');
-        t.textContent = n + (c ? ': ' + c + ' teacher' + (c > 1 ? 's' : '') : '');
+        t.textContent = n;
         p.appendChild(t);
         if (c) { p.classList.add('on'); p.style.fill = color[n] }
       });
-      var teachers = num(f.teachers), outside = num(f.outside), inUS = names.reduce(function(s, n){ return s + counts[n] }, 0);
       box.setAttribute('aria-label', 'Map of the United States. States with CyberTeaches teachers: ' + names.slice().sort().join(', ') + '.');
-      document.getElementById('usmapLine').textContent = inUS + ' verified teachers in ' + names.length + ' states'
-        + (outside ? ', plus ' + outside + ' outside the US,' : '') + ' are signed up to teach with CyberTeaches.';
-      document.getElementById('usmapTop').innerHTML = names.slice(0, 6).map(function(n){
-        return '<li style="background:' + color[n] + '">' + esc(n) + ' · ' + counts[n] + '</li>' }).join('');
       document.getElementById('usmap').hidden = false;
     });
   }).catch(function(){});
