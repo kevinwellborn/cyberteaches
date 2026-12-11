@@ -163,7 +163,7 @@ window.AP_VIDEOS = {
     '1.4': 'yXGbNeXjEHE',
     '2.1': 'YkUGr4LcWDI',
     '2.2': 'BrvowMxIsMo',
-    '2.3': 'pfKFkd9CKTc',
+    '2.3': '5h7yF_SltLc',
     '2.4': 'bQG9bvpoyEk',
     '3.1': 'iugwRoSYVKs',
     '3.2': 'rE5OKReLTQM',
