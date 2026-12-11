@@ -492,6 +492,34 @@
    }
   }
  },
+ "cspclass-3": {
+  "exam": "AP CSP Classroom Edition, Unit 3 Review: Algorithms and Programming",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A list named temps holds the high temperature for each day of a month. Describe an algorithm, in words or pseudocode, that finds how many days were hotter than 90 degrees. Name the variable you use to count, the kind of loop you use, and the condition you check.",
+    "points": [
+     "Starts a counter variable at 0 before the loop",
+     "Uses a loop that visits every element of the list (for example FOR EACH t IN temps)",
+     "Checks the condition t > 90 and adds 1 to the counter when it is true, then displays the counter after the loop"
+    ],
+    "sample": "First I set count to 0. Then I use a FOR EACH loop to visit every temperature t in temps. Inside the loop I check IF (t > 90), and when it is true I set count to count + 1. At the end I display count, which is the number of days hotter than 90 degrees."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A school has a list of 2,000 student ID numbers sorted from smallest to largest. Compare linear search and binary search for finding one ID. Explain how each one works, about how many IDs each checks in the worst case, and what would have to be true about the list for binary search to work.",
+    "points": [
+     "Explains linear search (check each element in order) with a worst case of 2,000 checks",
+     "Explains binary search (check the middle, discard the half that cannot contain the target, repeat) with a worst case of about 11 checks",
+     "States that binary search requires the list to be sorted"
+    ],
+    "sample": "Linear search works by checking each ID in order from the start, and in the worst case it checks all 2,000 IDs. Binary search works by checking the middle ID, throwing away the half that cannot contain the target, and repeating, so in the worst case it checks about 11 IDs because 2 to the power 11 is 2,048. Binary search only works if the list is sorted, which this list is."
+   }
+  }
+ },
  "apnclass-1": {
   "exam": "AP Networking Classroom Edition, Unit 1 Review: Managing My Connections",
   "course": "AP Networking",

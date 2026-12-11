@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.5 Lesson Plan · Boolean Expressions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 3.5</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP CSP Classroom Edition · Unit 3: Algorithms and Programming</span><h1>Lesson 3.5: Boolean Expressions</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 3 · Algorithms and Programming<br><b>Online</b> Lesson 3.5: Learn step + 12 challenges, CyberTeaches video</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students evaluate Boolean expressions built from relational operators and the logical operators NOT, AND and OR. They use truth tables, translate everyday rules such as &quot;at least&quot; and &quot;both&quot; into expressions, and practice equivalent forms like NOT (x &gt; 5) and x ≤ 5.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Evaluate comparisons with =, ≠, &gt;, &lt;, ≥ and ≤.</li><li>Evaluate expressions with NOT, AND and OR.</li><li>Complete a truth table for AND and OR.</li><li>Translate a rule in words into a Boolean expression.</li><li>Recognize equivalent Boolean expressions.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Code analysis:</b> evaluate Boolean expressions.</li><li><b>Algorithms and program development:</b> write conditions for a rule.</li><li><b>Computational solution design:</b> translate requirements into logic.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-AP-15</b> Justify the selection of specific control structures when tradeoffs involve implementation, readability, and program performance.</li><li><b>3A-AP-13</b> Create prototypes that use algorithms to solve computational problems by leveraging prior student knowledge and personal interests.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Software and Systems Development pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 10.0</b> Technical Knowledge and Skills: apply the technical knowledge and skills of the industry sector.</li><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 2.0</b> Communications: acquire and use accurate vocabulary and communicate clearly in oral, written and visual forms.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: state rules with &quot;both ... and ...&quot; or &quot;either ... or ...&quot;.</li><li><b>ELD-SC.Explain</b> Use the frame &quot;___ is true because ___&quot;.</li><li><b>ELD-SC.Argue</b> Complete a truth table with a partner</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>Boolean value</b></td><td>true or false</td><td lang="es">valor booleano</td></tr><tr><td><b>Boolean expression</b></td><td>an expression that evaluates to true or false</td><td lang="es">expresión booleana</td></tr><tr><td><b>relational operator</b></td><td>compares two values: =, ≠, &gt;, &lt;, ≥, ≤</td><td lang="es">operador relacional</td></tr><tr><td><b>logical operator</b></td><td>NOT, AND, OR: combine or flip Boolean values</td><td lang="es">operador lógico</td></tr><tr><td><b>AND</b></td><td>true only when both sides are true</td><td lang="es">Y</td></tr><tr><td><b>OR</b></td><td>true when at least one side is true</td><td lang="es">O</td></tr><tr><td><b>NOT</b></td><td>flips true to false and false to true</td><td lang="es">NO</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 3.5 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=aQ8RrholY5k" target="_blank" rel="noopener">lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 3.5 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcsp</b>, Lesson 3.5 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 3.5 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP CSP tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Stand up if... <span class="sl">Slide 3</span></td><td>Which rule made more people stand? Why? Reveal: OR is true for more people because only one part needs to be true. AND needs both.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 3.5 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 7</span></td><td>Boolean expressions; NOT, AND, OR; Translate rules. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>True or false? <span class="sl">Slide 8</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 9</span></td><td>Students read the Learn step for Lesson 3.5 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Boolean expressions are true or false. Relational operators compare values. AND needs both sides true, OR needs at least one, NOT flips the value.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 9</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 10</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 11</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 12</span></td><td>(age ≥ 16) AND license (age ≥ 16) OR license NOT license</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;OR means only one side is true.&quot; OR is also true when both are true.</li><li>&quot;NOT (x &gt; 5) means x &lt; 5.&quot; It means x ≤ 5.</li><li>&quot;= stores a value.&quot; In AP pseudocode = compares; ← stores.</li></ul>
+      <h2>Career connection</h2>
+      <p>Search engines, spam filters and security rules all rely on Boolean logic: &quot;from a contact AND not marked as spam&quot;.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “___ is true because ___.” “A AND B is true only when ___.” “A OR B is false only when ___.” “NOT ___ is ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 3.6: Conditionals.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP CSP Classroom Edition · cyberteaches.com/academy/apcsp · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

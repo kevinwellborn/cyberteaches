@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.17 Classwork · Algorithmic Efficiency</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 3.17</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-17-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSP · Lesson 3.17 classwork</span><h1>Algorithmic Efficiency</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> efficiency</span><span>decision problem</span><span>optimization problem</span><span>reasonable time</span><span>unreasonable time</span><span>exponential</span><span>heuristic</span></div>
+  <h2>Part A · Growth table <span class="pts">Code analysis</span></h2>
+  <p class="instr">Fill in the number of steps.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">n</th><th>n steps</th><th>n² steps</th><th>2ⁿ steps</th></tr></thead>
+    <tbody><tr><td>1</td><td>2</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>4</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>8</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>10</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>16</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Count the steps <span class="pts">Code analysis</span></h2>
+  <pre class="logbox" style="">// Program 1
+FOR EACH x IN list
+{
+   DISPLAY(x)
+}
+
+// Program 2
+FOR EACH x IN list
+{
+   FOR EACH y IN list
+   {
+      DISPLAY(x * y)
+   }
+}</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">The list has 100 elements. How many times does DISPLAY run in each program?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Do these programs run in reasonable time? Explain.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Heuristic or exact? <span class="pts">Computational solution design</span></h2>
+  <p class="instr">Choose and explain.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Find the highest score in a list of 500 scores.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Find the best order to deliver packages to 80 houses.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Check whether a name is in a sorted list of 10,000 names.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Which number of steps is considered an unreasonable run time?</p><ol type="A"><li>n</li><li>n²</li><li>2ⁿ</li><li>100n</li></ol></div>
+  <div class="mc"><p><b>12.</b> Which is an optimization problem?</p><ol type="A"><li>Is 17 prime?</li><li>What is the cheapest way to ship 30 boxes?</li><li>Does the list contain 5?</li><li>Is the list sorted?</li></ol></div>
+  <div class="mc"><p><b>13.</b> A heuristic is most useful when:</p><ol type="A"><li>An exact solution can be found quickly</li><li>An exact solution would take an unreasonable amount of time</li><li>There is no problem to solve</li><li>The data is lossless</li></ol></div>
+  <div class="mc"><p><b>14.</b> A loop inside a loop over the same list of n items runs its inner statement about how many times?</p><ol type="A"><li>n</li><li>2n</li><li>n²</li><li>2ⁿ</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Describe a time you chose a &quot;good enough&quot; solution because the perfect one would take too long.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>efficiency</b> <span class="es" lang="es">(eficiencia)</span></li><li><b>decision problem</b> <span class="es" lang="es">(problema de decisión)</span></li><li><b>optimization problem</b> <span class="es" lang="es">(problema de optimización)</span></li><li><b>reasonable time</b> <span class="es" lang="es">(tiempo razonable)</span></li><li><b>unreasonable time</b> <span class="es" lang="es">(tiempo no razonable)</span></li></ol>
+    <ol class="mm" type="a"><li>a problem with a yes or no answer</li><li>steps that grow like a polynomial, such as n or n²</li><li>steps that grow exponentially or like a factorial</li><li>how the number of steps an algorithm needs grows as the input grows</li><li>a problem that asks for the best solution among many</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 📈 Growth like 2ⁿ is called…</p><div class="opts"><span><b>a)</b> exponential</span><span><b>b)</b> linear</span><span><b>c)</b> sorted</span></div></div>
+  <div class="mc"><p><b>16.</b> 👍 A quick, good enough method is a…</p><div class="opts"><span><b>a)</b> heuristic</span><span><b>b)</b> bug</span><span><b>c)</b> byte</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>steps</span><span>reasonable</span><span>unreasonable</span><span>heuristic</span></div>
+  <p class="frame"><b>17.</b> Efficiency counts the <span class="gap"></span> an algorithm needs.</p>
+  <p class="frame"><b>18.</b> n² steps is a <span class="gap"></span> run time.</p>
+  <p class="frame"><b>19.</b> 2ⁿ steps is an <span class="gap"></span> run time.</p>
+  <p class="frame"><b>20.</b> A <span class="gap"></span> finds a good enough answer.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-17-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

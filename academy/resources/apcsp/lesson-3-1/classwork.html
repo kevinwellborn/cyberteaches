@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.1 Classwork · Variables and Assignments</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 3.1</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-1-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSP · Lesson 3.1 classwork</span><h1>Variables and Assignments</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> variable</span><span>assignment</span><span>value</span><span>data type</span><span>string</span><span>Boolean</span><span>trace</span></div>
+  <h2>Part A · Trace table <span class="pts">Code analysis</span></h2>
+  <p class="instr">Fill in the value of each variable after each line runs.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Line</th><th>m</th><th>n</th></tr></thead>
+    <tbody><tr><td>1</td><td>m ← 4</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>n ← m + 1</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>m ← n * 2</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>n ← m - n</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>m ← m + n</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Fix the swap <span class="pts">Code analysis</span></h2>
+  <pre class="logbox" style="">// Should swap the values of left and right
+left ← 7
+right ← 2
+left ← right
+right ← left</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What are left and right after this code runs? Why is that wrong?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Rewrite the last two lines (you may add lines) so the values are swapped.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · What type? <span class="pts">Algorithms and program development</span></h2>
+  <p class="instr">Write number, string or Boolean, and suggest a good variable name.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">The price of a movie ticket</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Whether a door is locked</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A student&#39;s last name</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> What is displayed? x ← 6, x ← x - 2, DISPLAY(x)</p><ol type="A"><li>6</li><li>4</li><li>2</li><li>-2</li></ol></div>
+  <div class="mc"><p><b>12.</b> After a ← 9, b ← a, a ← 1 run in order, what is the value of b?</p><ol type="A"><li>1</li><li>9</li><li>10</li><li>0</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which best describes the statement count ← count + 1?</p><ol type="A"><li>It checks whether count equals count + 1</li><li>It increases the value stored in count by 1</li><li>It creates a second variable</li><li>It causes an error</li></ol></div>
+  <div class="mc"><p><b>14.</b> Why is a temporary variable used when swapping two values?</p><ol type="A"><li>To make the program faster</li><li>To save one value before it is overwritten</li><li>To change the data type</li><li>It is not needed</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Where in real life is one value replaced by a newer one, like a variable?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>variable</b> <span class="es" lang="es">(variable)</span></li><li><b>assignment</b> <span class="es" lang="es">(asignación)</span></li><li><b>value</b> <span class="es" lang="es">(valor)</span></li><li><b>data type</b> <span class="es" lang="es">(tipo de dato)</span></li><li><b>string</b> <span class="es" lang="es">(cadena de texto)</span></li></ol>
+    <ol class="mm" type="a"><li>storing a value in a variable, written with ← in AP pseudocode</li><li>the kind of value: number, string, Boolean or list</li><li>text: an ordered sequence of characters</li><li>a named place in memory that holds one value at a time</li><li>the data stored in a variable, such as 7 or &quot;hello&quot;</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 📦 A named box that holds a value is a…</p><div class="opts"><span><b>a)</b> variable</span><span><b>b)</b> loop</span><span><b>c)</b> list</span></div></div>
+  <div class="mc"><p><b>16.</b> ⬅️ In AP pseudocode, the arrow ← means…</p><div class="opts"><span><b>a)</b> store this value</span><span><b>b)</b> is less than</span><span><b>c)</b> go back</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>variable</span><span>value</span><span>replaces</span><span>trace</span></div>
+  <p class="frame"><b>17.</b> A <span class="gap"></span> has a name and holds data.</p>
+  <p class="frame"><b>18.</b> The number 7 is a <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> A new assignment <span class="gap"></span> the old value.</p>
+  <p class="frame"><b>20.</b> To <span class="gap"></span> code, follow it line by line.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-1-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

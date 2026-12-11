@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.11 Slides · Binary Search</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP CSP · Unit 3 · Lesson 3.11</span>
+  <h1 style="margin:18px 0 22px">Binary Search</h1>
+  <p style="font-size:32px;max-width:940px">Finding a value fast in a sorted list by cutting it in half</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcsp</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Describe the steps of binary search.</li><li>Carry out a binary search on a small sorted list.</li><li>Explain why the list must be sorted.</li><li>Estimate the maximum number of checks for a list of a given size.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Guess my number</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">I am thinking of a number from 1 to 100.
+After each guess I say &quot;higher&quot;, &quot;lower&quot; or &quot;correct&quot;.
+What is your first guess?</div>
+  <p style="font-size:28px;margin:14px 0 0">Play with a partner. Count your guesses. What strategy needs the fewest?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Guess the middle every time. You need at most 7 guesses for 1 to 100, because each guess removes half of the numbers.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/n6T2wXd-SDs" title="CyberTeaches video: AP CSP 3.11" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/n6T2wXd-SDs</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Unit review video before the unit test: youtu.be/w4GluXj58RY.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Big idea</span>
+  <h2>Binary search</h2>
+  <div class="types"><div><b>1</b>Check the middle</div><div><b>2</b>Target smaller? Keep left</div><div><b>3</b>Target larger? Keep right</div><div><b>4</b>Repeat</div></div>
+  <div class="note">Walk through the 7-element example on the Learn page.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Requirement</span>
+  <h2>Sorted data only</h2>
+  <div style="font-size:30px"><p>Binary search needs the list to be <b>sorted</b>.</p><p>Not sorted? Use <b>linear search</b> (or sort first).</p></div>
+  <div class="note">Run binary search on an unsorted list to show it fail.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Speed</span>
+  <h2>Halving is powerful</h2>
+  <div class="types"><div><b>100 elements</b>About 7 checks</div><div><b>1,000</b>About 10</div><div><b>1,000,000</b>About 20</div><div><b>Double the list</b>One more check</div></div>
+  <div class="note">AP questions ask for the maximum number of checks. Teach: count how many times you can halve, or find the power of 2 just above n.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>How many checks at most?</h2>
+  <p class="sc"><b>1.</b> 7 elements <span class="reveal"><span class="tag">3</span></span></p>
+  <p class="sc"><b>2.</b> 15 elements <span class="reveal"><span class="tag">4</span></span></p>
+  <p class="sc"><b>3.</b> 63 elements <span class="reveal"><span class="tag">6</span></span></p>
+  <p class="sc"><b>4.</b> A linear search of 63 elements <span class="reveal"><span class="tag">63</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcsp</b> → Lesson <b>3.11</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Step through a search</li><li><b>Part B</b> Compare the searches</li><li><b>Part C</b> Which search?</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which is required for binary search?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>A list of numbers only</li><li>A sorted list</li><li>A list with fewer than 100 elements</li><li>A list with no repeated values</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> A sorted list</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <table class="pat"><thead><tr><th>Index</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead><tbody><tr><td>Value</td><td>2</td><td>5</td><td>11</td><td>14</td><td>20</td><td>26</td><td>33</td></tr></tbody></table>
+  <p style="font-size:28px;margin-top:16px">1. Searching for 5: which value is checked first? &nbsp; 2. Which half is kept? &nbsp; 3. Why must the list be sorted?</p>
+  <p class="reveal" style="font-size:26px">14 · the left half (2, 5, 11) · so that comparing with the middle tells which half can contain the target</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

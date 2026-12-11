@@ -120,7 +120,7 @@ ${toolbar(L, 'plan')}
 <article class="page">
   <header class="head">
     <div><span class="label">CyberTeaches · AP CSP Classroom Edition · Unit ${L.unit}: ${esc(u.title)}</span><h1>Lesson ${L.id}: ${esc(L.title)}</h1></div>
-    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> ${L.unit} · ${esc(u.title)}<br><b>Online</b> Lesson ${L.id}: Learn step + ${n} challenges, CyberTeaches videos</div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> ${L.unit} · ${esc(u.title)}<br><b>Online</b> Lesson ${L.id}: Learn step + ${n} challenges${v.short ? ', CyberTeaches video' : ''}</div>
   </header>
   <section class="cols">
     <div>
@@ -151,7 +151,7 @@ ${toolbar(L, 'plan')}
     <div>
       <h2>Materials</h2>
       <ul>
-        <li>Projector and the <a href="slides.html">Lesson ${L.id} slides</a> (the class video is built into slide 4)</li>
+        <li>Projector and the <a href="slides.html">Lesson ${L.id} slides</a> ${v.short ? '(the class video is built into slide 4)' : ''}</li>
         ${v.short ? `<li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=${v.short}" target="_blank" rel="noopener">lesson video</a> (in class)${v.long ? ` and <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">the longer "explained" video</a> (homework)` : ''}</li>` : ''}
         <li>Printed <a href="classwork.html">Lesson ${L.id} classwork</a>, one per student (answer key for the teacher)</li>
         <li>Student devices signed in at <b>cyberteaches.com/academy/apcsp</b>, Lesson ${L.id} (${n} challenges)</li>
@@ -172,7 +172,7 @@ ${toolbar(L, 'plan')}
     <tbody>
       <tr><td colspan="3"><b>Day 1</b></td></tr>
       <tr><td>6 min</td><td><b>Warm-up</b><br>${esc(T.warmup.title)} <span class="sl">Slide ${s.warm}</span></td><td>${esc(T.warmup.prompt)} Reveal: ${esc(T.warmup.reveal)}</td></tr>
-      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches ${L.id} <span class="sl">Slide ${s.video}</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>10 min</td><td><b>${v.short ? 'Video' : 'Read'}</b><br>${v.short ? 'CyberTeaches ' + L.id : 'Learn step ' + L.id} <span class="sl">Slide ${s.video}</span></td><td>${v.short ? 'Students watch the short video' : 'Students read the first card of the online Learn step with a partner'} and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
       <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides ${s.teachA} to ${s.teachB}</span></td><td>${T.teach.map(t => esc(t.title)).join('; ')}. Use the teacher notes on each slide (press N).</td></tr>
       <tr><td>8 min</td><td><b>Guided practice</b><br>${esc(T.guided.title)} <span class="sl">Slide ${s.guided}</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
       <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to ${half} <span class="sl">Slide ${s.online}</span></td><td>Students read the Learn step for Lesson ${L.id} and solve challenges 1 to ${half}. Circulate and ask students to explain the clue behind each answer.</td></tr>
@@ -242,12 +242,12 @@ function slides(L){
   ${scene(T.warmup.scene, true)}
   <p style="font-size:28px;margin:14px 0 0">${esc(T.warmup.prompt)}</p>
   <p class="reveal" style="font-size:27px;margin-top:12px">${esc(T.warmup.reveal)}</p>`, 'Students answer on paper or by voting. Click or press → to reveal.'),
-    sl(`  <span class="label kicker">Watch</span>
-  <h2>CyberTeaches video</h2>
+    sl(`  <span class="label kicker">${v.short ? 'Watch' : 'Read'}</span>
+  <h2>${v.short ? 'CyberTeaches video' : 'Read with a partner'}</h2>
   <div class="row" style="gap:28px;align-items:center">
     ${v.short ? `<div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/${v.short}" title="CyberTeaches video: AP CSP ${L.id}" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>` : ''}
-    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p>${v.short ? `<p class="muted" style="font-size:20px">youtu.be/${v.short}</p>` : ''}</div>
-  </div>`, `Pause to connect the video to the warm-up.${v.long ? ' Homework or review: the longer video youtu.be/' + v.long + '.' : ''}${CSPC.UNIT_VIDEOS[L.unit] ? ' Unit review video before the unit test: youtu.be/' + CSPC.UNIT_VIDEOS[L.unit] + '.' : ''}`),
+    <div class="grow" style="font-size:26px"><p style="margin-top:0">${v.short ? '<b>While you watch,</b> write down:' : `Open <b>Lesson ${L.id}</b> at cyberteaches.com/academy/apcsp and read the first Learn card. <b>While you read,</b> write down:`}</p><p>1. Two new ideas</p><p>2. One question</p>${v.short ? `<p class="muted" style="font-size:20px">youtu.be/${v.short}</p>` : ''}</div>
+  </div>`, `Pause to connect the ${v.short ? 'video' : 'reading'} to the warm-up.${v.long ? ' Homework or review: the longer video youtu.be/' + v.long + '.' : ''}${CSPC.UNIT_VIDEOS[L.unit] ? ' Unit review video before the unit test: youtu.be/' + CSPC.UNIT_VIDEOS[L.unit] + '.' : ''}`),
     ...T.teach.map(t => sl(`  <span class="label kicker">${esc(t.kicker)}</span>
   <h2>${esc(t.title)}</h2>
   ${t.html ? `<div style="font-size:30px">${t.html}</div>` : ''}${t.cards ? cards(t.cards) : ''}`, t.note || '')),

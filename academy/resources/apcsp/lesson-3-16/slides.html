@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.16 Slides · Simulations</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP CSP · Unit 3 · Lesson 3.16</span>
+  <h1 style="margin:18px 0 22px">Simulations</h1>
+  <p style="font-size:32px;max-width:940px">Using programs to model the real world</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcsp</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Define simulation and model.</li><li>Give reasons for using a simulation instead of a real experiment.</li><li>Explain the role of random numbers and repeated trials.</li><li>Identify simplifying assumptions in a simulation.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Fire drill</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">Your school practices fire drills.
+Nobody starts a real fire to practice.</div>
+  <p style="font-size:28px;margin:14px 0 0">Why is a drill used instead of the real thing? What does the drill leave out?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">A drill is safe and repeatable, like a simulation. It leaves out smoke, heat and panic, so it is not perfect. Simulations have the same strengths and limits.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Read</span>
+  <h2>Read with a partner</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    
+    <div class="grow" style="font-size:26px"><p style="margin-top:0">Open <b>Lesson 3.16</b> at cyberteaches.com/academy/apcsp and read the first Learn card. <b>While you read,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p></div>
+  </div>
+  <div class="note">Pause to connect the reading to the warm-up. Unit review video before the unit test: youtu.be/w4GluXj58RY.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Big idea</span>
+  <h2>Simulations</h2>
+  <div style="font-size:30px"><p>A <b>simulation</b> models something real so we can study it and <b>predict</b>.</p><p>It is an <b>abstraction</b>: some details are left out.</p></div>
+  <div class="note">Ask for examples: weather apps, flight simulators, sports video games.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Why</span>
+  <h2>Safer, cheaper, faster</h2>
+  <div class="types"><div><b>Dangerous</b>Crashes, fires, diseases</div><div><b>Expensive</b>Bridges, rockets</div><div><b>Slow</b>Climate, populations</div><div><b>Repeatable</b>Change settings and run again</div></div>
+  <div class="note">Have students give one new example for each card.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Careful</span>
+  <h2>Limits</h2>
+  <div class="types"><div><b>Assumptions</b>Every model simplifies</div><div><b>Left out</b>Missing factors cause errors</div><div><b>Bias</b>Results lean one way</div><div><b>Check</b>Compare with real data</div></div>
+  <div class="note">AP questions ask for a benefit or a limitation. The limitation is nearly always a simplifying assumption.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Benefit or limit?</h2>
+  <p class="sc"><b>1.</b> Run 10,000 trials in one second <span class="reveal"><span class="tag">Benefit: fast and repeatable</span></span></p>
+  <p class="sc"><b>2.</b> Assumes all cars drive the same speed <span class="reveal"><span class="tag">Limit: simplifying assumption</span></span></p>
+  <p class="sc"><b>3.</b> Test a flood without flooding a town <span class="reveal"><span class="tag">Benefit: safe</span></span></p>
+  <p class="sc"><b>4.</b> Ignores wind in a rocket model <span class="reveal"><span class="tag">Limit: a missing factor</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcsp</b> → Lesson <b>3.16</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Why simulate?</li><li><b>Part B</b> Read the simulation</li><li><b>Part C</b> Find the assumption</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which is a benefit of using a simulation?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>It is always perfectly accurate</li><li>It can test dangerous situations safely</li><li>It never needs to be checked</li><li>It removes the need for data</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> It can test dangerous situations safely</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">A simulation predicts how fast a rumor spreads in a school.
+It assumes every student tells exactly 2 friends each hour.</div>
+  <p style="font-size:28px;margin-top:16px">1. Name one benefit of using this simulation. &nbsp; 2. Name the simplifying assumption. &nbsp; 3. How could the result be checked?</p>
+  <p class="reveal" style="font-size:26px">It is fast and repeatable and harms no one · every student tells exactly 2 friends each hour · compare with real data, for example a survey</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

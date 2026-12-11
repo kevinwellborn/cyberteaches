@@ -24,6 +24,16 @@
         frame: 'The streaming company should use ____ compression because ____. The law office should use ____ compression because ____. Metadata for the movie could be ____ and for the contract could be ____.',
         points: ['Chooses lossy for streaming movies and explains the tradeoff: much smaller files and faster streaming, but some quality is lost and the original cannot be restored', 'Chooses lossless for contracts and explains that every detail must be restored exactly, even though the file is reduced less', 'Names a reasonable piece of metadata for each file, such as the movie length or title and the contract date or author'],
         sample: 'The streaming company should use lossy compression because it makes the movie files much smaller so they stream quickly, and losing a little picture quality is acceptable. The law office should use lossless compression because every word and signature must be restored exactly, even though the files will not shrink as much. Metadata for the movie could be its length, and for the contract it could be the date it was signed.'}
+    ],
+    3: [
+      {q: 'A list named temps holds the high temperature for each day of a month. Describe an algorithm, in words or pseudocode, that finds how many days were hotter than 90 degrees. Name the variable you use to count, the kind of loop you use, and the condition you check.',
+        frame: 'First I set ____ to 0. Then I use a ____ loop to visit ____. Inside the loop I check IF ____, and when it is true I ____. At the end I display ____.',
+        points: ['Starts a counter variable at 0 before the loop', 'Uses a loop that visits every element of the list (for example FOR EACH t IN temps)', 'Checks the condition t > 90 and adds 1 to the counter when it is true, then displays the counter after the loop'],
+        sample: 'First I set count to 0. Then I use a FOR EACH loop to visit every temperature t in temps. Inside the loop I check IF (t > 90), and when it is true I set count to count + 1. At the end I display count, which is the number of days hotter than 90 degrees.'},
+      {q: 'A school has a list of 2,000 student ID numbers sorted from smallest to largest. Compare linear search and binary search for finding one ID. Explain how each one works, about how many IDs each checks in the worst case, and what would have to be true about the list for binary search to work.',
+        frame: 'Linear search works by ____ and in the worst case checks ____ IDs. Binary search works by ____ and in the worst case checks about ____ IDs. Binary search only works if the list is ____.',
+        points: ['Explains linear search (check each element in order) with a worst case of 2,000 checks', 'Explains binary search (check the middle, discard the half that cannot contain the target, repeat) with a worst case of about 11 checks', 'States that binary search requires the list to be sorted'],
+        sample: 'Linear search works by checking each ID in order from the start, and in the worst case it checks all 2,000 IDs. Binary search works by checking the middle ID, throwing away the half that cannot contain the target, and repeating, so in the worst case it checks about 11 IDs because 2 to the power 11 is 2,048. Binary search only works if the list is sorted, which this list is.'}
     ]
   };
 })();
