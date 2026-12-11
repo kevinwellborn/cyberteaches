@@ -157,10 +157,10 @@ window.AP_VIDEOS = {
   channelUrl: 'https://www.youtube.com/@cyberteaches',
   // Main CyberTeaches video for each topic (newest upload).
   topics: {
-    '1.1': 'jTiniP8x9Jc',
-    '1.2': 's_MvoIPd99g',
-    '1.3': 'RbdmoU8o6u4',
-    '1.4': 'di8ciasHWAY',
+    '1.1': 'xygmP-YHbdg',
+    '1.2': '7RswqCwS4t0',
+    '1.3': 'c0TWsFoZOc4',
+    '1.4': 'yXGbNeXjEHE',
     '2.1': 'VhO8gKfw4Hc',
     '2.2': 'Vh90Y0onKoQ',
     '2.3': 'QzPJ3N2PhRQ',
@@ -191,5 +191,5 @@ window.AP_VIDEOS = {
     '2.1': ['eJ-xChlgzsE']
   },
   // Review video for each Big Idea, shown on its card and under its last topic.
-  units: { 1: '224FikLOwsY', 2: 'wWikkcIrvWs', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' }
+  units: { 1: '03P7zSqePew', 2: 'wWikkcIrvWs', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' }
 };

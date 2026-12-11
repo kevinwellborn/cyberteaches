@@ -80,11 +80,11 @@ CSPC.FREE_UNIT = 1;
   CSPC.openList = cls => (cls && Array.isArray(cls.cspOpen)) ? cls.cspOpen.map(String) : CSPC.freeIds();
   // Videos from the CyberTeaches YouTube channel: short = in class (Learn page / Watch slide), long = homework link.
   CSPC.VIDEOS = {
-    '1.1': { short: '50pHRq0RJaM', long: 'jTiniP8x9Jc' },   // short = shorter review video (in class), long = "... Explained" (homework)
-    '1.2': { short: 'voZljQtUiuU', long: 's_MvoIPd99g' }, '1.3': { short: 'cG_l37VE_6w', long: 'RbdmoU8o6u4' },
-    '1.4': { short: 'di8ciasHWAY' }   // only one 1.4 video on the channel so far
+    '1.1': { short: '50pHRq0RJaM', long: 'xygmP-YHbdg' },   // short = shorter review video (in class), long = "... Explained" (homework)
+    '1.2': { short: 'voZljQtUiuU', long: '7RswqCwS4t0' }, '1.3': { short: 'cG_l37VE_6w', long: 'c0TWsFoZOc4' },
+    '1.4': { short: 'yXGbNeXjEHE' }   // only one 1.4 video on the channel so far
   };
-  CSPC.UNIT_VIDEOS = { 1: '224FikLOwsY', 2: 'wWikkcIrvWs', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' };
+  CSPC.UNIT_VIDEOS = { 1: '03P7zSqePew', 2: 'wWikkcIrvWs', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
   // assets/ai/apcsp.json support . Rebuild with node tools/ai/build-puzzles.js after challenge edits.
   CSPC.AI_HINTS = true;
