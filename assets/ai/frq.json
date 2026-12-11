@@ -464,6 +464,34 @@
    }
   }
  },
+ "cspclass-2": {
+  "exam": "AP CSP Classroom Edition, Unit 2 Review: Data",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A parking garage uses a 6-bit counter to store how many cars are inside. Explain how many different values the counter can store, and what will happen when car number 64 enters. Then suggest one way to fix the problem.",
+    "points": [
+     "States that 6 bits give 2^6 = 64 different values, 0 to 63",
+     "Explains that 64 does not fit in 6 bits, so an overflow error happens and the stored count is wrong (for example it wraps to 0)",
+     "Gives a reasonable fix, such as using more bits (7 bits store up to 127) for the counter"
+    ],
+    "sample": "With 6 bits the counter can store 64 values, from 0 to 63. When the 64th car enters, an overflow error happens because the number 64 needs 7 bits, so the counter shows a wrong value such as 0. One fix is to use more bits for the counter, for example 8 bits, which can count up to 255."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A streaming company wants to send movies to phones, and a law office wants to store signed contracts. For each one, choose lossless or lossy compression and explain the tradeoff. Then name one piece of metadata each file could have.",
+    "points": [
+     "Chooses lossy for streaming movies and explains the tradeoff: much smaller files and faster streaming, but some quality is lost and the original cannot be restored",
+     "Chooses lossless for contracts and explains that every detail must be restored exactly, even though the file is reduced less",
+     "Names a reasonable piece of metadata for each file, such as the movie length or title and the contract date or author"
+    ],
+    "sample": "The streaming company should use lossy compression because it makes the movie files much smaller so they stream quickly, and losing a little picture quality is acceptable. The law office should use lossless compression because every word and signature must be restored exactly, even though the files will not shrink as much. Metadata for the movie could be its length, and for the contract it could be the date it was signed."
+   }
+  }
+ },
  "apnclass-1": {
   "exam": "AP Networking Classroom Edition, Unit 1 Review: Managing My Connections",
   "course": "AP Networking",

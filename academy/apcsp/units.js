@@ -82,7 +82,8 @@ CSPC.FREE_UNIT = 1;
   CSPC.VIDEOS = {
     '1.1': { short: 'xygmP-YHbdg' },   // short = shorter review video (in class), long = "... Explained" (homework)
     '1.2': { short: '7RswqCwS4t0' }, '1.3': { short: 'c0TWsFoZOc4' },
-    '1.4': { short: 'yXGbNeXjEHE' }   // only one 1.4 video on the channel so far
+    '1.4': { short: 'yXGbNeXjEHE' },
+    '2.1': { short: 'YkUGr4LcWDI' }, '2.2': { short: 'BrvowMxIsMo' }, '2.3': { short: '5h7yF_SltLc' }, '2.4': { short: 'bQG9bvpoyEk' }
   };
   CSPC.UNIT_VIDEOS = { 1: '03P7zSqePew', 2: 'erTLU5dGASU', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
