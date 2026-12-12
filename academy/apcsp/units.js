@@ -2,7 +2,7 @@
 // Shared by the course page (academy/apcsp/), the Teacher Dashboard tab and the teacher-resources generator (Node).
 // Unit and topic names follow the outline of the AP Computer Science Principles course framework (5 Big Ideas); every
 // explanation, challenge and question in this course is original CyberTeaches writing. The lesson content is in
-// lessons/u1.js ... u5.js, which call CSPC.lesson({...}).
+// lessons/u1.js ... u6.js (Unit 6 is the Create performance task project unit), which call CSPC.lesson({...}).
 (function(root){
   const CSPC = root.CSPC = root.CSPC || {};
   CSPC.NAME = 'AP CSP Classroom Edition';
@@ -16,7 +16,9 @@
     { u: 4, title: 'Computer Systems and Networks', color: '#C2417A', soft: '#F7E0EA',
       blurb: 'How the Internet works, how it keeps working when parts fail, and parallel and distributed computing.' },
     { u: 5, title: 'Impact of Computing', color: '#7A4FD0', soft: '#ECE4FA',
-      blurb: 'Good and harmful effects, the digital divide, bias, crowdsourcing, law and ethics, and staying safe online.' }
+      blurb: 'Good and harmful effects, the digital divide, bias, crowdsourcing, law and ethics, and staying safe online.' },
+    { u: 6, title: 'Create Performance Task', color: '#0F7B78', soft: '#D9EFEE',
+      blurb: 'The AP project: plan, build, test and record your own program, then practice the exam-day written responses.' }
   ];
   // Every lesson of the course (one per topic of the free study guide at /apcsp/). Lessons without a unit file entry
   // yet are shown as "Coming soon".
@@ -30,7 +32,8 @@
     ['3.17', 'Algorithmic Efficiency'], ['3.18', 'Undecidable Problems'],
     ['4.1', 'The Internet'], ['4.2', 'Fault Tolerance'], ['4.3', 'Parallel and Distributed Computing'],
     ['5.1', 'Beneficial and Harmful Effects'], ['5.2', 'Digital Divide'], ['5.3', 'Computing Bias'], ['5.4', 'Crowdsourcing'],
-    ['5.5', 'Legal and Ethical Concerns'], ['5.6', 'Safe Computing']
+    ['5.5', 'Legal and Ethical Concerns'], ['5.6', 'Safe Computing'],
+    ['6.1', 'Understanding the Create Task'], ['6.2', 'Planning Your Program'], ['6.3', 'Build, Test and Record'], ['6.4', 'Written Response Practice']
   ].map(([id, title]) => ({ id, title, unit: +id.split('.')[0] }));
   CSPC.LESSONS = CSPC.LESSONS || [];   // full lessons, in course order, added by the unit files
   CSPC.lesson = L => {

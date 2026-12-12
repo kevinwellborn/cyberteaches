@@ -453,6 +453,93 @@ function onlineAnswer(c){
   return String(c.ans[0]);
 }
 
+// ---------- Create Task Project Pack (Unit 6) ----------
+// A printable student pack for the Create performance task: what to submit, requirement checklist, planning sheet,
+// checkpoint log, test cases, video and Project Reference checklists, a practice scoring checklist and practice
+// written response prompts. No answers, so it is public. Rules are summarized in our own words (2026-27).
+const PACK = {
+  submit: [['Program code', 'A PDF of all your code. Credit any code, pictures or data that are not yours in comments.'], ['Video', 'Your program running: input, the program working, output. 1 minute or less, 30 MB or less, no voice, nothing that shows who you are.'], ['Personalized Project Reference', '4 screenshots of your code with no comments: your procedure, a call to it, your list being filled, your list being used.']],
+  reqs: ['INPUT from a user, a device, a file or online data', 'A LIST (or other collection) that makes the program easier to write or change', 'A PROCEDURE that I wrote, with a name and at least one PARAMETER', 'An ALGORITHM inside that procedure with SEQUENCING, SELECTION (IF) and ITERATION (a loop)', 'A CALL to my procedure', 'OUTPUT (text, picture, sound or movement) based on the input'],
+  rules: ['I may plan and write the program code with a partner.', 'I make my video and my Personalized Project Reference alone.', 'I credit code that is not mine (from a person, a website or an AI tool) in a comment, and I can explain every line.', 'After the official task starts, my teacher cannot help me write, fix or test my code.'],
+  plan: ['Program name and who will use it', 'Purpose: why does it exist? What problem or interest?', 'Function: what does it do when it runs?', 'Input', 'Output', 'My list: its name and what it stores', 'Without the list I would need…', 'My procedure: its name and parameter(s)', 'What my procedure does (loop + IF)'],
+  checks: [['1. Plan', '1', 'My planning sheet is complete'], ['2. Input and list', '2', 'Input is stored in my list'], ['3. Procedure', '2', 'My procedure has a parameter, an IF and a loop'], ['4. Call and output', '1', 'The call shows the right output'], ['5. Test', '1', 'Two different calls give the results I expected'], ['6. Record', '2', 'Video and 4 screenshots are ready and submitted']],
+  video: ['Shows input', 'Shows the program working', 'Shows output', '1 minute or less and 30 MB or less', 'No voice (captions are fine)', 'Nothing that shows who I am'],
+  ppr: ['Screenshot 1: my whole procedure (name, parameter, loop, IF)', 'Screenshot 2: a call to my procedure', 'Screenshot 3: data being stored in my list', 'Screenshot 4: the same list being used', 'No comments in any screenshot', 'The text is clear and easy to read', 'I made all four alone'],
+  score: [['1', 'Video', 'The video shows input, the program working and output, and follows the rules.'], ['2', 'Program requirements', 'The code has all six requirements.'], ['3', 'Written Response 1', 'I answer the question about my program\'s design, function or purpose clearly and exactly.'], ['4', 'Written Response 2(a)', 'I explain how my algorithm works and answer exactly what is asked about it.'], ['5', 'Written Response 2(b)', 'I describe testing or an error with specific calls, arguments and results.'], ['6', 'Written Response 2(c)', 'I explain how my list or my procedure manages complexity, with specific details.']],
+  prompts: [['Practice 1 · Design, function and purpose', 'State the purpose of your program. Then describe what a user does (the input) and what the program shows or does in return (the output).'], ['Practice 2(a) · Algorithm', 'Look at the IF inside your procedure. Explain what it decides. Then describe what your procedure would do differently if that condition were always true.'], ['Practice 2(b) · Errors and testing', 'Describe two calls to your procedure that use different arguments. Give the expected result of each call and explain why the results are different.'], ['Practice 2(c) · Abstraction', 'Explain how your list manages complexity. Describe what your program would need if it could not use a list.']]
+};
+function projectPack(){
+  const u = CSPC.unitOf(6), P = PACK, box = t => `<li style="list-style:none;margin:0 0 5px"><span style="display:inline-block;width:15px;height:15px;border:2px solid #33475b;border-radius:3px;vertical-align:-2px;margin-right:8px"></span>${esc(t)}</li>`;
+  const tbl = (heads, rows, w) => `<table class="pk"><thead><tr>${heads.map((h, i) => `<th${w && w[i] ? ` style="width:${w[i]}"` : ''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c === '' ? '&nbsp;' : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const lines = n => `<div class="wl">${'<i></i>'.repeat(n)}</div>`;
+  const hd = (k, t) => `<div class="head"><div><span class="label">AP CSP · Create Task Project Pack · ${k}</span><h1>${t}</h1></div><div class="name">Name ____________________<br>Date ____________</div></div>`;
+  return `${head('AP CSP Create Performance Task Project Pack · Planning Sheet, Checkpoints and Checklists', ['classwork'], `<style>
+:root{--lv:${u.color}}
+table.pk{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 12px}
+table.pk th,table.pk td{border:1.5px solid #9aa8b8;padding:6px 8px;text-align:left;vertical-align:top}
+table.pk th{background:#EAF4F3}
+.page h2{margin:14px 0 4px;font-size:18px} .page ul{margin:4px 0 10px;padding:0}
+.wl i{display:block;border-bottom:1.5px solid #9aa8b8;height:26px} .wl.tight i{height:19px}
+.page .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;border-bottom:3px solid ${u.color};padding-bottom:8px;margin-bottom:8px}
+.page .head h1{margin:2px 0 0;font-size:26px} .page .name{font-size:13px;white-space:nowrap;line-height:2}
+table.plan td:first-child{width:38%;font-weight:700} table.plan td{height:44px}
+.small{font-size:12.5px;color:#55606e}
+</style>`)}<body class="no-key">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Unit 6 · Create Task</span><span class="spacer"></span>
+  <a class="btn" href="project-pack.docx" download="ap-csp-create-task-project-pack.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a>
+  <button class="btn primary" onclick="print()">Print the pack</button>
+</div>
+<section class="page">${hd('Page 1', 'What I build and submit')}
+  <p>The <b>Create performance task</b> is your own program. It counts for 30% of your AP CSP score. You get at least 9 hours of class time. You upload three parts to the AP Digital Portfolio before the deadline your teacher gives you.</p>
+  <h2>Three parts to submit</h2>${tbl(['Part', 'What it is'], P.submit, ['30%'])}
+  <h2>My program must have all six</h2><ul>${P.reqs.map(box).join('')}</ul>
+  <h2>Rules I follow</h2><ul>${P.rules.map(box).join('')}</ul>
+  <p class="small">This pack is a CyberTeaches study aid written in our own words for the 2026-27 school year. Always follow the current official student directions from the College Board. ${FOOT}</p>
+</section>
+<section class="page">${hd('Page 2', 'Planning sheet and checkpoints')}
+  <h2>My plan</h2><table class="pk plan"><tbody>${P.plan.map(r => `<tr><td>${esc(r)}</td><td>&nbsp;</td></tr>`).join('')}</tbody></table>
+  <h2>Checkpoint log</h2>${tbl(['Checkpoint', 'Hours (about)', 'Done when…', 'Date done'], P.checks.map(r => [...r, '']), ['20%', '13%', '', '16%'])}
+</section>
+<section class="page">${hd('Page 3', 'Test, record and capture')}
+  <h2>Test cases for my procedure</h2><p>Choose arguments that make <b>different code run</b>. Write the expected result <b>before</b> you run the call.</p>
+  ${tbl(['Call with arguments', 'Expected result', 'Actual result', 'Which code ran? (IF true or false?)'], [['', '', '', ''], ['', '', '', ''], ['', '', '', '']].map(r => r.map(() => '')), ['30%', '18%', '18%'])}
+  <h2>One error I found and how I fixed it</h2>${lines(3)}
+  <h2>My video</h2><ul>${P.video.map(box).join('')}</ul>
+  <h2>My Personalized Project Reference</h2><ul>${P.ppr.map(box).join('')}</ul>
+</section>
+<section class="page">${hd('Page 4', 'Scoring checklist and written response practice')}
+  <h2>Six points (practice checklist)</h2>${tbl(['Point', 'For', 'I earn it when…'], P.score, ['8%', '26%'])}
+  <p class="small">A practice checklist in student language, not the official scoring guidelines.</p>
+  <h2>Practice written responses about MY program</h2><p>Use only your four screenshots. Name exact parts of your code. Write in full sentences on your own paper or in the Word copy.</p>
+  ${P.prompts.map(p => `<p style="margin:6px 0 0"><b>${esc(p[0])}.</b> ${esc(p[1])}</p><div class="wl tight">${'<i></i>'.repeat(2)}</div>`).join('')}
+</section>
+</body></html>
+`;
+}
+function projectPackDigital(){
+  const P = PACK, box = n => `<p>BOXTABLE</p><table><tr><td>${'&nbsp;<br>'.repeat(n - 1)}&nbsp;</td></tr></table>`;
+  const grid = (heads, rows) => `<p>GRIDTABLE</p><table><tr>${heads.map(h => `<th>${esc(h)}</th>`).join('')}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c === '' ? 'ANSWERCELL&nbsp;' : esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+  return `<!doctype html><html><head><meta charset="utf-8"></head><body>
+<h1>AP CSP · Create Task Project Pack</h1>
+<p>CyberTeaches · AP CSP Classroom Edition · Unit 6 (digital). Type in the shaded boxes. Written in our own words for the 2026-27 school year: always follow the current official student directions.</p>
+<p><b>Name:</b> ______________________ &nbsp; <b>Date:</b> ____________</p>
+<h2>Three parts to submit</h2>${grid(['Part', 'What it is'], P.submit)}
+<h2>My program must have all six (type X when done)</h2>${grid(['Done', 'Requirement'], P.reqs.map(r => ['', r]))}
+<h2>Rules I follow</h2>${P.rules.map(r => `<p>• ${esc(r)}</p>`).join('')}
+<p>PAGEBREAK</p><h2>My plan</h2>${grid(['Question', 'My plan'], P.plan.map(r => [r, '']))}
+<h2>Checkpoint log</h2>${grid(['Checkpoint', 'Hours (about)', 'Done when…', 'Date done'], P.checks.map(r => [...r, '']))}
+<p>PAGEBREAK</p><h2>Test cases for my procedure</h2><p>Choose arguments that make different code run. Write the expected result before you run the call.</p>
+${grid(['Call with arguments', 'Expected result', 'Actual result', 'Which code ran?'], [0, 1, 2].map(() => ['', '', '', '']))}
+<h2>One error I found and how I fixed it</h2>${box(3)}
+<h2>My video (type X when done)</h2>${grid(['Done', 'Check'], P.video.map(r => ['', r]))}
+<h2>My Personalized Project Reference (type X when done)</h2>${grid(['Done', 'Check'], P.ppr.map(r => ['', r]))}
+<p>PAGEBREAK</p><h2>Six points (practice checklist)</h2>${grid(['Point', 'For', 'I earn it when…'], P.score)}
+<h2>Practice written responses about MY program</h2><p>Use only your four screenshots. Name exact parts of your code.</p>
+${P.prompts.map(p => `<p><b>${esc(p[0])}.</b> ${esc(p[1])}</p>${box(5)}`).join('')}
+</body></html>`;
+}
+
 // ---------- index ----------
 function indexPage(){
   return `<!doctype html>
@@ -511,7 +598,7 @@ table.pace th{background:#F3F6F9}
     <h1>Teach AP Computer Science Principles, lesson by lesson</h1>
     <p>Every lesson comes with a two-period lesson plan (CSTA, California CTE and WIDA standards, vocabulary with Spanish), slides with teacher notes and the CyberTeaches video, and printable classwork with an English learner page. Answer keys open only for approved teachers. Students practice online with ${CSPC.count()} hands-on challenges, and you see their stars on the Teacher Dashboard.</p></section>
   <div class="how">
-    <div><b>1. Open the lesson</b>On the Teacher Dashboard, AP CSP tab. Unit 1 is free and open in new classes; open Units 2 to 5 lesson by lesson.</div>
+    <div><b>1. Open the lesson</b>On the Teacher Dashboard, AP CSP tab. Unit 1 is free and open in new classes; open Units 2 to 6 lesson by lesson. Unit 6 is the Create performance task project.</div>
     <div><b>2. Teach with the slides</b>Warm-up, video, key ideas and guided practice. Press N for notes.</div>
     <div><b>3. Students practice online</b>A Learn step and at least 10 challenges per lesson, with stars and ranks.</div>
     <div><b>4. Classwork and exit ticket</b>Parts A to D plus a language page. Print the answer key when signed in as a teacher.</div>
@@ -519,10 +606,11 @@ table.pace th{background:#F3F6F9}
   ${CSPC.UNITS.map(u => `<div class="unit"><i style="background:${u.color}"></i>Unit ${u.u}: ${esc(u.title)}</div>
   <div class="grid">${CSPC.OUTLINE.filter(o => o.unit === u.u).map(o => { const L = CSPC.get(o.id);
     return `<div class="card" style="--c:${u.color}"><span class="num">${o.id}</span><div><h2>${esc(o.title)}</h2>${L ? `<p>${esc(L.tagline)} · ${L.challenges.length} online challenges</p>
-      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a></div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}</div>`).join('\n  ')}
+      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a></div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}${u.u === 6 ? `<div class="card" style="--c:${u.color}"><span class="num">📦</span><div><h2>Create Task Project Pack</h2><p>Printable student pack: what to submit, requirement checklist, planning sheet, 9-hour checkpoint log, test cases, video and Project Reference checklists, scoring checklist and practice written responses.</p>
+      <div class="acts"><a class="btn" href="create-task/">Open the pack</a><a class="btn" href="create-task/project-pack.docx" download="ap-csp-create-task-project-pack.docx">Word copy</a></div></div></div>` : ''}</div>`).join('\n  ')}
   <div class="unit"><i style="background:#3B5BDB"></i>Pacing guide</div>
   <p class="muted" style="margin:0 0 10px">Each lesson takes about two class periods. Leave a day per unit for review and a unit test.</p>
-  <table class="pace"><thead><tr><th>Unit</th><th>Lessons</th><th>Class periods</th></tr></thead><tbody>${CSPC.UNITS.map(u => { const k = CSPC.OUTLINE.filter(o => o.unit === u.u).length; return `<tr><td>Unit ${u.u}: ${esc(u.title)}</td><td>${k}</td><td>about ${k * 2 + 2}</td></tr>` }).join('')}</tbody></table>
+  <table class="pace"><thead><tr><th>Unit</th><th>Lessons</th><th>Class periods</th></tr></thead><tbody>${CSPC.UNITS.map(u => { const k = CSPC.OUTLINE.filter(o => o.unit === u.u).length; return `<tr><td>Unit ${u.u}: ${esc(u.title)}</td><td>${k}</td><td>${u.u === 6 ? 'about ' + k * 2 + ', plus at least 9 hours of class time for the official task' : 'about ' + (k * 2 + 2)}</td></tr>` }).join('')}</tbody></table>
   <p class="muted" data-rfstop style="margin-top:24px;font-size:14px">${FOOT} Want the free self-study guide with topic videos or a full practice exam? See <a href="../../../apcsp/">cyberteaches.com/apcsp</a> and <a href="../../../apcsp/exam/">the AP CSP practice exam</a>.</p>
 </div>
 <script src="../fold.js?v=1"></script>
@@ -534,6 +622,7 @@ table.pace th{background:#F3F6F9}
 // ---------- write ----------
 fs.mkdirSync(OUT, {recursive: true}); fs.mkdirSync(KEYS, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'index.html'), indexPage());
+if (CSPC.unitOf(6)) { const d = path.join(OUT, 'create-task'); fs.mkdirSync(d, {recursive: true}); fs.writeFileSync(path.join(d, 'index.html'), projectPack()); writeDocx(projectPackDigital(), path.join(d, 'project-pack.docx'), false) }
 for (const L of CSPC.LESSONS) {
   const dir = path.join(OUT, slug(L.id)); fs.mkdirSync(dir, {recursive: true});
   fs.writeFileSync(path.join(dir, 'lesson-plan.html'), lessonPlan(L));
