@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Explorers Unit 1 Teacher Guide: What Is AI? | CyberTeaches</title>
+<link href="/assets/fonts/inter-jetbrainsmono-plusjakartasans-c4b377.css" rel="stylesheet">
+<style>
+/* VOICE everyday teaching: a teacher's guide Kevin opens before and during a live class
+   IDEA a printed teacher edition: unit overview, lesson cards, then a run-sheet per lesson
+   PICTURE a Colab notebook window showing Lesson 1 working, with an overlapping lesson card
+   COLOUR white ground, blue-leaning neutrals, one deep security blue (#1f45c4 / #7d9dff)
+   TYPE Plus Jakarta Sans headings, Inter body, JetBrains Mono for code and small codes
+   LAYOUT laptop: title left, notebook right; phone: title, notebook, then cards in one column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1120);
+--ink:light-dark(#0f1a33,#e7ecf8);
+--mut:light-dark(#4a5672,#a3aecb);
+--acc:light-dark(#1f45c4,#7d9dff);
+--accs:light-dark(#e9eefc,#18234a);
+--sur:light-dark(#f5f7fc,#131a2e);
+--line:light-dark(#dfe5f2,#253050);
+--code:light-dark(#0f1a33,#0a0f1c);
+--codeink:#e7ecf8;
+--ok:light-dark(#11795a,#5fd3a6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,4.6vw,52px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+h3{font-size:21px}
+h4{font-size:17px;margin:22px 0 8px}
+p{margin:0 0 12px}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.alt{background:var(--sur)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:800 17px "Plus Jakarta Sans",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--acc);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px;border:2px solid var(--bg);border-radius:50%}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;margin-left:auto}
+nav .links a{color:var(--mut);text-decoration:none;font-size:15px;font-weight:500}
+nav .links a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;border:0;font-size:15px}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--acc) 50%,transparent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero .sub{font-size:19px;color:var(--mut);max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.cta a.t{font-weight:600;text-decoration:none}
+.nb{position:relative;padding-bottom:40px}
+.win{background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(15,26,51,.35);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sur)}
+.bar b{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.bar span{margin-left:8px;color:var(--mut)}
+.cell{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.cell .run{width:26px;height:26px;border-radius:50%;background:var(--acc);position:relative;margin-top:2px}
+.cell .run::after{content:"";position:absolute;left:10px;top:7px;border-left:8px solid var(--bg);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.cell pre{margin:0;font:13px/1.55 "JetBrains Mono",monospace;white-space:pre-wrap;color:var(--ink)}
+.cell .out{margin-top:6px;color:var(--ok)}
+.md{padding:12px 14px 16px 56px;border-bottom:1px solid var(--line)}
+.md strong{font-family:"Plus Jakarta Sans";font-size:17px;display:block}
+.md em{font-family:"Times New Roman",serif;font-size:18px}
+.peek{position:absolute;right:-6px;bottom:0;width:min(250px,70%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 14px 30px -18px rgba(15,26,51,.45)}
+.peek .row{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:3px 0;border-top:1px dashed var(--line)}
+.peek .row:first-of-type{border-top:0}
+.peek h4{margin:0 0 6px;font-size:15px}
+.kw{color:var(--acc)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:22px}
+.strip div{font-size:14px;color:var(--mut)}
+.strip b{display:block;font:700 24px "Plus Jakarta Sans",sans-serif;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mut)}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-bottom:28px}
+.sec-h p{color:var(--mut);margin:0}
+.path{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative}
+.stop{position:relative;padding:44px 14px 0 0}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:var(--line)}
+.stop:first-child::before{background:var(--acc)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--acc)}
+.stop:first-child::after{background:var(--acc)}
+.stop h3{font-size:18px}
+.stop .d{font-weight:600;color:var(--acc);font-size:14px;margin:4px 0 6px;white-space:nowrap}
+.stop p{font-size:14px;color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media (prefers-reduced-motion:reduce){a.card:hover{transform:none}}
+.card .n{font:700 14px "Plus Jakarta Sans";color:var(--acc)}
+.card h3{font-size:19px}
+.card p{font-size:15px;color:var(--mut);margin:0}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accs);color:var(--acc);font-weight:600;white-space:nowrap}
+.tag.g{background:var(--sur);color:var(--mut)}
+.later{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.later .card{background:transparent;border-style:dashed}
+.later ul{margin:0;padding-left:18px;font-size:14px;color:var(--mut)}
+.toc{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.toc a{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:14px;font-weight:500}
+.toc a:hover{border-color:var(--acc);color:var(--acc)}
+.lesson{border-top:1px solid var(--line);padding-top:44px;margin-top:44px}
+.lhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin-bottom:10px}
+.lhead .meta{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.box{background:var(--sur);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.box h4{margin-top:0}
+.box ul,.lesson ul,.lesson ol{margin:0;padding-left:20px}
+.box li,.lesson li{margin:4px 0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.run-sheet{border-top:2px solid var(--ink);margin:6px 0 4px}
+.seg{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.seg .tm{font:700 18px "Plus Jakarta Sans";white-space:nowrap}
+.seg .tm small{display:block;font:500 12px Inter;color:var(--mut)}
+.seg b{display:block;margin-bottom:2px}
+.seg p{margin:0;color:var(--mut);font-size:15px}
+.code{position:relative;margin:10px 0 16px}
+.code pre{margin:0;background:var(--code);color:var(--codeink);border-radius:12px;padding:16px 18px;overflow-x:auto;font:13.5px/1.6 "JetBrains Mono",monospace}
+.code .lbl{font-size:13px;color:var(--mut);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:30px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid #3a4770;background:#1a2442;color:#e7ecf8;font:500 13px Inter;cursor:pointer}
+.copy:hover{background:#25325a}
+.c{color:#8fa3c9}
+.s{color:#9fe0b9}
+.k{color:#9db4ff}
+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;color:var(--acc);min-height:32px;display:flex;align-items:center}
+.ans{font-size:15px;color:var(--mut);padding:8px 0 0}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.src{columns:2;font-size:14px;color:var(--mut);padding-left:18px}
+.src li{margin:4px 0;break-inside:avoid}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+@media (max-width:980px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.later{grid-template-columns:minmax(0,1fr)}.path{grid-template-columns:minmax(0,1fr)}.stop{padding:0 0 18px 40px}.stop::before{top:0;bottom:0;left:8px;right:auto;width:4px;height:auto}.stop::after{top:2px}}
+@media (max-width:820px){.hero,.sec-h,.lhead,.cols,.qa{grid-template-columns:minmax(0,1fr)}.src{columns:1}}
+@media (max-width:600px){.cards{grid-template-columns:minmax(0,1fr)}nav .links{display:none}.seg{grid-template-columns:minmax(0,1fr);gap:4px}.peek{position:relative;right:auto;width:100%;margin-top:-28px;margin-left:0}.nb{padding-bottom:0}}
+.links .glab{color:#64748b;font-size:.85em;margin-right:-.4em}
+.px{display:grid;place-items:center;aspect-ratio:1;font:600 10px/1 "JetBrains Mono",monospace;border-radius:3px;border:1px solid var(--line)}.px.b{background:#0f1a33;color:#fff}.px.w{background:#fff;color:#0f1a33}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><i></i>AI Explorers</a>
+<div class="links"><a href="#pathway">Pathway</a><a href="#unit1">Unit 1</a><a href="#plans">Lesson plans</a><a href="#notes">Notes</a><a href="./">Course</a></div>
+<a class="btn" href="#lesson-1">Start Lesson 1</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<h1>Middle school AI, Unit 1: What Is AI?</h1>
+<p class="sub">Four 50-minute classes that take a 6th, 7th or 8th grader from "AI is magic" to explaining how a computer learns from labeled examples and turns a picture into numbers. No coding needed in this unit.</p>
+<div class="cta"><a class="btn" href="#plans">Open the lesson plans</a><a class="t" href="#unit1">See the unit at a glance</a></div>
+</div>
+<div class="nb">
+<div class="win">
+<div class="bar"><b></b><b></b><b></b><span class="mono">how_computers_see.png</span></div>
+<div class="md"><strong>To you, a plus sign. To a computer, numbers.</strong>Every pixel is a number from 0 (black) to 255 (white).</div>
+<div style="padding:14px 14px 18px 56px"><div style="display:grid;grid-template-columns:repeat(5,34px);gap:3px" aria-label="A 5 by 5 pixel grid of a white plus sign with its numbers" role="img">
+<span class="px b">0</span><span class="px b">0</span><span class="px w">255</span><span class="px b">0</span><span class="px b">0</span>
+<span class="px b">0</span><span class="px b">0</span><span class="px w">255</span><span class="px b">0</span><span class="px b">0</span>
+<span class="px w">255</span><span class="px w">255</span><span class="px w">255</span><span class="px w">255</span><span class="px w">255</span>
+<span class="px b">0</span><span class="px b">0</span><span class="px w">255</span><span class="px b">0</span><span class="px b">0</span>
+<span class="px b">0</span><span class="px b">0</span><span class="px w">255</span><span class="px b">0</span><span class="px b">0</span>
+</div></div>
+</div>
+<div class="peek">
+<h4>Lesson 1 run sheet</h4>
+<div class="row"><span>Hook: AI or not AI?</span><span class="mono">5 min</span></div>
+<div class="row"><span>What AI really is</span><span class="mono">10 min</span></div>
+<div class="row"><span>AI scavenger hunt</span><span class="mono">10 min</span></div>
+<div class="row"><span>Online challenges</span><span class="mono">17 min</span></div>
+<div class="row"><span>Discuss and exit ticket</span><span class="mono">8 min</span></div>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top:36px">
+<div class="strip">
+<div><b>4 lessons</b>Unit 1 of AI Explorers</div>
+<div><b>50 min</b>each, taught live by you</div>
+<div><b>Grades 6 to 8</b>no coding background needed</div>
+<div><b>Any browser</b>Chromebooks are fine</div>
+<div><b>48 challenges</b>12 per lesson, auto-checked</div>
+</div>
+<p class="note" style="margin-top:10px">Students do the challenges in the <a href="./">AI Explorers Classroom Edition</a> (class sign-in, Teacher Dashboard and lesson locks) or the free <a href="../../ai-explorers/">self-study version</a> (XP, badges and boss rounds, saved in the browser).</p>
+</div>
+</header>
+
+<section class="band alt" id="pathway"><div class="wrap">
+<div class="sec-h"><h2>Where this course leads</h2><p>AI Explorers is the middle school on-ramp to CyberTeaches' high school AI Olympiad course. It also lines up with the new USA Junior AI Olympiad.</p></div>
+<div class="path">
+<div class="stop"><h3>Unit 1</h3><div class="d">Now</div><p>What AI is, rules versus learning, data, and how computers see. No coding.</p></div>
+<div class="stop"><h3>Units 2 to 6</h3><div class="d">Winter and spring</div><p>Reading Python, the math of AI, machine learning, neural networks and language models.</p></div>
+<div class="stop"><h3>Junior AI Olympiad</h3><div class="d">May 7, 2027</div><p>USAAIO's first USA Junior AI Olympiad, for students in grade 8 or below. Registration closes April 30, 2027.</p></div>
+<div class="stop"><h3>High school</h3><div class="d">Grade 9 and up</div><p>The <a href="../aiolympiad/">AI Olympiad Classroom Edition</a> prepares students for USAAIO Round 1 with real Python.</p></div>
+</div>
+<p class="note" style="margin-top:22px">From the USA Junior AI Olympiad syllabus: students may be asked to <b>read</b> simple Python and pseudocode, but writing code is not required. Topics include AI ethics and alignment, basic linear algebra and statistics (dot products, matrix multiplication, mean, variance), supervised and unsupervised machine learning, and deep learning ideas such as neural networks, transformers and large language models. Eligibility: full-time students in grade 8 or below who are under 16 on August 30, 2027. Check usaaio.org before you tell families.</p>
+</div></section>
+
+<section class="band" id="unit1"><div class="wrap">
+<div class="sec-h"><h2>Unit 1 at a glance</h2><p>Every lesson has a hands-on, unplugged activity, then 12 online challenges. Each lesson builds one big idea that the rest of the course uses.</p></div>
+<div class="cards">
+<a class="card" href="#lesson-1"><span class="n">Lesson 1.1</span><h3>AI Is All Around You</h3><p>What AI is, where students already use it, what it can and cannot do, and using AI tools safely.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Big ideas</span><span class="tag g">Ethics</span></div></a>
+<a class="card" href="#lesson-2"><span class="n">Lesson 1.2</span><h3>Rules or Learning?</h3><p>Rule-based programs versus machine learning, training on labeled examples, and testing fairly.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Machine learning</span></div></a>
+<a class="card" href="#lesson-3"><span class="n">Lesson 1.3</span><h3>Data: Food for AI</h3><p>Examples, features and labels in a table, messy data, one-sided data and bias, and data privacy.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Data</span><span class="tag g">Ethics</span></div></a>
+<a class="card" href="#lesson-4"><span class="n">Lesson 1.4</span><h3>How Computers See</h3><p>Pixels, grayscale numbers from 0 to 255, RGB color, and how image AI finds edges and shapes.</p><div class="tags"><span class="tag">50 min</span><span class="tag g">Computer vision</span></div></a>
+</div>
+<h3 style="margin-top:44px">Planned next units (proposed, for your review)</h3>
+<p class="note" style="margin-top:6px">Shaped around the USA Junior AI Olympiad syllabus. We will write these one unit at a time after you approve Unit 1.</p>
+<div class="later">
+<div class="card"><span class="n">Unit 2</span><h3>Reading Python</h3><ul><li>Values, variables and print</li><li>If and else</li><li>Loops</li><li>Lists, functions and pseudocode</li></ul></div>
+<div class="card"><span class="n">Unit 3</span><h3>Math for AI</h3><ul><li>Averages</li><li>Spread and variance</li><li>Vectors and dot products</li><li>Matrices</li></ul></div>
+<div class="card"><span class="n">Unit 4</span><h3>Machine Learning Basics</h3><ul><li>Learning from labeled examples</li><li>Nearest neighbors</li><li>Lines and loss</li><li>Training, testing and overfitting</li></ul></div>
+<div class="card"><span class="n">Unit 5</span><h3>More Models</h3><ul><li>Decision trees</li><li>Yes-or-no models</li><li>Groups without labels</li><li>Teams of models</li></ul></div>
+<div class="card"><span class="n">Unit 6</span><h3>Neural Nets and Language</h3><ul><li>Neurons and networks</li><li>Computer vision</li><li>Words as numbers</li><li>Transformers and generative AI</li></ul></div>
+<div class="card"><span class="n">Unit 7</span><h3>AI and Us</h3><ul><li>Fairness and privacy</li><li>Aligning AI with people</li><li>Mock junior olympiad</li><li>Final review</li></ul></div>
+</div>
+</div></section>
+
+<section class="band alt" id="plans"><div class="wrap">
+<h2>Lesson plans</h2>
+<p style="color:var(--mut);margin-top:10px">Each plan gives objectives, a timed run sheet for 50 minutes, an unplugged activity with answers, and an exit ticket. The online challenges match the lesson in the Classroom Edition.</p>
+<div class="toc"><a href="#lesson-1">1.1 · AI all around you</a><a href="#lesson-2">1.2 · Rules or learning?</a><a href="#lesson-3">1.3 · Data</a><a href="#lesson-4">1.4 · How computers see</a></div>
+
+<!-- LESSON 1 -->
+<article class="lesson" id="lesson-1">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 1.1</span><h2 style="margin-top:6px">AI Is All Around You</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Big ideas</span><span class="tag g">Ethics: safe use</span></div>
+<p>Students leave with a working definition of AI (finds patterns in data and makes predictions), a list of AI they already use, and a healthy habit: AI can be confidently wrong, so check it.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Explain what AI is in one sentence</li><li>Sort everyday tools into "uses AI" and "no AI"</li><li>Explain why today's AI is "narrow"</li><li>Name two rules for using AI tools safely</li></ul>
+<h4>Before class</h4><ul><li>Make a class in the Teacher Dashboard, pick AI Explorers, and open Lesson 1.1</li><li>Print or project the six hook cards below</li></ul></div>
+</div>
+<div class="run-sheet">
+<div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Hook: AI or not AI?</b><p>Show six cards one at a time: face unlock, a calculator, video recommendations, a microwave timer, a maps app predicting traffic, a light switch. Students vote with a thumbs up (AI) or down (not AI). Do not reveal yet.</p></div></div>
+<div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lesson: what AI really is</b><p>AI is a computer system that does a job we usually think needs a human brain. It is math and data, not magic: it finds patterns in examples and makes a prediction (a smart guess). Reveal the hook: face unlock, recommendations and traffic predictions make guesses from patterns; the other three do the same thing every time. Then: today's AI is narrow (a chess AI cannot drive) and has no feelings.</p></div></div>
+<div class="seg"><div class="tm">15–25<small>10 min</small></div><div><b>Activity: AI scavenger hunt</b><p>In pairs, students list every AI they or their family used in the last week (apps, games, smart speakers, cars, school tools). For each, write what it predicts. Pairs share one surprising find.</p></div></div>
+<div class="seg"><div class="tm">25–42<small>17 min</small></div><div><b>Online: Lesson 1.1 challenges</b><p>Students read the Learn step and solve the 12 challenges. Circulate. The most missed one is usually the "Spot the myths" challenge, because students skip one of the three myths.</p></div></div>
+<div class="seg"><div class="tm">42–48<small>6 min</small></div><div><b>Discuss: confidently wrong</b><p>Project the chatbot that says a spider has 6 legs. Ask: why might an AI say something false so confidently? Agree on class rules: check important facts, never share personal information, follow school rules about AI and homework.</p></div></div>
+<div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div>
+</div>
+<div class="cols">
+<div>
+<h4>Scavenger hunt chart (draw on the board)</h4>
+<div class="code"><span class="lbl">Example</span><pre><code>Where I saw AI      | What it predicts
+--------------------|---------------------------------
+Video app           | which video I will watch next
+Phone keyboard      | the next word I will type
+Maps app            | how long the drive will take
+Email               | whether a message is spam</code></pre><button class="copy" type="button">Copy</button></div>
+</div>
+<div>
+<h4>Exit ticket</h4>
+<ol><li>In your own words, what is AI?</li><li>Name one thing that uses AI and one that does not. How can you tell?</li><li>Why should you check an AI chatbot's answer before you use it in homework?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Look for "finds patterns in data and makes predictions" or "does a job that usually needs a human brain." Good examples: face unlock vs. a calculator, because one makes a guess from patterns and the other always does the same thing. Chatbots can be confidently wrong and can make up facts.</div></details>
+</div>
+</div>
+</article>
+
+<!-- LESSON 2 -->
+<article class="lesson" id="lesson-2">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 1.2</span><h2 style="margin-top:6px">Rules or Learning?</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Machine learning</span><span class="tag g">Reading pseudocode</span></div>
+<p>The central idea of the course: instead of a person writing every rule, machine learning lets the computer find the rules from labeled examples. Students also read their first IF/ELSE pseudocode, a skill the junior olympiad expects.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Tell a rule-based program from one that learned</li><li>Explain why some problems are too messy for rules</li><li>Put the steps of machine learning in order</li><li>Explain why we test on new examples</li></ul>
+<h4>Vocabulary</h4><ul><li>rule, machine learning, example, label, train, model, test, memorize</li></ul></div>
+</div>
+<div class="run-sheet">
+<div class="seg"><div class="tm">0–6<small>6 min</small></div><div><b>Hook: write the rules for a cat</b><p>Challenge the class to write IF rules that tell whether a photo shows a cat. Write each rule on the board, then break it: fur (dogs have fur), pointy ears (foxes), whiskers (a cat facing away). Ask: could anyone ever finish this list?</p></div></div>
+<div class="seg"><div class="tm">6–14<small>8 min</small></div><div><b>Mini-lesson: rules versus learning</b><p>Rules work when the job is clear: show the thermostat pseudocode and trace it with 60°F and 72°F. Machine learning: collect examples, label them, train a model, test on new examples, then use it. Compare memorizing an answer key with learning how to solve the problems.</p></div></div>
+<div class="seg"><div class="tm">14–26<small>12 min</small></div><div><b>Activity: be the machine</b><p>Show 8 labeled cards of made-up creatures (below). Groups figure out what makes a "Zib". Then show 4 new, unlabeled test cards and each group predicts. Reveal the answers and score each group's accuracy out of 4. Point out: you just trained and tested a model, and your brain was the model.</p></div></div>
+<div class="seg"><div class="tm">26–44<small>18 min</small></div><div><b>Online: Lesson 1.2 challenges</b><p>Students solve the 12 challenges. Watch the "Find the bad rule" spam challenge: it shows why simple rules miss meaning.</p></div></div>
+<div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Wrap-up</b><p>Ask: which jobs in your life follow rules, and which need learning? (Bus schedule vs. guessing what a friend wants for a birthday.)</p></div></div>
+<div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div>
+</div>
+<div class="cols">
+<div>
+<h4>"Be the machine" cards</h4>
+<div class="code"><span class="lbl">Training cards (with labels)</span><pre><code>1. 3 legs, spots, blue    -> Zib
+2. 4 legs, stripes, blue  -> not a Zib
+3. 3 legs, stripes, red   -> Zib
+4. 2 legs, spots, blue    -> not a Zib
+5. 3 legs, plain, green   -> Zib
+6. 4 legs, spots, red     -> not a Zib
+7. 3 legs, spots, green   -> Zib
+8. 5 legs, plain, blue    -> not a Zib</code></pre><button class="copy" type="button">Copy</button></div>
+<div class="code"><span class="lbl">Test cards (no labels)</span><pre><code>A. 3 legs, stripes, blue
+B. 4 legs, plain, green
+C. 3 legs, plain, red
+D. 2 legs, stripes, red</code></pre><button class="copy" type="button">Copy</button></div>
+<details><summary>Answers</summary><div class="ans">The hidden pattern: a Zib has exactly 3 legs. Color and markings do not matter. Test answers: A Zib, B not a Zib, C Zib, D not a Zib. Groups that guessed "spots" or "blue" found a pattern that fit some cards but not all, a good moment to talk about features that do not really help.</div></details>
+</div>
+<div>
+<h4>Exit ticket</h4>
+<ol><li>Name one job that is easy to write rules for and one that is too messy for rules.</li><li>What is a label?</li><li>Why do we test a model on examples it did not train on?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Easy: a timer, a thermostat, a calculator. Messy: recognizing faces, handwriting or voices. A label is the right answer for an example, like "cat". We test on new examples to check the model learned the pattern instead of memorizing the training examples.</div></details>
+</div>
+</div>
+</article>
+
+<!-- LESSON 3 -->
+<article class="lesson" id="lesson-3">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 1.3</span><h2 style="margin-top:6px">Data: Food for AI</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Data</span><span class="tag g">Ethics: bias and privacy</span></div>
+<p>Students learn to read a dataset like a data scientist: rows are examples, features are clues, the label is the answer. Then they hunt for messy data and talk about how one-sided data makes a model unfair.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Count the examples in a data table</li><li>Tell features from the label</li><li>Find typos, missing values and impossible numbers</li><li>Explain how left-out groups lead to bias</li></ul>
+<h4>Before class</h4><ul><li>Print the messy pet table below, one per group (or project it)</li></ul></div>
+</div>
+<div class="run-sheet">
+<div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Hook: garbage in, garbage out</b><p>Ask: if you learned to cook only from a recipe book full of typos ("add 200 cups of salt"), how would your food turn out? AI has the same problem with bad data.</p></div></div>
+<div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lesson: reading a dataset</b><p>Project the clean pet table from the Learn step. Label the parts together: rows = examples, columns = information, features = weight, ear shape, sound, label = cat or dog. Ask: which feature helps most? (Sound. Ear shape alone fails for the 8 kg dog with pointy ears.)</p></div></div>
+<div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Activity: data detectives</b><p>Groups get the messy table and circle every problem, then decide: fix it, or delete the row? Then the bias question: this dataset has 9 cats and 3 dogs, all big. What will a model trained on it get wrong?</p></div></div>
+<div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Online: Lesson 1.3 challenges</b><p>Students solve the 12 challenges. The percent question (3 dogs out of 10 photos) is a good check on fraction-to-percent skills.</p></div></div>
+<div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Discuss: whose data is it?</b><p>A school wants to train a model on student photos. What should it do first? Bring out: ask permission, explain the purpose, keep the data safe, and make sure every kind of student is included.</p></div></div>
+<div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div>
+</div>
+<div class="cols">
+<div>
+<h4>Messy pet table (for groups)</h4>
+<div class="code"><span class="lbl">Find the problems</span><pre><code>Weight(kg) | Ears    | Sound | Label
+4          | pointy  | meow  | cat
+30         | floppy  | woof  | dgo
+5          | pointy  | meow  | cat
+-5         | pointy  | meow  | cat
+8          |         | woof  | dog
+3          | pointy  | meow  | cat
+4          | pointy  | meow  | cat
+35         | floppy  | woof  | dog
+6          | pointy  | meow  | Cat
+4          | pointy  | meow  | cat
+5          | pointy  | meow  | cat
+3          | pointy  | meow  | cat</code></pre><button class="copy" type="button">Copy</button></div>
+<details><summary>Answers</summary><div class="ans">Problems: "dgo" is a typo; −5 kg is impossible; the 8 kg dog is missing its ear shape; "Cat" with a capital C may be counted as a different label than "cat". Bias: 9 cats and only 3 dogs, and the dogs are mostly big, so a model may call a small dog a cat.</div></details>
+</div>
+<div>
+<h4>Exit ticket</h4>
+<ol><li>In a data table, what is a feature and what is a label?</li><li>Give one example of messy data.</li><li>How could a face-unlock system end up working badly for kids?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">Features are the clues (weight, color); the label is the answer to predict (cat or dog). Messy data: typos, missing values, impossible numbers. If the training faces were almost all adults, the model never learned kids' faces: that is bias from one-sided data.</div></details>
+</div>
+</div>
+</article>
+
+<!-- LESSON 4 -->
+<article class="lesson" id="lesson-4">
+<div class="lhead">
+<div><span class="n mono" style="color:var(--acc)">Lesson 1.4</span><h2 style="margin-top:6px">How Computers See</h2>
+<div class="meta"><span class="tag">50 min</span><span class="tag g">Computer vision</span><span class="tag g">Math: grids and multiplying</span></div>
+<p>Students discover that a picture is just a grid of numbers. This is the foundation for computer vision later in the course, and for the vectors and matrices of Unit 3.</p></div>
+<div class="box"><h4>Students will be able to</h4><ul><li>Explain what a pixel is and count the pixels in a grid</li><li>Read grayscale values from 0 (black) to 255 (white)</li><li>Read RGB colors like (255, 0, 0)</li><li>Explain how image AI finds edges where numbers jump</li></ul>
+<h4>Before class</h4><ul><li>Print the 8 × 8 paint-by-numbers grid below, or give each student graph paper</li><li>Find a photo you can zoom into far enough to see pixels</li></ul></div>
+</div>
+<div class="run-sheet">
+<div class="seg"><div class="tm">0–5<small>5 min</small></div><div><b>Hook: zoom in</b><p>Project a photo and zoom in until the squares show. Ask: what is the computer actually storing here?</p></div></div>
+<div class="seg"><div class="tm">5–15<small>10 min</small></div><div><b>Mini-lesson: pixels are numbers</b><p>A picture is a grid of pixels; 8 wide by 6 tall is 48 pixels. Grayscale: 0 is black, 255 is white, in between are grays. Color: three numbers for red, green and blue light. (255, 255, 0) is yellow, because mixing light is not like mixing paint.</p></div></div>
+<div class="seg"><div class="tm">15–27<small>12 min</small></div><div><b>Activity: paint by numbers, then encode</b><p>Students shade every 0 square black on the grid below to reveal a picture. Then each student draws their first initial on a blank 5 × 5 grid, writes it as 0s and 255s, and trades only the numbers with a partner, who decodes it.</p></div></div>
+<div class="seg"><div class="tm">27–44<small>17 min</small></div><div><b>Online: Lesson 1.4 challenges</b><p>Students solve the 12 challenges, including reading an X from numbers alone and finding an edge in a row of pixels.</p></div></div>
+<div class="seg"><div class="tm">44–48<small>4 min</small></div><div><b>Unit wrap-up: how image AI sees</b><p>Edges are where numbers jump; edges build shapes, shapes build parts like ears, parts build objects. The AI learns which number patterns go with which label from thousands of labeled photos. Connect back: data (Lesson 3), training on labeled examples (Lesson 2), a prediction (Lesson 1).</p></div></div>
+<div class="seg"><div class="tm">48–50<small>2 min</small></div><div><b>Exit ticket</b><p>See below.</p></div></div>
+</div>
+<div class="cols">
+<div>
+<h4>Paint-by-numbers grid (shade the 0s black)</h4>
+<div class="code"><span class="lbl">8 × 8 grayscale picture</span><pre><code>255 255   0   0   0   0 255 255
+255   0 255 255 255 255   0 255
+  0 255   0 255 255   0 255   0
+  0 255 255 255 255 255 255   0
+  0 255   0 255 255   0 255   0
+  0 255 255   0   0 255 255   0
+255   0 255 255 255 255   0 255
+255 255   0   0   0   0 255 255</code></pre><button class="copy" type="button">Copy</button></div>
+<details><summary>Answer</summary><div class="ans">A smiley face: a round outline, two eyes in row 3, and a smile in rows 5 and 6. 64 pixels in all (8 × 8).</div></details>
+</div>
+<div>
+<h4>Exit ticket</h4>
+<ol><li>A picture is 10 pixels wide and 5 pixels tall. How many pixels does it have?</li><li>What color is the grayscale value 0? What about 255?</li><li>What color is RGB (0, 255, 0)?</li><li>How does an image AI find an edge?</li></ol>
+<details><summary>Answer notes</summary><div class="ans">50 pixels. 0 is black and 255 is white. (0, 255, 0) is green. An edge is where neighboring pixel numbers jump a lot, from dark to light or light to dark.</div></details>
+</div>
+</div>
+</article>
+</div></section>
+
+<section class="band" id="notes"><div class="wrap">
+<div class="sec-h"><h2>Teaching notes and open questions</h2><p>Things assumed so the plans could be written. Change any of them and the next unit will adjust.</p></div>
+<div class="qa">
+<div class="box"><h4>Assumptions</h4><ul><li>Students are in grades 6 to 8 with no coding experience.</li><li>Every student has a laptop or Chromebook with a web browser. No accounts are needed for the free Unit 1, but signing in lets you see progress on the Teacher Dashboard.</li><li>Unit 1 has no coding. Unit 2 starts reading simple Python, which the junior olympiad expects; writing code is not required by its syllabus.</li><li>Homework is optional: students can finish the online challenges at home.</li></ul></div>
+<div class="box"><h4>Differentiation</h4><ul><li><b>Support:</b> pair readers, use the sentence frames and Spanish vocabulary on each lesson's Learn step, and let students retry challenges (1 or 2 stars still count).</li><li><b>Stretch:</b> the self-study version's boss rounds are timed with olympiad-style scoring (right +7.5, skip +1.5, wrong 0), which rewards careful thinking over guessing.</li><li><b>ELL:</b> each lesson lists 8 vocabulary words with Spanish translations.</li></ul></div>
+</div>
+<h3 style="margin-top:40px">Sources</h3>
+<ul class="src">
+<li><a href="https://www.usaaio.org/">USAAIO official site</a>: 2027 USA Junior AI Olympiad date, registration deadline and eligibility</li>
+<li><a href="https://www.usaaio.org/usa-j-aio/syllabus">USA Junior AI Olympiad syllabus</a>: topics and coding expectations</li>
+</ul>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap"><span>CyberTeaches · AI Explorers · Unit 1 teacher guide · Draft for review</span><span>Lessons are 50 minutes, taught live</span></div></footer>
+
+<script>
+{
+  for (const b of document.querySelectorAll('.copy')) {
+    b.addEventListener('click', async () => {
+      const txt = b.parentElement.querySelector('pre').innerText;
+      try { await navigator.clipboard.writeText(txt); b.textContent = 'Copied'; }
+      catch (e) { b.textContent = 'Select text to copy'; }
+      setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+    });
+  }
+}
+</script>
+</body>
+</html>
