@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 3.4 Classwork · Subnetting and Segmentation Security</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 3.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-4-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 3.4 classwork</span><h1>Subnetting and Segmentation Security</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> lateral movement</span><span>least privilege</span><span>deny by default</span><span>DHCP reservation</span><span>network address</span><span>broadcast address</span><span>usable hosts</span><span>overlap</span></div>
+  <h2>Part A · Size each subnet <span class="pts">Analyze</span></h2>
+  <p class="instr">Find the block size, CIDR and usable hosts for each segment.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Hosts needed</th><th>Block size and CIDR</th><th>Usable hosts</th></tr></thead>
+    <tbody><tr><td>1</td><td>10</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>30</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>31</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>100</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>2 (a link between routers)</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Plan the school <span class="pts">Design</span></h2>
+  <table class="pat"><thead><tr><th>Department</th><th>Hosts</th></tr></thead><tbody><tr><td>Classrooms</td><td>110</td></tr><tr><td>Staff</td><td>45</td></tr><tr><td>Cameras</td><td>20</td></tr><tr><td>Printers</td><td>9</td></tr></tbody></table>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Write a subnet plan for 10.30.0.0/24 with the CIDR and range for each department, largest first.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Name two controls that apply least privilege between these segments.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Find the mistake <span class="pts">Analyze</span></h2>
+  <p class="instr">Explain what is wrong in each plan and fix it.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Lab: 33 hosts → /27</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Staff 10.0.0.128/26 and Printers 10.0.0.160/28</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A printer in 10.0.0.192/28 is given 10.0.0.207</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> How many usable hosts does a /27 have?</p><ol type="A"><li>27</li><li>30</li><li>32</li><li>62</li></ol></div>
+  <div class="mc"><p><b>12.</b> A segment needs 14 hosts. Which is the smallest subnet that fits?</p><ol type="A"><li>/26</li><li>/27</li><li>/28</li><li>/29</li></ol></div>
+  <div class="mc"><p><b>13.</b> What is the first address of a subnet called?</p><ol type="A"><li>Broadcast address</li><li>Gateway</li><li>Network address</li><li>MAC address</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which control applies least privilege?</p><ol type="A"><li>Allow all traffic between segments</li><li>Deny traffic by default and allow only needed services</li><li>Share one Wi-Fi password with everyone</li><li>Leave unused switch ports on</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Which step of subnetting is easiest to forget, and how will you remember it on a test?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>lateral movement</b> <span class="es" lang="es">(movimiento lateral)</span></li><li><b>least privilege</b> <span class="es" lang="es">(mínimo privilegio)</span></li><li><b>deny by default</b> <span class="es" lang="es">(denegar por defecto)</span></li><li><b>DHCP reservation</b> <span class="es" lang="es">(reserva DHCP)</span></li><li><b>network address</b> <span class="es" lang="es">(dirección de red)</span></li></ol>
+    <ol class="mm" type="a"><li>the first address of a subnet, which identifies the subnet</li><li>blocking all traffic unless a rule allows it</li><li>a setting that always gives one device the same address based on its MAC</li><li>an attacker moving from one compromised device to others on the network</li><li>giving each user, device or segment only the access it needs</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 📢 The last address of a subnet reaches every device. It is the…</p><div class="opts"><span><b>a)</b> broadcast</span><span><b>b)</b> gateway</span><span><b>c)</b> printer</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔒 Only the access you need is…</p><div class="opts"><span><b>a)</b> least privilege</span><span><b>b)</b> full access</span><span><b>c)</b> no password</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>subnet</span><span>broadcast</span><span>least privilege</span><span>overlap</span></div>
+  <p class="frame"><b>17.</b> A <span class="gap"></span> is a smaller range of addresses.</p>
+  <p class="frame"><b>18.</b> The <span class="gap"></span> address is the last one in a subnet.</p>
+  <p class="frame"><b>19.</b> Two subnets must never <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> <span class="gap"></span> means only the access that is needed.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-4-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

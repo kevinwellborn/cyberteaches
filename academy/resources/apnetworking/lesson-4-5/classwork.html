@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.5 Classwork · Monitoring and Defending a Large Network</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 4.5</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-4-5-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 4.5 classwork</span><h1>Monitoring and Defending a Large Network</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> tailgating</span><span>lateral movement</span><span>acceptable use policy (AUP)</span><span>access-control vestibule</span><span>IDS</span><span>IPS</span><span>access port</span><span>trunk port</span></div>
+  <h2>Part A · Choose a control <span class="pts">Secure</span></h2>
+  <p class="instr">Name the kind of threat and one control that fits. Explain why.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Problem</th><th>Threat type</th><th>Control and reason</th></tr></thead>
+    <tbody><tr><td>1</td><td>Staff share one login for the point-of-sale system</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>A visitor walks into the server room</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Malware spread from one PC to 40 others</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Laptops disappear from a classroom cart</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Hundreds of failed logins on the VPN</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Harden the grocery store <span class="pts">Configure</span></h2>
+  <table class="pat"><thead><tr><th>Device</th><th>Ports</th></tr></thead><tbody><tr><td>8 registers</td><td>fa0/1 to fa0/8</td></tr><tr><td>6 staff laptops</td><td>fa0/9 to fa0/14</td></tr><tr><td>Customer Wi-Fi WAP</td><td>fa0/15</td></tr><tr><td>Uplink to router</td><td>gi0/1</td></tr></tbody></table>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Describe a VLAN plan with IDs and names for this switch.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Which ports are access ports and which is a trunk? Explain.</p><div class="ln"></div><div class="ln"></div></div></div></div><div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">How would you verify the configuration?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Read the alerts <span class="pts">Analyze</span></h2>
+  <p class="instr">Decide whether each entry is a threat sign or a performance sign, and what should happen next.</p>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Port scan from a guest device across the server subnet</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Packet drops on the uplink at 4% during peak hours</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">11</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Login from a known malicious IP address</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>12.</b> Which system blocks attacks inline?</p><ol type="A"><li>IDS</li><li>IPS</li><li>DHCP</li><li>DNS</li></ol></div>
+  <div class="mc"><p><b>13.</b> Following someone through a secure door is called…</p><ol type="A"><li>Phishing</li><li>Tailgating</li><li>Scanning</li><li>Spoofing</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which is a technical control?</p><ol type="A"><li>An acceptable use policy</li><li>A cable lock</li><li>Account lockout</li><li>Security training</li></ol></div>
+  <div class="mc"><p><b>15.</b> Which port carries many VLANs to the router?</p><ol type="A"><li>Access port</li><li>Trunk port</li><li>Console port</li><li>Guest port</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Which control from this lesson would help your school the most for the least money? Explain using likelihood and impact.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>tailgating</b> <span class="es" lang="es">(colarse (tailgating))</span></li><li><b>lateral movement</b> <span class="es" lang="es">(movimiento lateral)</span></li><li><b>acceptable use policy (AUP)</b> <span class="es" lang="es">(política de uso aceptable)</span></li><li><b>access-control vestibule</b> <span class="es" lang="es">(vestíbulo de control de acceso)</span></li><li><b>IDS</b> <span class="es" lang="es">(sistema de detección de intrusos)</span></li></ol>
+    <ol class="mm" type="a"><li>an attacker spreading from one compromised device to others</li><li>rules that say how people may use the organization&#39;s technology</li><li>a small space with two doors where only one opens at a time, to stop tailgating</li><li>following an authorized person through a secure door without using your own access</li><li>intrusion detection system: watches traffic and alerts</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>16.</b> 🚨 This watches traffic and sends alerts:</p><div class="opts"><span><b>a)</b> IDS</span><span><b>b)</b> UPS</span><span><b>c)</b> VLAN</span></div></div>
+  <div class="mc"><p><b>17.</b> 🚪 Following someone through a locked door is…</p><div class="opts"><span><b>a)</b> tailgating</span><span><b>b)</b> routing</span><span><b>c)</b> pinging</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>IDS</span><span>IPS</span><span>VLAN</span><span>trunk</span></div>
+  <p class="frame"><b>18.</b> An <span class="gap"></span> sends alerts.</p>
+  <p class="frame"><b>19.</b> An <span class="gap"></span> blocks attacks.</p>
+  <p class="frame"><b>20.</b> A <span class="gap"></span> separates devices on a switch.</p>
+  <p class="frame"><b>21.</b> A <span class="gap"></span> port carries many VLANs.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-4-5-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

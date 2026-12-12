@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.1 Slides · When Networks Break: the CIA Triad</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Networking · Unit 4 · Lesson 4.1</span>
+  <h1 style="margin:18px 0 22px">When Networks Break: the CIA Triad</h1>
+  <p style="font-size:32px;max-width:940px">Reading the evidence of an incident and explaining its impact on people and organizations</p>
+  <div class="foot"><span>cyberteaches.com/academy/apnetworking</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Define confidentiality, integrity and availability.</li><li>Use evidence from logs, alerts and reports to decide which CIA property was compromised.</li><li>Read a log in order to identify an attack and its result.</li><li>Explain the impacts of unreliable connectivity on people and organizations, including at peak times.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Seen, changed or gone?</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">Three things happen to your school locker:
+1. Someone reads your diary.
+2. Someone changes your homework answers.
+3. Someone super-glues the lock shut.
+Which one is worst? Why?</div>
+  <p style="font-size:28px;margin:14px 0 0">Rank the three and explain your ranking to a partner.</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Read = confidentiality, changed = integrity, glued shut = availability. Security teams call these the CIA triad, and every incident hurts one or more of them.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/wq-3JorQ0iM" title="CyberTeaches video: AP Networking 4.1" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/wq-3JorQ0iM</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Unit review video before the unit test: youtu.be/jMyvRzbc2Ow.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">CIA triad</span>
+  <h2>What security protects</h2>
+  <div class="types"><div><b>Confidentiality</b>Only the right people see it</div><div><b>Integrity</b>Accurate, not changed without permission</div><div><b>Availability</b>Works when needed</div></div>
+  <div class="note">Ask for one school example of each.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Evidence</span>
+  <h2>Seen, changed or unreachable?</h2>
+  <div class="types"><div><b>Confidentiality</b>Unauthorized access, exfiltration, exposed passwords</div><div><b>Integrity</b>Unauthorized changes, logs that disagree, corruption</div><div><b>Availability</b>No access, slow, dropped, high traffic, errors</div><div><b>Sources</b>Logs, alerts, error reports, files, outages</div></div>
+  <div class="note">Card sort: 12 evidence cards into C, I or A.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Logs</span>
+  <h2>Read the story in order</h2>
+  <div style="font-size:30px"><p>02:10 Port scan → 02:14 212 failed logins → 02:19 login success → <b>02:23 2.4 GB outbound</b></p><p>The attack, then the harm: <b>exfiltration</b> (confidentiality).</p></div>
+  <div class="note">Point out that the first three lines alone do not prove data left.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Impacts</span>
+  <h2>Why outages matter</h2>
+  <div class="types"><div><b>Everyday</b>Delays, errors, lost productivity</div><div><b>Peak times</b>Worst when demand is highest</div><div><b>Critical infrastructure</b>Lives at risk</div><div><b>Repeated</b>Money, reputation, public trust</div></div>
+  <div class="note">Do the guided practice as a class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Which property, which impact?</h2>
+  <p class="sc"><b>1.</b> Student records posted online <span class="reveal"><span class="tag">Confidentiality</span></span></p>
+  <p class="sc"><b>2.</b> Grades changed by an unknown account <span class="reveal"><span class="tag">Integrity</span></span></p>
+  <p class="sc"><b>3.</b> Payment system down on Black Friday <span class="reveal"><span class="tag">Availability; worse at peak time</span></span></p>
+  <p class="sc"><b>4.</b> 911 dispatch offline for 20 minutes <span class="reveal"><span class="tag">Availability; critical infrastructure, lives at risk</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apnetworking</b> → Lesson <b>4.1</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Sort the evidence</li><li><b>Part B</b> The Saturday morning incident</li><li><b>Part C</b> Explain the impact</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which property is compromised when data is changed without permission?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>Confidentiality</li><li>Integrity</li><li>Availability</li><li>Speed</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> Integrity</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <pre class="logbox">14:02 ERROR  Website: 503 Service Unavailable
+14:03 WARN   Incoming traffic 40x normal
+14:20 ERROR  Checkout page timed out</pre>
+  <p style="font-size:28px;margin-top:16px">1. Which CIA property is compromised? &nbsp; 2. Name one impact on the business. &nbsp; 3. Why would this be worse at noon on a holiday sale?</p>
+  <p class="reveal" style="font-size:26px">Availability · lost sales, frustrated customers or reputational damage · more customers are trying to buy at peak time.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>
