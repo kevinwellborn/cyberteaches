@@ -48,6 +48,15 @@ prints a booklet with the key). After editing an exam, run `node tools/check-apc
 question that has a `run` field and checks the printed output against the answer. The companion book is not published yet: fill in `AP_BOOK` at the
 bottom of `content.js` (title, buyUrl, cover) when it is, and add it to the Books section of the home page.
 
+### AP CSA Classroom Edition
+
+`academy/apcsa/` is the classroom version of AP CSA, built on the same engine as the AP CSP Classroom Edition (namespace
+`CSAC`, progress in `users/{uid}.csa`, lesson locks in `classes/{code}.csaOpen`, Teacher Dashboard tab `☕ AP CSA`).
+One lesson per framework topic (53, outline in `units.js`); lessons live in `lessons/u1.js` ... `u4.js` and show as
+"Coming soon" until written. Unit 1 is free for everyone. After editing lessons: `node tools/apcsa/check.js`, then
+`node tools/teacher-resources/apcsa-build.js` and `node tools/apcsa/lock.js` (answer keys, needs the answer-key secret).
+The AI coach is off (`CSAC.AI_HINTS = false`) until `assets/ai/apcsa.json` and the learnHelp function support the course.
+
 ## App Builder (grades 6 to 12)
 
 `app-builder/` is a self-paced project course: students find a problem, design an app, learn programming logic, build,
