@@ -663,5 +663,65 @@
     "sample": "One vulnerability is the default admin password on the router, which could lead to an attacker logging in, taking control of the router and changing its settings. Another is the security camera that no longer gets updates, which could be taken over and used to attack other devices on the network. I would group the devices into a staff segment for the laptops, printer and accounting computer, an IoT segment for the smart TVs and camera, and a guest segment for customers with internet only and client isolation. A firewall rule I would add is to deny all traffic from the guest and IoT segments to the staff segment, because then an infected camera or a customer's phone cannot reach the payroll records. I would also deny new inbound connections from the internet by default and change the admin password."
    }
   }
+ },
+ "apnclass-3": {
+  "exam": "AP Networking Classroom Edition, Unit 3 Review: Managing Many Connections",
+  "course": "AP Networking",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A school is splitting its network block 10.60.0.0/24 into subnets. The Classroom segment needs 100 hosts, the Staff segment needs 50 hosts, and the Camera segment needs 20 hosts. Determine the CIDR and address range for each segment, largest first, and explain how you chose each size. Then describe one control that keeps students in the Classroom segment from reaching the Staff segment, using least privilege.",
+    "points": [
+     "Sizes the Classroom segment correctly: 100 + 2 = 102, rounded up to 128, a /25 from 10.60.0.0 to 10.60.0.127 (126 usable)",
+     "Sizes the Staff segment correctly: 52 rounds up to 64, a /26 from 10.60.0.128 to 10.60.0.191 (62 usable)",
+     "Sizes the Camera segment correctly: 22 rounds up to 32, a /27 from 10.60.0.192 to 10.60.0.223 (30 usable), with no overlapping ranges",
+     "Describes a least-privilege control, such as a firewall or ACL rule that denies Classroom traffic to the Staff segment by default and allows only needed services (for example, printing), with a reason"
+    ],
+    "sample": "The Classroom segment needs 100 + 2 = 102 addresses, so it gets a /25 from 10.60.0.0 to 10.60.0.127, which has 126 usable hosts. The Staff segment needs 50 + 2 = 52 addresses, which rounds up to 64, so it gets a /26 from 10.60.0.128 to 10.60.0.191 with 62 usable hosts. The Camera segment needs 20 + 2 = 22 addresses, which rounds up to 32, so it gets a /27 from 10.60.0.192 to 10.60.0.223 with 30 usable hosts. Placing the largest subnet first keeps the ranges from overlapping. To keep students out of the Staff segment, I would add a firewall rule on the router that denies all traffic from 10.60.0.0/25 to 10.60.0.128/26, with a DENY ALL at the bottom of the list, and allow only the services students really need, such as printing. This follows least privilege because students get only the access they need."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "On tournament morning, Judge-Laptop-3 cannot reach the score server. It has the static address 10.0.30.70 with the mask 255.255.255.192 and the gateway 10.0.30.1. The Judges segment is 10.0.30.0/26, and every other judge laptop works. Identify the root cause using the evidence, describe a solution, and explain how the technician should verify the fix and what to document.",
+    "points": [
+     "Identifies the root cause: 10.0.30.70 is outside the Judges subnet, because a /26 starting at 10.0.30.0 covers only 10.0.30.0 to 10.0.30.63",
+     "Uses the evidence that other judge laptops work to rule out the gateway, switch or server",
+     "Describes a solution: change the address to a free address inside 10.0.30.1 to 10.0.30.62 that is not the gateway and not in a DHCP pool (or set the laptop to DHCP)",
+     "Describes verification (ipconfig, ping the gateway and the score server, open the score system) and documentation (update the IP scheme and the change log with the problem, fix and result)"
+    ],
+    "sample": "The root cause is that the static address 10.0.30.70 is outside the Judges subnet. A /26 has a block size of 64, so the subnet 10.0.30.0/26 covers 10.0.30.0 to 10.0.30.63, and .70 is in a different network from the gateway. The other judge laptops work, so the gateway, the switch and the score server are fine. To fix it, I would change the laptop's address to a free address inside the subnet, such as 10.0.30.20, after checking that no other device and no DHCP pool uses it. To verify, I would run ipconfig to check the new settings, ping the gateway 10.0.30.1 and the score server, and open the score system. In the network document I would record the new static address in the IP scheme and add a log entry with the symptom, the wrong address, the fix and the result."
+   }
+  }
+ },
+ "apnclass-4": {
+  "exam": "AP Networking Classroom Edition, Unit 4 Review: Managing Our Global Connections",
+  "course": "AP Networking",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A regional pharmacy's main store loses its connection to the prescription database for two hours on a Monday morning. The investigation finds that the registers, staff laptops and customer Wi-Fi share one flat network, and a customer device flooded the network with traffic. Explain two impacts of the outage, identify which CIA property was compromised, and describe the steps to configure VLANs on the store switch that would separate the three groups.",
+    "points": [
+     "Explains two distinct impacts tied to the scenario, such as delayed prescriptions (a health risk), long lines and lost productivity, lost sales, or damaged reputation and trust",
+     "Identifies availability as the compromised property, because the database could not be reached when it was needed",
+     "Describes planning and creating VLANs with IDs and names for registers, staff and guests, and assigning end-device ports as access ports",
+     "Describes setting the uplink to the router as a trunk port and verifying with show vlan brief and ping or traceroute within and between VLANs"
+    ],
+    "sample": "One impact is that pharmacists could not check insurance or drug interactions, so customers could not get their prescriptions on time, which is a health risk for people who need their medicine. Another impact is long lines and lost sales, and if outages keep happening, customers may lose trust in the pharmacy and go elsewhere. The CIA property compromised was availability, because the prescription database could not be reached when staff needed it. To configure VLANs, I would first plan three VLANs, such as 10 Registers, 20 Staff and 30 Guest, then create each VLAN on the switch with its ID and name, then assign the register, staff and Wi-Fi ports as access ports in the right VLAN and set the uplink to the router as a trunk port. Finally I would verify with show vlan brief and with ping tests: devices in the same VLAN should reach each other, and guest devices should not reach the register VLAN."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A technician at a grocery store runs tracert to the payment processor because card payments take more than 10 seconds. Hops 1 to 3 (192.168.20.1, 198.51.100.1 and 198.51.100.45) reply in 1 to 12 ms, and hops 4 to 6 reply in about 190 ms. The technician must also collect the payment log from the store server with a secure protocol. Explain where the delay begins and who should be contacted, describe the role of hop 1, and write the commands to download /var/log/pos/payments.log from the server 10.40.2.15 with SFTP, explaining why SFTP is used instead of FTP.",
+    "points": [
+     "Identifies that the delay begins between hop 3 and hop 4, using the jump from about 12 ms to about 190 ms that stays high",
+     "Explains that the delay is outside the store's network (past the store gateway and first ISP hops), so the store should report it to its ISP or the payment processor with the tracert output",
+     "Identifies hop 1 (192.168.20.1) as the store's default gateway, the first router traffic reaches",
+     "Writes correct SFTP commands (sftp user@10.40.2.15, cd /var/log/pos, get payments.log, or get /var/log/pos/payments.log) and explains that SFTP runs over SSH and encrypts the credentials and data while FTP sends them in plain text"
+    ],
+    "sample": "The delay begins between hop 3 and hop 4 because the times stay between 1 and 12 ms through hop 3 and then jump to about 190 ms at hop 4 and stay high for every hop after it. The store's own network and its first ISP hops are fast, so the store should contact its ISP or the payment processor and send them the tracert output that shows where the delay starts. Hop 1, 192.168.20.1, is the store's default gateway, the first router that the traffic reaches when it leaves the store network. To download the log I would type sftp tech@10.40.2.15, then cd /var/log/pos, then get payments.log. SFTP is better than FTP because it runs over SSH, so the password and the payment log are encrypted, while FTP sends both in plain text that anyone capturing traffic could read."
+   }
+  }
  }
 }
