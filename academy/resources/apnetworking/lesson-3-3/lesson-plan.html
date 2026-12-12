@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 3.3 Lesson Plan · Configuring and Verifying a LAN</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 3.3</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 3: Managing Many Connections</span><h1>Lesson 3.3: Configuring and Verifying a LAN</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 3 · Managing Many Connections<br><b>Online</b> Lesson 3.3: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students configure and verify devices on a LAN. They compare static configuration (IP, mask, gateway by hand) with DHCP pools (range, mask, gateway, lease) and read ipconfig output, including the Physical Address. They convert between subnet masks and CIDR (/24 to /30), use block size (256 minus the last mask octet) to decide whether two addresses are on the same network, build a LAN in order (design, cables, switch through the console, router, WAPs) and verify it with ipconfig and ping (ICMP), including a guest network that must reach the internet but not internal resources.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Compare static IP configuration with DHCP pools and leases.</li><li>Read ipconfig output to verify a device&#39;s IP address, mask, gateway and MAC address.</li><li>Convert between subnet masks and CIDR notation.</li><li>Use block size to decide whether two addresses are on the same network.</li><li>Put the steps for building and verifying a LAN in order, including a guest network.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Configure:</b> set static and DHCP settings.</li><li><b>Analyze:</b> compare addresses and masks.</li><li><b>Troubleshoot:</b> verify with ipconfig and ping.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-04</b> Evaluate the scalability and reliability of networks, by describing the relationship between routers, switches, servers, topology, and addressing.</li><li><b>3B-NI-03</b> Describe the issues that impact network functionality (e.g., bandwidth, load, delay, topology).</li><li><b>3A-CS-02</b> Compare levels of abstraction and interactions between application software, system software, and hardware layers.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 4.0</b> Technology: use existing and emerging technology to explore, research and solve problems.</li><li><b>Anchor 11.0</b> </li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: read a mask aloud with the frame &quot;/___ means the mask is ___.&quot;.</li><li><b>ELD-SC.Explain</b> Explain a same-network decision using the words block, network and router.</li><li><b>ELD-SC.Argue</b> Write the steps to build a LAN in order with first, next and last</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>static configuration</b></td><td>IP settings typed in by hand that do not change</td><td lang="es">configuración estática</td></tr><tr><td><b>DHCP pool</b></td><td>the range of addresses a DHCP server hands out, with the mask, gateway and lease time</td><td lang="es">grupo de direcciones DHCP</td></tr><tr><td><b>lease</b></td><td>how long a device may keep the address DHCP gave it</td><td lang="es">concesión (lease)</td></tr><tr><td><b>subnet mask</b></td><td>a number that shows which part of an IP address is the network and which is the host</td><td lang="es">máscara de subred</td></tr><tr><td><b>CIDR</b></td><td>writing a mask as a slash and the number of network bits, like /24</td><td lang="es">notación CIDR</td></tr><tr><td><b>block size</b></td><td>256 minus the last octet of the mask: how many addresses are in each network</td><td lang="es">tamaño de bloque</td></tr><tr><td><b>ICMP</b></td><td>the protocol that ping uses to test whether a device answers</td><td lang="es">ICMP</td></tr><tr><td><b>captive portal</b></td><td>a sign-in page a guest must see before using the Wi-Fi</td><td lang="es">portal cautivo</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 3.3 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=3pWmihH95PA" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 3.3 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 3.3 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 3.3 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Seat numbers <span class="sl">Slide 3</span></td><td>Answer both questions and explain how you decided. Reveal: Rows of 64 are 1 to 64, 65 to 128, 129 to 192 and 193 to 256. Seats 130 and 190 share a row; 60 and 70 do not. Subnets work the same way: the block size tells you where each network starts and ends.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 3.3 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Static or DHCP?; CIDR and masks; Find the block; Order matters. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Mask, block, network? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 3.3 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Devices need an IP address, mask and gateway, set by hand (static) or by a DHCP pool with a lease. Verify with ipconfig. CIDR counts the 1 bits of the mask (/26 = 255.255.255.192). Block size = 256 − last mask octet; addresses in the same block share a network. Build in order: design, cables, switch, router, WAPs, then verify with ping.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>What is the mask in dotted decimal? What is the block size? Are the two addresses on the same network?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;Close numbers are on the same network.&quot; 10.0.5.60/26 and 10.0.5.70/26 are only 10 apart but in different networks.</li><li>&quot;Any address works as a static address.&quot; A static address inside the DHCP pool can cause a conflict.</li><li>&quot;If guests can browse, the guest network is done.&quot; You must also test that guests cannot reach internal devices.</li></ul>
+      <h2>Career connection</h2>
+      <p>Network administrators configure switches, routers and DHCP servers and keep the IP plan up to date. Field technicians build and test cabling and verify new networks before handing them over.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “/___ means the mask is ___.” “The block size is 256 − ___ = ___.” “___ and ___ are on the same/different network because ___.” “To verify, I would ping ___ and expect ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 3.4: Subnetting and Segmentation Security.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

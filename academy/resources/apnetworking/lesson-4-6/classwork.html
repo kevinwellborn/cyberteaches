@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.6 Classwork · IPv6 and Reliable Networks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 4.6</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-4-6-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 4.6 classwork</span><h1>IPv6 and Reliable Networks</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> IPv6</span><span>hextet</span><span>hexadecimal</span><span>leading zeros</span><span>double colon (::)</span><span>redundancy</span><span>failover</span><span>patch</span></div>
+  <h2>Part A · Compress and expand <span class="pts">Analyze</span></h2>
+  <p class="instr">Fill in the missing form.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Full address</th><th>Compressed</th><th>Rule used</th></tr></thead>
+    <tbody><tr><td>1</td><td>2001:0db8:0000:0000:0000:ff00:0042:8329</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>fe80:0000:0000:0000:0204:61ff:fe9d:f156</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>2001:0db8:0000:0000:0001:0000:0000:0001</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>2001:0db8:0000:0000:0000:0000:0000:0001</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>abcd:0000:0000:0000:0000:0000:0000:1200</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · The urgent-care clinic plan <span class="pts">Design</span></h2>
+  <table class="pat"><thead><tr><th>Current setup</th><th>Note</th></tr></thead><tbody><tr><td>One internet link</td><td>Down 3 times last quarter</td></tr><tr><td>One router, one switch</td><td>No spares</td></tr><tr><td>No UPS</td><td>Power flickers in storms</td></tr><tr><td>No monitoring</td><td>Staff call IT when things break</td></tr><tr><td>Patches installed &quot;when someone remembers&quot;</td><td>No records</td></tr></tbody></table>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Identify two single points of failure and the impact of each.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Describe four improvements, one for each availability area.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Fix the mistake <span class="pts">Analyze</span></h2>
+  <p class="instr">Each compression is wrong. Explain the mistake and write the correct form.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">2001:0db8:0000:0000:0000:ff00:0042:8329 → 2001:db8::ff:42:8329</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">2001:0db8:0000:0000:0001:0000:0000:0001 → 2001:db8::1::1</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">2001:0db8:00a0:0000:0000:0000:0000:0001 → 2001:db8:a::1</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> How many hextets are in a full IPv6 address?</p><ol type="A"><li>4</li><li>6</li><li>8</li><li>16</li></ol></div>
+  <div class="mc"><p><b>12.</b> Which zeros can be dropped in a hextet?</p><ol type="A"><li>Leading zeros</li><li>Trailing zeros</li><li>All zeros</li><li>No zeros</li></ol></div>
+  <div class="mc"><p><b>13.</b> How many times can :: appear in one address?</p><ol type="A"><li>Once</li><li>Twice</li><li>Three times</li><li>As many as needed</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which change adds redundancy?</p><ol type="A"><li>A new Wi-Fi name</li><li>A backup internet link with failover</li><li>Brighter monitors</li><li>Shorter passwords</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Think about something you rely on every day (a phone, a bus route, the school Wi-Fi). What is its single point of failure, and what backup would you add?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>IPv6</b> <span class="es" lang="es">(IPv6)</span></li><li><b>hextet</b> <span class="es" lang="es">(hexteto)</span></li><li><b>hexadecimal</b> <span class="es" lang="es">(hexadecimal)</span></li><li><b>leading zeros</b> <span class="es" lang="es">(ceros a la izquierda)</span></li><li><b>double colon (::)</b> <span class="es" lang="es">(doble dos puntos (::))</span></li></ol>
+    <ol class="mm" type="a"><li>a number system that uses 0 to 9 and a to f</li><li>the shortcut that replaces one run of all-zero hextets, used only once</li><li>one group of 4 hexadecimal digits in an IPv6 address (16 bits)</li><li>the newer version of IP with 128-bit addresses</li><li>zeros at the start of a hextet, which can be dropped</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🔢 IPv6 addresses are this many bits long:</p><div class="opts"><span><b>a)</b> 128</span><span><b>b)</b> 32</span><span><b>c)</b> 8</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔋 A backup that takes over when the main part fails is…</p><div class="opts"><span><b>a)</b> redundancy</span><span><b>b)</b> a hextet</span><span><b>c)</b> a port</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>IPv6</span><span>hextet</span><span>::</span><span>redundancy</span></div>
+  <p class="frame"><b>17.</b> <span class="gap"></span> has 128-bit addresses.</p>
+  <p class="frame"><b>18.</b> One group of 4 hex digits is a <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> <span class="gap"></span> can be used only once.</p>
+  <p class="frame"><b>20.</b> A backup router adds <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-4-6-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

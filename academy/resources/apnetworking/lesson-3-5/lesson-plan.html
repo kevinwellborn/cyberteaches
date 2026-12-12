@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 3.5 Lesson Plan · Firewall Rules and Filtering</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 3.5</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 3: Managing Many Connections</span><h1>Lesson 3.5: Firewall Rules and Filtering</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 3 · Managing Many Connections<br><b>Online</b> Lesson 3.5: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students control traffic in a segmented LAN. They explain MAC filtering and port security, and how a MAC flooding attack overflows a switch&#39;s CAM table so the switch fails open. They compare stateless, stateful and next-generation firewalls and choose a placement (perimeter, internal around segments or a DMZ, host-based). They write and order ACL rules (allow 443, 53 and 22 for admins; deny 80, 23 and 21; specific rules first; DENY ALL last) and trace packets using top-down, first-match logic.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Explain how MAC filtering and port security stop unknown devices and MAC flooding.</li><li>Compare stateless, stateful and next-generation firewalls.</li><li>Choose a firewall placement: perimeter, internal (including a DMZ) or host-based.</li><li>Trace a packet through an ACL using top-down, first-match order.</li><li>Write and order ACL rules with specific rules first and DENY ALL last.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Secure:</b> choose and place firewalls.</li><li><b>Analyze:</b> trace packets through an ACL.</li><li><b>Configure:</b> write ACL rules.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-06</b> Recommend security measures to address various scenarios based on factors such as efficiency, feasibility, and ethical impacts.</li><li><b>3A-NI-05</b> Give examples to illustrate how sensitive data can be affected by malware and other attacks.</li><li><b>3B-NI-04</b> Compare ways software developers protect devices and information from unauthorized access.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 6.0</b> </li><li><b>Anchor 11.0</b> </li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: trace a packet aloud with the frame &quot;Rule ___ matches first, so ___.&quot;.</li><li><b>ELD-SC.Explain</b> Compare two firewall types using the words remember, connection and application.</li><li><b>ELD-SC.Argue</b> Write a four-rule ACL with a reason for each rule</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>MAC filtering</b></td><td>allowing only approved MAC addresses to connect</td><td lang="es">filtrado MAC</td></tr><tr><td><b>CAM table</b></td><td>the table where a switch remembers which MAC address is on which port</td><td lang="es">tabla CAM (tabla de direcciones MAC)</td></tr><tr><td><b>MAC flooding</b></td><td>an attack that fills a switch&#39;s CAM table with fake addresses so it sends frames everywhere</td><td lang="es">inundación MAC</td></tr><tr><td><b>stateful firewall</b></td><td>a firewall that tracks connections and allows replies to traffic started inside</td><td lang="es">firewall con estado</td></tr><tr><td><b>next-generation firewall (NGFW)</b></td><td>a stateful firewall that also prevents intrusions and filters by application</td><td lang="es">firewall de nueva generación</td></tr><tr><td><b>DMZ (screened subnet)</b></td><td>a separate segment for public servers, kept apart from the internal network</td><td lang="es">DMZ (subred protegida)</td></tr><tr><td><b>ACL</b></td><td>access control list: the ordered list of allow and deny rules</td><td lang="es">lista de control de acceso</td></tr><tr><td><b>first match</b></td><td>the rule that applies is the first one from the top that matches the packet</td><td lang="es">primera coincidencia</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 3.5 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=-tQ74DjmtK4" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 3.5 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 3.5 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 3.5 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>The guest list <span class="sl">Slide 3</span></td><td>Explain what happens if the rules are read in a different order. Reveal: If &quot;nobody else gets in&quot; were read first, nobody would ever get in. Firewall ACLs work the same way: rules are read top to bottom, the first match wins, and the block-everything rule goes last.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 3.5 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Approved devices only; Type and placement; Top down, first match; Check every field. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Allowed or denied? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 3.5 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: MAC filtering and port security allow only approved devices and stop MAC flooding, which makes a switch fail open. Stateless firewalls check each packet; stateful firewalls track connections and log; NGFWs add intrusion prevention and app filtering. Place them at the perimeter, between internal segments or around a DMZ, and on hosts. ACLs are read top to bottom, the first match wins, and DENY ALL goes last.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>A phone opens the web server on TCP 443. Allowed or denied? A laptop opens the web server on TCP 80. Which rule decides? What happens if rule 3 moves to the top?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;The firewall checks every rule and picks the best one.&quot; It stops at the first match.</li><li>&quot;MAC filtering makes a network secure.&quot; MACs can be spoofed; it is one layer.</li><li>&quot;Any firewall can block one app and allow another.&quot; Only an NGFW filters by application.</li></ul>
+      <h2>Career connection</h2>
+      <p>Firewall administrators and network security engineers write and audit ACLs and firewall policies. Security operations analysts review firewall logs to spot blocked attacks.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “Rule ___ matches first, so the packet is allowed/denied.” “I would use a ___ firewall placed ___ because ___.” “MAC filtering helps because ___.” “The DENY ALL rule must go at the bottom because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 3.6: Fixing a Segmented LAN.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

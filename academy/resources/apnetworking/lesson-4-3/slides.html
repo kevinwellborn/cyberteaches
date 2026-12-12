@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.3 Slides · The Command Line and SFTP</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Networking · Unit 4 · Lesson 4.3</span>
+  <h1 style="margin:18px 0 22px">The Command Line and SFTP</h1>
+  <p style="font-size:32px;max-width:940px">Reading the prompt, moving around with paths, and connecting securely with SSH and SFTP</p>
+  <div class="foot"><span>cyberteaches.com/academy/apnetworking</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Explain why network analysts use a CLI.</li><li>Read a prompt to identify the user, computer and current folder.</li><li>Navigate with pwd, ls and cd using absolute and relative paths.</li><li>Identify the command, options and arguments in a command line.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Directions without a map</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">A new student asks how to get to the library.
+One friend says: &quot;Go to the front door, then walk to Room 120.&quot;
+Another says: &quot;From here, go out this door and turn left.&quot;
+Which directions work from anywhere in the school?</div>
+  <p style="font-size:28px;margin:14px 0 0">Write which set of directions works from anywhere and why.</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Directions from a fixed starting point (the front door) work from anywhere, like an absolute path from /. Directions from &quot;here&quot; only work where you are standing, like a relative path.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/zHXm1jx2EaI" title="CyberTeaches video: AP Networking 4.3" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/zHXm1jx2EaI</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Unit review video before the unit test: youtu.be/jMyvRzbc2Ow.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">The CLI</span>
+  <h2>Read the prompt</h2>
+  <div class="types"><div><b>user@host</b>Who and which computer</div><div><b>~</b>Home folder</div><div><b>/</b>Root directory</div><div><b>$ or &gt;</b>Linux user / Windows</div></div>
+  <div class="note">Open a terminal and point to each part of the prompt.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Moving around</span>
+  <h2>pwd, ls, cd</h2>
+  <div class="types"><div><b>pwd</b>Where am I?</div><div><b>ls, ls -a</b>List; include hidden files</div><div><b>cd</b>Change folder; cd .. goes up</div><div><b>Paths</b>Absolute /var/log · relative logs</div></div>
+  <div class="note">Path scavenger hunt in a prepared folder tree.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Commands</span>
+  <h2>Command, option, argument</h2>
+  <div style="font-size:30px"><p><b>ls</b> <b>-a</b> <b>/var/log</b></p><p>command · option (dash) · argument (what to act on)</p><p>Stuck? <b>help</b> or <b>man ls</b></p></div>
+  <div class="note">Have students label three command lines.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Secure remote</span>
+  <h2>SSH and SFTP</h2>
+  <div class="types"><div><b>SSH, port 22</b>Encrypted remote session</div><div><b>Telnet, port 23</b>Plain text: never</div><div><b>SFTP get</b>Download to me</div><div><b>SFTP put</b>Upload to the server</div></div>
+  <div class="note">Do the guided practice as a class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Which command?</h2>
+  <p class="sc"><b>1.</b> Show where I am <span class="reveal"><span class="tag">pwd</span></span></p>
+  <p class="sc"><b>2.</b> Show hidden files too <span class="reveal"><span class="tag">ls -a</span></span></p>
+  <p class="sc"><b>3.</b> Download backup.zip with SFTP <span class="reveal"><span class="tag">get backup.zip</span></span></p>
+  <p class="sc"><b>4.</b> Open a secure remote session <span class="reveal"><span class="tag">ssh user@host</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apnetworking</b> → Lesson <b>4.3</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> What does it do?</li><li><b>Part B</b> Collect the evidence</li><li><b>Part C</b> Fix the command</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">What does ~ mean in a Linux prompt?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>The root directory</li><li>The user&#39;s home folder</li><li>An error</li><li>A hidden file</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> The user&#39;s home folder</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <pre class="logbox" style="font-size:24px">Terminal
+tech@rx-srv:/home/tech$ </pre>
+  <p style="font-size:28px;margin-top:16px">1. Which computer is the technician on? &nbsp; 2. Write a command that goes to /var/log using an absolute path. &nbsp; 3. With SFTP, which command uploads notes.txt?</p>
+  <p class="reveal" style="font-size:26px">rx-srv · cd /var/log · put notes.txt.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

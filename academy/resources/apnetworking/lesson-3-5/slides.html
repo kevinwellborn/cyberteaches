@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 3.5 Slides · Firewall Rules and Filtering</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Networking · Unit 3 · Lesson 3.5</span>
+  <h1 style="margin:18px 0 22px">Firewall Rules and Filtering</h1>
+  <p style="font-size:32px;max-width:940px">MAC filtering, choosing and placing firewalls, and writing ACL rules in the right order</p>
+  <div class="foot"><span>cyberteaches.com/academy/apnetworking</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Explain how MAC filtering and port security stop unknown devices and MAC flooding.</li><li>Compare stateless, stateful and next-generation firewalls.</li><li>Choose a firewall placement: perimeter, internal (including a DMZ) or host-based.</li><li>Trace a packet through an ACL using top-down, first-match order.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>The guest list</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">A party has a bouncer with a list of rules:
+1. Let in anyone on the VIP list.
+2. Let in anyone with a ticket.
+3. Nobody else gets in.
+What happens if rule 3 is read first?</div>
+  <p style="font-size:28px;margin:14px 0 0">Explain what happens if the rules are read in a different order.</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">If &quot;nobody else gets in&quot; were read first, nobody would ever get in. Firewall ACLs work the same way: rules are read top to bottom, the first match wins, and the block-everything rule goes last.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/-tQ74DjmtK4" title="CyberTeaches video: AP Networking 3.5" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/-tQ74DjmtK4</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Unit review video before the unit test: youtu.be/x8lsFXba5Xg.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">MAC filtering</span>
+  <h2>Approved devices only</h2>
+  <div class="types"><div><b>MAC filtering</b>Approved addresses only</div><div><b>Port security</b>1 or 2 MACs per port</div><div><b>MAC flooding</b>Fake MACs overflow the CAM table</div><div><b>Fail open</b>Switch floods every port</div></div>
+  <div class="note">Remind students that MACs can be spoofed: layer your defenses.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Firewalls</span>
+  <h2>Type and placement</h2>
+  <div class="types"><div><b>Stateless</b>Each packet alone; simple</div><div><b>Stateful</b>Tracks connections; logs</div><div><b>NGFW</b>+ intrusion prevention, app filtering</div><div><b>Placement</b>Perimeter, internal/DMZ, host</div></div>
+  <div class="note">Every scenario needs two answers: type and where.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">ACLs</span>
+  <h2>Top down, first match</h2>
+  <div style="font-size:30px"><p>1 ALLOW 443 → web · 2 ALLOW UDP 53 → DNS · 3 ALLOW 22 from admin · 4 DENY 23 · <b>5 DENY ALL</b></p><p>Specific rules first. DENY ALL last.</p></div>
+  <div class="note">Trace three packets together before the guided practice.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Tracing</span>
+  <h2>Check every field</h2>
+  <div class="types"><div><b>Protocol</b>TCP or UDP?</div><div><b>Source</b>Which segment?</div><div><b>Destination</b>Which server?</div><div><b>Port</b>443, 53, 22, 23…</div></div>
+  <div class="note">Do the guided practice as a class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Allowed or denied?</h2>
+  <p class="sc"><b>1.</b> Guest → web server, TCP 443 <span class="reveal"><span class="tag">Allowed, rule 1</span></span></p>
+  <p class="sc"><b>2.</b> Guest → web server, TCP 22 <span class="reveal"><span class="tag">Denied, rule 5</span></span></p>
+  <p class="sc"><b>3.</b> Staff 10.20.1.40 → switch, TCP 22 <span class="reveal"><span class="tag">Allowed, rule 3</span></span></p>
+  <p class="sc"><b>4.</b> Anyone → any, TCP 23 <span class="reveal"><span class="tag">Denied, rule 4</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apnetworking</b> → Lesson <b>3.5</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Trace the packets</li><li><b>Part B</b> Protect the tournament</li><li><b>Part C</b> Fix the ACL</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">In an ACL, which rule is applied?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>The last rule that matches</li><li>The first rule that matches</li><li>The most specific rule anywhere</li><li>Every rule that matches</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> The first rule that matches</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <table class="pat"><thead><tr><th>Rule</th><th>Action</th><th>Traffic</th></tr></thead><tbody><tr><td>1</td><td>ALLOW</td><td>any → web server TCP 443</td></tr><tr><td>2</td><td>DENY</td><td>any → any TCP 80</td></tr><tr><td>3</td><td>DENY</td><td>ALL</td></tr></tbody></table>
+  <p style="font-size:28px;margin-top:16px">1. A phone opens the web server on TCP 443. Allowed or denied? &nbsp; 2. A laptop opens the web server on TCP 80. Which rule decides? &nbsp; 3. What happens if rule 3 moves to the top?</p>
+  <p class="reveal" style="font-size:26px">Allowed by rule 1 · rule 2 denies it · everything is blocked.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.6 Lesson Plan · IPv6 and Reliable Networks</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 4.6</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 4: Managing Our Global Connections</span><h1>Lesson 4.6: IPv6 and Reliable Networks</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 4 · Managing Our Global Connections<br><b>Online</b> Lesson 4.6: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students finish the course by designing for the future. They explain why IPv6 is needed (about 4.3 billion IPv4 addresses), describe an IPv6 address (128 bits, 8 hextets in hexadecimal separated by colons, 2^128 addresses, a simpler header), and compress and expand addresses by dropping leading (not trailing) zeros and using :: once for one run of zero hextets. They plan availability for a growing network: redundancy (UPS or generator, secondary router or switch, mobile or satellite backup link, backups), monitoring and alerting, security that protects availability, and documented updates and patches.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Explain why IPv6 is needed and compare it with IPv4.</li><li>Describe the parts of an IPv6 address.</li><li>Compress and expand IPv6 addresses correctly.</li><li>Identify single points of failure and choose redundancy to remove them.</li><li>Plan monitoring, security and documented updates to keep a network available as it grows.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Analyze:</b> compress and expand IPv6 addresses.</li><li><b>Design:</b> plan for availability and growth.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-04</b> Evaluate the scalability and reliability of networks, by describing the relationship between routers, switches, servers, topology, and addressing.</li><li><b>3B-NI-03</b> Describe the issues that impact network functionality (e.g., bandwidth, load, delay, topology).</li><li><b>3A-NI-06</b> Recommend security measures to address various scenarios based on factors such as efficiency, feasibility, and ethical impacts.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 4.0</b> Technology: use existing and emerging technology to explore, research and solve problems.</li><li><b>Anchor 11.0</b> </li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: explain a compression step with the frame &quot;I drop ___ and replace ___ with ::.&quot;.</li><li><b>ELD-SC.Explain</b> Name a single point of failure and a backup using the words if, fails and backup.</li><li><b>ELD-SC.Argue</b> Write a short availability plan with three improvements</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>IPv6</b></td><td>the newer version of IP with 128-bit addresses</td><td lang="es">IPv6</td></tr><tr><td><b>hextet</b></td><td>one group of 4 hexadecimal digits in an IPv6 address (16 bits)</td><td lang="es">hexteto</td></tr><tr><td><b>hexadecimal</b></td><td>a number system that uses 0 to 9 and a to f</td><td lang="es">hexadecimal</td></tr><tr><td><b>leading zeros</b></td><td>zeros at the start of a hextet, which can be dropped</td><td lang="es">ceros a la izquierda</td></tr><tr><td><b>double colon (::)</b></td><td>the shortcut that replaces one run of all-zero hextets, used only once</td><td lang="es">doble dos puntos (::)</td></tr><tr><td><b>redundancy</b></td><td>a backup part that takes over when the main one fails</td><td lang="es">redundancia</td></tr><tr><td><b>failover</b></td><td>switching automatically to a backup when the main part fails</td><td lang="es">conmutación por error (failover)</td></tr><tr><td><b>patch</b></td><td>an update that fixes a bug or security hole</td><td lang="es">parche</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 4.6 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=7VsHr9oyRV0" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 4.6 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 4.6 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 4.6 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Running out of numbers <span class="sl">Slide 3</span></td><td>Write the problem and your fix. Share with a partner. Reveal: 3 digits allow only 1,000 IDs. The fix is longer IDs. The internet had the same problem with 32-bit IPv4 addresses, and IPv6 uses 128-bit addresses.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 4.6 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Why and what; Two rules; Keep it running; Plan five years ahead. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Compress, expand, protect <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 4.6 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: IPv4 has about 4.3 billion 32-bit addresses; IPv6 has 128-bit addresses written as 8 hextets in hexadecimal with colons, and a simpler header. Compress by dropping leading zeros (not trailing ones) and replacing one run of all-zero hextets with ::, once. Keep growing networks available with redundancy (UPS, backup router or switch, backup internet link, backups), monitoring, security and documented patches.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>Compress this address. How many bits are in it? Name one way to remove a single point of failure.</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;Drop every zero.&quot; Only leading zeros are dropped; ff00 keeps its zeros.</li><li>&quot;Use :: wherever there are zeros.&quot; It can be used only once.</li><li>&quot;Redundancy means buying two of everything.&quot; Add backups where an outage would really hurt.</li></ul>
+      <h2>Career connection</h2>
+      <p>Network architects plan IPv6 rollouts and redundant designs for companies and governments. Site reliability engineers (SREs) design systems to stay available and use monitoring to catch problems early.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “IPv6 is needed because ___.” “To compress it, I drop ___ and replace ___ with ::.” “A single point of failure in this network is ___.” “I would add ___ to improve availability because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Unit 4 browser lab: <a href="https://cyberteaches.com/academy/apnetworking/lab.html?unit=4" target="_blank" rel="noopener">Store Network Incident Desk</a> (each student, about 1 class period; scores show on the Teacher Dashboard). Unit 4 team lab: <a href="https://cyberteaches.com/networking/lab-4/" target="_blank" rel="noopener">Lab 4, Grocery Store Downtime</a> (teams of 4, about 4 class periods; key and setup notes in the <a href="https://cyberteaches.com/networking/teachers/" target="_blank" rel="noopener">AP Networking teacher area</a>). Then the Unit 4 Review (study guide and quiz on the course page) and your unit test.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

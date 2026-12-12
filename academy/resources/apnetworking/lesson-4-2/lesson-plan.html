@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.2 Lesson Plan · Protocols and the OSI Model</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 4.2</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 4: Managing Our Global Connections</span><h1>Lesson 4.2: Protocols and the OSI Model</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 4 · Managing Our Global Connections<br><b>Online</b> Lesson 4.2: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn the protocols that make networks work and organize them with the OSI and TCP/IP models. They describe protocols that identify (MAC and ARP, IP, DHCP, DNS), package and verify (ICMP, TCP for accuracy, UDP for speed) and interact (HTTP/HTTPS, FTP/SFTP, SMTP, POP3, IMAP). They place devices, units of data and protocols on OSI layers 1 to 7, map OSI to the four TCP/IP layers, and choose bottom-up, top-down or middle-out troubleshooting for a symptom.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Describe what common protocols do: identify, package and verify, or interact.</li><li>Compare TCP and UDP and choose one for an application.</li><li>Place devices, units of data and protocols on the correct OSI layer.</li><li>Map the OSI model to the TCP/IP model.</li><li>Choose a bottom-up, top-down or middle-out troubleshooting approach for a symptom.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Analyze:</b> match protocols to their jobs and layers.</li><li><b>Troubleshoot:</b> choose an approach with the models.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-04</b> Evaluate the scalability and reliability of networks, by describing the relationship between routers, switches, servers, topology, and addressing.</li><li><b>3B-NI-03</b> Describe the issues that impact network functionality (e.g., bandwidth, load, delay, topology).</li><li><b>3A-CS-02</b> Compare levels of abstraction and interactions between application software, system software, and hardware layers.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 4.0</b> Technology: use existing and emerging technology to explore, research and solve problems.</li><li><b>Anchor 11.0</b> </li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: explain a protocol with the frame &quot;___ is used for ___ because ___.&quot;.</li><li><b>ELD-SC.Explain</b> Name the OSI layers in order using numbers and names.</li><li><b>ELD-SC.Argue</b> Write a short justification for a troubleshooting approach</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>protocol</b></td><td>a set of rules devices follow to communicate</td><td lang="es">protocolo</td></tr><tr><td><b>ARP</b></td><td>the protocol that finds the MAC address for an IP address on a local network</td><td lang="es">ARP</td></tr><tr><td><b>DNS</b></td><td>the protocol that turns names like example.com into IP addresses</td><td lang="es">DNS</td></tr><tr><td><b>TCP</b></td><td>a transport protocol that checks that all data arrives and resends what is lost</td><td lang="es">TCP</td></tr><tr><td><b>UDP</b></td><td>a fast transport protocol with no connection and no resends</td><td lang="es">UDP</td></tr><tr><td><b>OSI model</b></td><td>a 7-layer model that organizes how networks work</td><td lang="es">modelo OSI</td></tr><tr><td><b>TCP/IP model</b></td><td>a 4-layer model: network access, internet, transport, application</td><td lang="es">modelo TCP/IP</td></tr><tr><td><b>frame</b></td><td>the unit of data at Layer 2, addressed with MAC addresses</td><td lang="es">trama</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 4.2 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=IfDcWDGdIzY" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 4.2 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 4.2 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 4.2 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Sending a letter <span class="sl">Slide 3</span></td><td>List the steps and circle the one you would check first. Reveal: Each step has its own job, like the layers of the OSI model. When something fails, you check the steps in a smart order: that is troubleshooting with a model.</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 4.2 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Finding each other; Package, verify, interact; OSI and TCP/IP; Pick an approach. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Protocol, layer or approach? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 4.2 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Protocols identify (MAC and ARP, IP, DHCP, DNS), package and verify (ICMP, TCP for accuracy, UDP for speed) and interact (HTTP/HTTPS, FTP/SFTP, SMTP, POP3, IMAP). OSI layers: 1 physical (bits), 2 data link (frames, MAC), 3 network (packets, IP), 4 transport (segments, TCP/UDP), 5 to 7 application (data). TCP/IP: network access, internet, transport, application. Troubleshoot bottom-up, top-down or middle-out.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>Which protocol does voice chat likely use? Which protocol do the downloads likely use? At which OSI layer do both work?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;UDP is unreliable, so it is bad.&quot; UDP is the right choice when speed matters more than resending.</li><li>&quot;Switches use IP addresses.&quot; Switches forward by MAC address at Layer 2; routers use IP at Layer 3.</li><li>&quot;If ping works, the internet works.&quot; Ping uses IP addresses; DNS can still be broken.</li></ul>
+      <h2>Career connection</h2>
+      <p>Network engineers and help desk technicians use the OSI model every day to narrow down problems. Certifications like CompTIA Network+ test the protocols and layers in this lesson.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “___ is used for ___ because it ___.” “___ works at Layer ___ of the OSI model.” “I would use the ___ approach because the symptom is ___.” “The device can ___ but not ___, so the problem is probably ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 4.3: The Command Line and SFTP.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>
