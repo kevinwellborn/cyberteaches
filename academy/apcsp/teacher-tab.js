@@ -18,6 +18,35 @@ function cspTable(){
     return `<tr><td class="name"><b>${esc(s.name)}</b><small>${esc(s.email || (s.username ? 'Username: ' + s.username : ''))}</small></td>${cells}<td><b>${tot}</b> ★</td><td title="Rank">${r.icon} ${esc(r.name)}</td><td class="muted">${ago(s.updatedAt)}</td></tr>` }).join('');
   return `<table><thead><tr><th class="name" rowspan="2">Student</th>${head1}<th rowspan="2">Stars</th><th rowspan="2">Rank</th><th rowspan="2">Last active</th></tr><tr>${head2}</tr></thead><tbody>${rows}</tbody></table>`;
 }
+// Course projects (academy/apcsp/project/): classes/{code}/students/{uid}.cspProjects = {u1: {code, plan, wr, status, ...}, ..., cap: {...}}.
+const cspProj = (s, id) => ((s.cspProjects || {})[id]) || null;
+function cspProjCell(s, P){
+  const d = cspProj(s, P.id); if(!d) return '<span class="muted">·</span>';
+  const st = d.status || {}, lbl = st.done ? (P.capstone ? '✅ Submitted' : '✅ Turned in') : P.capstone ? `${st.reqs || 0}/6 req` : `${st.tasks || 0}/${st.taskTotal || '?'} tasks`;
+  return `<button class="btn small" data-cspp="${esc(P.id)}" data-uid="${esc(s.uid)}" title="Open ${esc(s.name || 'the student')}'s ${esc(P.title)}">${lbl}</button>`;
+}
+function cspProjView(s, P){
+  const d = cspProj(s, P.id) || {}, st = d.status || {}, plan = d.plan || {}, wr = d.wr || {}, ppr = d.ppr || {};
+  const planF = P.capstone ? Object.keys(plan) : (P.plan || []).map(x => x[0]);
+  const qs = P.capstone ? ['w1', 'w2a', 'w2b', 'w2c'] : (P.write || []).map((w, i) => 'w' + i);
+  const qName = (k, i) => P.capstone ? {w1: 'Written Response 1', w2a: 'Written Response 2(a)', w2b: 'Written Response 2(b)', w2c: 'Written Response 2(c)'}[k] : (P.write[i] || [])[0];
+  return `<h2 style="margin:0 0 4px">${P.icon} ${esc(P.capstone && st.title ? st.title : P.title)}</h2><p class="muted" style="margin:0 0 10px">${esc(s.name || 'Student')} · ${P.capstone ? `${st.reqs || 0}/6 requirements · ${st.ppr || 0}/4 Project Reference segments · ${st.video || 0}/7 video checks` : `${st.tasks || 0}/${st.taskTotal || 0} tasks`} · ${st.wr || 0}/${st.wrTotal || qs.length} written · ${st.lines || 0} lines${d.at ? ' · last saved ' + new Date(d.at).toLocaleString() : ''}${st.done ? ' · <b>' + (P.capstone ? 'marked as submitted to the AP Digital Portfolio' : 'turned in') + '</b>' : ''}</p>
+    ${planF.filter(k => plan[k]).map(k => `<p style="margin:4px 0"><b>${esc(k)}:</b> ${esc(plan[k])}</p>`).join('')}
+    ${d.tool ? `<p><b>Tool:</b> ${esc(d.tool)}</p>` : ''}
+    <h3 style="margin:12px 0 4px">Code</h3><pre style="max-height:360px;overflow:auto;background:#0F172A;color:#E2E8F0;padding:10px;border-radius:10px;font-size:13px">${esc(d.code || '(no code yet)')}</pre>
+    ${d.lastOut ? `<h3 style="margin:12px 0 4px">Output of the last run</h3><pre style="max-height:200px;overflow:auto;background:#0B1222;color:#D1FAE5;padding:10px;border-radius:10px;font-size:13px">${esc(d.lastOut)}</pre>` : ''}
+    ${d.log ? `<h3 style="margin:12px 0 4px">Checkpoint log</h3><p style="white-space:pre-wrap">${esc(d.log)}</p>` : ''}
+    ${Object.values(ppr).some(Boolean) ? `<h3 style="margin:12px 0 4px">Project Reference segments</h3>${['p1', 'p2', 'p3', 'p4'].filter(k => ppr[k]).map(k => `<pre style="background:#F5F8FA;border:1px solid #D3DCE3;padding:8px;border-radius:8px;font-size:13px">${esc(ppr[k])}</pre>`).join('')}` : ''}
+    <h3 style="margin:12px 0 4px">Written answers</h3>${qs.map((k, i) => `<p style="margin:6px 0"><b>${esc(qName(k, i))}:</b><br><span style="white-space:pre-wrap">${wr[k] ? esc(wr[k]) : '<span class="muted">not answered yet</span>'}</span></p>`).join('')}`;
+}
+function cspProjSection(){
+  if(!window.CSPC || !CSPC.PROJECTS || !roster.length) return '';
+  return `<div class="toolbar"><h2>🛠️ Course projects</h2><div class="spacer"></div><a class="btn" href="apcsp/project/?p=u1" target="_blank" rel="noopener">Open the projects</a></div>
+    <p class="muted" style="margin:0 0 8px">One Python project after each unit (three in Unit 3), building step by step to the Unit 6 Create task capstone. Students write and run code in the browser; each task checks itself. Click a status to read the student's code, output and written answers. Once the official Create task starts, the College Board does not allow teachers to help write or fix capstone code.</p>
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${CSPC.PROJECTS.map(P => `<th title="${esc(P.title)} (after Lesson ${P.after})">${P.icon} ${P.capstone ? 'Capstone' : P.id.toUpperCase()}</th>`).join('')}</tr></thead>
+    <tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${CSPC.PROJECTS.map(P => `<td>${cspProjCell(s, P)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>
+    <dialog id="cspProjDlg" style="max-width:860px;width:92vw;border:0;border-radius:16px;padding:20px 22px"><div id="cspProjBody"></div><p style="text-align:right;margin:12px 0 0"><button class="btn" id="cspProjClose">Close</button></p></dialog>`;
+}
 function renderCsp(err){
   const view = $('#classview'); if(!view) return;
   const c = classes.find(x => x.code === current) || {code: current, name: current};
@@ -49,6 +78,7 @@ function renderCsp(err){
     <div class="toolbar"><h2>💻 AP CSP progress</h2><div class="spacer"></div><button class="btn" id="cspCsv" ${n ? '' : 'disabled'}>Download CSV</button></div>
     <div class="legend"><span><i class="cell s3">★★★</i> right on the first try</span><span><i class="cell s2">★★</i> second try</span><span><i class="cell s1">★</i> solved later</span><span><i class="cell s0">·</i> not done</span><span>Click a lesson to show or hide each challenge.</span><span><b>Score</b> per lesson out of 100: 3 stars = 100, 2 stars = 90, 1 star = 80 per challenge, not done = 0</span></div>
     <div class="tablewrap" id="cspTable">${err ? '<div class="empty err">Could not load students.</div>' : n ? cspTable() : '<div class="empty">No students yet. Share the class code.</div>'}</div>
+    ${cspProjSection()}
     ${n && cspUnits().length ? `<div class="toolbar"><h2>📝 Unit review quiz scores</h2></div>
     <p class="muted" style="margin:0 0 8px">Each unit has a study guide and a unit quiz on the course page (after the unit's lessons). It opens when a lesson in that unit is open. Best score out of 100, with the number of tries. ✍️ opens a student's written answers (Part 2): grade them with the AI coach and change any score.</p>
     <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cspUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cspUnits().map(u => { const r = cspRev(s, u.u); const w = window.WR ? WR.chip(s, 'ucsp' + u.u, (s.review || {})['ucsp' + u.u]) : ''; return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>` : w ? '' : '<span class="muted">·</span>'}${w ? ' ' + w : ''}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
@@ -58,6 +88,10 @@ function renderCsp(err){
       return `<a class="lockbtn" href="apcsp/certificate.html?unit=${u.u}&preview=1" target="_blank" rel="noopener" style="text-decoration:none"><span class="lnum" style="background:${u.color}">U${u.u}</span><span class="ltitle">${esc(u.title)}</span><span class="lstate">🎓 ${got} earned · Preview</span></a>` }).join('')}</div>` : ''}
     ${board.length ? `<div class="toolbar"><h2>AP CSP leaderboard</h2></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Student</th><th>Stars</th><th>Rank</th></tr></thead><tbody>${board.map((r, i) => { if(r.stars !== prev){ place = i + 1; prev = r.stars } const rk = CSPC.rank(r.stars); return `<tr><td><b>${place === 1 ? '👑' : place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${rk.icon} ${esc(rk.name)}</td></tr>` }).join('')}</tbody></table></div></section>` : ''}`;
   foldify(view);
+  if($('#cspProjClose')) $('#cspProjClose').onclick = () => $('#cspProjDlg').close();
+  if(!view._cspp){ view._cspp = true;   // one listener for the life of the page; the dialog is found again on each click
+    view.addEventListener('click', e => { const b = e.target.closest('[data-cspp]'), dlg = $('#cspProjDlg'); if(!b || !dlg) return; const s = roster.find(x => x.uid === b.dataset.uid), P = CSPC.project(b.dataset.cspp);
+      if(!s || !P) return; $('#cspProjBody').innerHTML = cspProjView(s, P); if(!dlg.open) dlg.showModal() }) }
   const tw = $('#cspTable'); tw.onclick = e => { const b = e.target.closest('[data-cyl]'); if(!b) return; const id = b.dataset.cyl;
     cspOpenRows.has(id) ? cspOpenRows.delete(id) : cspOpenRows.add(id); const x = tw.scrollLeft; tw.innerHTML = cspTable(); tw.scrollLeft = x; const nb = tw.querySelector(`[data-cyl="${id}"]`); if(nb) nb.focus() };
   // Saved through the SDK and the REST route (school web filters), like the other courses' locks. The whole list is written each time.
