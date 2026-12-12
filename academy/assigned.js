@@ -15,6 +15,7 @@
     apcyber: ['AP Cybersecurity Classroom Edition', '/academy/apcyber/'],
     apcsp: ['AP CSP Classroom Edition', '/academy/apcsp/'],
     apnetworking: ['AP Networking Classroom Edition', '/academy/apnetworking/'],
+    apcsa: ['AP CSA Classroom Edition', '/academy/apcsa/'],
     aiolympiad: ['AI Olympiad Classroom Edition', '/academy/aiolympiad/'],
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
