@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 1.14 Classwork · Calling Instance Methods</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 1.14</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-1-14-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 1.14 classwork</span><h1>Calling Instance Methods</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> instance method</span><span>dot operator</span><span>accessor</span><span>mutator</span><span>NullPointerException</span><span>return value</span></div>
+  <h2>Part A · Predict the result <span class="pts">Analyze Code</span></h2>
+  <p class="instr">Write the value, &quot;does not compile&quot; or &quot;NullPointerException&quot;.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Code</th><th>Result</th></tr></thead>
+    <tbody><tr><td>1</td><td>&quot;robot&quot;.length()</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>&quot;&quot;.length()</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>String s = null; s.length()</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>int n = d.bark(); (bark is void)</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>&quot;AP CSA&quot;.length()</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Trace the object <span class="pts">Analyze Code</span></h2>
+  <pre class="logbox" style="">// BankAccount: void deposit(double amt), void withdraw(double amt), double getBalance()
+BankAccount acct = new BankAccount(100.0);
+acct.deposit(50.0);
+acct.withdraw(30.0);
+acct.getBalance();
+System.out.println(acct.getBalance());</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What is printed? Show the balance after each line.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Line 5 calls getBalance() but nothing is printed from it. Why?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Accessor or mutator? <span class="pts">Document Code and Computing Systems</span></h2>
+  <p class="instr">Write accessor or mutator, and what it probably does.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">getTitle()</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">setVolume(int v)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">isEmpty()</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Which is a call to an instance method?</p><ol type="A"><li>Math.max(2, 3)</li><li>name.length()</li><li>Integer.parseInt(&quot;1&quot;)</li><li>Math.random()</li></ol></div>
+  <div class="mc"><p><b>12.</b> What happens when a method is called on a null reference?</p><ol type="A"><li>It returns 0</li><li>It returns null</li><li>A NullPointerException is thrown</li><li>Nothing</li></ol></div>
+  <div class="mc"><p><b>13.</b> A method that changes an object&#39;s state is a(n)…</p><ol type="A"><li>accessor</li><li>mutator</li><li>constructor</li><li>import</li></ol></div>
+  <div class="mc"><p><b>14.</b> What is &quot;Hi there&quot;.length()?</p><ol type="A"><li>7</li><li>8</li><li>2</li><li>9</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Describe one object you use every day with an accessor and a mutator.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>instance method</b> <span class="es" lang="es">(método de instancia)</span></li><li><b>dot operator</b> <span class="es" lang="es">(operador punto)</span></li><li><b>accessor</b> <span class="es" lang="es">(método de acceso (getter))</span></li><li><b>mutator</b> <span class="es" lang="es">(método modificador (setter))</span></li><li><b>NullPointerException</b> <span class="es" lang="es">(NullPointerException)</span></li></ol>
+    <ol class="mm" type="a"><li>the . between an object and its method, as in word.length()</li><li>a method that changes an object&#39;s state, such as setAge(4)</li><li>a run-time error from using a null reference to call a method</li><li>a method that is called on a specific object</li><li>a method that returns information about an object, such as getAge()</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🔦 light.toggle() is a method that ___ the object.</p><div class="opts"><span><b>a)</b> changes</span><span><b>b)</b> deletes</span><span><b>c)</b> copies</span></div></div>
+  <div class="mc"><p><b>16.</b> 💥 Calling a method on null causes a…</p><div class="opts"><span><b>a)</b> NullPointerException</span><span><b>b)</b> syntax error</span><span><b>c)</b> comment</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>dot</span><span>accessor</span><span>mutator</span><span>null</span></div>
+  <p class="frame"><b>17.</b> Use a <span class="gap"></span> to call a method: word.length().</p>
+  <p class="frame"><b>18.</b> getAge() is an <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> setAge(5) is a <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> A method cannot be called on <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-1-14-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

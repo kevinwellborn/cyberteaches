@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 1.6 Slides · Compound Assignment Operators</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP CSA · Unit 1 · Lesson 1.6</span>
+  <h1 style="margin:18px 0 22px">Compound Assignment Operators</h1>
+  <p style="font-size:32px;max-width:940px">+=, -=, *=, /=, %=, ++ and -- as shortcuts for updating a variable</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcsa</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Rewrite assignment statements using compound operators.</li><li>Trace code that uses +=, -=, *=, /=, %=, ++ and --.</li><li>Apply integer division and String joining with compound operators.</li><li>Describe a counter and an accumulator.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Step counter</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">A step counter shows 4,000 steps.
+You walk 250 more steps, then 250 more.
+What does it show? What math did it do each time?</div>
+  <p style="font-size:28px;margin:14px 0 0">Write the final number and the rule the counter follows.</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">4,500. Each time it takes the current value and adds the new steps. In Java that is steps += 250;</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/QLZkoWGvOzc" title="CyberTeaches video: AP CSA 1.6" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/QLZkoWGvOzc</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Shortcut</span>
+  <h2>Compound operators</h2>
+  <div class="types"><div><b>x += 5</b>x = x + 5</div><div><b>x -= 2</b>x = x - 2</div><div><b>x *= 3</b>x = x * 3</div><div><b>x /= 4</b>x = x / 4 (int division!)</div></div>
+  <div class="note">Have students write the long form of each shortcut on mini whiteboards.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">By one</span>
+  <h2>++ and --</h2>
+  <div style="font-size:30px"><p><b>x++;</b> adds 1. <b>x--;</b> subtracts 1.</p><p>On the AP exam they appear only as statements on their own line.</p></div>
+  <div class="note">Count off around the room: each student says the value after count++.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Patterns</span>
+  <h2>Counter vs accumulator</h2>
+  <div class="types"><div><b>Counter</b>How many? count++</div><div><b>Accumulator</b>How much? total += value</div><div><b>Start</b>Usually at 0</div><div><b>Used in</b>Every loop in Unit 2</div></div>
+  <div class="note">Ask which one a basketball scoreboard is (accumulator) and which counts fouls (counter).</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP trap</span>
+  <h2>Watch the order</h2>
+  <div style="font-size:30px"><p><b>x -= 5</b> subtracts 5.</p><p><b>x =- 5</b> stores -5.</p></div>
+  <div class="note">Both compile, so this bug is easy to miss.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>What is the value?</h2>
+  <p class="sc"><b>1.</b> x = 4; x += 6; <span class="reveal"><span class="tag">10</span></span></p>
+  <p class="sc"><b>2.</b> y = 20; y /= 3; <span class="reveal"><span class="tag">6</span></span></p>
+  <p class="sc"><b>3.</b> z = 7; z %= 3; <span class="reveal"><span class="tag">1</span></span></p>
+  <p class="sc"><b>4.</b> n = 2; n++; n *= 5; <span class="reveal"><span class="tag">15</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcsa</b> → Lesson <b>1.6</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Long form and shortcut</li><li><b>Part B</b> Trace the updates</li><li><b>Part C</b> Counter or accumulator?</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which statement is the same as x = x * 4;?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>x =* 4;</li><li>x *= 4;</li><li>x * 4;</li><li>x++4;</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> x *= 4;</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <pre class="logbox" style="font-size:24px">int p = 6;
+p += 4;
+p /= 3;
+p++;</pre>
+  <p style="font-size:28px;margin-top:16px">1. What is p after line 2? &nbsp; 2. What is p after line 3? &nbsp; 3. What is p at the end?</p>
+  <p class="reveal" style="font-size:26px">10 · 3 · 4</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>
