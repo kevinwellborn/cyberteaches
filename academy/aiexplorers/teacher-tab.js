@@ -32,7 +32,7 @@ function renderAix(err){
     <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="coderow"><div class="code">${esc(c.code)}</div><button class="btn primary" data-copy="${esc(c.code)}" data-copied="Code copied">Copy code</button></div>
       <p class="muted" style="margin:0 0 8px">Same class and code as your other CyberTeaches courses. Students open the <b>AI Explorers Classroom Edition</b> . Share this link: it signs students in, fills in the class code and opens the course:</p>
       <div class="linkrow"><code id="cyl">${esc(link)}</code><button class="btn" data-copy="${esc(link)}">Copy link</button></div>
-      <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="aiexplorers/teacher-guide.html" target="_blank" rel="noopener">📚 Unit 1 teacher guide</a><a class="btn" href="aiexplorers/" target="_blank" rel="noopener">💻 Open the course</a></p></section>
+      <p style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="aiexplorers/teacher-guide.html" target="_blank" rel="noopener">📚 Unit 1 teacher guide</a><a class="btn" href="aiexplorers/teacher-guide-2.html" target="_blank" rel="noopener">📚 Unit 2 teacher guide</a><a class="btn" href="aiexplorers/" target="_blank" rel="noopener">💻 Open the course</a></p></section>
     <section class="panel" data-foldpanel="summary"><span class="label">AI Explorers summary</span>
       <p class="foldmini" data-foldmini>${started} of ${n} students started · ${AIX.LESSONS.length} lessons ready</p>
       <div class="stats" data-foldbody><div class="stat"><b>${started}</b><span class="muted">of ${n} students started</span></div>
