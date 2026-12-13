@@ -490,7 +490,7 @@
       try {
         await db.collection('classes').doc(code).set({
           name, teacherUid: Cloud.user.uid, teacherName: Cloud.user.displayName || '',
-          // course = the one course this class uses (rover, python, apcyber, apcsp, apnetworking, aiolympiad, aiexplorers); students see only it. Missing = every course (older classes).
+          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad, aiexplorers); students see only it. Missing = every course (older classes).
           ...(course ? {course} : {}),
           // New classes start with every lesson locked except Lesson 1 (and the review study guides); the teacher unlocks them on the dashboard.
           locked: typeof UNITS !== 'undefined' ? [...UNITS.filter(u => u.n !== 1).map(u => u.n), ...(typeof REVIEWS !== 'undefined' ? REVIEWS.map(q => q.guideId) : [])] : [],

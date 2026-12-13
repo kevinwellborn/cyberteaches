@@ -15,3 +15,6 @@ functions/.env.local
 tools/apcsp/keys/
 # AP Networking Classroom Edition plain answer keys: encrypt with node tools/apnetworking/lock.js, commit only answer-key.enc.json
 tools/apnetworking/keys/
+
+# AP CSA Classroom Edition plain answer keys: encrypt with node tools/apcsa/lock.js, commit only answer-key.enc.json
+tools/apcsa/keys/

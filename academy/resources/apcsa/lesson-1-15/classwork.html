@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 1.15 Classwork · String Manipulation</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 1.15</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-1-15-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 1.15 classwork</span><h1>String Manipulation</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> index</span><span>substring</span><span>immutable</span><span>indexOf</span><span>equals</span><span>compareTo</span><span>StringIndexOutOfBoundsException</span></div>
+  <h2>Part A · String detective <span class="pts">Analyze Code</span></h2>
+  <p class="instr">s is &quot;BASKETBALL&quot;. Write each value.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Expression</th><th>Value</th></tr></thead>
+    <tbody><tr><td>1</td><td>s.length()</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>s.substring(0, 6)</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>s.substring(6)</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>s.indexOf(&quot;BALL&quot;)</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>s.indexOf(&quot;Z&quot;)</td><td class="blank"></td></tr>
+      <tr><td>6</td><td>s.substring(2, 3)</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Fix the code <span class="pts">Develop Code</span></h2>
+  <pre class="logbox" style="">String word = &quot;sunflower&quot;;
+word.substring(3);
+if (word == &quot;flower&quot;)
+{
+    System.out.println(&quot;match&quot;);
+}</pre>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Explain the two problems in this code.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Rewrite lines 2 and 3 correctly.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Build the expression <span class="pts">Design Code</span></h2>
+  <p class="instr">Write a Java expression using String methods.</p>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">The last character of a String s</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Everything before the first comma in s</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">11</span><div class="task"><div class="lines"><p style="margin:0 0 6px">True if s and t have the same characters</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>12.</b> What is &quot;TEACHER&quot;.substring(2, 5)?</p><ol type="A"><li>ACH</li><li>ACHE</li><li>EAC</li><li>CHE</li></ol></div>
+  <div class="mc"><p><b>13.</b> What is &quot;TEACHER&quot;.indexOf(&quot;E&quot;)?</p><ol type="A"><li>0</li><li>1</li><li>5</li><li>-1</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which correctly compares the contents of Strings a and b?</p><ol type="A"><li>a == b</li><li>a.equals(b)</li><li>a = b</li><li>a.length() == b.length()</li></ol></div>
+  <div class="mc"><p><b>15.</b> What does &quot;zebra&quot;.compareTo(&quot;ant&quot;) return?</p><ol type="A"><li>A negative number</li><li>0</li><li>A positive number</li><li>true</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Where does an app you use cut or search text? Give an example.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>index</b> <span class="es" lang="es">(índice)</span></li><li><b>substring</b> <span class="es" lang="es">(subcadena)</span></li><li><b>immutable</b> <span class="es" lang="es">(inmutable)</span></li><li><b>indexOf</b> <span class="es" lang="es">(indexOf)</span></li><li><b>equals</b> <span class="es" lang="es">(equals)</span></li></ol>
+    <ol class="mm" type="a"><li>a part of a String</li><li>a method that finds where a String first appears, or returns -1</li><li>a method that checks whether two Strings have the same characters</li><li>the position of a character in a String, starting at 0</li><li>cannot be changed after it is created</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>16.</b> 0️⃣ The first character of a String is at index…</p><div class="opts"><span><b>a)</b> 0</span><span><b>b)</b> 1</span><span><b>c)</b> -1</span></div></div>
+  <div class="mc"><p><b>17.</b> 🔍 indexOf returns this when the text is not found:</p><div class="opts"><span><b>a)</b> -1</span><span><b>b)</b> 0</span><span><b>c)</b> null</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>index</span><span>substring</span><span>equals</span><span>immutable</span></div>
+  <p class="frame"><b>18.</b> Each character has an <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> A part of a String is a <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> Compare Strings with <span class="gap"></span>.</p>
+  <p class="frame"><b>21.</b> Strings cannot change: they are <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-1-15-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

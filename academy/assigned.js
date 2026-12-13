@@ -15,6 +15,7 @@
     apcyber: ['AP Cybersecurity Classroom Edition', '/academy/apcyber/'],
     apcsp: ['AP CSP Classroom Edition', '/academy/apcsp/'],
     apnetworking: ['AP Networking Classroom Edition', '/academy/apnetworking/'],
+    apcsa: ['AP CSA Classroom Edition', '/academy/apcsa/'],
     aiolympiad: ['AI Olympiad Classroom Edition', '/academy/aiolympiad/'],
     aiexplorers: ['AI Explorers Classroom Edition', '/academy/aiexplorers/'],
   };
