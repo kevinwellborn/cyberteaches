@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.5 Slides · Monitoring and Defending a Large Network</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP Networking · Unit 4 · Lesson 4.5</span>
+  <h1 style="margin:18px 0 22px">Monitoring and Defending a Large Network</h1>
+  <p style="font-size:32px;max-width:940px">Threats from inside and out, choosing controls, IDS and IPS, and configuring VLANs</p>
+  <div class="foot"><span>cyberteaches.com/academy/apnetworking</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Match impacts to user misuse, physical threats and lateral movement.</li><li>Choose cost-effective controls using likelihood times impact.</li><li>Classify controls as policy, physical or technical.</li><li>Compare an IDS and an IPS and read their alerts for threat and performance signs.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Locks and lunch money</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">Your school has $1,000 for security this year.
+Problems: phones stolen from the gym, a door that is always propped open,
+and one hacked teacher email last year.
+How would you spend the money?</div>
+  <p style="font-size:28px;margin:14px 0 0">Split the $1,000 and explain your choices to a partner.</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Security teams rank problems by how likely they are and how bad they would be, then pick the cheapest controls that work. That is likelihood times impact.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    <div style="flex:0 0 720px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe src="https://www.youtube-nocookie.com/embed/TbietugZvTc" title="CyberTeaches video: AP Networking 4.5" style="width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p><p class="muted" style="font-size:20px">youtu.be/TbietugZvTc</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up. Unit review video before the unit test: youtu.be/jMyvRzbc2Ow.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Threats</span>
+  <h2>Impact → source</h2>
+  <div class="types"><div><b>User misuse</b>Unauthorized access, exposure, disruption</div><div><b>Physical</b>Device access, theft, tampering</div><div><b>Lateral movement</b>Widespread compromise, outages, lost admin control</div></div>
+  <div class="note">Pairs match impact cards to sources.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Controls</span>
+  <h2>Likelihood × impact</h2>
+  <div class="types"><div><b>Policy</b>AUP, passwords, data handling</div><div><b>Physical</b>Card readers, vestibules, cable locks, training</div><div><b>Technical</b>Lockout, least privilege, VLANs, firewalls, monitoring</div><div><b>Choose</b>Cost-effective and scalable</div></div>
+  <div class="note">Rank controls for a fictional warehouse.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Monitoring</span>
+  <h2>IDS alerts, IPS blocks</h2>
+  <div class="types"><div><b>Threat signs</b>Failed logins, after hours, bad IPs, scans</div><div><b>Performance signs</b>Spikes, drops, timeouts</div><div><b>IDS</b>Detects and alerts</div><div><b>IPS</b>Inline; blocks</div></div>
+  <div class="note">Ask the two questions: threat or performance? what next?</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">VLANs</span>
+  <h2>Plan, create, assign, verify</h2>
+  <div style="font-size:30px"><p>vlan 10 · name REGISTERS</p><p>Access ports → one VLAN, end devices · Trunk → many VLANs, uplinks</p><p>Verify: <b>show vlan brief</b>, ping, traceroute</p></div>
+  <div class="note">Do the guided practice as a class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Name it</h2>
+  <p class="sc"><b>1.</b> Visitor follows staff through a door <span class="reveal"><span class="tag">Tailgating (physical); vestibule</span></span></p>
+  <p class="sc"><b>2.</b> 212 failed logins then success <span class="reveal"><span class="tag">Brute force; account lockout</span></span></p>
+  <p class="sc"><b>3.</b> Watches and alerts only <span class="reveal"><span class="tag">IDS</span></span></p>
+  <p class="sc"><b>4.</b> Switch-to-router link carrying 3 VLANs <span class="reveal"><span class="tag">Trunk port</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apnetworking</b> → Lesson <b>4.5</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Choose a control</li><li><b>Part B</b> Harden the grocery store</li><li><b>Part C</b> Read the alerts</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which system blocks attacks inline?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>IDS</li><li>IPS</li><li>DHCP</li><li>DNS</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> IPS</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <pre class="logbox">22:41  ALERT  Login to HR server by account &quot;temp-intern&quot; (after hours)
+22:44  ALERT  12 GB transfer from HR server to 203.0.113.77</pre>
+  <p style="font-size:28px;margin-top:16px">1. Threat or performance sign? &nbsp; 2. Which device would have blocked the transfer automatically: IDS or IPS? &nbsp; 3. Name one policy control that applies.</p>
+  <p class="reveal" style="font-size:26px">Threat (after-hours access and a large transfer out) · IPS · an access policy (least privilege for temporary accounts), data handling rules or an AUP.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

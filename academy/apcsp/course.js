@@ -46,6 +46,33 @@ const lockMsg = id => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Unit
   : 'Your teacher opens each lesson for your class when it is time. Ask your teacher!';
 
 // ---------- home ----------
+// "Code it" practice rows (practice/missions-*.js): a short row under each coding lesson, open when the lesson is open.
+function practiceStars(id){
+  let st = {}; try { st = (JSON.parse(localStorage.getItem('cyberteaches:apcsp:practice')) || {}).stars || {} } catch(e){}
+  const r = (Cloud && Cloud.profile && Cloud.profile.cspPractice && Cloud.profile.cspPractice.stars) || {};
+  const ms = (CSPC.PRACTICE[id] || {missions: []}).missions;
+  return {got: ms.reduce((t, m, i) => t + Math.max(st[id + '-' + (i + 1)] || 0, r[id + '-' + (i + 1)] || 0), 0), all: ms.length * 3, n: ms.length};
+}
+function codeRow(id){
+  if(!CSPC.PRACTICE || !CSPC.PRACTICE[id] || !CSPC.get(id) || isLocked(id)) return '';
+  const s = practiceStars(id);
+  return `<a class="lessonrow coderow${s.got === s.all ? ' done' : ''}" href="practice/?l=${id}"><span class="num">💻</span><span class="t"><b>Code it: ${id} practice</b><small>${s.n} coding missions: write Python and check it right away</small></span><span class="st">${s.got ? `<span class="sc">${s.got}/${s.all} ★</span>` : 'Not started'}</span></a>`;
+}
+// Course project rows (project/projects.js): shown after the lesson they follow. Open when that lesson is open
+// (the capstone when Lesson 6.1 is). Status comes from the project page's own save (this browser, or the account).
+function projRows(lessonId){
+  if(!CSPC.projectsAfter) return '';
+  let local = {}; try { local = (JSON.parse(localStorage.getItem('cyberteaches:apcsp:projects')) || {}).projects || {} } catch(e){}
+  const remote = (Cloud && Cloud.profile && Cloud.profile.cspProjects) || {};
+  return CSPC.projectsAfter(lessonId).map(P => {
+    const d = [local[P.id], remote[P.id]].filter(Boolean).sort((x, y) => (y.at || 0) - (x.at || 0))[0], st = (d && d.status) || {};
+    const locked = isLocked(P.capstone ? '6.1' : P.after);
+    const lbl = st.done ? (P.capstone ? '🏆 Submitted' : '✅ Turned in') : d && d.status ? (P.capstone ? `${st.reqs || 0}/6 requirements` : `${st.tasks || 0}/${st.taskTotal} tasks`) : 'Not started';
+    const sub = P.capstone ? 'Final project: your own program with every Create task requirement' : 'Unit project · ' + P.tagline;
+    if(locked) return `<div class="lessonrow locked review"><span class="num">${P.icon}</span><span class="t"><b>${esc(P.title)}</b><small>${esc(sub)}</small></span><span class="st">🔒 Locked</span></div>`;
+    return `<a class="lessonrow review${st.done ? ' done' : ''}" href="project/?p=${P.id}"><span class="num">${P.icon}</span><span class="t"><b>${P.capstone ? '' : 'Project: '}${esc(P.title)}</b><small>${esc(sub)}</small></span><span class="st">${lbl}</span></a>`;
+  }).join('');
+}
 function lessonRow(o){
   const L = CSPC.get(o.id);
   if(!L) return `<div class="lessonrow soon"><span class="num">${o.id}</span><span class="t"><b>${esc(o.title)}</b><small>Coming soon</small></span><span class="st">⏳</span></div>`;
@@ -63,7 +90,7 @@ function renderHome(){
   app.innerHTML = `<section class="hero">
       <div><span class="label" style="color:#8FE3D9">CyberTeaches · Classroom Edition</span>
         <h1>AP Computer Science Principles<small>Hands-on lessons for the classroom</small></h1>
-        <p>Think like a computer scientist. Work in teams, trace code, turn numbers into bits, find patterns in data, and see how the Internet and computing change the world, one lesson at a time. Every lesson has a short Learn step, a CyberTeaches video and 12 challenges.</p>
+        <p>Think like a computer scientist. Work in teams, trace code, turn numbers into bits, find patterns in data, and see how the Internet and computing change the world, one lesson at a time. Every lesson has a short Learn step, a CyberTeaches video and 12 challenges, and every unit ends with a hands-on Python project that builds up to your own Create task program.</p>
         <div class="acts">${nextL ? `<a class="btn gold" href="#L${nextL.id}">${CSPC.solved(data.stars, nextL.id) ? 'Continue' : 'Start'} Lesson ${nextL.id}</a>` : ''}
           <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="../resources/apcsp/">Lesson plans and slides</a><a class="btn" href="../../apcsp/exam/">Practice exam</a></div></div>
       <div class="codecard" aria-hidden="true"><div class="cbar"><i></i><i></i><i></i></div><pre><span class="k">PROCEDURE</span> learn(topic)
@@ -89,7 +116,7 @@ function renderHome(){
       const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + CSPC.solved(data.stars, L.id), 0);
       return `<section class="unit" style="${uStyle(u.u)}"><div class="uhead"><span class="ubadge">U${u.u}</span><div><h2>Unit ${u.u}: ${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
         <div class="uprog">${tot ? `${sol}/${tot} challenges<div class="bar"><i style="width:${tot ? sol / tot * 100 : 0}%"></i></div>` : 'Coming soon'}</div></div>
-        ${os.map(lessonRow).join('')}${reviewRow(u.u)}${certRow(u.u)}</section>` }).join('')}`;
+        ${os.map(o => lessonRow(o) + codeRow(o.id) + projRows(o.id)).join('')}${reviewRow(u.u)}${certRow(u.u)}</section>` }).join('')}`;
 }
 
 // ---------- unit review: study guide + quiz ----------
@@ -191,7 +218,7 @@ function renderLearn(L){
     <div class="grid2"><div>
       <div class="goal"><b>Goal:</b> ${L.goal}</div>
       ${L.learn.map(s => `<section class="card"><h2>${esc(s.h)}</h2>${s.html}${s.scene ? scene(s.scene) : ''}${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}</section>`).join('')}
-      <div class="check" style="margin-top:18px"><a class="btn primary" href="#L${L.id}/1" id="startBtn">${CSPC.solved(data.stars, L.id) ? 'Go to the challenges' : 'Start the challenges'} →</a><span class="muted">${L.challenges.length} challenges</span></div>
+      <div class="check" style="margin-top:18px"><a class="btn primary" href="#L${L.id}/1" id="startBtn">${CSPC.solved(data.stars, L.id) ? 'Go to the challenges' : 'Start the challenges'} →</a><span class="muted">${L.challenges.length} challenges</span>${CSPC.PRACTICE && CSPC.PRACTICE[L.id] ? `<a class="btn" href="practice/?l=${L.id}">💻 Code it: ${CSPC.PRACTICE[L.id].missions.length} coding missions</a>` : ''}</div>
     </div><aside>
       ${v.short ? `<section class="card"><h2>Watch</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.short}" title="CyberTeaches video for Lesson ${L.id}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
         ${v.long ? `<p class="muted" style="font-size:15px;margin:0">Want more? Watch the longer video at home: <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">${esc(L.title)} explained</a>.</p>` : ''}</section>` : ''}
@@ -379,7 +406,7 @@ function renderDone(L){
       : `<h1 style="margin:8px 0">Almost there</h1><p>You solved ${solved} of ${n} challenges. Finish the rest to complete the lesson: ${left.map(c => `<a href="#L${L.id}/${c.n}">${c.n}</a>`).join(', ')}.</p>`}
     ${L.recap ? `<div class="note" style="text-align:left"><b>Remember:</b> ${L.recap}</div>` : ''}
     <div class="acts">${solved === n && next ? (isLocked(next.id) ? `<span class="btn" aria-disabled="true">🔒 Lesson ${next.id} is locked</span>` : `<a class="btn primary" href="#L${next.id}">Next: Lesson ${next.id} →</a>`) : ''}
-      <a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
+      ${CSPC.PRACTICE && CSPC.PRACTICE[L.id] ? `<a class="btn gold" href="practice/?l=${L.id}">💻 Now code it: ${CSPC.PRACTICE[L.id].missions.length} missions</a>` : ''}<a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
   if(solved === n) sparkle();
   scrollTo(0, 0);
 }

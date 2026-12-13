@@ -114,7 +114,7 @@ CSPC.lesson({
       tip: 'Without the list you would need day1, day2, day3, day4, day5 and an IF for each one. With 30 days you would need 30 variables.' },
     { h: 'A procedure with a parameter', html: `<p>Design one procedure that does an important job. It needs a <b>parameter that changes what it does</b>, plus <b>sequencing</b>, <b>selection</b> (IF) and <b>iteration</b> (a loop).</p>`,
       scene: { code: PROC } },
-    { h: 'Keep the idea small', html: `<p>A small program that meets every requirement is better than a big one that is not finished. Plan first, then build in small steps and test each step.</p><p>📦 Use the <a href="../resources/apcsp/create-task/" target="_blank" rel="noopener">Create Task Project Pack</a>: a planning sheet, checkpoint log and checklists you can print or type in.</p>` }
+    { h: 'Keep the idea small', html: `<p>A small program that meets every requirement is better than a big one that is not finished. Plan first, then build in small steps and test each step.</p><p>🏆 Plan and build your own program in the <a href="project/?p=cap">Create Task Capstone</a> workspace: you write and run Python right in the browser, and it checks the six requirements for you.</p><p>📦 Use the <a href="../resources/apcsp/create-task/" target="_blank" rel="noopener">Create Task Project Pack</a>: a planning sheet, checkpoint log and checklists you can print or type in.</p>` }
   ],
   vocab: [['purpose', 'why a program exists: the problem it solves', 'propósito'],
     ['function', 'what a program does when it runs', 'función'],

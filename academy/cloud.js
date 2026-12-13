@@ -321,6 +321,16 @@
     Cloud.profile = {...Cloud.profile, aio: {...((Cloud.profile || {}).aio || {}), ...aio}};
   };
 
+  // AI Explorers Classroom Edition (academy/aiexplorers/, middle school AI): same shape, in its own field aix = {stars, reviews}.
+  Cloud.saveAix = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), aix = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, aix}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, aix}, {merge: true});
+    Cloud.profile = {...Cloud.profile, aix: {...((Cloud.profile || {}).aix || {}), ...aix}};
+  };
+
   // AP Networking Classroom Edition (academy/apnetworking/): same shape as AP CSP, in its own field apn = {stars, reviews}.
   Cloud.saveApn = async ({stars, reviews}) => {
     if(!Cloud.user) return;
@@ -329,16 +339,6 @@
     const cc = Cloud.profile && Cloud.profile.classCode;
     if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, apn}, {merge: true});
     Cloud.profile = {...Cloud.profile, apn: {...((Cloud.profile || {}).apn || {}), ...apn}};
-  };
-
-  // AP CSA Classroom Edition (academy/apcsa/): same shape as AP CSP, in its own field csa = {stars, reviews}.
-  Cloud.saveCsa = async ({stars, reviews}) => {
-    if(!Cloud.user) return;
-    const uid = Cloud.user.uid, base = who(), csa = reviews ? {stars, reviews} : {stars};
-    await db.collection('users').doc(uid).set({...base, csa}, {merge: true});
-    const cc = Cloud.profile && Cloud.profile.classCode;
-    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, csa}, {merge: true});
-    Cloud.profile = {...Cloud.profile, csa: {...((Cloud.profile || {}).csa || {}), ...csa}};
   };
 
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
@@ -490,7 +490,7 @@
       try {
         await db.collection('classes').doc(code).set({
           name, teacherUid: Cloud.user.uid, teacherName: Cloud.user.displayName || '',
-          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad); students see only it. Missing = every course (older classes).
+          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad, aiexplorers); students see only it. Missing = every course (older classes).
           ...(course ? {course} : {}),
           // New classes start with every lesson locked except Lesson 1 (and the review study guides); the teacher unlocks them on the dashboard.
           locked: typeof UNITS !== 'undefined' ? [...UNITS.filter(u => u.n !== 1).map(u => u.n), ...(typeof REVIEWS !== 'undefined' ? REVIEWS.map(q => q.guideId) : [])] : [],

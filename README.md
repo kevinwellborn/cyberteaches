@@ -13,6 +13,7 @@ The home page (`index.html`) is a hub with a card per course, a "Why teachers tr
 | `academy/` | CyberTeaches Academy block coding (grades 6 to 12) |
 | `app-builder/` | App Builder: design and build your own app, with a Congressional App Challenge track (grades 6 to 12) |
 | `ai-olympiad/` | USA AI Olympiad Prep: Python for AI, beginner level (grades 9 to 12) |
+| `ai-explorers/` | AI Explorers: middle school AI, self-study (grades 6 to 8); Classroom Edition in `academy/aiexplorers/` |
 
 Old links keep working: `ap-cyber/` and `teacher.html` redirect, and the hub forwards `?class=CODE` join links
 and `#puzzle-N` links to `academy/`.
@@ -35,6 +36,17 @@ browser (`localStorage` key `pyai-unit1-v2`).
 - Lessons live in the `L` array near the top of the script. Unit 1 has 4 lessons; only the ids in `OPEN` are playable, the
   rest show as "Coming soon". Add a lesson id to `OPEN` to release it.
 - Students can turn in a progress code (`PYAI1.` + data + check value) from the Trophy room for the teacher's records.
+
+## AI Explorers (middle school, grades 6 to 8)
+
+A middle school AI course in two forms, built from the AI Olympiad course. Unit 1 (What Is AI?) has no coding; later units
+build toward the USA Junior AI Olympiad syllabus.
+
+- Classroom Edition: `academy/aiexplorers/` (namespace `AIX`, progress field `aix`, class lock field `aixOpen`,
+  `Cloud.saveAix`). Lessons are in `lessons/uN.js`; the outline is in `units.js`. It adds a `pix` scene (a pixel grid).
+  Teacher guide: `academy/aiexplorers/teacher-guide.html`. Teacher Dashboard tab: `academy/aiexplorers/teacher-tab.js`.
+- Self-study: `ai-explorers/index.html`, a copy of the AI Olympiad self-study page with sort, paint-by-numbers and pixel
+  blocks, tap-to-answer boss questions, and progress codes starting `AIX1.` (`localStorage` key `aix-unit1-v1`).
 
 ## AP Computer Science A (high school)
 

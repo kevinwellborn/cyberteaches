@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 3.5 Classwork · Firewall Rules and Filtering</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 3.5</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-5-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 3.5 classwork</span><h1>Firewall Rules and Filtering</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> MAC filtering</span><span>CAM table</span><span>MAC flooding</span><span>stateful firewall</span><span>next-generation firewall (NGFW)</span><span>DMZ (screened subnet)</span><span>ACL</span><span>first match</span></div>
+  <h2>Part A · Trace the packets <span class="pts">Analyze</span></h2>
+  <p class="instr">Use the ACL: 1) ALLOW TCP any → 10.20.5.10 port 443. 2) ALLOW UDP any → 10.20.5.53 port 53. 3) ALLOW TCP 10.20.1.0/24 → any port 22. 4) DENY TCP any → any port 23. 5) DENY ALL.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Packet</th><th>Allowed or denied?</th><th>Which rule?</th></tr></thead>
+    <tbody><tr><td>1</td><td>Guest 10.20.9.15 → 10.20.5.10, TCP 443</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Staff 10.20.1.8 → 10.20.5.53, UDP 53</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Guest 10.20.9.15 → 10.20.5.10, TCP 22</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Staff 10.20.1.8 → switch 10.20.0.2, TCP 22</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Staff 10.20.1.8 → switch 10.20.0.2, TCP 23</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Protect the tournament <span class="pts">Secure</span></h2>
+  <table class="pat"><thead><tr><th>Segment</th><th>Devices</th></tr></thead><tbody><tr><td>Players</td><td>Gaming PCs</td></tr><tr><td>Judges</td><td>Laptops with the score system</td></tr><tr><td>Public</td><td>Live-stream web server</td></tr><tr><td>Guests</td><td>Fans&#39; phones</td></tr></tbody></table>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Choose a firewall type and placement for the live-stream web server. Explain.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Write three ACL rules, in order, that let fans reach the stream but not the judges&#39; score system.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Fix the ACL <span class="pts">Configure</span></h2>
+  <p class="instr">Explain what is wrong and how to fix it.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">1 DENY ALL · 2 ALLOW TCP any → web 443</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">ALLOW TCP any → switches port 23 for management</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">ALLOW ALL from Guests → any</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> In an ACL, which rule is applied?</p><ol type="A"><li>The last rule that matches</li><li>The first rule that matches</li><li>The most specific rule anywhere</li><li>Every rule that matches</li></ol></div>
+  <div class="mc"><p><b>12.</b> Which firewall tracks connections and keeps logs?</p><ol type="A"><li>Stateless</li><li>Stateful</li><li>MAC filter</li><li>Hub</li></ol></div>
+  <div class="mc"><p><b>13.</b> Where should a public web server go?</p><ol type="A"><li>On the staff segment</li><li>In a DMZ</li><li>On the guest Wi-Fi</li><li>In the payroll office</li></ol></div>
+  <div class="mc"><p><b>14.</b> What does a MAC flooding attack overflow?</p><ol type="A"><li>The DHCP pool</li><li>The CAM table</li><li>The routing table</li><li>The DNS cache</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Why do you think the order of firewall rules causes so many mistakes in real networks? What habit would help you avoid them?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>MAC filtering</b> <span class="es" lang="es">(filtrado MAC)</span></li><li><b>CAM table</b> <span class="es" lang="es">(tabla CAM (tabla de direcciones MAC))</span></li><li><b>MAC flooding</b> <span class="es" lang="es">(inundación MAC)</span></li><li><b>stateful firewall</b> <span class="es" lang="es">(firewall con estado)</span></li><li><b>next-generation firewall (NGFW)</b> <span class="es" lang="es">(firewall de nueva generación)</span></li></ol>
+    <ol class="mm" type="a"><li>the table where a switch remembers which MAC address is on which port</li><li>an attack that fills a switch&#39;s CAM table with fake addresses so it sends frames everywhere</li><li>a firewall that tracks connections and allows replies to traffic started inside</li><li>allowing only approved MAC addresses to connect</li><li>a stateful firewall that also prevents intrusions and filters by application</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🧱 This allows or denies traffic with rules. It is a…</p><div class="opts"><span><b>a)</b> firewall</span><span><b>b)</b> switch</span><span><b>c)</b> cable</span></div></div>
+  <div class="mc"><p><b>16.</b> 📜 An ordered list of allow and deny rules is an…</p><div class="opts"><span><b>a)</b> ACL</span><span><b>b)</b> SSID</span><span><b>c)</b> IP</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>first</span><span>DENY ALL</span><span>DMZ</span><span>MAC</span></div>
+  <p class="frame"><b>17.</b> The <span class="gap"></span> rule that matches is applied.</p>
+  <p class="frame"><b>18.</b> <span class="gap"></span> goes at the bottom of the list.</p>
+  <p class="frame"><b>19.</b> A public web server goes in the <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> <span class="gap"></span> filtering allows only approved devices.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-5-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

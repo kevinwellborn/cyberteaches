@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 3.2 Classwork · Switching and Topologies</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 3.2</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-2-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 3.2 classwork</span><h1>Switching and Topologies</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> segment</span><span>VLAN</span><span>subnetting</span><span>routing table</span><span>topology</span><span>star topology</span><span>mesh topology</span><span>single point of failure</span></div>
+  <h2>Part A · Which method? <span class="pts">Design</span></h2>
+  <p class="instr">Name the segmentation method each organization uses and one strength of it.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Situation</th><th>Method</th><th>Strength</th></tr></thead>
+    <tbody><tr><td>1</td><td>A bank buys separate switches and cables for its vault cameras</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>A school assigns switch ports 1 to 12 to staff and 13 to 24 to students</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>A clinic gives patients 10.5.2.0/24 and staff 10.5.1.0/24</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>A café&#39;s WAP broadcasts &quot;Cafe-Guest&quot; and &quot;Cafe-Staff&quot;</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>A city office does all four together</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Critique the AI design <span class="pts">Evaluate</span></h2>
+  <div class="mail" style=";white-space:pre-line">Prompt: &quot;Design a network for a 3-floor library. Patrons, staff and the catalog server. It must stay up during open hours.&quot;
+AI design: one 48-port switch in the basement; every device on one VLAN; one WAP per floor for 200 patrons per floor; star topology.</div>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Identify two problems with the AI design.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Describe changes that fix the problems you found.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Trace the path <span class="pts">Analyze</span></h2>
+  <p class="instr">For each case, write whether the switch alone delivers the data or whether it goes through the router. All masks are /24.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">10.0.1.10 sends to 10.0.1.99</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">10.0.1.10 sends to 10.0.2.10</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">192.168.5.20 sends to 192.168.6.20</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Inside one segment, a switch forwards frames using which address?</p><ol type="A"><li>IP address</li><li>MAC address</li><li>Port number</li><li>Website name</li></ol></div>
+  <div class="mc"><p><b>12.</b> Which method separates groups without new hardware?</p><ol type="A"><li>Physical segmentation</li><li>VLANs</li><li>A second router</li><li>New cables</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which topology has a single point of failure at the center?</p><ol type="A"><li>Star</li><li>Mesh</li><li>Hybrid with redundant links</li><li>Full mesh</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which is a problem to look for in an AI design?</p><ol type="A"><li>It uses VLANs</li><li>Guests share a network with staff</li><li>Each VLAN has its own subnet</li><li>It meets every requirement</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Your school&#39;s network has students, teachers, cameras and guests. Which segmentation methods would you use, and which topology? Explain one tradeoff you made.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>segment</b> <span class="es" lang="es">(segmento)</span></li><li><b>VLAN</b> <span class="es" lang="es">(VLAN (red virtual))</span></li><li><b>subnetting</b> <span class="es" lang="es">(subred (subnetting))</span></li><li><b>routing table</b> <span class="es" lang="es">(tabla de enrutamiento)</span></li><li><b>topology</b> <span class="es" lang="es">(topología)</span></li></ol>
+    <ol class="mm" type="a"><li>virtual LAN: a separate network created on a switch by assigning ports to it</li><li>dividing a block of IP addresses into smaller ranges, one for each segment</li><li>a router&#39;s list of networks and where to send traffic for each one</li><li>the layout of how devices and switches are connected</li><li>a smaller part of a network with its own group of devices</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🔀 This forwards frames by MAC address. It is a…</p><div class="opts"><span><b>a)</b> switch</span><span><b>b)</b> router</span><span><b>c)</b> modem</span></div></div>
+  <div class="mc"><p><b>16.</b> ⭐ Every device connects to one center. This is a…</p><div class="opts"><span><b>a)</b> star</span><span><b>b)</b> mesh</span><span><b>c)</b> ring</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>switch</span><span>router</span><span>VLAN</span><span>mesh</span></div>
+  <p class="frame"><b>17.</b> A <span class="gap"></span> forwards frames inside a segment.</p>
+  <p class="frame"><b>18.</b> A <span class="gap"></span> sends traffic between segments.</p>
+  <p class="frame"><b>19.</b> A <span class="gap"></span> separates devices on one switch.</p>
+  <p class="frame"><b>20.</b> A <span class="gap"></span> topology has many paths.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-2-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

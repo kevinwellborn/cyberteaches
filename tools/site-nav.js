@@ -27,6 +27,7 @@ const MENU = [
       L('/academy/apcsp/', 'AP CSP Classroom Edition', 'Challenges, dashboard, teacher kit'),
       L('/academy/apcsa/', 'AP CSA Classroom Edition', 'Java challenges, dashboard, teacher kit'),
       L('/academy/aiolympiad/', 'AI Olympiad Classroom Edition', 'USAAIO Round 1 prep, real Python'),
+      L('/academy/aiexplorers/', 'AI Explorers Classroom Edition', 'Middle school AI, grades 6 to 8'),
       L('/academy/apnetworking/', 'AP Networking Classroom Edition', 'Challenges, dashboard, teacher kit'),
       L('/academy/', 'Rover Coding', 'Block coding puzzles'),
       L('/academy/python/', 'Python Quest', 'Type real Python'),
@@ -78,6 +79,8 @@ const EDITIONS = {
   'academy/apcsa/index.html': { kind: 'class', what: 'AP CSA Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and a teacher kit.', twin: ['/apcsa/', 'Studying on your own? Free self-study course'] },
   'apcsp/index.html': { kind: 'self', what: 'AP CSP self-study course', who: 'learn on your own at your pace with topic videos and quick checks.', twin: ['/academy/apcsp/', 'Teaching a class? Classroom Edition'] },
   'academy/aiolympiad/index.html': { kind: 'class', what: 'AI Olympiad Classroom Edition', who: 'for teachers and their students: class sign-in, Teacher Dashboard, lesson locks and real Python challenges.', twin: ['/ai-olympiad/', 'Studying on your own? Free self-study version'] },
+  'academy/aiexplorers/index.html': { kind: 'class', what: 'AI Explorers Classroom Edition', who: 'middle school AI for teachers and their students: class sign-in, Teacher Dashboard and lesson locks.', twin: ['/ai-explorers/', 'Studying on your own? Free self-study version'] },
+  'ai-explorers/index.html': { kind: 'self', what: 'AI Explorers self-study course', who: 'middle school AI you learn on your own, at your pace.', twin: ['/academy/aiexplorers/', 'Teaching a class? Classroom Edition'] },
   'ai-olympiad/index.html': { kind: 'self', what: 'AI Olympiad self-study course', who: 'learn on your own at your pace, with Python you run in the browser.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
   'ai-olympiad/unit-2/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 2', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
   'ai-olympiad/unit-3/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 3', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
@@ -117,7 +120,7 @@ function section(rel) {
 
 // Breadcrumb names for folders (anything else uses the folder page's own <title>).
 const NAMES = {
-  'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition', 'academy/apcsa/': 'AP CSA Classroom Edition', 'academy/aiolympiad/': 'AI Olympiad Classroom Edition', 'academy/apnetworking/': 'AP Networking Classroom Edition',
+  'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition', 'academy/apcsa/': 'AP CSA Classroom Edition', 'academy/aiolympiad/': 'AI Olympiad Classroom Edition', 'academy/aiexplorers/': 'AI Explorers Classroom Edition', 'ai-explorers/': 'AI Explorers', 'academy/apnetworking/': 'AP Networking Classroom Edition',
   'academy/resources/': 'Teacher resources', 'academy/resources/python/': 'Python Quest', 'academy/resources/apcyber/': 'AP Cybersecurity Classroom', 'academy/resources/apcsp/': 'AP CSP Classroom', 'academy/resources/apcsa/': 'AP CSA Classroom', 'academy/resources/apnetworking/': 'AP Networking Classroom',
   'cte-curriculum/': 'CTE pathway curriculum', 'computer-science-curriculum/': 'Computer science curriculum', 'cybersecurity-curriculum/': 'Cybersecurity curriculum', 'middle-school-coding/': 'Middle school coding', 'coding-for-kids/': 'Coding for kids and teens',
   'academy/quiz/': 'Quiz Battle', 'academy/teacher.html': 'Teacher Dashboard', 'academy/quiz/host.html': 'Host',
@@ -200,7 +203,7 @@ function header(rel, hasMain, hasSkip) {
 }
 
 const FOOTER = [
-  ['Classroom courses', [['/academy/apcyber/', 'AP Cybersecurity Classroom Edition'], ['/academy/apcsp/', 'AP CSP Classroom Edition'], ['/academy/apcsa/', 'AP CSA Classroom Edition'], ['/academy/aiolympiad/', 'AI Olympiad Classroom Edition'], ['/academy/apnetworking/', 'AP Networking Classroom Edition'], ['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/#compare', 'Classroom or self-study?']]],
+  ['Classroom courses', [['/academy/apcyber/', 'AP Cybersecurity Classroom Edition'], ['/academy/apcsp/', 'AP CSP Classroom Edition'], ['/academy/apcsa/', 'AP CSA Classroom Edition'], ['/academy/aiolympiad/', 'AI Olympiad Classroom Edition'], ['/academy/aiexplorers/', 'AI Explorers Classroom Edition'], ['/academy/apnetworking/', 'AP Networking Classroom Edition'], ['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/#compare', 'Classroom or self-study?']]],
   ['Self-study courses', [['/apcybersecurity/', 'AP Cybersecurity (self-study)'], ['/apcsp/', 'AP CSP (self-study)'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking (self-study)'], ['/securityplus/', 'Security+']]],
   ['Practice', [['/apcybersecurity/exam/', 'AP Cybersecurity exams'], ['/apcsp/exam/', 'AP CSP exam'], ['/apcsa/exam/', 'AP CSA exams'], ['/academy/quiz/', 'Join Quiz Battle'], ['/vocabulary/', 'Vocabulary lists'], ['/learn-cybersecurity/', 'Learn cybersecurity'], ['/learn-to-code/', 'Learn to code']]],
   ['Teachers', [['/academy/teacher.html', 'Teacher Dashboard'], ['/academy/resources/', 'Teacher resources'], ['/teachers/', 'Guide for teachers'], ['/cte/', 'CTE programs and districts'], ['/homeschool/', 'Homeschool']]],

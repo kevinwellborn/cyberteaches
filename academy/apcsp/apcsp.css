@@ -244,3 +244,7 @@ details.guide p{margin:8px 0}
 .introvid h2{margin:0 0 4px;font-size:clamp(20px,2.6vw,26px)}
 .introvid p{margin:0 0 10px}
 .introvid .video{max-width:900px;margin:0}
+
+/* "Code it" practice rows under coding lessons (practice/) */
+.lessonrow.coderow{padding:7px 18px 7px 30px;background:color-mix(in srgb,var(--u) 5%,var(--panel))}
+.lessonrow.coderow .num{font-size:16px}.lessonrow.coderow .t b{font-size:15px}.lessonrow.coderow .t small{font-size:13px}

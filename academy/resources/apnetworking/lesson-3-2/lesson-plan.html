@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 3.2 Lesson Plan · Switching and Topologies</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 3.2</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP Networking Classroom Edition · Unit 3: Managing Many Connections</span><h1>Lesson 3.2: Switching and Topologies</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 3 · Managing Many Connections<br><b>Online</b> Lesson 3.2: Learn step + 12 challenges, CyberTeaches videos</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students explain how data moves in a segmented network: within a segment the switch forwards frames by MAC address, and between segments traffic goes to the default gateway, where the router uses its routing table. They compare physical segmentation, VLANs, subnetting and multiple SSIDs mapped to VLANs, choose star, mesh or hybrid topologies based on cost, fault tolerance and staffing, and critique an AI-generated LAN design for missing segments, unmet requirements, poor devices and extra complexity.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Explain how a switch and a router move data within and between segments.</li><li>Compare physical segmentation, VLANs, subnetting and multiple SSIDs.</li><li>Choose a segmentation method for a scenario, including &quot;without new hardware.&quot;</li><li>Compare star, mesh and hybrid topologies and choose one for a scenario.</li><li>Evaluate an AI-generated network design against the requirements.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Analyze:</b> trace data across segments.</li><li><b>Design:</b> choose segmentation and topology.</li><li><b>Evaluate:</b> check an AI design.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-NI-04</b> Evaluate the scalability and reliability of networks, by describing the relationship between routers, switches, servers, topology, and addressing.</li><li><b>3B-NI-03</b> Describe the issues that impact network functionality (e.g., bandwidth, load, delay, topology).</li><li><b>3A-IC-25</b> </li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Networking pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 4.0</b> Technology: use existing and emerging technology to explore, research and solve problems.</li><li><b>Anchor 11.0</b> </li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: explain the path of data aloud using the words switch, router and gateway.</li><li><b>ELD-SC.Explain</b> Compare two topologies with the frame &quot;A ___ topology fits because ___.&quot;.</li><li><b>ELD-SC.Argue</b> Write two sentences that critique an AI design</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>segment</b></td><td>a smaller part of a network with its own group of devices</td><td lang="es">segmento</td></tr><tr><td><b>VLAN</b></td><td>virtual LAN: a separate network created on a switch by assigning ports to it</td><td lang="es">VLAN (red virtual)</td></tr><tr><td><b>subnetting</b></td><td>dividing a block of IP addresses into smaller ranges, one for each segment</td><td lang="es">subred (subnetting)</td></tr><tr><td><b>routing table</b></td><td>a router&#39;s list of networks and where to send traffic for each one</td><td lang="es">tabla de enrutamiento</td></tr><tr><td><b>topology</b></td><td>the layout of how devices and switches are connected</td><td lang="es">topología</td></tr><tr><td><b>star topology</b></td><td>every device connects to one central switch</td><td lang="es">topología en estrella</td></tr><tr><td><b>mesh topology</b></td><td>devices connect to many others, so there is more than one path</td><td lang="es">topología en malla</td></tr><tr><td><b>single point of failure</b></td><td>one part that stops the whole network when it fails</td><td lang="es">punto único de falla</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 3.2 slides</a> (the class video is built into slide 4)</li>
+        <li>CyberTeaches videos: <a href="https://www.youtube.com/watch?v=iF2EID71N5w" target="_blank" rel="noopener">short lesson video</a> (in class)</li>
+        <li>Printed <a href="classwork.html">Lesson 3.2 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apnetworking</b>, Lesson 3.2 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 3.2 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP Networking tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Mail in a big school <span class="sl">Slide 3</span></td><td>Draw how a note travels to another building. Compare with a partner. Reveal: Notes for your own room go straight to the person (like a switch). Notes for another building go to the main office first, which knows where every building is (like a router and its routing table).</td></tr>
+      <tr><td>10 min</td><td><b>Video</b><br>CyberTeaches 3.2 <span class="sl">Slide 4</span></td><td>Students watch the short video and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Switch or router?; Four ways to separate; Star, mesh, hybrid; Trust, but verify. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Switch, router, or which method? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 3.2 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Inside a segment, switches forward frames by MAC address. Between segments, traffic goes to the default gateway, and the router uses its routing table. Segment with separate hardware, VLANs, subnets or SSIDs mapped to VLANs. Star is cheap but has a single point of failure; mesh is fault tolerant but costly; hybrid mixes them. Always check AI designs against the requirements.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>Does traffic from the laptop to the phone go through the router? Name one way to separate guests without new hardware. What is the biggest weakness of a star topology?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;All traffic goes through the router.&quot; Traffic inside a segment is delivered by the switch; only traffic between segments goes to the router.</li><li>&quot;VLANs need new switches.&quot; VLANs divide the switches you already have.</li><li>&quot;Mesh is always better.&quot; Mesh costs more and needs skilled staff; a small shop is better served by a star.</li></ul>
+      <h2>Career connection</h2>
+      <p>Network engineers design segmented LANs with VLANs and redundant cores for schools, hospitals and data centers. Network architects choose topologies by weighing cost against how much an outage would hurt the organization.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “The destination is in the same/different segment, so the frame goes to ___.” “I would use ___ segmentation because ___.” “A ___ topology fits because ___.” “The AI design is missing ___, which matters because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 3.3: Configuring and Verifying a LAN.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP Networking Classroom Edition · cyberteaches.com/academy/apnetworking · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>
