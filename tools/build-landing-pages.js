@@ -193,7 +193,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     shot: { src: 'img/home/teacher-dashboard.png', h: 544, href: '../academy/teacher.html', alt: 'CyberTeaches Teacher Dashboard with class progress and a leaderboard' },
     body: `
 <section class="band"><div class="wrap">
-  <div><b>4</b><span>CTE pathways</span></div>
+  <div><b>3</b><span>CTE pathways</span></div>
   <div><b>8</b><span>Courses, intro to capstone</span></div>
   <div><b>700+</b><span>Practice and exam questions</span></div>
   <div><b>$0</b><span>During early access</span></div>
@@ -201,17 +201,14 @@ ${faq ? `<section class="block faq"><div class="wrap">
 
 <section class="block" id="pathways"><div class="wrap">
   <div class="head"><span class="eyebrow">Pathway maps</span><h2>Introductory, concentrator and capstone courses in every pathway</h2><p>Each pathway follows the course sequence CTE programs already use, and fits the California Information and Communication Technologies (ICT) industry sector. Students can start in middle school and finish with an AP exam or an industry certification.</p></div>
-  <div class="grid two">
+  <div class="grid">
     <div class="card path" style="--c:var(--c-acad)"><span class="tag">1 · California ICT: Software and Systems Development</span><h3>Software Development</h3>
       <ol class="seq">${step('Intro', 'Rover Coding, then Python Quest', 'academy/', 'Block coding, then real Python')}${step('Concentrator', 'App Builder and AP CSP Classroom Edition', 'academy/apcsp/', 'Build an app, then the five Big Ideas')}${step('Capstone', 'AP CSA Classroom Edition (Java)', 'academy/apcsa/', 'Java challenges · 2 practice exams')}</ol>
       <p class="cred">Goal: <b>AP CSP and AP CSA exams</b> · <b>Python PCEP</b> ${soon}</p></div>
-    <div class="card path" style="--c:var(--c-cyber)"><span class="tag">2 · California ICT: Information Support and Services · Networking</span><h3>Cybersecurity</h3>
-      <ol class="seq">${step('Intro', 'Learn cybersecurity basics', 'learn-cybersecurity/', 'Phishing, passwords, safe devices')}${step('Concentrator', 'AP Cybersecurity Classroom Edition', 'academy/apcyber/', 'Labs, cyber range, 2 practice exams')}${step('Capstone', 'CompTIA Security+ prep', 'securityplus/', 'SY0-801 · 27 lessons · 11 labs')}</ol>
-      <p class="cred">Certification: <b>CompTIA Security+</b></p></div>
-    <div class="card path" style="--c:var(--c-net)"><span class="tag">3 · California ICT: Networking</span><h3>Networking</h3>
-      <ol class="seq">${step('Intro', 'AP CSP (Internet unit)', 'academy/apcsp/', 'How the Internet works')}${step('Concentrator', 'AP Networking Classroom Edition', 'academy/apnetworking/', 'Troubleshooting labs · 2 practice exams')}${step('Capstone', 'CompTIA Network+ prep', '', 'Planned')}</ol>
-      <p class="cred">Certifications: <b>CompTIA Tech+</b> and <b>Network+</b> ${soon}</p></div>
-    <div class="card path" style="--c:var(--c-sec)"><span class="tag">4 · Fits California ICT: Software and Systems Development</span><h3>Artificial Intelligence</h3>
+    <div class="card path" style="--c:var(--c-cyber)"><span class="tag">2 · California ICT: Networking · Information Support and Services</span><h3>Cybersecurity</h3>
+      <ol class="seq">${step('Intro', 'AP CSP Classroom Edition', 'academy/apcsp/', 'Data, algorithms and the Internet')}${step('Concentrator', 'AP Networking Classroom Edition', 'academy/apnetworking/', 'Troubleshooting labs · 2 practice exams')}${step('Concentrator', 'AP Cybersecurity Classroom Edition', 'academy/apcyber/', 'Labs, cyber range, 2 practice exams')}${step('Capstone', 'CompTIA Security+ prep', 'securityplus/', 'SY0-801 · 27 lessons · 11 labs')}</ol>
+      <p class="cred">Goal: <b>AP exams</b> and <b>CompTIA Security+</b></p></div>
+    <div class="card path" style="--c:var(--c-sec)"><span class="tag">3 · Fits California ICT: Software and Systems Development</span><h3>Artificial Intelligence</h3>
       <ol class="seq">${step('Intro', 'AI Explorers Classroom Edition', 'academy/aiexplorers/', 'How computers learn, no coding to start')}${step('Bridge', 'Python Quest', 'academy/python/', 'Real Python in 21 lessons')}${step('Advanced', 'AI Olympiad Classroom Edition', 'academy/aiolympiad/', 'Python, data and machine learning')}</ol>
       <p class="cred">Goal: <b>USA AI Olympiad</b> Round 1</p></div>
   </div>
@@ -286,7 +283,6 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <fieldset><legend>Pathways you're interested in</legend>
       <label class="chk"><input type="checkbox" name="pathways" value="Cybersecurity">Cybersecurity</label>
       <label class="chk"><input type="checkbox" name="pathways" value="Software Development">Software Development</label>
-      <label class="chk"><input type="checkbox" name="pathways" value="Networking">Networking</label>
       <label class="chk"><input type="checkbox" name="pathways" value="Artificial Intelligence">Artificial Intelligence</label></fieldset>
     <label>About how many students?<select name="students"><option value="">Not sure yet</option><option>Under 50</option><option>50 to 200</option><option>200 to 1,000</option><option>Over 1,000</option></select></label>
     <label>Anything else? (optional)<textarea name="message" rows="3" maxlength="1000"></textarea></label>
@@ -524,7 +520,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     shot: { src: 'img/landing/teacher-resources.webp', h: 982, href: '../academy/resources/', alt: 'Teacher resources with a lesson plan, slides and classwork for each lesson' },
     body: `
 <section class="block" id="sequences"><div class="wrap">
-  <div class="head"><span class="eyebrow">Course sequences</span><h2>Four CTE pathways, each in order from first course to capstone</h2><p>Use one course as an elective, or the whole sequence as a CTE program of study. Take the courses in the order shown. Pathways fit the California ICT industry sector and the Information Technology (Digital Technology) career cluster used in other states.</p></div>
+  <div class="head"><span class="eyebrow">Course sequences</span><h2>Three CTE pathways, each in order from first course to capstone</h2><p>Use one course as an elective, or the whole sequence as a CTE program of study. Take the courses in the order shown. Pathways fit the California ICT industry sector and the Information Technology (Digital Technology) career cluster used in other states.</p></div>
   <h3 style="margin:8px 0 12px">1. Software and Systems Development pathway</h3>
   ${rows([
     ['academy/lessons/', '1. Rover Coding', 'Introductory (middle school or high school)', 'Block coding: loops, if / else, variables, functions and lists in 28 lessons.'],
@@ -533,19 +529,14 @@ ${faq ? `<section class="block faq"><div class="wrap">
     ['academy/apcsp/', '4. AP Computer Science Principles Classroom Edition', 'Concentrator', 'The five Big Ideas, with hands-on challenges and a full practice exam.'],
     ['academy/apcsa/', '5. AP Computer Science A Classroom Edition (Java)', 'Capstone', 'Java objects, loops, classes, arrays and ArrayLists with two practice exams.'],
   ])}
-  <h3 style="margin:26px 0 12px">2. Cybersecurity pathway (Information Support and Services, Networking)</h3>
+  <h3 style="margin:26px 0 12px">2. Cybersecurity pathway (Networking, Information Support and Services)</h3>
   ${rows([
-    ['learn-cybersecurity/', '1. Cybersecurity basics', 'Introductory', 'Phishing, passwords, safe devices and digital citizenship.'],
-    ['academy/apcyber/', '2. AP Cybersecurity Classroom Edition', 'Concentrator', 'Labs on social engineering, firewalls, logs, authentication and encryption, plus a cyber range and practice exams.'],
-    ['securityplus/', '3. CompTIA Security+ prep (SY0-801)', 'Capstone', '27 lessons with labs and exam-style practice questions for an industry certification.'],
-  ])}
-  <h3 style="margin:26px 0 12px">3. Networking pathway</h3>
-  ${rows([
-    ['academy/apcsp/', '1. AP CSP (Internet unit)', 'Introductory', 'How the Internet works: packets, protocols, IP addresses and fault tolerance.'],
+    ['academy/apcsp/', '1. AP Computer Science Principles Classroom Edition', 'Introductory', 'Data, algorithms, programming and how the Internet works: packets, protocols and IP addresses.'],
     ['academy/apnetworking/', '2. AP Networking Classroom Edition', 'Concentrator', 'Wi-Fi, IP addressing, routing and network troubleshooting with browser labs and practice exams.'],
-    ['securityplus/', '3. CompTIA Security+ prep (Network+ prep coming)', 'Capstone', 'An industry certification to finish the pathway while Network+ prep is being built.'],
+    ['academy/apcyber/', '3. AP Cybersecurity Classroom Edition', 'Concentrator', 'Labs on social engineering, firewalls, logs, authentication and encryption, plus a cyber range and practice exams.'],
+    ['securityplus/', '4. CompTIA Security+ prep (SY0-801)', 'Capstone', '27 lessons with labs and exam-style practice questions for an industry certification.'],
   ])}
-  <h3 style="margin:26px 0 12px">4. Artificial Intelligence pathway (Software and Systems Development)</h3>
+  <h3 style="margin:26px 0 12px">3. Artificial Intelligence pathway (Software and Systems Development)</h3>
   ${rows([
     ['academy/aiexplorers/', '1. AI Explorers Classroom Edition', 'Introductory (middle school)', 'How computers learn from examples, why good data matters, and how pictures become numbers.'],
     ['academy/python/lessons/', '2. Python Quest', 'Bridge', 'Real Python, needed for the next course.'],
@@ -574,7 +565,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
   ${curriculumLinks}
 </div></section>`,
     faq: [
-      ['What is a CTE computer science pathway?', 'A CTE pathway is a sequence of two or more courses in one career area, from an introductory course to a capstone. CyberTeaches has sequences for software development, cybersecurity, networking and artificial intelligence that schools use as CTE programs of study.'],
+      ['What is a CTE computer science pathway?', 'A CTE pathway is a sequence of two or more courses in one career area, from an introductory course to a capstone. CyberTeaches has sequences for software development, cybersecurity (with networking) and artificial intelligence that schools use as CTE programs of study.'],
       ['Does it fit the California ICT industry sector?', 'Yes. The pathways map to the ICT sector pathways Software and Systems Development, Networking, and Information Support and Services, and lesson plans list the matching California CTE Model Curriculum Standards.'],
       ['We are not in California. Can we use it?', 'Yes. The same sequences fit the Information Technology (Digital Technology) career cluster in other states. Tell us your state standards in the <a href="../cte/#pilot">pilot form</a>.'],
       ['Is there a cost for districts?', 'No. Every course and tool is free during early access, including district pilots.'],

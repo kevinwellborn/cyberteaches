@@ -244,6 +244,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 .pwsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:6px}
 .pwcol{min-width:0;position:relative}
 .pwcol + .pwcol::before{content:"→";position:absolute;left:-18px;top:30px;color:var(--c);font-weight:800;font-size:18px}
+.pwsteps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pwsteps .pwstep{margin:20px 0 12px}
 .pwsteps .grid{grid-template-columns:minmax(0,1fr);gap:14px}
 .pw .card{padding:20px;gap:10px}
@@ -252,7 +253,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 .pw .card.wide .links{flex-direction:column;align-items:flex-start;gap:6px}
 .pw .card h3{font-size:18px}
 .pw .card p{font-size:14px}
-@media (max-width:900px){ .pwsteps{grid-template-columns:minmax(0,1fr)} .pwcol + .pwcol::before{content:"↓";left:0;top:-20px} }
+@media (max-width:900px){ .pwsteps,.pwsteps.four{grid-template-columns:minmax(0,1fr)} .pwcol + .pwcol::before{content:"↓";left:0;top:-20px} }
 .kindhead{margin:8px 0 20px;padding:16px 20px;border-radius:var(--r);border-left:6px solid}
 .kindhead.class{border-color:#4338CA;background:color-mix(in srgb,#4338CA 8%,var(--panel))}
 .kindhead.self{border-color:#B45309;background:color-mix(in srgb,#B45309 8%,var(--panel));margin-top:48px}
@@ -296,7 +297,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 </div></section>
 
 <div class="stats"><div class="wrap">
-  <div class="stat"><b>4</b><span>CTE pathways</span></div>
+  <div class="stat"><b>3</b><span>CTE pathways</span></div>
   <div class="stat"><b>840</b><span>Coding puzzles in 3 levels</span></div>
   <div class="stat"><b>700+</b><span>Practice and exam questions</span></div>
   <div class="stat"><b>43</b><span>Hands-on labs</span></div>
@@ -333,17 +334,14 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 <script>document.querySelectorAll('#intro-videos .vid[data-yt]').forEach(function(v){var id=v.getAttribute('data-yt');if(!/^[\w-]{11}$/.test(id))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id;f.title=v.getAttribute('data-title')||'Course intro video';f.allow='accelerometer; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='lazy';v.innerHTML='';v.appendChild(f)})</script>
 
 <section class="block paths" id="pathways"><div class="wrap">
-  <div class="head"><span class="eyebrow">CTE pathways</span><h2>Four pathways, from first lesson to certification</h2><p>Every course belongs to a career pathway with introductory, concentrator and capstone steps, so schools can build a full CTE sequence. Pick a pathway and take the courses in order.</p></div>
-  <div class="grid four">
+  <div class="head"><span class="eyebrow">CTE pathways</span><h2>Three pathways, from first lesson to certification</h2><p>Every course belongs to a career pathway with introductory, concentrator and capstone steps, so schools can build a full CTE sequence. Pick a pathway and take the courses in order.</p></div>
+  <div class="grid">
     <div class="card" style="--c:var(--c-acad)"><span class="tag">Software developer · App developer</span><h3>Software and Systems Development</h3>
       <ol class="seq"><li><span>Step 1 · Intro</span><a href="academy/">Rover Coding</a>, then <a href="python/">Python Quest</a></li><li><span>Step 2 · Concentrator</span><a href="app-builder/">App Builder</a> and <a href="academy/apcsp/">AP CSP</a></li><li><span>Step 3 · Capstone</span><a href="academy/apcsa/">AP CSA (Java)</a></li></ol>
       <div class="facts"><span>Goal: <b>AP CSP and AP CSA exams</b></span><a class="go" href="#pw-software">All courses in this pathway ↓</a></div></div>
-    <div class="card" style="--c:var(--c-cyber)"><span class="tag">Security analyst · IT security</span><h3>Cybersecurity</h3>
-      <ol class="seq"><li><span>Step 1 · Intro</span><a href="learn-cybersecurity/">Cybersecurity basics</a></li><li><span>Step 2 · Concentrator</span><a href="academy/apcyber/">AP Cybersecurity</a></li><li><span>Step 3 · Capstone</span><a href="securityplus/">CompTIA Security+ prep</a></li></ol>
+    <div class="card" style="--c:var(--c-cyber)"><span class="tag">Security analyst · Network technician</span><h3>Cybersecurity</h3>
+      <ol class="seq"><li><span>Step 1 · Intro</span><a href="academy/apcsp/">AP CSP</a></li><li><span>Step 2 · Concentrator</span><a href="academy/apnetworking/">AP Networking</a></li><li><span>Step 3 · Concentrator</span><a href="academy/apcyber/">AP Cybersecurity</a></li><li><span>Step 4 · Capstone</span><a href="securityplus/">CompTIA Security+ prep</a></li></ol>
       <div class="facts"><span>Certification: <b>Security+</b></span><a class="go" href="#pw-cyber">All courses in this pathway ↓</a></div></div>
-    <div class="card" style="--c:var(--c-net)"><span class="tag">Network technician · IT support</span><h3>Networking</h3>
-      <ol class="seq"><li><span>Step 1 · Intro</span><a href="academy/apcsp/">AP CSP Internet unit</a></li><li><span>Step 2 · Concentrator</span><a href="academy/apnetworking/">AP Networking</a></li><li><span>Step 3 · Capstone</span>CompTIA Network+ prep (coming)</li></ol>
-      <div class="facts"><span>Certifications: <b>Network+</b> (coming)</span><a class="go" href="#pw-network">All courses in this pathway ↓</a></div></div>
     <div class="card" style="--c:var(--c-sec)"><span class="tag">Data scientist · Machine learning</span><h3>Artificial Intelligence</h3>
       <ol class="seq"><li><span>Step 1 · Intro</span><a href="academy/aiexplorers/">AI Explorers</a></li><li><span>Step 2 · Bridge</span><a href="python/">Python Quest</a></li><li><span>Step 3 · Advanced</span><a href="academy/aiolympiad/">AI Olympiad prep</a></li></ol>
       <div class="facts"><span>Goal: <b>USA AI Olympiad</b></span><a class="go" href="#pw-ai">All courses in this pathway ↓</a></div></div>
@@ -368,7 +366,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <a class="pick self" id="self-study" href="#self-study" data-kind="self"><span class="kind self">Self-study</span><b>I am learning on my own</b><span>Start any time, go at your pace, no class code needed. Great for exam prep.</span><span class="go">Show only self-study courses</span></a>
   </div>
   <p class="kindnote" id="kindnote" hidden>Showing only <b></b>. <a href="#courses" data-kind="all">Show all courses</a></p>
-  <nav class="pwnav" aria-label="CTE pathways"><a href="#pw-software" style="--c:var(--c-acad)"><b>1</b>Software and Systems Development</a><a href="#pw-cyber" style="--c:var(--c-cyber)"><b>2</b>Cybersecurity</a><a href="#pw-network" style="--c:var(--c-net)"><b>3</b>Networking</a><a href="#pw-ai" style="--c:var(--c-sec)"><b>4</b>Artificial Intelligence</a></nav>
+  <nav class="pwnav" aria-label="CTE pathways"><a href="#pw-software" style="--c:var(--c-acad)"><b>1</b>Software and Systems Development</a><a href="#pw-cyber" style="--c:var(--c-cyber)"><b>2</b>Cybersecurity</a><a href="#pw-ai" style="--c:var(--c-sec)"><b>3</b>Artificial Intelligence</a></nav>
 
   <section class="pw" id="pw-software" style="--c:var(--c-acad)" aria-labelledby="pw-software-h">
     <div class="pwhead"><span class="pwnum">1</span><div><span class="pwict">California ICT pathway: Software and Systems Development</span><h3 id="pw-software-h">Software and Systems Development pathway</h3><p><b>Careers:</b> Software developer · App developer · Web developer · <b>Goal:</b> AP CSP and AP CSA exams · Python PCEP (coming)</p></div></div>
@@ -455,64 +453,16 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
   </section>
 
   <section class="pw" id="pw-cyber" style="--c:var(--c-cyber)" aria-labelledby="pw-cyber-h">
-    <div class="pwhead"><span class="pwnum">2</span><div><span class="pwict">California ICT pathways: Information Support and Services · Networking</span><h3 id="pw-cyber-h">Cybersecurity pathway</h3><p><b>Careers:</b> Security analyst · IT security specialist · SOC analyst · <b>Goal:</b> AP Cybersecurity exam · CompTIA Security+</p></div></div>
-    <div class="pwsteps">
+    <div class="pwhead"><span class="pwnum">2</span><div><span class="pwict">California ICT pathways: Networking · Information Support and Services</span><h3 id="pw-cyber-h">Cybersecurity pathway</h3><p><b>Careers:</b> Security analyst · Network technician · IT security specialist · <b>Goal:</b> AP CSP, AP Networking and AP Cybersecurity exams · CompTIA Security+</p></div></div>
+    <div class="pwsteps four">
     <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>Stay safe online</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="learn-cybersecurity/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">Free start · No sign-in</span><h3>Cybersecurity basics</h3>
-      <p>Start here: phishing, strong passwords, safe devices and digital citizenship, then a clear path to AP Cybersecurity and Security+.</p>
-      <span class="go">Learn cybersecurity →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 2 · Concentrator</span>Defend systems and networks</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="academy/apcyber/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8 11h8M8 14h5"/></svg></div>
-      <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP Cybersecurity Classroom Edition</h3>
-      <p>For teachers and students: hands-on challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork.</p>
-      <div class="facts"><span><b>10+</b> challenges a lesson</span><span>Teacher dashboard</span></div>
-      <span class="go">Open the Classroom Edition →</span>
-    </a>
-    <a class="card" style="--c:var(--c-cyber)" href="apcybersecurity/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">AP course · 5 units · Videos and labs</span><h3>AP Cybersecurity (self-study)</h3>
-      <p>Learn on your own: all 5 College Board units, social engineering, physical security, networks, devices and cryptography, with videos and labs.</p>
-      <div class="facts"><span><b>24</b> lessons</span><span><b>11</b> labs</span><span>Videos</span></div>
-      <span class="go">Start the course →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 3 · Capstone</span>Earn an industry certification</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-sec)" href="securityplus/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">Certification · SY0-801</span><h3>CompTIA Security+ (SY0-801)</h3>
-      <p>Prep for the new SY0-801 exam, domain by domain, including the new AI and zero trust topics.</p>
-      <div class="facts"><span><b>27</b> lessons</span><span><b>11</b> labs</span><span><b>116</b> exam-style questions</span></div>
-      <span class="go">Start the course →</span>
-    </a>
-    </div>
-    </div>
-    </div>
-  </section>
-
-  <section class="pw" id="pw-network" style="--c:var(--c-net)" aria-labelledby="pw-network-h">
-    <div class="pwhead"><span class="pwnum">3</span><div><span class="pwict">California ICT pathway: Networking</span><h3 id="pw-network-h">Networking pathway</h3><p><b>Careers:</b> Network technician · IT support specialist · Help desk technician · <b>Goal:</b> AP Networking exam · CompTIA Network+ (coming)</p></div></div>
-    <div class="pwsteps">
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>How the Internet works</h4></div>
+    <div class="pwstep"><h4><span>Step 1 · Introductory</span>Computing and the Internet</h4></div>
     <div class="grid">
     <a class="card shared" style="--c:var(--c-csp)" href="#pw-software">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
-      <span class="tag">Shared with Software Development</span><h3>AP CSP: the Internet unit</h3>
-      <p>Start with AP CSP (Classroom Edition or self-study). Its Internet lessons on packets, protocols, IP addresses and fault tolerance are the base for networking.</p>
-      <span class="go">See AP CSP in Step 2 of Software Development ↑</span>
+      <span class="tag">AP course · Shared with Software Development</span><h3>AP Computer Science Principles</h3>
+      <p>Start with AP CSP (Classroom Edition or self-study). Its lessons on data, algorithms and how the Internet works are the base for networking and security.</p>
+      <span class="go">Open AP CSP in the Software Development pathway ↑</span>
     </a>
     </div>
     </div>
@@ -536,21 +486,42 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     </div>
     </div>
     <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 3 · Capstone</span>Earn an industry certification</h4></div>
+    <div class="pwstep"><h4><span>Step 3 · Concentrator</span>Defend systems and networks</h4></div>
     <div class="grid">
-    <div class="card soon" style="--c:var(--c-net)">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
-      <span class="tag">Certification · Coming soon</span><h3>CompTIA Network+ prep</h3>
-      <p>Planned capstone for networking. Until it is ready, students can continue to CompTIA Security+ prep in the Cybersecurity pathway.</p>
-      <a class="go" href="#pw-cyber">See Security+ ↓</a>
+    <a class="card" style="--c:var(--c-cyber)" href="academy/apcyber/">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8 11h8M8 14h5"/></svg></div>
+      <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP Cybersecurity Classroom Edition</h3>
+      <p>For teachers and students: hands-on challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork.</p>
+      <div class="facts"><span><b>10+</b> challenges a lesson</span><span>Teacher dashboard</span></div>
+      <span class="go">Open the Classroom Edition →</span>
+    </a>
+    <a class="card" style="--c:var(--c-cyber)" href="apcybersecurity/">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <span class="kind self">Self-study</span><span class="tag">AP course · 5 units · Videos and labs</span><h3>AP Cybersecurity (self-study)</h3>
+      <p>Learn on your own: all 5 College Board units, social engineering, physical security, networks, devices and cryptography, with videos and labs.</p>
+      <div class="facts"><span><b>24</b> lessons</span><span><b>11</b> labs</span><span>Videos</span></div>
+      <span class="go">Start the course →</span>
+    </a>
     </div>
+    </div>
+    <div class="pwcol">
+    <div class="pwstep"><h4><span>Step 4 · Capstone</span>Earn an industry certification</h4></div>
+    <div class="grid">
+    <a class="card" style="--c:var(--c-sec)" href="securityplus/">
+      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
+      <span class="kind self">Self-study</span><span class="tag">Certification · SY0-801</span><h3>CompTIA Security+ (SY0-801)</h3>
+      <p>Prep for the new SY0-801 exam, domain by domain, including the new AI and zero trust topics.</p>
+      <div class="facts"><span><b>27</b> lessons</span><span><b>11</b> labs</span><span><b>116</b> exam-style questions</span></div>
+      <span class="go">Start the course →</span>
+    </a>
     </div>
     </div>
     </div>
   </section>
 
+
   <section class="pw" id="pw-ai" style="--c:var(--c-sec)" aria-labelledby="pw-ai-h">
-    <div class="pwhead"><span class="pwnum">4</span><div><span class="pwict">Fits California ICT: Software and Systems Development</span><h3 id="pw-ai-h">Artificial Intelligence pathway</h3><p><b>Careers:</b> Machine learning engineer · Data scientist · AI researcher · <b>Goal:</b> USA AI Olympiad (competition)</p></div></div>
+    <div class="pwhead"><span class="pwnum">3</span><div><span class="pwict">Fits California ICT: Software and Systems Development</span><h3 id="pw-ai-h">Artificial Intelligence pathway</h3><p><b>Careers:</b> Machine learning engineer · Data scientist · AI researcher · <b>Goal:</b> USA AI Olympiad (competition)</p></div></div>
     <div class="pwsteps">
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 1 · Introductory</span>How computers learn</h4></div>
