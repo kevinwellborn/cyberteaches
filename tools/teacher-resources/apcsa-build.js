@@ -11,6 +11,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), APC = path.join(ROOT, 'academy/apcsa'), OUT = path.join(ROOT, 'academy/resources/apcsa'), KEYS = path.join(ROOT, 'tools/apcsa/keys');
 require(path.join(APC, 'units.js'));
 fs.readdirSync(path.join(APC, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'lessons', f)));
+if (fs.existsSync(path.join(APC, 'labs'))) fs.readdirSync(path.join(APC, 'labs')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'labs', f)));
 const CSAC = globalThis.CSAC;
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const strip = h => String(h).replace(/<[^>]+>/g, '');
@@ -92,8 +93,8 @@ const SCENE_CSS = `.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b
 
 const toolbar = (L, here) => `<div class="toolbar">
   <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson ${L.id}</span><span class="spacer"></span>
-  ${here !== 'plan' ? '<a class="btn" href="lesson-plan.html">Lesson plan</a>' : ''}${here !== 'slides' ? '<a class="btn" href="slides.html">Slides</a>' : ''}${here !== 'classwork' ? '<a class="btn" href="classwork.html">Classwork</a>' : ''}
-  ${here === 'plan' ? '<button class="btn primary" onclick="print()">Print lesson plan</button>' : here === 'classwork' ? '<a class="btn" href="classwork-digital.docx" download="' + slug(L.id) + '-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>' : ''}
+  ${here !== 'plan' ? '<a class="btn" href="lesson-plan.html">Lesson plan</a>' : ''}${here !== 'slides' ? '<a class="btn" href="slides.html">Slides</a>' : ''}${here !== 'classwork' ? '<a class="btn" href="classwork.html">Classwork</a>' : ''}${L.lab && here !== 'lab' ? '<a class="btn" href="lab.html">Lab</a>' : ''}
+  ${here === 'plan' || here === 'lab' ? '<button class="btn primary" onclick="print()">Print ' + (here === 'lab' ? 'lab' : 'lesson plan') + '</button>' : here === 'classwork' ? '<a class="btn" href="classwork-digital.docx" download="' + slug(L.id) + '-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>' : ''}
 </div>`;
 const head = (title, css, extra = '') => `<!doctype html>
 <html lang="en"><head>
@@ -183,6 +184,8 @@ ${toolbar(L, 'plan')}
       <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide ${s.classwork}</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
       <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide ${s.ap}</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
       <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide ${s.exit}</span></td><td>${T.exit.qs.map(esc).join(' ')}</td></tr>
+      ${L.lab ? `<tr><td colspan="3"><b>Day 3 (lab)</b></td></tr>
+      <tr><td>${L.lab.minutes || 40} min</td><td><b>Lab</b><br>${esc(L.lab.title)}</td><td>Students open a Java editor and work through the <a href="lab.html">lab</a> (online on the lesson's 🧪 Lab step, or printed): Level 1 predict and run, Level 2 fix it, Level 3 extend it, Level 4 free response (${L.lab.frq.parts.reduce((t, p) => t + p.pts, 0)} points). Pairs for Levels 1 to 3; Level 4 on their own. Score Level 4 with the rubric in the answer key.</td></tr>` : ''}
     </tbody>
   </table>
   <section class="cols">
@@ -190,6 +193,7 @@ ${toolbar(L, 'plan')}
       <h2>Assessment</h2>
       <ul>
         <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        ${L.lab ? `<li><b>Lab:</b> a free-response question scored with the rubric in the answer key. It builds AP free-response skills step by step.</li>` : ''}
         <li><b>Online:</b> ${n} challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
         <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
       </ul>
@@ -375,6 +379,7 @@ function classwork(L){
   <p>${esc(T.exit.a)}</p>
   <h2>Online challenges</h2>
   <p style="font-size:12.5px">${L.challenges.map(c => `<b>${c.n}.</b> ${esc(onlineAnswer(c))}`).join(' · ')}</p>
+  ${labKey(L)}
 </section>`;
   if (k !== q) throw new Error(L.id + ': key numbering does not match');
   const html = `${head(`AP CSA Lesson ${L.id} Classwork · ${L.title}`, ['classwork'], `<style>
@@ -405,6 +410,42 @@ document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('
 </body></html>
 `;
   return { html, key };
+}
+// ---------- lab handout (student) + lab answers and rubric (added to the locked answer key) ----------
+const LAB_KINDS = {run: ['1', 'Predict and run'], fix: ['2', 'Fix it'], extend: ['3', 'Extend it']};
+const codeBox = c => c ? `<pre class="labcode">${esc(c)}</pre>` : '';
+function labPage(L){
+  const B = L.lab, F = B.frq, pts = F.parts.reduce((t, p) => t + p.pts, 0);
+  return `${head(`AP CSA Lesson ${L.id} Lab · ${B.title}`, ['classwork'], `<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>`)}
+<body style="${LV}">
+${toolbar(L, 'lab')}
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson ${L.id} lab · about ${B.minutes || 40} minutes</span><h1>${esc(B.title)}</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">${esc(B.setup)} Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  ${B.steps.map(st => { const k = LAB_KINDS[st.kind]; return `<div class="lvl"><span class="label">Level ${k[0]} · ${k[1]}</span><p>${strip(st.task)}</p>${codeBox(st.code)}${st.hint ? `<p class="hint"><b>Hint:</b> ${strip(st.hint)}</p>` : ''}<div class="ln"></div><div class="ln"></div>${st.kind === 'run' ? '' : '<div class="ln"></div><div class="ln"></div>'}</div>` }).join('\n  ')}
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (${pts} points)</span><p>${strip(F.prompt)}</p>${codeBox(F.code)}
+  ${F.support ? `<p class="hint"><b>Support:</b> ${strip(F.support)}</p>` : ''}
+  ${F.parts.map((p, i) => `<p><b>(${'abcd'[i]})</b> ${strip(p.q)} <span class="pts">${p.pts} pt${p.pts === 1 ? '' : 's'}</span></p>${'<div class="ln"></div>'.repeat(6)}`).join('\n  ')}
+  ${F.checklist ? `<p class="hint"><b>Check your answer:</b> ${F.checklist.map(esc).join(' · ')}</p>` : ''}</div>
+</section>
+</body></html>
+`;
+}
+function labKey(L){
+  if (!L.lab) return '';
+  const B = L.lab, F = B.frq;
+  return `<h2>Lab: ${esc(B.title)}</h2>
+  ${B.steps.map((st, i) => `<p><b>Level ${i + 1}.</b> ${esc(st.answer)}</p>`).join('')}
+  ${F.parts.map((p, i) => `<p><b>Level 4 (${'abcd'[i]}), ${p.pts} pt${p.pts === 1 ? '' : 's'}.</b></p><pre style="white-space:pre-wrap;font:12.5px var(--f-mono,monospace);margin:2px 0 4px">${esc(p.answer)}</pre><p style="font-size:12.5px"><b>Rubric:</b> ${p.rubric.map(r => `+${r[0]} ${esc(r[1])}`).join(' · ')}</p>`).join('')}`;
 }
 // ---------- digital classwork (Word) ----------
 // A typed version of the classwork for Google Classroom: every answer goes in a shaded box (BOXTABLE / ANSWERCELL markers,
@@ -519,7 +560,7 @@ table.pace th{background:#F3F6F9}
   ${CSAC.UNITS.map(u => `<div class="unit"><i style="background:${u.color}"></i>Unit ${u.u}: ${esc(u.title)}</div>
   <div class="grid">${CSAC.OUTLINE.filter(o => o.unit === u.u).map(o => { const L = CSAC.get(o.id);
     return `<div class="card" style="--c:${u.color}"><span class="num">${o.id}</span><div><h2>${esc(o.title)}</h2>${L ? `<p>${esc(L.tagline)} · ${L.challenges.length} online challenges</p>
-      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a></div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}</div>`).join('\n  ')}
+      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a>${L.lab ? `<a class="btn" href="${slug(o.id)}/lab.html">Lab</a>` : ''}</div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}</div>`).join('\n  ')}
   <div class="unit"><i style="background:#C0502A"></i>Pacing guide</div>
   <p class="muted" style="margin:0 0 10px">Each lesson takes about two class periods. Leave a day per unit for review and a unit test.</p>
   <table class="pace"><thead><tr><th>Unit</th><th>Lessons</th><th>Class periods</th></tr></thead><tbody>${CSAC.UNITS.map(u => { const k = CSAC.OUTLINE.filter(o => o.unit === u.u).length; return `<tr><td>Unit ${u.u}: ${esc(u.title)}</td><td>${k}</td><td>${u.u === 6 ? 'about ' + k * 2 + ', plus at least 9 hours of class time for the official task' : 'about ' + (k * 2 + 2)}</td></tr>` }).join('')}</tbody></table>
@@ -538,6 +579,7 @@ for (const L of CSAC.LESSONS) {
   const dir = path.join(OUT, slug(L.id)); fs.mkdirSync(dir, {recursive: true});
   fs.writeFileSync(path.join(dir, 'lesson-plan.html'), lessonPlan(L));
   fs.writeFileSync(path.join(dir, 'slides.html'), slides(L));
+  if (L.lab) fs.writeFileSync(path.join(dir, 'lab.html'), labPage(L));
   const cw = classwork(L);
   fs.writeFileSync(path.join(dir, 'classwork.html'), cw.html);
   fs.writeFileSync(path.join(KEYS, slug(L.id) + '.html'), cw.key);
