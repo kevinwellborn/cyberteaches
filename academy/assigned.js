@@ -16,6 +16,7 @@
     apcsp: ['AP CSP Classroom Edition', '/academy/apcsp/'],
     apnetworking: ['AP Networking Classroom Edition', '/academy/apnetworking/'],
     aiolympiad: ['AI Olympiad Classroom Edition', '/academy/aiolympiad/'],
+    aiexplorers: ['AI Explorers Classroom Edition', '/academy/aiexplorers/'],
   };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
   // On the join page (?join, ?class, ?next) the student is still picking a class: don't cover it.
