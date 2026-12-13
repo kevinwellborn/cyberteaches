@@ -237,9 +237,6 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 .pwstep h4{margin:0;font-size:18px;display:flex;flex-direction:column;gap:2px}
 .pwstep h4 span{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
 .card.shared,.card.soon{border-style:dashed;box-shadow:none;background:color-mix(in srgb,var(--c) 4%,var(--panel))}
-.card.book,.pw .card.book{position:relative;padding-top:150px;background:linear-gradient(180deg,transparent 0,transparent 80px,color-mix(in srgb,var(--panel) 75%,transparent) 130px,var(--panel) 175px) no-repeat,var(--book) center top/100% auto no-repeat,var(--panel)}
-.card.book > .icon{display:none}
-.card.book.shared{border-style:solid}
 .kindnote{margin:-28px 0 18px;padding:10px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
 .kindnote a{font-weight:700}
 .pick.on{outline:3px solid currentColor}.pick.class.on{color:#4338CA}.pick.self.on{color:#B45309}
@@ -251,7 +248,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 .pwsteps.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pwsteps .pwstep{margin:20px 0 12px}
 .pwsteps .grid{grid-template-columns:minmax(0,1fr);gap:14px}
-.pw .card{padding:20px;gap:10px}
+.pw .card{padding:20px;gap:10px;border-top:5px solid var(--c)}
+.pw .card .kind{box-shadow:none}
 .pw .card.feature,.pw .card.wide{grid-column:auto;display:flex;flex-direction:column;align-items:stretch;padding:20px;gap:10px;background:var(--panel)}
 .pw .card.feature img{display:none}
 .pw .card.wide .links{flex-direction:column;align-items:flex-start;gap:6px}
@@ -391,7 +389,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
       </div>
       <img src="img/home/academy-puzzle.png" alt="" width="1400" height="536" loading="lazy">
     </a>
-    <a class="card feature" style="--c:var(--c-py)" href="python/">
+    <a class="card feature" style="--c:var(--c-acad)" href="python/">
       <div class="col">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-5 1.5-5 3.5V9h6v1H5.5C3.5 10 2 11.5 2 14s1.5 4 3.5 4H7v-2.5C7 13.5 8.5 12 10.5 12h4c1.5 0 2.5-1 2.5-2.5v-3C17 4.5 16 3 12 3z"/><path d="M12 21c4 0 5-1.5 5-3.5V15h-6v-1h7.5c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4H17"/><circle cx="9.5" cy="5.8" r=".6" fill="currentColor"/><circle cx="14.5" cy="18.2" r=".6" fill="currentColor"/></svg></div>
         <span class="kind class">Classroom</span><span class="tag">Grades 6 to 12 · Class sign-in</span>
@@ -407,7 +405,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 2 · Concentrator</span>Build apps and learn AP computer science</h4></div>
     <div class="grid">
-    <div class="card wide" style="--c:var(--c-csp)">
+    <div class="card wide" style="--c:var(--c-acad)">
       <div class="icon"><svg viewBox="0 0 24 24" style="width:46px;height:46px" fill="none" stroke="var(--c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l-2 2 2 2M14 9l2 2-2 2M11 18h2"/></svg></div>
       <div class="text">
         <span class="kind class">Classroom</span><span class="tag">Grades 6 to 12 · Project course · Class gradebook</span>
@@ -419,7 +417,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
         <a class="go" href="app-builder/#challenge">App Challenge track →</a>
       </div>
     </div>
-    <a class="card book" style="--c:var(--c-csp);--book:url(apcsp/book-cover.jpg)" href="academy/apcsp/">
+    <a class="card" style="--c:var(--c-acad)" href="academy/apcsp/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13 5l-2 14"/></svg></div>
       <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP CSP Classroom Edition</h3>
       <p>For teachers and students: code challenges and find-the-bug puzzles in every lesson, unit reviews and certificates, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork. Unit 1 is free for everyone.</p>
@@ -431,7 +429,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 3 · Capstone</span>Program in Java</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-csa)" href="academy/apcsa/">
+    <a class="card" style="--c:var(--c-acad)" href="academy/apcsa/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-1 1.5 1 2.5 0 4M12.5 3c-1 1.5 1 2.5 0 4"/></svg></div>
       <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP CSA Classroom Edition</h3>
       <p>For teachers and students: Java tracing, predict-the-output and find-the-bug challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork. Unit 1 is free for everyone.</p>
@@ -448,7 +446,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 1 · Introductory</span>Computing and the Internet</h4></div>
     <div class="grid">
-    <a class="card shared book" style="--c:var(--c-csp);--book:url(apcsp/book-cover.jpg)" href="#pw-software">
+    <a class="card shared" style="--c:var(--c-cyber)" href="#pw-software">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
       <span class="tag">AP course · Shared with Software Development</span><h3>AP Computer Science Principles</h3>
       <p>Start with AP CSP (Classroom Edition or self-study). Its lessons on data, algorithms and how the Internet works are the base for networking and security.</p>
@@ -459,7 +457,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 2 · Concentrator</span>Build and fix networks</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-net)" href="academy/apnetworking/">
+    <a class="card" style="--c:var(--c-cyber)" href="academy/apnetworking/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg></div>
       <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP Networking Classroom Edition</h3>
       <p>For teachers and students: troubleshooting and configuration challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork. Unit 1 is free for everyone.</p>
@@ -471,7 +469,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 3 · Concentrator</span>Defend systems and networks</h4></div>
     <div class="grid">
-    <a class="card book" style="--c:var(--c-cyber);--book:url(book-cover.jpg)" href="academy/apcyber/">
+    <a class="card" style="--c:var(--c-cyber)" href="academy/apcyber/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8 11h8M8 14h5"/></svg></div>
       <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP Cybersecurity Classroom Edition</h3>
       <p>For teachers and students: hands-on challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork.</p>
@@ -483,7 +481,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 4 · Capstone</span>Earn an industry certification</h4></div>
     <div class="grid">
-    <a class="card shared" style="--c:var(--c-sec)" href="#pws-cyber">
+    <a class="card shared" style="--c:var(--c-cyber)" href="#pws-cyber">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
       <span class="tag">Self-study course · Students use it on their own</span><h3>CompTIA Security+ prep</h3>
       <p>The capstone is a self-study course. Students in your class can use it on their own to prepare for the Security+ certification.</p>
@@ -499,7 +497,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 1 · Introductory</span>How computers learn</h4></div>
     <div class="grid">
-    <div class="card wide" style="--c:var(--c-acad)">
+    <div class="card wide" style="--c:var(--c-sec)">
       <div class="icon"><svg viewBox="0 0 24 24" style="width:46px;height:46px" fill="none" stroke="var(--c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
       <div class="text">
         <span class="kind class">Classroom</span><span class="tag">Grades 6 to 8 · 50-minute classes · Class sign-in · New</span>
@@ -516,7 +514,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 2 · Bridge</span>Real Python</h4></div>
     <div class="grid">
-    <a class="card shared" style="--c:var(--c-py)" href="#pw-software">
+    <a class="card shared" style="--c:var(--c-sec)" href="#pw-software">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
       <span class="tag">Shared with Software Development</span><h3>Python Quest first</h3>
       <p>AI Olympiad uses real Python. Students who finish Python Quest (Step 1 of Software Development) are ready for it.</p>
@@ -527,7 +525,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 3 · Advanced</span>Machine learning and competition prep</h4></div>
     <div class="grid">
-    <div class="card wide" style="--c:var(--c-acad)">
+    <div class="card wide" style="--c:var(--c-sec)">
       <div class="icon"><svg viewBox="0 0 24 24" style="width:46px;height:46px" fill="none" stroke="var(--c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h0a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h0a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></div>
       <div class="text">
         <span class="kind class">Classroom</span><span class="tag">Grades 9 to 12 · 50-minute classes · Class sign-in · New</span>
@@ -552,7 +550,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 1 · Introductory</span>Learn AP computer science</h4></div>
     <div class="grid">
-    <a class="card book" style="--c:var(--c-csp);--book:url(apcsp/book-cover.jpg)" href="apcsp/">
+    <a class="card" style="--c:var(--c-acad)" href="apcsp/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">AP course · 5 Big Ideas · Practice exam</span><h3>AP CSP (self-study)</h3>
       <p>Learn on your own with topic videos: creative development, data, algorithms and programming, networks, and the impact of computing.</p>
@@ -564,7 +562,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 2 · Capstone</span>Program in Java</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-csa)" href="apcsa/">
+    <a class="card" style="--c:var(--c-acad)" href="apcsa/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h11v4a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M17 11h1.5a2 2 0 010 4H17M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4M5 21h14"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">AP course · 4 units · Java</span><h3>AP Computer Science A</h3>
       <p>Learn Java: objects and methods, if statements and loops, writing classes, arrays, ArrayLists, sorting, and recursion.</p>
@@ -581,7 +579,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 1 · Introductory</span>Computing and the Internet</h4></div>
     <div class="grid">
-    <a class="card shared book" style="--c:var(--c-csp);--book:url(apcsp/book-cover.jpg)" href="#pws-software">
+    <a class="card shared" style="--c:var(--c-cyber)" href="#pws-software">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
       <span class="tag">AP course · Shared with Software Development</span><h3>AP Computer Science Principles</h3>
       <p>Start with AP CSP (Classroom Edition or self-study). Its lessons on data, algorithms and how the Internet works are the base for networking and security.</p>
@@ -592,7 +590,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 2 · Concentrator</span>Build and fix networks</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-net)" href="networking/">
+    <a class="card" style="--c:var(--c-cyber)" href="networking/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5.5M12 12l6 5.5"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">AP course · 4 units · Labs</span><h3>AP Networking (self-study)</h3>
       <p>How networks connect devices and move data, from cables and Wi-Fi to IP addresses, routing, and troubleshooting.</p>
@@ -604,7 +602,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 3 · Concentrator</span>Defend systems and networks</h4></div>
     <div class="grid">
-    <a class="card book" style="--c:var(--c-cyber);--book:url(book-cover.jpg)" href="apcybersecurity/">
+    <a class="card" style="--c:var(--c-cyber)" href="apcybersecurity/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">AP course · 5 units · Videos and labs</span><h3>AP Cybersecurity (self-study)</h3>
       <p>Learn on your own: all 5 College Board units, social engineering, physical security, networks, devices and cryptography, with videos and labs.</p>
@@ -616,7 +614,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 4 · Capstone</span>Earn an industry certification</h4></div>
     <div class="grid">
-    <a class="card book" style="--c:var(--c-sec);--book:url(securityplus/book-cover.jpg)" href="securityplus/">
+    <a class="card" style="--c:var(--c-cyber)" href="securityplus/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">Certification · SY0-801</span><h3>CompTIA Security+ (SY0-801)</h3>
       <p>Prep for the new SY0-801 exam, domain by domain, including the new AI and zero trust topics.</p>
@@ -633,7 +631,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 1 · Introductory</span>How computers learn</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-acad)" href="ai-explorers/">
+    <a class="card" style="--c:var(--c-sec)" href="ai-explorers/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">Middle school AI · No coding to start</span><h3>AI Explorers (self-study)</h3>
       <p>Learn on your own how computers learn from examples, why good data matters, and how computers turn pictures into numbers.</p>
@@ -644,7 +642,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 2 · Advanced</span>Machine learning and competition prep</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-acad)" href="ai-olympiad/">
+    <a class="card" style="--c:var(--c-sec)" href="ai-olympiad/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 3M16 6h3a3 3 0 01-3 3"/><path d="M12 12v4M9 20h6M10 16h4"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">Grades 9 to 12 · Competition prep · New</span><h3>USA AI Olympiad Prep</h3>
       <p>Start from zero and build toward the USA AI Olympiad: run real Python in the browser, fix bugs, solve puzzles, and beat boss rounds scored like Round 1.</p>
