@@ -67,7 +67,7 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - Homeschool students can take AP exams at a local school that offers them: contact that school's AP coordinator early in the school year.
 
 ## Schools and districts
-- Courses by CTE pathway: the home page course list (/#courses) groups every course into 3 pathways, each in order (Step 1 introductory, then concentrator steps, then capstone): 1 Software and Systems Development (Rover Coding, Python Quest -> App Builder, AP CSP -> AP CSA); 2 Cybersecurity (AP CSP -> AP Networking -> AP Cybersecurity -> Security+); 3 Artificial Intelligence (AI Explorers -> Python Quest -> AI Olympiad). The "I teach a class" / "I am learning on my own" buttons filter to classroom or self-study courses.
+- Courses by CTE pathway: the home page course list (/#courses) groups every course into 3 pathways, each in order (Step 1 introductory, then concentrator steps, then capstone): 1 Software and Systems Development (Rover Coding, Python Quest -> App Builder, AP CSP -> AP CSA); 2 Cybersecurity (AP CSP -> AP Networking -> AP Cybersecurity -> Security+); 3 Artificial Intelligence (AI Explorers -> Python Quest -> AI Olympiad). The list has two separate areas, each grouped by the same pathways: Classroom Editions first (/#classroom), then Self-study courses (/#self-study).
 - CTE pathways page: /cte/ (software development, cybersecurity and AI pathways that fit California ICT). Free pilots for schools and districts: request one on /cte/
 - Student privacy: built with FERPA, COPPA and California student privacy laws in mind. Districts can ask about a data privacy agreement through the pilot form or contact form.
 
