@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 3.6 Lesson Plan · Passing and Returning Object References</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../plan.css">
+
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 3.6</span><span class="spacer"></span>
+  <a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lesson plan</button>
+</div>
+<article class="page">
+  <header class="head">
+    <div><span class="label">CyberTeaches · AP CSA Classroom Edition · Unit 3: Class Creation</span><h1>Lesson 3.6: Passing and Returning Object References</h1></div>
+    <div class="meta"><b>Time</b> 2 class periods (about 100 minutes)<br><b>Unit</b> 3 · Class Creation<br><b>Online</b> Lesson 3.6: Learn step + 12 challenges</div>
+  </header>
+  <section class="cols">
+    <div>
+      <h2>Overview</h2>
+      <p>Students learn that Java passes every argument by value. Primitive copies are independent, while reference copies point to the same object, so methods can change objects through them. Students recognize aliasing, predict the effect of reassigning a parameter, and see why a swap method on references fails.</p>
+      <h2>Learning objectives</h2>
+      <p class="muted">Students will be able to:</p>
+      <ol><li>Explain pass by value for primitives and references.</li><li>Recognize aliases.</li><li>Predict when a method changes an object.</li><li>Explain why reassigning a parameter does not affect the caller.</li></ol>
+      <h2>AP skills practiced</h2>
+      <ul><li><b>Analyze Code:</b> trace references and aliasing.</li><li><b>Develop Code:</b> write methods that use object parameters.</li><li><b>Design Code:</b> avoid unwanted changes to parameters.</li></ul>
+    </div>
+    <div>
+      <h2>Computer science standards</h2>
+      <p class="muted" style="margin-bottom:6px">CSTA K-12 Computer Science Standards (2017)</p>
+      <ul class="std"><li><b>3A-AP-17</b> Decompose problems into smaller components through systematic analysis, using constructs such as procedures, modules, and/or objects.</li><li><b>3B-AP-14</b> Construct solutions to problems using student-created components, such as procedures, modules and/or objects.</li></ul>
+      <h2>California CTE standards</h2>
+      <p class="muted" style="margin-bottom:6px">California CTE Model Curriculum Standards, anchor standards (used in the Information and Communication Technologies sector, Software and Systems Development pathway). Short summaries; see the CDE standards for full wording.</p>
+      <ul class="std"><li><b>Anchor 10.0</b> Technical Knowledge and Skills: apply the technical knowledge and skills of the industry sector.</li><li><b>Anchor 5.0</b> Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.</li><li><b>Anchor 2.0</b> Communications: acquire and use accurate vocabulary and communicate clearly in oral, written and visual forms.</li></ul>
+      <h2>English language development standards</h2>
+      <p class="muted" style="margin-bottom:6px">WIDA ELD Standards Framework (2020), grades 6-8 and 9-12 bands</p>
+      <ul class="std"><li><b>ELD-SI</b> Language for Social and Instructional Purposes: draw arrows from variables to object boxes.</li><li><b>ELD-SC.Explain</b> Use &quot;___ and ___ are aliases&quot;.</li><li><b>ELD-SC.Argue</b> Act out with a house and two address cards</li></ul>
+    </div>
+  </section>
+  <h2>Vocabulary</h2>
+  <table class="voc"><thead><tr><th>Word</th><th>Student-friendly meaning</th><th>Spanish</th></tr></thead>
+    <tbody><tr><td><b>reference</b></td><td>the address of an object, stored in an object variable</td><td lang="es">referencia</td></tr><tr><td><b>primitive type</b></td><td>a basic type like int, double or boolean that stores the value itself</td><td lang="es">tipo primitivo</td></tr><tr><td><b>alias</b></td><td>a second variable that refers to the same object</td><td lang="es">alias</td></tr><tr><td><b>pass by value</b></td><td>Java copies each argument into its parameter</td><td lang="es">paso por valor</td></tr><tr><td><b>null</b></td><td>a reference that points to no object</td><td lang="es">nulo</td></tr></tbody></table>
+  <section class="cols">
+    <div>
+      <h2>Materials</h2>
+      <ul>
+        <li>Projector and the <a href="slides.html">Lesson 3.6 slides</a> </li>
+        
+        <li>Printed <a href="classwork.html">Lesson 3.6 classwork</a>, one per student (answer key for the teacher)</li>
+        <li>Student devices signed in at <b>cyberteaches.com/academy/apcsa</b>, Lesson 3.6 (12 challenges)</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Before class</h2>
+      <ul>
+        <li>Open Lesson 3.6 for your class on the <a href="../../../teacher.html">Teacher Dashboard</a> (AP CSA tab). New classes start with all of Unit 1 open (Unit 1 is free for everyone).</li>
+        <li>Try the Learn step and the 12 challenges yourself (about 15 minutes).</li>
+        <li>Plan pairs or small teams ahead of time. Many challenges work well as pair discussions before students answer.</li>
+      </ul>
+    </div>
+  </section>
+  <h2>Lesson procedure</h2>
+  <table class="proc">
+    <thead><tr><th style="width:13%">Time</th><th style="width:22%">Stage</th><th>Teacher and student activity</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><b>Day 1</b></td></tr>
+      <tr><td>6 min</td><td><b>Warm-up</b><br>Two keys, one house <span class="sl">Slide 3</span></td><td>Explain using the words &quot;key&quot; and &quot;house&quot;. Reveal: Your door is blue: one house, two keys. Losing their key does not touch your house. References work the same way.</td></tr>
+      <tr><td>10 min</td><td><b>Read</b><br>Learn step 3.6 <span class="sl">Slide 4</span></td><td>Students read the first card of the online Learn step with a partner and write down two new ideas and one question. Pause to connect it to the warm-up.</td></tr>
+      <tr><td>12 min</td><td><b>Direct instruction</b><br><span class="sl">Slides 5 to 8</span></td><td>Copies of values; Copies of references; b = a; Why swap fails. Use the teacher notes on each slide (press N).</td></tr>
+      <tr><td>8 min</td><td><b>Guided practice</b><br>Changed or not? <span class="sl">Slide 9</span></td><td>Pairs decide each answer before the reveal. Push for evidence: "I think ___ because ___."</td></tr>
+      <tr><td>12 min</td><td><b>Online</b><br>Learn + challenges 1 to 6 <span class="sl">Slide 10</span></td><td>Students read the Learn step for Lesson 3.6 and solve challenges 1 to 6. Circulate and ask students to explain the clue behind each answer.</td></tr>
+      <tr><td>2 min</td><td><b>Closure</b></td><td>Share one idea from today. </td></tr>
+      <tr><td colspan="3"><b>Day 2</b></td></tr>
+      <tr><td>5 min</td><td><b>Review</b></td><td>Review the key idea: Java copies every argument. A primitive copy is independent. A reference copy points to the same object, so method calls through it change the original. b = a makes an alias; p = new … inside a method does not affect the caller.</td></tr>
+      <tr><td>15 min</td><td><b>Online</b><br>Challenges 7 to 12 <span class="sl">Slide 10</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
+      <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide 11</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
+      <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide 12</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide 13</span></td><td>What does an object variable store? If b = a and b changes the object, what does a see? Why does swap(x, y) not swap the caller&#39;s variables?</td></tr>
+    </tbody>
+  </table>
+  <section class="cols">
+    <div>
+      <h2>Assessment</h2>
+      <ul>
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
+        <li><b>Online:</b> 12 challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
+        <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
+      </ul>
+      <h2>Common misconceptions</h2>
+      <ul><li>&quot;b = a copies the object.&quot; It copies the reference.</li><li>&quot;Setting a parameter to a new object changes the caller&#39;s variable.&quot; It does not.</li><li>&quot;Java passes objects by reference.&quot; Java passes references by value.</li></ul>
+      <h2>Career connection</h2>
+      <p>Bugs from unexpected aliasing are common in real apps, such as two screens editing the same shared data. Developers draw reference diagrams to debug them.</p>
+    </div>
+    <div>
+      <h2>Differentiation</h2>
+      <ul>
+        <li><b>Support:</b> pair students for the online challenges; let them use the Words to know card and the Learn step while they work.</li>
+        <li><b>Extension:</b> students write a new challenge for a classmate, with a scenario, four choices and an explanation.</li>
+        <li><b>Videos:</b> turn on YouTube captions (auto-translate works for many languages); students can rewatch at home.</li>
+        <li><b>Accessibility:</b> the online lesson works with keyboard and screen zoom; slides print as handouts.</li>
+      </ul>
+      <h2>Supports for English learners</h2>
+      <ul>
+        <li><b>Visuals:</b> annotate the warm-up and Part B pictures on the board with arrows and icons.</li>
+        <li><b>Word wall:</b> post the vocabulary with the Spanish words. The online Learn step shows them too.</li>
+        <li><b>Partners:</b> pair students to read scenarios aloud; first-language talk is welcome.</li>
+        <li><b>Sentence frames:</b> “___ and ___ are aliases because ___.” “Changing the parameter does not change ___ because ___.” “The method changes the object because ___.”</li>
+        <li><b>Classwork Part E</b> uses matching, pictures, a word bank and fill-in sentences.</li>
+      </ul>
+      <h2>Next lesson</h2>
+      <p>Lesson 3.7: Class Variables and Methods.</p>
+    </div>
+  </section>
+  <footer class="pfoot">CyberTeaches · AP CSA Classroom Edition · cyberteaches.com/academy/apcsa · Free to use and adapt for your classes. AP® is a trademark of the College Board, which does not endorse this site.</footer>
+</article>
+</body></html>

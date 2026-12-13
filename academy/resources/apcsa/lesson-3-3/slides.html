@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 3.3 Slides · Anatomy of a Class</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP CSA · Unit 3 · Lesson 3.3</span>
+  <h1 style="margin:18px 0 22px">Anatomy of a Class</h1>
+  <p style="font-size:32px;max-width:940px">Instance variables, constructors and methods, with private and public</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcsa</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Identify the parts of a class.</li><li>Explain public and private access.</li><li>Explain encapsulation.</li><li>Recognize that each object has its own instance variables.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>The vending machine</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">A vending machine has buttons on the outside and money and snacks locked inside.
+Why is the inside locked?</div>
+  <p style="font-size:28px;margin:14px 0 0">How do you get a snack?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">The inside is private to protect it; you use the public buttons. Classes work the same way: private data, public methods.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Read</span>
+  <h2>Read with a partner</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    
+    <div class="grow" style="font-size:26px"><p style="margin-top:0">Open <b>Lesson 3.3</b> at cyberteaches.com/academy/apcsa and read the first Learn card. <b>While you read,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p></div>
+  </div>
+  <div class="note">Pause to connect the reading to the warm-up.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Parts</span>
+  <h2>Inside a class</h2>
+  <div class="types"><div><b>Instance variables</b>The data</div><div><b>Constructors</b>Set up objects</div><div><b>Methods</b>The behaviors</div><div><b>Class</b>The blueprint</div></div>
+  <div class="note">Color the Pet class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Access</span>
+  <h2>public vs private</h2>
+  <div class="types"><div><b>private</b>This class only</div><div><b>public</b>Any class</div><div><b>Data</b>private</div><div><b>Methods</b>Usually public</div></div>
+  <div class="note">Show the p.name compile error.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Idea</span>
+  <h2>Encapsulation</h2>
+  <div style="font-size:30px"><p>Hide the data. Give controlled access with methods that can <b>check</b> values.</p></div>
+  <div class="note">Connect to the vending machine.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Objects</span>
+  <h2>Own copies</h2>
+  <div class="types"><div><b>new Pet(&quot;Max&quot;)</b>Its own name</div><div><b>new Pet(&quot;Luna&quot;)</b>Its own name</div><div><b>Change one</b>Other unchanged</div><div><b>Same class</b>Different data</div></div>
+  <div class="note">Draw two object boxes.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Name the part and access</h2>
+  <p class="sc"><b>1.</b> private int x; <span class="reveal"><span class="tag">Instance variable, private</span></span></p>
+  <p class="sc"><b>2.</b> public Dot(int x) <span class="reveal"><span class="tag">Constructor, public</span></span></p>
+  <p class="sc"><b>3.</b> public int getX() <span class="reveal"><span class="tag">Method, public</span></span></p>
+  <p class="sc"><b>4.</b> private boolean valid(int v) <span class="reveal"><span class="tag">Helper method, private</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcsa</b> → Lesson <b>3.3</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Label the class</li><li><b>Part B</b> Find the problem</li><li><b>Part C</b> Write the class start</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Instance variables are usually…</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>private</li><li>public</li><li>static</li><li>missing</li></ol>
+  <p class="reveal" style="font-size:28px"><b>A.</b> private</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  
+  <p style="font-size:28px;margin-top:16px">1. Name the three parts of a class. &nbsp; 2. Which access do instance variables get? &nbsp; 3. Define encapsulation.</p>
+  <p class="reveal" style="font-size:26px">Instance variables, constructors, methods · private · Private data reached only through methods</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>
