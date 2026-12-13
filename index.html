@@ -237,6 +237,9 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 .pwstep h4{margin:0;font-size:18px;display:flex;flex-direction:column;gap:2px}
 .pwstep h4 span{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
 .card.shared,.card.soon{border-style:dashed;box-shadow:none;background:color-mix(in srgb,var(--c) 4%,var(--panel))}
+.card.book,.pw .card.book{position:relative;padding-top:150px;background:linear-gradient(180deg,transparent 0,transparent 80px,color-mix(in srgb,var(--panel) 75%,transparent) 130px,var(--panel) 175px) no-repeat,var(--book) center top/100% auto no-repeat,var(--panel)}
+.card.book > .icon{display:none}
+.card.book.shared{border-style:solid}
 .kindnote{margin:-28px 0 18px;padding:10px 16px;border-radius:10px;background:var(--panel);border:1px solid var(--line)}
 .kindnote a{font-weight:700}
 .pick.on{outline:3px solid currentColor}.pick.class.on{color:#4338CA}.pick.self.on{color:#B45309}
@@ -414,14 +417,14 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
         <a class="go" href="app-builder/#challenge">App Challenge track →</a>
       </div>
     </div>
-    <a class="card" style="--c:var(--c-csp)" href="academy/apcsp/">
+    <a class="card book" style="--c:var(--c-csp);--book:url(apcsp/book-cover.jpg)" href="academy/apcsp/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13 5l-2 14"/></svg></div>
       <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP CSP Classroom Edition</h3>
       <p>For teachers and students: code challenges and find-the-bug puzzles in every lesson, unit reviews and certificates, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork. Unit 1 is free for everyone.</p>
       <div class="facts"><span><b>12</b> challenges a lesson</span><span>Teacher dashboard</span></div>
       <span class="go">Open the Classroom Edition →</span>
     </a>
-    <a class="card" style="--c:var(--c-csp)" href="apcsp/">
+    <a class="card book" style="--c:var(--c-csp);--book:url(apcsp/book-cover.jpg)" href="apcsp/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">AP course · 5 Big Ideas · Practice exam</span><h3>AP CSP (self-study)</h3>
       <p>Learn on your own with topic videos: creative development, data, algorithms and programming, networks, and the impact of computing.</p>
@@ -458,7 +461,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 1 · Introductory</span>Computing and the Internet</h4></div>
     <div class="grid">
-    <a class="card shared" style="--c:var(--c-csp)" href="#pw-software">
+    <a class="card shared book" style="--c:var(--c-csp);--book:url(apcsp/book-cover.jpg)" href="#pw-software">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
       <span class="tag">AP course · Shared with Software Development</span><h3>AP Computer Science Principles</h3>
       <p>Start with AP CSP (Classroom Edition or self-study). Its lessons on data, algorithms and how the Internet works are the base for networking and security.</p>
@@ -488,14 +491,14 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 3 · Concentrator</span>Defend systems and networks</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="academy/apcyber/">
+    <a class="card book" style="--c:var(--c-cyber);--book:url(book-cover.jpg)" href="academy/apcyber/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8 11h8M8 14h5"/></svg></div>
       <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP Cybersecurity Classroom Edition</h3>
       <p>For teachers and students: hands-on challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork.</p>
       <div class="facts"><span><b>10+</b> challenges a lesson</span><span>Teacher dashboard</span></div>
       <span class="go">Open the Classroom Edition →</span>
     </a>
-    <a class="card" style="--c:var(--c-cyber)" href="apcybersecurity/">
+    <a class="card book" style="--c:var(--c-cyber);--book:url(book-cover.jpg)" href="apcybersecurity/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">AP course · 5 units · Videos and labs</span><h3>AP Cybersecurity (self-study)</h3>
       <p>Learn on your own: all 5 College Board units, social engineering, physical security, networks, devices and cryptography, with videos and labs.</p>
@@ -507,7 +510,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="pwcol">
     <div class="pwstep"><h4><span>Step 4 · Capstone</span>Earn an industry certification</h4></div>
     <div class="grid">
-    <a class="card" style="--c:var(--c-sec)" href="securityplus/">
+    <a class="card book" style="--c:var(--c-sec);--book:url(securityplus/book-cover.jpg)" href="securityplus/">
       <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
       <span class="kind self">Self-study</span><span class="tag">Certification · SY0-801</span><h3>CompTIA Security+ (SY0-801)</h3>
       <p>Prep for the new SY0-801 exam, domain by domain, including the new AI and zero trust topics.</p>
