@@ -274,6 +274,145 @@ const LABS = {
     ],
     checklist: ['Adding "Bo" to [Ana, Cy] gives [Ana, Bo, Cy].', 'Adding "Zed" adds at the end.', 'Adding "Ana" again returns false.']
   }
+},
+'4.11': {
+  title: 'Seating Chart', minutes: 35,
+  setup: 'A classroom has 4 rows of 5 desks. A 2D array of Strings stores the student at each desk (null means empty).',
+  steps: [
+    { kind: 'run', task: 'Predict the four lines of output, then run it.',
+      code: 'String[][] seats = new String[4][5];\nseats[0][0] = "Ana";\nseats[3][4] = "Bo";\nSystem.out.println(seats.length);\nSystem.out.println(seats[0].length);\nSystem.out.println(seats[3][4]);\nSystem.out.println(seats[1][2]);',
+      answer: '4, 5, Bo, null.' },
+    { kind: 'fix', task: 'This code should put "Cy" in the back-right desk but crashes. Fix it.',
+      code: 'String[][] seats = new String[4][5];\nseats[seats.length][seats[0].length] = "Cy";',
+      hint: 'The last row and last column are one less than the lengths.',
+      answer: 'Use seats[seats.length - 1][seats[0].length - 1] = "Cy"; which is seats[3][4].' },
+    { kind: 'extend', task: 'Write code that moves the student at seats[0][0] to seats[2][1] and leaves the old desk empty. Print both desks to check.',
+      answer: 'seats[2][1] = seats[0][0]; seats[0][0] = null; prints Ana and null.' }
+  ],
+  frq: {
+    prompt: 'A SeatingChart class stores names in a 2D array named seats. Write the method seatStudent. If row and col are both in bounds and that desk is empty (null), put name there and return true. Otherwise return false and change nothing.',
+    code: 'public class SeatingChart\n{\n    private String[][] seats;\n\n    public SeatingChart(int rows, int cols) { seats = new String[rows][cols]; }\n\n    /** Seats name at (row, col) if it is in bounds and empty. */\n    public boolean seatStudent(String name, int row, int col)\n    { /* to be implemented */ }\n}',
+    parts: [
+      { q: 'Write seatStudent.', pts: 4,
+        answer: 'public boolean seatStudent(String name, int row, int col)\n{\n    if (row < 0 || row >= seats.length || col < 0 || col >= seats[0].length) return false;\n    if (seats[row][col] != null) return false;\n    seats[row][col] = name;\n    return true;\n}',
+        rubric: [[1, 'checks row against 0 and seats.length'], [1, 'checks col against 0 and seats[0].length'], [1, 'checks that the desk is null before seating'], [1, 'sets the desk and returns true, otherwise returns false']] }
+    ],
+    checklist: ['Test row = seats.length and col = -1: both should return false.', 'Seating two students in the same desk: the second returns false.']
+  }
+},
+'4.12': {
+  title: 'Pixel Image', minutes: 40,
+  setup: 'A tiny grayscale image is a 2D int array. Each value is a brightness from 0 (black) to 255 (white).',
+  steps: [
+    { kind: 'run', task: 'Predict the printed picture, then run it.',
+      code: 'int[][] img = { {0, 255, 0}, {255, 255, 255}, {0, 255, 0} };\nfor (int r = 0; r < img.length; r++)\n{\n    for (int c = 0; c < img[0].length; c++)\n    {\n        System.out.print(img[r][c] > 128 ? "#" : ".");\n    }\n    System.out.println();\n}',
+      answer: 'A plus sign: .#. / ### / .#.' },
+    { kind: 'fix', task: 'This code should make the image darker by halving every pixel, but the image does not change. Fix it.',
+      code: 'for (int[] row : img)\n{\n    for (int v : row)\n    {\n        v = v / 2;\n    }\n}\nSystem.out.println(img[1][1]);',
+      hint: 'Can a for-each variable change an int in the array?',
+      answer: 'v is a copy. Use indexes: for (int r = 0; r < img.length; r++) for (int c = 0; c < img[0].length; c++) img[r][c] = img[r][c] / 2; Output: 127.' },
+    { kind: 'extend', task: 'Write code that prints the image flipped left to right (mirror), without changing the array.',
+      hint: 'Loop the columns from img[0].length - 1 down to 0.',
+      answer: 'Outer loop over rows; inner for (int c = img[0].length - 1; c >= 0; c--) print img[r][c]. The plus sign looks the same; try { {0, 0, 255} } to see the change.' }
+  ],
+  frq: {
+    prompt: 'Write the static method invert, which returns a new 2D array the same size as img where every pixel value v becomes 255 - v. The original array must not change. Then write columnAverage, which returns the average brightness (as a double) of column c.',
+    code: 'public static int[][] invert(int[][] img)\npublic static double columnAverage(int[][] img, int c)',
+    parts: [
+      { q: 'Write invert.', pts: 4,
+        answer: 'public static int[][] invert(int[][] img)\n{\n    int[][] out = new int[img.length][img[0].length];\n    for (int r = 0; r < img.length; r++)\n        for (int c = 0; c < img[0].length; c++)\n            out[r][c] = 255 - img[r][c];\n    return out;\n}',
+        rubric: [[1, 'creates a new array with img.length rows and img[0].length columns'], [1, 'visits every element with nested loops'], [1, 'stores 255 - img[r][c] in the new array'], [1, 'returns the new array and does not change img']] },
+      { q: 'Write columnAverage.', pts: 3,
+        answer: 'public static double columnAverage(int[][] img, int c)\n{\n    int sum = 0;\n    for (int r = 0; r < img.length; r++) sum += img[r][c];\n    return (double) sum / img.length;\n}',
+        rubric: [[1, 'keeps the column fixed and loops over every row'], [1, 'adds the values'], [1, 'returns the sum divided by the number of rows as a double']] }
+    ],
+    checklist: ['Does invert({ {0, 255} }) give { {255, 0} }?', 'Did you avoid int division in columnAverage?']
+  }
+},
+'4.13': {
+  title: 'Minesweeper Counts', minutes: 45,
+  setup: 'In a mine game, a 2D boolean array marks mines (true). Each safe cell shows how many mines touch it up, down, left or right.',
+  steps: [
+    { kind: 'run', task: 'Predict the output, then run it.',
+      code: 'boolean[][] mine = { {false, true, false}, {false, false, false}, {true, false, true} };\nint count = 0;\nfor (boolean[] row : mine)\n    for (boolean m : row)\n        if (m) count++;\nSystem.out.println(count + " mines");',
+      answer: '"3 mines".' },
+    { kind: 'fix', task: 'This code counts the mines next to cell (r, c) but crashes for cells on the edge. Fix it.',
+      code: 'int r = 0, c = 0, n = 0;\nif (mine[r - 1][c]) n++;\nif (mine[r + 1][c]) n++;\nif (mine[r][c - 1]) n++;\nif (mine[r][c + 1]) n++;\nSystem.out.println(n);',
+      hint: 'Check that each neighbor is in bounds before reading it, and put that check first.',
+      answer: 'Add bounds checks first: if (r > 0 && mine[r - 1][c]), if (r < mine.length - 1 && mine[r + 1][c]), if (c > 0 && mine[r][c - 1]), if (c < mine[0].length - 1 && mine[r][c + 1]). For (0, 0) it prints 1.' },
+    { kind: 'extend', task: 'Print the whole board: "*" for a mine, otherwise the number of touching mines.',
+      answer: 'Nested loops over r and c; print "*" if mine[r][c], else the neighbor count from Level 2. First row: 1 * 1.' }
+  ],
+  frq: {
+    prompt: 'Write the static method countTouching, which returns the number of mines directly above, below, left or right of cell (r, c). Then write safestRow, which returns the index of the row with the fewest mines (the first one if there is a tie).',
+    code: 'public static int countTouching(boolean[][] mine, int r, int c)\npublic static int safestRow(boolean[][] mine)',
+    parts: [
+      { q: 'Write countTouching.', pts: 4,
+        answer: 'public static int countTouching(boolean[][] mine, int r, int c)\n{\n    int n = 0;\n    if (r > 0 && mine[r - 1][c]) n++;\n    if (r < mine.length - 1 && mine[r + 1][c]) n++;\n    if (c > 0 && mine[r][c - 1]) n++;\n    if (c < mine[0].length - 1 && mine[r][c + 1]) n++;\n    return n;\n}',
+        rubric: [[1, 'checks all four neighbors'], [1, 'checks row bounds before reading up and down'], [1, 'checks column bounds before reading left and right'], [1, 'returns the count']] },
+      { q: 'Write safestRow.', pts: 4,
+        answer: 'public static int safestRow(boolean[][] mine)\n{\n    int best = 0, bestCount = Integer.MAX_VALUE;\n    for (int r = 0; r < mine.length; r++)\n    {\n        int n = 0;\n        for (boolean m : mine[r]) if (m) n++;\n        if (n < bestCount) { bestCount = n; best = r; }\n    }\n    return best;\n}',
+        rubric: [[1, 'counts the mines in each row, resetting for each row'], [1, 'keeps the smallest count seen'], [1, 'uses < so the first row wins a tie'], [1, 'returns the row index, not the count']] }
+    ],
+    checklist: ['countTouching on a corner cell does not crash.', 'safestRow returns an index from 0 to mine.length - 1.']
+  }
+},
+'4.14': {
+  title: 'Search Race', minutes: 40,
+  setup: 'You will compare linear search and binary search by counting how many elements each one checks.',
+  steps: [
+    { kind: 'run', task: 'Predict the output, then run it.',
+      code: 'int[] a = {4, 8, 15, 16, 23, 42};\nint checks = 0, found = -1;\nfor (int i = 0; i < a.length && found == -1; i++)\n{\n    checks++;\n    if (a[i] == 23) found = i;\n}\nSystem.out.println(found + " after " + checks + " checks");',
+      answer: '"4 after 5 checks".' },
+    { kind: 'fix', task: 'This binary search loops forever when the target is not in the array. Fix it.',
+      code: 'int low = 0, high = a.length - 1;\nwhile (low <= high)\n{\n    int mid = (low + high) / 2;\n    if (a[mid] == target) return mid;\n    else if (a[mid] < target) low = mid;\n    else high = mid;\n}\nreturn -1;',
+      hint: 'If low and high never cross, the loop never stops.',
+      answer: 'Use low = mid + 1 and high = mid - 1 so the range always shrinks.' },
+    { kind: 'extend', task: 'Make an array of the even numbers from 0 to 1998 (1,000 elements). Count the checks each search needs to find 1998 and to find 7 (not present). Compare.',
+      hint: 'Fill it with a[i] = 2 * i.',
+      answer: 'Linear: 1,000 checks for 1998 and 1,000 for 7. Binary: about 10 checks for each.' }
+  ],
+  frq: {
+    prompt: 'A sorted array of student IDs is searched often. Write binarySearchCount, which returns the number of elements checked (the number of times mid is computed) when binary search looks for target, whether or not it is found. Then explain why binary search would give a wrong result if the IDs were not sorted.',
+    code: 'public static int binarySearchCount(int[] ids, int target)',
+    parts: [
+      { q: 'Write binarySearchCount.', pts: 4,
+        answer: 'public static int binarySearchCount(int[] ids, int target)\n{\n    int low = 0, high = ids.length - 1, count = 0;\n    while (low <= high)\n    {\n        int mid = (low + high) / 2;\n        count++;\n        if (ids[mid] == target) return count;\n        if (ids[mid] < target) low = mid + 1;\n        else high = mid - 1;\n    }\n    return count;\n}',
+        rubric: [[1, 'starts low at 0 and high at ids.length - 1 and loops while low <= high'], [1, 'computes mid and counts each check'], [1, 'moves low or high past mid correctly'], [1, 'returns the count both when found and when not found']] },
+      { q: 'Explain why binary search fails on unsorted data.', pts: 1,
+        answer: 'Binary search throws away half the array based on order. If the data is not sorted, the target can be in the half it discarded, so it reports "not found" or the wrong position.',
+        rubric: [[1, 'explains that discarding half depends on sorted order']] }
+    ],
+    checklist: ['For {2, 4, 6} and target 4, the count is 1.', 'For {2, 4, 6} and target 5, the count is 2.']
+  }
+},
+'4.15': {
+  title: 'Sorting Showdown', minutes: 45,
+  setup: 'You will run selection sort and insertion sort, print the array after each pass, and count the work each one does.',
+  steps: [
+    { kind: 'run', task: 'Predict the array after each pass, then run it.',
+      code: 'int[] a = {29, 10, 14, 37, 13};\nfor (int i = 0; i < a.length - 1; i++)\n{\n    int min = i;\n    for (int j = i + 1; j < a.length; j++)\n        if (a[j] < a[min]) min = j;\n    int t = a[i]; a[i] = a[min]; a[min] = t;\n    System.out.println(java.util.Arrays.toString(a));\n}',
+      answer: '[10, 29, 14, 37, 13], [10, 13, 14, 37, 29], [10, 13, 14, 37, 29], [10, 13, 14, 29, 37].' },
+    { kind: 'fix', task: 'This insertion sort never moves anything into index 0. Find and fix the bug.',
+      code: 'for (int i = 1; i < a.length; i++)\n{\n    int key = a[i];\n    int j = i - 1;\n    while (j > 0 && a[j] > key)\n    {\n        a[j + 1] = a[j];\n        j--;\n    }\n    a[j + 1] = key;\n}',
+      hint: 'Which index does the while loop never look at?',
+      answer: 'j > 0 stops before checking index 0. Use j >= 0. Sorting {29, 10, 14, 37, 13} then gives {10, 13, 14, 29, 37}.' },
+    { kind: 'extend', task: 'Add a counter for comparisons (a[j] < a[min] or a[j] > key) to both sorts. Run both on {1, 2, 3, 4, 5} and on {5, 4, 3, 2, 1}. Which sort does less work on already sorted data?',
+      answer: 'Selection sort always makes 10 comparisons for 5 elements. Insertion sort makes 4 on sorted data and 10 on reversed data, so it does less work on sorted data.' }
+  ],
+  frq: {
+    prompt: 'A Leaderboard stores scores in an int array. Write sortDescending, which sorts scores from largest to smallest using selection sort. Then write insertScore, which takes an array already sorted from largest to smallest and returns a new array, one longer, with newScore inserted in the correct position.',
+    code: 'public static void sortDescending(int[] scores)\npublic static int[] insertScore(int[] sorted, int newScore)',
+    parts: [
+      { q: 'Write sortDescending using selection sort.', pts: 4,
+        answer: 'public static void sortDescending(int[] scores)\n{\n    for (int i = 0; i < scores.length - 1; i++)\n    {\n        int max = i;\n        for (int j = i + 1; j < scores.length; j++)\n            if (scores[j] > scores[max]) max = j;\n        int t = scores[i]; scores[i] = scores[max]; scores[max] = t;\n    }\n}',
+        rubric: [[1, 'outer loop over positions i'], [1, 'inner loop finds the index of the largest remaining value'], [1, 'swaps it into position i with a temporary variable'], [1, 'sorts the whole array from largest to smallest']] },
+      { q: 'Write insertScore.', pts: 4,
+        answer: 'public static int[] insertScore(int[] sorted, int newScore)\n{\n    int[] out = new int[sorted.length + 1];\n    int i = 0;\n    while (i < sorted.length && sorted[i] >= newScore)\n    {\n        out[i] = sorted[i];\n        i++;\n    }\n    out[i] = newScore;\n    for (int k = i; k < sorted.length; k++) out[k + 1] = sorted[k];\n    return out;\n}',
+        rubric: [[1, 'creates an array one longer'], [1, 'copies values that belong before newScore'], [1, 'places newScore at the correct index'], [1, 'copies the remaining values shifted by one and returns the new array']] }
+    ],
+    checklist: ['sortDescending({3, 9, 1}) gives {9, 3, 1}.', 'insertScore({9, 5, 2}, 6) gives {9, 6, 5, 2}.', 'insertScore({9, 5, 2}, 1) adds 1 at the end.']
+  }
 }
 };
 Object.entries(LABS).forEach(([id, lab]) => { const L = CSAC.get(id); if (L) L.lab = lab });
