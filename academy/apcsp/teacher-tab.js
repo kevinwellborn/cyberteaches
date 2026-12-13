@@ -39,6 +39,16 @@ function cspProjView(s, P){
     ${Object.values(ppr).some(Boolean) ? `<h3 style="margin:12px 0 4px">Project Reference segments</h3>${['p1', 'p2', 'p3', 'p4'].filter(k => ppr[k]).map(k => `<pre style="background:#F5F8FA;border:1px solid #D3DCE3;padding:8px;border-radius:8px;font-size:13px">${esc(ppr[k])}</pre>`).join('')}` : ''}
     <h3 style="margin:12px 0 4px">Written answers</h3>${qs.map((k, i) => `<p style="margin:6px 0"><b>${esc(qName(k, i))}:</b><br><span style="white-space:pre-wrap">${wr[k] ? esc(wr[k]) : '<span class="muted">not answered yet</span>'}</span></p>`).join('')}`;
 }
+// "Code it" practice (academy/apcsp/practice/): classes/{code}/students/{uid}.cspPractice.stars = {'3.1-2': 3, ...}.
+function cspPracticeSection(){
+  if(!CSPC.PRACTICE || !roster.length) return '';
+  const ids = CSPC.practiceIds(), st = s => ((s.cspPractice || {}).stars) || {};
+  const got = (s, id) => CSPC.PRACTICE[id].missions.reduce((t, m, i) => t + (st(s)[id + '-' + (i + 1)] || 0), 0);
+  return `<div class="toolbar"><h2>💻 Code it practice</h2><div class="spacer"></div><a class="btn" href="apcsp/practice/?l=3.1" target="_blank" rel="noopener">Open the practice</a></div>
+    <p class="muted" style="margin:0 0 8px">Short Python missions in every coding lesson (1.4, 2.1 to 2.4, 3.1 to 3.17). Students write code from instructions and the site checks it. Stars per lesson: 3 per mission for a first-try pass, 2 within three checks, 1 later or after opening the solution.</p>
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${ids.map(id => `<th title="Lesson ${id}: ${CSPC.PRACTICE[id].missions.length} missions">${id}</th>`).join('')}<th>Total</th></tr></thead>
+    <tbody>${roster.map(s => { const all = ids.reduce((t, id) => t + got(s, id), 0); return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${ids.map(id => { const g = got(s, id), max = CSPC.PRACTICE[id].missions.length * 3; return `<td>${g ? `<b${g === max ? ' style="color:#1E8A57"' : ''}>${g}</b><small class="muted">/${max}</small>` : '<span class="muted">·</span>'}</td>` }).join('')}<td><b>${all}</b> ★</td></tr>` }).join('')}</tbody></table></div></section>`;
+}
 function cspProjSection(){
   if(!window.CSPC || !CSPC.PROJECTS || !roster.length) return '';
   return `<div class="toolbar"><h2>🛠️ Course projects</h2><div class="spacer"></div><a class="btn" href="apcsp/project/?p=u1" target="_blank" rel="noopener">Open the projects</a></div>
@@ -78,6 +88,7 @@ function renderCsp(err){
     <div class="toolbar"><h2>💻 AP CSP progress</h2><div class="spacer"></div><button class="btn" id="cspCsv" ${n ? '' : 'disabled'}>Download CSV</button></div>
     <div class="legend"><span><i class="cell s3">★★★</i> right on the first try</span><span><i class="cell s2">★★</i> second try</span><span><i class="cell s1">★</i> solved later</span><span><i class="cell s0">·</i> not done</span><span>Click a lesson to show or hide each challenge.</span><span><b>Score</b> per lesson out of 100: 3 stars = 100, 2 stars = 90, 1 star = 80 per challenge, not done = 0</span></div>
     <div class="tablewrap" id="cspTable">${err ? '<div class="empty err">Could not load students.</div>' : n ? cspTable() : '<div class="empty">No students yet. Share the class code.</div>'}</div>
+    ${cspPracticeSection()}
     ${cspProjSection()}
     ${n && cspUnits().length ? `<div class="toolbar"><h2>📝 Unit review quiz scores</h2></div>
     <p class="muted" style="margin:0 0 8px">Each unit has a study guide and a unit quiz on the course page (after the unit's lessons). It opens when a lesson in that unit is open. Best score out of 100, with the number of tries. ✍️ opens a student's written answers (Part 2): grade them with the AI coach and change any score.</p>
