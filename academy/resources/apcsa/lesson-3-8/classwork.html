@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 3.8 Classwork · Scope and Access</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 3.8</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-8-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 3.8 classwork</span><h1>Scope and Access</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> scope</span><span>local variable</span><span>block</span><span>shadowing</span><span>access modifier</span></div>
+  <h2>Part A · Name the scope <span class="pts">Analyze Code</span></h2>
+  <p class="instr">Give the scope of each variable.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Variable</th><th>Scope</th></tr></thead>
+    <tbody><tr><td>1</td><td>private int count; in class Tally</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>int n in add(int n)</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>int i in for (int i = 0; ...)</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>int temp declared inside an if</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>double avg declared at top of report()</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Trace the shadow <span class="pts">Analyze Code</span></h2>
+  <pre class="logbox" style="">public class Pt
+{
+    private int x = 1;
+    public void move(int x)
+    {
+        x = x + 5;
+        System.out.println(x);
+    }
+    public int getX() { return x; }
+}
+
+Pt p = new Pt();
+p.move(10);
+System.out.println(p.getX());</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What does move print?</p><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What does getX return afterwards, and why?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Fix the code <span class="pts">Develop Code</span></h2>
+  <p class="instr">Fix each scope problem.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">for (int i = 0; i &lt; 5; i++) {} print(i);</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">public void setName(String name) { name = name; }</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">private int t = 0; inside a method</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> A local variable lives until…</p><ol type="A"><li>the program ends</li><li>the end of its block</li><li>the class ends</li><li>forever</li></ol></div>
+  <div class="mc"><p><b>12.</b> An instance variable can be used in…</p><ol type="A"><li>one method</li><li>all methods of its class</li><li>only constructors</li><li>other classes if private</li></ol></div>
+  <div class="mc"><p><b>13.</b> A local with the same name as a field…</p><ol type="A"><li>shadows it</li><li>is an error always</li><li>merges with it</li><li>is ignored</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which can be private?</p><ol type="A"><li>a local variable</li><li>a parameter</li><li>an instance variable</li><li>a loop variable</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Why might programmers keep a variable&#39;s scope as small as possible?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>scope</b> <span class="es" lang="es">(ámbito)</span></li><li><b>local variable</b> <span class="es" lang="es">(variable local)</span></li><li><b>block</b> <span class="es" lang="es">(bloque)</span></li><li><b>shadowing</b> <span class="es" lang="es">(ocultamiento)</span></li><li><b>access modifier</b> <span class="es" lang="es">(modificador de acceso)</span></li></ol>
+    <ol class="mm" type="a"><li>a variable declared inside a method or block</li><li>code between a pair of braces { }</li><li>when a local variable or parameter hides an instance variable with the same name</li><li>the part of a program where a variable can be used</li><li>a keyword such as public or private that controls who can use a member</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 📍 Where a variable can be used is its…</p><div class="opts"><span><b>a)</b> scope</span><span><b>b)</b> type</span><span><b>c)</b> value</span></div></div>
+  <div class="mc"><p><b>16.</b> 🧱 Code between { } is a…</p><div class="opts"><span><b>a)</b> block</span><span><b>b)</b> class</span><span><b>c)</b> String</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>scope</span><span>local</span><span>block</span><span>shadows</span></div>
+  <p class="frame"><b>17.</b> Where a variable works is its <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> A variable in a method is <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> A local ends at the end of its <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> A same-name local <span class="gap"></span> the field.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-8-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

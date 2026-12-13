@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 3.6 Slides · Passing and Returning Object References</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AP CSA · Unit 3 · Lesson 3.6</span>
+  <h1 style="margin:18px 0 22px">Passing and Returning Object References</h1>
+  <p style="font-size:32px;max-width:940px">Variables hold references, so two names can point to one object</p>
+  <div class="foot"><span>cyberteaches.com/academy/apcsa</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Explain pass by value for primitives and references.</li><li>Recognize aliases.</li><li>Predict when a method changes an object.</li><li>Explain why reassigning a parameter does not affect the caller.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Two keys, one house</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">You give your neighbor a copy of your house key.
+They paint your front door blue.
+What color is your door?
+Now they throw their key away. Do you lose your house?</div>
+  <p style="font-size:28px;margin:14px 0 0">Explain using the words &quot;key&quot; and &quot;house&quot;.</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Your door is blue: one house, two keys. Losing their key does not touch your house. References work the same way.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Read</span>
+  <h2>Read with a partner</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    
+    <div class="grow" style="font-size:26px"><p style="margin-top:0">Open <b>Lesson 3.6</b> at cyberteaches.com/academy/apcsa and read the first Learn card. <b>While you read,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p></div>
+  </div>
+  <div class="note">Pause to connect the reading to the warm-up.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Primitives</span>
+  <h2>Copies of values</h2>
+  <div class="types"><div><b>int x = 5</b>Box holds 5</div><div><b>f(x)</b>Copy 5 into n</div><div><b>n++</b>Only n changes</div><div><b>x</b>Still 5</div></div>
+  <div class="note">Trace addTen.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Objects</span>
+  <h2>Copies of references</h2>
+  <div class="types"><div><b>Pet p</b>Holds an arrow</div><div><b>f(p)</b>Copy the arrow</div><div><b>p.haveBirthday()</b>Real object changes</div><div><b>p = new …</b>Only the copy moves</div></div>
+  <div class="note">Draw boxes and arrows.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Aliases</span>
+  <h2>b = a</h2>
+  <div style="font-size:30px"><p>Copies the <b>arrow</b>, not the object. Now a change through b shows up through a.</p></div>
+  <div class="note">Use the two-keys warm-up.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Trap</span>
+  <h2>Why swap fails</h2>
+  <div class="types"><div><b>swap(a, b)</b>Gets copies</div><div><b>Swaps copies</b>Inside only</div><div><b>Caller</b>Unchanged</div><div><b>Lesson</b>Reassigning params does nothing outside</div></div>
+  <div class="note">Trace with arrows.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Changed or not?</h2>
+  <p class="sc"><b>1.</b> f(int n) { n = 0; } <span class="reveal"><span class="tag">Not changed</span></span></p>
+  <p class="sc"><b>2.</b> f(Pet p) { p.setAge(0); } <span class="reveal"><span class="tag">Changed</span></span></p>
+  <p class="sc"><b>3.</b> f(Pet p) { p = null; } <span class="reveal"><span class="tag">Not changed</span></span></p>
+  <p class="sc"><b>4.</b> Pet b = a; b.setAge(9); <span class="reveal"><span class="tag">a&#39;s age is 9</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/apcsa</b> → Lesson <b>3.6</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Predict the output</li><li><b>Part B</b> Draw the references</li><li><b>Part C</b> Fix the design</li><li><b>Part D</b> AP-style questions</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">AP-style practice</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">An object variable stores…</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>the object</li><li>a reference</li><li>an int</li><li>the class</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> a reference</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  
+  <p style="font-size:28px;margin-top:16px">1. What does an object variable store? &nbsp; 2. If b = a and b changes the object, what does a see? &nbsp; 3. Why does swap(x, y) not swap the caller&#39;s variables?</p>
+  <p class="reveal" style="font-size:26px">A reference · The same change · It swaps only its own copies</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>
