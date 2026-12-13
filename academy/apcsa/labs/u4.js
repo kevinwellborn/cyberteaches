@@ -413,6 +413,64 @@ const LABS = {
     ],
     checklist: ['sortDescending({3, 9, 1}) gives {9, 3, 1}.', 'insertScore({9, 5, 2}, 6) gives {9, 6, 5, 2}.', 'insertScore({9, 5, 2}, 1) adds 1 at the end.']
   }
+},
+'4.16': {
+  title: 'Recursion Workshop', minutes: 45,
+  setup: 'You will trace, fix and write small recursive methods, and watch the call stack by printing as calls go down and come back up.',
+  steps: [
+    { kind: 'run', task: 'Predict the full output, then run it. Which lines print on the way down, and which on the way back up?',
+      code: 'public static int sum(int n)\n{\n    System.out.println("call sum(" + n + ")");\n    if (n == 0) return 0;\n    int result = n + sum(n - 1);\n    System.out.println("sum(" + n + ") returns " + result);\n    return result;\n}\n// in main: System.out.println(sum(3));',
+      answer: 'call sum(3), call sum(2), call sum(1), call sum(0), sum(1) returns 1, sum(2) returns 3, sum(3) returns 6, then 6. The "call" lines print going down; the "returns" lines print coming back up.' },
+    { kind: 'fix', task: 'This method should count down from n to 1 but crashes with StackOverflowError for countDown(3). Fix it.',
+      code: 'public static void countDown(int n)\n{\n    System.out.println(n);\n    countDown(n - 1);\n}',
+      hint: 'What stops the recursion?',
+      answer: 'There is no base case. Add if (n == 0) return; at the top. Output: 3, 2, 1.' },
+    { kind: 'extend', task: 'Write a recursive method isPalindrome(String s) that returns true if s reads the same forwards and backwards. Test with "level", "noon" and "java".',
+      hint: 'Base case: length 0 or 1. Otherwise compare the first and last characters, then recurse on the middle.',
+      answer: 'if (s.length() <= 1) return true; if (!s.substring(0, 1).equals(s.substring(s.length() - 1))) return false; return isPalindrome(s.substring(1, s.length() - 1)); → true, true, false.' }
+  ],
+  frq: {
+    prompt: 'Write the recursive method countChar, which returns how many times the one-letter String ch appears in s. Do not use a loop. Then explain how your method makes progress toward its base case.',
+    code: 'public static int countChar(String s, String ch)',
+    parts: [
+      { q: 'Write countChar recursively.', pts: 4,
+        answer: 'public static int countChar(String s, String ch)\n{\n    if (s.length() == 0) return 0;\n    int first = s.substring(0, 1).equals(ch) ? 1 : 0;\n    return first + countChar(s.substring(1), ch);\n}',
+        rubric: [[1, 'has a correct base case for the empty String'], [1, 'compares the first character with ch using equals'], [1, 'calls countChar on the rest of the String'], [1, 'adds the results and returns the total, with no loop']] },
+      { q: 'Explain how the method makes progress toward its base case.', pts: 1,
+        answer: 'Each call passes s.substring(1), which is one character shorter, so the String eventually becomes empty.',
+        rubric: [[1, 'states that each call works on a shorter String until it is empty']] }
+    ],
+    checklist: ['countChar("banana", "a") returns 3.', 'countChar("", "a") returns 0.', 'Did you avoid using a loop?']
+  }
+},
+'4.17': {
+  title: 'Divide and Conquer', minutes: 50,
+  setup: 'You will run recursive binary search and merge sort, print what each call does, and compare merge sort with the sorts from Lesson 4.15.',
+  steps: [
+    { kind: 'run', task: 'Predict which calls are made, then run it.',
+      code: 'public static int search(int[] a, int t, int low, int high)\n{\n    System.out.println("search " + low + " to " + high);\n    if (low > high) return -1;\n    int mid = (low + high) / 2;\n    if (a[mid] == t) return mid;\n    if (a[mid] < t) return search(a, t, mid + 1, high);\n    return search(a, t, low, mid - 1);\n}\n// int[] a = {1, 4, 9, 16, 25, 36, 49};\n// System.out.println(search(a, 36, 0, 6));',
+      answer: 'search 0 to 6, search 4 to 6, then 5. (mid 3 is 16, too small; mid 5 is 36.)' },
+    { kind: 'fix', task: 'This merge step should combine two sorted arrays but drops the leftover elements. Fix it.',
+      code: 'public static int[] merge(int[] x, int[] y)\n{\n    int[] out = new int[x.length + y.length];\n    int i = 0, j = 0, k = 0;\n    while (i < x.length && j < y.length)\n    {\n        if (x[i] <= y[j]) { out[k] = x[i]; i++; }\n        else { out[k] = y[j]; j++; }\n        k++;\n    }\n    return out;\n}',
+      hint: 'When one array runs out, what happens to the rest of the other?',
+      answer: 'Add two loops after the while: while (i < x.length) { out[k] = x[i]; i++; k++; } and the same for y. merge({1, 5}, {2, 3, 9}) then gives {1, 2, 3, 5, 9}, not {1, 2, 3, 5, 0}.' },
+    { kind: 'extend', task: 'Write mergeSort(int[] a) that returns a sorted copy: if a.length <= 1 return a; otherwise copy each half into a new array, sort each half recursively, and return merge of the two. Test on {8, 3, 5, 1, 9, 2}.',
+      hint: 'The left half is indexes 0 to a.length / 2 - 1; the right half is the rest.',
+      answer: 'Split into left (length a.length / 2) and right (the rest), copy elements with loops, return merge(mergeSort(left), mergeSort(right)). Result: {1, 2, 3, 5, 8, 9}.' }
+  ],
+  frq: {
+    prompt: 'A library keeps book IDs in a sorted int array. Write the recursive method findFirst, which returns the index of the first occurrence of target in ids[low] to ids[high], or -1 if it is not there. Use binary search: when you find target, keep searching the left half in case an earlier copy exists. Then explain why this is faster than linear search on a large array.',
+    code: 'public static int findFirst(int[] ids, int target, int low, int high)',
+    parts: [
+      { q: 'Write findFirst recursively.', pts: 5,
+        answer: 'public static int findFirst(int[] ids, int target, int low, int high)\n{\n    if (low > high) return -1;\n    int mid = (low + high) / 2;\n    if (ids[mid] < target) return findFirst(ids, target, mid + 1, high);\n    if (ids[mid] > target) return findFirst(ids, target, low, mid - 1);\n    int left = findFirst(ids, target, low, mid - 1);\n    return left == -1 ? mid : left;\n}',
+        rubric: [[1, 'base case returns -1 when low > high'], [1, 'computes mid and recurses right when ids[mid] < target'], [1, 'recurses left when ids[mid] > target'], [1, 'on a match, searches the left half for an earlier copy'], [1, 'returns the earliest index found, or mid if none earlier']] },
+      { q: 'Explain why this is faster than linear search on a large sorted array.', pts: 1,
+        answer: 'Each call cuts the range in half, so a million IDs need about 20 steps instead of up to a million.',
+        rubric: [[1, 'explains that halving the range each call needs far fewer checks than checking every element']] }
+    ],
+    checklist: ['findFirst({2, 4, 4, 4, 7}, 4, 0, 4) returns 1.', 'A missing target returns -1.', 'Does every recursive call shrink the range?']
+  }
 }
 };
 Object.entries(LABS).forEach(([id, lab]) => { const L = CSAC.get(id); if (L) L.lab = lab });

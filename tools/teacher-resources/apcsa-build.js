@@ -183,8 +183,8 @@ ${toolbar(L, 'plan')}
       <tr><td>15 min</td><td><b>Online</b><br>Challenges ${half + 1} to ${n} <span class="sl">Slide ${s.online}</span></td><td>Students finish the lesson. Stars show on your Teacher Dashboard right away: 3 stars = right on the first try.</td></tr>
       <tr><td>18 min</td><td><b>Classwork</b><br><span class="sl">Slide ${s.classwork}</span></td><td>Parts A to D in pairs, Part E on their own. Review Part B together; it mirrors stimulus-based AP questions.</td></tr>
       <tr><td>7 min</td><td><b>AP practice</b><br><span class="sl">Slide ${s.ap}</span></td><td>Students answer the AP-style question on the slide, then discuss the most tempting wrong answer.</td></tr>
-      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide ${s.exit}</span></td><td>${T.exit.qs.map(esc).join(' ')}</td></tr>
-      ${L.lab ? `<tr><td colspan="3"><b>Day 3 (lab)</b></td></tr>
+      <tr><td>5 min</td><td><b>Closure</b><br>Exit ticket <span class="sl">Slide ${s.exit}</span></td><td>${T.exit.qs.map(esc).join(' ')}</td></tr>${L.lab ? `
+      <tr><td colspan="3"><b>Day 3 (lab)</b></td></tr>
       <tr><td>${L.lab.minutes || 40} min</td><td><b>Lab</b><br>${esc(L.lab.title)}</td><td>Students open a Java editor and work through the <a href="lab.html">lab</a> (online on the lesson's 🧪 Lab step, or printed): Level 1 predict and run, Level 2 fix it, Level 3 extend it, Level 4 free response (${L.lab.frq.parts.reduce((t, p) => t + p.pts, 0)} points). Pairs for Levels 1 to 3; Level 4 on their own. Score Level 4 with the rubric in the answer key.</td></tr>` : ''}
     </tbody>
   </table>
@@ -192,8 +192,8 @@ ${toolbar(L, 'plan')}
     <div>
       <h2>Assessment</h2>
       <ul>
-        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>
-        ${L.lab ? `<li><b>Lab:</b> a free-response question scored with the rubric in the answer key. It builds AP free-response skills step by step.</li>` : ''}
+        <li><b>Formative:</b> guided practice, classwork Parts A to D, the exit ticket.</li>${L.lab ? `
+        <li><b>Lab:</b> a free-response question scored with the rubric in the answer key. It builds AP free-response skills step by step.</li>` : ''}
         <li><b>Online:</b> ${n} challenges with instant feedback. The Teacher Dashboard shows each student's stars and a lesson score out of 100 (3 stars = 100, 2 = 90, 1 = 80 per challenge).</li>
         <li><b>Success criteria:</b> students meet the objectives above and explain their reasoning with the lesson vocabulary.</li>
       </ul>

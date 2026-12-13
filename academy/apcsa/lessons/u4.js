@@ -1299,4 +1299,177 @@ CSAC.lesson({
     }
   }
 });
+
+CSAC.lesson({
+  id: '4.16', title: 'Recursion', tagline: 'A method that calls itself',
+  goal: 'Identify the base case and recursive call in a recursive method, trace recursive calls, and predict what a recursive method returns or prints.',
+  learn: [
+    { h: 'A method that calls itself', html: `<p>A <b>recursive method</b> calls itself to solve a smaller version of the same problem. Every recursive method needs a <b>base case</b>: a condition where it stops and returns without calling itself.</p>`,
+      scene: { code: 'public static int factorial(int n)\n{\n    if (n <= 1) return 1;            // base case\n    return n * factorial(n - 1);     // recursive call\n}\n// factorial(4) = 4 * 3 * 2 * 1 = 24' },
+      tip: 'Each recursive call must move closer to the base case, or the method never stops.' },
+    { h: 'Tracing calls', html: `<p>Each call waits for the one it made to finish. Trace by writing each call, then fill in the results on the way back up.</p>`,
+      scene: { paper: 'factorial(4)\n= 4 * factorial(3)\n= 4 * (3 * factorial(2))\n= 4 * (3 * (2 * factorial(1)))\n= 4 * (3 * (2 * 1))\n= 24' } },
+    { h: 'Print before or after', html: `<p>Where the print statement is decides the order of the output.</p>`,
+      scene: { code: 'public static void countDown(int n)\n{\n    if (n == 0) return;\n    System.out.print(n + " ");   // before the call\n    countDown(n - 1);\n}\n// countDown(3) prints 3 2 1\n\n// print AFTER the call instead, and countUp(3) prints 1 2 3' },
+      tip: 'Infinite recursion causes a StackOverflowError.' }
+  ],
+  vocab: [['recursion', 'a method calling itself to solve a smaller version of a problem', 'recursión'],
+    ['base case', 'the condition where a recursive method stops calling itself', 'caso base'],
+    ['recursive call', 'the place where a method calls itself', 'llamada recursiva'],
+    ['call stack', 'the list of method calls waiting to finish', 'pila de llamadas'],
+    ['StackOverflowError', 'the error when recursion never reaches a base case', 'StackOverflowError']],
+  frames: ['The base case is ___ because ___.', 'Each call makes the problem smaller by ___.', 'mystery(___) returns ___ because ___.'],
+  recap: 'A recursive method calls itself on a smaller problem and stops at a base case. Trace calls down to the base case, then combine results back up. Missing or unreachable base cases cause StackOverflowError.',
+  challenges: [
+    { t: 'mc', q: 'What is a base case?', a: ['The first line of every method', 'The condition where a recursive method stops calling itself', 'The largest input', 'A loop inside a method'], c: 1,
+      why: 'The base case ends the recursion.' },
+    { t: 'type', q: 'Using the factorial method from the lesson, what does factorial(5) return?', ans: ['120'], ph: 'a number',
+      why: '5 × 4 × 3 × 2 × 1 = 120.' },
+    { t: 'spot', title: 'Find the base case', mono: true, q: 'Tap the line that is the base case.',
+      lines: ['public static int sum(int n)', '{', '    if (n == 0) return 0;', '    return n + sum(n - 1);', '}'], c: [2],
+      why: 'When n is 0, the method returns without calling itself.' },
+    { t: 'type', scene: { code: 'public static int sum(int n)\n{\n    if (n == 0) return 0;\n    return n + sum(n - 1);\n}' }, q: 'What does sum(4) return?', ans: ['10'], ph: 'a number',
+      why: '4 + 3 + 2 + 1 + 0 = 10.' },
+    { t: 'mc', scene: { code: 'public static int bad(int n)\n{\n    return n + bad(n - 1);\n}' }, q: 'What happens when bad(3) is called?', a: ['Returns 6', 'Returns 0', 'StackOverflowError', 'Compile error'], c: 2,
+      why: 'There is no base case, so it calls itself forever until the stack overflows.' },
+    { t: 'mc', scene: { code: 'public static void show(int n)\n{\n    if (n == 0) return;\n    show(n - 1);\n    System.out.print(n + " ");\n}' }, q: 'What does show(3) print?', a: ['3 2 1', '1 2 3', '0 1 2 3', '3'], c: 1,
+      why: 'The print runs after the recursive call returns, so the smallest prints first.' },
+    { t: 'order', q: 'Put the steps of tracing sum(3) in order (sum(n) = n + sum(n - 1), sum(0) = 0).',
+      items: ['sum(3) calls sum(2)', 'sum(2) calls sum(1)', 'sum(1) calls sum(0)', 'sum(0) returns 0', 'sum(1) returns 1', 'sum(2) returns 3', 'sum(3) returns 6'],
+      why: 'Calls go down to the base case, then results return back up.' },
+    { t: 'type', scene: { code: 'public static int power(int b, int e)\n{\n    if (e == 0) return 1;\n    return b * power(b, e - 1);\n}' }, q: 'What does power(2, 5) return?', ans: ['32'], ph: 'a number',
+      why: '2 × 2 × 2 × 2 × 2 = 32.' },
+    { t: 'sort', q: 'Does each method reach its base case for positive n?', bins: ['Reaches it', 'Never reaches it'],
+      items: [['if (n == 0) return; f(n - 1);', 0], ['if (n == 0) return; f(n + 1);', 1], ['if (n <= 0) return; f(n - 2);', 0], ['if (n == 0) return; f(n - 2); called with an odd n', 1], ['if (n == 1) return; f(n / 2);', 0], ['f(n - 1); with no if', 1]],
+      why: 'Each call must move toward the base case and be able to hit it exactly.' },
+    { t: 'mc', scene: { code: 'public static int digits(int n)\n{\n    if (n < 10) return 1;\n    return 1 + digits(n / 10);\n}' }, q: 'What does digits(4072) return?', a: ['1', '3', '4', '7'], c: 2,
+      why: '4072 → 407 → 40 → 4: three recursive calls plus the base case: 4.' },
+    { t: 'multi', q: 'Which are true about recursion? Choose all that apply.', a: ['Every recursive method needs a base case', 'Each call should work on a smaller problem', 'Recursion can always be replaced by a loop', 'Recursive methods cannot return values'], c: [0, 1, 2],
+      why: 'Recursive methods can return values, like factorial.' },
+    { t: 'mc', scene: { code: 'public static String mystery(String s)\n{\n    if (s.length() <= 1) return s;\n    return mystery(s.substring(1)) + s.substring(0, 1);\n}' }, q: 'AP-style: What does mystery("code") return?', a: ['code', 'edoc', 'odec', 'ecod'], c: 1,
+      why: 'Each call moves the first letter to the end of the result for the rest: the String is reversed.' }
+  ],
+  teacher: {
+    overview: 'Students identify base cases and recursive calls, trace recursive methods that return values (factorial, sum, power, digit count, String reversal), predict output when printing happens before or after the recursive call, and recognize infinite recursion.',
+    objectives: ['Identify the base case and recursive call.', 'Trace recursive methods.', 'Predict output order.', 'Recognize infinite recursion.'],
+    skills: [['Analyze Code', 'trace recursion'], ['Develop Code', 'write simple recursive methods'], ['Design Code', 'choose a base case']],
+    csta: ['3B-AP-10', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
+    wida: ['act out calls with students passing a ball down a line', 'use "The base case is ___"', 'trace with a stack of sticky notes'],
+    warmup: { title: 'Russian dolls', scene: { note: 'A set of nesting dolls: open one, and there is a smaller one inside.\nWhen do you stop opening?\nHow many dolls are there in total?' },
+      prompt: 'Describe counting the dolls as a rule that uses itself.', reveal: 'Count = 1 + (count of the dolls inside). Stop at the smallest doll, which has nothing inside. That is a base case.' },
+    teach: [
+      { kicker: 'Parts', title: 'Base case + recursive call', cards: [['Base case', 'Stop and return'], ['Recursive call', 'Smaller problem'], ['Progress', 'Move toward base'], ['Missing base', 'StackOverflowError']], note: 'Label factorial.' },
+      { kicker: 'Trace', title: 'Down, then up', cards: [['Down', 'Write each call'], ['Bottom', 'Base case value'], ['Up', 'Combine results'], ['Tool', 'Stack of notes']], note: 'Trace sum(3) together.' },
+      { kicker: 'Order', title: 'Print before or after', html: '<p>Print <b>before</b> the call: big to small. Print <b>after</b> the call: small to big.</p>', note: 'Run countDown and countUp.' },
+      { kicker: 'Patterns', title: 'Common recursive methods', cards: [['factorial', 'n * f(n - 1)'], ['digits', '1 + f(n / 10)'], ['power', 'b * f(b, e - 1)'], ['reverse', 'f(rest) + first']], note: 'Students trace one each.' }
+    ],
+    guided: { title: 'Trace it', items: [['factorial(3)', '6'], ['sum(5)', '15'], ['power(3, 2)', '9'], ['digits(55)', '2']] },
+    misconceptions: ['"Recursion is a loop that forgets." Each call keeps its own variables.', '"The base case is optional." Without it, recursion never ends.', '"Output always comes out in call order." It depends on where the print is.'],
+    career: 'Recursion is used to explore folders on a computer, search game moves, and draw fractal graphics.',
+    exit: { qs: ['What are the two parts of a recursive method?', 'What does sum(3) return (sum(0) = 0)?', 'What error does infinite recursion cause?'], a: 'Base case and recursive call · 6 · StackOverflowError' },
+    classwork: {
+      A: { title: 'Trace the calls', skill: 'Analyze Code', instr: 'Give the return value.', cols: ['Call', 'Returns'],
+        rows: [['factorial(4)', '24'], ['sum(6)', '21'], ['power(5, 3)', '125'], ['digits(9)', '1'], ['mystery("abc") (reverse)', 'cba']] },
+      B: { title: 'Before or after?', skill: 'Analyze Code', scene: { code: 'public static void f(int n)\n{\n    if (n == 0) return;\n    System.out.print(n + " ");\n    f(n - 1);\n    System.out.print(n + " ");\n}' },
+        qs: [['What does f(3) print?', 2, '3 2 1 1 2 3'], ['Explain why the numbers appear twice.', 1, 'Each call prints before its recursive call and again after it returns.']] },
+      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write each recursive method.',
+        items: [['countStars(int n): print n stars recursively', 'if (n == 0) return; System.out.print("*"); countStars(n - 1);'], ['sumDigits(int n): sum of the digits', 'if (n < 10) return n; return n % 10 + sumDigits(n / 10);'], ['countA(String s): number of "a" characters', 'if (s.length() == 0) return 0; return (s.substring(0, 1).equals("a") ? 1 : 0) + countA(s.substring(1));']] },
+      D: [
+        { q: 'The base case…', a: ['stops the recursion', 'is the first call', 'is always n == 0', 'causes an error'], c: 0 },
+        { q: 'Infinite recursion causes…', a: ['StackOverflowError', 'NullPointerException', 'nothing', 'a compile error'], c: 0 },
+        { q: 'factorial(3) returns…', a: ['3', '6', '9', '1'], c: 1 },
+        { q: 'If the print is after the recursive call, the output is…', a: ['in reverse call order', 'in call order', 'empty', 'random'], c: 0 }
+      ],
+      reflect: ['Describe something in nature or art that repeats inside itself, like recursion.', 'Answers vary: tree branches, ferns, mirrors facing each other.'],
+      E: { pics: [['🪆 A method calling itself is…', ['recursion', 'iteration', 'casting'], 0], ['🛑 The stopping condition is the…', ['base case', 'loop', 'index'], 0]],
+        bank: ['recursion', 'base', 'smaller', 'stack'], frames: [['A method calling itself is ___.', 'recursion'], ['The ___ case stops it.', 'base'], ['Each call solves a ___ problem.', 'smaller'], ['Waiting calls are on the call ___.', 'stack']] }
+    }
+  }
+});
+
+CSAC.lesson({
+  id: '4.17', title: 'Recursive Searching and Sorting', tagline: 'Recursive binary search and merge sort',
+  goal: 'Trace recursive binary search and merge sort, explain how each splits the problem in half, and compare merge sort with selection and insertion sort.',
+  learn: [
+    { h: 'Recursive binary search', html: `<p>Binary search can call itself on the half that might hold the target. The base case is an empty range (not found) or a match.</p>`,
+      scene: { code: 'public static int search(int[] a, int target, int low, int high)\n{\n    if (low > high) return -1;                 // base case: not found\n    int mid = (low + high) / 2;\n    if (a[mid] == target) return mid;          // base case: found\n    if (a[mid] < target) return search(a, target, mid + 1, high);\n    return search(a, target, low, mid - 1);\n}' } },
+    { h: 'Merge sort', html: `<p><b>Merge sort</b> splits the array in half, sorts each half recursively, then <b>merges</b> the two sorted halves into one sorted array. A one-element array is already sorted (the base case).</p>`,
+      scene: { paper: '[8, 3, 5, 1]\nsplit:  [8, 3]      [5, 1]\nsplit:  [8] [3]     [5] [1]\nmerge:  [3, 8]      [1, 5]\nmerge:  [1, 3, 5, 8]' } },
+    { h: 'Merging and speed', html: `<p>To merge, repeatedly take the smaller front element of the two halves. Merge sort is much faster than selection or insertion sort on large arrays, but it uses an extra array.</p>`,
+      scene: { table: [['Algorithm', 'How it works', 'Large arrays'], ['Selection sort', 'pick smallest, swap', 'slow'], ['Insertion sort', 'slide into place', 'slow (fast if nearly sorted)'], ['Merge sort', 'split, sort halves, merge', 'fast']] },
+      tip: 'On the AP exam you trace merge sort; you are not asked to write the merge method from memory.' }
+  ],
+  vocab: [['merge sort', 'a recursive sort that splits, sorts each half and merges them', 'ordenamiento por mezcla'],
+    ['merge', 'combine two sorted lists into one sorted list', 'mezclar'],
+    ['divide and conquer', 'solving a problem by splitting it into smaller parts', 'divide y vencerás'],
+    ['recursive binary search', 'binary search that calls itself on one half', 'búsqueda binaria recursiva'],
+    ['helper method', 'a method with extra parameters (like low and high) used by recursion', 'método auxiliar']],
+  frames: ['Merge sort splits ___ until ___.', 'To merge, take ___ each time.', 'Recursive binary search stops when ___.'],
+  recap: 'Recursive binary search calls itself on one half; it stops when found or when low > high. Merge sort splits until one element, then merges sorted halves by taking the smaller front element. Merge sort is faster on large data.',
+  challenges: [
+    { t: 'mc', q: 'What are the base cases of recursive binary search?', a: ['The array is sorted', 'The target is found, or low > high', 'mid is 0', 'The array has even length'], c: 1,
+      why: 'It stops when it finds the target or when the range is empty.' },
+    { t: 'mc', scene: { code: '// a = {3, 7, 11, 15, 19, 23}\nsearch(a, 19, 0, 5)' }, q: 'What is the next call after checking mid = 2 (11)?', a: ['search(a, 19, 0, 1)', 'search(a, 19, 3, 5)', 'search(a, 19, 2, 5)', 'search(a, 19, 0, 2)'], c: 1,
+      why: '11 < 19, so it searches the right half: low = mid + 1 = 3.' },
+    { t: 'type', scene: { code: '// a = {3, 7, 11, 15, 19, 23}\n// search(a, 19, 0, 5)' }, q: 'How many calls to search are made in total (including the first)?', ans: ['2'], ph: 'a number',
+      why: 'search(0, 5) checks 11, then search(3, 5) checks mid 4, which is 19. Found on the second call.' },
+    { t: 'mc', q: 'What is the base case of merge sort?', a: ['The array has one element (or none)', 'The array is reversed', 'The middle element is found', 'Two elements are swapped'], c: 0,
+      why: 'An array of one element is already sorted.' },
+    { t: 'mc', q: 'Merge [2, 9] and [4, 5]. What is the result?', a: ['[2, 9, 4, 5]', '[2, 4, 5, 9]', '[4, 5, 2, 9]', '[2, 4, 9, 5]'], c: 1,
+      why: 'Take the smaller front each time: 2, 4, 5, then 9.' },
+    { t: 'order', q: 'Put the steps of merge sort on [6, 2, 7, 1] in order.',
+      items: ['Split into [6, 2] and [7, 1]', 'Split into [6], [2], [7], [1]', 'Merge into [2, 6] and [1, 7]', 'Merge into [1, 2, 6, 7]'],
+      why: 'Split down to single elements, then merge back up.' },
+    { t: 'sort', q: 'Which algorithm does each statement describe?', bins: ['Merge sort', 'Selection sort', 'Insertion sort'],
+      items: [['Splits the array in half recursively', 0], ['Finds the minimum and swaps it into place', 1], ['Slides each element left into the sorted part', 2], ['Uses an extra array to merge', 0], ['Fast on nearly sorted data', 2], ['Always scans the whole unsorted part', 1]],
+      why: 'Merge sort divides and merges; selection selects the minimum; insertion inserts.' },
+    { t: 'spot', title: 'Find the bug', mono: true, q: 'This recursive binary search never stops when the target is missing. Tap the line.',
+      lines: ['public static int search(int[] a, int t, int low, int high)', '{', '    int mid = (low + high) / 2;', '    if (a[mid] == t) return mid;', '    if (a[mid] < t) return search(a, t, mid + 1, high);', '    return search(a, t, low, mid - 1);', '}'], c: [2],
+      why: 'It needs the base case if (low > high) return -1; before computing mid.' },
+    { t: 'type', q: 'Merge sort splits an array of 8 elements. How many levels of splitting are there until every piece has one element?', ans: ['3'], ph: 'a number',
+      hint: '8 → 4 → 2 → 1', why: '8 → 4 → 2 → 1 is three levels of halving.' },
+    { t: 'multi', q: 'Which statements are true? Choose all that apply.', a: ['Merge sort uses recursion', 'Merge sort is generally faster than selection sort on large arrays', 'Recursive binary search works on unsorted arrays', 'Merging takes the smaller front element each time'], c: [0, 1, 3],
+      why: 'Binary search, recursive or not, needs sorted data.' },
+    { t: 'mc', q: 'Why does recursive binary search have low and high parameters?', a: ['To make it faster', 'So each call knows which part of the array to search', 'Because arrays have no length', 'They are not needed'], c: 1,
+      why: 'Each call works on a smaller range, given by low and high.' },
+    { t: 'mc', scene: { code: '// merge sort on [5, 1, 4, 2, 3]\n// left half [5, 1], right half [4, 2, 3]' }, q: 'AP-style: After both halves are sorted but before the final merge, what are the two halves?', a: ['[1, 5] and [2, 3, 4]', '[5, 1] and [4, 2, 3]', '[1, 2] and [3, 4, 5]', '[1, 4] and [2, 3, 5]'], c: 0,
+      why: 'Each half is sorted recursively: [1, 5] and [2, 3, 4]. The final merge gives [1, 2, 3, 4, 5].' }
+  ],
+  teacher: {
+    overview: 'Students trace recursive binary search with low and high parameters, trace merge sort through splitting and merging, merge two sorted lists by hand, and compare merge sort with selection and insertion sort.',
+    objectives: ['Trace recursive binary search.', 'Identify base cases in recursive search and sort.', 'Trace merge sort splits and merges.', 'Compare sorting algorithms.'],
+    skills: [['Analyze Code', 'trace recursive algorithms'], ['Design Code', 'choose a sorting algorithm'], ['Develop Code', 'write recursive binary search']],
+    csta: ['3B-AP-10', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
+    wida: ['merge two sorted card piles by hand', 'use "Merge sort splits ___ until ___"', 'draw the split tree'],
+    warmup: { title: 'Two sorted piles', scene: { note: 'You have two piles of sorted test papers (by score).\nHow do you combine them into one sorted pile quickly?' },
+      prompt: 'Describe your method.', reveal: 'Look at the top of each pile and take the smaller one each time. That is merging, the key step of merge sort.' },
+    teach: [
+      { kicker: 'Search', title: 'Recursive binary search', cards: [['Base 1', 'low > high → -1'], ['Base 2', 'a[mid] == t'], ['Right half', 'mid + 1, high'], ['Left half', 'low, mid - 1']], note: 'Trace with a table of calls.' },
+      { kicker: 'Sort', title: 'Merge sort', cards: [['Split', 'In half'], ['Recurse', 'Sort each half'], ['Base', 'One element'], ['Merge', 'Combine sorted halves']], note: 'Draw the split tree.' },
+      { kicker: 'Merge', title: 'Smaller front first', html: '<p>Compare the fronts of both halves, take the smaller, repeat; then copy what is left.</p>', note: 'Use card piles.' },
+      { kicker: 'Compare', title: 'Which sort?', cards: [['Selection', 'Simple, slow'], ['Insertion', 'Good when nearly sorted'], ['Merge', 'Fast, extra array'], ['Exam', 'Trace all three']], note: 'Discuss trade-offs.' }
+    ],
+    guided: { title: 'Merge these', items: [['[1, 4] + [2, 3]', '[1, 2, 3, 4]'], ['[5] + [2]', '[2, 5]'], ['[3, 8, 9] + [1, 10]', '[1, 3, 8, 9, 10]'], ['[] + [6, 7]', '[6, 7]']] },
+    misconceptions: ['"Merge sort sorts while splitting." It sorts while merging.', '"Recursive binary search needs no base case for missing targets." It needs low > high.', '"Merge sort uses no extra memory." It uses a temporary array.'],
+    career: 'Merge sort ideas power sorting in large databases and programming libraries. Divide and conquer is a key strategy in computer science.',
+    exit: { qs: ['Merge [3, 6] and [1, 8].', 'What is the base case of merge sort?', 'Name one base case of recursive binary search.'], a: '[1, 3, 6, 8] · One element · low > high (or found)' },
+    classwork: {
+      A: { title: 'Merge by hand', skill: 'Analyze Code', instr: 'Merge each pair of sorted lists.', cols: ['Halves', 'Merged'],
+        rows: [['[2, 7] and [3, 4]', '[2, 3, 4, 7]'], ['[1, 9] and [5]', '[1, 5, 9]'], ['[4, 6, 8] and [5, 7]', '[4, 5, 6, 7, 8]'], ['[10] and [2]', '[2, 10]'], ['[1, 2] and [3, 4]', '[1, 2, 3, 4]']] },
+      B: { title: 'Trace merge sort', skill: 'Analyze Code', scene: { code: '// merge sort on [9, 4, 7, 2, 8, 1, 6, 3]' },
+        qs: [['Show each level of splitting.', 2, '[9,4,7,2] [8,1,6,3] → [9,4] [7,2] [8,1] [6,3] → single elements.'], ['Show each level of merging.', 2, '[4,9] [2,7] [1,8] [3,6] → [2,4,7,9] [1,3,6,8] → [1,2,3,4,6,7,8,9].']] },
+      C: { title: 'Trace recursive binary search', skill: 'Analyze Code', instr: 'a = {2, 5, 8, 12, 16, 23, 38, 56, 72}. List the calls (low, high).',
+        items: [['search for 23', '(0, 8) mid 4 → (5, 8) mid 6 → (5, 5) mid 5, found'], ['search for 2', '(0, 8) → (0, 3) mid 1 → (0, 0) mid 0, found'], ['search for 40', '(0, 8) → (5, 8) → (7, 8) mid 7 → (7, 6) returns -1']] },
+      D: [
+        { q: 'Merge sort\'s base case is…', a: ['one element', 'two elements', 'a sorted array', 'an empty loop'], c: 0 },
+        { q: 'Merging takes…', a: ['the smaller front element', 'the larger element', 'the middle element', 'a random element'], c: 0 },
+        { q: 'Recursive binary search returns -1 when…', a: ['low > high', 'mid is 0', 'the array is sorted', 'low == high'], c: 0 },
+        { q: 'On large arrays, which is usually fastest?', a: ['merge sort', 'selection sort', 'insertion sort on random data', 'they are equal'], c: 0 }
+      ],
+      reflect: ['Explain divide and conquer using an everyday task.', 'Answers vary: cleaning a house room by room.'],
+      E: { pics: [['🔀 Combining two sorted lists is to…', ['merge', 'split', 'swap'], 0], ['✂️ Splitting a problem into parts is…', ['divide and conquer', 'linear search', 'casting'], 0]],
+        bank: ['merge', 'split', 'half', 'base'], frames: [['Merge sort ___s the array.', 'split'], ['It ___s sorted halves.', 'merge'], ['Binary search keeps one ___.', 'half'], ['One element is the ___ case.', 'base']] }
+    }
+  }
+});
 })(typeof window !== 'undefined' ? window.CSAC : globalThis.CSAC);
