@@ -365,11 +365,11 @@ S.xp=S.xp||0;S.got=S.got||{};S.badges=S.badges||{};S.first=S.first||{};S.boss=S.
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const allEx=L.flatMap(l=>l.blocks.filter(b=>b.t==='ex').map(b=>b.id));
 // Activities (sort, order and paint puzzles) give the first star in this course, since Unit 1 has no coding.
-const ACTS=['sort','order','paint'];
+const ACTS=['sort','order','paint','spot','multi'];
 const actsOf=l=>l.blocks.map((b,i)=>[b,i]).filter(([b])=>ACTS.includes(b.t));
 const actKey=(l,b,i)=>b.t+':'+l.id+':'+i;
 const actDone=(l,b,i)=>!!S.got[actKey(l,b,i)];
-const actName=b=>({sort:'Sort it',order:'Line puzzle',paint:'Paint by numbers'})[b.t]+' · '+b.title;
+const actName=b=>b.t==='ex'?(b.bug?'Bug hunt':'Code')+' · '+b.title:({sort:'Sort it',order:'Line puzzle',paint:'Paint by numbers',spot:'Spot it',multi:'Choose all'})[b.t]+' · '+b.title;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s).replace(/<[^>]+>/g,'');
 
@@ -406,14 +406,14 @@ function addXP(n,key,label){
   if(after>before)toast(`Level up! You are now: ${LEVELS[after][1]}`,'lvl');
   checkBadges();save();progress();
 }
-function quizzesOf(l){return l.blocks.map((b,i)=>[b,i]).filter(([b])=>b.t==='quiz')}
+function quizzesOf(l){return l.blocks.map((b,i)=>[b,i]).filter(([b])=>b.t==='quiz'||b.t==='type')}
 function stars(l){
-  const ex=actsOf(l).every(([b,i])=>actDone(l,b,i));
+  const ex=actsOf(l).every(([b,i])=>actDone(l,b,i))&&l.blocks.filter(b=>b.t==='ex').every(b=>S['ex'+b.id]);
   const qz=quizzesOf(l).every(([b,i])=>S.first[l.id+':'+i]==='right');
   const bs=(S.boss[l.id]||0)>=60;
   return [ex,qz,bs];
 }
-function award(id){if(S.badges[id])return;S.badges[id]=true;const b=BADGES.find(x=>x[0]===id);toast(`Badge unlocked: ${b[1]}`,'badge')}
+function award(id){const b=BADGES.find(x=>x[0]===id);if(!b||S.badges[id])return;S.badges[id]=true;toast(`Badge unlocked: ${b[1]}`,'badge')}
 function checkBadges(){
   if(Object.keys(S.first).length)award('hello');
   L.forEach((l,i)=>{if(stars(l)[0])award('l'+(i+1));if(stars(l)[1])award('sharp')});
@@ -438,7 +438,7 @@ function progress(){
   document.getElementById('progfill').style.width=(nx?100*(S.xp-cur[0])/(nx[0]-cur[0]):100)+'%';
   const c=current(),tro=location.hash==='#trophies';
   document.getElementById('side').innerHTML=L.map((l,i)=>{
-    const ex=actsOf(l);const d=ex.filter(([b,k])=>actDone(l,b,k)).length;
+    const ex=l.blocks.map((b,k)=>[b,k]).filter(([b])=>ACTS.includes(b.t)||b.t==='ex');const d=ex.filter(([b,k])=>b.t==='ex'?S['ex'+b.id]:actDone(l,b,k)).length;
     if(!isOpen(l))return `<div class="ln soon"><span class="k">Lesson ${i+1}</span><span class="t">${l.title}</span><span class="m">Coming soon</span></div>`;
     return `<a class="ln${!tro&&l.id===c.id?' cur':''}" href="#${l.id}"><span class="k">Lesson ${i+1} <span class="stars">${starHTML(stars(l))}</span></span><span class="t">${l.title}</span><span class="m${d===ex.length?' done':''}">${d} of ${ex.length} activities · ${l.mins} min</span></a>`}).join('')+
     `<a class="ln tro${tro?' cur':''}" href="#trophies"><span class="t">Trophy room</span><span class="m">${Object.keys(S.badges).length} of ${BADGES.length} badges · ${streak()}-day streak</span></a>`;
@@ -446,7 +446,7 @@ function progress(){
 }
 function current(){const m=location.hash.match(/^#(lesson-\d+)/);return L.find(l=>m&&l.id===m[1]&&isOpen(l))||L[0]}
 function slideNo(){const m=location.hash.match(/-s(\d+)$/);return m?+m[1]:1}
-const SOLO=['ex','quiz','fill','fitter','order','speed','sort','paint'];
+const SOLO=['ex','quiz','fill','fitter','order','speed','sort','paint','type','spot','multi'];
 function slidesOf(l){
   if(l._sl)return l._sl;
   const sl=[{kind:'intro'}];let cur=null;
@@ -461,9 +461,10 @@ function slideLabel(l,sd){
   if(sd.kind==='intro')return 'Start';if(sd.kind==='end')return 'Lesson complete';
   const b=l.blocks[sd.idx[0]];
   if(b.t==='h')return strip(b.x);
-  if(b.t==='ex')return b.bug?'Bug hunt':`Exercise ${b.id}`;
+  if(b.t==='ex')return b.bug?'Bug hunt':'Change the code';
   if(b.t==='quiz')return b.kind==='predict'?'Predict the output':'Quick check';
-  return {fill:'Contest question',fitter:'Playground',order:'Line puzzle',speed:'Boss round',sort:'Sort it',paint:'Paint by numbers'}[b.t]||((b.x||'').match(/<b>([^<]+?)\.?<\/b>/)||[,'Think about it'])[1];
+  if(b.t==='type')return b.code?'Predict the output':'Type the answer';
+  return {fill:'Contest question',fitter:'Playground',order:'Line puzzle',speed:'Boss round',sort:'Sort it',paint:'Paint by numbers',spot:'Spot it',multi:'Choose all'}[b.t]||((b.x||'').match(/<b>([^<]+?)\.?<\/b>/)||[,'Think about it'])[1];
 }
 const go=(l,n)=>'#'+l.id+(n>1?'-s'+n:'');
 
@@ -485,7 +486,7 @@ function block(b,i,l){
   if(b.t==='callout')return `<div class="callout">${b.x}</div>`;
   if(b.t==='run')return `<div class="cell" id="${id}"><div class="hd"><span class="lab">Try it</span></div><textarea spellcheck="false" rows="${b.code.split('\n').length+1}" aria-label="Python code">${esc(b.code)}</textarea><div class="bar"><button class="b pri" data-act="run">Run</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre></div>`;
   if(b.t==='ex'){const done=S['ex'+b.id];const code=S['code'+b.id]??b.start;
-    return `<div class="cell${done?' passed':''}${b.bug?' bug':''}" id="${id}"><div class="hd"><span class="lab">${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</span><span class="st">${done?'✓ Passed':'+50 XP'}</span></div><div class="task"><p>${b.task}</p></div><textarea spellcheck="false" rows="${Math.max(code.split('\n').length+1,4)}" aria-label="Your code">${esc(code)}</textarea><div class="bar"><button class="b" data-act="run">Run</button><button class="b pri" data-act="check">Check my answer</button><span class="sp"></span><button class="b" data-act="hint">Hint</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre><div class="hint" hidden></div></div>`}
+    return `<div class="cell${done?' passed':''}${b.bug?' bug':''}" id="${id}"><div class="hd"><span class="lab">${b.bug?'Bug hunt':'Change the code'} · ${b.title}</span><span class="st">${done?'✓ Passed':'+50 XP'}</span></div><div class="task"><p>${b.task}</p></div><textarea spellcheck="false" rows="${Math.max(code.split('\n').length+1,4)}" aria-label="Your code">${esc(code)}</textarea><div class="bar"><button class="b" data-act="run">Run</button><button class="b pri" data-act="check">Check my answer</button><span class="sp"></span><button class="b" data-act="hint">Hint</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre><div class="hint" hidden></div></div>`}
   if(b.t==='quiz'){const k=l.id+':'+i,f=S.first[k];
     return `<div class="quiz${b.kind==='predict'?' pred':''}" id="${id}"><div class="qh"><span class="lab">${b.kind==='predict'?'Predict the output':'Quick check'}</span><span class="st">${f==='right'?'✓ First try':f?'Answered':'+10 XP on first try'}</span></div>${b.code?`<pre class="ro">${esc(b.code)}</pre>`:''}<div class="q">${b.q}</div><div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}
   if(b.t==='fill')return `<div class="quiz" id="${id}"><div class="qh"><span class="lab">Contest question</span><span class="st">+20 XP</span></div><div class="q">${b.q}</div><div class="fill"><input id="${id}-in" inputmode="numeric" maxlength="3" placeholder="000" aria-label="Three-digit answer"><button class="b pri" data-act="fill">Check</button></div><div class="fb" aria-live="polite"></div></div>`;
@@ -495,6 +496,12 @@ function block(b,i,l){
     return `<div class="boss" id="${id}"><div class="bhd"><span class="lab">Boss round</span><span class="st">Best ${best} / 75</span></div><div class="barea"><h2>Beat the clock</h2><p>10 questions in 60 seconds, with olympiad-style scoring: <b>7.5</b> for a right answer, <b>1.5</b> for a skip, <b>0</b> for a wrong one. Guessing wrong costs you, so skip if you are not sure. Score 60 or more to earn this lesson's third star.</p><button class="b pri big" data-act="bstart">Start boss round</button></div></div>`}
   if(b.t==='pix'){const rgb=Array.isArray(b.rows[0][0]);const col=v=>rgb?`rgb(${v.join(',')})`:`rgb(${v},${v},${v})`;const dark=v=>(rgb?(v[0]*299+v[1]*587+v[2]*114)/1000:v)<128;
     return `<div class="pixg${rgb?' rgb':''}" style="--cols:${b.rows[0].length}" role="img" aria-label="Pixel grid with numbers">${b.rows.map(r=>r.map(v=>`<span style="background:${col(v)};color:${dark(v)?'#fff':'#111'}">${rgb?v.join(','):v}</span>`).join('')).join('')}</div>`}
+  if(b.t==='type'){const k=l.id+':'+i,f=S.first[k];
+    return `<div class="quiz${b.code?' pred':''}" id="${id}"><div class="qh"><span class="lab">${b.code?'Predict the output':'Type the answer'}</span><span class="st">${f==='right'?'✓ First try':f?'Answered':'+10 XP on first try'}</span></div>${b.code?`<pre class="ro">${esc(b.code)}</pre>`:''}<div class="q">${b.q}</div><div class="fill"><input id="${id}-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(b.ph||'Your answer')}" aria-label="Your answer" style="width:12em"><button class="b pri" data-act="tcheck">Check</button></div><div class="fb" aria-live="polite"></div></div>`}
+  if(b.t==='spot'){const k=actKey(l,b,i),done=S.got[k];
+    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Spot it · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div><div class="opts" style="padding:0 14px 12px">${b.lines.map((t,j)=>`<button class="opt${b.mono?' mono':''}" data-act="spl" data-j="${j}" aria-pressed="false" style="${b.mono?'font-family:JetBrains Mono,monospace;white-space:pre':''}">${esc(t)||'&nbsp;'}</button>`).join('')}</div><div class="bar"><button class="b pri" data-act="spcheck">Check</button>${b.hint?`<span class="note">Hint: ${esc(b.hint)}</span>`:''}</div><pre class="out" aria-live="polite">${done?esc(strip(b.why)):''}</pre></div>`}
+  if(b.t==='multi'){const k=actKey(l,b,i),done=S.got[k];
+    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Choose all that apply</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.q}</p></div><div class="opts" style="padding:0 14px 12px">${b.o.map((t,j)=>`<button class="opt" data-act="mopt" data-j="${j}" aria-pressed="false">${t}</button>`).join('')}</div><div class="bar"><button class="b pri" data-act="mcheck">Check</button></div><pre class="out" aria-live="polite">${done?esc(strip(b.why)):''}</pre></div>`}
   if(b.t==='sort'){const k=actKey(l,b,i),done=S.got[k];
     return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Sort it · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div>${b.items.map((it,j)=>`<div class="sitem" data-j="${j}"><span class="tx">${esc(it[0])}</span>${b.bins.map((bn,m)=>`<button class="bn${done&&it[1]===m?' on':''}" data-act="sbin" data-j="${j}" data-m="${m}">${esc(bn)}</button>`).join('')}</div>`).join('')}<div class="bar"><button class="b pri" data-act="scheck">Check</button></div><pre class="out" aria-live="polite">${done?esc(b.why):''}</pre></div>`}
   if(b.t==='paint'){const k=actKey(l,b,i),done=S.got[k],cols=b.rows[0].length;
@@ -586,9 +593,9 @@ function render(){
     <div class="goals"><b>By the end you can</b><ul>${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
     <div class="goals game"><b>Your stars for this lesson</b> <span class="stars big">${starHTML(stars(l))}</span><ul><li>Solve every activity (sorting, puzzles and paint by numbers)</li><li>Get every question right on the first try</li><li>Score 60+ in the boss round at the end</li></ul></div>
     <p class="note">Use Next to go slide by slide, or press the right and left arrow keys.</p>`;
-  else if(sd.kind==='end'){const ex=actsOf(l);const d=ex.filter(([b,k])=>actDone(l,b,k));const st=stars(l);
+  else if(sd.kind==='end'){const ex=l.blocks.map((b,k)=>[b,k]).filter(([b])=>ACTS.includes(b.t)||b.t==='ex');const d=ex.filter(([b,k])=>b.t==='ex'?S['ex'+b.id]:actDone(l,b,k));const st=stars(l);
     inner=`<h1>Lesson ${i+1} complete</h1><p class="stars huge">${starHTML(st)}</p><p class="lead">${st.filter(Boolean).length} of 3 stars · ${d.length} of ${ex.length} activities · boss best ${S.boss[l.id]||0} / 75</p>
-    <div class="goals"><b>Activities</b><ul class="exlist">${ex.map(([b,bi])=>{const k=sl.findIndex(x=>x.idx&&x.idx.includes(bi))+1;return `<li><a href="${go(l,k)}">${actDone(l,b,bi)?'✓':'○'} ${actName(b)}</a></li>`}).join('')}</ul></div>
+    <div class="goals"><b>Activities</b><ul class="exlist">${ex.map(([b,bi])=>{const k=sl.findIndex(x=>x.idx&&x.idx.includes(bi))+1;return `<li><a href="${go(l,k)}">${(b.t==='ex'?S['ex'+b.id]:actDone(l,b,bi))?'✓':'○'} ${actName(b)}</a></li>`}).join('')}</ul></div>
     <p>${st.every(Boolean)?'All 3 stars. Amazing work.':'Go back for any missing stars, or move on and come back later.'} <a href="#trophies">See your trophies</a></p>${turnIn()}`}
   else inner=sd.idx.map(k=>block(l.blocks[k],k,l)).join('');
   const prev=n>1?go(l,n-1):(i>0?go(L[i-1],slidesOf(L[i-1]).length):null);
@@ -654,7 +661,7 @@ main.addEventListener('click',async ev=>{
   const c=btn.closest('[id^=c]');if(!c)return;
   const l=main._lesson,k=+c.id.slice(1),b=main._blocks[k];if(!b)return;
   const ta=c.querySelector('textarea'),out=c.querySelector('.out');
-  if(btn.classList.contains('opt')){
+  if(btn.classList.contains('opt')&&!btn.dataset.act){
     const i=+btn.dataset.i,key=l.id+':'+k,ok=i===b.a;
     c.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
     btn.classList.add(ok?'right':'wrong');
@@ -676,6 +683,18 @@ main.addEventListener('click',async ev=>{
     if(blank){out.className='out err';out.textContent=`Sort every item first (${blank} left).`;return}
     if(right===b.items.length){out.className='out good';out.textContent='✓ All sorted! '+strip(b.why);c.classList.add('passed');c.querySelector('.st').textContent='✓ Solved';addXP(20,actKey(l,b,k),'sorted')}
     else{out.className='out err';out.textContent=`${right} of ${b.items.length} are right (green). Fix the red ones.`}
+    return}
+  if(act==='tcheck'){const inp=c.querySelector('input'),v=inp.value;if(!v.trim()){inp.focus();return}const nv=x=>String(x).toLowerCase().trim().replace(/\s+/g,' ').replace(/[.!]+$/,'').replace(/^["']|["']$/g,'');
+    const ok=b.ans.some(a=>nv(a)===nv(v)),key=l.id+':'+k;
+    if(!S.first[key]){S.first[key]=ok?'right':'wrong';save();c.querySelector('.st').textContent=ok?'✓ First try':'Answered';if(ok)addXP(10,'q:'+key,'first try');else{checkBadges();progress()}}
+    const near=!ok&&b.near&&new RegExp(b.near[0],'i').test(v)?b.near[1]:(b.hint||'Trace it again, one line at a time.');
+    c.querySelector('.fb').innerHTML=ok?`<b style="color:var(--ok)">Correct.</b> ${b.why}`:`<b style="color:var(--bad)">Not quite.</b> ${esc(near)}`;return}
+  if(act==='spl'||act==='mopt'){const on=btn.getAttribute('aria-pressed')!=='true';btn.setAttribute('aria-pressed',on);btn.classList.toggle('right',false);btn.classList.toggle('wrong',false);btn.style.outline=on?'3px solid var(--acc)':'';return}
+  if(act==='spcheck'||act==='mcheck'){const picks=[...c.querySelectorAll('[aria-pressed=true]')].map(x=>+x.dataset.j);if(!picks.length){out.className='out err';out.textContent='Tap at least one first.';return}
+    const want=new Set(b.c),good=picks.filter(j=>want.has(j)).length,bad=picks.length-good;
+    c.querySelectorAll('[data-j]').forEach(x=>{const j=+x.dataset.j;x.classList.toggle('wrong',x.getAttribute('aria-pressed')==='true'&&!want.has(j))});
+    if(good===want.size&&!bad){c.querySelectorAll('[data-j]').forEach(x=>{if(want.has(+x.dataset.j)){x.classList.add('right');x.style.outline=''}});out.className='out good';out.textContent='✓ Correct! '+strip(b.why);c.classList.add('passed');c.querySelector('.st').textContent='✓ Solved';addXP(20,actKey(l,b,k),act==='spcheck'?'spotted':'all right')}
+    else{out.className='out err';out.textContent=`You have ${good} of ${want.size} right${bad?`, and ${bad} wrong pick${bad>1?'s':''} (red)`:''}. Keep going.`}
     return}
   if(act==='pcell'){const w=btn.classList.toggle('w');btn.textContent=w?255:0;return}
   if(act==='pcheck'){const cells=[...c.querySelectorAll('[data-act=pcell]')],want=b.rows.flat();const wrong=cells.filter((x,j)=>(x.classList.contains('w')?255:0)!==want[j]).length;

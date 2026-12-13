@@ -66,7 +66,7 @@ function renderHome(){
         <h1>AI Explorers<small>How AI really works, for middle school</small></h1>
         <p>Find out how computers learn from examples, see pictures as numbers, and make predictions, starting with no coding at all. Every lesson is a 50-minute class with a short Learn step and 12 challenges.</p>
         <div class="acts">${nextL ? `<a class="btn gold" href="#L${nextL.id}">${AIX.solved(data.stars, nextL.id) ? 'Continue' : 'Start'} Lesson ${nextL.id}</a>` : ''}
-          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide: Unit 1</a><a class="btn" href="../../ai-explorers/">Self-study version</a></div></div>
+          <a class="btn" href="../teacher.html">Teacher Dashboard</a><a class="btn" href="teacher-guide.html">Teacher guide: Unit 1</a><a class="btn" href="teacher-guide-2.html">Teacher guide: Unit 2</a><a class="btn" href="../../ai-explorers/">Self-study version</a></div></div>
       <div class="codecard" aria-hidden="true"><div class="cbar"><i></i><i></i><i></i></div><pre><span class="k">examples</span> = [🐱, 🐶, 🐱, 🐶]
 <span class="k">labels</span>   = [cat, dog, cat, dog]
 
