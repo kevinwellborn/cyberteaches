@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 3.2 Lab · Who Does This Code Affect?</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 3.2</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 3.2 lab · about 30 minutes</span><h1>Who Does This Code Affect?</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">Programs affect real people. You will look at code for privacy, fairness and safety problems and suggest fixes. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict what this sign-up code prints, then run it. What personal data does it show?</p><pre class="labcode">String name = &quot;Ana Lee&quot;;
+String phone = &quot;555-0142&quot;;
+int age = 15;
+System.out.println(&quot;Welcome &quot; + name + &quot; (&quot; + phone + &quot;, age &quot; + age + &quot;)&quot;);</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>Change the welcome line so it only shows what is needed, and hide all but the last 4 digits of the phone.</p><pre class="labcode">String phone = &quot;555-0142&quot;;
+System.out.println(&quot;Phone: &quot; + phone);</pre><p class="hint"><b>Hint:</b> substring can get the last 4 characters.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>A grading app rounds every score down. Write one sentence on who this might hurt, and one change that is fairer.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (5 points)</span><p>A homework app stores each student's name, email, birthday and home address. It only needs to send reminder emails.</p>
+  
+  <p><b>(a)</b> Identify two pieces of data the app does not need and explain one risk of storing them. <span class="pts">2 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p><b>(b)</b> Write a method maskEmail(String email) that returns the email with every character before "@" replaced by "*" except the first. For "ana@school.org" it returns "a**@school.org". <span class="pts">3 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> Does maskEmail(&quot;bo@x.com&quot;) return &quot;b*@x.com&quot;? · Did you explain a risk, not just name the data?</p></div>
+</section>
+</body></html>

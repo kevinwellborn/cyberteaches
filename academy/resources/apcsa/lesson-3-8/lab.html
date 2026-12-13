@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 3.8 Lab · Where Variables Live</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 3.8</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 3.8 lab · about 30 minutes</span><h1>Where Variables Live</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">A local variable only exists inside its block. You will trace scope and fix scope errors. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict the output, then run.</p><pre class="labcode">public class Scope
+{
+    private int x = 5;
+    public void show()
+    {
+        int x = 9;
+        System.out.println(x);
+        System.out.println(this.x);
+    }
+}
+// In main:
+new Scope().show();</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>This method does not compile. Fix it so it returns the sum.</p><pre class="labcode">public int total(int[] nums)
+{
+    for (int i = 0; i &lt; nums.length; i++)
+    {
+        int sum = 0;
+        sum += nums[i];
+    }
+    return sum;
+}</pre><p class="hint"><b>Hint:</b> Where does sum stop existing? Where should it start?</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Explain why a parameter named the same as an instance variable is risky, using a one-line example.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (4 points)</span><p>A Thermostat class has private double temp. Its method below is supposed to raise temp by step each time until it reaches target, and return how many steps it took. It has scope errors.</p><pre class="labcode">public int warmTo(double target, double step)
+{
+    while (temp &lt; target)
+    {
+        int steps = 0;
+        double temp = temp + step;
+        steps++;
+    }
+    return steps;
+}</pre>
+  
+  <p><b>(a)</b> Identify the two scope problems. <span class="pts">2 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p><b>(b)</b> Rewrite warmTo correctly. <span class="pts">2 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> Did you trace temp = 20, target = 21, step = 0.5? (2 steps) · Is every variable declared before you use it?</p></div>
+</section>
+</body></html>
