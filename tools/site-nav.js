@@ -46,6 +46,7 @@ const MENU = [
       L('/apcsa/exam/', 'AP CSA practice exams'),
       L('/apcybersecurity/cyber-range/', 'Cyber range practice'),
       L('/academy/quiz/', 'Join Quiz Battle', 'Class game code'),
+      L('/#courses', 'Courses by CTE pathway', 'Every course, step by step'),
       L('/#compare', 'Classroom or self-study?', 'Which one is for me'),
     ] },
   ] },
