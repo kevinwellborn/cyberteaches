@@ -142,6 +142,138 @@ const LABS = {
     ],
     checklist: ['countStreaks({5, 5, 5}) should return 1.', 'removeLowest({3, 1, 1, 4}) should return {3, 1, 4}.', 'Did you avoid changing the original array in removeLowest?']
   }
+},
+'4.6': {
+  title: 'Reading a Scores File', minutes: 40,
+  setup: 'Create a text file named scores.txt next to your program with these lines: Ana 92, Ben 78, Cy 85, Dee 64 (one name and score per line, no commas).',
+  steps: [
+    { kind: 'run', task: 'Predict what this program prints, then run it with your scores.txt.',
+      code: 'import java.io.File;\nimport java.io.IOException;\nimport java.util.Scanner;\n\npublic class Scores\n{\n    public static void main(String[] args) throws IOException\n    {\n        Scanner in = new Scanner(new File("scores.txt"));\n        while (in.hasNext())\n        {\n            String name = in.next();\n            int score = in.nextInt();\n            System.out.println(name + ": " + score);\n        }\n        in.close();\n    }\n}',
+      answer: 'It prints each line as "Ana: 92", "Ben: 78", "Cy: 85", "Dee: 64".' },
+    { kind: 'fix', task: 'This version should print the class average but crashes with InputMismatchException. Find and fix the bug.',
+      code: 'Scanner in = new Scanner(new File("scores.txt"));\nint sum = 0, count = 0;\nwhile (in.hasNext())\n{\n    sum += in.nextInt();\n    count++;\n}\nSystem.out.println((double) sum / count);',
+      hint: 'What is the first token on each line?',
+      answer: 'The first token is a name, so nextInt fails on "Ana" with InputMismatchException. Read the name first: in.next(); then sum += in.nextInt(); Average: 79.75.' },
+    { kind: 'extend', task: 'Print the name of the student with the highest score, and count how many scored 80 or more. Then add a line "Eli 99" to the file and run again.',
+      answer: 'Keep bestName and bestScore, update when score > bestScore; count++ when score >= 80. Original file: Ana, 2 students. After adding Eli: Eli, 3 students.' }
+  ],
+  frq: {
+    prompt: 'A file has one record per line: a product name (one word) followed by its price as a double, for example "pen 1.25". Write a static method totalOver that reads the file named fileName and returns the total of all prices greater than limit. The method header is shown.',
+    code: 'public static double totalOver(String fileName, double limit) throws IOException',
+    parts: [
+      { q: 'Write totalOver.', pts: 5,
+        answer: 'public static double totalOver(String fileName, double limit) throws IOException\n{\n    Scanner in = new Scanner(new File(fileName));\n    double total = 0;\n    while (in.hasNext())\n    {\n        in.next();\n        double price = in.nextDouble();\n        if (price > limit) total += price;\n    }\n    in.close();\n    return total;\n}',
+        rubric: [[1, 'creates a Scanner on new File(fileName)'], [1, 'loops while in.hasNext()'], [1, 'reads the name and the price in the right order and types'], [1, 'adds only prices greater than limit'], [1, 'returns the total']] }
+    ],
+    checklist: ['Did you read the name before the price on every line?', 'Did you use > limit, not >=?', 'Does your method return, not print, the total?']
+  }
+},
+'4.7': {
+  title: 'Number Parser', minutes: 35,
+  setup: 'Form fields and files give programs numbers as text. You will turn text into numbers and use Integer and Double safely.',
+  steps: [
+    { kind: 'run', task: 'Predict all four lines, then run it.',
+      code: 'String a = "12", b = "30";\nSystem.out.println(a + b);\nSystem.out.println(Integer.parseInt(a) + Integer.parseInt(b));\nInteger boxed = 7;\nint plain = boxed * 2;\nSystem.out.println(plain);\nSystem.out.println(Integer.MAX_VALUE + 1);',
+      answer: '"1230", 42, 14, and -2147483648 (the int overflows and wraps around to MIN_VALUE).' },
+    { kind: 'fix', task: 'This code crashes with NullPointerException. Explain why and fix it so a missing value counts as 0.',
+      code: 'Integer bonus = null;\nint total = 50 + bonus;\nSystem.out.println(total);',
+      hint: 'What happens when Java unboxes null?',
+      answer: 'Unboxing null has no int value. Fix: int total = 50 + (bonus == null ? 0 : bonus); or use an if statement. Output: 50.' },
+    { kind: 'extend', task: 'Given String[] parts = {"8", "x", "15", "", "4"}, add up only the parts that are made entirely of digits. Print the total (27).',
+      hint: 'Write a helper that checks each character is a digit before calling parseInt. An empty String is not a number.',
+      answer: 'For each part, skip it if it is empty or any character is not 0 to 9; otherwise total += Integer.parseInt(part). Total: 27.' }
+  ],
+  frq: {
+    prompt: 'Write a static method rangeOf that returns the difference between the largest and smallest values in an int array. Use Integer.MIN_VALUE and Integer.MAX_VALUE as starting values. Then explain why starting both at 0 could give a wrong answer. Assume nums has at least one element.',
+    code: 'public static int rangeOf(int[] nums)',
+    parts: [
+      { q: 'Write rangeOf.', pts: 4,
+        answer: 'public static int rangeOf(int[] nums)\n{\n    int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;\n    for (int n : nums)\n    {\n        if (n < lo) lo = n;\n        if (n > hi) hi = n;\n    }\n    return hi - lo;\n}',
+        rubric: [[1, 'starts lo at Integer.MAX_VALUE and hi at Integer.MIN_VALUE'], [1, 'traverses every element'], [1, 'updates lo and hi correctly'], [1, 'returns hi - lo']] },
+      { q: 'Explain why starting lo and hi at 0 could give a wrong answer.', pts: 1,
+        answer: 'If every value is positive, lo stays 0 even though 0 is not in the array; if every value is negative, hi stays 0. Either way the range is wrong.',
+        rubric: [[1, 'gives a case (all positive or all negative) where 0 is never replaced']] }
+    ],
+    checklist: ['Test {5}: range 0.', 'Test {-3, -9}: range 6.', 'Did you check every element, including the first?']
+  }
+},
+'4.8': {
+  title: 'Playlist Builder', minutes: 40,
+  setup: 'A music app stores a playlist as an ArrayList of song titles. You will build and edit a playlist.',
+  steps: [
+    { kind: 'run', task: 'Predict the list after each line, then run it and print the list after each step to check.',
+      code: 'import java.util.ArrayList;\n\nArrayList<String> p = new ArrayList<String>();\np.add("Intro");\np.add("Rise");\np.add("Outro");\np.add(1, "Drop");\np.set(2, "Climb");\nString gone = p.remove(0);\nSystem.out.println(gone + " " + p + " " + p.size());',
+      answer: '"Intro [Drop, Climb, Outro] 3". Steps: [Intro, Rise, Outro] → [Intro, Drop, Rise, Outro] → [Intro, Drop, Climb, Outro] → remove Intro.' },
+    { kind: 'fix', task: 'This code should move the last song to the front but throws IndexOutOfBoundsException. Fix it.',
+      code: 'ArrayList<String> p = new ArrayList<String>();\np.add("A"); p.add("B"); p.add("C");\nString last = p.remove(p.size());\np.add(0, last);\nSystem.out.println(p);',
+      hint: 'What is the index of the last element?',
+      answer: 'Use p.remove(p.size() - 1). Output: [C, A, B].' },
+    { kind: 'extend', task: 'Write code that swaps the songs at positions i and j using get and set (no remove). Test by swapping the first and last songs.',
+      hint: 'Save one title in a temp variable first.',
+      answer: 'String t = p.get(i); p.set(i, p.get(j)); p.set(j, t);' }
+  ],
+  frq: {
+    prompt: 'A Playlist class keeps song titles in an ArrayList named songs. Write the method moveUp. If index is greater than 0 and less than songs.size(), it swaps the song at index with the song just before it and returns true. Otherwise it changes nothing and returns false.',
+    code: 'public class Playlist\n{\n    private ArrayList<String> songs;\n\n    public Playlist() { songs = new ArrayList<String>(); }\n    public void add(String title) { songs.add(title); }\n\n    /** Moves the song at index one place earlier. Returns true if it moved. */\n    public boolean moveUp(int index)\n    { /* to be implemented */ }\n}',
+    parts: [
+      { q: 'Write moveUp.', pts: 4,
+        answer: 'public boolean moveUp(int index)\n{\n    if (index <= 0 || index >= songs.size()) return false;\n    String t = songs.get(index - 1);\n    songs.set(index - 1, songs.get(index));\n    songs.set(index, t);\n    return true;\n}',
+        rubric: [[1, 'returns false without changes when index <= 0 or index >= songs.size()'], [1, 'uses get to read both songs'], [1, 'swaps the songs at index and index - 1 correctly'], [1, 'returns true after moving']] }
+    ],
+    checklist: ['moveUp(0) should return false.', 'For [A, B, C], moveUp(2) gives [A, C, B].', 'Did you avoid losing a title during the swap?']
+  }
+},
+'4.9': {
+  title: 'Spam Filter', minutes: 40,
+  setup: 'An inbox is an ArrayList of subject lines. You will traverse it and remove spam without missing any.',
+  steps: [
+    { kind: 'run', task: 'Predict the output, then run it.',
+      code: 'ArrayList<String> inbox = new ArrayList<String>();\ninbox.add("Lunch?"); inbox.add("WIN $$$"); inbox.add("Homework"); inbox.add("WIN now");\nint count = 0;\nfor (String s : inbox)\n{\n    if (s.startsWith("WIN")) count++;\n}\nSystem.out.println(count + " of " + inbox.size());',
+      answer: '"2 of 4".' },
+    { kind: 'fix', task: 'This loop should remove every subject that starts with "WIN", but with two spam messages in a row one is left behind. Run it with inbox = [WIN a, WIN b, Hi] to see the bug, then fix it.',
+      code: 'for (int i = 0; i < inbox.size(); i++)\n{\n    if (inbox.get(i).startsWith("WIN"))\n    {\n        inbox.remove(i);\n    }\n}\nSystem.out.println(inbox);',
+      hint: 'After remove(i), which element is now at index i?',
+      answer: 'Removing shifts the next message into index i, then i++ skips it (output [WIN b, Hi]). Loop backwards: for (int i = inbox.size() - 1; i >= 0; i--), or i-- after removing. Output: [Hi].' },
+    { kind: 'extend', task: 'Instead of deleting spam, move it to a second list named junk, keeping the order of both lists.',
+      hint: 'Loop forward and only i++ when you keep the message, so junk stays in order.',
+      answer: 'int i = 0; while (i < inbox.size()) { if (inbox.get(i).startsWith("WIN")) junk.add(inbox.remove(i)); else i++; }' }
+  ],
+  frq: {
+    prompt: 'Write the static method removeShort, which removes every String in words whose length is less than min, and returns how many were removed. The remaining words must stay in their original order.',
+    code: 'public static int removeShort(ArrayList<String> words, int min)',
+    parts: [
+      { q: 'Write removeShort.', pts: 5,
+        answer: 'public static int removeShort(ArrayList<String> words, int min)\n{\n    int removed = 0;\n    for (int i = words.size() - 1; i >= 0; i--)\n    {\n        if (words.get(i).length() < min)\n        {\n            words.remove(i);\n            removed++;\n        }\n    }\n    return removed;\n}',
+        rubric: [[1, 'accesses every element with get and a valid index'], [1, 'checks length() < min'], [1, 'removes matching words without skipping any (backward loop or no i++ after a removal)'], [1, 'counts the removals'], [1, 'returns the count and keeps the order of remaining words']] }
+    ],
+    checklist: ['Test with ["a", "b", "cat"] and min 2: the list becomes [cat] and the method returns 2.', 'Did you avoid removing inside a for-each loop?']
+  }
+},
+'4.10': {
+  title: 'Sorted Guest List', minutes: 45,
+  setup: 'An event app keeps a guest list and ticket numbers in ArrayLists. You will write algorithms that keep lists clean and sorted.',
+  steps: [
+    { kind: 'run', task: 'Predict the output, then run it.',
+      code: 'ArrayList<Integer> t = new ArrayList<Integer>();\nt.add(3); t.add(8); t.add(12);\nint x = 9;\nint i = 0;\nwhile (i < t.size() && t.get(i) < x) i++;\nt.add(i, x);\nSystem.out.println(i + " " + t);',
+      answer: '"2 [3, 8, 9, 12]".' },
+    { kind: 'fix', task: 'Insert x = 20 with the code below. It crashes. Explain why and fix it.',
+      code: 'int i = 0;\nwhile (t.get(i) < x && i < t.size()) i++;\nt.add(i, x);',
+      hint: 'Which condition must be checked first?',
+      answer: 'When i reaches t.size(), t.get(i) runs before the size check and throws. Swap the order: while (i < t.size() && t.get(i) < x). Output: [3, 8, 12, 20].' },
+    { kind: 'extend', task: 'Write code that builds a new list with each guest name only once, keeping the first time each name appears. Test with [Ana, Bo, Ana, Cy, Bo].',
+      hint: 'For each name, check whether the new list already has it before adding.',
+      answer: 'ArrayList<String> u = new ArrayList<String>(); for (String g : guests) { boolean seen = false; for (String h : u) if (h.equals(g)) seen = true; if (!seen) u.add(g); } Result: [Ana, Bo, Cy].' }
+  ],
+  frq: {
+    prompt: 'A GuestList class stores names in alphabetical order in an ArrayList named names. Write addGuest, which adds name in the correct alphabetical position if it is not already in the list and returns true, or returns false and changes nothing if it is already there. Use compareTo to compare Strings: a.compareTo(b) < 0 means a comes before b.',
+    code: 'public class GuestList\n{\n    private ArrayList<String> names;   // always in alphabetical order\n\n    /** Adds name in order unless it is already in the list. */\n    public boolean addGuest(String name)\n    { /* to be implemented */ }\n}',
+    parts: [
+      { q: 'Write addGuest.', pts: 5,
+        answer: 'public boolean addGuest(String name)\n{\n    int i = 0;\n    while (i < names.size() && names.get(i).compareTo(name) < 0) i++;\n    if (i < names.size() && names.get(i).equals(name)) return false;\n    names.add(i, name);\n    return true;\n}',
+        rubric: [[1, 'traverses the list without going out of bounds'], [1, 'uses compareTo to find the first name not before name'], [1, 'detects a duplicate with equals and returns false without adding'], [1, 'inserts at the correct index with add(i, name)'], [1, 'returns true after adding']] }
+    ],
+    checklist: ['Adding "Bo" to [Ana, Cy] gives [Ana, Bo, Cy].', 'Adding "Zed" adds at the end.', 'Adding "Ana" again returns false.']
+  }
 }
 };
 Object.entries(LABS).forEach(([id, lab]) => { const L = CSAC.get(id); if (L) L.lab = lab });
