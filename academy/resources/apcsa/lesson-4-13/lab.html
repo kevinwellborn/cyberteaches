@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 4.13 Lab · Minesweeper Counts</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 4.13</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 4.13 lab · about 45 minutes</span><h1>Minesweeper Counts</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">In a mine game, a 2D boolean array marks mines (true). Each safe cell shows how many mines touch it up, down, left or right. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict the output, then run it.</p><pre class="labcode">boolean[][] mine = { {false, true, false}, {false, false, false}, {true, false, true} };
+int count = 0;
+for (boolean[] row : mine)
+    for (boolean m : row)
+        if (m) count++;
+System.out.println(count + &quot; mines&quot;);</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>This code counts the mines next to cell (r, c) but crashes for cells on the edge. Fix it.</p><pre class="labcode">int r = 0, c = 0, n = 0;
+if (mine[r - 1][c]) n++;
+if (mine[r + 1][c]) n++;
+if (mine[r][c - 1]) n++;
+if (mine[r][c + 1]) n++;
+System.out.println(n);</pre><p class="hint"><b>Hint:</b> Check that each neighbor is in bounds before reading it, and put that check first.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Print the whole board: "*" for a mine, otherwise the number of touching mines.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (8 points)</span><p>Write the static method countTouching, which returns the number of mines directly above, below, left or right of cell (r, c). Then write safestRow, which returns the index of the row with the fewest mines (the first one if there is a tie).</p><pre class="labcode">public static int countTouching(boolean[][] mine, int r, int c)
+public static int safestRow(boolean[][] mine)</pre>
+  
+  <p><b>(a)</b> Write countTouching. <span class="pts">4 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p><b>(b)</b> Write safestRow. <span class="pts">4 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> countTouching on a corner cell does not crash. · safestRow returns an index from 0 to mine.length - 1.</p></div>
+</section>
+</body></html>

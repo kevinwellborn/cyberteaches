@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 4.15 Classwork · Sorting Algorithms</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 4.15</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-4-15-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 4.15 classwork</span><h1>Sorting Algorithms</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> selection sort</span><span>insertion sort</span><span>pass</span><span>swap</span><span>shift</span></div>
+  <h2>Part A · Trace selection sort <span class="pts">Analyze Code</span></h2>
+  <p class="instr">Sort {8, 3, 6, 1, 5}. Write the array after each pass.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Pass</th><th>Array</th></tr></thead>
+    <tbody><tr><td>1</td><td>1</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>2</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>3</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>4</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Swaps that changed the array</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Trace insertion sort <span class="pts">Analyze Code</span></h2>
+  <pre class="logbox" style="">// insertion sort on {8, 3, 6, 1, 5}</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Write the array after each pass (i = 1 to 4).</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">On which pass did the most elements shift?</p><div class="ln"></div></div></div></div>
+  <h2>Part C · Fix the sort <span class="pts">Develop Code</span></h2>
+  <p class="instr">Each line has a bug. Write the fix.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Selection: if (a[j] &lt; a[i]) min = j;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Insertion: while (j &gt; 0 &amp;&amp; a[j] &gt; key)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Selection swap: a[i] = a[min]; a[min] = a[i];</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Selection sort swaps the ___ into place each pass.</p><ol type="A"><li>smallest remaining element</li><li>largest element</li><li>middle element</li><li>first element</li></ol></div>
+  <div class="mc"><p><b>12.</b> Insertion sort&#39;s inner loop…</p><ol type="A"><li>shifts larger elements right</li><li>finds the minimum</li><li>halves the array</li><li>reverses the array</li></ol></div>
+  <div class="mc"><p><b>13.</b> Sorting 6 elements with selection sort takes how many passes?</p><ol type="A"><li>5</li><li>6</li><li>3</li><li>36</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which is faster on an almost sorted array?</p><ol type="A"><li>insertion sort</li><li>selection sort</li><li>they are always equal</li><li>neither works</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">How do you sort things in real life (cards, books, laundry)? Which algorithm is it most like?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>selection sort</b> <span class="es" lang="es">(ordenamiento por selección)</span></li><li><b>insertion sort</b> <span class="es" lang="es">(ordenamiento por inserción)</span></li><li><b>pass</b> <span class="es" lang="es">(pasada)</span></li><li><b>swap</b> <span class="es" lang="es">(intercambio)</span></li><li><b>shift</b> <span class="es" lang="es">(desplazar)</span></li></ol>
+    <ol class="mm" type="a"><li>repeatedly insert the next element into the sorted part on the left</li><li>exchange two elements using a temporary variable</li><li>move elements one position to make room</li><li>repeatedly select the smallest remaining element and swap it into place</li><li>one run of the outer loop of a sorting algorithm</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 👆 Picking the smallest each pass is…</p><div class="opts"><span><b>a)</b> selection sort</span><span><b>b)</b> insertion sort</span><span><b>c)</b> binary search</span></div></div>
+  <div class="mc"><p><b>16.</b> 🃏 Sliding each card into place is…</p><div class="opts"><span><b>a)</b> insertion sort</span><span><b>b)</b> selection sort</span><span><b>c)</b> linear search</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>selection</span><span>insertion</span><span>pass</span><span>swap</span></div>
+  <p class="frame"><b>17.</b> <span class="gap"></span> sort finds the smallest.</p>
+  <p class="frame"><b>18.</b> <span class="gap"></span> sort shifts values right.</p>
+  <p class="frame"><b>19.</b> One run of the outer loop is a <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> Exchange two values with a <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-4-15-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

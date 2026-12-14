@@ -247,3 +247,11 @@ details.guide p{margin:8px 0}
 /* Java lines are longer than AP CSP pseudocode: let wide code scroll inside its box instead of widening the page. */
 .grid2>*,.card,.chal,.lessonpage{min-width:0}
 @media (max-width:600px){.scene.code{font-size:13px;padding:10px 12px}}
+
+/* lab */
+.steps a.labstep{padding:0 12px}
+.labcard .label{display:block;margin-bottom:4px}
+.labnote{width:100%;box-sizing:border-box;font:15px var(--f-mono,monospace);padding:10px;margin-top:10px;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);resize:vertical}
+.labhint summary{cursor:pointer;font-weight:700}
+.frqpart{border-top:1px solid var(--line);margin-top:12px;padding-top:6px}
+@media print{.labnote{min-height:9em}}

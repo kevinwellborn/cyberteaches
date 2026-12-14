@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 2.1 Lab · Algorithm Before Code</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 2.1</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 2.1 lab · about 30 minutes</span><h1>Algorithm Before Code</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">Programmers plan an algorithm in plain steps before coding. You will write steps with sequencing, selection and repetition, then turn them into Java. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Read these steps and predict the output, then run the Java version.</p><pre class="labcode">// Steps: start at 1. While the number is at most 20: if it is a multiple of 5, print it. Add 1.
+int n = 1;
+while (n &lt;= 20)
+{
+    if (n % 5 == 0) System.out.println(n);
+    n++;
+}</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>These steps should find the largest of three numbers, but they give the wrong answer for 4, 9, 2. Fix the steps and the code.</p><pre class="labcode">// 1. Remember a as the largest.
+// 2. If b is larger, remember b.
+// 3. If c is larger than a, remember c.
+int a = 4, b = 9, c = 2;
+int big = a;
+if (b &gt; big) big = b;
+if (c &gt; a) big = c;
+System.out.println(big);</pre><p class="hint"><b>Hint:</b> Step 3 should compare with the largest so far, not with a.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Write plain steps, then Java, for: print every number from 1 to 30, but print "Fizz" for multiples of 3.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (4 points)</span><p>Write numbered plain-language steps for an algorithm that counts how many numbers from 1 to 100 are divisible by 7. Label which steps are sequencing, selection and repetition. Then write the Java code.</p>
+  <p class="hint"><b>Support:</b> Sentence starters: "Set count to ___." "Repeat for each number ___." "If ___, then ___."</p>
+  <p><b>(a)</b> Write the steps with labels. <span class="pts">2 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p><b>(b)</b> Write the Java code. <span class="pts">2 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> Does your code print 14? · Is every step precise enough for someone else to follow?</p></div>
+</section>
+</body></html>

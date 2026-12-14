@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 4.11 Lab · Seating Chart</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 4.11</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 4.11 lab · about 35 minutes</span><h1>Seating Chart</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">A classroom has 4 rows of 5 desks. A 2D array of Strings stores the student at each desk (null means empty). Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict the four lines of output, then run it.</p><pre class="labcode">String[][] seats = new String[4][5];
+seats[0][0] = &quot;Ana&quot;;
+seats[3][4] = &quot;Bo&quot;;
+System.out.println(seats.length);
+System.out.println(seats[0].length);
+System.out.println(seats[3][4]);
+System.out.println(seats[1][2]);</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>This code should put "Cy" in the back-right desk but crashes. Fix it.</p><pre class="labcode">String[][] seats = new String[4][5];
+seats[seats.length][seats[0].length] = &quot;Cy&quot;;</pre><p class="hint"><b>Hint:</b> The last row and last column are one less than the lengths.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Write code that moves the student at seats[0][0] to seats[2][1] and leaves the old desk empty. Print both desks to check.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (4 points)</span><p>A SeatingChart class stores names in a 2D array named seats. Write the method seatStudent. If row and col are both in bounds and that desk is empty (null), put name there and return true. Otherwise return false and change nothing.</p><pre class="labcode">public class SeatingChart
+{
+    private String[][] seats;
+
+    public SeatingChart(int rows, int cols) { seats = new String[rows][cols]; }
+
+    /** Seats name at (row, col) if it is in bounds and empty. */
+    public boolean seatStudent(String name, int row, int col)
+    { /* to be implemented */ }
+}</pre>
+  
+  <p><b>(a)</b> Write seatStudent. <span class="pts">4 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> Test row = seats.length and col = -1: both should return false. · Seating two students in the same desk: the second returns false.</p></div>
+</section>
+</body></html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 4.16 Classwork · Recursion</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 4.16</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-4-16-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 4.16 classwork</span><h1>Recursion</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> recursion</span><span>base case</span><span>recursive call</span><span>call stack</span><span>StackOverflowError</span></div>
+  <h2>Part A · Trace the calls <span class="pts">Analyze Code</span></h2>
+  <p class="instr">Give the return value.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Call</th><th>Returns</th></tr></thead>
+    <tbody><tr><td>1</td><td>factorial(4)</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>sum(6)</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>power(5, 3)</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>digits(9)</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>mystery(&quot;abc&quot;) (reverse)</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Before or after? <span class="pts">Analyze Code</span></h2>
+  <pre class="logbox" style="">public static void f(int n)
+{
+    if (n == 0) return;
+    System.out.print(n + &quot; &quot;);
+    f(n - 1);
+    System.out.print(n + &quot; &quot;);
+}</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What does f(3) print?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Explain why the numbers appear twice.</p><div class="ln"></div></div></div></div>
+  <h2>Part C · Write it <span class="pts">Develop Code</span></h2>
+  <p class="instr">Write each recursive method.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">countStars(int n): print n stars recursively</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">sumDigits(int n): sum of the digits</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">countA(String s): number of &quot;a&quot; characters</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> The base case…</p><ol type="A"><li>stops the recursion</li><li>is the first call</li><li>is always n == 0</li><li>causes an error</li></ol></div>
+  <div class="mc"><p><b>12.</b> Infinite recursion causes…</p><ol type="A"><li>StackOverflowError</li><li>NullPointerException</li><li>nothing</li><li>a compile error</li></ol></div>
+  <div class="mc"><p><b>13.</b> factorial(3) returns…</p><ol type="A"><li>3</li><li>6</li><li>9</li><li>1</li></ol></div>
+  <div class="mc"><p><b>14.</b> If the print is after the recursive call, the output is…</p><ol type="A"><li>in reverse call order</li><li>in call order</li><li>empty</li><li>random</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Describe something in nature or art that repeats inside itself, like recursion.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>recursion</b> <span class="es" lang="es">(recursión)</span></li><li><b>base case</b> <span class="es" lang="es">(caso base)</span></li><li><b>recursive call</b> <span class="es" lang="es">(llamada recursiva)</span></li><li><b>call stack</b> <span class="es" lang="es">(pila de llamadas)</span></li><li><b>StackOverflowError</b> <span class="es" lang="es">(StackOverflowError)</span></li></ol>
+    <ol class="mm" type="a"><li>the condition where a recursive method stops calling itself</li><li>the list of method calls waiting to finish</li><li>the error when recursion never reaches a base case</li><li>a method calling itself to solve a smaller version of a problem</li><li>the place where a method calls itself</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🪆 A method calling itself is…</p><div class="opts"><span><b>a)</b> recursion</span><span><b>b)</b> iteration</span><span><b>c)</b> casting</span></div></div>
+  <div class="mc"><p><b>16.</b> 🛑 The stopping condition is the…</p><div class="opts"><span><b>a)</b> base case</span><span><b>b)</b> loop</span><span><b>c)</b> index</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>recursion</span><span>base</span><span>smaller</span><span>stack</span></div>
+  <p class="frame"><b>17.</b> A method calling itself is <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> The <span class="gap"></span> case stops it.</p>
+  <p class="frame"><b>19.</b> Each call solves a <span class="gap"></span> problem.</p>
+  <p class="frame"><b>20.</b> Waiting calls are on the call <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-4-16-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

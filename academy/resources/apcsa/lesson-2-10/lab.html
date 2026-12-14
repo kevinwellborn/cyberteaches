@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 2.10 Lab · Text Analyzer</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 2.10</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 2.10 lab · about 40 minutes</span><h1>Text Analyzer</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">You will loop through Strings one character at a time to count, find, reverse and check text. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict the output, then run it.</p><pre class="labcode">String s = &quot;Mississippi&quot;;
+int count = 0;
+for (int i = 0; i &lt; s.length(); i++)
+{
+    if (s.substring(i, i + 1).equals(&quot;s&quot;)) count++;
+}
+System.out.println(count);</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>This code should reverse a word but crashes. Fix it.</p><pre class="labcode">String w = &quot;stressed&quot;;
+String r = &quot;&quot;;
+for (int i = w.length(); i &gt;= 0; i--)
+{
+    r += w.substring(i, i + 1);
+}
+System.out.println(r);</pre><p class="hint"><b>Hint:</b> What is the last valid index?</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Count the vowels in a sentence typed by the user (a, e, i, o, u, upper or lower case).</p><p class="hint"><b>Hint:</b> Use toLowerCase and "aeiou".indexOf(ch) != -1.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (6 points)</span><p>Write the static method isPalindrome, which returns true if s reads the same forwards and backwards (case matters), such as "level". Then write countWord, which returns how many times word appears in text, counting overlapping matches.</p><pre class="labcode">public static boolean isPalindrome(String s)
+public static int countWord(String text, String word)</pre>
+  <p class="hint"><b>Support:</b> For countWord, check every substring of length word.length(), stopping at text.length() - word.length().</p>
+  <p><b>(a)</b> Write isPalindrome. <span class="pts">3 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p><b>(b)</b> Write countWord. <span class="pts">3 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> isPalindrome(&quot;noon&quot;) true; (&quot;java&quot;) false; (&quot;a&quot;) true. · countWord(&quot;banana&quot;, &quot;ana&quot;) = 2.</p></div>
+</section>
+</body></html>

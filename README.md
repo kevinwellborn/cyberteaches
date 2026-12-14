@@ -68,6 +68,9 @@ One lesson per framework topic (53, outline in `units.js`); lessons live in `les
 "Coming soon" until written. Unit 1 is free for everyone. After editing lessons: `node tools/apcsa/check.js`, then
 `node tools/teacher-resources/apcsa-build.js` and `node tools/apcsa/lock.js` (answer keys, needs the answer-key secret).
 The AI coach is off (`CSAC.AI_HINTS = false`) until `assets/ai/apcsa.json` and the learnHelp function support the course.
+Each lesson can have a hands-on lab in `labs/u1.js` ... `u4.js` (attached by lesson id): predict and run, fix it, extend it,
+then an AP-style free-response question with points and rubrics. Students see it on the lesson's 🧪 Lab step (notes saved in
+the browser); teachers get `lab.html` (printable) and the answers and rubrics inside the locked answer key.
 
 ## App Builder (grades 6 to 12)
 

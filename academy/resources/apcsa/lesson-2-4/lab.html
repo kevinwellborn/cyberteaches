@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 2.4 Lab · Grade Calculator</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 2.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 2.4 lab · about 35 minutes</span><h1>Grade Calculator</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">A grade calculator turns a score into a letter. You will use if / else if / else chains and nested ifs. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict the letter for 95, 85, 72 and 40, then run it with each.</p><pre class="labcode">int s = 85;
+String g;
+if (s &gt;= 90) g = &quot;A&quot;;
+else if (s &gt;= 80) g = &quot;B&quot;;
+else if (s &gt;= 70) g = &quot;C&quot;;
+else g = &quot;F&quot;;
+System.out.println(g);</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>This version gives "C" for a score of 95. Fix the order of the conditions.</p><pre class="labcode">if (s &gt;= 70) g = &quot;C&quot;;
+else if (s &gt;= 80) g = &quot;B&quot;;
+else if (s &gt;= 90) g = &quot;A&quot;;
+else g = &quot;F&quot;;</pre><p class="hint"><b>Hint:</b> In an else-if chain, the first true condition wins.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Add plus grades: within an A, B or C, a score ending in 7, 8 or 9 (like 88) gets a "+". Use a nested if.</p><p class="hint"><b>Hint:</b> Use s % 10 >= 7.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (4 points)</span><p>A parking garage charges: first hour free; up to 3 hours costs $4; more than 3 hours costs $4 plus $2 for each extra hour; over 10 hours is a flat $20. Write the static method parkingFee for a whole number of hours.</p><pre class="labcode">public static int parkingFee(int hours)</pre>
+  <p class="hint"><b>Support:</b> Check the ranges in order: hours <= 1, hours <= 3, hours <= 10, else.</p>
+  <p><b>(a)</b> Write parkingFee. <span class="pts">4 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> parkingFee(1) = 0, (3) = 4, (5) = 8, (10) = 18, (11) = 20.</p></div>
+</section>
+</body></html>

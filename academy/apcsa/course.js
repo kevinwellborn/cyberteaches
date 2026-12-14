@@ -180,7 +180,7 @@ function renderReview(u){
 // ---------- learn ----------
 function stepsBar(L, at){
   return `<nav class="steps" aria-label="Lesson steps"><a href="#L${L.id}" class="${at === 0 ? 'on' : ''}" title="Learn">📖</a>${L.challenges.map(c =>
-    `<a href="#L${L.id}/${c.n}" class="s${data.stars[c.key] || 0}${at === c.n ? ' on' : ''}" title="Challenge ${c.n}${data.stars[c.key] ? ': ' + data.stars[c.key] + ' stars' : ''}">${c.n}</a>`).join('')}</nav>`;
+    `<a href="#L${L.id}/${c.n}" class="s${data.stars[c.key] || 0}${at === c.n ? ' on' : ''}" title="Challenge ${c.n}${data.stars[c.key] ? ': ' + data.stars[c.key] + ' stars' : ''}">${c.n}</a>`).join('')}${L.lab ? `<a href="#L${L.id}/lab" class="labstep${at === 'lab' ? ' on' : ''}" title="Lab">🧪 Lab</a>` : ''}</nav>`;
 }
 function renderLearn(L){
   const v = CSAC.VIDEOS[L.id] || {}, u = CSAC.unitOf(L.unit);
@@ -190,7 +190,7 @@ function renderLearn(L){
     <div class="grid2"><div>
       <div class="goal"><b>Goal:</b> ${L.goal}</div>
       ${L.learn.map(s => `<section class="card"><h2>${esc(s.h)}</h2>${s.html}${s.scene ? scene(s.scene) : ''}${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}</section>`).join('')}
-      <div class="check" style="margin-top:18px"><a class="btn primary" href="#L${L.id}/1" id="startBtn">${CSAC.solved(data.stars, L.id) ? 'Go to the challenges' : 'Start the challenges'} →</a><span class="muted">${L.challenges.length} challenges</span></div>
+      <div class="check" style="margin-top:18px"><a class="btn primary" href="#L${L.id}/1" id="startBtn">${CSAC.solved(data.stars, L.id) ? 'Go to the challenges' : 'Start the challenges'} →</a><span class="muted">${L.challenges.length} challenges${L.lab ? ', then a hands-on lab' : ''}</span></div>
     </div><aside>
       ${v.short ? `<section class="card"><h2>Watch</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.short}" title="CyberTeaches video for Lesson ${L.id}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
         ${v.long ? `<p class="muted" style="font-size:15px;margin:0">Want more? Watch the longer video at home: <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">${esc(L.title)} explained</a>.</p>` : ''}</section>` : ''}
@@ -365,6 +365,37 @@ function sparkle(){
   document.body.appendChild(box); setTimeout(() => box.remove(), 2200);
 }
 
+// ---------- lab: hands-on practice in a Java editor, building up to a free-response question ----------
+// L.lab = {title, minutes, setup, steps: [{kind: 'run'|'fix'|'extend', task, code, hint, answer}], frq: {prompt, code, support, parts: [{q, pts, answer, rubric}], checklist}}
+// Answers and rubrics are not shown here: they are in the teacher's locked answer key. Student notes stay in this browser.
+const LAB_KINDS = {run: ['1', 'Predict and run'], fix: ['2', 'Fix it'], extend: ['3', 'Extend it']};
+function renderLab(L){
+  const lab = L.lab, F = lab.frq, notes = (data.labs = data.labs || {})[L.id] = data.labs[L.id] || {};
+  const box = (id, label, rows, ph) => `<textarea class="labnote" data-k="${id}" rows="${rows || 4}" maxlength="4000" aria-label="${esc(label)}" placeholder="${esc(ph || '')}" spellcheck="false">${esc(notes[id] || '')}</textarea>`;
+  const pts = F.parts.reduce((t, p) => t + p.pts, 0);
+  app.innerHTML = `<div style="${uStyle(L.unit)}">
+    <div class="lhead"><div><span class="kick">LESSON ${L.id} · ${esc(L.title).toUpperCase()}</span><h1>🧪 Lab: ${esc(lab.title)}</h1></div><span class="spacer"></span><a class="btn small" href="#L${L.id}">📖 Learn</a><a class="btn small" href="#home">All lessons</a></div>
+    ${stepsBar(L, 'lab')}
+    <div class="goal"><b>About ${lab.minutes || 40} minutes.</b> ${esc(lab.setup)} Open any Java editor (your class IDE or an online Java compiler) and work through the levels in order. Write your notes in the boxes; they are saved in this browser.</div>
+    ${lab.steps.map((st, i) => { const k = LAB_KINDS[st.kind] || ['', st.kind]; return `<section class="card labcard">
+      <span class="label">Level ${k[0]} · ${k[1]}</span><p>${st.task}</p>${st.code ? scene({code: st.code}) : ''}
+      ${st.hint ? `<details class="labhint"><summary>Hint</summary><p>${st.hint}</p></details>` : ''}
+      ${box('s' + i, 'Notes for level ' + k[0], st.kind === 'run' ? 3 : 6, {run: 'My prediction, then what it really printed', fix: 'What the bug was and my fixed code', extend: 'My new code and what it printed'}[st.kind])}</section>` }).join('')}
+    <section class="card labcard frq">
+      <span class="label">Level 4 · Free response (${pts} points)</span>
+      <p>${F.prompt}</p>${F.code ? scene({code: F.code}) : ''}
+      ${F.support ? `<div class="tip">🪜 <b>Support:</b> ${F.support}</div>` : ''}
+      ${F.parts.map((p, i) => `<div class="frqpart"><p><b>(${'abcd'[i]})</b> ${p.q} <small class="muted">(${p.pts} point${p.pts === 1 ? '' : 's'})</small></p>${box('f' + i, 'Answer to part ' + 'abcd'[i], 8, 'Write your answer here')}</div>`).join('')}
+      ${F.checklist ? `<div class="note"><b>Check your answer:</b><ul>${F.checklist.map(c => `<li>${esc(c)}</li>`).join('')}</ul></div>` : ''}
+      <div class="check"><button class="btn" id="labCopy" type="button">Copy my answers</button><button class="btn" id="labPrint" type="button">Print</button><span class="muted" id="labSaved"></span></div>
+    </section></div>`;
+  app.querySelectorAll('.labnote').forEach(t => t.oninput = () => { notes[t.dataset.k] = t.value; saveLocal(); $('#labSaved').textContent = 'Saved in this browser' });
+  $('#labPrint').onclick = () => { app.querySelectorAll('details.labhint').forEach(d => d.open = true); print() };
+  $('#labCopy').onclick = () => { const txt = `Lesson ${L.id} lab: ${lab.title}\n` + lab.steps.map((st, i) => `Level ${i + 1}: ${notes['s' + i] || ''}`).concat(F.parts.map((p, i) => `(${'abcd'[i]}) ${notes['f' + i] || ''}`)).join('\n\n');
+    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => $('#labSaved').textContent = 'Copied. Paste it into your class assignment.', () => $('#labSaved').textContent = 'Could not copy. Select the text and copy it yourself.') };
+  scrollTo(0, 0);
+}
+
 // ---------- lesson done ----------
 function renderDone(L){
   saveCloud(true);
@@ -378,7 +409,7 @@ function renderDone(L){
       : `<h1 style="margin:8px 0">Almost there</h1><p>You solved ${solved} of ${n} challenges. Finish the rest to complete the lesson: ${left.map(c => `<a href="#L${L.id}/${c.n}">${c.n}</a>`).join(', ')}.</p>`}
     ${L.recap ? `<div class="note" style="text-align:left"><b>Remember:</b> ${L.recap}</div>` : ''}
     <div class="acts">${solved === n && next ? (isLocked(next.id) ? `<span class="btn" aria-disabled="true">🔒 Lesson ${next.id} is locked</span>` : `<a class="btn primary" href="#L${next.id}">Next: Lesson ${next.id} →</a>`) : ''}
-      <a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
+      ${L.lab ? `<a class="btn${solved === n ? '' : ' primary'}" href="#L${L.id}/lab">🧪 Do the lab</a>` : ''}<a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
   if(solved === n) sparkle();
   scrollTo(0, 0);
 }
@@ -392,7 +423,7 @@ function route(){
       app.innerHTML = `<div class="locknote card"><h1>🔒 Unit ${rv[1]} Review is locked</h1><p>It opens when your teacher opens a lesson in Unit ${rv[1]}.</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
     return renderReview(+rv[1]);
   }
-  const m = location.hash.match(/^#L(\d\.\d+)(?:\/(\d+|done))?$/);
+  const m = location.hash.match(/^#L(\d\.\d+)(?:\/(\d+|done|lab))?$/);
   if(!m){ renderHome(); return }
   const L = CSAC.get(m[1]);
   if(!L){ location.hash = 'home'; return }
@@ -403,6 +434,7 @@ function route(){
   }
   if(!m[2]) return renderLearn(L);
   if(m[2] === 'done') return renderDone(L);
+  if(m[2] === 'lab') return L.lab ? renderLab(L) : (location.hash = 'L' + L.id);
   const c = L.challenges[+m[2] - 1];
   if(!c){ location.hash = 'L' + L.id; return }
   renderChallenge(L, c);
