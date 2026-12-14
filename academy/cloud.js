@@ -41,6 +41,7 @@
           if(Cloud.profile && Cloud.profile.classCode) rememberClass(u.uid, Cloud.profile);
           if(!Cloud.profile) Cloud.profile = {...recallClass(u.uid)};
           await classAI(u, Cloud.profile.classCode);
+          if(!Cloud.profileFailed) syncReviews(u, Cloud.profile);   // in the background; the page doesn't wait
         } else classAI(null);
         Cloud.ready = true; emit();
       });
@@ -341,6 +342,47 @@
     Cloud.profile = {...Cloud.profile, apn: {...((Cloud.profile || {}).apn || {}), ...apn}};
   };
 
+  // Review and study guide scores go to the student's record AND the class roster row the teacher reads, in ONE commit,
+  // so the student can never have a score that the teacher doesn't see (2026-12-14: some scores reached users/{uid}
+  // but not the roster, or nothing at all, on the school network). If the SDK's commit hasn't finished in 10 seconds
+  // (school filters can hold back its connection), the same two writes go as a plain HTTPS request (Cloud.restUpdate's route).
+  const reviewRest = (uid, cc, base, key, entry) => {
+    const name = p => `projects/${cfg.projectId}/databases/(default)/documents/${p}`;
+    const plain = {...entry}; delete plain.at; delete plain.written;   // at = server time below; written is cleared by replacing the map
+    const one = p => ({update: {name: name(p), fields: {name: toVal(base.name), email: toVal(base.email), review: {mapValue: {fields: {[key]: toVal(plain)}}}}},
+      updateMask: {fieldPaths: ['name', 'email', 'review.' + key]},
+      updateTransforms: [{fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME'}, {fieldPath: 'review.' + key + '.at', setToServerValue: 'REQUEST_TIME'}]});
+    return restCall('POST', ':commit', '', {writes: [one('users/' + uid), ...(cc ? [one(`classes/${cc}/students/${uid}`)] : [])]});
+  };
+  const saveReviewKey = async (uid, cc, base, key, entry) => {
+    const b = db.batch(), data = {...base, review: {[key]: entry}};
+    b.set(db.collection('users').doc(uid), data, {merge: true});
+    if(cc) b.set(db.collection('classes').doc(cc).collection('students').doc(uid), data, {merge: true});
+    let timer; const slow = new Promise(r => { timer = setTimeout(() => r('slow'), 10000) });
+    const sdk = b.commit();
+    const first = await Promise.race([sdk.then(() => 'ok'), slow]).finally(() => clearTimeout(timer));
+    if(first === 'ok') return;
+    sdk.catch(e => console.error('SDK review save', e));   // it may still land later: same values, so no harm
+    await reviewRest(uid, cc, base, key, entry);
+  };
+  // Older saves wrote the student's record first and the roster second, so a dropped connection could leave a score
+  // the teacher can't see. Once per change, copy the student's review scores to their roster row (a deep merge: the
+  // teacher's written-answer grades on the roster stay). Runs when the account loads on any page.
+  const reviewSig = r => JSON.stringify(Object.keys(r).sort().map(k => [k, r[k] && r[k].tries, r[k] && r[k].at && r[k].at.seconds]));
+  async function syncReviews(u, p){
+    const cc = p && p.classCode, r = p && p.review;
+    if(!cc || !r || !Object.keys(r).length || !isStudentAcct(u)) return;
+    const mark = 'ct-revsync-' + u.uid + '-' + cc, sig = reviewSig(r);
+    try { if(localStorage.getItem(mark) === sig) return } catch(e){}
+    const ref = db.collection('classes').doc(cc).collection('students').doc(u.uid);
+    try {
+      const row = await ref.get(), have = (row.exists && row.data().review) || {};
+      const missing = Object.keys(r).filter(k => !have[k] || (have[k].tries || 0) < (r[k].tries || 0));
+      if(missing.length) await ref.set({review: Object.fromEntries(missing.map(k => [k, r[k]]))}, {merge: true});
+      try { localStorage.setItem(mark, sig) } catch(e){}
+    } catch(e){ console.error('Could not copy review scores to the class roster', e) }
+  }
+
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.
@@ -353,9 +395,8 @@
     const base = who();
     // A new turn-in clears the teacher's grade for the written answers (review.uN.written, saved by the learnHelp function).
     const stored = answers ? {...entry, written: firebase.firestore.FieldValue.delete()} : entry;
-    await db.collection('users').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
-    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
+    await saveReviewKey(uid, cc, base, key, stored);
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };
@@ -368,9 +409,8 @@
     const entry = {score, total, first: !reset && prev.first != null ? prev.first : score, best: Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
       at: firebase.firestore.FieldValue.serverTimestamp()};
     const base = who();
-    await db.collection('users').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
-    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
+    await saveReviewKey(uid, cc, base, key, entry);
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };
