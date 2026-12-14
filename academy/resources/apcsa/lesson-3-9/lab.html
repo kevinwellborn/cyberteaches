@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 3.9 Lab · This Object, Right Here</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 3.9</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 3.9 lab · about 35 minutes</span><h1>This Object, Right Here</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">this refers to the object running the method. You will use it to set fields, call other constructors and pass the current object. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict the output, then run.</p><pre class="labcode">public class Pet
+{
+    private String name;
+    private int age;
+    public Pet(String name, int age) { this.name = name; this.age = age; }
+    public Pet(String name) { this(name, 0); }
+    public String toString() { return name + &quot; (&quot; + age + &quot;)&quot;; }
+}
+// In main:
+System.out.println(new Pet(&quot;Rex&quot;));</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>This class does not compile. Fix it.</p><pre class="labcode">public static String describe()
+{
+    return this.name;
+}</pre><p class="hint"><b>Hint:</b> Does a static method have a this?</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Add a method boolean olderThan(Pet other) and use this.age in it.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (5 points)</span><p>Write a Team class for a sports league. A team has a name, wins and losses. Teams play games against other teams.</p>
+  
+  <p><b>(a)</b> Write the instance variables and two constructors: Team(String name, int wins, int losses) using this, and Team(String name), which calls the first with 0 wins and 0 losses. <span class="pts">2 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p><b>(b)</b> Write beat(Team other): this team wins and other loses. Write winPct(), which returns wins / games as a double (0.0 if no games). <span class="pts">3 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> After a.beat(b), is a 1-0 and b 0-1? · Did you cast to double before dividing?</p></div>
+</section>
+</body></html>

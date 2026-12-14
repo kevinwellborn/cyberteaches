@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 2.12 Lab · Counting the Work</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.labcode{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.lvl{border-top:2px solid var(--lv);margin-top:14px;padding-top:6px}.lvl .label{color:var(--lv)}
+.hint{font-size:13px;color:#4a5a6a}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 2.12</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="classwork.html">Classwork</a>
+  <button class="btn primary" onclick="print()">Print lab</button>
+</div>
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 2.12 lab · about 30 minutes</span><h1>Counting the Work</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <p class="instr">You will add a counter to loops to measure how many times a statement runs, and compare two ways to solve the same problem. Use any Java editor. Work through the levels in order. Students can also do this lab online on the lesson's 🧪 Lab step.</p>
+  <div class="lvl"><span class="label">Level 1 · Predict and run</span><p>Predict both counts, then run it.</p><pre class="labcode">int a = 0, b = 0;
+for (int i = 0; i &lt; 20; i++) a++;
+for (int i = 0; i &lt; 20; i++)
+    for (int j = 0; j &lt; 20; j++) b++;
+System.out.println(a + &quot; &quot; + b);</pre><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 2 · Fix it</span><p>This code should count how many times the inner statement runs, but it resets the counter. Fix it.</p><pre class="labcode">for (int i = 0; i &lt; 5; i++)
+{
+    int count = 0;
+    for (int j = 0; j &lt; i; j++) count++;
+}
+System.out.println(count);</pre><p class="hint"><b>Hint:</b> Where must count be declared so it keeps its value and is visible after the loop?</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+  <div class="lvl"><span class="label">Level 3 · Extend it</span><p>Find the sum 1 + 2 + ... + n two ways: with a loop, and with n * (n + 1) / 2. Count the additions the loop does for n = 10, 100 and 1000.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div>
+</section>
+<section class="page">
+  <div class="lvl" style="margin-top:0"><span class="label">Level 4 · Free response (3 points)</span><p>Method A checks every pair (i, j) with nested loops from 1 to n. Method B uses one loop from 1 to n. For n = 50, give the number of times the inner statement runs in each, and explain which method is more efficient and why.</p>
+  <p class="hint"><b>Support:</b> Nested loops each to n run n × n times. One loop to n runs n times.</p>
+  <p><b>(a)</b> Give the counts for n = 50. <span class="pts">2 pts</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p><b>(b)</b> Explain which is more efficient and why. <span class="pts">1 pt</span></p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div>
+  <p class="hint"><b>Check your answer:</b> Did you multiply for nested loops? · Did you explain using the counts, not just &quot;it is shorter&quot;?</p></div>
+</section>
+</body></html>
