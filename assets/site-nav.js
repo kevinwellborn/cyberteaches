@@ -76,6 +76,23 @@
     document.documentElement.style.overflow = 'hidden';
     a.focus();
   }
-  function start() { init(); studentLock(); helpChat(); }
+  // Backup videos (assets/video-backup.js): only on pages that show a YouTube video or link, now or later.
+  function videoBackup() {
+    var sel = 'iframe[src*="youtu"],a[href*="youtube.com/watch"],a[href*="youtu.be/"]';
+    function load() {
+      if (window.CT_VIDEO_BACKUP_LOADED || document.getElementById('ct-vb')) return true;
+      if (!document.querySelector(sel)) return false;
+      var s = document.createElement('script'); s.id = 'ct-vb'; s.defer = true; s.src = '/assets/video-backup.js?v=1';
+      document.head.appendChild(s);
+      return true;
+    }
+    if (load() || !window.MutationObserver) return;
+    var t = 0, mo = new MutationObserver(function () {
+      clearTimeout(t); t = setTimeout(function () { if (load()) mo.disconnect(); }, 200);
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 60000);
+  }
+  function start() { init(); studentLock(); helpChat(); videoBackup(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
