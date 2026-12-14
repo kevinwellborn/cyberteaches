@@ -102,7 +102,7 @@ function renderHome(){
   <span class="k">RETURN</span> <span class="s">"5 on the exam"</span>
 }</pre></div>
     </section>
-    ${CSPC.INTRO_VIDEO ? `<section class="introvid" aria-label="Intro video"><h2>▶ Watch: Start here with AP Computer Science Principles</h2><p class="muted">A short CyberTeaches intro to the AP CSP course and the five Big Ideas.</p><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${CSPC.INTRO_VIDEO}" title="AP Computer Science Principles intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>` : ''}
+    ${CSPC.INTRO_VIDEO ? `<section class="introvid" aria-label="Intro video"><h2>▶ Watch: What is the AP CSP Classroom Edition?</h2><p class="muted">A 3-minute tour of the course: lessons, Python practice, projects, the Create task and the Teacher Dashboard.</p><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${CSPC.INTRO_VIDEO}" title="AP CSP Classroom Edition intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>` : ''}
     <section class="rankcard"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">Your rank</span><h2>${esc(r.name)}</h2>
       <div class="bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
       <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
