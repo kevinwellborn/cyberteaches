@@ -76,7 +76,7 @@
   // Free tier (Kevin 2026-12-07): all of Unit 1 is free for everyone. Units 2-5 need a teacher's class (teachers and
   // parents/homeschools register for a free account first). Class lesson locks: classes/{code}.cspOpen = lesson ids the
   // teacher opened; a class that never set it has all of Unit 1 open.
-  CSPC.INTRO_VIDEO = 'H68TVGCd5QA'; // "AP Computer Science Principles: Start Here" (CyberTeaches)
+  CSPC.INTRO_VIDEO = 'YzpFw_QF9nA'; // "AP CSP Classroom Edition" intro (CyberTeaches, 2026-12-14; replaced Start Here H68TVGCd5QA)
 CSPC.FREE_UNIT = 1;
   CSPC.FIRST = '1.1';
   CSPC.freeIds = () => CSPC.OUTLINE.filter(o => o.unit === CSPC.FREE_UNIT).map(o => o.id);
