@@ -8,6 +8,7 @@
 // node tools/apcsa/lock.js encrypts it into lesson-1-1/answer-key.enc.json with the answer-key secret (approved teachers open it).
 //   node tools/teacher-resources/apcsa-build.js
 const fs = require('fs'), path = require('path');
+const { addTag } = require('../video-backup/tag'); // backup videos on slides + lesson plans
 const ROOT = path.join(__dirname, '../..'), APC = path.join(ROOT, 'academy/apcsa'), OUT = path.join(ROOT, 'academy/resources/apcsa'), KEYS = path.join(ROOT, 'tools/apcsa/keys');
 require(path.join(APC, 'units.js'));
 fs.readdirSync(path.join(APC, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'lessons', f)));
@@ -577,8 +578,8 @@ fs.mkdirSync(OUT, {recursive: true}); fs.mkdirSync(KEYS, {recursive: true});
 fs.writeFileSync(path.join(OUT, 'index.html'), indexPage());
 for (const L of CSAC.LESSONS) {
   const dir = path.join(OUT, slug(L.id)); fs.mkdirSync(dir, {recursive: true});
-  fs.writeFileSync(path.join(dir, 'lesson-plan.html'), lessonPlan(L));
-  fs.writeFileSync(path.join(dir, 'slides.html'), slides(L));
+  fs.writeFileSync(path.join(dir, 'lesson-plan.html'), addTag(lessonPlan(L)));
+  fs.writeFileSync(path.join(dir, 'slides.html'), addTag(slides(L)));
   if (L.lab) fs.writeFileSync(path.join(dir, 'lab.html'), labPage(L));
   const cw = classwork(L);
   fs.writeFileSync(path.join(dir, 'classwork.html'), cw.html);

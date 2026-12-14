@@ -18,3 +18,4 @@ tools/apnetworking/keys/
 
 # AP CSA Classroom Edition plain answer keys: encrypt with node tools/apcsa/lock.js, commit only answer-key.enc.json
 tools/apcsa/keys/
+tools/video-backup/.bunny
