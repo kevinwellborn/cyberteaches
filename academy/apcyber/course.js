@@ -169,6 +169,81 @@ function renderReview(u){
   scrollTo(0, 0);
 }
 
+// ---------- Semester 1 Final study guide (academy/apcyber/final-guide.js, route #G1) ----------
+// Opens like the unit reviews (when a lesson of Units 1-3 is open), unless the teacher closed it (classes/{code}.cyGuideOff).
+// Review of each lesson's big idea and words, then a practice set in the final's style with NEW questions (answers and reasons
+// show after "Check my answers"), and 2 written practice questions with AI feedback and sample answers.
+// The practice score (out of 100) is saved as review.gcyf1 (Cloud.saveGuide, with the "Left page" count from academy/focus.js).
+const GX = () => CY.FGUIDE;
+const guideOpen = () => staff || (FX() && FX().units.some(reviewOpen) && !(inClass && classDoc && classDoc.cyGuideOff));
+const guideEntry = () => (((Cloud && Cloud.profile && Cloud.profile.review) || {})['g' + GX().key]) || null;
+function guideRow(){
+  if(!GX()) return '';
+  const G = GX(), e = guideEntry();
+  if(!guideOpen()) return `<div class="lessonrow locked review"><span class="num">📘</span><span class="t"><b>${esc(G.title)}</b><small>${inClass && classDoc && classDoc.cyGuideOff ? 'Your teacher has not opened it yet.' : 'Opens with the Unit 1 to 3 lessons.'}</small></span><span class="st">🔒 Locked</span></div>`;
+  return `<a class="lessonrow review${e && e.best >= 80 ? ' done' : ''}" href="#G1"><span class="num">📘</span><span class="t"><b>${esc(G.title)}</b><small>Review Units ${G.units.join(', ')}: big ideas, words, ${G.mc.length} practice questions and ${G.written.length} written answers</small></span>
+    <span class="st">${e ? `Best <span class="sc" title="Best practice score out of 100">${e.best}</span>` : 'Not done yet'}</span></a>`;
+}
+function renderGuide(){
+  const G = GX(), e = guideEntry(), tries = e ? e.tries || 0 : 0, seed = finalUid() + ':g:' + tries;
+  document.title = `${G.title} | AP Cybersecurity Classroom Edition`;
+  const blocks = [], seen = {};
+  G.mc.forEach(q => { if(!q.set){ blocks.push({qs: [q]}); return } if(!seen[q.set]){ seen[q.set] = {set: q.set, qs: []}; blocks.push(seen[q.set]) } seen[q.set].qs.push(q) });
+  const order = q => shuffle(q.a.map((_, i) => i), hash(seed + q.id));
+  let num = 0;
+  const qHtml = q => { const k = num++; return `<li data-id="${q.id}" value="${k + 1}"><div class="q">${q.q} <small class="muted">(Lesson ${q.l})</small></div>
+    <div class="ropts">${order(q).map(i => `<label><input type="radio" name="${q.id}" value="${i}"> <span>${q.a[i]}</span></label>`).join('')}</div><p class="rfb"></p></li>` };
+  const ai = window.CTAI && CTAI.on(), wkey = 'ct-cyfg-' + finalUid();
+  let wdraft = {}; try { wdraft = JSON.parse(localStorage.getItem(wkey) || 'null') || {} } catch(x){}
+  const teacherWord = staff ? `<p class="note">For teachers: <a class="btn small" href="../resources/apcyber/final-study-guide/study-guide-digital.docx" download="semester-1-final-study-guide-digital.docx">⬇ Digital copy (Word) for Google Classroom</a> <button class="btn small" id="fgKey" type="button">Answer key (Word)</button></p>` : '';
+  app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">AP CYBERSECURITY · UNITS ${G.units.join(', ')}</span><h1>${esc(G.title)}</h1></div><span class="spacer"></span><button class="btn small" id="printBtn" type="button">🖨️ Print</button><a class="btn small" href="#home">All lessons</a></div>
+    ${teacherWord}
+    <p class="muted">Get ready for the ${esc(FX() ? FX().title : 'final exam')}. Read the big ideas and words, then try the practice questions. They are in the same style as the final (scenarios, logs, rule lists), but they are different questions. ${e ? `Your best practice score: <b>${e.best}</b> out of 100 (${plural(e.tries, 'try')}).` : ''}</p>
+    ${G.units.map(u => { const unit = CY.unitOf(u), ls = CY.LESSONS.filter(L => L.unit === u);
+      return `<section class="card" style="${uStyle(u)}"><h2>Unit ${u}: ${esc(unit.title)}</h2>${ls.map(L => `<details class="guide"><summary><b>Lesson ${L.id}: ${esc(L.title)}</b></summary>
+        <p><b>Big idea:</b> ${esc(L.recap)}</p><ul class="gvocab">${L.vocab.map(w => `<li><b>${esc(w[0])}</b>: ${esc(w[1])}${w[2] ? ` <small lang="es">(${esc(w[2])})</small>` : ''}</li>`).join('')}</ul></details>`).join('')}</section>` }).join('')}
+    <section class="card"><h2>📝 Practice: ${G.mc.length} questions</h2><p class="muted" style="margin-top:0">Choose the best answer. Then press <b>Check my answers</b> to see what is right and why. You can try again.</p>
+      <ol class="rq fxq">${blocks.map(b => b.set ? `</ol><div class="fxset"><p class="fxsetlab">Questions ${num + 1} to ${num + b.qs.length} are about this scenario.</p>${G.sets[b.set]}<ol class="rq fxq">${b.qs.map(qHtml).join('')}</ol></div><ol class="rq fxq">` : b.qs.map(qHtml).join('')).join('')}</ol>
+      <h3 class="wq-h">✍️ Written practice</h3><p class="muted" style="margin-top:0">Answer each part in full sentences. Use the sentence starter if it helps.${ai ? ' Press <b>Get AI feedback</b> to see which ideas you have so far.' : ''} After you check, you can see a sample answer.</p>
+      <ol class="rq wq">${G.written.map((q, i) => `<li><p class="q">${esc(q.q)}</p><p class="muted" style="margin:4px 0"><b>Sentence starter:</b> ${esc(q.frame)}</p>
+        <textarea id="gw${i}" rows="6" maxlength="1500" aria-label="Written practice ${i + 1}">${esc(wdraft['qo' + i] || '')}</textarea><div class="ctai-frq" data-part="${i}"></div>
+        <details class="fgsample" hidden><summary>Sample answer and what earns each point</summary><ol>${q.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol><p><b>Sample:</b> ${esc(q.sample)}</p></details></li>`).join('')}</ol>
+      <div class="check"><button class="btn primary" id="fgCheck" type="button">Check my answers</button><span class="muted" id="fgLeft"></span></div><div id="fgResult"></div></section></div>`;
+  app.querySelectorAll('.fxq:empty').forEach(o => o.remove());
+  $('#printBtn').onclick = () => { app.querySelectorAll('details.guide').forEach(d => d.open = true); print() };
+  const kb = $('#fgKey'); if(kb) kb.onclick = () => window.KeyLock ? KeyLock.run(kb, () => KeyLock.download('../resources/apcyber/final-study-guide/', 'semester-1-final-study-guide-answer-key.docx')) : null;
+  const left = () => { const n = G.mc.filter(q => !app.querySelector(`input[name="${q.id}"]:checked`)).length; $('#fgLeft').textContent = n ? plural(n, 'question') + ' left' : 'All answered'; return n };
+  app.querySelector('.finalwrap .fxq').closest('.card').onchange = left; left();
+  G.written.forEach((q, i) => { $('#gw' + i).oninput = () => { const a = {}; G.written.forEach((x, j) => { const v = $('#gw' + j).value.trim(); if(v) a['qo' + j] = v.slice(0, 1500) }); try { localStorage.setItem(wkey, JSON.stringify(a)) } catch(x){} } });
+  if(ai) CTAI.frq(app.querySelector('.wq'), {exam: 'cyfguide-1', answer: p => $('#gw' + p).value, note: 'The AI coach can make mistakes. This is practice: it is not graded.'});
+  const fkey = 'g' + G.key;   // the same key Cloud.saveGuide uses, so the "Left page" count goes with the score
+  if(!staff && inClass && Cloud && Cloud.user && window.Focus) Focus.start(fkey, {active: () => location.hash === '#G1' && !!$('#fgCheck') && !$('#fgCheck').disabled});
+  $('#fgCheck').onclick = () => {
+    if(window.Focus) Focus.pause();
+    const goOn = !left() || confirm('Some questions have no answer. Check anyway?'); if(window.Focus) Focus.resume(); if(!goOn) return;
+    let right = 0; const missLessons = {};
+    G.mc.forEach(q => { const li = app.querySelector(`li[data-id="${q.id}"]`), sel = app.querySelector(`input[name="${q.id}"]:checked`), ok = sel && +sel.value === q.c;
+      if(ok) right++; else missLessons[q.l] = (missLessons[q.l] || 0) + 1;
+      li.classList.toggle('right', !!ok); li.classList.toggle('wrong', !ok);
+      li.querySelector('.rfb').innerHTML = (ok ? '✅ Right. ' : `❌ The answer is: <b>${q.a[q.c]}</b>. `) + (q.why || '') });
+    const score = Math.round(right / G.mc.length * 100);
+    app.querySelectorAll('.fgsample').forEach(d => d.hidden = false);
+    $('#fgCheck').disabled = true; app.querySelectorAll('.fxq input').forEach(i => i.disabled = true);
+    const weak = Object.keys(missLessons).sort((a, b) => CY.order(a) - CY.order(b));
+    const save = !staff && Cloud && Cloud.user && Cloud.saveGuide;
+    $('#fgResult').innerHTML = `<div class="card donebox" style="margin-top:14px"><h2>${score >= 90 ? '🏆' : score >= 70 ? '👍' : '📘'} ${right} of ${G.mc.length} right: ${score} / 100</h2>
+      <p>${score >= 90 ? 'Excellent! You are ready for the final.' : score >= 70 ? 'Good work. Review the lessons below, then try again.' : 'Read the big ideas and words again, then try once more.'}</p>
+      ${weak.length ? `<p><b>Review:</b> ${weak.map(id => { const L = CY.get(id); return `<a href="#L${id}">${id} ${esc(L ? L.title : '')}</a>` }).join(', ')}</p>` : ''}
+      <p class="muted">Look at the sample written answers under each written question.</p><p id="fgSaved" class="muted">${save ? 'Saving your score…' : staff ? 'Teacher preview: not saved.' : 'Sign in to send your score to your teacher.'}</p>
+      <div class="acts"><button class="btn" id="fgAgain" type="button">Try again (new order)</button><a class="btn primary" href="#home">All lessons</a></div></div>`;
+    $('#fgAgain').onclick = () => renderGuide();
+    if(save) Cloud.saveGuide(G.key, {score, total: 100}).then(() => { if(window.Focus) Focus.finish(fkey); const s = $('#fgSaved'); if(s) s.textContent = '✓ Your score was sent to your teacher.' },
+      x => { console.error('Could not save the study guide score', x); const s = $('#fgSaved'); if(s) s.textContent = 'Your score could not be sent. Check your internet and try again.' });
+    $('#fgResult').scrollIntoView({behavior: 'smooth', block: 'center'});
+  };
+  scrollTo(0, 0);
+}
+
 // ---------- Semester 1 Final Exam (academy/apcyber/final.js, route #F1) ----------
 // Opens only when the teacher opens it for the class (classes/{code}.cyOpen includes 'F1'); teachers and the admin can
 // always preview it (with a "Show answer key" switch), but their answers are not saved. One turn-in per student: the
@@ -189,7 +264,7 @@ function finalRow(){
   const w = e && e.written && e.written.scores ? e.written : null, fin = e && w ? F.finalScore(e.score, wSum(w.scores), wSum(w.max)) : null;
   return `<section class="unit finalsec"><div class="uhead"><span class="ubadge">🎓</span><div><h2>${esc(F.title)}: Units ${F.units.join(', ').replace(/, (\d)$/, ' and $1')}</h2>
     <p>${F.count()} AP-style multiple-choice questions with scenarios (logs, rules, risk tables) and ${F.written.length} written answers. About ${F.minutes} minutes.</p></div></div>
-    ${open ? `<a class="lessonrow review${e && !finalRetake(e) ? ' done' : ''}" href="#F1"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${e && !finalRetake(e) ? 'Turned in. Open it to see your score.' : finalRetake(e) ? 'Your teacher allowed a retake.' : staff ? 'Teacher preview: your answers are not saved. Turn on the answer key inside.' : 'Your teacher opened the exam. Take it in one sitting.'}</small></span>
+    ${guideRow()}${open ? `<a class="lessonrow review${e && !finalRetake(e) ? ' done' : ''}" href="#F1"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${e && !finalRetake(e) ? 'Turned in. Open it to see your score.' : finalRetake(e) ? 'Your teacher allowed a retake.' : staff ? 'Teacher preview: your answers are not saved. Turn on the answer key inside.' : 'Your teacher opened the exam. Take it in one sitting.'}</small></span>
       <span class="st">${e ? (fin != null ? `Final <span class="sc" title="Final score out of 100">${fin}</span>` : e.score == null ? 'Turned in' : `Part A <span class="sc" title="Multiple choice score out of 100">${e.score}</span>`) : 'Not taken yet'}</span></a>`
     : `<div class="lessonrow locked review" title="${esc(finalLockMsg())}"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${esc(finalLockMsg())}</small></span><span class="st">🔒 Locked</span></div>`}</section>`;
 }
@@ -585,6 +660,12 @@ function route(){
       if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
       app.innerHTML = `<div class="locknote card"><h1>🔒 Unit ${rv[1]} Review is locked</h1><p>It opens when your teacher opens a lesson in Unit ${rv[1]}.</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
     return renderReview(+rv[1]);
+  }
+  if(CY.FGUIDE && location.hash === '#G1'){
+    if(!guideOpen()){
+      if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
+      app.innerHTML = `<div class="locknote card"><h1>🔒 The ${esc(CY.FGUIDE.title)} is locked</h1><p>It opens with the Unit 1 to 3 lessons, when your teacher opens it.</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
+    return renderGuide();
   }
   if(CY.FINAL && location.hash === '#F1'){
     if(!finalOpen()){

@@ -67,6 +67,13 @@ function build() {
     }
   }
   {
+    // AP Cybersecurity Classroom Edition: Semester 1 Final Study Guide written practice (academy/apcyber/final-guide.js).
+    const CY = load(['academy/apcyber/units.js', 'academy/apcyber/final-guide.js'], 'CY'), G = CY.FGUIDE;
+    const parts = {};
+    G.written.forEach((q, i) => { parts[i] = {title: `Written practice ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+    out['cyfguide-1'] = {exam: `AP Cybersecurity Classroom Edition, ${G.title} (Units 1-3)`, course: 'AP Cybersecurity', kind: 'written', context: 'A study guide practice question. The scenario is in the question itself.', parts};
+  }
+  {
     // AP CSP Classroom Edition: the written questions of each unit review (academy/apcsp/written.js).
     const CSPC = load(['academy/apcsp/units.js', 'academy/apcsp/written.js'], 'CSPC');
     for (const [u, qs] of Object.entries(CSPC.WRITTEN)) {

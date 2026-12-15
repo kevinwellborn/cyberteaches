@@ -436,6 +436,36 @@
    }
   }
  },
+ "cyfguide-1": {
+  "exam": "AP Cybersecurity Classroom Edition, Semester 1 Final Study Guide (Units 1-3)",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "A study guide practice question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written practice 1",
+    "prompt": "Jasmine does homework at a busy coffee shop. She sees two networks: \"Daily_Grind\" and \"Daily_Grind_FREE\". Explain two risks of using public Wi-Fi like this, and describe two things Jasmine can do to stay safe.",
+    "points": [
+     "Names one real risk, such as an evil twin (a fake network with a similar name) set up by an attacker",
+     "Names a second, different risk, such as eavesdropping or an on-path attacker reading or changing traffic on an open network",
+     "Gives one good protection, such as asking staff which network is real, or using a trusted VPN",
+     "Gives a second, different protection, such as using only HTTPS sites, turning off auto-join, using her phone hotspot, or not logging in to important accounts"
+    ],
+    "sample": "One risk is an evil twin: \"Daily_Grind_FREE\" could be a fake network an attacker set up to catch people. Another risk is eavesdropping, because other people on an open network could read traffic that is not encrypted. To stay safe, Jasmine can ask the staff which network is real and turn on a trusted VPN. She can also turn off auto-join and use her phone hotspot for important accounts."
+   },
+   "1": {
+    "title": "Written practice 2",
+    "prompt": "A school keeps its grade server in a closet that is usually unlocked. A camera watches the hallway, but no one reviews the video. Identify one vulnerability and one threat in this story. Then recommend one preventive control and one detective control, and say what each one does.",
+    "points": [
+     "Names a vulnerability (a weakness), such as the unlocked closet or the video no one reviews",
+     "Names a threat (someone or something that could cause harm), such as a student or intruder changing grades or stealing the server",
+     "Recommends a fitting preventive control and what it does, such as a lock or badge reader that keeps people out",
+     "Recommends a fitting detective control and what it does, such as reviewed camera video, an access log, or a door alarm that alerts someone"
+    ],
+    "sample": "One vulnerability is that the closet is usually unlocked. One threat is a student or intruder who could change grades or steal the server. A preventive control is a badge lock on the closet, which lets only IT staff in. A detective control is reviewing the camera video and a door alarm, which tells someone when the door opens so they can respond."
+   }
+  }
+ },
  "cspclass-1": {
   "exam": "AP CSP Classroom Edition, Unit 1 Review: Creative Development",
   "course": "AP Computer Science Principles",
