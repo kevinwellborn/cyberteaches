@@ -12,6 +12,7 @@
     + '.ctr-card blockquote{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6;white-space:pre-line}'
     + '.ctr-card figcaption{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}'
     + '.ctr-card figcaption b{display:block;color:var(--ink);font-size:15px}'
+    + '.ctr-teach{display:block;font-size:13px;margin-top:2px}'
     + '.ctr-course{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--teal)}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
   var esc = function(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) };
@@ -20,16 +21,18 @@
     var list = ((d && d.documents) || []).map(function(doc){
       var f = doc.fields || {};
       return {rating: Math.max(1, Math.min(5, Number(f.rating && f.rating.integerValue) || 5)), text: str(f, 'text'), name: str(f, 'name'),
-        role: str(f, 'role'), school: str(f, 'school'), course: str(f, 'courseName')};
+        title: str(f, 'title'), role: str(f, 'role'), school: str(f, 'school'), course: str(f, 'courseName'),
+        classTaught: str(f, 'classTaught'), grades: str(f, 'gradesText')};
     }).filter(function(r){ return r.text && r.name });
     if (!list.length) return;
     boxes.forEach(function(box){
       var n = Number(box.getAttribute('data-limit')) || list.length;
       box.innerHTML = '<div class="ctr-grid">' + list.slice(0, n).map(function(r){
         var who = [r.role, r.school].filter(Boolean).map(esc).join(', ');
+        var teaches = [r.classTaught ? 'Teaches ' + r.classTaught : '', r.grades ? 'Grades ' + r.grades : ''].filter(Boolean).map(esc).join(' · ');
         return '<figure class="ctr-card">' + (r.course ? '<span class="ctr-course">' + esc(r.course) + '</span>' : '')
           + '<span class="ctr-stars" role="img" aria-label="' + r.rating + ' out of 5 stars">' + '★★★★★'.slice(0, r.rating) + '</span>'
-          + '<blockquote>' + esc(r.text) + '</blockquote><figcaption><b>' + esc(r.name) + '</b>' + who + '</figcaption></figure>';
+          + '<blockquote>' + esc(r.text) + '</blockquote><figcaption><b>' + esc((r.title ? r.title + ' ' : '') + r.name) + '</b>' + who + (teaches ? '<span class="ctr-teach">' + teaches + '</span>' : '') + '</figcaption></figure>';
       }).join('') + '</div>';
       var more = box.parentNode.querySelector('[data-reviews-more]');
       if (more && list.length > n) more.hidden = false;

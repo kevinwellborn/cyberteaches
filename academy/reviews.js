@@ -12,6 +12,9 @@
   const DAYS = 14, LATER_DAYS = 7, MIN_TEXT = 20, MAX_TEXT = 1000;
   const COURSE_NAMES = {rover: 'Rover Coding', python: 'Python Quest', apcyber: 'AP Cybersecurity Classroom Edition', apcsp: 'AP CSP Classroom Edition',
     apcsa: 'AP CSA Classroom Edition', apnetworking: 'AP Networking Classroom Edition', aiolympiad: 'AI Olympiad Classroom Edition', aiexplorers: 'AI Explorers Classroom Edition'};
+  const TITLES = ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Mx.', 'Coach', 'Professor'];
+  const GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'];
+  const gradesText = g => (Cloud.gradesText ? Cloud.gradesText(g) : (g || []).join(', '));
   const e = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const db = () => Cloud.db;
   const uid = () => Cloud.user && Cloud.user.uid;
@@ -36,6 +39,9 @@
 .rv-stars label.on{color:#E9B21B}.rv-stars input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
 .rv-check{display:flex!important;grid-template-columns:none!important;gap:8px!important;align-items:flex-start;font-weight:400!important}
 .rv-check input{margin-top:4px;flex:none}
+.rv-two{display:grid;grid-template-columns:140px 1fr;gap:10px}
+.rv-grades{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 12px}.rv-grades legend{font-weight:700;margin-bottom:4px}
+.rv-grades label{display:flex!important;gap:4px;align-items:center;font-weight:400!important}
 .rv-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .rv-list .rv-item{border-top:1px solid var(--line);padding:12px 0}.rv-list .rv-item:first-child{border-top:0}
 .rv-quote{white-space:pre-line;margin:6px 0;max-width:70ch}.rv-gold{color:#B8860B;letter-spacing:1px}`;
@@ -49,9 +55,10 @@
   async function mine(){ const s = await ref(uid()).get(); return s.exists ? s.data() : null }
   async function save(d){
     const now = firebase.firestore.FieldValue.serverTimestamp(), old = await mine().catch(() => null);
-    const data = {rating: d.rating, text: d.text, name: d.name, role: d.role, school: d.school, course: d.course, publish: d.publish,
-      status: 'pending', updatedAt: now, createdAt: old && old.createdAt ? old.createdAt : now};
-    if(!data.course) delete data.course;
+    const data = {rating: d.rating, text: d.text, name: d.name, title: d.title, role: d.role, school: d.school, course: d.course,
+      grades: d.grades, classTaught: d.classTaught, publish: d.publish, status: 'pending', updatedAt: now, createdAt: old && old.createdAt ? old.createdAt : now};
+    ['course', 'title', 'role', 'school', 'classTaught'].forEach(k => { if(!data[k]) delete data[k] });
+    if(!data.grades || !data.grades.length) delete data.grades;
     await ref(uid()).set(data);
     // A changed review leaves the public site until Kevin approves the new words.
     try { await pubRef(uid()).delete() } catch(x){ console.error(x) }
@@ -107,10 +114,19 @@
     if(classes.length) onClasses(classes);
   }
 
+  // What the teacher told us when they asked for dashboard access (school, grades, subject), to fill in the form.
+  let signup = null;
+  async function teacherInfo(){
+    if(signup) return signup;
+    try { const s = await db().collection('teachers').doc(uid()).get(); signup = s.exists ? s.data() : {} } catch(x){ signup = {} }
+    return signup;
+  }
   async function openForm(){
     style();
     if(current === null || current === false) current = await mine().catch(() => null);
-    const r = current || {}, u = Cloud.user;
+    const t = current ? {} : await teacherInfo();
+    const r = current || {name: t.name, school: t.school, grades: t.grades, classTaught: t.subject, role: t.role === 'parent' ? 'Homeschool parent' : ''}, u = Cloud.user;
+    const rg = r.grades || [];
     const used = [...new Set(classes.map(c => c.course).filter(Boolean))];
     const opts = Object.entries(COURSE_NAMES).sort((a, b) => (used.includes(b[0]) - used.includes(a[0])));
     const course = r.course || (used.length === 1 ? used[0] : '');
@@ -122,10 +138,13 @@
       <label>Your review <small>What has worked in your class? What did your students like? (${MIN_TEXT} to ${MAX_TEXT} characters)</small>
         <textarea id="rvText" maxlength="${MAX_TEXT}" required>${e(r.text || '')}</textarea></label>
       <label>Course <select id="rvCourse"><option value="">The whole site</option>${opts.map(([k, n]) => `<option value="${k}"${k === course ? ' selected' : ''}>${e(n)}</option>`).join('')}</select></label>
-      <label>Name to show <small>For example "Maria Lopez", "Ms. Lopez" or "Maria L."</small><input type="text" id="rvName" maxlength="60" required value="${e(r.name || u.displayName || '')}"></label>
-      <label>Your role <small>For example "AP CSP teacher" or "Homeschool parent"</small><input type="text" id="rvRole" maxlength="60" value="${e(r.role || '')}"></label>
+      <div class="rv-two"><label>Title <select id="rvHonor"><option value="">None</option>${TITLES.map(x => `<option${x === r.title ? ' selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label>Name to show <small>For example "Maria Lopez", "Lopez" or "Maria L."</small><input type="text" id="rvName" maxlength="60" required value="${e(r.name || u.displayName || '')}"></label></div>
+      <label>Job title <small>For example "Computer Science Teacher", "CTE Teacher" or "Homeschool parent"</small><input type="text" id="rvRole" maxlength="60" value="${e(r.role || '')}"></label>
+      <label>Class you teach <small>For example "AP Computer Science Principles" or "Intro to Cybersecurity"</small><input type="text" id="rvClass" maxlength="80" value="${e(r.classTaught || '')}"></label>
+      <fieldset class="rv-grades"><legend>Grades you teach</legend>${GRADES.map(g => `<label><input type="checkbox" value="${g}"${rg.includes(g) ? ' checked' : ''}>${g === 'Adult' ? 'College / adult' : g}</label>`).join('')}</fieldset>
       <label>School <small>Optional. Leave blank to keep it off the site.</small><input type="text" id="rvSchool" maxlength="80" value="${e(r.school || '')}"></label>
-      <label class="rv-check"><input type="checkbox" id="rvPub"${r.publish ? ' checked' : ''}><span>Yes, CyberTeaches may post this review on cyberteaches.com with the name, role and school above. <small>Leave this unchecked to send it to Kevin as private feedback. You can change your mind any time with Edit my review.</small></span></label>
+      <label class="rv-check"><input type="checkbox" id="rvPub"${r.publish ? ' checked' : ''}><span>Yes, CyberTeaches may post this review on cyberteaches.com with the name, title, job title, class, grades and school above. <small>Leave this unchecked to send it to Kevin as private feedback. You can change your mind any time with Edit my review.</small></span></label>
       <span class="err" id="rvErr" role="alert"></span>
       <div class="rv-row"><button class="btn" type="button" id="rvCancel">Cancel</button><button class="btn primary" type="submit" id="rvSend">Send review</button></div>
     </form>`;
@@ -138,7 +157,8 @@
       ev.preventDefault();
       const q = s => d.querySelector(s), err = q('#rvErr');
       const data = {rating: +(q('input[name=rvRate]:checked') || {}).value || 0, text: q('#rvText').value.trim().slice(0, MAX_TEXT),
-        name: q('#rvName').value.trim().slice(0, 60), role: q('#rvRole').value.trim().slice(0, 60), school: q('#rvSchool').value.trim().slice(0, 80),
+        name: q('#rvName').value.trim().slice(0, 60), title: q('#rvHonor').value, classTaught: q('#rvClass').value.trim().slice(0, 80),
+        grades: [...d.querySelectorAll('.rv-grades input:checked')].map(x => x.value).filter(g => GRADES.includes(g)), role: q('#rvRole').value.trim().slice(0, 60), school: q('#rvSchool').value.trim().slice(0, 80),
         course: q('#rvCourse').value, publish: q('#rvPub').checked};
       if(!data.rating){ err.textContent = 'Pick 1 to 5 stars.'; return }
       if(data.text.length < MIN_TEXT){ err.textContent = `Write at least ${MIN_TEXT} characters.`; q('#rvText').focus(); return }
@@ -156,6 +176,8 @@
   }
 
   // ---------- Admin side: approve, hide or delete ----------
+  const fullName = r => (r.title ? r.title + ' ' : '') + (r.name || '');
+  const detail = r => [r.classTaught ? 'Teaches ' + r.classTaught : '', r.grades && r.grades.length ? 'Grades ' + gradesText(r.grades) : ''].filter(Boolean).join(' · ');
   let stopAdmin = null;
   function adminMount(el, badge){
     style();
@@ -168,7 +190,7 @@
       const order = {pending: 0, approved: 1, hidden: 2};
       list.sort((a, b) => (order[a.status] ?? 3) - (order[b.status] ?? 3) || ms(b.updatedAt) - ms(a.updatedAt));
       el.innerHTML = `<div class="rv-list">${list.map(r => `<div class="rv-item">
-        <div><span class="rv-gold">${starsText(r.rating || 0)}</span> <b>${e(r.name)}</b>${r.role ? ', ' + e(r.role) : ''}${r.school ? ', ' + e(r.school) : ''}
+        <div><span class="rv-gold">${starsText(r.rating || 0)}</span> <b>${e(fullName(r))}</b>${r.role ? ', ' + e(r.role) : ''}${r.school ? ', ' + e(r.school) : ''}${detail(r) ? `<small class="muted"> · ${e(detail(r))}</small>` : ''}
           ${r.course ? `<small class="muted"> · ${e(COURSE_NAMES[r.course] || r.course)}</small>` : ''}
           ${r.status === 'approved' ? '<span class="tstat approved">Published</span>' : r.status === 'hidden' ? '<span class="tstat">Hidden</span>' : r.publish ? '<span class="tstat pending">Waiting</span>' : '<span class="tstat">Private feedback</span>'}
           ${r.publish ? '' : '<small class="muted"> (no permission to publish)</small>'}</div>
@@ -185,7 +207,8 @@
           const batch = db().batch(), now = firebase.firestore.FieldValue.serverTimestamp();
           if(b.dataset.rva === 'approve'){
             const pub = {rating: r.rating, text: r.text, name: r.name, approvedAt: now};
-            ['role', 'school', 'course'].forEach(k => { if(r[k]) pub[k] = r[k] });
+            ['title', 'role', 'school', 'course', 'classTaught'].forEach(k => { if(r[k]) pub[k] = r[k] });
+            if(r.grades && r.grades.length) pub.gradesText = gradesText(r.grades);
             if(r.course && COURSE_NAMES[r.course]) pub.courseName = COURSE_NAMES[r.course];
             batch.set(pubRef(r.uid), pub);
             batch.update(ref(r.uid), {status: 'approved', decidedAt: now});
