@@ -48,6 +48,7 @@
       <span class="spacer"></span>
       <button type="button" class="btn wr-ai">✨ ${w.scores ? 'Grade again with AI' : 'Grade with AI'}</button>
       <button type="button" class="btn primary wr-save">Save my scores</button>
+      <button type="button" class="btn wr-csv" title="Every student's written answers for this quiz, one row per student">⬇ CSV</button><button type="button" class="btn wr-print" title="Every student's answer under each question">🖨 Print all</button>
       ${left ? `<button type="button" class="btn wr-all" title="Grade every student who wrote answers and has no score yet, one after another.">✨ Grade all ${left + (w.scores ? 0 : 1)} not graded</button><button type="button" class="btn wr-next">Next not graded →</button>` : ''}`;
   }
   function open(uid, rk){
@@ -74,6 +75,8 @@
       try { cur.result = await call({uid: cur.uid, review: cur.rk, action: 'save', scores}); draw(); status('Saved ✓', true) }
       catch (err) { status(err.message) } finally { t.disabled = false }
       return }
+    if (t.closest('.wr-csv')) { downloadCsv(cur.rk); return }
+    if (t.closest('.wr-print')) { printSheet(cur.rk, false); return }
     if (t.closest('.wr-next')) { const n = ungraded(cur.rk).find(x => x.uid !== cur.uid); if (n) open(n.uid, cur.rk); return }
     if (t.closest('.wr-all')) {
       const list = ungraded(cur.rk); if (!list.length) return;
@@ -108,5 +111,77 @@
     rev.questions = rev.questions.map((q, i) => ({...q, ...(written[i] || {})})); rev.locked = false;
     if (box && cur && cur.rk === rk) draw();
   }
-  window.WR = {chip, open, hasWritten, gradeAll, ungraded, on, patch};
+
+  // ---------- Download or print the written answers only (Kevin 2026-12-15) ----------
+  // One CSV per quiz: a row per student (by name) with each written answer, its score and the feedback, then the written total.
+  // Print: the questions with every student's answer under each one (or one student after another), on paper or as a PDF.
+  // The rows come from the live roster, so a score a teacher changed shows at once. Works for every quiz with written answers:
+  // Rover + Python review quizzes (u1, up3), Classroom Edition unit reviews (ucy1, ucsp2, uapn1 ...) and the AP Cyber final.
+  const nm = s => s.name || s.username || 'Student';
+  const takers = rk => (typeof roster !== 'undefined' ? roster : []).filter(s => entry(s, rk)).slice().sort((a, b) => nm(a).localeCompare(nm(b)));
+  const keysInClass = () => { const ks = new Set(); (typeof roster !== 'undefined' ? roster : []).forEach(s => Object.keys(s.review || {}).forEach(k => { if (/^u/.test(k) && hasWritten(s.review[k])) ks.add(k) })); return [...ks] };
+  const quizName = rk => qdata && qdata[rk] ? qdata[rk].name + (qdata[rk].title && qdata[rk].title !== qdata[rk].name ? ': ' + qdata[rk].title : '') : rk;
+  const fileName = (rk, ext) => `${(typeof classes !== 'undefined' && (classes.find(c => c.code === current) || {}).name) || current || 'class'} ${quizName(rk)} written answers.${ext}`.replace(/[\\/:*?"<>|]+/g, '-');
+  const when = r => r && r.at ? (r.at.toDate ? r.at.toDate() : new Date(r.at)) : null;
+  function rowsOf(rk){
+    const rev = qdata[rk] || {questions: []}, n = rev.questions.length || Math.max(0, ...takers(rk).map(s => Object.keys((entry(s, rk) || {}).answers || {}).filter(k => /^qo\d+$/.test(k)).length));
+    return {rev, n, rows: takers(rk).map(s => { const r = entry(s, rk), w = r.written || {}, a = r.answers || {};
+      return {s, r, w, items: Array.from({length: n}, (_, i) => ({a: a['qo' + i] || '', score: w.scores ? w.scores[i] : null, max: w.max ? w.max[i] : (rev.questions[i] ? rev.questions[i].points.length : null), fb: (w.fb || [])[i] || ''}))} })};
+  }
+  async function csvOf(rk){
+    await data(); const {rev, n, rows} = rowsOf(rk);
+    const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const head = ['Student', 'Email or username', ...Array.from({length: n}, (_, i) => { const t = rev.questions[i] ? ': ' + rev.questions[i].q.slice(0, 80) : ''; return [`Q${i + 1} answer${t}`, `Q${i + 1} score`, `Q${i + 1} out of`, `Q${i + 1} feedback`] }).flat(), 'Written points', 'Written out of', 'Graded by', 'Turned in'];
+    const lines = [head.map(q).join(',')];
+    rows.forEach(({s, r, w, items}) => lines.push([nm(s), s.email || s.username || '', ...items.flatMap(it => [it.a || '(no answer)', it.score ?? '', it.max ?? '', it.fb]),
+      w.scores ? total(w.scores) : '', w.max ? total(w.max) : '', w.by ? (w.by === 'teacher' ? 'Teacher' : 'AI coach') : 'Not graded yet', when(r) ? when(r).toLocaleString() : ''].map(q).join(',')));
+    return '﻿' + lines.join('\r\n');   // BOM so Excel reads accents and other languages correctly
+  }
+  async function downloadCsv(rk){
+    const t = await csvOf(rk), a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([t], {type: 'text/csv;charset=utf-8'})); a.download = fileName(rk, 'csv'); document.body.appendChild(a); a.click(); a.remove();
+  }
+  async function printSheet(rk, byStudent){
+    const win = window.open('', '_blank'); if (!win) { alert('Your browser blocked the print window. Allow pop-ups for this site and try again.'); return }
+    await data(); const {rev, n, rows} = rowsOf(rk);
+    const sc = it => it.score != null ? `<b>${it.score} / ${it.max}</b>` : '<i>not graded</i>';
+    const ans = it => it.a ? `<div class="ans">${esc(it.a)}</div>` : '<div class="ans none">No answer</div>';
+    const fb = it => it.fb ? `<div class="fb"><b>Feedback:</b> ${esc(it.fb)}</div>` : '';
+    const qt = i => rev.questions[i] ? esc(rev.questions[i].q) : 'Written question ' + (i + 1);
+    const body = byStudent
+      ? rows.map(({s, w, items}) => `<section class="stu"><h2>${esc(nm(s))} <small>${w.scores ? `Written ${total(w.scores)} / ${total(w.max)}` : 'Not graded yet'}</small></h2>${items.map((it, i) => `<div class="item"><p class="q"><b>${i + 1}.</b> ${qt(i)}</p>${ans(it)}<p class="sc">Score: ${sc(it)}</p>${fb(it)}</div>`).join('')}</section>`).join('')
+      : Array.from({length: n}, (_, i) => `<section class="qs"><h2>Question ${i + 1}</h2><p class="q">${qt(i)}</p>${rows.map(({s, items}) => `<div class="item"><p class="who"><b>${esc(nm(s))}</b> <span>${sc(items[i])}</span></p>${ans(items[i])}${fb(items[i])}</div>`).join('')}</section>`).join('');
+    win.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${esc(fileName(rk, 'pdf').replace(/\.pdf$/, ''))}</title><style>
+body{font:14px/1.45 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#111;margin:24px auto;max-width:800px;padding:0 16px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#555;margin:0 0 16px}h2{font-size:17px;margin:22px 0 6px;border-bottom:2px solid #333;padding-bottom:3px}h2 small{font-weight:400;color:#555;font-size:13px;margin-left:8px}
+.q{margin:4px 0 8px;font-weight:600}.item{border:1px solid #ccc;border-radius:8px;padding:8px 10px;margin:8px 0;break-inside:avoid}.who{display:flex;justify-content:space-between;margin:0 0 4px}
+.ans{white-space:pre-wrap;background:#f6f6f6;border-radius:6px;padding:6px 8px}.ans.none{color:#888;font-style:italic}.fb{margin-top:6px;color:#333;font-size:13px}.sc{margin:6px 0 0}
+.stu{break-before:page}.stu:first-of-type{break-before:auto}.bar{margin:0 0 14px}@media print{.bar{display:none}body{margin:0}}</style></head><body>
+<div class="bar"><button onclick="print()">🖨 Print or save as PDF</button></div>
+<h1>${esc(quizName(rk))}: written answers</h1><p class="sub">${esc((typeof classes !== 'undefined' && (classes.find(c => c.code === current) || {}).name) || current || '')} · ${rows.length} student${rows.length === 1 ? '' : 's'} · ${new Date().toLocaleDateString()}</p>
+${rows.length ? body : '<p>No student has turned in this quiz yet.</p>'}</body></html>`);
+    win.document.close();
+  }
+  // A section at the end of every course view on the Teacher Dashboard (teacher.html renderClass): pick a quiz, then CSV or print.
+  let pick = null;
+  function panel(view){
+    if (!view || !on()) return;
+    const old = view.querySelector('#wrExport'); if (old) old.remove();
+    const ks = keysInClass(); if (!ks.length) return;
+    if (!qdata) { data().then(() => panel(view), () => {}); }
+    const order = qdata ? Object.keys(qdata) : [];
+    ks.sort((a, b) => (order.indexOf(a) + 1 || 999) - (order.indexOf(b) + 1 || 999));
+    if (!ks.includes(pick)) pick = ks[ks.length - 1];
+    const box = document.createElement('section'); box.id = 'wrExport';   // a section, so foldify() makes its heading a fold
+    box.innerHTML = `<div class="toolbar" data-fold="wr-export"><h2>✍️ Written answers: download or print</h2></div>
+      <section class="panel"><p class="muted" style="margin:0 0 8px">Only the written (open-ended) questions, with each student's answer, score and feedback. The CSV has one row per student by name; the print view puts every student's answer under each question (or one student per page).</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label>Quiz <select id="wrPick">${ks.map(k => `<option value="${esc(k)}"${k === pick ? ' selected' : ''}>${esc(quizName(k))} (${takers(k).filter(s => hasWritten(entry(s, k))).length} wrote answers)</option>`).join('')}</select></label>
+      <button type="button" class="btn" id="wrCsv">⬇ Download CSV</button><button type="button" class="btn" id="wrPrintQ">🖨 Print by question</button><button type="button" class="btn" id="wrPrintS">🖨 Print by student</button></div></section>`;
+    view.appendChild(box);
+    box.querySelector('#wrPick').onchange = e => { pick = e.target.value };
+    box.querySelector('#wrCsv').onclick = () => downloadCsv(pick);
+    box.querySelector('#wrPrintQ').onclick = () => printSheet(pick, false);
+    box.querySelector('#wrPrintS').onclick = () => printSheet(pick, true);
+  }
+  window.WR = {chip, open, hasWritten, gradeAll, ungraded, on, patch, panel, csvOf, downloadCsv, printSheet};
 })();
