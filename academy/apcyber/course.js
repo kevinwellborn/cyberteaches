@@ -184,7 +184,7 @@ function finalRow(){
   return `<section class="unit finalsec"><div class="uhead"><span class="ubadge">🎓</span><div><h2>${esc(F.title)}: Units ${F.units.join(', ').replace(/, (\d)$/, ' and $1')}</h2>
     <p>${F.count()} AP-style multiple-choice questions with scenarios (logs, rules, risk tables) and ${F.written.length} written answers. About ${F.minutes} minutes.</p></div></div>
     ${open ? `<a class="lessonrow review${e && !finalRetake(e) ? ' done' : ''}" href="#F1"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${e && !finalRetake(e) ? 'Turned in. Open it to see your score.' : finalRetake(e) ? 'Your teacher allowed a retake.' : staff ? 'Teacher preview: your answers are not saved. Turn on the answer key inside.' : 'Your teacher opened the exam. Take it in one sitting.'}</small></span>
-      <span class="st">${e ? (fin != null ? `Final <span class="sc" title="Final score out of 100">${fin}</span>` : `Part A <span class="sc" title="Multiple choice score out of 100">${e.score}</span>`) : 'Not taken yet'}</span></a>`
+      <span class="st">${e ? (fin != null ? `Final <span class="sc" title="Final score out of 100">${fin}</span>` : e.score == null ? 'Turned in' : `Part A <span class="sc" title="Multiple choice score out of 100">${e.score}</span>`) : 'Not taken yet'}</span></a>`
     : `<div class="lessonrow locked review" title="${esc(finalLockMsg())}"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${esc(finalLockMsg())}</small></span><span class="st">🔒 Locked</span></div>`}</section>`;
 }
 // Part A blocks: each scenario set stays together (its questions in order), single questions stand alone. The blocks are
@@ -218,7 +218,12 @@ function renderFinalIntro(st){
       ${staff ? `<p class="note">Teacher preview: your answers are not saved. <label><input type="checkbox" id="fxKey"> Show the answer key</label></p>` : ''}
       ${!staff && !(Cloud && Cloud.user) ? '<p class="note">You are not signed in, so your score can\'t go to your teacher.</p>' : ''}
       <div class="check"><button class="btn primary" id="fxStart" type="button">Start the exam</button></div></section></div>`;
-  $('#fxStart').onclick = () => { FX().keyView = !!($('#fxKey') && $('#fxKey').checked); st.start = Date.now(); saveFinalLocal(st); renderFinalExam(st) };
+  $('#fxStart').onclick = async () => {
+    const F = FX(), want = !!($('#fxKey') && $('#fxKey').checked);
+    F.keyView = false;
+    // Teachers: the answer key is encrypted (academy/apcyber/final-key.js); students' exams are graded by the gradeFinal function.
+    if(staff && CY.finalKey){ try { F.K = await CY.finalKey(); F.keyView = want } catch(x){ console.error(x); if(want) alert('The answer key could not be opened. It opens for approved teachers once the answer-key secret is saved (Admin panel).') } }
+    st.start = Date.now(); saveFinalLocal(st); renderFinalExam(st) };
   scrollTo(0, 0);
 }
 function saveFinalLocal(st){ try { localStorage.setItem(finalStoreKey(), JSON.stringify(st)) } catch(x){} }
@@ -227,9 +232,10 @@ function renderFinalExam(st){
   const F = FX(), seed = finalUid() + ':' + st.tries, key = !!F.keyView && staff, blocks = finalBlocks(seed);
   const order = q => key ? q.a.map((_, i) => i) : shuffle(q.a.map((_, i) => i), hash(seed + q.id));
   let num = 0;
+  const K = F.K, right = q => K ? K.mc[q.id] : -1;
   const qHtml = q => { const k = num++; return `<li data-id="${q.id}" value="${k + 1}"><div class="q">${q.q}</div>
-    <div class="ropts">${order(q).map(i => `<label${key && i === 0 ? ' class="keyright"' : ''}><input type="radio" name="${q.id}" value="${i}"${st.mc[q.id] === i ? ' checked' : ''}> <span>${q.a[i]}</span></label>`).join('')}</div>
-    ${key ? `<p class="muted small" style="margin:4px 0 0">✅ ${q.a[0]}. ${q.why || ''} <i>(Lesson ${q.l})</i></p>` : ''}</li>` };
+    <div class="ropts">${order(q).map(i => `<label${key && i === right(q) ? ' class="keyright"' : ''}><input type="radio" name="${q.id}" value="${i}"${st.mc[q.id] === i ? ' checked' : ''}> <span>${q.a[i]}</span></label>`).join('')}</div>
+    ${key ? `<p class="muted small" style="margin:4px 0 0">✅ ${q.a[right(q)]}. ${K.why[q.id] || ''} <i>(Lesson ${q.l})</i></p>` : ''}</li>` };
   app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">${esc(F.title).toUpperCase()}</span><h1>Part A: Multiple choice</h1></div><span class="spacer"></span>
       <span class="fxclock" id="fxClock" aria-live="off"></span></div>
     ${key ? '<p class="note">Answer key view: the right answer is first and marked green. Students see the questions and choices in a shuffled order.</p>' : ''}
@@ -238,7 +244,7 @@ function renderFinalExam(st){
     <section class="card"><h2>✍️ Part B: Written answers</h2><p class="muted" style="margin-top:0">Answer every part (a), (b), (c), (d) in your own words, in full sentences. Use the sentence starter if it helps.</p>
       <ol class="rq wq">${F.written.map((q, i) => `<li><p class="q">${esc(q.q)}</p><p class="muted" style="margin:4px 0"><b>Sentence starter:</b> ${esc(q.frame)}</p>
         <textarea id="fw${i}" rows="8" maxlength="1500" aria-label="Written answer ${i + 1}">${esc(st.w['qo' + i] || '')}</textarea>
-        ${key ? `<div class="note"><b>Scoring (1 point each):</b><ol>${q.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol><b>Sample:</b> ${esc(q.sample)}</div>` : ''}</li>`).join('')}</ol>
+        ${key ? `<div class="note"><b>Scoring (1 point each):</b><ol>${K.written[i].points.map(p => `<li>${esc(p)}</li>`).join('')}</ol><b>Sample:</b> ${esc(K.written[i].sample)}</div>` : ''}</li>`).join('')}</ol>
       <div class="check"><button class="btn primary" id="fxSubmit" type="button">${staff ? 'Check (preview, not saved)' : 'Turn in my exam'}</button><span class="muted" id="fxLeft"></span></div><p class="err" id="fxErr" role="alert"></p></section></div>`;
   app.querySelectorAll('.fxq:empty').forEach(o => o.remove());
   const left = () => { const n = F.mc.filter(q => st.mc[q.id] == null).length, w = F.written.filter((q, i) => !(st.w['qo' + i] || '').trim()).length;
@@ -259,30 +265,57 @@ async function submitFinal(st, missing){
   const F = FX();
   if(missing && !confirm(`You still have ${missing} unanswered. Turn in anyway?`)) return;
   if(!missing && !staff && !confirm('Turn in your exam? You can\'t change your answers after this.')) return;
-  const missed = F.mc.filter(q => st.mc[q.id] !== 0).map(q => q.id), right = F.mc.length - missed.length, score = Math.round(right / F.mc.length * 100);
-  const answers = {mc: F.mc.map(q => q.id + ':' + (st.mc[q.id] == null ? '-' : st.mc[q.id])).join(',')};
+  // kv 2 = choice numbers in this page's order (the server's key matches it). No score here: the page has no answers.
+  const answers = {kv: 2, mc: F.mc.map(q => q.id + ':' + (st.mc[q.id] == null ? '-' : st.mc[q.id])).join(',')};
   F.written.forEach((q, i) => { const v = (st.w['qo' + i] || '').trim(); if(v) answers['qo' + i] = v.slice(0, 1500) });
-  if(staff || !Cloud || !Cloud.user || !Cloud.saveReview){ clearInterval(finalClock); return renderFinalResult({score, missed, tries: (st.tries || 0) + 1, answers, preview: true}) }
+  if(staff || !Cloud || !Cloud.user || !Cloud.saveReview){
+    clearInterval(finalClock);
+    const K = F.K, missed = K ? F.mc.filter(q => st.mc[q.id] !== K.mc[q.id]).map(q => q.id) : [];
+    return renderFinalResult({score: K ? Math.round((F.mc.length - missed.length) / F.mc.length * 100) : null, missed, tries: (st.tries || 0) + 1, answers, preview: true, nokey: !K}) }
   const btn = $('#fxSubmit'), err = $('#fxErr'); btn.disabled = true; err.textContent = ''; btn.textContent = 'Sending…';
   try {
-    await Cloud.saveReview(F.key, {score, total: 100, missed, answers});
+    await Cloud.saveReview(F.key, {score: null, total: 100, missed: [], answers});
     clearInterval(finalClock);
     try { localStorage.removeItem(finalStoreKey()) } catch(x){}
-    renderFinalResult(finalEntry() || {score, missed, answers});
+    btn.textContent = 'Scoring…';
+    await scoreFinal();
+    renderFinalResult(finalEntry() || {score: null, missed: [], answers});
   } catch(x){
     console.error('Could not send the final exam', x);
     btn.disabled = false; btn.textContent = 'Try again: turn in my exam';
     err.textContent = 'Your exam could not be sent. Your answers are still saved in this browser. Check your internet and press the button again, or tell your teacher.';
   }
 }
+// Asks the gradeFinal function to score the signed-in student's turned-in try (it returns the saved score if it was scored
+// already) and puts the result in Cloud.profile. Returns true when Part A has a score. A failure leaves the exam saved:
+// the teacher's dashboard scores it later.
+async function scoreFinal(){
+  const F = FX(), e = finalEntry();
+  if(!e || e.score != null) return !!e;
+  if(!CY.gradeFinal || !Cloud.user) return false;
+  try {
+    const r = await CY.gradeFinal();
+    if(r && r.score != null){ Cloud.profile = {...Cloud.profile, review: {...Cloud.profile.review, ['u' + F.key]: {...finalEntry(), score: r.score, best: r.score, missed: r.missed || [], graded: r.graded}}}; return true }
+  } catch(x){ console.error('Could not score the final exam', x) }
+  return false;
+}
 function renderFinalResult(e){
   const F = FX(), missed = new Set(e.missed || []), w = e.written && e.written.scores ? e.written : null;
+  if(e.score == null && !e.preview){   // turned in, Part A not scored yet
+    app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">${esc(F.title).toUpperCase()}</span><h1>You turned in your exam</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
+      <section class="card donebox"><p style="font-size:20px"><b>✅ Your answers are saved.</b></p><p id="fxWait">Scoring Part A…</p><div class="acts"><a class="btn primary" href="#home">All lessons</a></div></section></div>`;
+    scoreFinal().then(ok => { if(location.hash !== '#F1' || !$('#fxWait')) return; if(ok) renderFinalResult(finalEntry()); else $('#fxWait').textContent = 'Your score is not ready yet. Your teacher will score it, then you will see it here.' });
+    scrollTo(0, 0); return;
+  }
+  if(e.nokey){ app.innerHTML = `<div class="finalwrap"><section class="card donebox"><h2>Teacher preview</h2><p>The answer key could not be opened, so your answers were not checked. Approved teachers see it once the answer-key secret is saved.</p><div class="acts"><button class="btn" id="fxAgain" type="button">Preview again</button><a class="btn primary" href="#home">All lessons</a></div></section></div>`;
+    $('#fxAgain').onclick = () => { try { localStorage.removeItem(finalStoreKey()) } catch(x){} renderFinal() }; return }
   const fin = w ? F.finalScore(e.score, wSum(w.scores), wSum(w.max)) : null, right = F.mc.length - missed.size;
   const byLesson = {}; F.mc.forEach(q => { if(missed.has(q.id)) byLesson[q.l] = (byLesson[q.l] || 0) + 1 });
   const weak = Object.keys(byLesson).sort((a, b) => CY.order(a) - CY.order(b));
   app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">${esc(F.title).toUpperCase()}</span><h1>${e.preview ? 'Preview result' : 'You turned in your exam'}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
     <section class="card donebox"><span class="label">Final score</span>
-      ${fin != null ? `<div class="big">${fin}<small style="font-size:22px">/100</small></div>` : `<p style="font-size:20px;margin:8px 0"><b>Waiting for your teacher to grade Part B.</b></p>`}
+      ${e.nokey ? '<p class="note">Teacher preview without the answer key: answers were not checked.</p>' : ''}
+      ${fin != null ? `<div class="big">${fin}<small style="font-size:22px">/100</small></div>` : e.nokey ? '' : `<p style="font-size:20px;margin:8px 0"><b>Waiting for your teacher to grade Part B.</b></p>`}
       <div class="fxscores"><div><b>${right} / ${F.mc.length}</b><span>Part A multiple choice (${e.score} / 100, ${F.mcWeight}% of the final)</span></div>
         <div><b>${w ? wSum(w.scores) + ' / ' + wSum(w.max) : '…'}</b><span>Part B written (${F.writtenWeight}% of the final)${w ? (w.by === 'teacher' ? ', graded by your teacher' : ', graded by the AI coach; your teacher can change it') : ', not graded yet'}</span></div></div>
       ${F.units.map(u => { const qs = F.mc.filter(q => q.u === u), r = qs.filter(q => !missed.has(q.id)).length; return `<p style="margin:4px 0">Unit ${u}: ${esc(CY.unitOf(u).title)}: <b>${r} / ${qs.length}</b></p>` }).join('')}

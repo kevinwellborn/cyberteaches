@@ -8,7 +8,7 @@
 (function(){
   let qdata = null, loading = null;
   const on = () => !!(window.CTAI && CTAI.on());
-  const data = () => qdata ? Promise.resolve(qdata) : (loading = loading || fetch('/assets/ai/reviews.json?v=3').then(r => r.json()).then(d => (qdata = d)));
+  const data = () => qdata ? Promise.resolve(qdata) : (loading = loading || fetch('/assets/ai/reviews.json?v=4').then(r => r.json()).then(d => (qdata = d)));
   const hasWritten = r => !!(r && r.answers && Object.keys(r.answers).some(k => /^qo\d+$/.test(k)));
   const total = a => (a || []).reduce((x, y) => x + y, 0);
   function chip(s, rk, r){
@@ -43,7 +43,7 @@
         <div class="wr-row"><label>Score <select data-i="${i}">${['', ...Array.from({length: max + 1}, (_, k) => k)].map(k => `<option value="${k}"${k !== '' && k === sc ? ' selected' : ''}>${k === '' ? 'not graded' : k + ' / ' + max}</option>`).join('')}</select></label>
         ${w.fb && w.fb[i] ? `<span class="wr-fb"><b>Feedback for the student:</b> ${esc(w.fb[i])}</span>` : ''}</div>
         ${w.why && w.why[i] ? `<ul class="wr-why">${String(w.why[i]).split('\n').map((t, k) => `<li title="${esc(q.points[k] || '')}">${esc(t)}</li>`).join('')}</ul>` : ''}
-        <details class="wr-key"><summary>Scoring points and sample answer</summary><ol>${q.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol><p><b>Sample:</b> ${esc(q.sample)}</p></details></section>` }).join('');
+        ${rev.locked ? '<p class="muted">The scoring points are in the locked answer key.</p>' : ''}<details class="wr-key"${rev.locked ? ' hidden' : ''}><summary>Scoring points and sample answer</summary><ol>${q.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol><p><b>Sample:</b> ${esc(q.sample)}</p></details></section>` }).join('');
     box.querySelector('.wr-foot').innerHTML = `<span class="wr-status">${w.by ? (w.by === 'teacher' ? 'Scores set by you.' : 'Scored by the AI coach. Check them and change any score, then Save.') : 'Not graded yet.'}</span>
       <span class="spacer"></span>
       <button type="button" class="btn wr-ai">✨ ${w.scores ? 'Grade again with AI' : 'Grade with AI'}</button>
@@ -101,5 +101,12 @@
     }
     return {done, failed};
   }
-  window.WR = {chip, open, hasWritten, gradeAll, ungraded, on};
+  // Locked rubrics (the final exam): the teacher's page decrypts the scoring points and samples and puts them in here.
+  async function patch(rk, written){
+    await data();
+    const rev = qdata[rk]; if (!rev || !Array.isArray(written)) return;
+    rev.questions = rev.questions.map((q, i) => ({...q, ...(written[i] || {})})); rev.locked = false;
+    if (box && cur && cur.rk === rk) draw();
+  }
+  window.WR = {chip, open, hasWritten, gradeAll, ungraded, on, patch};
 })();
