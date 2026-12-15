@@ -231,7 +231,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="apcyber/units.js?v=1"></script>
 <script src="/assets/ai/ai.js?v=8"></script>
 <script src="score100.js?v=1"></script>
-<script src="written-grading.js?v=4"></script>
+<script src="written-grading.js?v=5"></script>
 <script src="teacher-helper.js?v=1"></script>
 <script src="reviews.js?v=1"></script>
 <script src="apcyber/lessons/u1.js?v=1"></script>
@@ -812,7 +812,9 @@ function renderClass(err){
   if(scrollClass===current) wraps().forEach((w,i)=>{ if(w.scrollLeft||w.scrollTop) pos[key(w,i)]=[w.scrollLeft,w.scrollTop] });
   scrollClass=current;
   try{ return renderClassView(err) }
-  finally{ wraps().forEach((w,i)=>{ const p=pos[key(w,i)]; if(p){ w.scrollLeft=p[0]; w.scrollTop=p[1] } addTopScroll(w) }) }
+  finally{ wraps().forEach((w,i)=>{ const p=pos[key(w,i)]; if(p){ w.scrollLeft=p[0]; w.scrollTop=p[1] } addTopScroll(w) });
+    // Written answers only: CSV or print, for any quiz of this course with written answers (academy/written-grading.js).
+    if(window.WR&&WR.panel){ try{ WR.panel($('#classview')); foldify($('#classview')) }catch(e){ console.error(e) } } }
 }
 // A scrollbar above a wide table that moves with the one below it. Hidden when the table fits.
 function addTopScroll(w){
