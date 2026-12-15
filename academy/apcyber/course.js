@@ -214,7 +214,8 @@ function renderFinalIntro(st){
       <li><b>Part A:</b> ${F.count()} multiple-choice questions (${F.mcWeight}% of your final score). Some questions share a scenario, like an email, a log or a firewall rule list.</li>
       <li><b>Part B:</b> ${F.written.length} written answers (${F.writtenWeight}% of your final score). Your teacher grades them with help from the AI coach.</li>
       <li><b>Time:</b> about ${F.minutes} minutes. A clock shows the time left. Your answers are saved in this browser as you go, so stay on this computer.</li>
-      <li>You turn it in <b>one time</b>. You see your Part A score right away, and your final score after your teacher grades Part B.</li></ul>
+      <li>You turn it in <b>one time</b>. You see your Part A score right away, and your final score after your teacher grades Part B.</li>
+      <li>👀 <b>Stay on this page.</b> Each time you leave it (another tab, another app or window, a side panel or an AI helper) is recorded, with how long, and your teacher sees it.${finalFsOn() ? ' The exam runs in <b>full screen</b>: leaving full screen is recorded too.' : ''}</li></ul>
       ${staff ? `<p class="note">Teacher preview: your answers are not saved. <label><input type="checkbox" id="fxKey"> Show the answer key</label></p>` : ''}
       ${!staff && !(Cloud && Cloud.user) ? '<p class="note">You are not signed in, so your score can\'t go to your teacher.</p>' : ''}
       <div class="check"><button class="btn primary" id="fxStart" type="button">Start the exam</button></div></section></div>`;
@@ -237,8 +238,10 @@ function renderFinalExam(st){
     <div class="ropts">${order(q).map(i => `<label${key && i === right(q) ? ' class="keyright"' : ''}><input type="radio" name="${q.id}" value="${i}"${st.mc[q.id] === i ? ' checked' : ''}> <span>${q.a[i]}</span></label>`).join('')}</div>
     ${key ? `<p class="muted small" style="margin:4px 0 0">✅ ${q.a[right(q)]}. ${K.why[q.id] || ''} <i>(Lesson ${q.l})</i></p>` : ''}</li>` };
   app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">${esc(F.title).toUpperCase()}</span><h1>Part A: Multiple choice</h1></div><span class="spacer"></span>
-      <span class="fxclock" id="fxClock" aria-live="off"></span></div>
-    ${key ? '<p class="note">Answer key view: the right answer is first and marked green. Students see the questions and choices in a shuffled order.</p>' : ''}
+      <span class="fxclock" id="fxClock" aria-live="off"></span>${staff ? '' : `<button class="btn small" id="fxFs" type="button" title="Show the exam in full screen">⛶ Full screen</button>`}</div>
+    ${staff ? '' : `<p class="note fxawaynote" id="fxAway">👀 Leaving this page or clicking outside it is recorded, and your teacher sees it.${st.away && st.away.n ? ` <b>Recorded so far: ${plural(st.away.n, 'time')}.</b>` : ''}</p>`}
+    <div class="fxfsgate" id="fxGate" hidden><div class="card"><h2>⛶ Full screen is required</h2><p>Your teacher asked for this exam to run in full screen. Leaving full screen is recorded.</p><button class="btn primary" id="fxGateBtn" type="button">Go back to full screen</button></div></div>
+    ${key ? '<p class="note">Answer key view: the right answer is marked green. Students see the questions and choices in a shuffled order.</p>' : ''}
     <section class="card"><p class="muted" style="margin-top:0">Choose the best answer for each question. For a scenario, read it carefully: the questions under it are about that scenario.</p>
       <ol class="rq fxq">${blocks.map(b => b.set ? `</ol><div class="fxset"><p class="fxsetlab">Questions ${num + 1} to ${num + b.qs.length} are about this scenario.</p>${F.sets[b.set]}<ol class="rq fxq">${b.qs.map(qHtml).join('')}</ol></div><ol class="rq fxq">` : b.qs.map(qHtml).join('')).join('')}</ol></section>
     <section class="card"><h2>✍️ Part B: Written answers</h2><p class="muted" style="margin-top:0">Answer every part (a), (b), (c), (d) in your own words, in full sentences. Use the sentence starter if it helps.</p>
@@ -258,15 +261,26 @@ function renderFinalExam(st){
     el.className = 'fxclock' + (up ? ' up' : ms < 5 * 60000 ? ' low' : '');
     el.textContent = up ? '⏰ Time is up: turn in your exam' : `⏱ ${m}:${String(s).padStart(2, '0')} left` };
   tick(); finalClock = setInterval(tick, 1000);
+  fxTrack = staff ? null : {st, since: 0, pause: false};
+  if(!staff){
+    const fsBtn = $('#fxFs'); if(fsBtn) fsBtn.onclick = () => enterFs();
+    $('#fxGateBtn').onclick = () => enterFs();
+    if(finalFsOn()){ if(!document.fullscreenElement) enterFs(); fxGate() }
+    if(!document.hasFocus() || document.hidden) awayStart();
+  }
   $('#fxSubmit').onclick = () => submitFinal(st, left());
   scrollTo(0, 0);
 }
 async function submitFinal(st, missing){
   const F = FX();
-  if(missing && !confirm(`You still have ${missing} unanswered. Turn in anyway?`)) return;
-  if(!missing && !staff && !confirm('Turn in your exam? You can\'t change your answers after this.')) return;
+  if(fxTrack) fxTrack.pause = true;   // the confirm box takes the focus: not a page exit
+  const go = (!missing || confirm(`You still have ${missing} unanswered. Turn in anyway?`)) && (missing || staff || confirm('Turn in your exam? You can\'t change your answers after this.'));
+  if(fxTrack){ fxTrack.pause = false; fxTrack.since = 0 }
+  if(!go) return;
+  const a = st.away || {};
   // kv 2 = choice numbers in this page's order (the server's key matches it). No score here: the page has no answers.
-  const answers = {kv: 2, mc: F.mc.map(q => q.id + ':' + (st.mc[q.id] == null ? '-' : st.mc[q.id])).join(',')};
+  const answers = {kv: 2, mc: F.mc.map(q => q.id + ':' + (st.mc[q.id] == null ? '-' : st.mc[q.id])).join(','),
+    away: a.n || 0, awayS: Math.round((a.ms || 0) / 1000), fsx: a.fs || 0, awayLog: (a.log || []).slice(0, 40).join(',')};
   F.written.forEach((q, i) => { const v = (st.w['qo' + i] || '').trim(); if(v) answers['qo' + i] = v.slice(0, 1500) });
   if(staff || !Cloud || !Cloud.user || !Cloud.saveReview){
     clearInterval(finalClock);
@@ -275,7 +289,8 @@ async function submitFinal(st, missing){
   const btn = $('#fxSubmit'), err = $('#fxErr'); btn.disabled = true; err.textContent = ''; btn.textContent = 'Sending…';
   try {
     await Cloud.saveReview(F.key, {score: null, total: 100, missed: [], answers});
-    clearInterval(finalClock);
+    clearInterval(finalClock); fxTrack = null;
+    if(document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
     try { localStorage.removeItem(finalStoreKey()) } catch(x){}
     btn.textContent = 'Scoring…';
     await scoreFinal();
@@ -286,6 +301,33 @@ async function submitFinal(st, missing){
     err.textContent = 'Your exam could not be sent. Your answers are still saved in this browser. Check your internet and press the button again, or tell your teacher.';
   }
 }
+// Leaving the exam page: every time the page is hidden (another tab or app) or loses focus (another window, a browser side
+// panel such as an AI helper, the address bar), the time away is added to st.away = {n, ms, fs, log: ['m:ss+Ns']} and sent with
+// the exam (answers.away, awaySeconds, fsx, awayLog) for the teacher. A web page can't block other apps; it can only notice.
+// Short blips under half a second are ignored. Optional full screen (classes/{code}.cyFinalFs): leaving it is counted too.
+let fxTrack = null;
+const finalFsOn = () => !staff && !!(classDoc && classDoc.cyFinalFs) && !!document.documentElement.requestFullscreen;
+const fxActive = () => fxTrack && location.hash === '#F1' && $('#fxClock');
+function awayStart(){ if(!fxActive() || fxTrack.since || fxTrack.pause) return; fxTrack.since = Date.now() }
+function awayEnd(){
+  if(!fxTrack || !fxTrack.since) return;
+  const ms = Date.now() - fxTrack.since, t = fxTrack.since - fxTrack.st.start; fxTrack.since = 0;
+  if(ms < 500 || !fxActive()) return;
+  const a = fxTrack.st.away = fxTrack.st.away || {n: 0, ms: 0, fs: 0, log: []};
+  a.n++; a.ms += ms; if(a.log.length < 40) a.log.push(`${Math.floor(t / 60000)}:${String(Math.floor(t / 1000) % 60).padStart(2, '0')}+${Math.round(ms / 1000)}s`);
+  saveFinalLocal(fxTrack.st); awayNote();
+}
+function awayNote(){ const el = $('#fxAway'), a = fxTrack && fxTrack.st.away; if(el && a) el.innerHTML = `👀 You left ${[a.n ? `the exam page <b>${plural(a.n, 'time')}</b>` : '', a.fs ? `full screen <b>${plural(a.fs, 'time')}</b>` : ''].filter(Boolean).join(' and ')}. This is recorded, and your teacher sees it. Stay on this page until you turn it in.`; if(el) el.classList.add('warn') }
+const enterFs = () => { const d = document.documentElement; if(d.requestFullscreen && !document.fullscreenElement) d.requestFullscreen().catch(e => console.warn('Full screen', e)) };
+function fxGate(){ const g = $('#fxGate'); if(g) g.hidden = !(finalFsOn() && fxActive() && !document.fullscreenElement) }
+document.addEventListener('visibilitychange', () => { if(document.hidden) awayStart(); else if(document.hasFocus()) awayEnd() });
+addEventListener('blur', awayStart);
+addEventListener('focus', awayEnd);
+document.addEventListener('fullscreenchange', () => {
+  if(!document.fullscreenElement && fxActive() && !fxTrack.pause){ const a = fxTrack.st.away = fxTrack.st.away || {n: 0, ms: 0, fs: 0, log: []}; a.fs = (a.fs || 0) + 1; saveFinalLocal(fxTrack.st); awayNote() }
+  fxGate();
+});
+
 // Asks the gradeFinal function to score the signed-in student's turned-in try (it returns the saved score if it was scored
 // already) and puts the result in Cloud.profile. Returns true when Part A has a score. A failure leaves the exam saved:
 // the teacher's dashboard scores it later.

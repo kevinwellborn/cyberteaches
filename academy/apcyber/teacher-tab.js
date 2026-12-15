@@ -20,7 +20,16 @@ function cyFinScoreClass(code, quiet){
   return CY.gradeFinal({code}).then(r => { if(!quiet && m()) m().textContent = `Scored ${r.graded} exam${r.graded === 1 ? '' : 's'}. The table updates in a moment.` },
     e => { console.error('Could not score the final exams', e); if(m()) m().textContent = 'Part A could not be scored right now: ' + e.message + ' Try "Score Part A" again later.' });
 }
-let cyFinKeyP = null;   // the decrypted rubric goes into the written-answer panel once per page
+let cyFinKeyP = null;
+// "Left page" on the final exam: answers.away (times), awayS (seconds), fsx (full-screen exits), awayLog ('m:ss+Ns' = minutes into the exam + time away).
+function cyAwayCell(e){
+  const a = (e && e.answers) || {};
+  if(a.away == null) return '<span class="muted" title="Turned in before this was recorded">·</span>';
+  const n = a.away || 0, fs = a.fsx || 0;
+  if(!n && !fs) return '<span title="Never left the exam page">✓ 0</span>';
+  const tip = `Left the page ${n} time${n === 1 ? '' : 's'}, ${a.awayS || 0} seconds in all${fs ? `, left full screen ${fs} time${fs === 1 ? '' : 's'}` : ''}.${a.awayLog ? ' When (minutes into the exam + time away): ' + a.awayLog.split(',').join(', ') : ''}`;
+  return `<span class="cell" style="color:#B42318;font-weight:700" title="${esc(tip)}">⚠️ ${n}× <small>(${a.awayS || 0}s)</small>${fs ? ` <small>⛶ ${fs}</small>` : ''}</span>`;
+}   // the decrypted rubric goes into the written-answer panel once per page
 function cyFinalSection(c){
   const F = CY.FINAL; if(!F || !roster.length) return '';
   const took = roster.filter(s => cyFin(s)), graded = took.filter(s => cyFinScore(cyFin(s)) != null), retake = (c.cyRetake || {});
@@ -32,15 +41,17 @@ function cyFinalSection(c){
   return `<div class="toolbar"><h2>🎓 ${esc(F.title)} (Units ${F.units.join(', ')})</h2><div class="spacer"></div>
       ${pend ? `<button class="btn" id="cyFinScore" title="Score Part A for every turned-in exam that has no score yet.">Score Part A (${pend})</button>` : ''}${ung ? `<button class="btn" id="cyFinAll" title="The AI coach scores Part B for every student who turned in and has no written score yet. You can check and change every score.">✨ Grade all ${ung} with AI</button>` : ''}<button class="btn" id="cyFinCsv">Download CSV</button></div>
     <p class="muted" style="margin:0 0 8px">Students see the exam after Unit 3 on the course page once you open it in the lesson locks above (<b>🎓 Final</b>). ${F.count()} multiple-choice questions (Part A, ${F.mcWeight}%) and ${F.written.length} written answers (Part B, ${F.writtenWeight}%), about ${F.minutes} minutes, one turn-in. Part B is graded here: ✨ Grade all with AI, or ✍️ on a student to check and change any score. The <b>final score</b> out of 100 appears when Part B is graded. <a href="apcyber/#F1" target="_blank" rel="noopener">Preview the exam with the answer key</a>.</p>
+    <p style="margin:0 0 8px"><label><input type="checkbox" id="cyFinFs" ${c.cyFinalFs ? 'checked' : ''}> <b>Full screen exam:</b> students must take the exam in full screen; leaving it is recorded</label>. Leaving the page (another tab, app, window, or a browser side panel such as an AI helper) is always recorded in the <b>Left page</b> column. Hover a number to see when. A web page can't block other apps; it can only notice when the student leaves.</p>
     <p class="muted" id="cyFinMsg" role="status" style="margin:0 0 8px">${took.length} of ${roster.length} turned in · ${graded.length} graded${avg != null ? ` · class average ${avg}` : ''}</p>
-    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th><th>Final /100</th><th>Part A</th>${unitCols.map(x => `<th>Unit ${x.u}</th>`).join('')}<th>Part B</th><th>Turned in</th><th>Retake</th></tr></thead><tbody>${roster.map(s => {
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th><th>Final /100</th><th>Part A</th>${unitCols.map(x => `<th>Unit ${x.u}</th>`).join('')}<th>Part B</th><th title="Times the student left the exam page (another tab, app, window or side panel) and full-screen exits">Left page</th><th>Turned in</th><th>Retake</th></tr></thead><tbody>${roster.map(s => {
       const e = cyFin(s), fin = cyFinScore(e), missed = new Set((e && e.missed) || []), w = window.WR ? WR.chip(s, 'u' + F.key, e) : '';
-      if(!e) return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td><td colspan="${4 + unitCols.length}" class="muted">Not turned in</td><td></td></tr>`;
+      if(!e) return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td><td colspan="${5 + unitCols.length}" class="muted">Not turned in</td><td></td></tr>`;
       const right = F.mc.length - missed.size, allowed = retake[s.uid] === e.tries, sc = e.score != null;
       return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td><td><b style="font-size:1.15em">${fin != null ? fin : '…'}</b></td>
         <td title="${sc ? right + ' of ' + F.mc.length + ' right' : 'Turned in, not scored yet'}">${sc ? `${e.score} <small class="muted">(${right}/${F.mc.length})</small>` : '<span class="muted">Scoring…</span>'}</td>
         ${unitCols.map(x => `<td>${sc ? F.mc.filter(q => q.u === x.u && !missed.has(q.id)).length + '/' + x.n : '·'}</td>`).join('')}
         <td>${w || (cyFinW(e) ? cyFinSum(cyFinW(e).scores) + '/' + cyFinSum(cyFinW(e).max) : '<span class="muted">·</span>')}</td>
+        <td>${cyAwayCell(e)}</td>
         <td class="muted">${ago(e.at)}${e.tries > 1 ? ` <small>(try ${e.tries})</small>` : ''}</td>
         <td>${allowed ? '<span class="muted" title="The student can take the exam again. Their new turn-in replaces this one.">Allowed ✓</span>' : `<button class="btn sm" data-cyretake="${esc(s.uid)}" data-tries="${e.tries}" title="Let this student take the exam again. The new turn-in replaces this score.">Allow retake</button>`}</td></tr>` }).join('')}</tbody></table></div></section>`;
 }
@@ -130,6 +141,8 @@ function renderCyber(err){
     cref.update({cyRetake: map}).then(ok, e => { console.error(e); if(!done){ b.disabled = false; alert('Could not save. Try again.') } });
     Cloud.restUpdate('classes/' + c.code, {cyRetake: map}).then(ok, e => console.error(e));
   });
+  const ff = $('#cyFinFs'); if(ff) ff.onchange = () => { const v = ff.checked; c.cyFinalFs = v;
+    cref.update({cyFinalFs: v}).catch(e => console.error(e)); Cloud.restUpdate('classes/' + c.code, {cyFinalFs: v}).catch(e => console.error(e)) };
   const fs = $('#cyFinScore'); if(fs) fs.onclick = () => { fs.disabled = true; cyFinScoreClass(c.code).finally(() => { fs.disabled = false }) };
   const fa = $('#cyFinAll'); if(fa) fa.onclick = async () => {
     const n = WR.ungraded('u' + CY.FINAL.key).length; if(!n) return;
@@ -141,10 +154,10 @@ function renderCyber(err){
   };
   const fc = $('#cyFinCsv'); if(fc) fc.onclick = () => {
     const F = CY.FINAL, q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-    const lines = [['Student', 'Email or username', 'Final score /100', 'Part A /100', 'Part A right', ...F.units.map(u => 'Unit ' + u + ' right'), 'Part B points', 'Part B max', 'Tries', ...F.mc.map(x => x.id + ' (L' + x.l + ')')].map(q).join(',')];
+    const lines = [['Student', 'Email or username', 'Final score /100', 'Part A /100', 'Part A right', ...F.units.map(u => 'Unit ' + u + ' right'), 'Part B points', 'Part B max', 'Left page (times)', 'Seconds away', 'Full-screen exits', 'When left (min:sec+time away)', 'Tries', ...F.mc.map(x => x.id + ' (L' + x.l + ')')].map(q).join(',')];
     roster.forEach(s => { const e = cyFin(s), w = cyFinW(e), missed = new Set((e && e.missed) || []);
       const ok = e && e.score != null;
-      lines.push([s.name, s.email || s.username, cyFinScore(e) ?? '', ok ? e.score : '', ok ? F.mc.length - missed.size : '', ...F.units.map(u => ok ? F.mc.filter(x => x.u === u && !missed.has(x.id)).length : ''), w ? cyFinSum(w.scores) : '', w ? cyFinSum(w.max) : '', e ? e.tries : '', ...F.mc.map(x => ok ? (missed.has(x.id) ? 0 : 1) : '')].map(q).join(',')) });
+      lines.push([s.name, s.email || s.username, cyFinScore(e) ?? '', ok ? e.score : '', ok ? F.mc.length - missed.size : '', ...F.units.map(u => ok ? F.mc.filter(x => x.u === u && !missed.has(x.id)).length : ''), w ? cyFinSum(w.scores) : '', w ? cyFinSum(w.max) : '', e && e.answers ? e.answers.away ?? '' : '', e && e.answers ? e.answers.awayS ?? '' : '', e && e.answers ? e.answers.fsx ?? '' : '', e && e.answers ? (e.answers.awayLog || '').split(',').join(' ') : '', e ? e.tries : '', ...F.mc.map(x => ok ? (missed.has(x.id) ? 0 : 1) : '')].map(q).join(',')) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' AP Cybersecurity final exam.csv'; a.click();
   };
 }
