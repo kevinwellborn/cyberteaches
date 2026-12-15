@@ -92,7 +92,7 @@ function renderCsp(err){
     ${cspProjSection()}
     ${n && cspUnits().length ? `<div class="toolbar"><h2>📝 Unit review quiz scores</h2></div>
     <p class="muted" style="margin:0 0 8px">Each unit has a study guide and a unit quiz on the course page (after the unit's lessons). It opens when a lesson in that unit is open. Best score out of 100, with the number of tries. ✍️ opens a student's written answers (Part 2): grade them with the AI coach and change any score.</p>
-    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cspUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cspUnits().map(u => { const r = cspRev(s, u.u); const w = window.WR ? WR.chip(s, 'ucsp' + u.u, (s.review || {})['ucsp' + u.u]) : ''; return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>` : w ? '' : '<span class="muted">·</span>'}${w ? ' ' + w : ''}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cspUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cspUnits().map(u => { const r = cspRev(s, u.u); const w = window.WR ? WR.chip(s, 'ucsp' + u.u, (s.review || {})['ucsp' + u.u]) : ''; return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>${window.Focus ? Focus.chip(r) : ''}` : w ? '' : '<span class="muted">·</span>'}${w ? ' ' + w : ''}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
     ${cspUnits().length ? `<div class="toolbar"><h2>🎓 AP CSP certificates</h2></div>
     <p class="muted" style="margin:0 0 8px">Students earn a unit certificate when they solve every challenge in the unit. They open it from the course page to print or save as a PDF.</p>
     <div class="locks">${cspUnits().map(u => { const ls = CSPC.LESSONS.filter(L => L.unit === u.u), got = roster.filter(s => ls.every(L => CSPC.done(cspStars(s), L.id))).length;
@@ -122,8 +122,8 @@ function renderCsp(err){
   $('#cspCsv').onclick = () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const all = CSPC.LESSONS.flatMap(L => L.challenges);
-    const lines = [['Student', 'Email or username', ...CSPC.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...cspUnits().map(u => 'Unit ' + u.u + ' review best'), ...all.map(ch => ch.key)].map(q).join(',')];
-    roster.forEach(s => { const st = cspStars(s); lines.push([s.name, s.email || s.username, ...CSPC.LESSONS.map(L => CSPC.score(st, L.id)), CSPC.total(st), CSPC.rank(CSPC.total(st)).name, ...cspUnits().map(u => (cspRev(s, u.u) || {}).best ?? ''), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
+    const lines = [['Student', 'Email or username', ...CSPC.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...cspUnits().flatMap(u => ['Unit ' + u.u + ' review best', ...(window.Focus ? Focus.csvHead('Unit ' + u.u + ' review') : [])]), ...all.map(ch => ch.key)].map(q).join(',')];
+    roster.forEach(s => { const st = cspStars(s); lines.push([s.name, s.email || s.username, ...CSPC.LESSONS.map(L => CSPC.score(st, L.id)), CSPC.total(st), CSPC.rank(CSPC.total(st)).name, ...cspUnits().flatMap(u => [(cspRev(s, u.u) || {}).best ?? '', ...(window.Focus ? Focus.csv(cspRev(s, u.u)) : [])]), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' AP CSP.csv'; a.click();
   };
 }

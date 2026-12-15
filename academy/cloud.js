@@ -392,11 +392,13 @@
     const entry = {score, total, missed: (missed || []).slice(0, 50), best: answers ? score : Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
       at: firebase.firestore.FieldValue.serverTimestamp()};
     if(answers) entry.answers = answers;
+    const away = window.Focus && Focus.data(key); if(away) Object.assign(entry, away);   // "Left page" count (academy/focus.js)
     const base = who();
     // A new turn-in clears the teacher's grade for the written answers (review.uN.written, saved by the learnHelp function).
     const stored = answers ? {...entry, written: firebase.firestore.FieldValue.delete()} : entry;
     const cc = Cloud.profile && Cloud.profile.classCode;
     await saveReviewKey(uid, cc, base, key, stored);
+    if(away) Focus.finish(key);
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };
@@ -408,9 +410,11 @@
     const uid = Cloud.user.uid, key = 'g' + unit, prev = ((Cloud.profile || {}).review || {})[key] || {};
     const entry = {score, total, first: !reset && prev.first != null ? prev.first : score, best: Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
       at: firebase.firestore.FieldValue.serverTimestamp()};
+    const away = window.Focus && Focus.data(key); if(away) Object.assign(entry, away);   // "Left page" count (academy/focus.js)
     const base = who();
     const cc = Cloud.profile && Cloud.profile.classCode;
     await saveReviewKey(uid, cc, base, key, entry);
+    if(away) Focus.finish(key);
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };
