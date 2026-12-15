@@ -28,7 +28,7 @@ function build() {
   {
     const vm = require('vm'), ctx = {window: {}};
     vm.createContext(ctx);
-    for (const f of ['academy/apcyber/units.js', 'academy/apcyber/written.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
+    for (const f of ['academy/apcyber/units.js', 'academy/apcyber/written.js', 'academy/apcyber/final.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
     const CY = ctx.window.CY;
     for (const [u, qs] of Object.entries(CY.WRITTEN)) {
       const unit = CY.UNITS.find(x => x.u === +u);
@@ -36,6 +36,11 @@ function build() {
         lessons: CY.OUTLINE.filter(o => o.unit === +u).map(o => o.id), page: `/academy/apcyber/#R${u}`,
         questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
     }
+    // Semester final exam Part B (academy/apcyber/final.js), saved as review.ucyf1.
+    const F = CY.FINAL;
+    out['u' + F.key] = {name: F.title, title: 'Units ' + F.units.join(', '), course: 'AP Cybersecurity Classroom Edition (cybersecurity for high school students)',
+      lessons: CY.OUTLINE.filter(o => F.units.includes(o.unit)).map(o => o.id), page: `/academy/apcyber/#${F.id}`,
+      questions: F.written.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
   }
   // AP CSP Classroom Edition unit reviews (#R1-#R5): written questions in academy/apcsp/written.js, saved as review.ucspN.
   {

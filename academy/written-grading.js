@@ -8,7 +8,7 @@
 (function(){
   let qdata = null, loading = null;
   const on = () => !!(window.CTAI && CTAI.on());
-  const data = () => qdata ? Promise.resolve(qdata) : (loading = loading || fetch('/assets/ai/reviews.json?v=2').then(r => r.json()).then(d => (qdata = d)));
+  const data = () => qdata ? Promise.resolve(qdata) : (loading = loading || fetch('/assets/ai/reviews.json?v=3').then(r => r.json()).then(d => (qdata = d)));
   const hasWritten = r => !!(r && r.answers && Object.keys(r.answers).some(k => /^qo\d+$/.test(k)));
   const total = a => (a || []).reduce((x, y) => x + y, 0);
   function chip(s, rk, r){
@@ -89,5 +89,17 @@
   }
   // One listener for every table (Rover and Python): open the panel from a chip.
   document.addEventListener('click', e => { const b = e.target.closest('.wrbtn'); if (!b) return; e.preventDefault(); e.stopPropagation(); open(b.dataset.wuid, b.dataset.wrk) }, true);
-  window.WR = {chip, open, hasWritten};
+  // Grade every student in the roster who turned in written answers for review key rk and has no score yet (the final exam's
+  // "Grade all with AI" button). say(text) shows progress. Returns {done, failed}.
+  async function gradeAll(rk, say){
+    await data();
+    const list = ungraded(rk); let done = 0, failed = 0;
+    for (const s of list) {
+      say(`Grading ${done + failed + 1} of ${list.length}: ${s.name || 'Student'}…`);
+      try { const r = await gradeOne(s.uid, rk); done++; s.review = {...(s.review || {}), [rk]: {...entry(s, rk), written: r}} }
+      catch (err) { failed++; if (/limit|resting|sign in|turned off/i.test(err.message)) { say(err.message); return {done, failed, stopped: err.message} } }
+    }
+    return {done, failed};
+  }
+  window.WR = {chip, open, hasWritten, gradeAll, ungraded, on};
 })();
