@@ -198,3 +198,14 @@ Turn it on, in this order (before the site change goes live):
 ## AI helpers switch per class
 
 `classes/{code}.aiOff = true` (the "AI helpers for this class" box on the Teacher Dashboard) hides every AI helper and the help chat for students in that class, and `learnHelp` refuses AI grading for that class. No deploy is needed for the switch itself; the grading check ships with the functions deploy above.
+
+## Final exams graded on the server (`gradeFinal`)
+
+The AP Cybersecurity Classroom Edition Semester 1 Final (`#F1`, review key `ucyf1`) has no answers on the page. Part A is
+graded by `gradeFinal` (no AI): the page saves the student's answers (`review.ucyf1.answers.mc`, `answers.kv = 2`), then sends
+`{idToken, exam: 'cyf1'}`; the function grades that try once and writes `score`, `missed`, `best`, `graded` on `users/{uid}`
+and the class roster row. The class's teacher can send `{idToken, exam, code}` to score every turned-in try that is still
+unscored. At most 3 graded tries per student a day (`finalLimits/`, no client access).
+Part B's scoring points are not in `assets/ai/reviews.json` either: `learnHelp` (tool `written`) merges them from the key.
+The key is `functions/final-keys/cyf1.enc.json` (encrypted with the answer-key secret, read from Firestore
+`config/answerKey.secret`), written by `node tools/apcyber/final-build.js`. A changed key needs a functions deploy.

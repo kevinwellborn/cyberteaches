@@ -308,3 +308,28 @@ console.log('help chat checks passed');
   assert(L.parse({action: 'show', code: 'ABC234'}).error, 'unknown action');
 }
 console.log('student login checks passed');
+
+// ---------- final exams graded on the server (final-grade.js) ----------
+{
+  const F = require('./final-grade');
+  const secret = process.env.ANSWER_KEY_SECRET || (fs.existsSync(path.join(__dirname, '../tools/answer-key/.secret')) ? fs.readFileSync(path.join(__dirname, '../tools/answer-key/.secret'), 'utf8').trim() : '');
+  assert(F.isExam('cyf1') && !F.isExam('__proto__') && !F.isExam('cy1'));
+  assert.strictEqual(F.loadKey('cyf1', ''), null);
+  assert.throws(() => F.loadKey('cyf1', 'wrong secret'));
+  if (secret) {
+    const key = F.loadKey('cyf1', secret), ids = Object.keys(key.mc);
+    assert.strictEqual(ids.length, 36); assert(!('src' in key));
+    const all = ids.map(id => id + ':' + key.mc[id]).join(',');
+    assert.deepStrictEqual(F.grade(key, all), {score: 100, right: 36, total: 36, missed: []});
+    const two = ids.map((id, i) => id + ':' + (i < 2 ? (key.mc[id] + 1) % 4 : key.mc[id])).join(',');
+    assert.deepStrictEqual(F.grade(key, two).missed, ids.slice(0, 2));
+    assert.strictEqual(F.grade(key, '').score, 0);
+    assert.strictEqual(F.grade(key, ids.map(id => id + ':-').join(',')).score, 0);
+    assert.strictEqual(F.grade(key, 'junk,,m1:9x').right, 0);
+    const reviews = JSON.parse(fs.readFileSync(path.join(__dirname, '../assets/ai/reviews.json'), 'utf8'));
+    const merged = F.writtenRubric('ucyf1', reviews, key);
+    assert(merged.ucyf1.questions.every((q, i) => q.points.length === reviews.ucyf1.questions[i].points.length && q.sample.length > 50));
+    assert(!/sample/i.test(JSON.stringify(reviews.ucyf1.questions.map(q => q.sample || ''))) || reviews.ucyf1.questions.every(q => !q.sample), 'reviews.json must not have the final exam samples');
+    console.log('final exam grading checks passed');
+  } else console.log('final exam grading: no ANSWER_KEY_SECRET, key checks skipped');
+}
