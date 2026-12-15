@@ -5,6 +5,32 @@
 const cyOpenRows = new Set();   // lessons expanded in the progress table
 const cyStars = s => ((s.cy || {}).stars) || {};
 const cyRev = (s, u) => (((s.cy || {}).reviews) || {})['u' + u];
+// Semester final exam (academy/apcyber/final.js): review.ucyf1 = {score (Part A, out of 100), missed, answers, tries, at, written}.
+const cyFin = s => window.CY && CY.FINAL ? ((s.review || {})['u' + CY.FINAL.key] || null) : null;
+const cyFinW = e => e && e.written && e.written.scores ? e.written : null;
+const cyFinSum = a => (a || []).reduce((x, y) => x + y, 0);
+const cyFinScore = e => { const w = cyFinW(e); return e && w ? CY.FINAL.finalScore(e.score, cyFinSum(w.scores), cyFinSum(w.max)) : null };
+function cyFinalSection(c){
+  const F = CY.FINAL; if(!F || !roster.length) return '';
+  const took = roster.filter(s => cyFin(s)), graded = took.filter(s => cyFinW(cyFin(s))), retake = (c.cyRetake || {});
+  const ung = window.WR && WR.on() ? WR.ungraded('u' + F.key).length : 0;
+  const avg = graded.length ? Math.round(graded.reduce((t, s) => t + cyFinScore(cyFin(s)), 0) / graded.length) : null;
+  const unitCols = F.units.map(u => ({u, n: F.mc.filter(q => q.u === u).length}));
+  return `<div class="toolbar"><h2>🎓 ${esc(F.title)} (Units ${F.units.join(', ')})</h2><div class="spacer"></div>
+      ${ung ? `<button class="btn" id="cyFinAll" title="The AI coach scores Part B for every student who turned in and has no written score yet. You can check and change every score.">✨ Grade all ${ung} with AI</button>` : ''}<button class="btn" id="cyFinCsv">Download CSV</button></div>
+    <p class="muted" style="margin:0 0 8px">Students see the exam after Unit 3 on the course page once you open it in the lesson locks above (<b>🎓 Final</b>). ${F.count()} multiple-choice questions (Part A, ${F.mcWeight}%) and ${F.written.length} written answers (Part B, ${F.writtenWeight}%), about ${F.minutes} minutes, one turn-in. Part B is graded here: ✨ Grade all with AI, or ✍️ on a student to check and change any score. The <b>final score</b> out of 100 appears when Part B is graded. <a href="apcyber/#F1" target="_blank" rel="noopener">Preview the exam with the answer key</a>.</p>
+    <p class="muted" id="cyFinMsg" role="status" style="margin:0 0 8px">${took.length} of ${roster.length} turned in · ${graded.length} graded${avg != null ? ` · class average ${avg}` : ''}</p>
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th><th>Final /100</th><th>Part A</th>${unitCols.map(x => `<th>Unit ${x.u}</th>`).join('')}<th>Part B</th><th>Turned in</th><th>Retake</th></tr></thead><tbody>${roster.map(s => {
+      const e = cyFin(s), fin = cyFinScore(e), missed = new Set((e && e.missed) || []), w = window.WR ? WR.chip(s, 'u' + F.key, e) : '';
+      if(!e) return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td><td colspan="${4 + unitCols.length}" class="muted">Not turned in</td><td></td></tr>`;
+      const right = F.mc.length - missed.size, allowed = retake[s.uid] === e.tries;
+      return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td><td><b style="font-size:1.15em">${fin != null ? fin : '…'}</b></td>
+        <td title="${right} of ${F.mc.length} right">${e.score} <small class="muted">(${right}/${F.mc.length})</small></td>
+        ${unitCols.map(x => `<td>${F.mc.filter(q => q.u === x.u && !missed.has(q.id)).length}/${x.n}</td>`).join('')}
+        <td>${w || (cyFinW(e) ? cyFinSum(cyFinW(e).scores) + '/' + cyFinSum(cyFinW(e).max) : '<span class="muted">·</span>')}</td>
+        <td class="muted">${ago(e.at)}${e.tries > 1 ? ` <small>(try ${e.tries})</small>` : ''}</td>
+        <td>${allowed ? '<span class="muted" title="The student can take the exam again. Their new turn-in replaces this one.">Allowed ✓</span>' : `<button class="btn sm" data-cyretake="${esc(s.uid)}" data-tries="${e.tries}" title="Let this student take the exam again. The new turn-in replaces this score.">Allow retake</button>`}</td></tr>` }).join('')}</tbody></table></div></section>`;
+}
 const cyUnits = () => CY.UNITS.filter(u => CY.LESSONS.some(L => L.unit === u.u));
 function cyTable(){
   const lessons = CY.LESSONS;
@@ -39,7 +65,7 @@ function renderCyber(err){
     <div class="toolbar"><h2>AP Cybersecurity lessons open to students</h2><div class="spacer"></div><button class="btn" id="cyUnlockAll">Unlock all</button><button class="btn" id="cyLockAll">Lock all</button></div>
     <p class="muted" style="margin:0 0 8px">New classes start with only Lesson 1.1 open. Tap a lesson to open or lock it for this class. Students see a lock and can't open a locked lesson. Their stars are kept. New lessons appear here as they are published.</p>
     <div class="locks" id="cyLocks">${CY.LESSONS.map(L => { const o = L, u = CY.unitOf(o.unit), on = open.has(o.id);
-      return `<button class="lockbtn${on ? '' : ' off'}" data-cy="${o.id}" data-color="${u.color}" aria-pressed="${on}"><span class="lnum" style="background:${on ? u.color : 'var(--line)'}">${o.id}</span><span class="ltitle">${esc(L.title)}</span><span class="lstate">${on ? 'Open' : '🔒 Locked'}</span></button>` }).join('')}</div>
+      return `<button class="lockbtn${on ? '' : ' off'}" data-cy="${o.id}" data-color="${u.color}" aria-pressed="${on}"><span class="lnum" style="background:${on ? u.color : 'var(--line)'}">${o.id}</span><span class="ltitle">${esc(L.title)}</span><span class="lstate">${on ? 'Open' : '🔒 Locked'}</span></button>` }).join('')}${CY.FINAL ? (() => { const on = open.has(CY.FINAL.id); return `<button class="lockbtn${on ? '' : ' off'}" data-cy="${CY.FINAL.id}" data-final="1" data-color="#0D1B2A" aria-pressed="${on}" title="Not changed by Unlock all / Lock all. Open it on exam day."><span class="lnum" style="background:${on ? '#0D1B2A' : 'var(--line)'}">🎓</span><span class="ltitle">${esc(CY.FINAL.title)} (Units ${CY.FINAL.units.join(', ')})</span><span class="lstate">${on ? 'Open' : '🔒 Locked'}</span></button>` })() : ''}</div>
     ${CY.OUTLINE.length > CY.LESSONS.length ? `<p class="muted" style="margin:8px 0 0">Coming soon: ${CY.UNITS.filter(u => CY.OUTLINE.some(o => o.unit === u.u && !CY.get(o.id))).map(u => 'Unit ' + u.u + ' (' + esc(u.title) + ')').join(', ')}.</p>` : ''}
     <p class="err" id="cyLockErr" role="alert"></p>
     <div class="toolbar"><h2>⚡ AP Cybersecurity Quiz Battle</h2></div>
@@ -51,6 +77,7 @@ function renderCyber(err){
     ${n ? `<div class="toolbar"><h2>📝 Unit review quiz scores</h2></div>
     <p class="muted" style="margin:0 0 8px">Each unit has a study guide and a unit quiz on the course page (after the unit's lessons). It opens when a lesson in that unit is open. Best score out of 100, with the number of tries. ✍️ opens a student's written answers (Part 2): grade them with the AI coach and change any score.</p>
     <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cyUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cyUnits().map(u => { const r = cyRev(s, u.u); const w = window.WR ? WR.chip(s, 'ucy' + u.u, (s.review || {})['ucy' + u.u]) : ''; return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>` : w ? '' : '<span class="muted">·</span>'}${w ? ' ' + w : ''}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
+    ${cyFinalSection(c)}
     <div class="toolbar"><h2>🎓 AP Cybersecurity certificates</h2></div>
     <p class="muted" style="margin:0 0 8px">Students earn a unit certificate when they solve every challenge in the unit. They open it from the course page to print or save as a PDF.</p>
     <div class="locks">${cyUnits().map(u => { const ls = CY.LESSONS.filter(L => L.unit === u.u), got = roster.filter(s => ls.every(L => CY.done(cyStars(s), L.id))).length;
@@ -71,13 +98,38 @@ function renderCyber(err){
   const openNow = () => [...document.querySelectorAll('#cyLocks .lockbtn[data-cy]:not(.off)')].map(b => b.dataset.cy);
   const paint = b => { const on = !b.classList.contains('off'); b.setAttribute('aria-pressed', String(on)); b.querySelector('.lnum').style.background = on ? b.dataset.color : 'var(--line)'; b.querySelector('.lstate').textContent = on ? 'Open' : '🔒 Locked' };
   $('#cyLocks').onclick = e => { const b = e.target.closest('.lockbtn[data-cy]'); if(!b) return; b.classList.toggle('off'); paint(b); save(openNow()) };
-  $('#cyUnlockAll').onclick = () => { document.querySelectorAll('#cyLocks .lockbtn[data-cy]').forEach(b => { b.classList.remove('off'); paint(b) }); save(openNow()) };
-  $('#cyLockAll').onclick = () => { document.querySelectorAll('#cyLocks .lockbtn[data-cy]').forEach(b => { b.classList.add('off'); paint(b) }); save([]) };
+  $('#cyUnlockAll').onclick = () => { document.querySelectorAll('#cyLocks .lockbtn[data-cy]:not([data-final])').forEach(b => { b.classList.remove('off'); paint(b) }); save(openNow()) };
+  $('#cyLockAll').onclick = () => { document.querySelectorAll('#cyLocks .lockbtn[data-cy]:not([data-final])').forEach(b => { b.classList.add('off'); paint(b) }); save(openNow()) };
   $('#cyCsv').onclick = () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const all = CY.LESSONS.flatMap(L => L.challenges);
     const lines = [['Student', 'Email or username', ...CY.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...cyUnits().map(u => 'Unit ' + u.u + ' review best'), ...all.map(ch => ch.key)].map(q).join(',')];
     roster.forEach(s => { const st = cyStars(s); lines.push([s.name, s.email || s.username, ...CY.LESSONS.map(L => CY.score(st, L.id)), CY.total(st), CY.rank(CY.total(st)).name, ...cyUnits().map(u => (cyRev(s, u.u) || {}).best ?? ''), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' AP Cybersecurity.csv'; a.click();
+  };
+  // Final exam: retake permission (classes/{code}.cyRetake.{uid} = the try it replaces), Grade all with AI, CSV.
+  view.querySelectorAll('[data-cyretake]').forEach(b => b.onclick = () => {
+    const who = roster.find(x => x.uid === b.dataset.cyretake);
+    if(!confirm(`Let ${who ? who.name || 'this student' : 'this student'} take the ${CY.FINAL.title} again? Their next turn-in replaces this score.`)) return;
+    b.disabled = true; const map = {...(c.cyRetake || {}), [b.dataset.cyretake]: +b.dataset.tries}; let done = false;
+    const ok = () => { if(done) return; done = true; c.cyRetake = map; b.outerHTML = '<span class="muted">Allowed ✓</span>' };
+    // The SDK and the REST route (school web filters), like the lesson locks; the whole map is written each time.
+    cref.update({cyRetake: map}).then(ok, e => { console.error(e); if(!done){ b.disabled = false; alert('Could not save. Try again.') } });
+    Cloud.restUpdate('classes/' + c.code, {cyRetake: map}).then(ok, e => console.error(e));
+  });
+  const fa = $('#cyFinAll'); if(fa) fa.onclick = async () => {
+    const n = WR.ungraded('u' + CY.FINAL.key).length; if(!n) return;
+    if(!confirm(`Grade Part B for ${n} student${n > 1 ? 's' : ''} with the AI coach? You can check and change every score after (✍️).`)) return;
+    fa.disabled = true; const msg = t => { const m = $('#cyFinMsg'); if(m) m.textContent = t };
+    const r = await WR.gradeAll('u' + CY.FINAL.key, msg);
+    msg(r.stopped ? r.stopped : `Done: ${r.done} graded${r.failed ? `, ${r.failed} could not be graded (press Grade all again)` : ''}. Press ✍️ on a student to check the scores.`);
+    fa.disabled = false;
+  };
+  const fc = $('#cyFinCsv'); if(fc) fc.onclick = () => {
+    const F = CY.FINAL, q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const lines = [['Student', 'Email or username', 'Final score /100', 'Part A /100', 'Part A right', ...F.units.map(u => 'Unit ' + u + ' right'), 'Part B points', 'Part B max', 'Tries', ...F.mc.map(x => x.id + ' (L' + x.l + ')')].map(q).join(',')];
+    roster.forEach(s => { const e = cyFin(s), w = cyFinW(e), missed = new Set((e && e.missed) || []);
+      lines.push([s.name, s.email || s.username, cyFinScore(e) ?? '', e ? e.score : '', e ? F.mc.length - missed.size : '', ...F.units.map(u => e ? F.mc.filter(x => x.u === u && !missed.has(x.id)).length : ''), w ? cyFinSum(w.scores) : '', w ? cyFinSum(w.max) : '', e ? e.tries : '', ...F.mc.map(x => e ? (missed.has(x.id) ? 0 : 1) : '')].map(q).join(',')) });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' AP Cybersecurity final exam.csv'; a.click();
   };
 }

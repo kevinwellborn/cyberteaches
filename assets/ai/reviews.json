@@ -699,6 +699,52 @@
    }
   ]
  },
+ "ucyf1": {
+  "name": "Semester 1 Final Exam",
+  "title": "Units 1, 2, 3",
+  "course": "AP Cybersecurity Classroom Edition (cybersecurity for high school students)",
+  "lessons": [
+   "1.1",
+   "1.2",
+   "1.3",
+   "1.4",
+   "1.5",
+   "2.1",
+   "2.2",
+   "2.3",
+   "2.4",
+   "3.1",
+   "3.2",
+   "3.3",
+   "3.4",
+   "3.5"
+  ],
+  "page": "/academy/apcyber/#F1",
+  "questions": [
+   {
+    "q": "A man in a uniform tells the front desk at Pine Valley Middle School, \"I'm from the internet company. Your connection is slow, and I need to check the network closet.\" The receptionist lets him in alone. He plugs a small device into an open port on the network switch and leaves. That night, the district's IDS alerts on a port scan coming from an unknown device inside the school network. (a) Name the social engineering technique the man used. (b) Explain why getting physical access let him get around the school's network security. (c) Recommend one physical control that would have stopped him. (d) Recommend one network control that would limit or detect the device, and explain how.",
+    "frame": "(a) The man used ____. (b) Physical access helped him because ____. (c) One physical control is ____. (d) One network control is ____, which helps because ____.",
+    "points": [
+     "(a) Names pretexting or impersonation (a made-up story or pretending to be a trusted worker); \"social engineering\" alone is not enough",
+     "(b) Explains that once a device is plugged in inside the building it is already inside the network, behind the firewall at the edge, so the perimeter defenses are bypassed",
+     "(c) Gives a fitting physical control, such as verifying visitors by calling the company on a known number, a visitor log with badges and an escort, or keeping the network closet locked with only IT access",
+     "(d) Gives a fitting network control and how it helps, such as turning off unused switch ports or port security/network access control (blocks unknown devices), segmentation (limits what the device reaches), or an IDS/IPS or SIEM alert that someone responds to"
+    ],
+    "sample": "(a) The man used pretexting: he pretended to be from the internet company with a story about a slow connection. (b) Physical access helped him because a device plugged into the switch is already inside the school network, behind the firewall, so the firewall at the edge never checks it. (c) One physical control is to keep the network closet locked and to verify visitors by calling the internet company on a number the school already has, and to escort them. (d) One network control is turning off unused switch ports or using network access control, which helps because an unknown device would get no connection; segmentation would also keep it away from the records server."
+   },
+   {
+    "q": "Harbor Health Clinic has four parts on its network: a public website, a patient records server, front-desk PCs, and free Wi-Fi for guests in the waiting room. Right now they are all on one flat network. (a) Describe a better design: which zones should the clinic make, and where should the public website go? (b) Write one firewall rule (action, source, destination, port) that lets people on the internet view the website securely. (c) Explain why the last rule in the firewall list should be \"Deny, Any, Any, Any.\" (d) Name the part of the CIA triad that is protected most by keeping guest Wi-Fi away from the records server, and explain why.",
+    "frame": "(a) The clinic should make zones for ____, and the website goes in ____. (b) My rule is: ____. (c) The last rule should deny everything because ____. (d) This protects ____ because ____.",
+    "points": [
+     "(a) Separates the network into zones (for example guest Wi-Fi, staff/front-desk PCs, and the records server) and places the public website in a DMZ (a zone apart from the internal network)",
+     "(b) Writes a correct rule: Allow, source Any (the internet), destination the web server, TCP port 443 (HTTPS); port 80 alone does not earn the point because it is not secure",
+     "(c) Explains implicit deny: anything not allowed by an earlier rule is blocked, so only traffic the clinic chose is let through (least privilege)",
+     "(d) Names confidentiality and explains that guests (possible attackers) can't reach or read private patient records"
+    ],
+    "sample": "(a) The clinic should make separate zones for guest Wi-Fi, the front-desk PCs, and the records server, and the public website goes in a DMZ so visitors never touch the internal network. (b) My rule is: Allow, source Any, destination the web server, TCP port 443. (c) The last rule should deny everything because any traffic that was not allowed on purpose is blocked, so open holes are closed by default. (d) This protects confidentiality because people on the guest Wi-Fi cannot reach the records server, so they cannot read private patient information."
+   }
+  ]
+ },
  "ucsp1": {
   "name": "Unit 1 Review",
   "title": "Creative Development",

@@ -229,3 +229,26 @@ details.guide p{margin:8px 0}
 .wq-h{margin:22px 0 4px}
 .wq textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:inherit;resize:vertical}
 .wq-grade{margin:8px 0 12px;border-left:6px solid #2E9363}
+/* Semester final exam (#F1) */
+.finalsec{--u:#0D1B2A;--u-soft:#E6ECF2}
+.finalsec .ubadge{background:linear-gradient(135deg,#0D1B2A,#0F7B78)}
+.finalwrap{--u:#0F7B78}
+.fxset{border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:12px 16px;margin:14px 0;background:var(--panel-2)}
+.fxset .rq{margin-top:10px}
+.fxsetlab{font-weight:700;color:var(--accent);margin:0 0 6px}
+.xmail{background:#fff;color:#1b2430;border:1px solid #C9D3DE;border-radius:10px;padding:10px 14px;font-size:15px}
+.xmail hr{border:0;border-top:1px solid #C9D3DE}
+.xtab{border-collapse:collapse;width:100%;background:#fff;color:#1b2430;font-size:15px}
+.xtab th,.xtab td{border:1px solid #C9D3DE;padding:6px 10px;text-align:left}
+.xtab th{background:#F3F6F9}
+.xlog{background:#0D1B2A;color:#D7F5EF;font-family:var(--f-mono);font-size:13.5px;padding:12px;border-radius:10px;overflow-x:auto;white-space:pre}
+.fxset code,.fxq code{font-family:var(--f-mono);font-size:.92em;background:var(--panel-2);padding:0 4px;border-radius:4px}
+.small{font-size:14px}
+.fxclock{font-weight:700;font-size:18px;padding:6px 12px;border-radius:999px;background:var(--accent-soft);color:#0B4F4C;position:fixed;left:16px;bottom:16px;z-index:50;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fxclock.low{background:#FFF3D6;color:#7A4B00}
+.fxclock.up{background:var(--bad-soft);color:var(--bad)}
+.ropts label.keyright{border-color:var(--good);background:var(--good-soft)}
+.fxscores{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.fxscores div{border:2px solid var(--line);border-radius:14px;padding:10px 16px;min-width:220px}
+.fxscores b{display:block;font-size:26px}
+.fxscores span{font-size:14px;color:var(--muted)}

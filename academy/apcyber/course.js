@@ -34,7 +34,7 @@ function award(c, stars){
 // ---------- locks ----------
 // Signed out or not in a class: Unit 1 is open. In a class: only the lessons the teacher opened (classes/{code}.cyOpen,
 // Lesson 1.1 by default). Approved teachers and the admin see every lesson.
-let staff = false, inClass = false, classOpen = new Set([CY.FIRST]), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
+let classDoc = null, staff = false, inClass = false, classOpen = new Set([CY.FIRST]), locksReady = !Cloud || !Cloud.enabled, lockTimer = null, staffPending = false;
 const isLocked = id => {
   if(staff) return false;
   if(!inClass) return +id.split('.')[0] !== 1;
@@ -80,7 +80,7 @@ function renderHome(){
       const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + CY.solved(data.stars, L.id), 0);
       return `<section class="unit" style="${uStyle(u.u)}"><div class="uhead"><span class="ubadge">U${u.u}</span><div><h2>Unit ${u.u}: ${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
         <div class="uprog">${tot ? `${sol}/${tot} challenges<div class="bar"><i style="width:${tot ? sol / tot * 100 : 0}%"></i></div>` : 'Coming soon'}</div></div>
-        ${os.map(lessonRow).join('')}${reviewRow(u.u)}${certRow(u.u)}</section>` }).join('')}`;
+        ${os.map(lessonRow).join('')}${reviewRow(u.u)}${certRow(u.u)}</section>${CY.FINAL && u.u === CY.FINAL.units[CY.FINAL.units.length - 1] ? finalRow() : ''}` }).join('')}`;
 }
 
 // ---------- unit review: study guide + quiz ----------
@@ -160,6 +160,136 @@ function renderReview(u){
     $('#rqAgain').onclick = () => renderReview(u);
     $('#rqResult').scrollIntoView({behavior: 'smooth', block: 'center'});
   };
+  scrollTo(0, 0);
+}
+
+// ---------- Semester 1 Final Exam (academy/apcyber/final.js, route #F1) ----------
+// Opens only when the teacher opens it for the class (classes/{code}.cyOpen includes 'F1'); teachers and the admin can
+// always preview it (with a "Show answer key" switch), but their answers are not saved. One turn-in per student: the
+// score goes to review.ucyf1 on the student's record and the class roster (Cloud.saveReview, with the REST fallback for
+// school networks). The teacher can allow a retake (classes/{code}.cyRetake[uid] = the tries count it allows).
+// Part B written answers are graded on the Teacher Dashboard with the AI coach; the final score appears once they are graded.
+const FX = () => CY.FINAL;
+const finalOpen = () => staff || (inClass && classOpen.has(FX().id));
+const finalLockMsg = () => !Cloud || !Cloud.user ? 'The final exam is for students in a teacher\'s class. Sign in and join your class.'
+  : !inClass ? 'The final exam is for students in a teacher\'s class. Join your class with the code from your teacher.'
+  : 'Your teacher opens the final exam on exam day.';
+const finalEntry = () => (((Cloud && Cloud.profile && Cloud.profile.review) || {})['u' + FX().key]) || null;
+const finalUid = () => (Cloud && Cloud.user && Cloud.user.uid) || 'guest';
+const finalRetake = e => !!(e && classDoc && classDoc.cyRetake && Cloud && Cloud.user && classDoc.cyRetake[Cloud.user.uid] === e.tries);
+const wSum = a => (a || []).reduce((x, y) => x + y, 0);
+function finalRow(){
+  const F = FX(), e = finalEntry(), open = finalOpen();
+  const w = e && e.written && e.written.scores ? e.written : null, fin = e && w ? F.finalScore(e.score, wSum(w.scores), wSum(w.max)) : null;
+  return `<section class="unit finalsec"><div class="uhead"><span class="ubadge">🎓</span><div><h2>${esc(F.title)}: Units ${F.units.join(', ').replace(/, (\d)$/, ' and $1')}</h2>
+    <p>${F.count()} AP-style multiple-choice questions with scenarios (logs, rules, risk tables) and ${F.written.length} written answers. About ${F.minutes} minutes.</p></div></div>
+    ${open ? `<a class="lessonrow review${e && !finalRetake(e) ? ' done' : ''}" href="#F1"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${e && !finalRetake(e) ? 'Turned in. Open it to see your score.' : finalRetake(e) ? 'Your teacher allowed a retake.' : staff ? 'Teacher preview: your answers are not saved. Turn on the answer key inside.' : 'Your teacher opened the exam. Take it in one sitting.'}</small></span>
+      <span class="st">${e ? (fin != null ? `Final <span class="sc" title="Final score out of 100">${fin}</span>` : `Part A <span class="sc" title="Multiple choice score out of 100">${e.score}</span>`) : 'Not taken yet'}</span></a>`
+    : `<div class="lessonrow locked review" title="${esc(finalLockMsg())}"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${esc(finalLockMsg())}</small></span><span class="st">🔒 Locked</span></div>`}</section>`;
+}
+// Part A blocks: each scenario set stays together (its questions in order), single questions stand alone. The blocks are
+// shuffled for each student and turn-in, and so are the choices, so neighbors see different orders.
+function finalBlocks(seed){
+  const F = FX(), blocks = [], seen = {};
+  F.mc.forEach(q => { if(!q.set){ blocks.push({qs: [q]}); return } if(!seen[q.set]){ seen[q.set] = {set: q.set, qs: []}; blocks.push(seen[q.set]) } seen[q.set].qs.push(q) });
+  return F.keyView ? blocks : shuffle(blocks, hash(seed + 'blocks'));
+}
+const finalStoreKey = () => 'ct-cyfinal-' + finalUid();
+function renderFinal(){
+  const F = FX(), e = finalEntry();
+  document.title = `${F.title} | AP Cybersecurity Classroom Edition`;
+  if(e && !finalRetake(e) && !staff) return renderFinalResult(e);
+  let st = {}; try { st = JSON.parse(localStorage.getItem(finalStoreKey()) || 'null') || {} } catch(x){}
+  const tries = e ? e.tries || 0 : 0;
+  if(st.tries !== tries){ st = {tries, mc: {}, w: {}} }   // a retake starts blank
+  st.mc = st.mc || {}; st.w = st.w || {};
+  if(!st.start) return renderFinalIntro(st);
+  renderFinalExam(st);
+}
+function renderFinalIntro(st){
+  const F = FX();
+  app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">AP CYBERSECURITY CLASSROOM EDITION</span><h1>${esc(F.title)}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
+    <section class="card"><h2>📋 Before you start</h2><ul>
+      <li><b>Units ${F.units.join(', ')}</b>: ${F.units.map(u => esc(CY.unitOf(u).title)).join(', ')}.</li>
+      <li><b>Part A:</b> ${F.count()} multiple-choice questions (${F.mcWeight}% of your final score). Some questions share a scenario, like an email, a log or a firewall rule list.</li>
+      <li><b>Part B:</b> ${F.written.length} written answers (${F.writtenWeight}% of your final score). Your teacher grades them with help from the AI coach.</li>
+      <li><b>Time:</b> about ${F.minutes} minutes. A clock shows the time left. Your answers are saved in this browser as you go, so stay on this computer.</li>
+      <li>You turn it in <b>one time</b>. You see your Part A score right away, and your final score after your teacher grades Part B.</li></ul>
+      ${staff ? `<p class="note">Teacher preview: your answers are not saved. <label><input type="checkbox" id="fxKey"> Show the answer key</label></p>` : ''}
+      ${!staff && !(Cloud && Cloud.user) ? '<p class="note">You are not signed in, so your score can\'t go to your teacher.</p>' : ''}
+      <div class="check"><button class="btn primary" id="fxStart" type="button">Start the exam</button></div></section></div>`;
+  $('#fxStart').onclick = () => { FX().keyView = !!($('#fxKey') && $('#fxKey').checked); st.start = Date.now(); saveFinalLocal(st); renderFinalExam(st) };
+  scrollTo(0, 0);
+}
+function saveFinalLocal(st){ try { localStorage.setItem(finalStoreKey(), JSON.stringify(st)) } catch(x){} }
+let finalClock = null;
+function renderFinalExam(st){
+  const F = FX(), seed = finalUid() + ':' + st.tries, key = !!F.keyView && staff, blocks = finalBlocks(seed);
+  const order = q => key ? q.a.map((_, i) => i) : shuffle(q.a.map((_, i) => i), hash(seed + q.id));
+  let num = 0;
+  const qHtml = q => { const k = num++; return `<li data-id="${q.id}" value="${k + 1}"><div class="q">${q.q}</div>
+    <div class="ropts">${order(q).map(i => `<label${key && i === 0 ? ' class="keyright"' : ''}><input type="radio" name="${q.id}" value="${i}"${st.mc[q.id] === i ? ' checked' : ''}> <span>${q.a[i]}</span></label>`).join('')}</div>
+    ${key ? `<p class="muted small" style="margin:4px 0 0">✅ ${q.a[0]}. ${q.why || ''} <i>(Lesson ${q.l})</i></p>` : ''}</li>` };
+  app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">${esc(F.title).toUpperCase()}</span><h1>Part A: Multiple choice</h1></div><span class="spacer"></span>
+      <span class="fxclock" id="fxClock" aria-live="off"></span></div>
+    ${key ? '<p class="note">Answer key view: the right answer is first and marked green. Students see the questions and choices in a shuffled order.</p>' : ''}
+    <section class="card"><p class="muted" style="margin-top:0">Choose the best answer for each question. For a scenario, read it carefully: the questions under it are about that scenario.</p>
+      <ol class="rq fxq">${blocks.map(b => b.set ? `</ol><div class="fxset"><p class="fxsetlab">Questions ${num + 1} to ${num + b.qs.length} are about this scenario.</p>${F.sets[b.set]}<ol class="rq fxq">${b.qs.map(qHtml).join('')}</ol></div><ol class="rq fxq">` : b.qs.map(qHtml).join('')).join('')}</ol></section>
+    <section class="card"><h2>✍️ Part B: Written answers</h2><p class="muted" style="margin-top:0">Answer every part (a), (b), (c), (d) in your own words, in full sentences. Use the sentence starter if it helps.</p>
+      <ol class="rq wq">${F.written.map((q, i) => `<li><p class="q">${esc(q.q)}</p><p class="muted" style="margin:4px 0"><b>Sentence starter:</b> ${esc(q.frame)}</p>
+        <textarea id="fw${i}" rows="8" maxlength="1500" aria-label="Written answer ${i + 1}">${esc(st.w['qo' + i] || '')}</textarea>
+        ${key ? `<div class="note"><b>Scoring (1 point each):</b><ol>${q.points.map(p => `<li>${esc(p)}</li>`).join('')}</ol><b>Sample:</b> ${esc(q.sample)}</div>` : ''}</li>`).join('')}</ol>
+      <div class="check"><button class="btn primary" id="fxSubmit" type="button">${staff ? 'Check (preview, not saved)' : 'Turn in my exam'}</button><span class="muted" id="fxLeft"></span></div><p class="err" id="fxErr" role="alert"></p></section></div>`;
+  app.querySelectorAll('.fxq:empty').forEach(o => o.remove());
+  const left = () => { const n = F.mc.filter(q => st.mc[q.id] == null).length, w = F.written.filter((q, i) => !(st.w['qo' + i] || '').trim()).length;
+    $('#fxLeft').textContent = n || w ? `${n ? plural(n, 'question') : ''}${n && w ? ' and ' : ''}${w ? plural(w, 'written answer') : ''} left` : 'All answered'; return n + w };
+  app.querySelector('.finalwrap > .card').onchange = (ev => { const t = ev.target; if(t.type === 'radio' && t.closest('.fxq')){ st.mc[t.name] = +t.value; saveFinalLocal(st); left() } });
+  F.written.forEach((q, i) => { $('#fw' + i).oninput = ev => { st.w['qo' + i] = ev.target.value.slice(0, 1500); saveFinalLocal(st); left() } });
+  left();
+  clearInterval(finalClock);
+  const tick = () => { const el = $('#fxClock'); if(!el){ clearInterval(finalClock); return }
+    const ms = st.start + F.minutes * 60000 - Date.now(), up = ms <= 0, m = Math.floor(Math.abs(ms) / 60000), s = Math.floor(Math.abs(ms) / 1000) % 60;
+    el.className = 'fxclock' + (up ? ' up' : ms < 5 * 60000 ? ' low' : '');
+    el.textContent = up ? '⏰ Time is up: turn in your exam' : `⏱ ${m}:${String(s).padStart(2, '0')} left` };
+  tick(); finalClock = setInterval(tick, 1000);
+  $('#fxSubmit').onclick = () => submitFinal(st, left());
+  scrollTo(0, 0);
+}
+async function submitFinal(st, missing){
+  const F = FX();
+  if(missing && !confirm(`You still have ${missing} unanswered. Turn in anyway?`)) return;
+  if(!missing && !staff && !confirm('Turn in your exam? You can\'t change your answers after this.')) return;
+  const missed = F.mc.filter(q => st.mc[q.id] !== 0).map(q => q.id), right = F.mc.length - missed.length, score = Math.round(right / F.mc.length * 100);
+  const answers = {mc: F.mc.map(q => q.id + ':' + (st.mc[q.id] == null ? '-' : st.mc[q.id])).join(',')};
+  F.written.forEach((q, i) => { const v = (st.w['qo' + i] || '').trim(); if(v) answers['qo' + i] = v.slice(0, 1500) });
+  if(staff || !Cloud || !Cloud.user || !Cloud.saveReview){ clearInterval(finalClock); return renderFinalResult({score, missed, tries: (st.tries || 0) + 1, answers, preview: true}) }
+  const btn = $('#fxSubmit'), err = $('#fxErr'); btn.disabled = true; err.textContent = ''; btn.textContent = 'Sending…';
+  try {
+    await Cloud.saveReview(F.key, {score, total: 100, missed, answers});
+    clearInterval(finalClock);
+    try { localStorage.removeItem(finalStoreKey()) } catch(x){}
+    renderFinalResult(finalEntry() || {score, missed, answers});
+  } catch(x){
+    console.error('Could not send the final exam', x);
+    btn.disabled = false; btn.textContent = 'Try again: turn in my exam';
+    err.textContent = 'Your exam could not be sent. Your answers are still saved in this browser. Check your internet and press the button again, or tell your teacher.';
+  }
+}
+function renderFinalResult(e){
+  const F = FX(), missed = new Set(e.missed || []), w = e.written && e.written.scores ? e.written : null;
+  const fin = w ? F.finalScore(e.score, wSum(w.scores), wSum(w.max)) : null, right = F.mc.length - missed.size;
+  const byLesson = {}; F.mc.forEach(q => { if(missed.has(q.id)) byLesson[q.l] = (byLesson[q.l] || 0) + 1 });
+  const weak = Object.keys(byLesson).sort((a, b) => CY.order(a) - CY.order(b));
+  app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">${esc(F.title).toUpperCase()}</span><h1>${e.preview ? 'Preview result' : 'You turned in your exam'}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
+    <section class="card donebox"><span class="label">Final score</span>
+      ${fin != null ? `<div class="big">${fin}<small style="font-size:22px">/100</small></div>` : `<p style="font-size:20px;margin:8px 0"><b>Waiting for your teacher to grade Part B.</b></p>`}
+      <div class="fxscores"><div><b>${right} / ${F.mc.length}</b><span>Part A multiple choice (${e.score} / 100, ${F.mcWeight}% of the final)</span></div>
+        <div><b>${w ? wSum(w.scores) + ' / ' + wSum(w.max) : '…'}</b><span>Part B written (${F.writtenWeight}% of the final)${w ? (w.by === 'teacher' ? ', graded by your teacher' : ', graded by the AI coach; your teacher can change it') : ', not graded yet'}</span></div></div>
+      ${F.units.map(u => { const qs = F.mc.filter(q => q.u === u), r = qs.filter(q => !missed.has(q.id)).length; return `<p style="margin:4px 0">Unit ${u}: ${esc(CY.unitOf(u).title)}: <b>${r} / ${qs.length}</b></p>` }).join('')}
+      ${weak.length ? `<div class="note" style="text-align:left"><b>Study these lessons again:</b> ${weak.map(id => { const L = CY.get(id); return `<a href="#L${id}">${id} ${esc(L ? L.title : '')}</a> (${plural(byLesson[id], 'miss')})` }).join(', ')}</div>` : '<p>🏆 Every multiple-choice answer was right!</p>'}
+      ${w ? w.fb.map((f, i) => f ? `<p style="text-align:left;margin:6px 0 0"><b>Written question ${i + 1}:</b> ${w.scores[i]} / ${w.max[i]}. ${esc(f)}</p>` : '').join('') : ''}
+      <div class="acts">${e.preview ? '<button class="btn" id="fxAgain" type="button">Preview again</button>' : ''}<a class="btn primary" href="#home">All lessons</a></div></section></div>`;
+  if(e.preview) $('#fxAgain').onclick = () => { try { localStorage.removeItem(finalStoreKey()) } catch(x){} renderFinal() };
   scrollTo(0, 0);
 }
 
@@ -375,6 +505,12 @@ function route(){
       app.innerHTML = `<div class="locknote card"><h1>🔒 Unit ${rv[1]} Review is locked</h1><p>It opens when your teacher opens a lesson in Unit ${rv[1]}.</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
     return renderReview(+rv[1]);
   }
+  if(CY.FINAL && location.hash === '#F1'){
+    if(!finalOpen()){
+      if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
+      app.innerHTML = `<div class="locknote card"><h1>🔒 The ${esc(CY.FINAL.title)} is locked</h1><p>${esc(finalLockMsg())}</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
+    return renderFinal();
+  }
   const m = location.hash.match(/^#L(\d\.\d)(?:\/(\d+|done))?$/);
   if(!m){ renderHome(); return }
   const L = CY.get(m[1]);
@@ -398,6 +534,7 @@ function watchLocks(){
   inClass = !!code;
   if(!code || !Cloud.restGet){ classOpen = new Set([CY.FIRST]); done(); return }
   const check = () => Cloud.restGet('classes/' + code).then(c => {
+    classDoc = c || null;
     const next = new Set(CY.openList(c)), same = next.size === classOpen.size && [...next].every(x => classOpen.has(x));
     classOpen = next; if(!locksReady) done(); else if(!same && !/^#L.*\/\d+$/.test(location.hash)) route();
   }).catch(e => { console.error('Could not check lesson locks', e); done() });
