@@ -53,7 +53,8 @@
     <div class="submitbar noprint" style="justify-content:flex-start;margin:14px 0 0"><a class="btn primary big" href="quiz.html">I'm ready. Take the quiz →</a></div></section>
 </div>
 <script src="../../../firebase-config.js"></script>
-<script src="../../../cloud.js?v=37"></script>
+<script src="../../../cloud.js?v=38"></script>
+<script src="/academy/focus.js?v=1"></script>
 <script src="../../pyrun.js?v=4"></script>
 <script src="../../levels.js?v=34"></script>
 <script src="../../game.js?v=20"></script>
@@ -116,6 +117,8 @@ function startScoring(cls){
       localStorage.setItem(storeKey, JSON.stringify(kept)); localStorage.removeItem(sentKey); localStorage.setItem(redoKey, String(redo)) } catch (e) {} }
     $('gsend').textContent = keep ? 'Your teacher let you fix your study guide: your right answers are kept, and the questions you got wrong are open again. Your new score will replace the old one.'
       : 'Your teacher let you do the study guide again from the start. Your new score will replace the old one.' }
+  // "Left page" count and the class's full-screen switch (academy/focus.js), sent with the score (Cloud.saveGuide).
+  if (C && C.user && cls && (!prev || reset) && window.Focus) Focus.start('g' + R.unit, {fs: !!cls.examFs});
   const parts = () => [['Vocabulary', vocabQs], ['Sentences', fillQs], ['Sample questions', sampleQs]];
   V.scored({root: document.querySelector('.sheet'), items: ITEMS, storeKey, onUpdate: ({earned, done, count, total}) => {
     $('tally').innerHTML = `<b>${earned}</b> / ${total} points · ${done} of ${count} answered`;

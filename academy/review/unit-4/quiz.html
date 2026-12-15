@@ -38,7 +38,8 @@
   </section>
 </div>
 <script src="../../firebase-config.js"></script>
-<script src="../../cloud.js?v=37"></script>
+<script src="../../cloud.js?v=38"></script>
+<script src="/academy/focus.js?v=1"></script>
 <script src="../../resources/resources.js?v=2"></script>
 <script src="data.js?v=2"></script>
 <script src="/assets/ai/ai.js?v=8"></script>
@@ -90,6 +91,8 @@ function showQuiz(){
   document.querySelectorAll('.bank, .submitbar').forEach(e => e.hidden = false);
   drawBoards();
   if (prior && prior.answers) { restore(); return }
+  // "Left page" count and the class's full-screen switch (academy/focus.js), sent with the score (Cloud.saveReview).
+  if (inClass && !staff && C && C.user && window.Focus) Focus.start('u' + R.unit, {active: () => !$('check').disabled && !prior});
   // Not turned in yet: fill in the earlier answers (teacher's "continue" redo), then this browser's unsent answers,
   // and keep saving them as the student works, so closing the tab or reloading doesn't lose anything.
   const draft = readDraft();

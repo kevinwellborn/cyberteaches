@@ -149,17 +149,23 @@ function renderReview(u){
   $('#printBtn').onclick = () => { app.querySelectorAll('details.guide').forEach(d => d.open = true); print() };
   const left = () => { const n = qs.filter((q, k) => !app.querySelector(`input[name="q${k}"]:checked`)).length; $('#rqLeft').textContent = n ? plural(n, 'question') + ' left' : 'All answered'; return n };
   app.querySelector('.rq').onchange = left; left();
+  // "Left page" count + the class's full-screen switch (academy/focus.js), saved with this try in data.reviews.uN.
+  const fkey = 'aio-r' + u;
+  if(!staff && inClass && Cloud && Cloud.user && window.Focus) Focus.start(fkey, {active: () => location.hash === '#R' + u && !!$('#rqCheck') && !$('#rqCheck').disabled});
   const wans = () => { const a = {}; wqs.forEach((q, i) => { const v = $('#wq' + i).value.trim(); if(v) a['qo' + i] = v.slice(0, 1500) }); return a };
   wqs.forEach((q, i) => { $('#wq' + i).oninput = () => { try { localStorage.setItem(wkey, JSON.stringify(wans())) } catch(e){} } });
   if(wqs.length) CTAI.frq(app.querySelector('.wq'), {exam: 'aioclass-' + u, answer: p => $('#wq' + p).value, note: 'The AI coach can make mistakes. Your teacher gives the final grade.'});
   $('#rqCheck').onclick = () => {
-    if(left() && !confirm('Some questions have no answer. Check anyway?')) return;
+    if(window.Focus) Focus.pause();   // the confirm box takes the focus: not leaving the page
+    const goOn = !left() || confirm('Some questions have no answer. Check anyway?'); if(window.Focus) Focus.resume(); if(!goOn) return;
     let right = 0;
     qs.forEach((q, k) => { const li = app.querySelector(`li[data-k="${k}"]`), sel = app.querySelector(`input[name="q${k}"]:checked`), ok = sel && +sel.value === q.c;
       if(ok) right++; li.classList.toggle('right', !!ok); li.classList.toggle('wrong', !ok);
       li.querySelector('.rfb').innerHTML = ok ? '✅ Right' : `❌ The answer is: <b>${esc(q.a[q.c])}</b>` });
     const score = Math.round(right / qs.length * 100), prev = data.reviews['u' + u] || {best: 0, tries: 0};
-    data.reviews['u' + u] = {best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1, at: Date.now()};
+    const away = window.Focus && Focus.tracking(fkey) ? Focus.data(fkey) : null;
+    data.reviews['u' + u] = {best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1, at: Date.now(), ...(away || {})};
+    if(away) Focus.finish(fkey);
     saveLocal(); saveCloud(true);
     const wa = wans(), sent = Object.keys(wa).length && Cloud && Cloud.user && Cloud.saveReview;
     if(sent) Cloud.saveReview("aio" + u, {score, total: 100, missed: [], answers: wa}).catch(e => { console.error('Could not send the written answers', e); const w = $('#wqSent'); if(w) w.textContent = 'Your written answers could not be sent. Check your internet and press Check again.' });

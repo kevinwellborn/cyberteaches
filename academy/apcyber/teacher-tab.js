@@ -100,7 +100,7 @@ function renderCyber(err){
     <div class="tablewrap" id="cyTable">${err ? '<div class="empty err">Could not load students.</div>' : n ? cyTable() : '<div class="empty">No students yet. Share the class code.</div>'}</div>
     ${n ? `<div class="toolbar"><h2>📝 Unit review quiz scores</h2></div>
     <p class="muted" style="margin:0 0 8px">Each unit has a study guide and a unit quiz on the course page (after the unit's lessons). It opens when a lesson in that unit is open. Best score out of 100, with the number of tries. ✍️ opens a student's written answers (Part 2): grade them with the AI coach and change any score.</p>
-    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cyUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cyUnits().map(u => { const r = cyRev(s, u.u); const w = window.WR ? WR.chip(s, 'ucy' + u.u, (s.review || {})['ucy' + u.u]) : ''; return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>` : w ? '' : '<span class="muted">·</span>'}${w ? ' ' + w : ''}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cyUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cyUnits().map(u => { const r = cyRev(s, u.u); const w = window.WR ? WR.chip(s, 'ucy' + u.u, (s.review || {})['ucy' + u.u]) : ''; return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>${window.Focus ? Focus.chip(r) : ''}` : w ? '' : '<span class="muted">·</span>'}${w ? ' ' + w : ''}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
     ${cyFinalSection(c)}
     <div class="toolbar"><h2>🎓 AP Cybersecurity certificates</h2></div>
     <p class="muted" style="margin:0 0 8px">Students earn a unit certificate when they solve every challenge in the unit. They open it from the course page to print or save as a PDF.</p>
@@ -127,8 +127,8 @@ function renderCyber(err){
   $('#cyCsv').onclick = () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const all = CY.LESSONS.flatMap(L => L.challenges);
-    const lines = [['Student', 'Email or username', ...CY.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...cyUnits().map(u => 'Unit ' + u.u + ' review best'), ...all.map(ch => ch.key)].map(q).join(',')];
-    roster.forEach(s => { const st = cyStars(s); lines.push([s.name, s.email || s.username, ...CY.LESSONS.map(L => CY.score(st, L.id)), CY.total(st), CY.rank(CY.total(st)).name, ...cyUnits().map(u => (cyRev(s, u.u) || {}).best ?? ''), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
+    const lines = [['Student', 'Email or username', ...CY.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...cyUnits().flatMap(u => ['Unit ' + u.u + ' review best', ...(window.Focus ? Focus.csvHead('Unit ' + u.u + ' review') : [])]), ...all.map(ch => ch.key)].map(q).join(',')];
+    roster.forEach(s => { const st = cyStars(s); lines.push([s.name, s.email || s.username, ...CY.LESSONS.map(L => CY.score(st, L.id)), CY.total(st), CY.rank(CY.total(st)).name, ...cyUnits().flatMap(u => [(cyRev(s, u.u) || {}).best ?? '', ...(window.Focus ? Focus.csv(cyRev(s, u.u)) : [])]), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' AP Cybersecurity.csv'; a.click();
   };
   // Final exam: retake permission (classes/{code}.cyRetake.{uid} = the try it replaces), Grade all with AI, CSV.

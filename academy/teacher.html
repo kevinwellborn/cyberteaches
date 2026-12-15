@@ -217,7 +217,8 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=37"></script>
+<script src="cloud.js?v=38"></script>
+<script src="focus.js?v=1"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
 <script src="tourney.js?v=1"></script>
@@ -232,7 +233,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="apcyber/lessons/u5.js?v=1"></script>
 <script src="apcyber/final.js?v=2"></script>
 <script src="apcyber/final-key.js?v=1"></script>
-<script src="apcyber/teacher-tab.js?v=10"></script>
+<script src="apcyber/teacher-tab.js?v=11"></script>
 <script src="apcsp/units.js?v=10"></script>
 <script src="apcsp/lessons/u1.js?v=2"></script>
 <script src="apcsp/lessons/u2.js?v=1"></script>
@@ -244,7 +245,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="apcsp/practice/missions-1.js?v=1"></script>
 <script src="apcsp/practice/missions-3a.js?v=1"></script>
 <script src="apcsp/practice/missions-3b.js?v=1"></script>
-<script src="apcsp/teacher-tab.js?v=6"></script>
+<script src="apcsp/teacher-tab.js?v=7"></script>
 <script src="aiolympiad/units.js?v=2"></script>
 <script src="aiolympiad/lessons/u1.js?v=1"></script>
 <script src="aiolympiad/lessons/u2.js?v=1"></script>
@@ -257,22 +258,22 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="aiolympiad/lessons/u9.js?v=1"></script>
 <script src="aiolympiad/lessons/u10.js?v=1"></script>
 <script src="aiolympiad/lessons/u11.js?v=1"></script>
-<script src="aiolympiad/teacher-tab.js?v=13"></script>
+<script src="aiolympiad/teacher-tab.js?v=14"></script>
 <script src="apcsa/units.js?v=1"></script>
 <script src="apcsa/lessons/u1.js?v=2"></script>
 <script src="apcsa/lessons/u2.js?v=1"></script>
 <script src="apcsa/lessons/u3.js?v=1"></script>
 <script src="apcsa/lessons/u4.js?v=1"></script>
-<script src="apcsa/teacher-tab.js?v=1"></script>
+<script src="apcsa/teacher-tab.js?v=2"></script>
 <script src="aiexplorers/units.js?v=1"></script>
 <script src="aiexplorers/lessons/u1.js?v=1"></script>
-<script src="aiexplorers/teacher-tab.js?v=1"></script>
+<script src="aiexplorers/teacher-tab.js?v=2"></script>
 <script src="apnetworking/units.js?v=6"></script>
 <script src="apnetworking/lessons/u1.js?v=2"></script>
 <script src="apnetworking/lessons/u2.js?v=1"></script>
 <script src="apnetworking/lessons/u3.js?v=1"></script>
 <script src="apnetworking/lessons/u4.js?v=1"></script>
-<script src="apnetworking/teacher-tab.js?v=5"></script>
+<script src="apnetworking/teacher-tab.js?v=6"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 // Copy buttons: <button data-copy="text" data-copied="Code copied">. Works on school Chromebooks where the
@@ -626,13 +627,22 @@ function renderAssign(){
     ${name&&c.course!==course?`<button class="btn small" id="asgGo">Manage ${esc(name)}</button>`:''}<span class="err" id="asgErr" role="alert"></span>
     <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:600"><input type="checkbox" id="aiSw"${c.aiOff?'':' checked'} style="margin-top:4px">
       <span>AI helpers for this class<br><span class="muted" style="font-weight:400">AI feedback, the AI coach, AI-graded written answers and the help chat. When on, what a student types into them is sent to Anthropic's Claude to write a reply (not saved, not used for training). Turn off if your school has not approved AI tools.</span></span></label>
-    <span class="err" id="aiErr" role="alert"></span></section>`;
+    <span class="err" id="aiErr" role="alert"></span>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:600"><input type="checkbox" id="fsSw"${c.examFs?' checked':''} style="margin-top:4px">
+      <span>⛶ Full screen for quizzes<br><span class="muted" style="font-weight:400">Review quizzes, study guides and unit reviews open in full screen, and leaving full screen is recorded. Leaving the page (another tab, app or window, or a browser side panel such as an AI helper) is always recorded: look for <b>⚠️ Left</b> next to a score (hover it to see when), and the <b>left page</b> columns in the CSV. A web page can't block other apps or AI side panels; it can only notice when the student leaves.</span></span></label>
+    <span class="err" id="fsErr" role="alert"></span></section>`;
   $('#asgSel').onchange=async e=>{ const v=e.target.value; $('#asgErr').textContent='';
     try{ await Cloud.setClassCourse(c.code, v); c.course=v||undefined; if(v) pickCourse(v); renderClass(lastRosterErr) }
     catch(err){ console.error(err); $('#asgErr').textContent='Could not save. Check your connection and try again.' } };
   $('#aiSw').onchange=async e=>{ const on=e.target.checked; $('#aiErr').textContent='';
     try{ await Cloud.setClassAI(c.code, !on); c.aiOff=!on }
     catch(err){ console.error(err); e.target.checked=!on; $('#aiErr').textContent='Could not save. Check your connection and try again.' } };
+  // classes/{code}.examFs: read by academy/focus.js on every quiz page. Saved both ways (SDK + REST) like the lesson locks.
+  $('#fsSw').onchange=e=>{ const on=e.target.checked; $('#fsErr').textContent=''; c.examFs=on; let done=false;
+    const ok=()=>{ done=true }, bad=err=>{ console.error(err); if(!done){ e.target.checked=!on; c.examFs=!on; $('#fsErr').textContent='Could not save. Check your connection and try again.' } };
+    let fails=0; const fail=err=>{ if(++fails===2) bad(err) };
+    Cloud.db.collection('classes').doc(c.code).update({examFs: on}).then(ok, fail);
+    Cloud.restUpdate('classes/'+c.code, {examFs: on}).then(ok, fail) };
   const g=$('#asgGo'); if(g) g.onclick=()=>setCourse(c.course);
 }
 let lastRosterErr=null;
@@ -775,8 +785,8 @@ function renderPython(err){
   $('#pyLockAll').onclick=()=>{ const all=[...PY_LESSONS.map(u=>u.n), ...PY_REVIEWS.map(r=>r.guideId)]; save({pyLocked: all, pyUnlocked: [], pyUnits: []}, {pyLocked: all, pyUnlocked: [], pyUnits: []}) };
   $('#csv').onclick=()=>{
     const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-    const lines=[['Student','Email or username',...PY_LEVELS.map(l=>pyTag(l.lesson)+'.'+(l.num||l.k)+' '+l.name),...PY_LESSONS.map(u=>pyName(u.n)+' score'),'Solved','Stars',...PY_REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',u.name+' quiz',u.name+' quiz out of'])].map(q).join(',')];
-    roster.forEach(s=>lines.push([s.name,s.email||s.username,...PY_LEVELS.map(l=>pyStars(s)[l.id]||0),...PY_LESSONS.map(u=>pyScore(s,u.n)),pySolved(s),pyTotal(s),...PY_REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.unit], g=(s.review||{})['g'+u.unit]; return [g?(g.first!=null?g.first:g.score):'', r?r.best:'', r?r.total:''] })].map(q).join(',')));
+    const lines=[['Student','Email or username',...PY_LEVELS.map(l=>pyTag(l.lesson)+'.'+(l.num||l.k)+' '+l.name),...PY_LESSONS.map(u=>pyName(u.n)+' score'),'Solved','Stars',...PY_REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),u.name+' quiz',u.name+' quiz out of',...(window.Focus?Focus.csvHead(u.name+' quiz'):[])])].map(q).join(',')];
+    roster.forEach(s=>lines.push([s.name,s.email||s.username,...PY_LEVELS.map(l=>pyStars(s)[l.id]||0),...PY_LESSONS.map(u=>pyScore(s,u.n)),pySolved(s),pyTotal(s),...PY_REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.unit], g=(s.review||{})['g'+u.unit]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), r?r.best:'', r?r.total:'', ...(window.Focus?Focus.csv(r):[])] })].map(q).join(',')));
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=(c.name||c.code)+' Python Quest.csv'; a.click();
   };
 }
@@ -974,12 +984,12 @@ function redoBtn(s,key,r){ const c=classes.find(x=>x.code===current)||{}, k=s.ui
 function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span class="muted">–</span>';
   const first=r.first!=null?r.first:r.score, pct=Math.round(100*first/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
   const tip=`Study guide: ${first}/${r.total}${r.tries>1?`. Did it ${r.tries} times; best ${r.best}, last ${r.score}`:''}.`;
-  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span><small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
+  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span>${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
 // Unit review quizzes (academy/review/unit-N/quiz.html): s.review.u1 = {score, total, best, tries, missed, at}, written when a signed-in student checks the quiz.
 function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>';
   const pct=Math.round(100*r.best/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
   const tip=`Best ${r.best}/${r.total} (${pct}%). Last try ${r.score}/${r.total}${r.missed&&r.missed.length?', missed question'+(r.missed.length>1?'s ':' ')+r.missed.join(', '):''}. ${r.tries} tr${r.tries>1?'ies':'y'}.`;
-  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${r.best}</b>/${r.total}</span><small class="muted"> ${pct}%${r.tries>1?' · '+r.tries+' tries':''}</small><small class="muted qzlast">${[r.score!==r.best?'last '+r.score:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}${window.WR?WR.chip(s,'u'+n,r):''}` }
+  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${r.best}</b>/${r.total}</span><small class="muted"> ${pct}%${r.tries>1?' · '+r.tries+' tries':''}</small>${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${[r.score!==r.best?'last '+r.score:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}${window.WR?WR.chip(s,'u'+n,r):''}` }
 function table(){
   // Lessons start collapsed to just their Score (out of 100, see lessonScore in course.js). Clicking a lesson shows its puzzles.
   // Columns show the class level's puzzles; a student on another level gets their own level's score and a note.
@@ -1001,8 +1011,8 @@ function table(){
 function downloadCsv(c){
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const cl=classLevel(c), cols=levelsOf(cl);
-  const lines=[['Student','Email or username','Level',...cols.map(l=>'L'+l.unit+'.'+l.k+' '+l.title),...UNITS.map(u=>'Lesson '+u.n+' score'),'Solved','Stars','Rank',...REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',u.name+' quiz best',u.name+' quiz last',u.name+' quiz out of',u.name+' quiz tries']),'Last active'].map(q).join(',')];
-  roster.forEach(s=>{ const p=s.progress||{}, stars=totalStars(p), sl=studentLevel(c,s); lines.push([s.name,s.email||s.username,LEVEL_NAMES[sl],...cols.map(l=>sl===cl?(p[l.n]||0):''),...UNITS.map(u=>lessonScore(p,u.n,sl)),levelsOf(sl).filter(l=>p[l.n]).length,stars,rankFor(stars).title,...REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.n], g=(s.review||{})['g'+u.n]; return [g?(g.first!=null?g.first:g.score):'', ...(r?[r.best,r.score,r.total,r.tries]:['','','',''])] }),s.updatedAt&&s.updatedAt.toDate?s.updatedAt.toDate().toISOString():''].map(q).join(',')) });
+  const lines=[['Student','Email or username','Level',...cols.map(l=>'L'+l.unit+'.'+l.k+' '+l.title),...UNITS.map(u=>'Lesson '+u.n+' score'),'Solved','Stars','Rank',...REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),u.name+' quiz best',u.name+' quiz last',u.name+' quiz out of',u.name+' quiz tries',...(window.Focus?Focus.csvHead(u.name+' quiz'):[])]),'Last active'].map(q).join(',')];
+  roster.forEach(s=>{ const p=s.progress||{}, stars=totalStars(p), sl=studentLevel(c,s); lines.push([s.name,s.email||s.username,LEVEL_NAMES[sl],...cols.map(l=>sl===cl?(p[l.n]||0):''),...UNITS.map(u=>lessonScore(p,u.n,sl)),levelsOf(sl).filter(l=>p[l.n]).length,stars,rankFor(stars).title,...REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.n], g=(s.review||{})['g'+u.n]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), ...(r?[r.best,r.score,r.total,r.tries]:['','','','']), ...(window.Focus?Focus.csv(r):[])] }),s.updatedAt&&s.updatedAt.toDate?s.updatedAt.toDate().toISOString():''].map(q).join(',')) });
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=(c.name||c.code).replace(/[^a-z0-9]+/gi,'-')+'-progress.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
 
