@@ -252,3 +252,7 @@ details.guide p{margin:8px 0}
 .fxscores div{border:2px solid var(--line);border-radius:14px;padding:10px 16px;min-width:220px}
 .fxscores b{display:block;font-size:26px}
 .fxscores span{font-size:14px;color:var(--muted)}
+.fxawaynote{border-left-color:var(--gold);font-size:15px;margin:8px 0}
+.fxawaynote.warn{border-left-color:var(--bad);background:var(--bad-soft)}
+.fxfsgate{position:fixed;inset:0;z-index:60;background:rgba(13,27,42,.92);display:grid;place-items:center;padding:20px}
+.fxfsgate .card{max-width:460px;text-align:center}
