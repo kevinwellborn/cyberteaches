@@ -38,20 +38,25 @@
   </section>
 </div>
 <script src="../../firebase-config.js"></script>
-<script src="../../cloud.js?v=38"></script>
+<script src="../../cloud.js?v=39"></script>
 <script src="/academy/focus.js?v=1"></script>
+<script src="/academy/score100.js?v=1"></script>
 <script src="../../resources/resources.js"></script>
 <script src="data.js?v=6"></script>
 <script src="/assets/ai/ai.js?v=8"></script>
-<script src="../review.js?v=9"></script>
+<script src="../review.js?v=10"></script>
 <script>
 const R = REVIEW, V = Review, $ = id => document.getElementById(id), P = R.quizPoints;
 // Three parts, like the study guide: vocabulary, sentences and program questions, 100 points in all.
 let vocabQs = R.quizVocab.map((v, i) => ({id: 'qv' + i, q: `Which word means <b>${v.m}</b>?`, opts: v.opts, a: v.a, pts: P.vocab, why: `<b>${v.opts[v.a]}</b> means ${v.m}.`}));
 let fillQs = R.quizFill.map((f, i) => ({id: 'qf' + i, kind: 'fill', a: f.a, pts: f.a.length * P.blank, s: f.s}));
 let progQs = R.quiz.map((q, i) => ({...q, id: 'qp' + i, pts: P.question}));
-// Part 4: written answers (not in the 100 points). The teacher grades them on the Teacher Dashboard, with the AI coach's help.
+// Part 4: written answers. The teacher grades them on the Teacher Dashboard, with the AI coach's help. With Part 4 the quiz is
+// still 100 points: Parts 1-3 count for 75 and Part 4 for 25 (academy/score100.js). Without it (AI helpers off), Parts 1-3 = 100.
 const openQs = (window.CTAI && CTAI.on() ? R.quizOpen || [] : []).map((q, i) => ({...q, id: 'qo' + i, kind: 'open', pts: 0}));
+V.hidePts = openQs.length > 0;   // per-question points would not add up to 100, so only the part totals show
+if (openQs.length) { const p = document.querySelector('.cover p'); if (p) p.innerHTML = p.innerHTML.replace(/<b>100 points<\/b>:[^.]*\./, '<b>100 points</b>: 75 for Parts 1-3 (vocabulary, sentences, ' + (/Python/.test(p.textContent) ? 'Python code' : 'programs') + ') and 25 for Part 4 (written answers).') }
+const partPts = qs => openQs.length ? `${qs.length} question${qs.length === 1 ? '' : 's'}` : `${sum(qs)} points`;
 const ITEMS = [...vocabQs.map(q => ({id: q.id, kind: 'mc', a: q.a, pts: q.pts, why: q.why})), ...fillQs,
   ...progQs.map(q => ({id: q.id, kind: q.kind === 'num' ? 'num' : 'mc', a: q.a, pts: q.pts, why: q.why})),
   ...openQs.map(q => ({id: q.id, kind: 'open', a: null, pts: 0}))];
@@ -80,13 +85,13 @@ function showQuiz(){
   // (A quiz turned in before the mix-up existed keeps the normal order, so its answers still line up.)
   mixed = inClass && C && C.user && !new URLSearchParams(location.search).has('teacher') && (!prior || !!(prior.answers && prior.answers._mix));
   if (mixed) mixUp(C.user.uid + (seedN ? '/' + seedN : ''));
-  $('quiz').innerHTML = `<h2 class="qsec">Part 1. Vocabulary <span class="pts">${sum(vocabQs)} points</span></h2><p class="sub">Pick the word that matches the meaning.</p>`
+  $('quiz').innerHTML = `<h2 class="qsec">Part 1. Vocabulary <span class="pts">${partPts(vocabQs)}</span></h2><p class="sub">Pick the word that matches the meaning.</p>`
     + vocabQs.map((q, i) => V.question(q, i, 'quiz')).join('')
-    + `<h2 class="qsec">Part 2. Finish the sentence <span class="pts">${sum(fillQs)} points</span></h2><p class="sub">Pick a word from the word bank for each blank.</p>`
+    + `<h2 class="qsec">Part 2. Finish the sentence <span class="pts">${partPts(fillQs)}</span></h2><p class="sub">Pick a word from the word bank for each blank.</p>`
     + fillQs.map((q, i) => V.fillQuestion(q, i, q.id, R.fillBank, q.pts, false)).join('')
-    + `<h2 class="qsec">Part 3. Programs <span class="pts">${sum(progQs)} points</span></h2><p class="sub">Pick one answer, or type a number.</p>`
+    + `<h2 class="qsec">Part 3. Programs <span class="pts">${partPts(progQs)}</span></h2><p class="sub">Pick one answer, or type a number.</p>`
     + progQs.map((q, i) => V.question(q, i, 'quiz')).join('')
-    + (openQs.length ? `<h2 class="qsec">Part 4. Explain your thinking <span class="pts">${openQs.reduce((t, q) => t + q.points.length, 0)} points</span></h2><p class="sub">Write your answer in full sentences. Use the sentence starter if it helps. Your teacher grades this part on its own (it is not in the 100 points).</p>`
+    + (openQs.length ? `<h2 class="qsec">Part 4. Explain your thinking <span class="pts">${Score100.W} points</span></h2><p class="sub">Write your answer in full sentences. Use the sentence starter if it helps. Your teacher grades this part. It counts for ${Score100.W} of the 100 points.</p>`
       + openQs.map((q, i) => V.openQuestion(q, i, q.id)).join('') : '');
   document.querySelectorAll('.bank, .submitbar').forEach(e => e.hidden = false);
   drawBoards();
@@ -128,11 +133,14 @@ function showResults(answers){
   const wr = prior && prior.written;
   ITEMS.forEach(it => { if (it.kind === 'open') { const k = +it.id.slice(2); it.graded = wr && wr.scores ? {score: wr.scores[k], max: wr.max[k], fb: (wr.fb || [])[k]} : null } });
   let earned = 0; ITEMS.forEach(it => { earned += V.reveal(el(it), it, answers[it.id]) });
-  const pct = Math.round(100 * earned / TOTAL), name = $('name').value.trim(), klass = $('klass').value.trim();
-  const msg = pct >= 90 ? 'Excellent work! 🌟' : pct >= 70 ? 'Good job! Read the ✗ questions and their answers.' : 'Keep going! Read the ✗ questions and their answers, and the study guide again.';
+  // One total out of 100: the multiple-choice line, the written line and the total under them (academy/score100.js).
+  const c = Score100.fromReview({score: earned, best: earned, total: TOTAL, answers, written: wr, open: openQs.length || (prior && prior.open) || 0});
+  const name = $('name').value.trim(), klass = $('klass').value.trim();
+  const msg = !c.graded ? 'Your total is ready after your teacher grades Part 4.' : c.total >= 90 ? 'Excellent work! 🌟' : c.total >= 70 ? 'Good job! Read the ✗ questions and their answers.' : 'Keep going! Read the ✗ questions and their answers, and the study guide again.';
   $('score').classList.add('on');
   $('score').innerHTML = `<span class="label">Your score${name ? ' · ' + esc(name) : ''}${klass ? ' · ' + esc(klass) : ''}</span>
-    <div class="big">${earned} / ${TOTAL}</div><p><b>${pct}%</b> · ${msg}</p>${openQs.length ? `<p>✍️ Part 4 (written): ${wr && wr.scores ? `<b>${wr.scores.reduce((a, b) => a + b, 0)} / ${wr.max.reduce((a, b) => a + b, 0)}</b>, graded by your teacher` : 'not graded yet'}</p>` : ''}${inClass ? '' : staff ? '<p>Teacher preview: this score was not saved.</p>' : '<p>You are not in a class, so this score was not sent to a teacher.</p>'}`;
+    ${Score100.box(c, c.hasW ? {mcLabel: 'Parts 1-3: multiple choice and fill-in', mcNote: `${Math.round(100 * earned / TOTAL)}% right`, wLabel: 'Part 4: written answers', pendingText: 'not graded yet, your teacher grades it'} : {mcLabel: 'Parts 1-3', mcNote: `${earned} of ${TOTAL} points`})}
+    <p>${msg}</p>${inClass ? '' : staff ? '<p>Teacher preview: this score was not saved.</p>' : '<p>You are not in a class, so this score was not sent to a teacher.</p>'}`;
 }
 $('check').onclick = async () => {
   const answers = {}; ITEMS.forEach(it => { answers[it.id] = V.read(el(it), it) });
@@ -151,7 +159,7 @@ $('check').onclick = async () => {
   $('score').classList.add('on'); $('score').innerHTML = '<p>Sending your quiz to your teacher…</p>';
   const missed = ITEMS.map((it, i) => V.earnedOf(it, answers[it.id]) === it.pts ? 0 : i + 1).filter(Boolean);
   const trySend = async () => {
-    try { await C.saveReview(R.unit, {score, total: TOTAL, missed, answers}); clearDraft(); prior = {answers}; $('signin').lastChild && ($('signin').innerHTML = $('signin').innerHTML.replace('Your teacher gets your score when you turn the quiz in.', 'You turned this quiz in.')); restore() }
+    try { await C.saveReview(R.unit, {score, total: TOTAL, missed, answers, open: openQs.length}); clearDraft(); prior = {answers, open: openQs.length}; $('signin').lastChild && ($('signin').innerHTML = $('signin').innerHTML.replace('Your teacher gets your score when you turn the quiz in.', 'You turned this quiz in.')); restore() }
     catch (err) { console.error(err);
       $('score').innerHTML = `<p class="warn">Could not send your quiz (${esc(err.message)}). Your answers are still here.</p><div class="submitbar" style="margin:12px 0 0"><button class="btn primary" type="button" id="resend">Try again</button></div>`;
       $('resend').onclick = () => { $('score').innerHTML = '<p>Sending your quiz to your teacher…</p>'; trySend() } } };

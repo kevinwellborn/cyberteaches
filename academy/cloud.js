@@ -386,12 +386,13 @@
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.
-  Cloud.saveReview = async (unit, {score, total, missed, answers}) => {
+  Cloud.saveReview = async (unit, {score, total, missed, answers, open}) => {
     if(!Cloud.user) return null;
     const uid = Cloud.user.uid, key = 'u' + unit, prev = ((Cloud.profile || {}).review || {})[key] || {};
     const entry = {score, total, missed: (missed || []).slice(0, 50), best: answers ? score : Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
       at: firebase.firestore.FieldValue.serverTimestamp()};
     if(answers) entry.answers = answers;
+    if(open) entry.open = open;   // how many written questions the quiz showed: the total is then 75 multiple choice + 25 written (academy/score100.js)
     const away = window.Focus && Focus.data(key); if(away) Object.assign(entry, away);   // "Left page" count (academy/focus.js)
     const base = who();
     // A new turn-in clears the teacher's grade for the written answers (review.uN.written, saved by the learnHelp function).

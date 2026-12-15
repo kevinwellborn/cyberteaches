@@ -86,13 +86,16 @@ function renderHome(){
 // ---------- unit review: study guide + quiz ----------
 // Open when any lesson of the unit is open. Questions: each lesson's classwork multiple-choice questions plus one
 // vocabulary question per lesson. Best score is kept (data.reviews.u1 = {best, last, tries, at}) and saved with the stars.
+// One total out of 100 for a unit review (academy/score100.js): best multiple-choice try (75) + the graded written
+// answers (25) when the quiz had written questions, otherwise the multiple-choice score. review.ucyN holds the written part.
+const unitTotal = u => window.Score100 ? Score100.fromUnit(data.reviews['u' + u], ((Cloud && Cloud.profile && Cloud.profile.review) || {})['ucy' + u]) : null;
 const reviewOpen = u => CY.LESSONS.some(L => L.unit === u && !isLocked(L.id));
 function reviewRow(u){
   const ls = CY.LESSONS.filter(L => L.unit === u); if(!ls.length) return '';
   const r = data.reviews['u' + u];
   if(!reviewOpen(u)) return `<div class="lessonrow locked review"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and unit quiz</small></span><span class="st">🔒 Locked</span></div>`;
   return `<a class="lessonrow review${r && r.best >= 80 ? ' done' : ''}" href="#R${u}"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and a ${reviewQs(u).length}-question unit quiz</small></span>
-    <span class="st">${r ? `Best <span class="sc" title="Best quiz score out of 100">${r.best}</span>` : 'Not taken yet'}</span></a>`;
+    <span class="st">${r ? (t => t ? `Total <span class="sc" title="${t.hasW ? `Multiple choice ${t.mc}/${t.mcMax} + written ${t.graded ? t.wr + '/' + t.wrMax : 'not graded yet'}` : 'Best quiz score'} = ${t.total}/100${t.graded ? '' : ' so far'}">${t.total}${t.graded ? '' : '*'}</span>` : `Best <span class="sc" title="Best quiz score out of 100">${r.best}</span>`)(unitTotal(u)) : 'Not taken yet'}</span></a>`;
 }
 // Unit certificate row: earned when every challenge of the unit is solved.
 function certRow(u){
@@ -122,7 +125,7 @@ function renderReview(u){
   const wprev = wsaved.written && wsaved.written.scores ? wsaved.written : null;
   app.innerHTML = `<div style="${uStyle(u)}">
     <div class="lhead"><div><span class="kick">UNIT ${u} REVIEW</span><h1>${esc(unit.title)}</h1></div><span class="spacer"></span><button class="btn small" id="printBtn" type="button">🖨️ Print study guide</button><a class="btn small" href="#home">All lessons</a></div>
-    <section class="card"><h2>📘 Study guide</h2><p class="muted" style="margin-top:0">Read the big idea and the words for each lesson, then take the unit quiz below. ${r ? `Your best score so far: <b>${r.best}</b> out of 100 (${plural(r.tries, 'try')}).` : ''}</p>
+    <section class="card"><h2>📘 Study guide</h2><p class="muted" style="margin-top:0">Read the big idea and the words for each lesson, then take the unit quiz below. ${r ? (t => t && t.hasW ? `Your total so far: <b>${t.total}</b> out of 100 (best quiz try + written answers${t.graded ? '' : ', not graded yet'}).` : `Your best score so far: <b>${r.best}</b> out of 100 (${plural(r.tries, 'try')}).`)(unitTotal(u)) : ''}</p>
       ${ls.map(L => `<details class="guide" ${ls.length <= 6 ? 'open' : ''}><summary><b>Lesson ${L.id}: ${esc(L.title)}</b></summary>
         <p><b>Big idea:</b> ${esc(L.recap)}</p>
         <ul class="gvocab">${L.vocab.map(w => `<li><b>${esc(w[0])}</b>: ${esc(w[1])}${w[2] ? ` <small lang="es">(${esc(w[2])})</small>` : ''}</li>`).join('')}</ul>
@@ -131,7 +134,7 @@ function renderReview(u){
       <ol class="rq">${qs.map((q, k) => `<li data-k="${k}"><p class="q">${esc(q.q)} <small class="muted">(Lesson ${q.lesson})</small></p>
         <div class="ropts">${order(q).map(i => `<label><input type="radio" name="q${k}" value="${i}"> <span>${esc(q.a[i])}</span></label>`).join('')}</div><p class="rfb"></p></li>`).join('')}</ol>
       ${wqs.length ? `<h3 class="wq-h">✍️ Part 2: Written answers</h3><p class="muted" style="margin-top:0">Answer in your own words, in 2 to 4 sentences. Use the sentence starter if it helps. ${Cloud && Cloud.user ? 'Your answers are sent to your teacher when you check your answers, and your teacher grades them (with help from the AI coach).' : 'Sign in to send your answers to your teacher.'} Press <b>Get AI feedback</b> to see which ideas you have so far.</p>
-      ${wprev ? `<div class="wq-grade card"><b>Your written answers were graded: ${wprev.scores.reduce((a, b) => a + b, 0)} / ${wprev.max.reduce((a, b) => a + b, 0)} points</b> <small class="muted">(${wprev.by === 'teacher' ? 'by your teacher' : 'by the AI coach, your teacher can change it'})</small>${wprev.fb.map((f, i) => f ? `<p style="margin:6px 0 0"><b>Question ${i + 1}:</b> ${esc(f)}</p>` : '').join('')}</div>` : ''}
+      ${wprev ? `<div class="wq-grade card"><b>Your written answers were graded</b> <small class="muted">(${wprev.by === 'teacher' ? 'by your teacher' : 'by the AI coach, your teacher can change it'})</small>${r && window.Score100 ? Score100.box(unitTotal(u), {mcLabel: 'Multiple choice (best try)', wLabel: 'Written answers'}) : ''}${wprev.fb.map((f, i) => f ? `<p style="margin:6px 0 0"><b>Question ${i + 1}:</b> ${esc(f)}</p>` : '').join('')}</div>` : ''}
       <ol class="rq wq">${wqs.map((q, i) => `<li><p class="q">${esc(q.q)}</p><p class="muted" style="margin:4px 0"><b>Sentence starter:</b> ${esc(q.frame)}</p>
         <textarea id="wq${i}" rows="5" maxlength="1500" aria-label="Written answer ${i + 1}">${esc(wdraft['qo' + i] || '')}</textarea><div class="ctai-frq" data-part="${i}"></div></li>`).join('')}</ol>` : ''}
       <div class="check"><button class="btn primary" id="rqCheck" type="button">Check my answers</button><span class="muted" id="rqLeft"></span></div>
@@ -154,13 +157,14 @@ function renderReview(u){
       li.querySelector('.rfb').innerHTML = ok ? '✅ Right' : `❌ The answer is: <b>${esc(q.a[q.c])}</b>` });
     const score = Math.round(right / qs.length * 100), prev = data.reviews['u' + u] || {best: 0, tries: 0};
     const away = window.Focus && Focus.tracking(fkey) ? Focus.data(fkey) : null;
-    data.reviews['u' + u] = {best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1, at: Date.now(), ...(away || {})};
+    data.reviews['u' + u] = {best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1, at: Date.now(), ...(wqs.length || prev.w ? {w: wqs.length || prev.w} : {}), ...(away || {})};   // w = written questions shown (academy/score100.js)
     if(away) Focus.finish(fkey);
     saveLocal(); saveCloud(true);
     const wa = wans(), sent = Object.keys(wa).length && Cloud && Cloud.user && Cloud.saveReview;
     if(sent) Cloud.saveReview('cy' + u, {score, total: 100, missed: [], answers: wa}).catch(e => { console.error('Could not send the written answers', e); const w = $('#wqSent'); if(w) w.textContent = 'Your written answers could not be sent. Check your internet and press Check again.' });
-    $('#rqResult').innerHTML = `<div class="card donebox" style="margin-top:14px"><h2>${score >= 90 ? '🏆' : score >= 70 ? '👍' : '📘'} ${right} of ${qs.length} right: ${score} / 100</h2>
-      <p>${score >= 90 ? 'Excellent! You are ready for the unit test.' : score >= 70 ? 'Good work. Review the questions you missed in the study guide.' : 'Read the study guide again, then try the quiz once more.'} Best score: <b>${data.reviews['u' + u].best}</b>.</p>${sent ? '<p id="wqSent">✍️ Your written answers were sent to your teacher.</p>' : ''}
+    const tNow = window.Score100 ? Score100.calc(score, Object.keys(wa).length ? null : wprev, wqs.length > 0, wqs.length > 0 && !Object.keys(wa).length && !wprev) : null;   // this try + the written answers
+    $('#rqResult').innerHTML = `<div class="card donebox" style="margin-top:14px"><h2>${score >= 90 ? '🏆' : score >= 70 ? '👍' : '📘'} ${right} of ${qs.length} right</h2>${tNow ? Score100.box(tNow, {mcLabel: 'Multiple choice (this try)', wLabel: 'Written answers', pendingText: sent ? 'sent to your teacher, not graded yet' : 'not sent: sign in to send them to your teacher'}) : `<p><b>${score} / 100</b></p>`}
+      <p>${score >= 90 ? 'Excellent! You are ready for the unit test.' : score >= 70 ? 'Good work. Review the questions you missed in the study guide.' : 'Read the study guide again, then try the quiz once more.'} Best multiple-choice try: <b>${data.reviews['u' + u].best}</b> / 100.</p>${sent ? '<p id="wqSent">✍️ Your written answers were sent to your teacher.</p>' : ''}
       <div class="acts"><button class="btn" id="rqAgain" type="button">Try again (new order)</button><a class="btn primary" href="#home">All lessons</a></div></div>`;
     $('#rqCheck').disabled = true; app.querySelectorAll('.rq input, .wq textarea').forEach(i => i.disabled = true);
     $('#rqAgain').onclick = () => renderReview(u);
@@ -261,11 +265,11 @@ const finalRetake = e => !!(e && classDoc && classDoc.cyRetake && Cloud && Cloud
 const wSum = a => (a || []).reduce((x, y) => x + y, 0);
 function finalRow(){
   const F = FX(), e = finalEntry(), open = finalOpen();
-  const w = e && e.written && e.written.scores ? e.written : null, fin = e && w ? F.finalScore(e.score, wSum(w.scores), wSum(w.max)) : null;
+  const t = finalCalc(e), fin = t && t.graded ? t.total : null;
   return `<section class="unit finalsec"><div class="uhead"><span class="ubadge">🎓</span><div><h2>${esc(F.title)}: Units ${F.units.join(', ').replace(/, (\d)$/, ' and $1')}</h2>
     <p>${F.count()} AP-style multiple-choice questions with scenarios (logs, rules, risk tables) and ${F.written.length} written answers. About ${F.minutes} minutes.</p></div></div>
     ${guideRow()}${open ? `<a class="lessonrow review${e && !finalRetake(e) ? ' done' : ''}" href="#F1"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${e && !finalRetake(e) ? 'Turned in. Open it to see your score.' : finalRetake(e) ? 'Your teacher allowed a retake.' : staff ? 'Teacher preview: your answers are not saved. Turn on the answer key inside.' : 'Your teacher opened the exam. Take it in one sitting.'}</small></span>
-      <span class="st">${e ? (fin != null ? `Final <span class="sc" title="Final score out of 100">${fin}</span>` : e.score == null ? 'Turned in' : `Part A <span class="sc" title="Multiple choice score out of 100">${e.score}</span>`) : 'Not taken yet'}</span></a>`
+      <span class="st">${e ? (fin != null ? `Total <span class="sc" title="Part A ${t.mc}/${t.mcMax} + Part B ${t.wr}/${t.wrMax} = ${fin}/100">${fin}</span>` : e.score == null ? 'Turned in' : `Part A <span class="sc" title="Multiple choice, out of ${F.mcWeight} points. The total out of 100 comes after Part B is graded.">${t ? t.mc + '/' + t.mcMax : e.score}</span>`) : 'Not taken yet'}</span></a>`
     : `<div class="lessonrow locked review" title="${esc(finalLockMsg())}"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${esc(finalLockMsg())}</small></span><span class="st">🔒 Locked</span></div>`}</section>`;
 }
 // Part A blocks: each scenario set stays together (its questions in order), single questions stand alone. The blocks are
@@ -292,10 +296,10 @@ function renderFinalIntro(st){
   app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">AP CYBERSECURITY CLASSROOM EDITION</span><h1>${esc(F.title)}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
     <section class="card"><h2>📋 Before you start</h2><ul>
       <li><b>Units ${F.units.join(', ')}</b>: ${F.units.map(u => esc(CY.unitOf(u).title)).join(', ')}.</li>
-      <li><b>Part A:</b> ${F.count()} multiple-choice questions (${F.mcWeight}% of your final score). Some questions share a scenario, like an email, a log or a firewall rule list.</li>
-      <li><b>Part B:</b> ${F.written.length} written answers (${F.writtenWeight}% of your final score). Your teacher grades them with help from the AI coach.</li>
+      <li><b>Part A:</b> ${F.count()} multiple-choice questions (${F.mcWeight} points). Some questions share a scenario, like an email, a log or a firewall rule list.</li>
+      <li><b>Part B:</b> ${F.written.length} written answers (${F.writtenWeight} points). Part A + Part B = your total out of 100. Your teacher grades them with help from the AI coach.</li>
       <li><b>Time:</b> about ${F.minutes} minutes. A clock shows the time left. Your answers are saved in this browser as you go, so stay on this computer.</li>
-      <li>You turn it in <b>one time</b>. You see your Part A score right away, and your final score after your teacher grades Part B.</li>
+      <li>You turn it in <b>one time</b>. You see your Part A score right away, and your total out of 100 after your teacher grades Part B.</li>
       <li>👀 <b>Stay on this page.</b> Each time you leave it (another tab, another app or window, a side panel or an AI helper) is recorded, with how long, and your teacher sees it.${finalFsOn() ? ' The exam runs in <b>full screen</b>: leaving full screen is recorded too.' : ''}</li></ul>
       ${staff ? `<p class="note">Teacher preview: your answers are not saved. <label><input type="checkbox" id="fxKey"> Show the answer key</label></p>` : ''}
       ${!staff && !(Cloud && Cloud.user) ? '<p class="note">You are not signed in, so your score can\'t go to your teacher.</p>' : ''}
@@ -422,6 +426,13 @@ async function scoreFinal(){
   } catch(x){ console.error('Could not score the final exam', x) }
   return false;
 }
+// One total out of 100 (academy/score100.js): Part A multiple choice (F.mcWeight = 75 points) + Part B written
+// (F.writtenWeight = 25 points), the same formula as F.finalScore. No Part B answers written = 0 for Part B.
+function finalCalc(e){
+  const F = FX(); if(!e || e.score == null || !window.Score100) return null;
+  const w = e.written && e.written.scores ? e.written : null, wrote = !!(e.answers && Object.keys(e.answers).some(k => /^qo\d+$/.test(k)));
+  return Score100.calc(e.score, w, true, !wrote, {mc: F.mcWeight, w: F.writtenWeight});
+}
 function renderFinalResult(e){
   const F = FX(), missed = new Set(e.missed || []), w = e.written && e.written.scores ? e.written : null;
   if(e.score == null && !e.preview){   // turned in, Part A not scored yet
@@ -432,15 +443,13 @@ function renderFinalResult(e){
   }
   if(e.nokey){ app.innerHTML = `<div class="finalwrap"><section class="card donebox"><h2>Teacher preview</h2><p>The answer key could not be opened, so your answers were not checked. Approved teachers see it once the answer-key secret is saved.</p><div class="acts"><button class="btn" id="fxAgain" type="button">Preview again</button><a class="btn primary" href="#home">All lessons</a></div></section></div>`;
     $('#fxAgain').onclick = () => { try { localStorage.removeItem(finalStoreKey()) } catch(x){} renderFinal() }; return }
-  const fin = w ? F.finalScore(e.score, wSum(w.scores), wSum(w.max)) : null, right = F.mc.length - missed.size;
+  const t = finalCalc(e), right = F.mc.length - missed.size;
   const byLesson = {}; F.mc.forEach(q => { if(missed.has(q.id)) byLesson[q.l] = (byLesson[q.l] || 0) + 1 });
   const weak = Object.keys(byLesson).sort((a, b) => CY.order(a) - CY.order(b));
   app.innerHTML = `<div class="finalwrap"><div class="lhead"><div><span class="kick">${esc(F.title).toUpperCase()}</span><h1>${e.preview ? 'Preview result' : 'You turned in your exam'}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
-    <section class="card donebox"><span class="label">Final score</span>
+    <section class="card donebox"><span class="label">Your score</span>
       ${e.nokey ? '<p class="note">Teacher preview without the answer key: answers were not checked.</p>' : ''}
-      ${fin != null ? `<div class="big">${fin}<small style="font-size:22px">/100</small></div>` : e.nokey ? '' : `<p style="font-size:20px;margin:8px 0"><b>Waiting for your teacher to grade Part B.</b></p>`}
-      <div class="fxscores"><div><b>${right} / ${F.mc.length}</b><span>Part A multiple choice (${e.score} / 100, ${F.mcWeight}% of the final)</span></div>
-        <div><b>${w ? wSum(w.scores) + ' / ' + wSum(w.max) : '…'}</b><span>Part B written (${F.writtenWeight}% of the final)${w ? (w.by === 'teacher' ? ', graded by your teacher' : ', graded by the AI coach; your teacher can change it') : ', not graded yet'}</span></div></div>
+      ${t ? `<div style="display:flex;justify-content:center">${Score100.box(t, {mcLabel: 'Part A: multiple choice', mcNote: `${right} of ${F.mc.length} right`, wLabel: 'Part B: written answers', pendingText: e.preview ? 'graded by the teacher' : 'waiting for your teacher to grade it'})}</div>` : ''}
       ${F.units.map(u => { const qs = F.mc.filter(q => q.u === u), r = qs.filter(q => !missed.has(q.id)).length; return `<p style="margin:4px 0">Unit ${u}: ${esc(CY.unitOf(u).title)}: <b>${r} / ${qs.length}</b></p>` }).join('')}
       ${weak.length ? `<div class="note" style="text-align:left"><b>Study these lessons again:</b> ${weak.map(id => { const L = CY.get(id); return `<a href="#L${id}">${id} ${esc(L ? L.title : '')}</a> (${plural(byLesson[id], 'miss')})` }).join(', ')}</div>` : '<p>🏆 Every multiple-choice answer was right!</p>'}
       ${w ? w.fb.map((f, i) => f ? `<p style="text-align:left;margin:6px 0 0"><b>Written question ${i + 1}:</b> ${w.scores[i]} / ${w.max[i]}. ${esc(f)}</p>` : '').join('') : ''}

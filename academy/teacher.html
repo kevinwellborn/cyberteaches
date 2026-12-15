@@ -217,13 +217,14 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=38"></script>
+<script src="cloud.js?v=39"></script>
 <script src="focus.js?v=1"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
 <script src="tourney.js?v=1"></script>
 <script src="apcyber/units.js?v=1"></script>
 <script src="/assets/ai/ai.js?v=8"></script>
+<script src="score100.js?v=1"></script>
 <script src="written-grading.js?v=4"></script>
 <script src="teacher-helper.js?v=1"></script>
 <script src="apcyber/lessons/u1.js?v=1"></script>
@@ -235,7 +236,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="apcyber/final-key.js?v=1"></script>
 <script src="apcyber/final-guide.js?v=1"></script>
 <script src="resources/key-lock.js?v=1"></script>
-<script src="apcyber/teacher-tab.js?v=12"></script>
+<script src="apcyber/teacher-tab.js?v=13"></script>
 <script src="apcsp/units.js?v=10"></script>
 <script src="apcsp/lessons/u1.js?v=2"></script>
 <script src="apcsp/lessons/u2.js?v=1"></script>
@@ -247,7 +248,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="apcsp/practice/missions-1.js?v=1"></script>
 <script src="apcsp/practice/missions-3a.js?v=1"></script>
 <script src="apcsp/practice/missions-3b.js?v=1"></script>
-<script src="apcsp/teacher-tab.js?v=7"></script>
+<script src="apcsp/teacher-tab.js?v=8"></script>
 <script src="aiolympiad/units.js?v=2"></script>
 <script src="aiolympiad/lessons/u1.js?v=1"></script>
 <script src="aiolympiad/lessons/u2.js?v=1"></script>
@@ -260,22 +261,22 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="aiolympiad/lessons/u9.js?v=1"></script>
 <script src="aiolympiad/lessons/u10.js?v=1"></script>
 <script src="aiolympiad/lessons/u11.js?v=1"></script>
-<script src="aiolympiad/teacher-tab.js?v=14"></script>
+<script src="aiolympiad/teacher-tab.js?v=15"></script>
 <script src="apcsa/units.js?v=1"></script>
 <script src="apcsa/lessons/u1.js?v=2"></script>
 <script src="apcsa/lessons/u2.js?v=1"></script>
 <script src="apcsa/lessons/u3.js?v=1"></script>
 <script src="apcsa/lessons/u4.js?v=1"></script>
-<script src="apcsa/teacher-tab.js?v=2"></script>
+<script src="apcsa/teacher-tab.js?v=3"></script>
 <script src="aiexplorers/units.js?v=1"></script>
 <script src="aiexplorers/lessons/u1.js?v=1"></script>
-<script src="aiexplorers/teacher-tab.js?v=2"></script>
+<script src="aiexplorers/teacher-tab.js?v=3"></script>
 <script src="apnetworking/units.js?v=6"></script>
 <script src="apnetworking/lessons/u1.js?v=2"></script>
 <script src="apnetworking/lessons/u2.js?v=1"></script>
 <script src="apnetworking/lessons/u3.js?v=1"></script>
 <script src="apnetworking/lessons/u4.js?v=1"></script>
-<script src="apnetworking/teacher-tab.js?v=6"></script>
+<script src="apnetworking/teacher-tab.js?v=7"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 // Copy buttons: <button data-copy="text" data-copied="Code copied">. Works on school Chromebooks where the
@@ -787,8 +788,8 @@ function renderPython(err){
   $('#pyLockAll').onclick=()=>{ const all=[...PY_LESSONS.map(u=>u.n), ...PY_REVIEWS.map(r=>r.guideId)]; save({pyLocked: all, pyUnlocked: [], pyUnits: []}, {pyLocked: all, pyUnlocked: [], pyUnits: []}) };
   $('#csv').onclick=()=>{
     const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-    const lines=[['Student','Email or username',...PY_LEVELS.map(l=>pyTag(l.lesson)+'.'+(l.num||l.k)+' '+l.name),...PY_LESSONS.map(u=>pyName(u.n)+' score'),'Solved','Stars',...PY_REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),u.name+' quiz',u.name+' quiz out of',...(window.Focus?Focus.csvHead(u.name+' quiz'):[])])].map(q).join(',')];
-    roster.forEach(s=>lines.push([s.name,s.email||s.username,...PY_LEVELS.map(l=>pyStars(s)[l.id]||0),...PY_LESSONS.map(u=>pyScore(s,u.n)),pySolved(s),pyTotal(s),...PY_REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.unit], g=(s.review||{})['g'+u.unit]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), r?r.best:'', r?r.total:'', ...(window.Focus?Focus.csv(r):[])] })].map(q).join(',')));
+    const lines=[['Student','Email or username',...PY_LEVELS.map(l=>pyTag(l.lesson)+'.'+(l.num||l.k)+' '+l.name),...PY_LESSONS.map(u=>pyName(u.n)+' score'),'Solved','Stars',...PY_REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),...Score100.csvHead(u.name+' quiz'),...(window.Focus?Focus.csvHead(u.name+' quiz'):[])])].map(q).join(',')];
+    roster.forEach(s=>lines.push([s.name,s.email||s.username,...PY_LEVELS.map(l=>pyStars(s)[l.id]||0),...PY_LESSONS.map(u=>pyScore(s,u.n)),pySolved(s),pyTotal(s),...PY_REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.unit], g=(s.review||{})['g'+u.unit]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), ...Score100.csv(Score100.fromReview(r)), ...(window.Focus?Focus.csv(r):[])] })].map(q).join(',')));
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=(c.name||c.code)+' Python Quest.csv'; a.click();
   };
 }
@@ -989,9 +990,11 @@ function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span cla
   return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span>${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
 // Unit review quizzes (academy/review/unit-N/quiz.html): s.review.u1 = {score, total, best, tries, missed, at}, written when a signed-in student checks the quiz.
 function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>';
-  const pct=Math.round(100*r.best/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
-  const tip=`Best ${r.best}/${r.total} (${pct}%). Last try ${r.score}/${r.total}${r.missed&&r.missed.length?', missed question'+(r.missed.length>1?'s ':' ')+r.missed.join(', '):''}. ${r.tries} tr${r.tries>1?'ies':'y'}.`;
-  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${r.best}</b>/${r.total}</span><small class="muted"> ${pct}%${r.tries>1?' · '+r.tries+' tries':''}</small>${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${[r.score!==r.best?'last '+r.score:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}${window.WR?WR.chip(s,'u'+n,r):''}` }
+  // One total out of 100 (academy/score100.js): with written answers, multiple choice counts 75 and written 25. A teacher's
+  // change to a written grade reaches the roster, so the total here changes with it.
+  const c=Score100.fromReview(r);
+  const tip=`Multiple choice ${r.best}/${r.total} points${c.hasW?` (= ${c.mc}/${c.mcMax})`:''}${c.hasW?`, written ${c.graded?c.wr+'/'+c.wrMax:'not graded yet'}`:''}, total ${c.total}/100${c.graded?'':' so far'}. ${r.score!==r.best?`Last try ${r.score}/${r.total}. `:''}${r.missed&&r.missed.length?'Missed question'+(r.missed.length>1?'s ':' ')+r.missed.join(', ')+'. ':''}${r.tries} tr${r.tries>1?'ies':'y'}.`;
+  return `<span class="qz" title="${esc(tip)}">${Score100.cell(c)}</span><small class="muted">${r.tries>1?' '+r.tries+' tries':''}</small>${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${[r.score!==r.best?'last '+r.score+'/'+r.total:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}${window.WR?WR.chip(s,'u'+n,r):''}` }
 function table(){
   // Lessons start collapsed to just their Score (out of 100, see lessonScore in course.js). Clicking a lesson shows its puzzles.
   // Columns show the class level's puzzles; a student on another level gets their own level's score and a note.
@@ -1013,8 +1016,8 @@ function table(){
 function downloadCsv(c){
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const cl=classLevel(c), cols=levelsOf(cl);
-  const lines=[['Student','Email or username','Level',...cols.map(l=>'L'+l.unit+'.'+l.k+' '+l.title),...UNITS.map(u=>'Lesson '+u.n+' score'),'Solved','Stars','Rank',...REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),u.name+' quiz best',u.name+' quiz last',u.name+' quiz out of',u.name+' quiz tries',...(window.Focus?Focus.csvHead(u.name+' quiz'):[])]),'Last active'].map(q).join(',')];
-  roster.forEach(s=>{ const p=s.progress||{}, stars=totalStars(p), sl=studentLevel(c,s); lines.push([s.name,s.email||s.username,LEVEL_NAMES[sl],...cols.map(l=>sl===cl?(p[l.n]||0):''),...UNITS.map(u=>lessonScore(p,u.n,sl)),levelsOf(sl).filter(l=>p[l.n]).length,stars,rankFor(stars).title,...REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.n], g=(s.review||{})['g'+u.n]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), ...(r?[r.best,r.score,r.total,r.tries]:['','','','']), ...(window.Focus?Focus.csv(r):[])] }),s.updatedAt&&s.updatedAt.toDate?s.updatedAt.toDate().toISOString():''].map(q).join(',')) });
+  const lines=[['Student','Email or username','Level',...cols.map(l=>'L'+l.unit+'.'+l.k+' '+l.title),...UNITS.map(u=>'Lesson '+u.n+' score'),'Solved','Stars','Rank',...REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),...Score100.csvHead(u.name+' quiz'),u.name+' quiz tries',...(window.Focus?Focus.csvHead(u.name+' quiz'):[])]),'Last active'].map(q).join(',')];
+  roster.forEach(s=>{ const p=s.progress||{}, stars=totalStars(p), sl=studentLevel(c,s); lines.push([s.name,s.email||s.username,LEVEL_NAMES[sl],...cols.map(l=>sl===cl?(p[l.n]||0):''),...UNITS.map(u=>lessonScore(p,u.n,sl)),levelsOf(sl).filter(l=>p[l.n]).length,stars,rankFor(stars).title,...REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.n], g=(s.review||{})['g'+u.n]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), ...Score100.csv(Score100.fromReview(r)),r?r.tries:'', ...(window.Focus?Focus.csv(r):[])] }),s.updatedAt&&s.updatedAt.toDate?s.updatedAt.toDate().toISOString():''].map(q).join(',')) });
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=(c.name||c.code).replace(/[^a-z0-9]+/gi,'-')+'-progress.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
 
