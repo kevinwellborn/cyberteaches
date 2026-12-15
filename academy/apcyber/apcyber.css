@@ -230,8 +230,15 @@ details.guide p{margin:8px 0}
 .wq textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--bg,#fff);color:inherit;resize:vertical}
 .wq-grade{margin:8px 0 12px;border-left:6px solid #2E9363}
 /* Semester final exam (#F1) */
-.finalsec{--u:#0D1B2A;--u-soft:#E6ECF2}
-.finalsec .ubadge{background:linear-gradient(135deg,#0D1B2A,#0F7B78)}
+.finalsec{--u:#B42318;--u-soft:#FDECEA;border:3px solid #C62828;box-shadow:0 6px 22px rgba(180,35,24,.18)}
+.finalsec .uhead{background:linear-gradient(120deg,#B42318,#7A1212);border-bottom:0;color:#fff}
+.finalsec .uhead h2{color:#fff;font-size:24px}.finalsec .uhead p{color:#FFE3E0}
+.finalsec .ubadge{background:none;min-width:64px;height:64px}
+.finalpill{display:inline-block;background:#F5B300;color:#3A1A00;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+.finalsec .lessonrow.review{background:#FFF5F4}
+.finalsec .lessonrow:not(.locked):hover{background:#FDE2E1}
+.finalsec .lessonrow .num{min-width:42px;display:grid;place-items:center}
+.finalsec .lessonrow b{color:#7A1212}
 .finalwrap{--u:#0F7B78}
 .fxset{border:2px solid var(--line);border-left:6px solid var(--accent);border-radius:14px;padding:12px 16px;margin:14px 0;background:var(--panel-2)}
 .fxset .rq{margin-top:10px}

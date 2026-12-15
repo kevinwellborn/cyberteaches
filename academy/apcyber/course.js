@@ -173,6 +173,10 @@ function renderReview(u){
   scrollTo(0, 0);
 }
 
+// Icons for the Semester Final section (drawn here, no image files): a shield with an exam sheet, an open book, a clipboard.
+const ICON_FINAL = '<svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13Z" fill="#fff" opacity=".95"/><path d="M32 9 13 16v14c0 12 8 21 19 25 11-4 19-13 19-25V16Z" fill="#C62828"/><rect x="21" y="19" width="22" height="27" rx="3" fill="#fff"/><path d="M25 26h9M25 32h14M25 38h11" stroke="#C62828" stroke-width="2.6" stroke-linecap="round"/><circle cx="43" cy="43" r="8" fill="#F5B300" stroke="#fff" stroke-width="2"/><path d="m39.5 43 2.5 2.5 4.5-5" stroke="#5A1A00" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON_BOOK = '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M4 9c5-2 10-2 16 1v23c-6-3-11-3-16-1Z" fill="#FDE2E1" stroke="#B42318" stroke-width="2" stroke-linejoin="round"/><path d="M36 9c-5-2-10-2-16 1v23c6-3 11-3 16-1Z" fill="#fff" stroke="#B42318" stroke-width="2" stroke-linejoin="round"/><path d="M24 15c3-1 6-1 8 0M24 20c3-1 6-1 8 0M24 25c3-1 6-1 8 0" stroke="#B42318" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const ICON_EXAM = '<svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect x="7" y="6" width="26" height="31" rx="4" fill="#fff" stroke="#B42318" stroke-width="2"/><rect x="14" y="3" width="12" height="6" rx="2" fill="#B42318"/><path d="m12 17 2 2 4-4M12 26l2 2 4-4" stroke="#1E8A57" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 17h8M21 26h8" stroke="#B42318" stroke-width="2" stroke-linecap="round"/></svg>';
 // ---------- Semester 1 Final study guide (academy/apcyber/final-guide.js, route #G1) ----------
 // Opens like the unit reviews (when a lesson of Units 1-3 is open), unless the teacher closed it (classes/{code}.cyGuideOff).
 // Review of each lesson's big idea and words, then a practice set in the final's style with NEW questions (answers and reasons
@@ -184,8 +188,8 @@ const guideEntry = () => (((Cloud && Cloud.profile && Cloud.profile.review) || {
 function guideRow(){
   if(!GX()) return '';
   const G = GX(), e = guideEntry();
-  if(!guideOpen()) return `<div class="lessonrow locked review"><span class="num">📘</span><span class="t"><b>${esc(G.title)}</b><small>${inClass && classDoc && classDoc.cyGuideOff ? 'Your teacher has not opened it yet.' : 'Opens with the Unit 1 to 3 lessons.'}</small></span><span class="st">🔒 Locked</span></div>`;
-  return `<a class="lessonrow review${e && e.best >= 80 ? ' done' : ''}" href="#G1"><span class="num">📘</span><span class="t"><b>${esc(G.title)}</b><small>Review Units ${G.units.join(', ')}: big ideas, words, ${G.mc.length} practice questions and ${G.written.length} written answers</small></span>
+  if(!guideOpen()) return `<div class="lessonrow locked review"><span class="num">${ICON_BOOK}</span><span class="t"><b>${esc(G.title)}</b><small>${inClass && classDoc && classDoc.cyGuideOff ? 'Your teacher has not opened it yet.' : 'Opens with the Unit 1 to 3 lessons.'}</small></span><span class="st">🔒 Locked</span></div>`;
+  return `<a class="lessonrow review${e && e.best >= 80 ? ' done' : ''}" href="#G1"><span class="num">${ICON_BOOK}</span><span class="t"><b>${esc(G.title)}</b><small>Review Units ${G.units.join(', ')}: big ideas, words, ${G.mc.length} practice questions and ${G.written.length} written answers</small></span>
     <span class="st">${e ? `Best <span class="sc" title="Best practice score out of 100">${e.best}</span>` : 'Not done yet'}</span></a>`;
 }
 function renderGuide(){
@@ -266,11 +270,11 @@ const wSum = a => (a || []).reduce((x, y) => x + y, 0);
 function finalRow(){
   const F = FX(), e = finalEntry(), open = finalOpen();
   const t = finalCalc(e), fin = t && t.graded ? t.total : null;
-  return `<section class="unit finalsec"><div class="uhead"><span class="ubadge">🎓</span><div><h2>${esc(F.title)}: Units ${F.units.join(', ').replace(/, (\d)$/, ' and $1')}</h2>
+  return `<section class="unit finalsec"><div class="uhead"><span class="ubadge">${ICON_FINAL}</span><div><span class="finalpill">⭐ Semester final</span><h2>${esc(F.title)}: Units ${F.units.join(', ').replace(/, (\d)$/, ' and $1')}</h2>
     <p>${F.count()} AP-style multiple-choice questions with scenarios (logs, rules, risk tables) and ${F.written.length} written answers. About ${F.minutes} minutes.</p></div></div>
-    ${guideRow()}${open ? `<a class="lessonrow review${e && !finalRetake(e) ? ' done' : ''}" href="#F1"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${e && !finalRetake(e) ? 'Turned in. Open it to see your score.' : finalRetake(e) ? 'Your teacher allowed a retake.' : staff ? 'Teacher preview: your answers are not saved. Turn on the answer key inside.' : 'Your teacher opened the exam. Take it in one sitting.'}</small></span>
+    ${guideRow()}${open ? `<a class="lessonrow review${e && !finalRetake(e) ? ' done' : ''}" href="#F1"><span class="num">${ICON_EXAM}</span><span class="t"><b>${esc(F.title)}</b><small>${e && !finalRetake(e) ? 'Turned in. Open it to see your score.' : finalRetake(e) ? 'Your teacher allowed a retake.' : staff ? 'Teacher preview: your answers are not saved. Turn on the answer key inside.' : 'Your teacher opened the exam. Take it in one sitting.'}</small></span>
       <span class="st">${e ? (fin != null ? `Total <span class="sc" title="Part A ${t.mc}/${t.mcMax} + Part B ${t.wr}/${t.wrMax} = ${fin}/100">${fin}</span>` : e.score == null ? 'Turned in' : `Part A <span class="sc" title="Multiple choice, out of ${F.mcWeight} points. The total out of 100 comes after Part B is graded.">${t ? t.mc + '/' + t.mcMax : e.score}</span>`) : 'Not taken yet'}</span></a>`
-    : `<div class="lessonrow locked review" title="${esc(finalLockMsg())}"><span class="num">📝</span><span class="t"><b>${esc(F.title)}</b><small>${esc(finalLockMsg())}</small></span><span class="st">🔒 Locked</span></div>`}</section>`;
+    : `<div class="lessonrow locked review" title="${esc(finalLockMsg())}"><span class="num">${ICON_EXAM}</span><span class="t"><b>${esc(F.title)}</b><small>${esc(finalLockMsg())}</small></span><span class="st">🔒 Locked</span></div>`}</section>`;
 }
 // Part A blocks: each scenario set stays together (its questions in order), single questions stand alone. The blocks are
 // shuffled for each student and turn-in, and so are the choices, so neighbors see different orders.
