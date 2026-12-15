@@ -404,7 +404,7 @@ service cloud.firestore {
       function rv(k, n) { return request.resource.data[k] is string && request.resource.data[k].size() <= n; }
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create, update: if signedIn() && request.auth.uid == uid && approvedTeacher()
-        && request.resource.data.keys().hasOnly(['rating', 'text', 'name', 'role', 'school', 'course', 'publish', 'status', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['rating', 'text', 'name', 'title', 'role', 'school', 'course', 'grades', 'classTaught', 'publish', 'status', 'createdAt', 'updatedAt'])
         && request.resource.data.keys().hasAll(['rating', 'text', 'name', 'publish', 'status', 'updatedAt'])
         && request.resource.data.status == 'pending'
         && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
@@ -413,6 +413,10 @@ service cloud.firestore {
         && (!('role' in request.resource.data) || rv('role', 60))
         && (!('school' in request.resource.data) || rv('school', 80))
         && (!('course' in request.resource.data) || rv('course', 20))
+        && (!('title' in request.resource.data) || request.resource.data.title in ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Mx.', 'Coach', 'Professor'])
+        && (!('classTaught' in request.resource.data) || rv('classTaught', 80))
+        && (!('grades' in request.resource.data) || (request.resource.data.grades is list && request.resource.data.grades.size() <= 14
+          && request.resource.data.grades.hasOnly(['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'])))
         && request.resource.data.publish is bool
         && request.resource.data.updatedAt == request.time;
       allow update: if isAdmin();
