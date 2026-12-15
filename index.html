@@ -714,6 +714,12 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
   <div class="shot"><img src="img/home/teacher-dashboard.png" alt="Teacher Dashboard showing a class leaderboard and the Duel scoreboard" width="1280" height="580" loading="lazy"></div>
 </div></section>
 
+<section class="block" id="reviews" data-reviews-section hidden><div class="wrap">
+  <div class="head"><span class="eyebrow">Teacher reviews</span><h2>What teachers say</h2><p>Reviews from teachers who use CyberTeaches with their classes.</p></div>
+  <div data-reviews data-limit="6"></div>
+  <div class="ctas" style="margin-top:24px"><a class="btn line" href="reviews/">Read all teacher reviews</a></div>
+</div></section>
+
 <section class="block" id="trust"><div class="wrap">
   <div class="head"><span class="eyebrow">Why teachers trust CyberTeaches</span><h2>Made for real classrooms</h2><p>Built by a classroom teacher, lined up with the AP course framework, and safe for students.</p></div>
   <div class="grid four">
@@ -764,6 +770,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
   }).catch(function(){});
 })();
 </script>
+<script defer src="/assets/reviews.js?v=1"></script>
 <script>
 // The coding course used to live here. Send its old links (?class=CODE join links, #puzzle-3, #home) to academy/.
 (function(){ if (/[?&]class=/.test(location.search) || /^#(puzzle-\d+|home)$/.test(location.hash)) location.replace('academy/' + location.search + location.hash); })();

@@ -233,6 +233,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="score100.js?v=1"></script>
 <script src="written-grading.js?v=4"></script>
 <script src="teacher-helper.js?v=1"></script>
+<script src="reviews.js?v=1"></script>
 <script src="apcyber/lessons/u1.js?v=1"></script>
 <script src="apcyber/lessons/u2.js?v=1"></script>
 <script src="apcyber/lessons/u3.js?v=1"></script>
@@ -405,19 +406,21 @@ function renderAcct(c){
 }
 
 function dashboard(admin){
-  app.innerHTML=`${admin?'<section id="adminview" class="panel" style="margin-top:6px"></section>':''}<nav class="courseswitch" aria-label="Course to manage"><span class="label">Course</span><button class="tab" id="crsRover" aria-pressed="${course==='rover'}">Coding Academy</button><button class="tab" id="crsPy" aria-pressed="${course==='python'}">🐍 Python Quest</button><button class="tab" id="crsCy" aria-pressed="${course==='apcyber'}">🛡️ AP Cybersecurity</button><button class="tab" id="crsCsp" aria-pressed="${course==='apcsp'}">💻 AP CSP</button><button class="tab" id="crsCsa" aria-pressed="${course==='apcsa'}">☕ AP CSA</button><button class="tab" id="crsAio" aria-pressed="${course==='aiolympiad'}">🧠 AI Olympiad</button><button class="tab" id="crsAix" aria-pressed="${course==='aiexplorers'}">🧭 AI Explorers</button><button class="tab" id="crsApn" aria-pressed="${course==='apnetworking'}">🌐 AP Networking</button><a class="tab" href="../app-builder/teacher.html">App Builder</a><span class="muted">Each class uses the one course you pick for it. Students see only that course.</span></nav>
+  app.innerHTML=`${admin?'<section id="adminview" class="panel" style="margin-top:6px"></section>':''}<div id="reviewbanner"></div><nav class="courseswitch" aria-label="Course to manage"><span class="label">Course</span><button class="tab" id="crsRover" aria-pressed="${course==='rover'}">Coding Academy</button><button class="tab" id="crsPy" aria-pressed="${course==='python'}">🐍 Python Quest</button><button class="tab" id="crsCy" aria-pressed="${course==='apcyber'}">🛡️ AP Cybersecurity</button><button class="tab" id="crsCsp" aria-pressed="${course==='apcsp'}">💻 AP CSP</button><button class="tab" id="crsCsa" aria-pressed="${course==='apcsa'}">☕ AP CSA</button><button class="tab" id="crsAio" aria-pressed="${course==='aiolympiad'}">🧠 AI Olympiad</button><button class="tab" id="crsAix" aria-pressed="${course==='aiexplorers'}">🧭 AI Explorers</button><button class="tab" id="crsApn" aria-pressed="${course==='apnetworking'}">🌐 AP Networking</button><a class="tab" href="../app-builder/teacher.html">App Builder</a><span class="muted">Each class uses the one course you pick for it. Students see only that course.</span></nav>
     <div class="toolbar" style="margin-top:6px"><h2>Your classes</h2></div>
     <div class="classes" id="classes"></div>
     <form class="newclass" id="newclass"><label class="label" for="cname" style="align-self:center">New class</label><input id="cname" placeholder="e.g. Period 3 Coding" maxlength="60" required><label class="label" for="ccourse" style="align-self:center">Course</label><select id="ccourse" class="coursesel" required><option value="">Pick a course…</option>${COURSES.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><button class="btn primary" id="cbtn">Create class</button><span class="err" id="cerr" role="alert"></span></form>
     <section id="tourneyview" style="margin-top:12px"></section><div id="assignbar"></div><div id="classview"></div><section id="loginsview"></section>
     <section id="resview"><div class="toolbar"><h2>Teacher resources</h2><div class="spacer"></div><a class="btn primary" href="resources/">Open Teacher resources</a></div>
       <p class="muted" style="margin:0">Lesson plans, slides to teach each lesson before students start the puzzles, and printable classwork with an answer key.</p></section>
+    <section id="reviewview"></section>
     <section id="keyview"><div class="toolbar"><h2>Answer key</h2><div class="spacer"></div><button class="btn" id="keyBtn" aria-expanded="false">Show answers</button></div>
       <p class="muted" style="margin:0">A 3-star solution for every puzzle, for teachers only. Answers stay hidden until you press Show answers, so it is safe to project this page.</p><div id="keybody"></div></section>
     <section id="aihelpview"></section>`;
   $('#keyBtn').onclick=toggleKey;
   if(window.TH) TH.mount($('#aihelpview'));
   if(admin) adminPanel();
+  if(window.Reviews) Reviews.mount($('#reviewbanner'), $('#reviewview'));   // review request after ~2 weeks (teachers only; students never see this page)
   $('#newclass').addEventListener('submit',async e=>{
     e.preventDefault(); const name=$('#cname').value.trim(), crs=$('#ccourse').value; if(!name) return;
     if(!crs){ $('#cerr').textContent='Pick the course this class will use.'; $('#ccourse').focus(); return }
@@ -433,6 +436,7 @@ function dashboard(admin){
     classes=list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
     const now=classes.find(c=>c.code===current); if(now && snap(now)!==was && ($('#locks')||$('#pyLocks')||$('#cyLocks'))) renderClass();
     renderTabs(err);
+    if(window.Reviews && !err) Reviews.onClasses(classes.filter(c=>!c.pending));
     const cur=classes.find(c=>c.code===current);
     if(!cur || (cur.archived && !showArchived && !keepArchived)){
       const saved=pick.get(), ok=c=>(!c.archived||showArchived)&&!c.pending;  // a class still being created is selected by createClass once it is saved
@@ -1494,6 +1498,9 @@ function adminPanel(){
       <label style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="ctNotes"> Has a note</label></div>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn" id="ctCopy">Copy emails</button><button class="btn" id="ctCsv">Download CSV</button><span id="ctMsg" class="muted" role="status"></span></div>
     <div id="contactList"><p class="muted">Loading…</p></div>
+    <div class="toolbar" data-fold="admin-reviews"><h2>Teacher reviews <span id="reviewBadge"></span></h2></div>
+    <p class="muted" style="margin:0 0 8px">Reviews teachers wrote on their dashboard. <b>Approve and publish</b> puts a review on the home page (“What teachers say”) and on <a href="../reviews/" target="_blank" rel="noopener">cyberteaches.com/reviews</a>. Only reviews whose teacher ticked “you may post this” can be published; the rest are private feedback. When a teacher edits a review, it comes off the site until you approve it again.</p>
+    <div id="reviewList"><p class="muted">Loading…</p></div>
     <div class="toolbar" data-fold="admin-pilots"><h2>CTE pilot requests and contact messages <span id="pilotBadge"></span></h2></div>
     <p class="muted" style="margin:0 0 8px">Districts that asked for a free pilot on <a href="../cte/#pilot" target="_blank" rel="noopener">cyberteaches.com/cte</a>, and messages from the <a href="../about/#contact" target="_blank" rel="noopener">contact form</a> (role starts with “Contact:”). Reply to them by email.</p>
     <div id="pilotList"><p class="muted">Loading…</p></div>
@@ -1505,6 +1512,7 @@ function adminPanel(){
     <p class="muted" style="margin:0 0 8px">The answer key on this page is encrypted. Approved teachers unlock it with this secret. <span id="secretState"></span></p>
     <form class="row" id="secretForm" style="gap:8px;flex-wrap:wrap"><input class="field" id="secretIn" style="max-width:420px" placeholder="Paste the secret" autocomplete="off"><button class="btn" id="secretGo">Save secret</button><span id="secretMsg" class="muted"></span></form>`;
   foldify(box);
+  if(window.Reviews) Reviews.adminMount($('#reviewList'), $('#reviewBadge'));
   loadPilots(); usagePanel(); contactsWire(); statsWire();
   Cloud.getConfig('answerKey').then(c=>{ $('#secretState').textContent=c&&c.secret?'A secret is saved.':'No secret saved yet, so the answer key cannot be opened.' }).catch(()=>{});
   $('#secretForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=$('#secretIn').value.trim(); if(!v) return;
