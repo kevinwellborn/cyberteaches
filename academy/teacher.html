@@ -79,6 +79,12 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balanc
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;border-radius:99px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+/* Wide tables (Kevin 2026-12-15): a second scrollbar on top, kept in step with the bottom one. The student progress tables
+   get their own height, so the header row and the Student column stay in view and the bottom scrollbar is always on screen. */
+.topscroll{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px;border-radius:8px}
+.topscroll>div{height:1px}
+#classview .tablewrap[id]{max-height:75vh;overflow:auto}
+#classview .tablewrap[id] thead{position:sticky;top:0;z-index:3}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 th{font-weight:700;color:var(--muted);font-size:12px;background:var(--panel-2)}
@@ -790,7 +796,32 @@ function renderPython(err){
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=(c.name||c.code)+' Python Quest.csv'; a.click();
   };
 }
+// Student updates redraw the whole class view. Keep each table's left/right (and up/down) scroll position across redraws
+// of the same class, so the teacher is not sent back to the first lesson every time a student earns a star.
+let scrollClass=null;
 function renderClass(err){
+  const wraps=()=>[...document.querySelectorAll('#classview .tablewrap')];
+  const key=(w,i)=>course+':'+(w.id||i), pos={};
+  if(scrollClass===current) wraps().forEach((w,i)=>{ if(w.scrollLeft||w.scrollTop) pos[key(w,i)]=[w.scrollLeft,w.scrollTop] });
+  scrollClass=current;
+  try{ return renderClassView(err) }
+  finally{ wraps().forEach((w,i)=>{ const p=pos[key(w,i)]; if(p){ w.scrollLeft=p[0]; w.scrollTop=p[1] } addTopScroll(w) }) }
+}
+// A scrollbar above a wide table that moves with the one below it. Hidden when the table fits.
+function addTopScroll(w){
+  if(w.dataset.topscroll) return; w.dataset.topscroll='1';
+  const bar=document.createElement('div'); bar.className='topscroll'; bar.setAttribute('aria-hidden','true'); bar.hidden=true;
+  const inner=document.createElement('div'); bar.appendChild(inner); w.before(bar);
+  const size=()=>{ inner.style.width=w.scrollWidth+'px'; bar.style.width=w.offsetWidth?w.offsetWidth+'px':''; bar.hidden=!w.offsetWidth||w.scrollWidth<=w.clientWidth+1; bar.scrollLeft=w.scrollLeft };
+  bar.addEventListener('scroll',()=>{ if(Math.abs(w.scrollLeft-bar.scrollLeft)>1) w.scrollLeft=bar.scrollLeft },{passive:true});
+  w.addEventListener('scroll',()=>{ if(Math.abs(bar.scrollLeft-w.scrollLeft)>1) bar.scrollLeft=w.scrollLeft },{passive:true});
+  if(window.ResizeObserver){ const ro=new ResizeObserver(size); ro.observe(w); const watch=()=>{ const t=w.firstElementChild; if(t) ro.observe(t) }; watch();
+    new MutationObserver(()=>{ watch(); size() }).observe(w,{childList:true}) }
+  size();
+}
+// Tables drawn outside renderClass (leaderboards, admin lists) get the top scrollbar too.
+new MutationObserver(()=>document.querySelectorAll('.tablewrap:not([data-topscroll])').forEach(addTopScroll)).observe(document.body,{childList:true,subtree:true});
+function renderClassView(err){
   lastRosterErr=err||null;
   const cr=$('#crsRover'), cp=$('#crsPy'), cc=$('#crsCy'), cs=$('#crsCsp'), cj=$('#crsCsa'), ca=$('#crsAio'), cx=$('#crsAix'), cn=$('#crsApn');
   if(cr && !cr.onclick){ cr.onclick=()=>setCourse('rover'); cp.onclick=()=>setCourse('python'); if(cc) cc.onclick=()=>setCourse('apcyber'); if(cs) cs.onclick=()=>setCourse('apcsp'); if(cj) cj.onclick=()=>setCourse('apcsa'); if(ca) ca.onclick=()=>setCourse('aiolympiad'); if(cx) cx.onclick=()=>setCourse('aiexplorers'); if(cn) cn.onclick=()=>setCourse('apnetworking'); ['#resview','#keyview'].forEach(q=>{ const e=$(q); if(e) e.hidden=course!=='rover' }) }
