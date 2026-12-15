@@ -36,11 +36,12 @@ function build() {
         lessons: CY.OUTLINE.filter(o => o.unit === +u).map(o => o.id), page: `/academy/apcyber/#R${u}`,
         questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
     }
-    // Semester final exam Part B (academy/apcyber/final.js), saved as review.ucyf1.
+    // Semester final exam Part B (academy/apcyber/final.js), saved as review.ucyf1. The scoring points and samples are only in
+    // the encrypted key (tools/apcyber/final-build.js): the learnHelp function puts them in, the dashboard decrypts them for teachers.
     const F = CY.FINAL;
     out['u' + F.key] = {name: F.title, title: 'Units ' + F.units.join(', '), course: 'AP Cybersecurity Classroom Edition (cybersecurity for high school students)',
-      lessons: CY.OUTLINE.filter(o => F.units.includes(o.unit)).map(o => o.id), page: `/academy/apcyber/#${F.id}`,
-      questions: F.written.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
+      lessons: CY.OUTLINE.filter(o => F.units.includes(o.unit)).map(o => o.id), page: `/academy/apcyber/#${F.id}`, locked: true,
+      questions: F.written.map(q => ({q: q.q, frame: q.frame, points: Array.from({length: q.n}, (_, k) => `Scoring point ${k + 1} (in the locked answer key)`), sample: ''}))};
   }
   // AP CSP Classroom Edition unit reviews (#R1-#R5): written questions in academy/apcsp/written.js, saved as review.ucspN.
   {
