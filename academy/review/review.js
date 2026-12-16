@@ -173,5 +173,18 @@
     const rnd = () => { h = (h + 0x6D2B79F5) | 0; let t = Math.imul(h ^ (h >>> 15), 1 | h); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 };
     return list => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
   }
-  window.Review = {parse, prog, board, blk, code, temple, question, scored, checkRow, fillQuestion, openQuestion, read, write, earnedOf, lock, reveal, lessonTag, shuffler, LETTERS: L};
+  // Skipped questions grouped by their part, for Focus.askSkip: [{name: 'Part 1. Vocabulary', nums: ['2', '5']}, ...].
+  // The part is the nearest <h2> before the question (quiz) or the heading of its section (study guide); the number is its .qn.
+  function skipGroups(els){
+    const g = [];
+    els.forEach(el => {
+      let h = el.previousElementSibling; while (h && h.tagName !== 'H2') h = h.previousElementSibling;
+      if (!h) { const sec = el.closest('section'); h = sec && sec.querySelector('h2') }
+      const name = h ? [...h.childNodes].filter(n => !(n.classList && n.classList.contains('pts'))).map(n => n.textContent).join('').trim().replace(/^\d+\.\s*/, '') : '';
+      const num = ((el.querySelector('.qn') || {}).textContent || '').trim() || '?', last = g[g.length - 1];
+      if (last && last.name === name) last.nums.push(num); else g.push({name, nums: [num]});
+    });
+    return g;
+  }
+  window.Review = {skipGroups, parse, prog, board, blk, code, temple, question, scored, checkRow, fillQuestion, openQuestion, read, write, earnedOf, lock, reveal, lessonTag, shuffler, LETTERS: L};
 })();

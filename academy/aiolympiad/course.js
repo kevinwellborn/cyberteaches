@@ -160,7 +160,7 @@ function renderReview(u){
   if(wqs.length) CTAI.frq(app.querySelector('.wq'), {exam: 'aioclass-' + u, answer: p => $('#wq' + p).value, note: 'The AI coach can make mistakes. Your teacher gives the final grade.'});
   $('#rqCheck').onclick = () => {
     if(window.Focus) Focus.pause();   // the confirm box takes the focus: not leaving the page
-    const goOn = !left() || confirm('Some questions have no answer. Check anyway?'); if(window.Focus) Focus.resume(); if(!goOn) return;
+    const sk = window.Focus ? Focus.skipIn(app) : [], goOn = !(left() || sk.length) || (window.Focus ? Focus.askSkip(sk, 'answers') : confirm('Some questions have no answer. They get 0 points, so this might lower your grade. Are you sure you want to submit?'));   // lists the skipped questions (Kevin 2026-12-16) if(window.Focus) Focus.resume(); if(!goOn) return;
     let right = 0;
     qs.forEach((q, k) => { const li = app.querySelector(`li[data-k="${k}"]`), sel = app.querySelector(`input[name="q${k}"]:checked`), ok = sel && +sel.value === q.c;
       if(ok) right++; li.classList.toggle('right', !!ok); li.classList.toggle('wrong', !ok);

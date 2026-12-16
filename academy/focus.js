@@ -108,6 +108,33 @@
   }
 
   const Focus = window.Focus = {
+    // Skipped questions (Kevin 2026-12-16): every quiz and study guide can be turned in with skipped questions, but first the student
+    // sees which ones they skipped and that it might lower their grade, and must say yes. groups: [{name, nums: [3, 7]}] (name may be '').
+    // Returns true when the student says yes. The confirm box is not counted as leaving the page.
+    skipText(groups, what, extra){
+      const n = groups.reduce((t, g) => t + g.nums.length, 0), qs = k => 'question' + (k > 1 ? 's' : '');
+      return `⚠️ You skipped ${n} ${qs(n)}:\n` + groups.filter(g => g.nums.length).map(g => `• ${g.name ? g.name + ': ' : ''}${qs(g.nums.length)} ${g.nums.join(', ')}`).join('\n')
+        + `\n\nSkipped questions get 0 points, so this might lower your grade.${extra ? '\n' + extra : ''}\n\nAre you sure you want to submit your ${what || 'answers'}?`;
+    },
+    // Skipped questions in a quiz made of <ol> lists (the Classroom Edition reviews, the AP Cyber final and its study guide):
+    // a choice question (<li> with radio buttons) with none picked, and a written answer (<li> with a <textarea>) left empty.
+    // The number is the <li>'s value attribute, or its place in its list. opts.written false: leave out written answers (ungraded practice).
+    skipIn(root, opts = {}){
+      const mc = [], wr = [], num = li => +li.getAttribute('value') || [...li.parentNode.children].filter(c => c.tagName === 'LI').indexOf(li) + 1;
+      (root || document).querySelectorAll('li').forEach(li => {
+        const r = li.querySelectorAll('input[type=radio]'), t = li.querySelector('textarea');
+        if(r.length){ if(![...r].some(x => x.checked)) mc.push(num(li)) }
+        else if(t && !t.value.trim() && opts.written !== false) wr.push(num(li));
+      });
+      return [{name: wr.length ? 'Multiple choice' : '', nums: mc}, {name: 'Written answers', nums: wr}].filter(g => g.nums.length);
+    },
+    askSkip(groups, what, extra){
+      if(!groups.some(g => g.nums.length)) return true;
+      const paused = !!(cur && cur.pause); if(!paused) Focus.pause();
+      const ok = confirm(Focus.skipText(groups, what, extra));
+      if(!paused) Focus.resume();
+      return ok;
+    },
     // key: one id per quiz (the same id the score is saved under, e.g. 'u3', 'g3', 'cy-u2').
     // opts.active(): is the quiz on screen and not turned in yet? (default: always). opts.fs: true/false, or leave it out to use the class's switch.
     start(key, opts = {}){
