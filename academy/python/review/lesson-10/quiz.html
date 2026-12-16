@@ -39,7 +39,7 @@
 </div>
 <script src="../../../firebase-config.js"></script>
 <script src="../../../cloud.js?v=40"></script>
-<script src="/academy/focus.js?v=1"></script>
+<script src="/academy/focus.js?v=2"></script>
 <script src="/academy/score100.js?v=1"></script>
 <script src="../../pyrun.js?v=4"></script>
 <script src="../../levels.js?v=34"></script>
@@ -47,7 +47,7 @@
 <script src="../pyreview.js?v=1"></script>
 <script src="data.js?v=2"></script>
 <script src="/assets/ai/ai.js?v=8"></script>
-<script src="../../../review/review.js?v=10"></script>
+<script src="../../../review/review.js?v=11"></script>
 <script>
 const R = REVIEW, V = Review, $ = id => document.getElementById(id), P = R.quizPoints;
 // Three parts, like the study guide: vocabulary, sentences and program questions, 100 points in all.
@@ -152,10 +152,16 @@ $('check').onclick = async () => {
   const answers = {}; ITEMS.forEach(it => { answers[it.id] = V.read(el(it), it) });
   if (mixed) { answers._mix = 1; if (seedN) answers._seed = seedN }
   const blank = ITEMS.map((it, i) => answers[it.id] === null ? it : null).filter(Boolean);
-  if (blank.length && !$('check').dataset.sure) {
-    $('warn').textContent = `You did not answer ${blank.length} question${blank.length > 1 ? 's' : ''}. Press again to turn it in anyway.`;
-    $('check').dataset.sure = '1'; el(blank[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); return }
-  if (!$('check').dataset.final) {
+  // Skipped questions (Kevin 2026-12-16): list them, outline them in red, and turn in only after the student says yes to
+  // "might lower your grade, are you sure?" (Focus.askSkip, the same warning as the study guides). The score then goes to the teacher.
+  document.querySelectorAll('#quiz .skipq').forEach(q => q.classList.remove('skipq'));
+  if (blank.length) {
+    const groups = V.skipGroups(blank.map(el)); blank.forEach(it => el(it).classList.add('skipq'));
+    $('warn').innerHTML = `⚠️ Please answer all the questions! You skipped ${groups.map(g => `${g.name ? g.name.replace(/[<>&]/g, '') + ': ' : ''}<b>${g.nums.join(', ')}</b>`).join(' · ')} (outlined in red).`;
+    const ok = window.Focus ? Focus.askSkip(groups, 'quiz', 'You can turn the quiz in only once, and you cannot change your answers after.')
+      : confirm(`You skipped ${blank.length} question${blank.length > 1 ? 's' : ''}. They get 0 points, so this might lower your grade. Are you sure you want to submit your quiz?`);
+    if (!ok) { el(blank[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); return }
+  } else if (!$('check').dataset.final) {
     $('warn').textContent = 'You can turn the quiz in only once, and you cannot change your answers after. Press again to turn it in.';
     $('check').dataset.final = '1'; $('check').textContent = 'Yes, turn it in'; return }
   const score = ITEMS.reduce((t, it) => t + V.earnedOf(it, answers[it.id]), 0);

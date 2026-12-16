@@ -150,7 +150,7 @@ function renderReview(u){
   if(wqs.length) CTAI.frq(app.querySelector('.wq'), {exam: 'cyclass-' + u, answer: p => $('#wq' + p).value, note: 'The AI coach can make mistakes. Your teacher gives the final grade.'});
   $('#rqCheck').onclick = () => {
     if(window.Focus) Focus.pause();   // the confirm box takes the focus: not leaving the page
-    const goOn = !left() || confirm('Some questions have no answer. Check anyway?'); if(window.Focus) Focus.resume(); if(!goOn) return;
+    const sk = window.Focus ? Focus.skipIn(app) : [], goOn = !(left() || sk.length) || (window.Focus ? Focus.askSkip(sk, 'answers') : confirm('Some questions have no answer. They get 0 points, so this might lower your grade. Are you sure you want to submit?'));   // lists the skipped questions (Kevin 2026-12-16) if(window.Focus) Focus.resume(); if(!goOn) return;
     let right = 0;
     qs.forEach((q, k) => { const li = app.querySelector(`li[data-k="${k}"]`), sel = app.querySelector(`input[name="q${k}"]:checked`), ok = sel && +sel.value === q.c;
       if(ok) right++; li.classList.toggle('right', !!ok); li.classList.toggle('wrong', !ok);
@@ -228,7 +228,7 @@ function renderGuide(){
   if(!staff && inClass && Cloud && Cloud.user && window.Focus) Focus.start(fkey, {active: () => location.hash === '#G1' && !!$('#fgCheck') && !$('#fgCheck').disabled});
   $('#fgCheck').onclick = () => {
     if(window.Focus) Focus.pause();
-    const goOn = !left() || confirm('Some questions have no answer. Check anyway?'); if(window.Focus) Focus.resume(); if(!goOn) return;
+    const goOn = !left() || (window.Focus ? Focus.askSkip(Focus.skipIn(app, {written: false}), 'answers') : confirm('Some questions have no answer. They get 0 points, so this might lower your grade. Are you sure you want to submit?'));   // lists the skipped questions (Kevin 2026-12-16) if(window.Focus) Focus.resume(); if(!goOn) return;
     let right = 0; const missLessons = {};
     G.mc.forEach(q => { const li = app.querySelector(`li[data-id="${q.id}"]`), sel = app.querySelector(`input[name="${q.id}"]:checked`), ok = sel && +sel.value === q.c;
       if(ok) right++; else missLessons[q.l] = (missLessons[q.l] || 0) + 1;
@@ -363,7 +363,8 @@ function renderFinalExam(st){
 async function submitFinal(st, missing){
   const F = FX();
   if(fxTrack) fxTrack.pause = true;   // the confirm box takes the focus: not a page exit
-  const go = (!missing || confirm(`You still have ${missing} unanswered. Turn in anyway?`)) && (missing || staff || confirm('Turn in your exam? You can\'t change your answers after this.'));
+  const go = missing && !staff && window.Focus ? Focus.askSkip(Focus.skipIn(app), 'exam', 'You can\'t change your answers after this.')   // lists the skipped questions (Kevin 2026-12-16)
+    : (!missing || confirm(`You still have ${missing} unanswered. Turn in anyway?`)) && (missing || staff || confirm('Turn in your exam? You can\'t change your answers after this.'));
   if(fxTrack){ fxTrack.pause = false; fxTrack.since = 0 }
   if(!go) return;
   const a = st.away || {};
