@@ -7,6 +7,16 @@
     enabled: !!cfg, ready: false, user: null, profile: null, error: null,
     onChange(fn){ listeners.push(fn); fn(Cloud) }
   };
+  // Teacher redo for a quiz or study guide (classes/{code}.redo['{uid}_{key}']): '{tries}:{mode}' opens it again while the student's
+  // saved tries still equal {tries}; 'a{time}:new' (the ↺ Reopen button, for a cell with no score) while the saved entry is older
+  // than {time}. Either way it works once: the next turn-in raises tries and has a newer time.
+  Cloud.redoMatch = (redo, r) => {
+    if(redo == null || !r) return false;
+    const t = String(redo).split(':')[0];
+    if(t[0] !== 'a') return +t === r.tries;
+    const at = r.at ? (r.at.toMillis ? r.at.toMillis() : r.at.seconds != null ? r.at.seconds * 1000 : +new Date(r.at)) : 0;
+    return at < +t.slice(1);
+  };
   if(!cfg) return;
 
   const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -361,10 +371,21 @@
     let timer; const slow = new Promise(r => { timer = setTimeout(() => r('slow'), 10000) });
     const sdk = b.commit();
     const first = await Promise.race([sdk.then(() => 'ok'), slow]).finally(() => clearTimeout(timer));
-    if(first === 'ok') return;
+    if(first === 'ok'){ checkRoster(uid, cc, base, key, entry); return }
     sdk.catch(e => console.error('SDK review save', e));   // it may still land later: same values, so no harm
     await reviewRest(uid, cc, base, key, entry);
+    checkRoster(uid, cc, base, key, entry);
   };
+  // After a save, read the roster row back once (in the background): if the teacher's copy doesn't have this try, write it again.
+  // (2026-12-16: a student's page said "turned in" while the teacher's dashboard showed nothing.)
+  function checkRoster(uid, cc, base, key, entry){
+    if(!cc) return;
+    const ref = db.collection('classes').doc(cc).collection('students').doc(uid);
+    setTimeout(() => ref.get().then(row => { const have = ((row.exists && row.data().review) || {})[key];
+      if(have && (have.tries || 0) >= (entry.tries || 0)) return;
+      console.warn('Score missing on the class roster: sending it again');
+      return ref.set({...base, review: {[key]: entry}}, {merge: true}) }).catch(e => console.error('Roster check', e)), 3000);
+  }
   // Older saves wrote the student's record first and the roster second, so a dropped connection could leave a score
   // the teacher can't see. Once per change, copy the student's review scores to their roster row (a deep merge: the
   // teacher's written-answer grades on the roster stay). Runs when the account loads on any page.
