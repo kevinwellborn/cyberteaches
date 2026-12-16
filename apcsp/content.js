@@ -180,7 +180,17 @@ window.AP_VIDEOS = {
     '3.13': 'ZS1dArf--is',
     '3.14': '3AuEhC9JW1A',
     '3.15': 'e91Ix7SsACU',
+    '3.16': 'Q1kVJ-EKp-Q',
+    '3.17': 'jZosZAMguk8',
+    '3.18': '4zdVcqSkHSI',
+    '4.1': '0VSxXP-VvM8',
+    '4.2': 'qFFs5LARHfg',
+    '4.3': 'vETiUqJBuAQ',
     '5.1': 'WW2TPO01hIA',
+    '5.2': 'REfLgZH2SfY',
+    '5.3': 'mL5kL7om5SM',
+    '5.4': 'DNzoIWqLcUs',
+    '5.5': 'NSkxi6UXp9k',
     '5.6': '8wCTBWAAwvs'
   },
   // Other CyberTeaches videos for the same topic, shown under the main video.
