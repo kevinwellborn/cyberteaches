@@ -6,7 +6,7 @@
 <link rel="icon" href="../../../../favicon.png">
 <link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
 <link rel="stylesheet" href="../../../resources/resources.css">
-<link rel="stylesheet" href="../../../review/review.css?v=12">
+<link rel="stylesheet" href="../../../review/review.css?v=13">
 <style>body.gate .sheet > section:not(.cover){visibility:hidden}</style>
 <script async src="/analytics.js?v=2"></script>
 <!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=9"><link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-52323b.css"><script defer src="/assets/site-nav.js?v=9"></script><!--/ct-nav-head-->
@@ -125,24 +125,22 @@ function startScoring(cls){
     $('tally').innerHTML = `<b>${earned}</b> / ${total} points · ${done} of ${count} answered`;
     $('gbig').textContent = `${earned} / ${total}`;
     $('gparts').innerHTML = done < count ? `You have answered <b>${done} of ${count}</b> questions. Answer them all to finish.` : (earned >= 90 ? 'Excellent work! 🌟 You are ready for the quiz.' : earned >= 70 ? 'Good job! Read the ✗ answers again before the quiz.' : 'Keep going! Read the big ideas and the ✗ answers again before the quiz.');
-    if (done === count) send(earned, total, 0);
+    if (done === count) { document.querySelectorAll('.sheet .skipq').forEach(q => q.classList.remove('skipq')); send(earned, total, 0) }
     else offer(earned, total, count - done, count) } });
-  // Turn in early (2026-12-16: a student skipped some questions and saw his score, but it never reached the teacher, because the
-  // score was only sent once every question was answered). Skipped questions count as 0, and review.gN.skipped tells the teacher.
-  // The student can still answer the rest later: the finished score then replaces the early one.
+  // Skipped questions (Kevin 2026-12-16): the score goes to the teacher ONLY when every question is answered, so a student who
+  // skips some sees a red warning (not a score that looks finished) and a button that shows them the questions they skipped.
   const sentAs = (score, skipped) => skipped ? score + ':' + skipped : String(score);
+  const unanswered = () => ITEMS.map(it => document.querySelector(`.sheet [data-id="${it.id}"]`)).filter(el => el && !/\b(ok|part|no)\b/.test(el.className));
   function offer(score, total, left, count){
     const el = $('gsend'), pre = redoMsg ? redoMsg + ' ' : '';
-    if (!C || !C.user) { if (!reset) el.textContent = !C ? '' : 'Sign in on the Academy page so your teacher can see your score.'; return }
+    document.querySelectorAll('.sheet .skipq').forEach(q => { if (/\b(ok|part|no)\b/.test(q.className)) q.classList.remove('skipq') });
     if (left === count) { el.textContent = redoMsg; return }
-    let sent = null; try { sent = localStorage.getItem(sentKey) } catch (e) {}
-    if (sent === sentAs(score, left)) { el.textContent = pre + `✓ Turned in: your teacher sees ${score} / ${total}, with ${left} skipped. You can still answer them, and your new score will be sent.`; return }
-    el.innerHTML = `${pre}Done for now? <button class="btn sm" type="button" id="turnin">Turn in my study guide</button> <span class="muted">${left} skipped question${left > 1 ? 's' : ''} will count as 0.</span>`;
-    $('turnin').onclick = () => {
-      if (window.Focus) Focus.pause();
-      const ok = confirm(`You skipped ${left} question${left > 1 ? 's' : ''}. They will count as 0. Turn in your study guide now with ${score} / ${total}?`);
-      if (window.Focus) Focus.resume();
-      if (ok) send(score, total, left) };
+    $('gbig').innerHTML = `${score} / ${total} <small class="warn">so far, not finished</small>`;
+    el.innerHTML = `${pre ? pre + '<br>' : ''}<span class="skipwarn">⚠️ Please answer all the questions! You still have <b>${left}</b> question${left > 1 ? 's' : ''} with no answer.
+      ${!C ? '' : !C.user ? 'Sign in on the Academy page so your teacher can see your score.' : 'Your score is NOT sent to your teacher until every question is answered.'}
+      <button class="btn sm" type="button" id="showskip">Show me the questions I skipped</button></span>`;
+    $('showskip').onclick = () => { const qs = unanswered(); qs.forEach(q => q.classList.add('skipq'));
+      if (qs[0]) { qs[0].scrollIntoView({behavior: 'smooth', block: 'center'}); const f = qs[0].querySelector('input, select'); if (f) setTimeout(() => f.focus({preventScroll: true}), 400) } };
   }
   async function send(score, total, skipped){
     const el = $('gsend');
