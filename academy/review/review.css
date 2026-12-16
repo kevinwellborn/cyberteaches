@@ -170,3 +170,8 @@ pre.pyc{margin:0;background:#14261E;color:#E8F5EC;font:600 14px/1.5 'JetBrains M
 .openq textarea:disabled{background:#F6F8F4;color:inherit}
 .openq .frame{margin:4px 0 8px;font-size:15px;color:#41505A}
 @media print{.openq textarea{min-height:160px;border:1px solid #999}}
+/* Study guide: questions not answered yet (Kevin 2026-12-16: "please answer the questions" warning, no score sent until all are answered) */
+.skipwarn{display:block;background:#FDECEA;border:2px solid #D93025;border-radius:10px;padding:10px 12px;color:#7A1D12;font-weight:700;line-height:1.5}
+.skipwarn .btn{margin-top:6px}
+.q.skipq{outline:3px solid #D93025;outline-offset:4px;border-radius:8px}
+#gbig small.warn{display:block;font-size:.4em}
