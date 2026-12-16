@@ -79,7 +79,7 @@
   // Free tier (same as the other AP Classroom Editions): all of Unit 1 is free for everyone. Units 2-4 need a teacher's
   // class. Class lesson locks: classes/{code}.csaOpen = lesson ids the teacher opened; a class that never set it has all
   // of Unit 1 open.
-  CSAC.INTRO_VIDEO = ''; // no "Start here" video for AP CSA on the channel yet
+  CSAC.INTRO_VIDEO = 'mPBXiSRlsvI'; // AP CSA Classroom Edition intro video (CyberTeaches playlist)
   CSAC.FREE_UNIT = 1;
   CSAC.FIRST = '1.1';
   CSAC.freeIds = () => CSAC.OUTLINE.filter(o => o.unit === CSAC.FREE_UNIT).map(o => o.id);
