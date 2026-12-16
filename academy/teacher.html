@@ -223,7 +223,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=39"></script>
+<script src="cloud.js?v=40"></script>
 <script src="focus.js?v=1"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
@@ -1013,7 +1013,7 @@ function raceTable(){
     return `<tr class="${place<=3?'place'+place:''}"><td><b>${place===1?'👑':place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${r.wins}</td></tr>` }).join('')}</tbody></table>`;
 }
 // Unit review study guides (academy/review/unit-N/): s.review.g1 = {score, first, best, total, tries, at}, out of 100, written when a
-// signed-in student has answered every study guide question. Only the first answer to each question counts; the column shows the first score.
+// signed-in student has answered every study guide question, or turned it in early (r.skipped = questions left, counted as 0). Only the first answer to each question counts; the column shows the first score.
 // Redo: lets one student do the quiz or study guide again (e.g. turned in by mistake). classes/{code}.redo['{uid}_{key}'] = '{tries}:{mode}'
 // holds the student's number of tries now, so the redo works once: their next turn-in raises tries and closes it.
 // mode keep = continue with their earlier answers (study guide: only the wrong ones open again); new = start over with nothing filled in.
@@ -1023,8 +1023,8 @@ function redoBtn(s,key,r){ const c=classes.find(x=>x.code===current)||{}, k=s.ui
   return `<span class="redobtns"><button class="btn sm redobtn" type="button" data-key="${esc(k)}" data-tries="${r.tries}" data-mode="keep" title="Let this student do it again with their earlier answers filled in, to fix them. Their new score replaces this one.">↺ Continue</button><button class="btn sm redobtn" type="button" data-key="${esc(k)}" data-tries="${r.tries}" data-mode="new" title="Let this student do it again from the start, with nothing filled in. Their new score replaces this one.">↺ Start over</button></span>` }
 function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span class="muted">–</span>';
   const first=r.first!=null?r.first:r.score, pct=Math.round(100*first/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
-  const tip=`Study guide: ${first}/${r.total}${r.tries>1?`. Did it ${r.tries} times; best ${r.best}, last ${r.score}`:''}.`;
-  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span>${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
+  const tip=`Study guide: ${first}/${r.total}${r.skipped?`. Turned in early with ${r.skipped} question${r.skipped>1?'s':''} skipped (counted as 0)`:''}${r.tries>1?`. Did it ${r.tries} times; best ${r.best}, last ${r.score}`:''}.`;
+  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span>${r.skipped?`<small class="muted" title="${esc(tip)}"> ${r.skipped} skipped</small>`:''}${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
 // Unit review quizzes (academy/review/unit-N/quiz.html): s.review.u1 = {score, total, best, tries, missed, at}, written when a signed-in student checks the quiz.
 function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>';
   // One total out of 100 (academy/score100.js): with written answers, multiple choice counts 75 and written 25. A teacher's
