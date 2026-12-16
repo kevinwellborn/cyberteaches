@@ -38,7 +38,7 @@
   </section>
 </div>
 <script src="../../firebase-config.js"></script>
-<script src="../../cloud.js?v=40"></script>
+<script src="../../cloud.js?v=41"></script>
 <script src="/academy/focus.js?v=2"></script>
 <script src="/academy/score100.js?v=1"></script>
 <script src="../../resources/resources.js"></script>
@@ -232,7 +232,7 @@ function access(){
       // Redo: the teacher let this student take the quiz again (classes/{code}.redo['{uid}_u1'] = their tries then; works once).
       // '{tries}:keep' fills in their earlier answers to fix; '{tries}:new' (or a plain number) starts over.
       const redo = (c.redo || {})[u.uid + '_u' + R.unit]; let again = false;
-      if (r && redo != null && +String(redo).split(':')[0] === r.tries) { again = true; prior = null;
+      if (r && C.redoMatch && C.redoMatch(redo, r)) { again = true; prior = null;
         if (String(redo).split(':')[1] === 'keep' && r.answers) { prefill = r.answers; seedN = r.answers._seed || 0 }
         else seedN = r.tries }   // start over: a new mix (new order and other look-alike versions)
       if (prior) seedN = prior.answers._seed || 0;

@@ -223,7 +223,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=40"></script>
+<script src="cloud.js?v=41"></script>
 <script src="focus.js?v=2"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
@@ -765,7 +765,7 @@ function renderPython(err){
     const rd=e.target.closest('.redobtn');
     if(rd){ const st=roster.find(x=>rd.dataset.key.startsWith(x.uid+'_')), what=/_gp?\d+$/.test(rd.dataset.key)?'study guide':'quiz', keep=rd.dataset.mode==='keep';
       if(!confirm('Let '+((st&&st.name)||'this student')+' do this '+what+' again?\n\n'+(keep?(what==='quiz'?'Their earlier answers stay filled in so they can fix them.':'Their right answers stay; the questions they got wrong open again.'):'They start over with nothing filled in.')+' Their new score will replace this one.')) return;
-      rd.closest('.redobtns').innerHTML='<small class="redoon">Redo allowed · '+(keep?'continue':'start over')+'</small>'; const k='redo.'+rd.dataset.key; save({[k]: rd.dataset.tries+':'+rd.dataset.mode}, {[k]: rd.dataset.tries+':'+rd.dataset.mode}); return }
+      rd.closest('.redobtns').innerHTML='<small class="redoon">'+(rd.dataset.tries==='a'?'Reopened':'Redo allowed · '+(keep?'continue':'start over'))+'</small>'; const k='redo.'+rd.dataset.key, t=rd.dataset.tries==='a'?'a'+Date.now():rd.dataset.tries; save({[k]: t+':'+rd.dataset.mode}, {[k]: t+':'+rd.dataset.mode}); return }
     const b=e.target.closest('[data-pyunit]'); if(!b) return; const u=+b.dataset.pyunit;
     pyOpen.has(u)?pyOpen.delete(u):pyOpen.add(u); const x=tw.scrollLeft; tw.innerHTML=pyTable(); tw.scrollLeft=x;
     const nb=tw.querySelector(`[data-pyunit="${u}"]`); if(nb) nb.focus() };
@@ -936,7 +936,7 @@ function renderClassView(err){
     if(rd){ const st=roster.find(x=>rd.dataset.key.startsWith(x.uid+'_'));
       const what=/_gp?\d+$/.test(rd.dataset.key)?'study guide':'quiz', keep=rd.dataset.mode==='keep';
       if(!confirm('Let '+((st&&st.name)||'this student')+' do this '+what+' again?\n\n'+(keep?(what==='quiz'?'Their earlier answers stay filled in so they can fix them.':'Their right answers stay; the questions they got wrong open again.'):'They start over with nothing filled in.')+' Their new score will replace this one.')) return;
-      rd.closest('.redobtns').innerHTML='<small class="redoon">Redo allowed · '+(keep?'continue':'start over')+'</small>'; const k='redo.'+rd.dataset.key; save({[k]: rd.dataset.tries+':'+rd.dataset.mode}); return }
+      rd.closest('.redobtns').innerHTML='<small class="redoon">'+(rd.dataset.tries==='a'?'Reopened':'Redo allowed · '+(keep?'continue':'start over'))+'</small>'; const k='redo.'+rd.dataset.key, t=rd.dataset.tries==='a'?'a'+Date.now():rd.dataset.tries; save({[k]: t+':'+rd.dataset.mode}); return }
     const rm=e.target.closest('.rmstu');
     if(rm){ const st=roster.find(x=>x.uid===rm.dataset.uid); if(!st) return;
       if(!confirm('Remove '+(st.name||'this student')+' from '+(c.name||c.code)+'?\n\nUse this when a student joined the wrong class. Their stars are kept in their own account. If they are still in this class, they will show up again the next time they play.')) return;
@@ -1018,15 +1018,21 @@ function raceTable(){
 // holds the student's number of tries now, so the redo works once: their next turn-in raises tries and closes it.
 // mode keep = continue with their earlier answers (study guide: only the wrong ones open again); new = start over with nothing filled in.
 const redoOf=(c,k)=>{ const v=(c.redo||{})[k]; if(v==null) return null; const [t,m]=String(v).split(':'); return {tries:+t, mode:m||'new'} };
+// Reopen (Kevin 2026-12-16, a student was stuck on "See my quiz" while no score showed here): every empty quiz / study guide
+// cell has a small ↺ button. It saves redo['{uid}_{key}'] = 'a{time}:new', and the student's page opens again if what it has
+// saved is older than that time (so it works even when the score never reached this roster, and only once).
+function reopenBtn(s,key){ const c=classes.find(x=>x.code===current)||{}, v=(c.redo||{})[s.uid+'_'+key];
+  if(v!=null&&String(v)[0]==='a') return '<small class="redoon" title="If this student had it turned in, they can do it again now.">Reopened</small>';
+  return `<span class="redobtns"><button class="btn sm redobtn" type="button" data-key="${esc(s.uid+'_'+key)}" data-tries="a" data-mode="new" title="Student stuck? If their page says it is turned in but no score shows here, this opens it again for them (start over).">↺</button></span>` }
 function redoBtn(s,key,r){ const c=classes.find(x=>x.code===current)||{}, k=s.uid+'_'+key, d=redoOf(c,k), on=d&&d.tries===r.tries;
   if(on) return `<small class="redoon" title="This student can do it again now. Their new score will replace this one.">Redo allowed · ${d.mode==='keep'?'continue':'start over'}</small>`;
   return `<span class="redobtns"><button class="btn sm redobtn" type="button" data-key="${esc(k)}" data-tries="${r.tries}" data-mode="keep" title="Let this student do it again with their earlier answers filled in, to fix them. Their new score replaces this one.">↺ Continue</button><button class="btn sm redobtn" type="button" data-key="${esc(k)}" data-tries="${r.tries}" data-mode="new" title="Let this student do it again from the start, with nothing filled in. Their new score replaces this one.">↺ Start over</button></span>` }
-function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span class="muted">–</span>';
+function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span class="muted">–</span>'+reopenBtn(s,'g'+n);
   const first=r.first!=null?r.first:r.score, pct=Math.round(100*first/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
   const tip=`Study guide: ${first}/${r.total}${r.skipped?`. Turned in early with ${r.skipped} question${r.skipped>1?'s':''} skipped (counted as 0)`:''}${r.tries>1?`. Did it ${r.tries} times; best ${r.best}, last ${r.score}`:''}.`;
   return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span>${r.skipped?`<small class="muted" title="${esc(tip)}"> ${r.skipped} skipped</small>`:''}${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
 // Unit review quizzes (academy/review/unit-N/quiz.html): s.review.u1 = {score, total, best, tries, missed, at}, written when a signed-in student checks the quiz.
-function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>';
+function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>'+reopenBtn(s,'u'+n);
   // One total out of 100 (academy/score100.js): with written answers, multiple choice counts 75 and written 25. A teacher's
   // change to a written grade reaches the roster, so the total here changes with it.
   const c=Score100.fromReview(r);
