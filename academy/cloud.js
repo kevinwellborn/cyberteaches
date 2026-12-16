@@ -404,13 +404,16 @@
     return {...entry, classCode: cc || null};
   };
 
-  // Unit review study guide (academy/review/unit-N/): score out of 100 when every question is answered.
-  // review.g{unit} = {score (latest), first (the score the teacher sees), best, total, tries, at}.
-  Cloud.saveGuide = async (unit, {score, total, reset}) => {
+  // Unit review study guide (academy/review/unit-N/): score out of 100 when every question is answered, or when the student
+  // turns it in early ("Turn in my study guide"; skipped = how many questions were left, they count as 0).
+  // review.g{unit} = {score (latest), first (the score the teacher sees), best, total, tries, skipped, at}.
+  // An early turn-in doesn't fix "first": when the student answers the rest later, the finished score replaces it.
+  Cloud.saveGuide = async (unit, {score, total, reset, skipped}) => {
     if(!Cloud.user) return null;
     const uid = Cloud.user.uid, key = 'g' + unit, prev = ((Cloud.profile || {}).review || {})[key] || {};
-    const entry = {score, total, first: !reset && prev.first != null ? prev.first : score, best: Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
-      at: firebase.firestore.FieldValue.serverTimestamp()};
+    const keepFirst = !reset && prev.first != null && !(prev.skipped > 0);
+    const entry = {score, total, first: keepFirst ? prev.first : score, best: Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
+      skipped: skipped > 0 ? skipped : 0, at: firebase.firestore.FieldValue.serverTimestamp()};
     const away = window.Focus && Focus.data(key); if(away) Object.assign(entry, away);   // "Left page" count (academy/focus.js)
     const base = who();
     const cc = Cloud.profile && Cloud.profile.classCode;
