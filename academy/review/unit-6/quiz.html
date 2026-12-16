@@ -228,7 +228,7 @@ function access(){
         box.innerHTML = `🔒 This quiz is locked for now. Study the <a href="index.html">study guide</a> first. Your teacher will open the quiz when it is time. <a href="../../">Back to the Academy</a>`;
         hideQuiz('The questions appear here when your teacher opens the quiz.'); return }
       inClass = true; published = isPublished(c);
-      const r = ((C.profile.review || {})['u' + R.unit]); if (r && r.answers) prior = r;
+      const r = ((C.profile.review || {})['u' + R.unit]); if (r && r.answers && Object.keys(r.answers).some(k => k[0] !== '_' && r.answers[k] != null)) prior = r;   // an EMPTY turn-in (nothing answered) opens again (2026-12-16)
       // Redo: the teacher let this student take the quiz again (classes/{code}.redo['{uid}_u1'] = their tries then; works once).
       // '{tries}:keep' fills in their earlier answers to fix; '{tries}:new' (or a plain number) starts over.
       const redo = (c.redo || {})[u.uid + '_u' + R.unit]; let again = false;
