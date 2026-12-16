@@ -155,13 +155,17 @@ $('check').onclick = async () => {
   // Skipped questions (Kevin 2026-12-16): list them, outline them in red, and turn in only after the student says yes to
   // "might lower your grade, are you sure?" (Focus.askSkip, the same warning as the study guides). The score then goes to the teacher.
   document.querySelectorAll('#quiz .skipq').forEach(q => q.classList.remove('skipq'));
-  if (blank.length) {
+  // Never turn in an empty quiz, and always keep the second press ("Yes, turn it in") after the skipped-questions box
+  // (2026-12-16: a student pressed the button before answering anything and OK'd the box).
+  if (blank.length === ITEMS.length) { $('warn').textContent = 'You have not answered any questions yet. Answer the questions first, then turn in your quiz.'; return }
+  if (blank.length && !$('check').dataset.final) {
     const groups = V.skipGroups(blank.map(el)); blank.forEach(it => el(it).classList.add('skipq'));
     $('warn').innerHTML = `⚠️ Please answer all the questions! You skipped ${groups.map(g => `${g.name ? g.name.replace(/[<>&]/g, '') + ': ' : ''}<b>${g.nums.join(', ')}</b>`).join(' · ')} (outlined in red).`;
     const ok = window.Focus ? Focus.askSkip(groups, 'quiz', 'You can turn the quiz in only once, and you cannot change your answers after.')
       : confirm(`You skipped ${blank.length} question${blank.length > 1 ? 's' : ''}. They get 0 points, so this might lower your grade. Are you sure you want to submit your quiz?`);
     if (!ok) { el(blank[0]).scrollIntoView({behavior: 'smooth', block: 'center'}); return }
-  } else if (!$('check').dataset.final) {
+  }
+  if (!$('check').dataset.final) {
     $('warn').textContent = 'You can turn the quiz in only once, and you cannot change your answers after. Press again to turn it in.';
     $('check').dataset.final = '1'; $('check').textContent = 'Yes, turn it in'; return }
   const score = ITEMS.reduce((t, it) => t + V.earnedOf(it, answers[it.id]), 0);
