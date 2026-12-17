@@ -48,6 +48,18 @@ build toward the USA Junior AI Olympiad syllabus.
 - Self-study: `ai-explorers/index.html`, a copy of the AI Olympiad self-study page with sort, paint-by-numbers and pixel
   blocks, tap-to-answer boss questions, and progress codes starting `AIX1.` (`localStorage` key `aix-unit1-v1`).
 
+## Digital Citizenship (middle school, grades 6 to 8)
+
+A Classroom Edition copied from the AP Networking Classroom Edition, with one level for everyone. 5 units, 21 lessons
+(outline in `units.js`); Unit 1 is free.
+
+- `academy/digcit/` (namespace `DCT`, progress field `dct`, class lock field `dctOpen`, `Cloud.saveDct`, review key
+  `udctN`, written review exam `dctclass-N`). Lessons are in `lessons/uN.js`. Adds a `post` scene (social media post)
+  and a `settings` scene (phone settings toggles). AI hint coach is off (`DCT.AI_HINTS`) until `functions/learn.js`
+  supports course `digcit`.
+- Teacher kit: `node tools/teacher-resources/digcit-build.js`, then `node tools/digcit/lock.js` (answer keys) and
+  `node tools/site-nav.js`. Check lessons with `node tools/digcit/check.js`.
+
 ## AP Computer Science A (high school)
 
 `apcsa/` covers all four units and 53 topics of the College Board AP CSA course framework (2025-26 revision): Using Objects

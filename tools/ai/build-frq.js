@@ -93,6 +93,16 @@ function build() {
       out[`apnclass-${u}`] = {exam: `AP Networking Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Networking', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
     }
   }
+  {
+    // Digital Citizenship Classroom Edition (middle school): the written questions of each unit review (academy/digcit/written.js).
+    const DCT = load(['academy/digcit/units.js', 'academy/digcit/written.js'], 'DCT');
+    for (const [u, qs] of Object.entries(DCT.WRITTEN)) {
+      const unit = DCT.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`dctclass-${u}`] = {exam: `Digital Citizenship Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'Digital Citizenship (middle school)', kind: 'written', context: 'A unit review question for a middle school student. The scenario is in the question itself.', parts};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 
