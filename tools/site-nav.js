@@ -233,10 +233,25 @@ const RE_HEAD = /<!--ct-nav-head-->[\s\S]*?<!--\/ct-nav-head-->\n?/;
 const RE_NAV = /<!--ct-nav-->[\s\S]*?<!--\/ct-nav-->\n?/;
 const RE_FOOT = /<!--ct-legal-->[\s\S]*?<!--\/ct-legal-->\n?/;
 
+// Google search extras for pages that don't have their own: a canonical link (the clean https URL, so
+// "index.html", "http://" and "www." copies count as one page) and BreadcrumbList structured data that
+// matches the visible breadcrumbs. Pages that already set these (generated lesson pages etc.) keep theirs.
+const SITE = 'https://cyberteaches.com';
+function seoHead(h, rel) {
+  let out = '';
+  if (!/<link[^>]+rel=["']canonical["']/i.test(h)) out += `<link rel="canonical" href="${SITE}/${rel.replace(/(^|\/)index\.html$/, '$1')}">`;
+  const cr = crumbs(rel);
+  if (cr.length && !/BreadcrumbList/.test(h)) {
+    const ld = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: cr.map(([href, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + href })) };
+    out += `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`;
+  }
+  return out;
+}
+
 function apply(h, rel) {
   h = h.replace(RE_HEAD, '').replace(RE_NAV, '').replace(RE_FOOT, '');
   const fonts = /Plus\+Jakarta\+Sans|plusjakartasans/.test(h) ? '' : '<link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-52323b.css">';
-  const head = `<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=${V}">${fonts}<script defer src="/assets/site-nav.js?v=${V}"></script><!--/ct-nav-head-->\n`;
+  const head = `<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=${V}">${fonts}<script defer src="/assets/site-nav.js?v=${V}"></script>${seoHead(h, rel)}<!--/ct-nav-head-->\n`;
   h = h.replace(/<\/head>/i, head + '</head>');
   const hasMain = /id=["']main["']/.test(h);
   const skip = h.match(/(<body[^>]*>\s*)(<a class="skip"[^>]*>[\s\S]*?<\/a>\s*)?/i);

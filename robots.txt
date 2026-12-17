@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+# Teacher-only answer keys and booklets
 Disallow: /networking/teachers/
+# Firebase sign-in helper pages (not real pages)
+Disallow: /__/
 
 Sitemap: https://cyberteaches.com/sitemap.xml
