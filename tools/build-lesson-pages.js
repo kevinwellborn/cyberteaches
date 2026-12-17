@@ -114,7 +114,7 @@ function breadcrumbs(items) {
     itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) };
 }
 
-const sitemap = ['', 'cte/', 'teachers/', 'homeschool/', 'learn-to-code/', 'learn-cybersecurity/', 'cte-curriculum/', 'computer-science-curriculum/', 'cybersecurity-curriculum/', 'middle-school-coding/', 'coding-for-kids/', 'vocabulary/', 'about/', 'privacy/', 'terms/', 'accessibility/', 'app-builder/', 'ai-olympiad/', 'ai-explorers/', 'apcybersecurity/', 'apcybersecurity/exam/', 'apcybersecurity/exam/1/', 'apcybersecurity/exam/2/', 'apcybersecurity/cyber-range/', 'apcsp/', 'apcsp/exam/', 'apcsa/', 'apcsa/exam/', 'apcsa/exam/1/', 'apcsa/exam/2/', 'securityplus/', 'networking/', 'networking/exam-1/', 'networking/exam-2/', 'networking/lab-1/', 'networking/lab-2/', 'networking/lab-3/', 'networking/lab-4/', 'networking/syllabus/', 'networking/updates/', 'academy/', 'academy/python/', 'academy/apcyber/', 'academy/apcsp/', 'academy/apcsp/project/', 'academy/apcsp/practice/', 'academy/resources/', 'academy/resources/python/', 'academy/resources/apcyber/', 'academy/resources/apcsp/', 'apcybersecurity/resources/', 'academy/review/unit-1/', 'academy/review/unit-1/quiz.html', 'academy/review/lessons-7-10/', 'academy/review/lessons-7-10/quiz.html', 'academy/review/unit-2/', 'academy/review/unit-2/quiz.html', 'academy/review/unit-4/', 'academy/review/unit-4/quiz.html', 'academy/review/unit-5/', 'academy/review/unit-5/quiz.html', 'academy/review/unit-6/', 'academy/review/unit-6/quiz.html', 'academy/python/review/lesson-1/', 'academy/python/review/lesson-2/', 'academy/python/review/lesson-3/', 'academy/python/review/lesson-4/', 'academy/python/review/lesson-5/', 'academy/python/review/lesson-6/', 'academy/python/review/lesson-7/', 'academy/python/review/lesson-8/', 'academy/python/review/lesson-9/', 'academy/python/review/lesson-10/', 'congressional-award-tracker/', 'award-tracker/'];
+const sitemap = ['', 'cte/', 'teachers/', 'homeschool/', 'learn-to-code/', 'learn-cybersecurity/', 'cte-curriculum/', 'computer-science-curriculum/', 'cybersecurity-curriculum/', 'middle-school-coding/', 'coding-for-kids/', 'vocabulary/', 'about/', 'privacy/', 'privacy/districts/', 'terms/', 'accessibility/', 'app-builder/', 'ai-olympiad/', 'ai-explorers/', 'apcybersecurity/', 'apcybersecurity/exam/', 'apcybersecurity/exam/1/', 'apcybersecurity/exam/2/', 'apcybersecurity/cyber-range/', 'apcsp/', 'apcsp/exam/', 'apcsa/', 'apcsa/exam/', 'apcsa/exam/1/', 'apcsa/exam/2/', 'securityplus/', 'networking/', 'networking/exam-1/', 'networking/exam-2/', 'networking/lab-1/', 'networking/lab-2/', 'networking/lab-3/', 'networking/lab-4/', 'networking/syllabus/', 'networking/updates/', 'academy/', 'academy/python/', 'academy/apcyber/', 'academy/apcsp/', 'academy/apcsp/project/', 'academy/apcsp/practice/', 'academy/apcsa/', 'academy/apnetworking/', 'academy/aiolympiad/', 'academy/aiexplorers/', 'academy/resources/', 'academy/resources/python/', 'academy/resources/apcyber/', 'academy/resources/apcsp/', 'academy/resources/apcsa/', 'academy/resources/apnetworking/', 'apcybersecurity/resources/', 'academy/review/unit-1/', 'academy/review/unit-1/quiz.html', 'academy/review/lessons-7-10/', 'academy/review/lessons-7-10/quiz.html', 'academy/review/unit-2/', 'academy/review/unit-2/quiz.html', 'academy/review/unit-4/', 'academy/review/unit-4/quiz.html', 'academy/review/unit-5/', 'academy/review/unit-5/quiz.html', 'academy/review/unit-6/', 'academy/review/unit-6/quiz.html', 'academy/python/review/lesson-1/', 'academy/python/review/lesson-2/', 'academy/python/review/lesson-3/', 'academy/python/review/lesson-4/', 'academy/python/review/lesson-5/', 'academy/python/review/lesson-6/', 'academy/python/review/lesson-7/', 'academy/python/review/lesson-8/', 'academy/python/review/lesson-9/', 'academy/python/review/lesson-10/', 'congressional-award-tracker/', 'award-tracker/'];
 
 const vocabHub = [], lessonIndex = {};
 for (const course of COURSES) {
@@ -269,12 +269,23 @@ const coursePages = require('./build-course-pages.js')({ ROOT, SITE });
 for (const [home, base] of [['academy/', 'academy/lessons/'], ['academy/python/', 'academy/python/lessons/']])
   sitemap.splice(sitemap.indexOf(home) + 1, 0, ...coursePages.filter(u => u.startsWith(base) && !(base === 'academy/lessons/' && u.startsWith('academy/python/'))));
 
+// Shared site header + footer (and canonical / breadcrumb data) on every page, before the sitemap dates are read.
+require('./site-footer.js')();
+
+// lastmod = the day the page last really changed (its last git commit), so Google trusts the dates and
+// re-crawls changed pages first. Pages changed by this run (not committed yet) get today.
+const { execFileSync } = require('child_process');
+function lastmod(p) {
+  const rel = p === '' || p.endsWith('/') ? p + 'index.html' : p;
+  try {
+    if (execFileSync('git', ['status', '--porcelain', '--', rel], { cwd: ROOT, encoding: 'utf8' }).trim()) return TODAY;
+    return execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: ROOT, encoding: 'utf8' }).trim() || TODAY;
+  } catch (e) { return TODAY; }
+}
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${sitemap.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${TODAY}</lastmod></url>`).join('\n')}
+${sitemap.map(p => `  <url><loc>${SITE}${p}</loc><lastmod>${lastmod(p)}</lastmod></url>`).join('\n')}
 </urlset>
 `);
 console.log(`Wrote ${sitemap.length} sitemap URLs.`);
 
-// Every other page gets the small About / Privacy / Terms / Accessibility footer.
-require('./site-footer.js')();
