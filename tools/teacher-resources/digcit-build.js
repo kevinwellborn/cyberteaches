@@ -13,6 +13,11 @@ const ROOT = path.join(__dirname, '../..'), APC = path.join(ROOT, 'academy/digci
 require(path.join(APC, 'units.js'));
 fs.readdirSync(path.join(APC, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'lessons', f)));
 const DCT = globalThis.DCT;
+// Printed Part D: move each right answer to a varied letter (A-D) so the key is not mostly "B". Same result every build.
+DCT.LESSONS.forEach((L, k) => (L.teacher && L.teacher.classwork.D || []).forEach((d, i) => {
+  const t = (i * 3 + k) % d.a.length; if (t === d.c) return;
+  [d.a[t], d.a[d.c]] = [d.a[d.c], d.a[t]]; d.c = t;
+}));
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const strip = h => String(h).replace(/<[^>]+>/g, '');
 const slug = id => 'lesson-' + id.replace('.', '-');   // 3.10 -> lesson-3-10

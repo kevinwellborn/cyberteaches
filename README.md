@@ -51,7 +51,8 @@ build toward the USA Junior AI Olympiad syllabus.
 ## Digital Citizenship (middle school, grades 6 to 8)
 
 A Classroom Edition copied from the AP Networking Classroom Edition, with one level for everyone. 5 units, 21 lessons
-(outline in `units.js`); Unit 1 is free.
+(outline in `units.js`), 252 challenges, all built; Unit 1 is free. The builder moves each printed Part D answer to a
+varied letter (A to D), so the order in `lessons/uN.js` is not the printed order.
 
 - `academy/digcit/` (namespace `DCT`, progress field `dct`, class lock field `dctOpen`, `Cloud.saveDct`, review key
   `udctN`, written review exam `dctclass-N`). Lessons are in `lessons/uN.js`. Adds a `post` scene (social media post)
