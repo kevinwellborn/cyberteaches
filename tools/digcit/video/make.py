@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Digital Citizenship lesson videos: two original cartoon characters talk through a lesson (a curious kid + a helper),
+with a board that fills in step by step and captions on screen. Free tools only: Kokoro (open-source voice, Apache 2.0),
+Pillow drawing, ffmpeg. All characters, names and messages are made up and original to CyberTeaches.
+
+  python3 tools/digcit/video/make.py 1.1 --cast A --out /tmp/out   (cast A = Jay + Bit the robot, cast B = Leo + Nova)
+Needs: pip install kokoro-onnx soundfile pillow numpy fonttools brotli; Kokoro model files in $KOKORO_DIR
+(kokoro-v1.0.onnx + voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases).
+Writes <out>/lesson-<id>-<cast>.mp4 and .srt (captions file for YouTube).
+"""
+import json, math, os, re, subprocess, sys, argparse, random
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+W, H, FPS, SR = 1920, 1080, 30, 24000
+FONT_DIR = os.environ.get('FONT_DIR', '/tmp/vid/fonts')
+
+UNIT_COLORS = {1: '#3B5BDB', 2: '#0E7C86', 3: '#C2417A', 4: '#D97E16', 5: '#2E9363'}
+UNIT_TITLES = {1: 'My Digital Life', 2: 'Privacy and Safety', 3: 'Kindness and Community', 4: 'News and Media Literacy', 5: 'Create and Share Responsibly'}
+INK, NAVY, GOLD = '#14212B', '#111A33', '#E9B21B'
+
+CASTS = {
+  'A': {'kid': dict(name='Jay', voice='af_heart', speed=1.0, kind='human', skin='#A86B45', hair='#2B1B14', style='puffs', shirt='#F2B33D', pants='#2F3E73', color='#E9A11B'),
+        'helper': dict(name='Bit', voice='am_michael', speed=1.0, kind='robot', body='#4F7FE8', color='#5B8DEF'),
+        'wall': ('#EAF1FB', '#D7E4F7'), 'floor': '#C9D6EA'},
+  'B': {'kid': dict(name='Leo', voice='am_puck', speed=1.02, kind='human', skin='#F1C6A0', hair='#6B3E1E', style='short', shirt='#2E9363', pants='#3A3A4A', color='#2E9363'),
+        'helper': dict(name='Nova', voice='bf_emma', speed=1.0, kind='human', skin='#6B4226', hair='#1A1110', style='long', shirt='#7B4FD6', pants='#1F2A44', color='#8B5CF6', tall=True),
+        'wall': ('#FBF3E6', '#F3E2C6'), 'floor': '#E2CBA4'},
+}
+
+def font(kind, size):
+    f = {'display': 'bricolage-grotesque-latin-744f1255.ttf', 'bold': 'atkinson-hyperlegible-latin-16709f93.ttf',
+         'body': 'atkinson-hyperlegible-latin-d4c6b24c.ttf'}[kind]
+    return ImageFont.truetype(os.path.join(FONT_DIR, f), size)
+
+def rgb(h, a=255):
+    h = h.lstrip('#'); return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+def mix(h, t, other='#FFFFFF'):
+    a, b = rgb(h), rgb(other); return tuple(round(a[i] * (1 - t) + b[i] * t) for i in range(3)) + (255,)
+
+def wrap(draw, text, fnt, width):
+    out, line = [], ''
+    for w in text.split():
+        t = (line + ' ' + w).strip()
+        if draw.textlength(t, font=fnt) <= width: line = t
+        else: out.append(line); line = w
+    if line: out.append(line)
+    return out
+
+# ---------------------------------------------------------------- characters (drawn at 2x, then scaled down)
+CW, CH = 360, 620
+def thick(d, a, b, w, fill):
+    d.line([a, b], fill=fill, width=w); r = w // 2
+    for p in (a, b): d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=fill)
+
+def draw_human(c, mouth, blink, gesture, side):
+    S = 2; im = Image.new('RGBA', (CW * S, CH * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    tall = c.get('tall'); dy = -60 if tall else 0      # taller helper: head higher
+    skin, hair, shirt = rgb(c['skin']), rgb(c['hair']), rgb(c['shirt'])
+    dark = mix(c['shirt'], 0.25, '#000000')
+    cx = 360; toward = 1 if side == 'left' else -1      # which way the board is
+    # legs + shoes
+    for x in (cx - 70, cx + 70):
+        d.rounded_rectangle([x - 48, 900 + dy, x + 48, 1170], 30, fill=rgb(c['pants']))
+        d.rounded_rectangle([x - 62, 1140, x + 62, 1200], 28, fill=rgb('#22252B'))
+    if c['style'] == 'long':      # long hair behind the body
+        d.rounded_rectangle([cx - 200, 250 + dy, cx + 200, 760 + dy], 120, fill=hair)
+    # arms (behind body when idle)
+    sh_l, sh_r = (cx - 150, 620 + dy), (cx + 150, 620 + dy)
+    arm_w = 74
+    def arm(sh, out, raised):
+        if raised: hand = (sh[0] + out * 150, sh[1] - 190)
+        else: hand = (sh[0] + out * 40, sh[1] + 300)
+        thick(d, sh, hand, arm_w, shirt); d.ellipse([hand[0] - 42, hand[1] - 42, hand[0] + 42, hand[1] + 42], fill=skin)
+    arm(sh_l, -1, gesture and toward == -1); arm(sh_r, 1, gesture and toward == 1)
+    # body (shirt/hoodie)
+    d.rounded_rectangle([cx - 180, 560 + dy, cx + 180, 950 + dy], 90, fill=shirt)
+    if c['kind'] == 'human' and not tall:      # hoodie pocket + strings
+        d.rounded_rectangle([cx - 110, 800 + dy, cx + 110, 900 + dy], 30, fill=dark)
+        for x in (cx - 40, cx + 40): thick(d, (x, 600 + dy), (x, 700 + dy), 12, rgb('#FFFFFF'))
+    else:                                       # jacket with a light shirt and a badge
+        d.polygon([(cx - 70, 570 + dy), (cx + 70, 570 + dy), (cx, 760 + dy)], fill=rgb('#F5F2FF'))
+        d.rounded_rectangle([cx + 70, 660 + dy, cx + 140, 700 + dy], 10, fill=rgb(GOLD))
+    # neck + head
+    d.rounded_rectangle([cx - 50, 500 + dy, cx + 50, 600 + dy], 30, fill=skin)
+    hx, hy, r = cx, 360 + dy, 190
+    if c['style'] == 'puffs':
+        for px in (cx - 185, cx + 185): d.ellipse([px - 95, hy - 230, px + 95, hy - 40], fill=hair)
+    d.ellipse([hx - r - 10, hy - r - 20, hx + r + 10, hy + r - 30], fill=hair)
+    d.ellipse([hx - 205, hy - 10, hx - 155, hy + 70], fill=skin); d.ellipse([hx + 155, hy - 10, hx + 205, hy + 70], fill=skin)  # ears
+    d.ellipse([hx - r, hy - r, hx + r, hy + r], fill=skin)
+    # hair on top of the head
+    if c['style'] == 'short':
+        d.chord([hx - r - 8, hy - r - 25, hx + r + 8, hy + r - 60], 180, 360, fill=hair)
+        d.polygon([(hx - 120, hy - 120), (hx - 40, hy - 60), (hx + 60, hy - 130), (hx + 150, hy - 70), (hx + 190, hy - 130), (hx - 190, hy - 130)], fill=hair)
+    else:
+        d.chord([hx - r - 10, hy - r - 20, hx + r + 10, hy + r - 90], 180, 360, fill=hair)
+        for k in range(4): d.ellipse([hx - 105 + k * 70 - 50, hy - 150, hx - 105 + k * 70 + 50, hy - 70], fill=hair)
+    # face (looks toward the other character / board)
+    ex = 22 * toward
+    for x in (hx - 72, hx + 72):
+        if blink: thick(d, (x - 32, hy + 30), (x + 32, hy + 30), 12, rgb(INK))
+        else:
+            d.ellipse([x - 32, hy - 10, x + 32, hy + 66], fill=rgb('#FFFFFF'))
+            d.ellipse([x - 20 + ex, hy + 8, x + 20 + ex, hy + 52], fill=rgb(INK))
+            d.ellipse([x - 8 + ex, hy + 14, x + 4 + ex, hy + 26], fill=rgb('#FFFFFF'))
+        d.arc([x - 40, hy - 50, x + 40, hy + 10], 200, 340, fill=hair, width=14)
+    d.arc([hx - 20, hy + 70, hx + 20, hy + 100], 20, 160, fill=mix(c['skin'], 0.35, '#000000'), width=8)
+    cheek = Image.new('RGBA', im.size, (0, 0, 0, 0)); cd = ImageDraw.Draw(cheek)
+    for x in (hx - 120, hx + 120): cd.ellipse([x - 34, hy + 80, x + 34, hy + 118], fill=(255, 110, 120, 70))
+    im.alpha_composite(cheek); d = ImageDraw.Draw(im)
+    my = hy + 135
+    if mouth == 0: d.arc([hx - 52, my - 50, hx + 52, my + 20], 25, 155, fill=rgb('#5A1E1E'), width=12)
+    else:
+        w, h = [0, 40, 52, 60][mouth], [0, 22, 40, 58][mouth]
+        d.rounded_rectangle([hx - w, my - h // 2, hx + w, my + h // 2 + 10], min(w, h // 2 + 5), fill=rgb('#5A1E1E'))
+        if mouth >= 2: d.ellipse([hx - w * .55, my + h * .1, hx + w * .55, my + h // 2 + 8], fill=rgb('#E77A86'))
+    return im.resize((CW, CH), Image.LANCZOS)
+
+def draw_robot(c, mouth, blink, gesture, side):
+    S = 2; im = Image.new('RGBA', (CW * S, CH * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    body, edge, glow = rgb(c['body']), rgb('#2C4FA8'), rgb('#5EF0E8')
+    metal = rgb('#9AA9C2'); cx = 360; toward = 1 if side == 'left' else -1
+    # jet base
+    d.rounded_rectangle([cx - 90, 960, cx + 90, 1040], 30, fill=rgb('#2C3E70'))
+    d.polygon([(cx - 60, 1040), (cx + 60, 1040), (cx, 1120)], fill=(255, 190, 60, 200))
+    # arms
+    def arm(sh, out, raised):
+        hand = (sh[0] + out * 170, sh[1] - 170) if raised else (sh[0] + out * 50, sh[1] + 250)
+        thick(d, sh, hand, 44, metal); d.ellipse([hand[0] - 40, hand[1] - 40, hand[0] + 40, hand[1] + 40], fill=body, outline=edge, width=8)
+    sh_l, sh_r = (cx - 160, 640), (cx + 160, 640)
+    arm(sh_l, -1, gesture and toward == -1); arm(sh_r, 1, gesture and toward == 1)
+    # body
+    d.rounded_rectangle([cx - 170, 580, cx + 170, 980], 80, fill=body, outline=edge, width=10)
+    d.rounded_rectangle([cx - 95, 660, cx + 95, 860], 40, fill=mix(c['body'], 0.55))
+    d.polygon([(cx, 690), (cx + 55, 715), (cx + 45, 790), (cx, 830), (cx - 45, 790), (cx - 55, 715)], fill=rgb(GOLD))
+    d.rectangle([cx - 40, 520, cx + 40, 600], fill=metal)
+    # antenna + head
+    thick(d, (cx, 170), (cx, 70), 16, metal); d.ellipse([cx - 30, 30, cx + 30, 90], fill=rgb('#FF6B6B'))
+    for x in (cx - 225, cx + 225): d.ellipse([x - 38, 300, x + 38, 376], fill=metal, outline=edge, width=8)
+    d.rounded_rectangle([cx - 215, 160, cx + 215, 530], 90, fill=body, outline=edge, width=10)
+    d.rounded_rectangle([cx - 170, 205, cx + 170, 485], 60, fill=rgb('#14212B'))
+    ex = 18 * toward
+    for x in (cx - 72, cx + 72):
+        if blink: thick(d, (x - 34 + ex, 310), (x + 34 + ex, 310), 14, glow)
+        else: d.rounded_rectangle([x - 30 + ex, 262, x + 30 + ex, 352], 30, fill=glow)
+    my = 415
+    if mouth == 0: d.arc([cx - 60, my - 60, cx + 60, my + 14], 25, 155, fill=glow, width=12)
+    else:
+        h = [0, 14, 30, 46][mouth]
+        d.rounded_rectangle([cx - 56, my - h // 2, cx + 56, my + h // 2 + 6], 12, fill=glow)
+    return im.resize((CW, CH), Image.LANCZOS)
+
+class Actor:
+    def __init__(self, c, side):
+        self.c, self.side, self.cache = c, side, {}
+    def sprite(self, mouth, blink, gesture):
+        k = (mouth, blink, gesture)
+        if k not in self.cache:
+            f = draw_robot if self.c['kind'] == 'robot' else draw_human
+            self.cache[k] = f(self.c, mouth, blink, gesture, self.side)
+        return self.cache[k]
+
+# ---------------------------------------------------------------- board (the lesson screen between the characters)
+BW, BH = 1100, 690
+def icon(d, name, x, y, r, col):
+    """Simple original line icons, centered at x,y."""
+    W_ = max(6, r // 6); white = rgb('#FFFFFF')
+    d.ellipse([x - r, y - r, x + r, y + r], fill=rgb(col))
+    s = r * 0.55
+    if name == 'check': d.line([(x - s * .8, y), (x - s * .2, y + s * .6), (x + s * .9, y - s * .6)], fill=white, width=W_, joint='curve')
+    elif name == 'heart':
+        d.ellipse([x - s, y - s * .75, x, y + s * .25], fill=white); d.ellipse([x, y - s * .75, x + s, y + s * .25], fill=white)
+        d.polygon([(x - s * .97, y - s * .1), (x + s * .97, y - s * .1), (x, y + s * .95)], fill=white)
+    elif name == 'star':
+        pts = [(x + math.cos(math.pi / 2 + k * math.pi / 5) * (s if k % 2 == 0 else s * .45), y - math.sin(math.pi / 2 + k * math.pi / 5) * (s if k % 2 == 0 else s * .45)) for k in range(10)]
+        d.polygon(pts, fill=white)
+    elif name == 'lock':
+        d.arc([x - s * .55, y - s * 1.05, x + s * .55, y + s * .1], 180, 360, fill=white, width=W_)
+        d.line([(x - s * .55, y - s * .5), (x - s * .55, y - s * .1)], fill=white, width=W_); d.line([(x + s * .55, y - s * .5), (x + s * .55, y - s * .1)], fill=white, width=W_)
+        d.rounded_rectangle([x - s * .85, y - s * .2, x + s * .85, y + s * .85], r // 8, fill=white)
+        d.ellipse([x - s * .15, y + s * .15, x + s * .15, y + s * .45], fill=rgb(col))
+    elif name == 'shield': d.polygon([(x, y - s), (x + s * .85, y - s * .6), (x + s * .7, y + s * .4), (x, y + s), (x - s * .7, y + s * .4), (x - s * .85, y - s * .6)], fill=white)
+    elif name == 'book':
+        d.polygon([(x - s, y - s * .6), (x - s * .05, y - s * .4), (x - s * .05, y + s * .8), (x - s, y + s * .6)], fill=white)
+        d.polygon([(x + s, y - s * .6), (x + s * .05, y - s * .4), (x + s * .05, y + s * .8), (x + s, y + s * .6)], fill=white)
+    elif name == 'speech':
+        d.rounded_rectangle([x - s, y - s * .75, x + s, y + s * .45], r // 5, fill=white); d.polygon([(x - s * .4, y + s * .4), (x - s * .6, y + s * .95), (x, y + s * .4)], fill=white)
+    elif name == 'rules':
+        d.rounded_rectangle([x - s * .75, y - s * .9, x + s * .75, y + s * .95], r // 10, fill=white)
+        for k in range(3): d.line([(x - s * .45, y - s * .35 + k * s * .45), (x + s * .45, y - s * .35 + k * s * .45)], fill=rgb(col), width=max(4, W_ // 2))
+    elif name == 'town':
+        for ox, sc in ((-s * .45, .8), (s * .45, 1)):
+            hx = x + ox; b = s * .5 * sc
+            d.polygon([(hx - b * 1.2, y), (hx, y - b * 1.4), (hx + b * 1.2, y)], fill=white); d.rectangle([hx - b * .85, y, hx + b * .85, y + b * 1.4], fill=white)
+    elif name == 'scale':
+        d.line([(x, y - s), (x, y + s * .8)], fill=white, width=W_); d.line([(x - s, y - s * .55), (x + s, y - s * .55)], fill=white, width=W_)
+        for px in (x - s * .8, x + s * .8): d.chord([px - s * .4, y - s * .4, px + s * .4, y + s * .4], 0, 180, fill=white)
+        d.line([(x - s * .5, y + s * .8), (x + s * .5, y + s * .8)], fill=white, width=W_)
+    elif name == 'globe':
+        d.ellipse([x - s, y - s, x + s, y + s], outline=white, width=W_); d.ellipse([x - s * .45, y - s, x + s * .45, y + s], outline=white, width=max(4, W_ * 2 // 3))
+        d.line([(x - s, y), (x + s, y)], fill=white, width=max(4, W_ * 2 // 3))
+    else: d.text((x, y), name[:1].upper(), font=font('display', r), fill=white, anchor='mm')
+
+def board_img(b, stage, meta, cast):
+    S = 2; w, h = BW * S, BH * S
+    col = b.get('color') or UNIT_COLORS[meta['unit']]
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], 60, fill=rgb('#FFFFFF'), outline=rgb('#D3DCE3'), width=6)
+    t = b['type']
+    def header(text):
+        d.rounded_rectangle([0, 0, w - 1, 170], 60, fill=rgb(col)); d.rectangle([0, 100, w - 1, 170], fill=rgb(col))
+        d.text((70, 88), text, font=font('display', 92), fill=rgb('#FFFFFF'), anchor='lm')
+    if t == 'title':
+        d.rounded_rectangle([0, 0, w - 1, h - 1], 60, fill=rgb(col))
+        d.text((w // 2, 250), f'UNIT {meta["unit"]} · LESSON {meta["id"]}', font=font('bold', 64), fill=rgb('#FFFFFF', 220), anchor='mm')
+        lines = wrap(d, meta['title'], font('display', 150), w - 200)
+        for i, ln in enumerate(lines): d.text((w // 2, 470 + i * 170 - (len(lines) - 1) * 85), ln, font=font('display', 150), fill=rgb('#FFFFFF'), anchor='mm')
+        d.rounded_rectangle([w // 2 - 520, 900, w // 2 + 520, 1010], 55, fill=rgb('#FFFFFF', 40))
+        d.text((w // 2, 955), f'Digital Citizenship · {UNIT_TITLES[meta["unit"]]}', font=font('bold', 56), fill=rgb('#FFFFFF'), anchor='mm')
+        d.text((w // 2, 1220), 'CyberTeaches', font=font('display', 70), fill=rgb(GOLD), anchor='mm')
+    elif t == 'bullets':
+        header(b['head']); y = 230; n = len(b['items']); rowh = min(190, (h - 260) // n)
+        for i, (ic, text) in enumerate(b['items']):
+            if i >= stage: break
+            if i == stage - 1: d.rounded_rectangle([40, y - 10, w - 40, y + rowh - 20], 40, fill=mix(col, 0.88))
+            icon(d, ic, 130, y + (rowh - 30) // 2, min(62, rowh // 2 - 18), col)
+            f = font('bold', 66 if rowh > 150 else 58); ls = wrap(d, text, f, w - 330)
+            for k, ln in enumerate(ls): d.text((230, y + (rowh - 30) // 2 + (k - (len(ls) - 1) / 2) * 72), ln, font=f, fill=rgb(INK), anchor='lm')
+            y += rowh
+    elif t == 'chat':
+        header(b['head'])
+        d.rounded_rectangle([360, 210, w - 360, h - 40], 50, fill=rgb('#F1F4F8'), outline=rgb('#C9D3DD'), width=6)
+        d.text((w // 2, 270), b['group'], font=font('bold', 50), fill=rgb('#5A6874'), anchor='mm'); y = 330
+        for i, (who, text, c2) in enumerate(b['msgs'][:stage]):
+            f = font('body', 54); ls = wrap(d, text, f, w - 1000); bh = 96 + 62 * len(ls)
+            d.rounded_rectangle([420, y, 420 + max(d.textlength(l, font=f) for l in ls + [who]) + 80, y + bh], 36, fill=rgb('#FFFFFF'), outline=rgb('#D3DCE3'), width=4)
+            d.text((460, y + 18), who, font=font('bold', 44), fill=rgb(c2), anchor='la')
+            for k, ln in enumerate(ls): d.text((460, y + 74 + k * 62), ln, font=f, fill=rgb(INK), anchor='la')
+            y += bh + 30
+    elif t == 'check3':
+        header(b['head']); y = 250
+        for i, (word, sub, c2) in enumerate(b['items']):
+            on = i < stage
+            d.rounded_rectangle([60, y, w - 60, y + 260], 50, fill=mix(c2, 0.86) if on else rgb('#F5F8FA'))
+            d.rounded_rectangle([110, y + 60, 250, y + 200], 30, fill=rgb(c2) if on else rgb('#FFFFFF'), outline=rgb(c2), width=10)
+            if on: d.line([(140, y + 130), (172, y + 165), (225, y + 95)], fill=rgb('#FFFFFF'), width=18, joint='curve')
+            d.text((310, y + 95), word, font=font('display', 96), fill=rgb(c2) if on else rgb('#9AA6B2'), anchor='lm')
+            if on: d.text((310, y + 190), sub, font=font('body', 54), fill=rgb(INK), anchor='lm')
+            y += 300
+    elif t == 'post':
+        header(b['head']); x0, x1, y0 = 330, w - 330, 220
+        d.rounded_rectangle([x0, y0, x1, h - 40], 40, fill=rgb('#FFFFFF'), outline=rgb('#C9D3DD'), width=6)
+        d.ellipse([x0 + 40, y0 + 35, x0 + 140, y0 + 135], fill=rgb(cast['kid']['color']))
+        d.text((x0 + 90, y0 + 85), cast['kid']['name'][0], font=font('display', 60), fill=rgb('#FFFFFF'), anchor='mm')
+        d.text((x0 + 170, y0 + 85), b['user'].format(kidlow=cast['kid']['name'].lower()), font=font('bold', 52), fill=rgb(INK), anchor='lm')
+        f = font('body', 58); ls = wrap(d, b['text'], f, x1 - x0 - 100)
+        for k, ln in enumerate(ls): d.text((x0 + 50, y0 + 190 + k * 70), ln, font=f, fill=rgb(INK), anchor='la')
+        py = y0 + 210 + len(ls) * 70; d.rounded_rectangle([x0 + 50, py, x1 - 50, h - 160], 30, fill=rgb('#FFF1D6'))
+        for k, (bx, c2) in enumerate(((x0 + 260, '#FF6B6B'), (x0 + 420, '#5B8DEF'), (x0 + 580, '#2E9363'), (x1 - 300, '#E9B21B'))):
+            by = py + 110 + (k % 2) * 40; d.ellipse([bx - 55, by - 70, bx + 55, by + 70], fill=rgb(c2)); d.line([(bx, by + 70), (bx + 10, by + 200)], fill=rgb('#8A95A1'), width=5)
+        d.text((x0 + 50, h - 100), '12 likes  ·  3 comments  ·  Share', font=font('bold', 46), fill=rgb('#5A6874'), anchor='lm')
+        if stage >= 1:
+            st = Image.new('RGBA', (1100, 420), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+            sd.rounded_rectangle([10, 10, 1090, 410], 40, fill=rgb('#FFFFFF', 235), outline=rgb('#C2412F'), width=18)
+            sd.text((550, 150), b['verdict'][0], font=font('display', 150), fill=rgb('#C2412F'), anchor='mm')
+            for k, ln in enumerate(wrap(sd, b['verdict'][1], font('bold', 52), 980)): sd.text((550, 290 + k * 60), ln, font=font('bold', 52), fill=rgb(INK), anchor='mm')
+            st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, h // 2 - st.height // 2 + 60))
+    elif t == 'recap':
+        header(b['head']); y = 250
+        for i, text in enumerate(b['items'][:stage]):
+            d.ellipse([70, y, 180, y + 110], fill=rgb(col)); d.text((125, y + 55), str(i + 1), font=font('display', 64), fill=rgb('#FFFFFF'), anchor='mm')
+            f = font('bold', 64); ls = wrap(d, text, f, w - 330)
+            for k, ln in enumerate(ls): d.text((230, y + 55 + (k - (len(ls) - 1) / 2) * 72), ln, font=f, fill=rgb(INK), anchor='lm')
+            y += 270
+    elif t == 'end':
+        d.rounded_rectangle([0, 0, w - 1, h - 1], 60, fill=rgb(NAVY))
+        d.text((w // 2, 330), 'Now try the challenges!', font=font('display', 120), fill=rgb('#FFFFFF'), anchor='mm')
+        d.text((w // 2, 520), f'Lesson {meta["id"]} · {meta["title"]}', font=font('bold', 64), fill=rgb('#C9D3F5'), anchor='mm')
+        d.text((w // 2, 720), 'cyberteaches.com', font=font('display', 110), fill=rgb(GOLD), anchor='mm')
+        d.text((w // 2, 1180), 'All people, usernames, apps and messages in this video are made up.', font=font('body', 46), fill=rgb('#AEB8D6'), anchor='mm')
+    return im.resize((BW, BH), Image.LANCZOS)
+
+# ---------------------------------------------------------------- audio
+def tts_lines(lines, cast, cache_dir):
+    from kokoro_onnx import Kokoro
+    import soundfile as sf
+    kd = os.environ.get('KOKORO_DIR', '/tmp/tts'); k = None; out = []
+    os.makedirs(cache_dir, exist_ok=True)
+    for i, (who, text) in enumerate(lines):
+        c = cast[who]; fn = os.path.join(cache_dir, f'{c["voice"]}-{abs(hash((text, c["speed"]))) % 10**10}.wav')
+        if not os.path.exists(fn):
+            k = k or Kokoro(os.path.join(kd, 'kokoro-v1.0.onnx'), os.path.join(kd, 'voices-v1.0.bin'))
+            lang = 'en-gb' if c['voice'][0] == 'b' else 'en-us'
+            a, sr = k.create(text, voice=c['voice'], speed=c['speed'], lang=lang); sf.write(fn, a, sr)
+        a, sr = sf.read(fn, dtype='float32'); assert sr == SR
+        nz = np.where(np.abs(a) > 0.01)[0]                       # trim silence at the ends
+        if len(nz): a = a[max(0, nz[0] - 600): nz[-1] + 1200]
+        out.append(a)
+    return out
+
+def chime(notes, dur=0.18):
+    out = []
+    for f in notes:
+        t = np.arange(int(SR * dur)) / SR; out.append((np.sin(2 * np.pi * f * t) + .3 * np.sin(4 * np.pi * f * t)) * np.exp(-t * 9) * .18)
+    return np.concatenate(out).astype('float32')
+
+def caption_chunks(text, start, dur):
+    parts = [p.strip() for p in re.split(r'(?<=[.?!])\s+', text) if p.strip()]
+    chunks = []
+    for p in parts:
+        while len(p) > 90:
+            cut = p.rfind(', ', 0, 90); cut = cut + 1 if cut > 30 else p.rfind(' ', 0, 90)
+            chunks.append(p[:cut].strip()); p = p[cut:].strip()
+        chunks.append(p)
+    merged = []                                                    # join short pieces
+    for ch in chunks:
+        if merged and len(merged[-1]) + len(ch) < 80: merged[-1] += ' ' + ch
+        else: merged.append(ch)
+    total = sum(len(c) for c in merged); t = start; res = []
+    for ch in merged:
+        d = dur * len(ch) / total; res.append((t, t + d, ch)); t += d
+    return res
+
+# ---------------------------------------------------------------- main
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('lesson'); ap.add_argument('--cast', default='A'); ap.add_argument('--out', default='/tmp/digcit-video')
+    ap.add_argument('--seconds', type=float, default=0, help='render only the first N seconds (preview)')
+    a = ap.parse_args()
+    meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]
+    names = {'kid': cast['kid']['name'], 'helper': cast['helper']['name']}
+    os.makedirs(a.out, exist_ok=True)
+    flat = [(sc_i, ln[0], ln[1].format(**names), ln[2] if len(ln) > 2 else None) for sc_i, sc in enumerate(meta['scenes']) for ln in sc['lines']]
+    clips = tts_lines([(w, t) for _, w, t, _ in flat], cast, os.path.join(a.out, 'tts-cache'))
+    # timeline
+    t = 1.2; events = []; scene_at = []; k = 0
+    for sc_i, sc in enumerate(meta['scenes']):
+        scene_at.append(t); t += 0.5
+        while k < len(flat) and flat[k][0] == sc_i:
+            _, who, text, show = flat[k]; dur = len(clips[k]) / SR
+            events.append(dict(who=who, text=text, show=show, start=t, end=t + dur, clip=clips[k], scene=sc_i)); t += dur + 0.38; k += 1
+        t += sc.get('hold', 0.6)
+    total = t + 0.5
+    if a.seconds: total = min(total, a.seconds)
+    audio = np.zeros(int(total * SR) + SR, dtype='float32')
+    def put(x, at):
+        i = int(at * SR); j = min(len(audio), i + len(x));
+        if i < len(audio): audio[i:j] += x[:j - i]
+    put(chime([523, 659, 784]), 0.2)
+    for e in events: put(e['clip'], e['start'])
+    put(chime([784, 659, 1047]), scene_at[-1] + 0.2)
+    # mouth levels per frame from loudness
+    def env(e):
+        x = e['clip']; n = int(SR / FPS); fr = [float(np.sqrt(np.mean(x[i:i + n] ** 2))) for i in range(0, len(x), n)]
+        m = max(fr) or 1; return [0 if v < m * .12 else 1 if v < m * .35 else 2 if v < m * .6 else 3 for v in fr]
+    for e in events: e['env'] = env(e)
+    # board stages: a list of (time, scene, stage)
+    marks = []
+    for sc_i, at in enumerate(scene_at):
+        marks.append((at, sc_i, 0))
+    for e in events:
+        if e['show'] is not None: marks.append((e['start'], e['scene'], e['show']))
+    marks.sort(key=lambda m: m[0])
+    board_cache = {}
+    def board(sc_i, st):
+        if (sc_i, st) not in board_cache: board_cache[(sc_i, st)] = board_img(meta['scenes'][sc_i]['board'], st, meta, cast)
+        return board_cache[(sc_i, st)]
+    # captions + srt
+    caps = [(s, e2, ev['who'], txt) for ev in events for (s, e2, txt) in caption_chunks(ev['text'], ev['start'], ev['end'] - ev['start'])]
+    def ts(x): return f'{int(x // 3600):02d}:{int(x % 3600 // 60):02d}:{int(x % 60):02d},{int(x % 1 * 1000):03d}'
+    base = os.path.join(a.out, f'lesson-{meta["id"]}-{a.cast}')
+    with open(base + '.srt', 'w') as f:
+        for i, (s, e2, who, txt) in enumerate(caps): f.write(f'{i + 1}\n{ts(s)} --> {ts(e2)}\n{names[who]}: {txt}\n\n')
+    cap_cache = {}
+    def cap_img(who, txt):
+        if (who, txt) not in cap_cache:
+            im = Image.new('RGBA', (1700, 150), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+            d.rounded_rectangle([0, 0, 1699, 149], 40, fill=rgb(NAVY, 235))
+            nm = names[who] + ':'; fn = font('bold', 44); d.text((40, 75), nm, font=fn, fill=rgb(cast[who]['color']), anchor='lm')
+            x0 = 60 + d.textlength(nm, font=fn); f = font('body', 44); ls = wrap(d, txt, f, 1700 - x0 - 40)
+            for k, ln in enumerate(ls[:2]): d.text((x0, 75 + (k - (min(2, len(ls)) - 1) / 2) * 54), ln, font=f, fill=rgb('#FFFFFF'), anchor='lm')
+            cap_cache[(who, txt)] = im
+        return cap_cache[(who, txt)]
+    # background
+    bg = Image.new('RGBA', (W, H)); bd = ImageDraw.Draw(bg); c1, c2 = rgb(cast['wall'][0]), rgb(cast['wall'][1])
+    for y in range(H): bd.line([(0, y), (W, y)], fill=tuple(round(c1[i] + (c2[i] - c1[i]) * y / H) for i in range(3)) + (255,))
+    bd.rectangle([0, 860, W, H], fill=rgb(cast['floor'])); bd.rectangle([0, 856, W, 866], fill=mix(cast['floor'], .25, '#000000'))
+    bd.text((40, 34), 'CyberTeaches', font=font('display', 38), fill=rgb(NAVY), anchor='la')
+    bd.text((W - 40, 40), f'Digital Citizenship · Lesson {meta["id"]}', font=font('bold', 32), fill=rgb('#5A6874'), anchor='ra')
+    actors = {'kid': Actor(cast['kid'], 'left'), 'helper': Actor(cast['helper'], 'right')}
+    pos = {'kid': (40, 300), 'helper': (W - 40 - CW, 300)}
+    rnd = random.Random(7); blinks = {w: sorted(rnd.uniform(0, total) for _ in range(int(total / 3.2))) for w in actors}
+    bx, by = (W - BW) // 2, 120
+    shadow = Image.new('RGBA', (BW + 80, BH + 80), (0, 0, 0, 0)); ImageDraw.Draw(shadow).rounded_rectangle([40, 50, BW + 40, BH + 40], 34, fill=(20, 33, 43, 60))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(16))
+    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                           '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', base + '.f32', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
+                           '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', base + '.mp4'], stdin=subprocess.PIPE)
+    audio[:int(total * SR)].tofile(base + '.f32')
+    # (ffmpeg opens the audio file lazily after the first frames, so writing it before frames is enough)
+    nfr = int(total * FPS); mi = 0
+    for fi in range(nfr):
+        tt = fi / FPS; fr = bg.copy()
+        # board with crossfade
+        while mi + 1 < len(marks) and marks[mi + 1][0] <= tt: mi += 1
+        cur = board(marks[mi][1], marks[mi][2]); fade = (tt - marks[mi][0]) / 0.3
+        if mi > 0 and fade < 1:
+            prev = board(marks[mi - 1][1], marks[mi - 1][2]); cur = Image.blend(prev, cur, max(0, fade))
+        fr.alpha_composite(shadow, (bx - 40, by - 40)); fr.alpha_composite(cur, (bx, by))
+        speaking = next((e for e in events if e['start'] <= tt < e['end']), None)
+        for w, act in actors.items():
+            mouth = 0; gesture = False; oy = 0
+            if speaking and speaking['who'] == w:
+                ix = int((tt - speaking['start']) * FPS); mouth = speaking['env'][min(ix, len(speaking['env']) - 1)]
+                gesture = speaking['show'] is not None or (w == 'kid' and speaking['text'].endswith('!'))
+                oy = -abs(math.sin(tt * 5)) * 6
+            if act.c['kind'] == 'robot': oy += math.sin(tt * 2.2) * 10
+            blink = any(0 <= tt - b < 0.13 for b in blinks[w])
+            sx, sy = pos[w]
+            if act.c['kind'] == 'robot':
+                sh = Image.new('RGBA', (220, 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([0, 0, 220, 40], fill=(20, 33, 43, int(50 - oy * 2)))
+                fr.alpha_composite(sh, (sx + CW // 2 - 110, 880))
+            fr.alpha_composite(act.sprite(mouth, blink, gesture), (sx, int(sy + oy)))
+        cap = next((c for c in caps if c[0] <= tt < c[1]), None)
+        if cap: fr.alpha_composite(cap_img(cap[2], cap[3]), ((W - 1700) // 2, 910))
+        ff.stdin.write(fr.convert('RGB').tobytes())
+        if fi % 300 == 0: print(f'  frame {fi}/{nfr}', file=sys.stderr, flush=True)
+    ff.stdin.close(); ff.wait(); os.remove(base + '.f32')
+    print(base + '.mp4', f'{total:.1f}s')
+
+if __name__ == '__main__':
+    main()

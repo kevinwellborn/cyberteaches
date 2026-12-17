@@ -1,0 +1,380 @@
+{
+ "id": "1.1",
+ "title": "What Is a Digital Citizen?",
+ "unit": 1,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "Hey {helper}! My teacher says today we're learning how to be digital citizens. What does that even mean?"
+    ],
+    [
+     "helper",
+     "Great question, {kid}! Let's figure it out together."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "What is a citizen?",
+    "items": [
+     [
+      "town",
+      "A member of a community, like a town or a school"
+     ],
+     [
+      "scale",
+      "Citizens have RIGHTS and RESPONSIBILITIES"
+     ],
+     [
+      "globe",
+      "The internet is a community too!"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A citizen is a member of a community, like your town or your school.",
+     1
+    ],
+    [
+     "helper",
+     "Citizens have rights, things they should be able to do, and responsibilities, things they should do for others.",
+     2
+    ],
+    [
+     "kid",
+     "Okay. But where does the digital part come in?"
+    ],
+    [
+     "helper",
+     "The internet is a community too. Anyone who plays online games, sends messages, or does homework on a school laptop is a digital citizen.",
+     3
+    ],
+    [
+     "kid",
+     "Wait. So I'm a digital citizen every time I play a game online?"
+    ],
+    [
+     "helper",
+     "Yep! And a good digital citizen is safe, kind, and smart online."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "My rights online",
+    "color": "#2E9363",
+    "items": [
+     [
+      "lock",
+      "Keep my personal information private"
+     ],
+     [
+      "heart",
+      "Be treated with respect"
+     ],
+     [
+      "book",
+      "Find information and learn"
+     ],
+     [
+      "speech",
+      "Speak up and ask for help"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "So what are my rights online?"
+    ],
+    [
+     "helper",
+     "You have the right to keep your personal information private.",
+     1
+    ],
+    [
+     "helper",
+     "The right to be treated with respect.",
+     2
+    ],
+    [
+     "helper",
+     "The right to find information and learn.",
+     3
+    ],
+    [
+     "helper",
+     "And the right to speak up and ask for help.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "My responsibilities online",
+    "color": "#C2417A",
+    "items": [
+     [
+      "heart",
+      "Treat other people with respect"
+     ],
+     [
+      "shield",
+      "Protect my information and other people's"
+     ],
+     [
+      "check",
+      "Check that it's true before I share it"
+     ],
+     [
+      "rules",
+      "Follow the rules (school device rules, app age limits)"
+     ],
+     [
+      "star",
+      "Give credit when I use someone else's work"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "And my responsibilities?"
+    ],
+    [
+     "helper",
+     "Treat other people with respect.",
+     1
+    ],
+    [
+     "helper",
+     "Protect your own information, and other people's too.",
+     2
+    ],
+    [
+     "helper",
+     "Check that something is true before you share it.",
+     3
+    ],
+    [
+     "helper",
+     "Follow the rules, like your school's device rules and an app's age limit.",
+     4
+    ],
+    [
+     "helper",
+     "And give credit when you use someone else's work.",
+     5
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Online is real life",
+    "group": "Class 7B chat",
+    "msgs": [
+     [
+      "Sky",
+      "lol did you see what Ben wore today",
+      "#D97E16"
+     ],
+     [
+      "Remi",
+      "Not cool. He's in this group chat too.",
+      "#2E9363"
+     ],
+     [
+      "Sky",
+      "oh... sorry Ben, I was joking",
+      "#D97E16"
+     ],
+     [
+      "Ben",
+      "It's ok. Thanks Remi.",
+      "#3B5BDB"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "But online isn't really real life, right? It's just a screen."
+    ],
+    [
+     "helper",
+     "Here's the thing. There's a real person behind every username. Look at this group chat."
+    ],
+    [
+     "helper",
+     "Sky made a joke about Ben.",
+     1
+    ],
+    [
+     "kid",
+     "Oof. And Ben can read that."
+    ],
+    [
+     "helper",
+     "Right. But then Remi spoke up and said, not cool.",
+     2
+    ],
+    [
+     "helper",
+     "Sky said sorry, and Ben said thanks.",
+     4
+    ],
+    [
+     "kid",
+     "So Remi was being a good digital citizen!"
+    ],
+    [
+     "helper",
+     "Exactly. And remember, online, things spread fast and last a long time. A message for one friend can reach the whole school in seconds."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "Before I post, I ask:",
+    "items": [
+     [
+      "SAFE?",
+      "No private info, like where I live or a password",
+      "#0E7C86"
+     ],
+     [
+      "KIND?",
+      "How would the people in it feel?",
+      "#C2417A"
+     ],
+     [
+      "TRUE?",
+      "Do I know it's true, or is it a rumor?",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "So how do I know if something is okay to post?"
+    ],
+    [
+     "helper",
+     "Use the Safe, Kind, True check. Before you post, comment, or share, ask three questions."
+    ],
+    [
+     "helper",
+     "One. Is it safe? Does it share private information, like where you live, or a password?",
+     1
+    ],
+    [
+     "helper",
+     "Two. Is it kind? How would the people in it feel if they saw it?",
+     2
+    ],
+    [
+     "helper",
+     "Three. Is it true? Do you know it's true, or is it just a rumor?",
+     3
+    ],
+    [
+     "kid",
+     "And if the answer is no?"
+    ],
+    [
+     "helper",
+     "If the answer to any question is no, or I'm not sure, don't post it yet."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "{kidlow}_plays",
+    "text": "Party at my house tonight!! 42 Maple Street. Everyone come!",
+    "verdict": [
+     "NOT SAFE",
+     "It shares a home address with everyone."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's practice. {kid}, would you post this?"
+    ],
+    [
+     "kid",
+     "Hmm. Is it kind? Sure. Is it true? Yes."
+    ],
+    [
+     "kid",
+     "Is it safe? Wait. No! It shows my home address to everyone.",
+     1
+    ],
+    [
+     "helper",
+     "Nice catch! Don't post it. Send the details only to the friends you invited, and check with a parent first."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Everyone online is a digital citizen.",
+     "Rights: privacy, respect, learning, asking for help.",
+     "Responsibilities: be kind, protect info, check facts.",
+     "Before you post: SAFE? KIND? TRUE?"
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Everyone online is a digital citizen.",
+     1
+    ],
+    [
+     "helper",
+     "You have rights, like privacy and respect.",
+     2
+    ],
+    [
+     "helper",
+     "And responsibilities, like being kind, protecting information, and checking facts.",
+     3
+    ],
+    [
+     "helper",
+     "And before you post, ask: Is it safe? Is it kind? Is it true?",
+     4
+    ],
+    [
+     "kid",
+     "Safe, kind, true. Got it! Now let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}
