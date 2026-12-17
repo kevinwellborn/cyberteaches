@@ -8,7 +8,7 @@ Needs: pip install kokoro-onnx soundfile pillow numpy fonttools brotli; Kokoro m
 (kokoro-v1.0.onnx + voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases).
 Writes <out>/lesson-<id>-<cast>.mp4 and .srt (captions file for YouTube).
 """
-import json, math, os, re, subprocess, sys, argparse, random
+import hashlib, json, math, os, re, subprocess, sys, argparse, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -24,6 +24,10 @@ INK, NAVY, GOLD = '#14212B', '#111A33', '#E9B21B'
 CASTS = {
   'A': {'kid': dict(name='Jay', voice='af_heart', speed=1.0, kind='human', skin='#A86B45', hair='#2B1B14', style='puffs', shirt='#F2B33D', pants='#2F3E73', color='#E9A11B'),
         'helper': dict(name='Bit', voice='am_michael', speed=1.0, kind='robot', body='#4F7FE8', color='#5B8DEF'),
+        'wall': ('#EAF1FB', '#D7E4F7'), 'floor': '#C9D6EA'},
+  # Kevin's pick (2026-12-17): cast A look with ElevenLabs voices, a kid voice for Jay and a robot voice for Bit.
+  'E': {'kid': dict(name='Jay', voice='af_heart', pitch=1.12, eleven=os.environ.get('ELEVEN_KID', ''), kind='human', skin='#A86B45', hair='#2B1B14', style='puffs', shirt='#F2B33D', pants='#2F3E73', color='#E9A11B'),
+        'helper': dict(name='Bit', voice='am_michael', eleven=os.environ.get('ELEVEN_BIT', ''), robot=os.environ.get('ELEVEN_BIT_FX', '1') == '1', kind='robot', body='#4F7FE8', color='#5B8DEF'),
         'wall': ('#EAF1FB', '#D7E4F7'), 'floor': '#C9D6EA'},
   'B': {'kid': dict(name='Leo', voice='am_puck', speed=1.02, kind='human', skin='#F1C6A0', hair='#6B3E1E', style='short', shirt='#2E9363', pants='#3A3A4A', color='#2E9363'),
         'helper': dict(name='Nova', voice='bf_emma', speed=1.0, kind='human', skin='#6B4226', hair='#1A1110', style='long', shirt='#7B4FD6', pants='#1F2A44', color='#8B5CF6', tall=True),
@@ -285,17 +289,47 @@ def board_img(b, stage, meta, cast):
     return im.resize((BW, BH), Image.LANCZOS)
 
 # ---------------------------------------------------------------- audio
+def eleven(text, c, fn):
+    """ElevenLabs text to speech (24 kHz PCM). The API key comes from ELEVEN_API_KEY or is added by the network proxy."""
+    import urllib.request, soundfile as sf
+    body = json.dumps({'text': text, 'model_id': c.get('model', 'eleven_multilingual_v2'),
+                       'voice_settings': c.get('settings', {'stability': 0.45, 'similarity_boost': 0.8, 'style': 0.35, 'use_speaker_boost': True})}).encode()
+    req = urllib.request.Request(f'https://api.elevenlabs.io/v1/text-to-speech/{c["eleven"]}?output_format=pcm_24000', data=body,
+                                 headers={'xi-api-key': os.environ.get('ELEVEN_API_KEY', 'proxy'), 'Content-Type': 'application/json'})
+    pcm = urllib.request.urlopen(req, timeout=120).read()
+    a = np.frombuffer(pcm, dtype='<i2').astype('float32') / 32768
+    if c.get('robot'): a = robotize(a)
+    sf.write(fn, a, SR)
+
+def pitch(a, f):
+    """Raise the voice pitch by factor f without changing its speed (ffmpeg asetrate + atempo)."""
+    p = subprocess.run(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'asetrate={int(SR * f)},aresample={SR},atempo={1 / f:.4f}',
+                        '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], input=a.astype('float32').tobytes(), capture_output=True, check=True)
+    return np.frombuffer(p.stdout, dtype='float32').copy()
+
+def robotize(a):
+    """Light robot effect: ring modulation + a short metallic echo, mixed with the dry voice so words stay clear."""
+    t = np.arange(len(a)) / SR; ring = a * np.sin(2 * np.pi * 55 * t)
+    d = int(SR * 0.012); echo = np.zeros_like(a); echo[d:] = a[:-d]
+    y = 0.6 * a + 0.45 * ring + 0.25 * echo
+    return (y / (np.max(np.abs(y)) or 1) * 0.9).astype('float32')
+
 def tts_lines(lines, cast, cache_dir):
     from kokoro_onnx import Kokoro
     import soundfile as sf
     kd = os.environ.get('KOKORO_DIR', '/tmp/tts'); k = None; out = []
     os.makedirs(cache_dir, exist_ok=True)
     for i, (who, text) in enumerate(lines):
-        c = cast[who]; fn = os.path.join(cache_dir, f'{c["voice"]}-{abs(hash((text, c["speed"]))) % 10**10}.wav')
+        c = cast[who]; vid = c.get('eleven') or c['voice']
+        fn = os.path.join(cache_dir, f'{vid}-' + hashlib.md5(repr((text, c.get("speed"), c.get("settings"), c.get("robot"))).encode()).hexdigest()[:12] + '.wav')
+        if not os.path.exists(fn) and c.get('eleven'): eleven(text, c, fn)
         if not os.path.exists(fn):
             k = k or Kokoro(os.path.join(kd, 'kokoro-v1.0.onnx'), os.path.join(kd, 'voices-v1.0.bin'))
             lang = 'en-gb' if c['voice'][0] == 'b' else 'en-us'
-            a, sr = k.create(text, voice=c['voice'], speed=c['speed'], lang=lang); sf.write(fn, a, sr)
+            a, sr = k.create(text, voice=c['voice'], speed=c.get('speed', 1.0), lang=lang)
+            if c.get('pitch'): a = pitch(a, c['pitch'])
+            if c.get('robot'): a = robotize(a)
+            sf.write(fn, a, sr)
         a, sr = sf.read(fn, dtype='float32'); assert sr == SR
         nz = np.where(np.abs(a) > 0.01)[0]                       # trim silence at the ends
         if len(nz): a = a[max(0, nz[0] - 600): nz[-1] + 1200]
