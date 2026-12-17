@@ -352,6 +352,16 @@
     Cloud.profile = {...Cloud.profile, apn: {...((Cloud.profile || {}).apn || {}), ...apn}};
   };
 
+  // Digital Citizenship Classroom Edition (academy/digcit/, middle school): same shape, in its own field dct = {stars, reviews}.
+  Cloud.saveDct = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), dct = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, dct}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, dct}, {merge: true});
+    Cloud.profile = {...Cloud.profile, dct: {...((Cloud.profile || {}).dct || {}), ...dct}};
+  };
+
   // Review and study guide scores go to the student's record AND the class roster row the teacher reads, in ONE commit,
   // so the student can never have a score that the teacher doesn't see (2026-12-14: some scores reached users/{uid}
   // but not the roster, or nothing at all, on the school network). If the SDK's commit hasn't finished in 10 seconds
@@ -559,7 +569,7 @@
       try {
         await db.collection('classes').doc(code).set({
           name, teacherUid: Cloud.user.uid, teacherName: Cloud.user.displayName || '',
-          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad, aiexplorers); students see only it. Missing = every course (older classes).
+          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad, aiexplorers, digcit); students see only it. Missing = every course (older classes).
           ...(course ? {course} : {}),
           // New classes start with every lesson locked except Lesson 1 (and the review study guides); the teacher unlocks them on the dashboard.
           locked: typeof UNITS !== 'undefined' ? [...UNITS.filter(u => u.n !== 1).map(u => u.n), ...(typeof REVIEWS !== 'undefined' ? REVIEWS.map(q => q.guideId) : [])] : [],

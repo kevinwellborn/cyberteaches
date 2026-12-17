@@ -206,7 +206,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
       <ol class="seq">${step('Intro', 'Rover Coding, then Python Quest', 'academy/', 'Block coding, then real Python')}${step('Concentrator', 'App Builder and AP CSP Classroom Edition', 'academy/apcsp/', 'Build an app, then the five Big Ideas')}${step('Capstone', 'AP CSA Classroom Edition (Java)', 'academy/apcsa/', 'Java challenges · 2 practice exams')}</ol>
       <p class="cred">Goal: <b>AP CSP and AP CSA exams</b> · <b>Python PCEP</b> ${soon}</p></div>
     <div class="card path" style="--c:var(--c-cyber)"><span class="tag">2 · California ICT: Networking · Information Support and Services</span><h3>Cybersecurity</h3>
-      <ol class="seq">${step('Intro', 'AP CSP Classroom Edition', 'academy/apcsp/', 'Data, algorithms and the Internet')}${step('Concentrator', 'AP Networking Classroom Edition', 'academy/apnetworking/', 'Troubleshooting labs · 2 practice exams')}${step('Concentrator', 'AP Cybersecurity Classroom Edition', 'academy/apcyber/', 'Labs, cyber range, 2 practice exams')}${step('Capstone', 'CompTIA Security+ prep', 'securityplus/', 'SY0-801 · 27 lessons · 11 labs')}</ol>
+      <ol class="seq">${step('Intro', 'Digital Citizenship Classroom Edition', 'academy/digcit/', 'Middle school: online safety, privacy and media literacy')}${step('Intro', 'AP CSP Classroom Edition', 'academy/apcsp/', 'Data, algorithms and the Internet')}${step('Concentrator', 'AP Networking Classroom Edition', 'academy/apnetworking/', 'Troubleshooting labs · 2 practice exams')}${step('Concentrator', 'AP Cybersecurity Classroom Edition', 'academy/apcyber/', 'Labs, cyber range, 2 practice exams')}${step('Capstone', 'CompTIA Security+ prep', 'securityplus/', 'SY0-801 · 27 lessons · 11 labs')}</ol>
       <p class="cred">Goal: <b>AP exams</b> and <b>CompTIA Security+</b></p></div>
     <div class="card path" style="--c:var(--c-sec)"><span class="tag">3 · Fits California ICT: Software and Systems Development</span><h3>Artificial Intelligence</h3>
       <ol class="seq">${step('Intro', 'AI Explorers Classroom Edition', 'academy/aiexplorers/', 'How computers learn, no coding to start')}${step('Bridge', 'Python Quest', 'academy/python/', 'Real Python in 21 lessons')}${step('Advanced', 'AI Olympiad Classroom Edition', 'academy/aiolympiad/', 'Python, data and machine learning')}</ol>
@@ -531,10 +531,11 @@ ${faq ? `<section class="block faq"><div class="wrap">
   ])}
   <h3 style="margin:26px 0 12px">2. Cybersecurity pathway (Networking, Information Support and Services)</h3>
   ${rows([
-    ['academy/apcsp/', '1. AP Computer Science Principles Classroom Edition', 'Introductory', 'Data, algorithms, programming and how the Internet works: packets, protocols and IP addresses.'],
-    ['academy/apnetworking/', '2. AP Networking Classroom Edition', 'Concentrator', 'Wi-Fi, IP addressing, routing and network troubleshooting with browser labs and practice exams.'],
-    ['academy/apcyber/', '3. AP Cybersecurity Classroom Edition', 'Concentrator', 'Labs on social engineering, firewalls, logs, authentication and encryption, plus a cyber range and practice exams.'],
-    ['securityplus/', '4. CompTIA Security+ prep (SY0-801)', 'Capstone', '27 lessons with labs and exam-style practice questions for an industry certification.'],
+    ['academy/digcit/', '1. Digital Citizenship Classroom Edition', 'Introductory (middle school)', 'Online safety, privacy, strong passwords, phishing, kindness online and media literacy: the habits every later course builds on.'],
+    ['academy/apcsp/', '2. AP Computer Science Principles Classroom Edition', 'Introductory', 'Data, algorithms, programming and how the Internet works: packets, protocols and IP addresses.'],
+    ['academy/apnetworking/', '3. AP Networking Classroom Edition', 'Concentrator', 'Wi-Fi, IP addressing, routing and network troubleshooting with browser labs and practice exams.'],
+    ['academy/apcyber/', '4. AP Cybersecurity Classroom Edition', 'Concentrator', 'Labs on social engineering, firewalls, logs, authentication and encryption, plus a cyber range and practice exams.'],
+    ['securityplus/', '5. CompTIA Security+ prep (SY0-801)', 'Capstone', '27 lessons with labs and exam-style practice questions for an industry certification.'],
   ])}
   <h3 style="margin:26px 0 12px">3. Artificial Intelligence pathway (Software and Systems Development)</h3>
   ${rows([
@@ -672,7 +673,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     body: `
 <section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Courses</span><h2>From blocks to Python</h2></div>
-  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app].join('')}<a class="card" style="--c:var(--c-acad)" href="../academy/aiexplorers/"><span class="tag">Artificial intelligence · New</span><h3>AI Explorers</h3><p>How AI really works: learning from examples, good and fair data, and how computers turn pictures into numbers. No coding needed to start. Unit 1 is free.</p><span class="go">Explore AI →</span></a></div>
+  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app].join('')}<a class="card" style="--c:var(--c-acad)" href="../academy/aiexplorers/"><span class="tag">Artificial intelligence · New</span><h3>AI Explorers</h3><p>How AI really works: learning from examples, good and fair data, and how computers turn pictures into numbers. No coding needed to start. Unit 1 is free.</p><span class="go">Explore AI →</span></a><a class="card" style="--c:var(--c-cyber)" href="../academy/digcit/"><span class="tag">Digital citizenship · New</span><h3>Digital Citizenship</h3><p>Online safety, privacy, strong passwords, spotting scams, kindness online and checking what is real. Interactive challenges, lesson plans and ELL-friendly classwork. Unit 1 is free.</p><span class="go">Be safe and smart online →</span></a></div>
 </div></section>
 
 <section class="block alt"><div class="wrap split">

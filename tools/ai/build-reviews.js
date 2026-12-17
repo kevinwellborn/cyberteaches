@@ -69,6 +69,19 @@ function build() {
         questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
     }
   }
+  // Digital Citizenship Classroom Edition unit reviews (#R1-#R5): written questions in academy/digcit/written.js, saved as review.udctN.
+  {
+    const vm = require('vm'), ctx = {window: {}};
+    vm.createContext(ctx);
+    for (const f of ['academy/digcit/units.js', 'academy/digcit/written.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
+    const DCT = ctx.window.DCT;
+    for (const [u, qs] of Object.entries(DCT.WRITTEN)) {
+      const unit = DCT.UNITS.find(x => x.u === +u);
+      out['udct' + u] = {name: `Unit ${u} Review`, title: unit.title, course: 'Digital Citizenship Classroom Edition (digital citizenship for middle school students)',
+        lessons: DCT.OUTLINE.filter(o => o.unit === +u).map(o => o.id), page: `/academy/digcit/#R${u}`,
+        questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 const json = build();
