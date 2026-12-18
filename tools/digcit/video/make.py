@@ -60,7 +60,7 @@ def thick(d, a, b, w, fill):
     d.line([a, b], fill=fill, width=w); r = w // 2
     for p in (a, b): d.ellipse([p[0] - r, p[1] - r, p[0] + r, p[1] + r], fill=fill)
 
-def draw_human(c, mouth, blink, gesture, side):
+def draw_human(c, mouth, blink, gesture, side, expr='normal'):
     S = 2; im = Image.new('RGBA', (CW * S, CH * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     tall = c.get('tall'); dy = -60 if tall else 0      # taller helper: head higher
     skin, hair, shirt = rgb(c['skin']), rgb(c['hair']), rgb(c['shirt'])
@@ -105,19 +105,26 @@ def draw_human(c, mouth, blink, gesture, side):
         for k in range(4): d.ellipse([hx - 105 + k * 70 - 50, hy - 150, hx - 105 + k * 70 + 50, hy - 70], fill=hair)
     # face (looks toward the other character / board)
     ex = 22 * toward
-    for x in (hx - 72, hx + 72):
+    big = 10 if expr == 'wow' else 0
+    brow = {'question': -26, 'wow': -32, 'happy': -8}.get(expr, 0)
+    for n, x in enumerate((hx - 72, hx + 72)):
         if blink: thick(d, (x - 32, hy + 30), (x + 32, hy + 30), 12, rgb(INK))
+        elif expr == 'happy' and mouth == 0: d.arc([x - 34, hy + 8, x + 34, hy + 64], 200, 340, fill=rgb(INK), width=14)
         else:
-            d.ellipse([x - 32, hy - 10, x + 32, hy + 66], fill=rgb('#FFFFFF'))
+            d.ellipse([x - 32 - big, hy - 10 - big, x + 32 + big, hy + 66 + big], fill=rgb('#FFFFFF'))
             d.ellipse([x - 20 + ex, hy + 8, x + 20 + ex, hy + 52], fill=rgb(INK))
             d.ellipse([x - 8 + ex, hy + 14, x + 4 + ex, hy + 26], fill=rgb('#FFFFFF'))
-        d.arc([x - 40, hy - 50, x + 40, hy + 10], 200, 340, fill=hair, width=14)
+        b = brow - (14 if expr == 'question' and n == (0 if toward == 1 else 1) else 0)   # one brow higher when asking
+        d.arc([x - 40, hy - 50 + b, x + 40, hy + 10 + b], 200, 340, fill=hair, width=14)
     d.arc([hx - 20, hy + 70, hx + 20, hy + 100], 20, 160, fill=mix(c['skin'], 0.35, '#000000'), width=8)
     cheek = Image.new('RGBA', im.size, (0, 0, 0, 0)); cd = ImageDraw.Draw(cheek)
     for x in (hx - 120, hx + 120): cd.ellipse([x - 34, hy + 80, x + 34, hy + 118], fill=(255, 110, 120, 70))
     im.alpha_composite(cheek); d = ImageDraw.Draw(im)
     my = hy + 135
-    if mouth == 0: d.arc([hx - 52, my - 50, hx + 52, my + 20], 25, 155, fill=rgb('#5A1E1E'), width=12)
+    if mouth == 0 and expr == 'happy':
+        d.chord([hx - 62, my - 40, hx + 62, my + 46], 0, 180, fill=rgb('#5A1E1E')); d.chord([hx - 40, my + 8, hx + 40, my + 46], 0, 180, fill=rgb('#E77A86'))
+    elif mouth == 0 and expr == 'wow': d.ellipse([hx - 22, my - 8, hx + 22, my + 40], fill=rgb('#5A1E1E'))
+    elif mouth == 0: d.arc([hx - 52, my - 50, hx + 52, my + 20], 25, 155, fill=rgb('#5A1E1E'), width=12)
     else:
         w, h = [0, 40, 52, 60][mouth], [0, 22, 40, 58][mouth]
         d.rounded_rectangle([hx - w, my - h // 2, hx + w, my + h // 2 + 10], min(w, h // 2 + 5), fill=rgb('#5A1E1E'))
@@ -158,7 +165,7 @@ def draw_robot(c, mouth, blink, gesture, side):
         d.rounded_rectangle([cx - 56, my - h // 2, cx + 56, my + h // 2 + 6], 12, fill=glow)
     return im.resize((CW, CH), Image.LANCZOS)
 
-def draw_logo_robot(c, mouth, blink, gesture, side):
+def draw_logo_robot(c, mouth, blink, gesture, side, expr='normal'):
     """Bit in the CyberTeaches logo look: graduation cap, shield body (navy half with circuit lines, green-to-blue half
     with an open book)."""
     S = 2; w, h = CW * S, CH * S
@@ -199,11 +206,15 @@ def draw_logo_robot(c, mouth, blink, gesture, side):
     d.rounded_rectangle([cx - 210, 175, cx + 210, 490], 90, fill=navy, outline=navy2, width=10)
     d.rounded_rectangle([cx - 165, 215, cx + 165, 450], 60, fill=rgb('#0C1A2E'))
     ex = 18 * toward
-    for x in (cx - 70, cx + 70):
+    for n, x in enumerate((cx - 70, cx + 70)):
         if blink: thick(d, (x - 32 + ex, 310), (x + 32 + ex, 310), 14, glow)
+        elif expr == 'happy': d.arc([x - 34 + ex, 280, x + 34 + ex, 350], 200, 340, fill=glow, width=16)
+        elif expr == 'wow': d.ellipse([x - 38 + ex, 262, x + 38 + ex, 352], fill=glow)
+        elif expr == 'question' and n == 1: d.rounded_rectangle([x - 28 + ex, 290, x + 28 + ex, 345], 26, fill=glow)
         else: d.rounded_rectangle([x - 28 + ex, 265, x + 28 + ex, 350], 28, fill=glow)
     my = 400
-    if mouth == 0: d.arc([cx - 58, my - 56, cx + 58, my + 14], 25, 155, fill=glow, width=12)
+    if mouth == 0 and expr == 'happy': d.chord([cx - 60, my - 40, cx + 60, my + 34], 0, 180, fill=glow)
+    elif mouth == 0: d.arc([cx - 58, my - 56, cx + 58, my + 14], 25, 155, fill=glow, width=12)
     else:
         hh = [0, 14, 28, 42][mouth]; d.rounded_rectangle([cx - 54, my - hh // 2, cx + 54, my + hh // 2 + 6], 12, fill=glow)
     # graduation cap with a green tassel
@@ -217,12 +228,17 @@ def draw_logo_robot(c, mouth, blink, gesture, side):
 class Actor:
     def __init__(self, c, side):
         self.c, self.side, self.cache = c, side, {}
-    def sprite(self, mouth, blink, gesture):
-        k = (mouth, blink, gesture)
+    def sprite(self, mouth, blink, gesture, expr='normal', tilt=0.0):
+        k = (mouth, blink, gesture, expr)
         if k not in self.cache:
             f = draw_logo_robot if self.c.get('look') == 'logo' else draw_robot if self.c['kind'] == 'robot' else draw_human
-            self.cache[k] = f(self.c, mouth, blink, gesture, self.side)
-        return self.cache[k]
+            self.cache[k] = f(self.c, mouth, blink, gesture, self.side, *(() if f is draw_robot else (expr,)))
+        im = self.cache[k]; tilt = round(tilt * 2) / 2
+        if tilt:
+            kt = k + (tilt,)
+            if kt not in self.cache: self.cache[kt] = im.rotate(tilt, resample=Image.BICUBIC, center=(CW / 2, CH * 0.85))
+            im = self.cache[kt]
+        return im
 
 # ---------------------------------------------------------------- board (the lesson screen between the characters)
 BW, BH = 1100, 690
@@ -442,6 +458,33 @@ def load_clips(lines, folder, cast):
         out.append(a)
     return out
 
+def music(n):
+    """Original soft background loop: warm pad chords + a light plucked arpeggio (C, Am, F, G), quiet."""
+    bpm = 92; beat = 60 / bpm; bar = 4 * beat
+    chords = [[261.6, 329.6, 392.0], [220.0, 261.6, 329.6], [174.6, 220.0, 261.6], [196.0, 246.9, 293.7]]
+    loop_len = int(bar * 2 * 4 * SR); t = np.arange(loop_len) / SR; out = np.zeros(loop_len, dtype='float32')
+    for ci, ch in enumerate(chords):
+        i0 = int(ci * 2 * bar * SR); i1 = int((ci + 1) * 2 * bar * SR); tt = t[: i1 - i0]
+        env = np.minimum(1, tt / 0.6) * np.minimum(1, (tt[-1] - tt) / 0.6)
+        for f in ch: out[i0:i1] += 0.035 * np.sin(2 * np.pi * f / 2 * tt) * env
+        for k in range(16):                                    # eighth-note pluck arpeggio
+            f = ch[k % 3] * (2 if k % 4 == 3 else 1); s0 = i0 + int(k * beat / 2 * SR); L = int(0.5 * SR)
+            pt = np.arange(L) / SR; seg = 0.03 * np.sin(2 * np.pi * f * pt) * np.exp(-pt * 7)
+            out[s0:s0 + L] += seg[: max(0, min(L, loop_len - s0))]
+    reps = int(np.ceil(n / loop_len)) + 1
+    return np.tile(out, reps)[:n] * 0.8
+
+def pop():
+    t = np.arange(int(0.09 * SR)) / SR; f = 500 + 900 * t / t[-1]
+    return (0.12 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 30)).astype('float32')
+
+def whoosh():
+    n = int(0.45 * SR); rng = np.random.default_rng(3); x = rng.standard_normal(n).astype('float32')
+    k = np.linspace(40, 4, n).astype(int); y = np.zeros(n, dtype='float32'); acc = 0.0
+    for i in range(n): acc += (x[i] - acc) / k[i]; y[i] = acc      # sweeping low-pass
+    env = np.sin(np.pi * np.arange(n) / n) ** 2
+    return (y * env * 0.5 / (np.max(np.abs(y)) or 1)).astype('float32')
+
 def chime(notes, dur=0.18):
     out = []
     for f in notes:
@@ -546,31 +589,109 @@ def main():
     ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', base + '.f32', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', base + '.mp4'], stdin=subprocess.PIPE)
+    # ---- music bed + sound effects
+    if not os.environ.get('NO_MUSIC'):
+        mus = music(len(audio)); duck = np.ones(len(audio), dtype='float32')
+        for e in events:
+            i, j = int((e['start'] - 0.15) * SR), int((e['end'] + 0.15) * SR); duck[max(0, i):j] = 0.35
+        duck = np.convolve(duck, np.ones(2400) / 2400, mode='same').astype('float32')
+        audio[:len(mus)] += mus * duck
+    for (t0, sc_i, st) in marks:
+        if st == 0 and sc_i > 0: put(whoosh(), t0 - 0.05)
+        elif st > 0: put(pop(), t0)
     audio[:int(total * SR)].tofile(base + '.f32')
-    # (ffmpeg opens the audio file lazily after the first frames, so writing it before frames is enough)
+    # ---- board transitions: new items pop in, scenes slide
+    def ease_back(u): u = min(1, max(0, u)); return 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2
+    def ease_io(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
+    pop_cache = {}
+    def pops(mi):
+        """For a stage change in the same scene: the regions that are new (blank before), to pop in."""
+        if mi in pop_cache: return pop_cache[mi]
+        A = np.asarray(board(marks[mi - 1][1], marks[mi - 1][2]).convert('RGB'), dtype='int16')
+        B = np.asarray(board(marks[mi][1], marks[mi][2]).convert('RGB'), dtype='int16')
+        diff = np.abs(A - B).sum(2) > 40; g = 10; gh, gw = BH // g, BW // g
+        grid = diff[:gh * g, :gw * g].reshape(gh, g, gw, g).any(axis=(1, 3))
+        seen = np.zeros_like(grid); comps = []
+        for y in range(gh):
+            for x in range(gw):
+                if grid[y, x] and not seen[y, x]:
+                    st_ = [(y, x)]; seen[y, x] = 1; ys, xs = [], []
+                    while st_:
+                        cy, cx_ = st_.pop(); ys.append(cy); xs.append(cx_)
+                        for dy in (-2, -1, 0, 1, 2):
+                            for dx in (-2, -1, 0, 1, 2):
+                                ny, nx = cy + dy, cx_ + dx
+                                if 0 <= ny < gh and 0 <= nx < gw and grid[ny, nx] and not seen[ny, nx]: seen[ny, nx] = 1; st_.append((ny, nx))
+                    comps.append((min(xs) * g, min(ys) * g, (max(xs) + 1) * g, (max(ys) + 1) * g))
+        out = []
+        for (x0, y0, x1, y1) in comps:
+            if (x1 - x0) * (y1 - y0) < 900: continue
+            if A[y0:y1, x0:x1].std() < 28: out.append((x0, y0, x1, y1))     # was (nearly) empty before: a new item
+        pop_cache[mi] = out; return out
+    def board_frame(tt, mi):
+        t0, sc_i, st = marks[mi]; u = tt - t0
+        cur = board(sc_i, st)
+        if mi == 0: return cur, 0
+        p_sc, p_st = marks[mi - 1][1], marks[mi - 1][2]; prev = board(p_sc, p_st)
+        if p_sc != sc_i:                                    # scene change: slide
+            if u >= 0.55: return cur, 0
+            k = ease_io(u / 0.55); return (prev, cur, k), 1
+        if u >= 0.45: return cur, 0
+        regs = pops(mi); base = cur.copy()
+        for (x0, y0, x1, y1) in regs: base.paste(prev.crop((x0, y0, x1, y1)), (x0, y0))
+        img = Image.blend(prev, base, ease_io(u / 0.2))
+        for (x0, y0, x1, y1) in regs:
+            sc = 0.55 + 0.45 * ease_back(u / 0.4); crop = cur.crop((x0, y0, x1, y1))
+            cw_, ch_ = max(1, int(crop.width * sc)), max(1, int(crop.height * sc)); cr = crop.resize((cw_, ch_), Image.BILINEAR)
+            al = cr.getchannel('A').point(lambda v: int(v * min(1, u / 0.15)))
+            cr.putalpha(al); img.alpha_composite(cr, ((x0 + x1 - cw_) // 2, (y0 + y1 - ch_) // 2))
+        return img, 0
     nfr = int(total * FPS); mi = 0
+    hops = {id(e): e['start'] for e in events if e['who'] == 'kid' and '!' in e['text']}
     for fi in range(nfr):
         tt = fi / FPS; fr = bg.copy()
-        # board with crossfade
         while mi + 1 < len(marks) and marks[mi + 1][0] <= tt: mi += 1
-        cur = board(marks[mi][1], marks[mi][2]); fade = (tt - marks[mi][0]) / 0.3
-        if mi > 0 and fade < 1:
-            prev = board(marks[mi - 1][1], marks[mi - 1][2]); cur = Image.blend(prev, cur, max(0, fade))
-        fr.alpha_composite(shadow, (bx - 40, by - 40)); fr.alpha_composite(cur, (bx, by))
+        bimg, sliding = board_frame(tt, mi)
+        if sliding:
+            prev, cur, k = bimg
+            fr.alpha_composite(prev, (int(bx - k * (bx + BW)), by)); fr.alpha_composite(cur, (int(bx + (1 - k) * (W - bx)), by))
+        else:
+            fr.alpha_composite(shadow, (bx - 40, by - 40)); fr.alpha_composite(bimg, (bx, by))
         speaking = next((e for e in events if e['start'] <= tt < e['end']), None)
+        last = next((e for e in reversed(events) if e['end'] <= tt), None)
         for w, act in actors.items():
-            mouth = 0; gesture = False; oy = 0
+            mouth = 0; gesture = False; oy = 0; tilt = 0; expr = 'normal'
+            other = speaking and speaking['who'] != w
             if speaking and speaking['who'] == w:
                 ix = int((tt - speaking['start']) * FPS); mouth = speaking['env'][min(ix, len(speaking['env']) - 1)]
                 gesture = speaking['show'] is not None or (w == 'kid' and speaking['text'].endswith('!'))
-                oy = -abs(math.sin(tt * 5)) * 6
+                txt = speaking['text']
+                expr = 'wow' if re.match(r'(Oof|Uh oh|Wait|Whoa)', txt) else 'question' if txt.rstrip().endswith('?') else 'happy' if '!' in txt else 'normal'
+                oy = -abs(math.sin(tt * 5)) * 5; tilt = 2.5 * math.sin(tt * 2.1) * (1 if w == 'kid' else -1)
+                if id(speaking) in hops:
+                    hu = (tt - hops[id(speaking)]) / 0.45
+                    if 0 <= hu <= 1: oy -= 45 * math.sin(math.pi * hu)
+            elif other:
+                if '!' in speaking['text'] and tt - speaking['start'] > 0.8: expr = 'happy'
+                oy = -abs(math.sin(tt * 1.6)) * 3                       # listening nod
+            elif last and tt - last['end'] < 0.35 and last['who'] == w and '!' in last['text']: expr = 'happy'
+            if tt >= scene_at[-1]:                                   # end card: both wave
+                expr = 'happy'; gesture = True; tilt = 5 * math.sin(tt * 7); mouth = 0
             if act.c['kind'] == 'robot': oy += math.sin(tt * 2.2) * 10
             blink = any(0 <= tt - b < 0.13 for b in blinks[w])
             sx, sy = pos[w]
+            if tt < 1.1:                                             # entrance: Jay walks in, Bit flies in
+                k = ease_io(tt / 1.1); sx += int((1 - k) * (-520 if w == 'kid' else 520))
+                if w == 'kid': oy -= abs(math.sin(tt * 9)) * 18
             if act.c['kind'] == 'robot':
                 sh = Image.new('RGBA', (220, 40), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse([0, 0, 220, 40], fill=(20, 33, 43, int(50 - oy * 2)))
                 fr.alpha_composite(sh, (sx + CW // 2 - 110, 880))
-            fr.alpha_composite(act.sprite(mouth, blink, gesture), (sx, int(sy + oy)))
+            fr.alpha_composite(act.sprite(mouth, blink, gesture, expr, tilt), (sx, int(sy + oy)))
+        # gentle camera: slow push-in during each scene, centered on the board
+        sc_start = scene_at[marks[mi][1]]; z = 1 + 0.025 * ease_io((tt - sc_start) / 12)
+        if z > 1.001:
+            cw_, ch_ = int(W / z), int(H / z); x0 = (W - cw_) // 2; y0 = int((H - ch_) * 0.35)
+            fr = fr.crop((x0, y0, x0 + cw_, y0 + ch_)).resize((W, H), Image.BILINEAR)
         cap = next((c for c in caps if c[0] <= tt < c[1]), None)
         if cap: fr.alpha_composite(cap_img(cap[2], cap[3]), ((W - 1700) // 2, 910))
         ff.stdin.write(fr.convert('RGB').tobytes())
