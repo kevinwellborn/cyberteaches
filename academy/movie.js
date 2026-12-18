@@ -57,7 +57,19 @@
   }
 
   let stopFn=null;
+  // 3D movies (movie3d.js, three.js, ~145 KB zipped) load only when one plays. Missions without a 3D scene keep the 2D movie.
+  const THREE_D = [5];
+  let load3d=null;
+  function load3D(){
+    if(!load3d) load3d=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='/academy/movie3d.js?v=1'; s.onload=()=>ok(); s.onerror=()=>{ load3d=null; no() }; document.head.appendChild(s) });
+    return load3d;
+  }
   function play(unit, level, opts={}){
+    if(THREE_D.includes(unit) && !opts.flat){
+      load3D().then(()=>{ const M3=window.MissionMovie3D; if(M3 && M3.supported() && M3.units.includes(unit)) M3.play(unit, level, opts); else play(unit, level, {...opts, flat:true}) })
+        .catch(()=>play(unit, level, {...opts, flat:true}));
+      return;
+    }
     const m = window.Missions && Missions.MISSIONS[unit], mv = MOVIES[unit];
     if(!m || !mv) { if(opts.onDone) opts.onDone(); return }
     stop();
@@ -90,7 +102,7 @@
     stopFn=()=>{ timers.forEach(clearTimeout); ov.remove(); stopFn=null };
     cl.focus();
   }
-  function stop(){ if(stopFn) stopFn() }
+  function stop(){ if(stopFn) stopFn(); if(window.MissionMovie3D) MissionMovie3D.stop() }
 
   const T=13;   // seconds
   const css = `
