@@ -389,7 +389,8 @@ body{border-top:8px solid var(--lv,var(--accent))}
 <div id="modal"></div>
 
 <script src="course.js?v=30"></script>
-<script src="missions.js?v=1"></script>
+<script src="missions.js?v=2"></script>
+<script src="garage.js?v=1"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=43"></script>
 <script src="/academy/assigned.js?v=4" data-course="rover"></script>
@@ -603,6 +604,7 @@ function buildBoard(level){
     e.appendChild(ti); e.appendChild(h('span','alert','!')); place(e,...at(k)); board.appendChild(e); tankEls[k]=e });
   const armed = level.blocks.includes('fire');
   const rover=h('div','sprite rover'); const inner=h('div','rover-in',armed?TANK_ROVER_SVG:ROVER_SVG); rover.appendChild(inner); board.appendChild(rover);
+  if(window.Garage) Garage.dress(rover, inner);   // the student's Rover shop look (garage.js): colours and extras only
 
   // inventory bar, only for levels that use charges, keys or coins
   let hud=null;
@@ -784,6 +786,7 @@ function showHome(){
       <div class="hero-actions">
         <button class="btn primary" id="go">${done? (done===total?'Replay the course':'Continue with puzzle '+(l=>l.unit+'.'+l.k)(LEVELS[nextLevel()-1])) : 'Start puzzle 1'}</button>
         ${window.Missions?`<button class="btn" id="medalHome" title="Every lesson is a mission. Finish a lesson to earn its medal.">🏅 Medal book <small style="background:var(--coin);color:#2A1E00;border-radius:6px;padding:0 5px;font-size:11px">${Missions.earnedCount(progress)}/${UNITS.length}</small></button>`:''}
+        ${window.Garage?`<button class="btn" id="shopHome" title="Spend Rover coins on paint, wheels, gear, stickers and trails">🛒 Rover shop <small class="coinpill">🪙 ${Garage.balance(progress)}</small></button>`:''}
         <a class="btn" href="quiz/" title="Join a live class quiz with the game PIN from your teacher">⚡ Join Quiz Battle</a>
         <a class="btn" href="python/" title="New: write real Python to guide an explorer through a jungle temple">🐍 Python Quest <small style="background:#E9B21B;color:#2A1E00;border-radius:6px;padding:0 5px;font-size:11px">NEW</small></a>
         <a class="btn" href="apcyber/" title="New: AP Cybersecurity Classroom Edition, hands-on lessons with your class">🛡️ AP Cybersecurity Classroom <small style="background:#E9B21B;color:#2A1E00;border-radius:6px;padding:0 5px;font-size:11px">NEW</small></a>
@@ -799,6 +802,7 @@ function showHome(){
   app.appendChild(tour);
   const preview=buildBoard(LEVELS[5]); $('.hero-art',hero).appendChild(preview.board);
   if($('#medalHome',hero)) $('#medalHome',hero).onclick=openMedalBook;
+  if($('#shopHome',hero)) $('#shopHome',hero).onclick=openShop;
   $('#go',hero).onclick=()=>{ location.hash='puzzle-'+(done===total?myLevels()[0].n:nextLevel()) };
 
   // Level tabs. Outside a class anyone can switch; in a class only the teacher's level shows.
@@ -843,7 +847,7 @@ function showHome(){
   const foot=h('div','foot', Cloud ? '<span>Sign in with your school Google account or the student login from your teacher to save progress to your class. <a href="teacher.html">Teacher dashboard</a></span>' : '<span>Progress is saved in this browser.</span>');
   const reset=h('button','linkbtn','Reset my progress'); let armed=false;
   reset.onclick=()=>{ if(!armed){ armed=true; reset.textContent='Click again to erase all progress'; return }
-    store.clear(); progress={}; programs={}; bonus={}; showHome() };
+    store.clear(); progress={}; programs={}; bonus={}; if(window.Garage) Garage.reset(); showHome() };
   foot.appendChild(reset); app.appendChild(foot);
 }
 
@@ -1359,6 +1363,7 @@ function finish(ok,msg){
   // Stars (Kevin 2026-12-03: harder, they drive the leaderboard): 3 = at or under the block goal, 2 = just 1 block over, 1 = any other working program.
   const used=countBlocks(), stars = used<=target ? 3 : used<=target+STAR2_SLACK ? 2 : 1;
   const before=rankOf(progress, myWins());
+  coinsBefore = window.Garage ? Garage.earned(progress) : 0;
   missionBefore = window.Missions ? Missions.count(progress, L.unit, L.level).done : 0;   // for the mission track in the win dialog
   const certBefore=new Set(CERT_UNITS.filter(x=>certDone(progress, x.u, L.level)).map(x=>x.u));
   progress[L.n]=Math.max(progress[L.n]||0, stars); store.set('progress',progress);
@@ -1370,7 +1375,15 @@ function finish(ok,msg){
   const ms=document.querySelector('#app .mission'); if(ms && window.Missions) ms.outerHTML=Missions.strip(L.unit, progress, L.level);
   showWin(stars, used, target, promoted);
 }
-let missionBefore=0;
+let missionBefore=0, coinsBefore=0;
+function openShop(){
+  if(!window.Garage) return;
+  const m=$('#modal');
+  m.innerHTML=`<div class="scrim"><div class="dialog gshop-dlg" role="dialog" aria-modal="true" aria-labelledby="gst"><h2 id="gst" style="font-size:26px">🛒 Rover shop</h2><div id="gbox"></div><div class="acts" style="margin-top:14px"><button class="btn primary" id="gsClose">Done</button></div></div></div>`;
+  Garage.render($('#gbox'), progress);
+  $('#gsClose').onclick=()=>{ m.innerHTML=''; if(!location.hash.startsWith('#puzzle-')) showHome(); else if(world) Garage.dress(world.rover, world.rover.querySelector('.rover-in')) };
+  $('#gsClose').focus();
+}
 function openMedalBook(){
   if(!window.Missions) return;
   const m=$('#modal');
@@ -1389,6 +1402,8 @@ function showWin(stars, used, target, promoted){
   const certLine = cu ? `<p class="promo" style="display:block">🎓 <b>You finished Unit ${cu.u}!</b> <a href="certificate.html?unit=${cu.u}&level=${L.level}" target="_blank" rel="noopener">Get your certificate</a></p>` : '';
   const mBlock = window.Missions ? Missions.winBlock(L.unit, missionBefore, progress, L.level) : '';
   const mDone = mBlock.includes('class="mdone"');
+  const gotCoins = window.Garage ? Garage.earned(progress)-coinsBefore : 0;
+  const coinLine = gotCoins>0 ? `<p class="promo" style="display:block">🪙 <b>+${gotCoins} Rover coins!</b> You have ${Garage.balance(progress)}. <button type="button" class="linkbtn" id="shopBtn">Open the Rover shop</button></p>` : '';
   const m=$('#modal');
   m.innerHTML=`<div class="scrim"><div class="dialog${mDone?' wide':''}" role="dialog" aria-modal="true" aria-labelledby="wt">
     <h2 id="wt">${last||unitEnd||mDone?'Lesson complete!':'Puzzle solved!'}</h2>
@@ -1397,11 +1412,13 @@ function showWin(stars, used, target, promoted){
     ${mBlock}
     <p>${msg}${extra}</p>
     ${certLine}
+    ${coinLine}
     <div class="acts">${mDone?'<button class="btn" id="medalBtn">🏅 Medal book</button>':''}<button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
   const close=()=>{ m.innerHTML='' };
   $('#again').onclick=()=>{ close(); world.reset(); if(L.drive){ program=[]; changed() } };
   $('#nextBtn').onclick=()=>{ close(); location.hash = last ? 'home' : 'puzzle-'+nextL.n };
   if(mDone) $('#medalBtn').onclick=openMedalBook;
+  if($('#shopBtn')) $('#shopBtn').onclick=openShop;
   if(window.Missions) Missions.animate(m);
   $('#nextBtn').focus();
 }
@@ -1536,6 +1553,7 @@ if(Cloud) Cloud.onChange(c=>{
     Object.entries(p.progress||{}).forEach(([n,s])=>{ progress[n]=Math.max(progress[n]||0,s) });
     Object.entries(p.bonus||{}).forEach(([n,v])=>{ if(v) bonus[n]=true });
     try{ Object.entries(JSON.parse(p.programs||'{}')).forEach(([n,prog])=>{ if(!programs[n]||!programs[n].length) programs[n]=prog }) }catch(e){}
+    if(window.Garage){ if(owner && owner!==u.uid) Garage.reset(); Garage.mergeCloud(p.garage) }
     store.set('owner',u.uid); store.set('progress',progress); store.set('bonus',bonus); store.set('programs',programs);
     if(location.hash==='#duel') showDuel(); else if(location.hash==='#race') showRace(); else if(location.hash==='#tourney') showTourney(); else if(!location.hash.startsWith('#puzzle-')) showHome();
     if(joinParam && p.classCode!==joinParam && !Cloud.isStudentLogin(u) && !(c.profileFailed && p.classCode)) openJoin(joinParam);
