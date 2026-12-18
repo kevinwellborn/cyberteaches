@@ -95,8 +95,9 @@
     rocket:`${ground}<path d="M32 2c10 8 12 22 10 38H22C20 24 22 10 32 2z" fill="#fff" stroke="${W}" stroke-width="2" stroke-linejoin="round"/><circle cx="32" cy="20" r="5" fill="${A}" stroke="${W}" stroke-width="2"/><path d="M22 30l-8 14h9M42 30l8 14h-9" fill="${F}" stroke="${W}" stroke-width="2" stroke-linejoin="round"/><path d="M26 42c2 8 4 12 6 14 2-2 4-6 6-14z" fill="${C}"/>`
   };
   const sceneSvg = (key, cls='') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${SCENES[key]||SCENES.base}</svg>`;
-  const ROVER_MINI = '<svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(90 20 20)"><rect x="6" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="27" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="10.5" y="10" width="19" height="22" rx="5.5" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5"/><circle cx="20" cy="16" r="4.4" fill="#fff"/><circle cx="20" cy="15" r="2.2" fill="var(--eye)"/><path d="M20 2.5 25 8.5H15z" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>';
+  const ROVER_PLAIN = '<svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(90 20 20)"><rect x="6" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="27" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="10.5" y="10" width="19" height="22" rx="5.5" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5"/><circle cx="20" cy="16" r="4.4" fill="#fff"/><circle cx="20" cy="15" r="2.2" fill="var(--eye)"/><path d="M20 2.5 25 8.5H15z" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5" stroke-linejoin="round"/></g></svg>';
 
+  const ROVER_MINI_FN = () => window.Garage ? Garage.roverSvg(undefined, 90) : ROVER_PLAIN;   // wears the Rover shop look (garage.js)
   // Badge: a shield with the mission scene inside and a ribbon in the level colour.
   function badgeSvg(n, level, size=72){
     const m=MISSIONS[n]; if(!m) return '';
@@ -123,7 +124,7 @@
     const from = opts.from!=null ? opts.from : done;
     const stops = Array.from({length:total},(_,i)=>`<i class="mstop${i<done?' on':''}" style="left:${pct(i+1)}%"></i>`).join('');
     return `<div class="mtrack${opts.big?' big':''}" data-to="${pct(done)}" role="img" aria-label="Mission progress: ${done} of ${total} puzzles solved">
-      <div class="mroad"><b class="mfill" style="width:${pct(from)}%"></b>${stops}<span class="mrover" style="left:${pct(from)}%">${ROVER_MINI}</span></div>
+      <div class="mroad"><b class="mfill" style="width:${pct(from)}%"></b>${stops}<span class="mrover" style="left:${pct(from)}%">${ROVER_MINI_FN()}</span></div>
       <span class="mdest${done>=total?' got':''}" title="${m.place}">${sceneSvg(m.dest)}</span></div>`;
   }
   // Slide the rover (and the filled road) from where it was to where it is now.
@@ -156,7 +157,7 @@
       const conf=Array.from({length:18},(_,i)=>`<i style="left:${(i*37)%100}%;animation-delay:${(i%6)*0.12}s;background:${['var(--coin)','var(--accent)','var(--gem)','var(--flag)'][i%4]}"></i>`).join('');
       return `<div class="mdone"><div class="mconf" aria-hidden="true">${conf}</div>
         <span class="mtag">🚀 Mission complete!</span><h3>${m.name}</h3>
-        <div class="mscene">${sceneSvg(m.dest,'mscene-dest')}<span class="mscene-rover">${ROVER_MINI}</span></div>
+        <div class="mscene">${sceneSvg(m.dest,'mscene-dest')}<span class="mscene-rover">${ROVER_MINI_FN()}</span></div>
         <div class="mearn">${badgeSvg(unit, level, 84)}<p>You reached the <b>${m.place}</b>!<br>New badge: <b>${m.badge}</b></p></div></div>`;
     }
     const left=c.total-c.done;
@@ -181,8 +182,8 @@
     const names = typeof LEVEL_NAMES!=='undefined' ? LEVEL_NAMES : {easy:'Easy',medium:'Medium',hard:'Hard'};
     const cells = Object.keys(MISSIONS).map(Number).map(n=>{
       const m=MISSIONS[n], lv=bestLevel(progress,n);
-      return `<figure class="mbk${lv?' got':''}" title="${lv?m.badge+' ('+names[lv]+')':'Finish Lesson '+n+' to earn this medal'}">
-        ${badgeSvg(n, lv||'hard', 58)}<figcaption><b>${lv?m.badge:'???'}</b><small>L${n} · ${m.name}${lv?' · '+names[lv]:''}</small></figcaption></figure>`;
+      return `<figure class="mbk${lv?' got':''}" data-unit="${n}" data-level="${lv||''}" title="${lv?m.badge+' ('+names[lv]+')':'Finish Lesson '+n+' to earn this medal'}">
+        ${badgeSvg(n, lv||'hard', 58)}<figcaption><b>${lv?m.badge:'???'}</b><small>L${n} · ${m.name}${lv?' · '+names[lv]:''}</small>${lv&&window.MissionMovie?'<small class="mbk-play">🎬 Watch movie</small>':''}</figcaption></figure>`;
     }).join('');
     return `<p class="mbk-sum"><b>${earnedCount(progress)}</b> of ${Object.keys(MISSIONS).length} medals collected. Finish every puzzle in a lesson to complete its mission and earn its medal. The ribbon shows the hardest level you finished.</p><div class="mbook">${cells}</div>`;
   }
@@ -228,6 +229,7 @@
   .mbk.got{border-color:var(--coin);background:linear-gradient(180deg,rgba(233,178,27,.14),transparent)}
   .mbk:not(.got) .mbadge{filter:grayscale(1) brightness(.75);opacity:.35}
   .mbk figcaption b{display:block;font-size:13px;line-height:1.2}
+  .mbk .mbk-play{color:var(--accent);font-weight:800}
   .mbk figcaption small{display:block;font-size:11px;color:var(--muted);line-height:1.25;margin-top:2px}
   .dialog.mbook-dlg{max-width:760px}
   @keyframes mdrive{from{left:0}to{left:calc(100% - 150px)}}
