@@ -38,13 +38,34 @@ async function main() {
   try { const me = await get('/user/subscription'); console.log(`ElevenLabs plan: ${me.tier}, characters used ${me.character_count} of ${me.character_limit}`) }
   catch (e) { /* the key may not have the User permission; that's fine */ }
 
+  if (lesson === 'tryout') {
+    const dir = path.join(HERE, 'audio', 'tryout'); fs.mkdirSync(dir, { recursive: true }); const seen = new Set(), list = [];
+    for (const q of ['robot', 'friendly robot', 'cartoon robot', 'android', 'ai robot']) {
+      const r = await get(`/shared-voices?page_size=30&language=en&search=${encodeURIComponent(q)}`);
+      for (const v of (r.voices || []).sort((a, b) => (b.cloned_by_count || 0) - (a.cloned_by_count || 0)))
+        if (!seen.has(v.voice_id) && v.preview_url && list.length < 10) { seen.add(v.voice_id); list.push(v) }
+    }
+    for (const [i, v] of list.entries()) {
+      const r = await fetch(v.preview_url); fs.writeFileSync(path.join(dir, `robot-${i + 1}.mp3`), Buffer.from(await r.arrayBuffer()));
+      console.log(`robot-${i + 1}: ${v.name}`);
+    }
+    fs.writeFileSync(path.join(dir, 'list.json'), JSON.stringify(list.map((v, i) => ({ n: i + 1, name: v.name, voice_id: v.voice_id, public_owner_id: v.public_owner_id, description: v.description })), null, 1));
+    console.log('Done: free preview clips in tools/digcit/video/audio/tryout. Tell Claude "tryout done".'); return;
+  }
+  // BIT_PICK=<n> from the tryout list: use that library voice for Bit (added to My Voices, then Bit's clips are made again).
+  if (process.env.BIT_PICK) {
+    const t = JSON.parse(fs.readFileSync(path.join(HERE, 'audio', 'tryout', 'list.json'), 'utf8')).find(x => x.n === +process.env.BIT_PICK);
+    const r = await fetch(`${API}/voices/add/${t.public_owner_id}/${t.voice_id}`, { method: 'POST', headers: H, body: JSON.stringify({ new_name: `CyberTeaches Bit ${t.n}` }) });
+    if (!r.ok) throw new Error(`Adding ${t.name} failed: ${r.status} ${await r.text()}`);
+    process.env.BIT_VOICE = (await r.json()).voice_id; console.log(`Bit voice is now: ${t.name}`);
+  }
   // Pick the voices (once): best match from the Voice Library, added to My Voices.
   const outDir = path.join(HERE, 'audio', lesson); fs.mkdirSync(outDir, { recursive: true });
   const vfile = path.join(HERE, 'audio', 'voices.json');
   const voices = fs.existsSync(vfile) ? JSON.parse(fs.readFileSync(vfile, 'utf8')) : {};
   const mine = (await get('/voices')).voices || [];
   async function pick(who, override, searches, want) {
-    if (override) return { id: override, name: override };
+    if (override) return (voices[who] = { id: override, name: process.env.BIT_PICK ? `tryout ${process.env.BIT_PICK}` : override });
     if (voices[who]) return voices[who];
     const have = mine.find(v => v.name === `CyberTeaches ${NAMES[who]}`);
     if (have) return (voices[who] = { id: have.voice_id, name: have.name });
@@ -66,6 +87,7 @@ async function main() {
   fs.writeFileSync(vfile, JSON.stringify(voices, null, 1));
   console.log(`Jay voice: ${kid.name}\nBit voice: ${bit.name}`);
 
+  if (lesson === 'tryout') return;
   const lines = JSON.parse(fs.readFileSync(path.join(HERE, 'lines', lesson + '.json'), 'utf8'));
   let n = 0, chars = 0;
   for (const L of lines) {
