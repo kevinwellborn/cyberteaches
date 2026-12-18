@@ -35,8 +35,8 @@ async function main() {
   const H = { 'xi-api-key': key, 'Content-Type': 'application/json' };
   const get = async u => { const r = await fetch(API + u, { headers: H }); if (!r.ok) throw new Error(`${u}: ${r.status} ${await r.text()}`); return r.json() };
 
-  const me = await get('/user/subscription');
-  console.log(`ElevenLabs plan: ${me.tier}, characters used ${me.character_count} of ${me.character_limit}`);
+  try { const me = await get('/user/subscription'); console.log(`ElevenLabs plan: ${me.tier}, characters used ${me.character_count} of ${me.character_limit}`) }
+  catch (e) { /* the key may not have the User permission; that's fine */ }
 
   // Pick the voices (once): best match from the Voice Library, added to My Voices.
   const outDir = path.join(HERE, 'audio', lesson); fs.mkdirSync(outDir, { recursive: true });
