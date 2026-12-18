@@ -389,6 +389,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 <div id="modal"></div>
 
 <script src="course.js?v=30"></script>
+<script src="missions.js?v=1"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=43"></script>
 <script src="/academy/assigned.js?v=4" data-course="rover"></script>
@@ -782,6 +783,7 @@ function showHome(){
       <p>Snap together instruction blocks to guide a planetary rover through rocks and crystals. Each lesson unlocks one new block and builds on the last, from repeat loops to tank battles where your code does the aiming.</p>
       <div class="hero-actions">
         <button class="btn primary" id="go">${done? (done===total?'Replay the course':'Continue with puzzle '+(l=>l.unit+'.'+l.k)(LEVELS[nextLevel()-1])) : 'Start puzzle 1'}</button>
+        ${window.Missions?`<button class="btn" id="medalHome" title="Every lesson is a mission. Finish a lesson to earn its medal.">🏅 Medal book <small style="background:var(--coin);color:#2A1E00;border-radius:6px;padding:0 5px;font-size:11px">${Missions.earnedCount(progress)}/${UNITS.length}</small></button>`:''}
         <a class="btn" href="quiz/" title="Join a live class quiz with the game PIN from your teacher">⚡ Join Quiz Battle</a>
         <a class="btn" href="python/" title="New: write real Python to guide an explorer through a jungle temple">🐍 Python Quest <small style="background:#E9B21B;color:#2A1E00;border-radius:6px;padding:0 5px;font-size:11px">NEW</small></a>
         <a class="btn" href="apcyber/" title="New: AP Cybersecurity Classroom Edition, hands-on lessons with your class">🛡️ AP Cybersecurity Classroom <small style="background:#E9B21B;color:#2A1E00;border-radius:6px;padding:0 5px;font-size:11px">NEW</small></a>
@@ -796,6 +798,7 @@ function showHome(){
   tour.innerHTML='<summary>Watch: Rover Academy in 4 minutes</summary><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/jE8uXYZIg4E" title="Rover Academy: free block coding game for students" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
   app.appendChild(tour);
   const preview=buildBoard(LEVELS[5]); $('.hero-art',hero).appendChild(preview.board);
+  if($('#medalHome',hero)) $('#medalHome',hero).onclick=openMedalBook;
   $('#go',hero).onclick=()=>{ location.hash='puzzle-'+(done===total?myLevels()[0].n:nextLevel()) };
 
   // Level tabs. Outside a class anyone can switch; in a class only the teacher's level shows.
@@ -815,7 +818,7 @@ function showHome(){
     const lv=myLevels(u.n);
     card.innerHTML=`<div class="unit-num" style="background:${lockedU?'':u.color}">${lockedU?LOCK_ICO:'L'+u.n}</div>
       <div><span class="label">Lesson ${u.n} · ${guestU?'Sign in to unlock':lockedU?'Locked by your teacher':lv.filter(l=>progress[l.n]).length+'/'+lv.length+' solved'}</span>
-      <h2 style="margin-top:4px">${u.title}</h2>${u.learn?`<p class="learn">📘 Today you learn: ${u.learn}</p>`:''}<p class="concept">${u.concept}</p><div class="stops"></div></div>`;
+      <h2 style="margin-top:4px">${u.title}</h2>${u.learn?`<p class="learn">📘 Today you learn: ${u.learn}</p>`:''}<p class="concept">${u.concept}</p>${window.Missions&&!lockedU&&!guestU?Missions.cardLine(u.n, progress, curLevel):''}<div class="stops"></div></div>`;
     const stops=$('.stops',card), nx=nextLevel();
     lv.forEach(l=>{
       const s=progress[l.n];
@@ -869,6 +872,7 @@ function showPuzzle(n, t){
     const d=h('button','dot'+(progress[l.n]?' done':'')+(l.n===L.n?' cur':''), l.k); d.dataset.n=l.n;
     d.setAttribute('aria-label','Puzzle '+l.k); d.onclick=()=>{ location.hash='puzzle-'+l.n }; $('.dots',head).appendChild(d);
   });
+  if(window.Missions) head.insertAdjacentHTML('beforeend', Missions.strip(L.unit, progress, L.level));   // lesson mission track (missions.js)
   }
   app.appendChild(head);
   // Visitors on Lesson 1, Puzzle 1: say what is free and how to open the rest.
@@ -957,6 +961,7 @@ function showIntro(unit){
     <span class="label" style="color:${unit.color}">Lesson ${unit.n}</span>
     <h2 id="it" style="margin-top:6px">${unit.title}</h2>
     ${unit.learn?`<p class="learn big">📘 Today you learn: ${unit.learn}</p>`:''}
+    ${window.Missions?Missions.briefing(unit.n):''}
     <p style="margin:10px 0 12px">${unit.newBlocks.length?'New '+(unit.newBlocks.length>1?'blocks':'block')+' in this lesson:':'Practice lesson: no new blocks.'}</p>
     <div class="intro-blocks">${blocks}</div>
     ${unit.demo?'<div class="demo" id="demo"></div>':''}
@@ -1354,6 +1359,7 @@ function finish(ok,msg){
   // Stars (Kevin 2026-12-03: harder, they drive the leaderboard): 3 = at or under the block goal, 2 = just 1 block over, 1 = any other working program.
   const used=countBlocks(), stars = used<=target ? 3 : used<=target+STAR2_SLACK ? 2 : 1;
   const before=rankOf(progress, myWins());
+  missionBefore = window.Missions ? Missions.count(progress, L.unit, L.level).done : 0;   // for the mission track in the win dialog
   const certBefore=new Set(CERT_UNITS.filter(x=>certDone(progress, x.u, L.level)).map(x=>x.u));
   progress[L.n]=Math.max(progress[L.n]||0, stars); store.set('progress',progress);
   justCert=CERT_UNITS.find(x=>!certBefore.has(x.u) && certDone(progress, x.u, L.level))||null;   // this puzzle finished a unit: offer the certificate
@@ -1361,7 +1367,15 @@ function finish(ok,msg){
   if(allCoins){ bonus[L.n]=true; store.set('bonus',bonus) }
   setFb('info','Solved! Press Run again to watch it, or move on to the next puzzle.');
   document.querySelectorAll('.dot').forEach(d=>{ if(+d.dataset.n===L.n) d.classList.add('done') });
+  const ms=document.querySelector('#app .mission'); if(ms && window.Missions) ms.outerHTML=Missions.strip(L.unit, progress, L.level);
   showWin(stars, used, target, promoted);
+}
+let missionBefore=0;
+function openMedalBook(){
+  if(!window.Missions) return;
+  const m=$('#modal');
+  m.innerHTML=`<div class="scrim"><div class="dialog mbook-dlg" role="dialog" aria-modal="true" aria-labelledby="mbt"><h2 id="mbt" style="font-size:26px">🏅 My Medal Book</h2>${Missions.medalBook(progress)}<div class="acts" style="margin-top:14px"><button class="btn primary" id="mbClose">Close</button></div></div></div>`;
+  $('#mbClose').onclick=()=>{ m.innerHTML='' }; $('#mbClose').focus();
 }
 function showWin(stars, used, target, promoted){
   const track=levelsOf(L.level), at=track.indexOf(L), nextL=track[at+1], last=!nextL, unitEnd = !last && nextL.unit!==L.unit;
@@ -1373,17 +1387,22 @@ function showWin(stars, used, target, promoted){
   const extra = last ? ` Lesson ${L.unit} complete!${UPCOMING.length?` More lessons are coming soon: ${UPCOMING.map(u=>u.title).join(', ')}.`:' You finished the whole course!'}` : unitEnd ? ` Lesson ${L.unit} complete. Next up: Lesson ${L.unit+1}, ${UNITS[L.unit].title}.` : '';
   const cu=justCert; justCert=null;
   const certLine = cu ? `<p class="promo" style="display:block">🎓 <b>You finished Unit ${cu.u}!</b> <a href="certificate.html?unit=${cu.u}&level=${L.level}" target="_blank" rel="noopener">Get your certificate</a></p>` : '';
+  const mBlock = window.Missions ? Missions.winBlock(L.unit, missionBefore, progress, L.level) : '';
+  const mDone = mBlock.includes('class="mdone"');
   const m=$('#modal');
-  m.innerHTML=`<div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wt">
-    <h2 id="wt">${last||unitEnd?'Lesson complete!':'Puzzle solved!'}</h2>
+  m.innerHTML=`<div class="scrim"><div class="dialog${mDone?' wide':''}" role="dialog" aria-modal="true" aria-labelledby="wt">
+    <h2 id="wt">${last||unitEnd||mDone?'Lesson complete!':'Puzzle solved!'}</h2>
     <div class="stars" aria-label="${stars} of 3 stars">${'★'.repeat(stars)}<span class="off">${'★'.repeat(3-stars)}</span></div>
     ${promoted?`<div class="promo">${badgeSvg(promoted)}<div><b>Promoted to ${promoted.title}!</b><br><span style="color:var(--muted)">You now have ${totalStars(progress)} stars.</span></div></div>`:''}
+    ${mBlock}
     <p>${msg}${extra}</p>
     ${certLine}
-    <div class="acts"><button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
+    <div class="acts">${mDone?'<button class="btn" id="medalBtn">🏅 Medal book</button>':''}<button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
   const close=()=>{ m.innerHTML='' };
   $('#again').onclick=()=>{ close(); world.reset(); if(L.drive){ program=[]; changed() } };
   $('#nextBtn').onclick=()=>{ close(); location.hash = last ? 'home' : 'puzzle-'+nextL.n };
+  if(mDone) $('#medalBtn').onclick=openMedalBook;
+  if(window.Missions) Missions.animate(m);
   $('#nextBtn').focus();
 }
 
