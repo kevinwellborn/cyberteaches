@@ -41,13 +41,13 @@ async function main() {
   if (lesson === 'tryout') {
     const dir = path.join(HERE, 'audio', 'tryout'); fs.mkdirSync(dir, { recursive: true }); const seen = new Set(), list = [];
     for (const q of ['robot', 'friendly robot', 'cartoon robot', 'android', 'ai robot']) {
-      const r = await get(`/shared-voices?page_size=30&language=en&search=${encodeURIComponent(q)}`);
-      for (const v of (r.voices || []).sort((a, b) => (b.cloned_by_count || 0) - (a.cloned_by_count || 0)))
+      const r = await get(`/shared-voices?page_size=40&language=en&search=${encodeURIComponent(q)}`);
+      for (const v of (r.voices || []).filter(v => /american|^us$|standard|neutral/i.test(v.accent || '')).sort((a, b) => (b.cloned_by_count || 0) - (a.cloned_by_count || 0)))
         if (!seen.has(v.voice_id) && v.preview_url && list.length < 10) { seen.add(v.voice_id); list.push(v) }
     }
     for (const [i, v] of list.entries()) {
       const r = await fetch(v.preview_url); fs.writeFileSync(path.join(dir, `robot-${i + 1}.mp3`), Buffer.from(await r.arrayBuffer()));
-      console.log(`robot-${i + 1}: ${v.name}`);
+      console.log(`robot-${i + 1}: ${v.name} (${v.accent || '?'} accent)`);
     }
     fs.writeFileSync(path.join(dir, 'list.json'), JSON.stringify(list.map((v, i) => ({ n: i + 1, name: v.name, voice_id: v.voice_id, public_owner_id: v.public_owner_id, description: v.description })), null, 1));
     console.log('Done: free preview clips in tools/digcit/video/audio/tryout. Tell Claude "tryout done".'); return;
