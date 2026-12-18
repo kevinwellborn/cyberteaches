@@ -8,6 +8,12 @@
 
   // slot -> items. The first item of each slot is free and worn by default.
   const SHOP = {
+    model:{title:'Rovers', items:[
+      {id:'m-classic', name:'Classic rover', price:0},
+      {id:'m-scout', name:'Dune Scout', price:400, about:'6 wheels and headlights'},
+      {id:'m-explorer', name:'Science Explorer', price:700, about:'Camera mast, robot arm, 6 rocker wheels'},
+      {id:'m-hover', name:'Hover Rover', price:1000, about:'Floats on 4 glowing thrusters'},
+      {id:'m-titan', name:'Titan Crawler', price:1500, about:'Armored hull on heavy tracks'}]},
     paint:{title:'Paint', items:[
       {id:'p-orange', name:'Classic orange', price:0, c:'#F2A93B'},
       {id:'p-sky', name:'Sky blue', price:40, c:'#4FA8E8'},
@@ -49,11 +55,19 @@
   };
   const SLOTS = Object.keys(SHOP);
   const ITEM = {}; SLOTS.forEach(s=>SHOP[s].items.forEach(i=>{ i.slot=s; ITEM[i.id]=i }));
+  // Upgrades for each bought rover model: Mk II (lights + racing stripe), Mk III (gold trim + beacon). Expensive on purpose (Kevin).
+  const UPGRADES = {};
+  SHOP.model.items.filter(m=>m.price>0).forEach(m=>{
+    UPGRADES[m.id]=[2,3].map(k=>({id:m.id+'-'+k, slot:'upgrade', model:m.id, mk:k, name:m.name+' Mk '+(k===2?'II':'III'),
+      price:k===2?Math.round(m.price/2):m.price, about:k===2?'Headlights and a racing stripe':'Gold trim and a flashing beacon', req:k===2?m.id:m.id+'-2'}));
+    UPGRADES[m.id].forEach(u=>{ ITEM[u.id]=u });
+  });
   const KEY = 'cyberteaches:garage';
-  const blank = () => ({own:[], paint:'p-orange', wheels:'w-dark', top:'t-none', sticker:'s-none', trail:'r-plain'});
+  const blank = () => ({own:[], model:'m-classic', paint:'p-orange', wheels:'w-dark', top:'t-none', sticker:'s-none', trail:'r-plain'});
   function clean(g){
     const out=blank(); g=g||{};
     out.own=[...new Set((Array.isArray(g.own)?g.own:[]).filter(id=>ITEM[id] && ITEM[id].price>0))];
+    out.own=out.own.filter(id=>!ITEM[id].req || out.own.includes(ITEM[id].req));
     SLOTS.forEach(s=>{ const id=g[s]; if(ITEM[id] && ITEM[id].slot===s && (ITEM[id].price===0 || out.own.includes(id))) out[s]=id });
     return out;
   }
@@ -102,6 +116,39 @@
     's-heart':`<path d="M14.5 27.3c-2.8-1.9-3.3-3.4-2.7-4.6.6-1.1 2.1-1.1 2.7.1.6-1.2 2.1-1.2 2.7-.1.6 1.2.1 2.7-2.7 4.6z" fill="#E0483B" stroke="#fff" stroke-width=".6"/>`,
     's-flame':`<path d="M11.5 31c1-3 2.5-3.5 2-6 2 1.5 2 3 2.5 3.5.3-1 .8-1.5 1.5-2 .5 2 1.5 3 1.5 4.5z" fill="#F27A1A"/><path d="M13.5 31c.5-1.6 1.3-2 1.2-3.3 1 .8 1 1.6 1.3 1.9.2-.5.5-.8.9-1 .3 1 .7 1.6.7 2.4z" fill="#FFE14D"/><path d="M28.5 31c-1-3-2.5-3.5-2-6-2 1.5-2 3-2.5 3.5-.3-1-.8-1.5-1.5-2-.5 2-1.5 3-1.5 4.5z" fill="#F27A1A"/>`
   };
+  const mkOf = (g=garage) => g.own.includes(g.model+'-3') ? 3 : g.own.includes(g.model+'-2') ? 2 : 1;
+  const W_='var(--wheel)', R_='var(--rover)', EYE='#1C292C', GOLD='#E9B21B';
+  const lens=(x,y,r=3.2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1C292C" stroke="${W_}" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#3C7DB8"/><circle cx="${x-r*.3}" cy="${y-r*.3}" r="${r*.22}" fill="#fff"/>`;
+  // Each model: top-down, front up, in a 40 x 40 box. hull = outline used for the Mk III gold trim; lights = headlight spots.
+  const MODELS = {
+    'm-classic':{hull:'M16 10h8a5.5 5.5 0 0 1 5.5 5.5v11a5.5 5.5 0 0 1-5.5 5.5h-8a5.5 5.5 0 0 1-5.5-5.5v-11A5.5 5.5 0 0 1 16 10z', lights:[[14,11],[26,11]],
+      draw:()=>`<rect x="6" y="9" width="7" height="23" rx="3.5" fill="${W_}"/><rect x="27" y="9" width="7" height="23" rx="3.5" fill="${W_}"/><rect x="10.5" y="10" width="19" height="22" rx="5.5" fill="${R_}" stroke="${W_}" stroke-width="1.5"/><circle cx="20" cy="16" r="4.4" fill="#fff"/><circle cx="20" cy="15" r="2.2" fill="${EYE}"/>`, nose:true},
+    'm-scout':{hull:'M14 6h12l3 4v20l-3 4H14l-3-4V10z', lights:[[15,6.5],[25,6.5]],
+      draw:()=>[7,16.5,26].map(y=>`<rect x="5" y="${y}" width="6.5" height="7.5" rx="2.2" fill="${W_}"/><rect x="28.5" y="${y}" width="6.5" height="7.5" rx="2.2" fill="${W_}"/><path d="M6 ${y+2.5}h4.5M6 ${y+5}h4.5M29.5 ${y+2.5}h4.5M29.5 ${y+5}h4.5" stroke="rgba(255,255,255,.25)" stroke-width=".8"/>`).join('')
+        +`<path d="M14 6h12l3 4v20l-3 4H14l-3-4V10z" fill="${R_}" stroke="${W_}" stroke-width="1.4" stroke-linejoin="round"/><path d="M14.5 10h11l-1.5 6h-8z" fill="#20343A"/><path d="M16 11h3l-1 3h-2.2z" fill="rgba(255,255,255,.35)"/>${lens(20,13.2,2.4)}<path d="M12.5 22h15M12.5 25h15" stroke="${W_}" stroke-width="1" opacity=".55"/><rect x="15" y="27" width="10" height="5" rx="1" fill="${W_}" opacity=".35"/><circle cx="15" cy="7" r="1.4" fill="#FFF3B0"/><circle cx="25" cy="7" r="1.4" fill="#FFF3B0"/>`},
+    'm-explorer':{hull:'M11 9h18v22H11z', lights:[[13,9],[27,9]],
+      draw:()=>`<path d="M7 10.5 10 20 7 31.5M33 10.5 30 20 33 31.5" stroke="${W_}" stroke-width="1.6" fill="none"/>`+[6.5,16.5,27.5].map(y=>`<rect x="3.5" y="${y}" width="6" height="7" rx="3" fill="${W_}"/><rect x="30.5" y="${y}" width="6" height="7" rx="3" fill="${W_}"/><circle cx="6.5" cy="${y+3.5}" r="1.2" fill="rgba(255,255,255,.35)"/><circle cx="33.5" cy="${y+3.5}" r="1.2" fill="rgba(255,255,255,.35)"/>`).join('')
+        +`<rect x="11" y="9" width="18" height="22" rx="2" fill="${R_}" stroke="${W_}" stroke-width="1.4"/><rect x="13" y="19" width="14" height="9" rx="1" fill="#2D5DA8" stroke="${W_}" stroke-width=".7"/><path d="M17.7 19v9M22.3 19v9M13 23.5h14" stroke="#9EC3F0" stroke-width=".5"/><path d="M16 31l-1.5 4.5h11L24 31" fill="${W_}"/><path d="M16.5 33.5h7" stroke="rgba(255,255,255,.35)" stroke-width=".8"/>`
+        +`<path d="M26 11 29.5 4.5 27 2" stroke="${W_}" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="26.5" cy="2" r="1.4" fill="${GOLD}"/><rect x="12.5" y="10.5" width="4" height="4" rx="1" fill="${W_}"/>${lens(15,13,3)}`},
+    'm-hover':{hull:'M20 3c8 0 13 7 13 17s-5 17-13 17S7 30 7 20 12 3 20 3z', lights:[[16,5],[24,5]],
+      draw:()=>[[9,9],[31,9],[9,31],[31,31]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${W_}"/><circle cx="${x}" cy="${y}" r="3.2" fill="#6FE3FF" class="gx-glow"/><circle cx="${x}" cy="${y}" r="1.4" fill="#fff"/>`).join('')
+        +`<path d="M20 3c8 0 13 7 13 17s-5 17-13 17S7 30 7 20 12 3 20 3z" fill="${R_}" stroke="${W_}" stroke-width="1.4"/><path d="M12 22c2 6 5 9 8 9s6-3 8-9" fill="none" stroke="${W_}" stroke-width="1" opacity=".5"/><ellipse cx="20" cy="14" rx="6" ry="7.5" fill="#9FD3F2" stroke="${W_}" stroke-width="1.2"/><path d="M17 10.5c1-1.5 2.5-2 4-2" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="15" r="2.2" fill="${EYE}"/><path d="M14 30h12" stroke="#6FE3FF" stroke-width="1.6" stroke-linecap="round" class="gx-glow"/>`},
+    'm-titan':{hull:'M13 6h14l3 3v23l-3 3H13l-3-3V9z', lights:[[14.5,6.5],[25.5,6.5]],
+      draw:()=>`<rect x="2.5" y="4" width="8" height="32" rx="3.5" fill="${W_}"/><rect x="29.5" y="4" width="8" height="32" rx="3.5" fill="${W_}"/>`+Array.from({length:9},(_,i)=>`<path d="M3.5 ${7+i*3.3}h6M30.5 ${7+i*3.3}h6" stroke="rgba(255,255,255,.28)" stroke-width="1.1"/>`).join('')
+        +`<path d="M13 6h14l3 3v23l-3 3H13l-3-3V9z" fill="${R_}" stroke="${W_}" stroke-width="1.5" stroke-linejoin="round"/><path d="M10.5 13h19M10.5 28h19" stroke="${W_}" stroke-width="1" opacity=".5"/><circle cx="12.5" cy="10" r=".8" fill="${W_}"/><circle cx="27.5" cy="10" r=".8" fill="${W_}"/><circle cx="12.5" cy="31" r=".8" fill="${W_}"/><circle cx="27.5" cy="31" r=".8" fill="${W_}"/>`
+        +`<circle cx="20" cy="20.5" r="6.5" fill="${R_}" stroke="${W_}" stroke-width="1.5"/><circle cx="20" cy="20.5" r="3.5" fill="none" stroke="${W_}" stroke-width=".8" opacity=".6"/>${lens(20,20.5,2.3)}<rect x="14" y="6" width="3" height="2.4" rx=".6" fill="#FFF3B0"/><rect x="23" y="6" width="3" height="2.4" rx=".6" fill="#FFF3B0"/>`}
+  };
+  // The whole rover body for a garage (model, upgrades, gear and stickers). armed = tank lessons: a cannon instead of the nose.
+  function body(g=garage, armed=false){
+    const M=MODELS[g.model]||MODELS['m-classic'], mk=mkOf(g);
+    let out=M.draw();
+    if(mk>=2) out+=`<rect x="18.8" y="${g.model==='m-classic'?21.5:g.model==='m-titan'?27.5:g.model==='m-hover'?23:29}" width="2.4" height="${g.model==='m-classic'?9:4.5}" rx="1" fill="#fff" opacity=".7"/>`
+      + M.lights.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#FFE14D" opacity=".35"/><circle cx="${x}" cy="${y}" r="1.6" fill="#FFF7C2"/>`).join('');
+    if(mk>=3) out+=`<path d="${M.hull}" fill="none" stroke="${GOLD}" stroke-width="1.1" stroke-linejoin="round"/><circle cx="20" cy="${g.model==='m-hover'?33:g.model==='m-classic'?29.5:33.5}" r="1.6" fill="#E0483B" class="gx-pulse"/>`;
+    if(armed) out+=`<rect x="17.8" y="0.5" width="4.4" height="13" rx="1.4" fill="${W_}"/>`;
+    else if(M.nose) out+=`<path d="M20 2.5 25 8.5H15z" fill="${R_}" stroke="${W_}" stroke-width="1.5" stroke-linejoin="round"/>`;
+    return out + overlay(g);
+  }
   const overlay = (g=garage) => (STICKERS[g.sticker]||'') + (TOPS[g.top]||'');
   const vars = (g=garage) => `--rover:${ITEM[g.paint].c};--wheel:${ITEM[g.wheels].c}` + (ITEM[g.trail].c?`;--trail:${ITEM[g.trail].c}`:'');
   // Put the rover's look on a board rover: colours on the sprite, extras inside the turning part so they turn with it.
@@ -109,43 +156,48 @@
     if(!sprite) return;
     sprite.setAttribute('style', (sprite.getAttribute('style')||'').replace(/--(rover|wheel|trail):[^;]*;?/g,'') + ';' + vars());
     const svg=inner && inner.querySelector('svg'); if(!svg) return;
-    svg.querySelectorAll('.gx').forEach(e=>e.remove());
-    const g=document.createElementNS('http://www.w3.org/2000/svg','g'); g.setAttribute('class','gx'); g.innerHTML=overlay(); svg.appendChild(g);
+    if(!svg.dataset.armed) svg.dataset.armed = (svg.getAttribute('aria-label')||'').includes('tank') ? '1' : '0';
+    svg.setAttribute('viewBox','0 0 40 40'); svg.innerHTML=body(garage, svg.dataset.armed==='1');
     svg.style.overflow='visible';
     const board=sprite.closest('.board'); if(board) board.style.setProperty('--trail', ITEM[garage.trail].c || '');
   }
   // A whole rover picture (facing up unless turned), for the shop, mission track and medal book.
   function roverSvg(g=garage, turn=0, cls=''){
-    return `<svg class="${cls}" viewBox="-2 -2 44 44" style="${vars(g)};overflow:visible" aria-hidden="true"><g transform="rotate(${turn} 20 20)"><rect x="6" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="27" y="9" width="7" height="23" rx="3.5" fill="var(--wheel)"/><rect x="10.5" y="10" width="19" height="22" rx="5.5" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5"/><circle cx="20" cy="16" r="4.4" fill="#fff"/><circle cx="20" cy="15" r="2.2" fill="#1C292C"/><path d="M20 2.5 25 8.5H15z" fill="var(--rover)" stroke="var(--wheel)" stroke-width="1.5" stroke-linejoin="round"/>${overlay(g)}</g></svg>`;
+    return `<svg class="${cls}" viewBox="-2 -2 44 44" style="${vars(g)};overflow:visible" aria-hidden="true"><g transform="rotate(${turn} 20 20)">${body(g)}</g></svg>`;
   }
 
   // ---------- shop ----------
-  let tab='paint', armed=null;
+  let tab='model', armed=null;
   function swatch(i){
+    if(i.slot==='model') return roverSvg({...garage, model:i.id, own:i.id===garage.model?garage.own:[]}, 0, 'gmini');
+    if(i.slot==='upgrade') return roverSvg({...garage, model:i.model, own:[i.model, i.model+'-2', ...(i.mk===3?[i.model+'-3']:[])]}, 0, 'gmini');
     if(i.slot==='paint'||i.slot==='wheels') return `<i class="gsw" style="background:${i.c}"></i>`;
     if(i.slot==='trail') return `<i class="gsw gtr" style="background:${i.c||'var(--muted)'}"></i>`;
     const g={...garage, paint:'p-orange', wheels:'w-dark', top:i.slot==='top'?i.id:'t-none', sticker:i.slot==='sticker'?i.id:'s-none'};
     return roverSvg(g, 0, 'gmini');
   }
   function render(box, progress, onChange){
-    const bal=balance(progress), it=SHOP[tab].items;
+    const bal=balance(progress);
+    const it = tab==='model' ? [...SHOP.model.items, ...(UPGRADES[garage.model]||[])] : SHOP[tab].items;
     box.innerHTML=`<div class="gshop">
       <div class="gside"><div class="gstage">${roverSvg(garage, 90, 'gbig')}<div class="gdots"><i></i><i></i><i></i></div></div>
         <p class="gbal">🪙 <b>${bal}</b> Rover coins</p>
         <p class="gnote">Earn coins with mission medals (Easy ${MEDAL_COINS.easy}, Medium ${MEDAL_COINS.medium}, Hard ${MEDAL_COINS.hard}) and ${STAR3_COINS} for every 3-star puzzle. Shop items change how your rover looks, not how it drives.</p></div>
       <div class="gmain"><div class="gtabs" role="tablist">${SLOTS.map(s=>`<button class="gtab${s===tab?' on':''}" role="tab" aria-selected="${s===tab}" data-tab="${s}">${SHOP[s].title}</button>`).join('')}</div>
         <div class="gitems">${it.map(i=>{
-          const own=i.price===0||garage.own.includes(i.id), on=garage[i.slot]===i.id, need=i.price-bal;
-          const label = on ? '✓ Wearing' : own ? 'Use' : armed===i.id ? `Buy for ${i.price}?` : need>0 ? `🪙 ${i.price}` : `🪙 ${i.price}`;
-          return `<button class="gitem${on?' on':''}${!own&&need>0?' poor':''}${armed===i.id?' armed':''}" data-id="${i.id}" ${!own&&need>0?`title="You need ${need} more coins"`:''}>${swatch(i)}<b>${i.name}</b><small>${label}${!own&&need>0?`<br>need ${need} more`:''}</small></button>`;
+          const own=i.price===0||garage.own.includes(i.id), up=i.slot==='upgrade', locked=up && !garage.own.includes(i.req);
+          const on = up ? own : garage[i.slot]===i.id, need=i.price-bal;
+          const label = up&&own ? '✓ Installed' : on ? '✓ Wearing' : own ? 'Use' : locked ? 'Get Mk II first' : armed===i.id ? `Buy for ${i.price}?` : `🪙 ${i.price}`;
+          return `<button class="gitem${on?' on':''}${up?' gup':''}${(!own&&need>0)||locked?' poor':''}${armed===i.id?' armed':''}" data-id="${i.id}" ${!own&&need>0?`title="You need ${need} more coins"`:''}>${swatch(i)}<b>${up?'⬆ ':''}${i.name}</b>${i.about?`<small class="gabout">${i.about}</small>`:''}<small>${label}${!own&&!locked&&need>0?`<br>need ${need} more`:''}</small></button>`;
         }).join('')}</div></div></div>`;
     box.querySelectorAll('.gtab').forEach(b=>b.onclick=()=>{ tab=b.dataset.tab; armed=null; render(box,progress,onChange) });
     box.querySelectorAll('.gitem').forEach(b=>b.onclick=()=>{
       const i=ITEM[b.dataset.id], own=i.price===0||garage.own.includes(i.id);
-      if(own){ garage[i.slot]=i.id; armed=null; save(); }
+      if(i.slot==='upgrade' && (own || !garage.own.includes(i.req))){ armed=null; }
+      else if(own){ garage[i.slot]=i.id; armed=null; save(); }
       else if(balance(progress)<i.price){ armed=null; }
       else if(armed!==i.id){ armed=i.id; }
-      else { garage.own.push(i.id); garage[i.slot]=i.id; armed=null; save(); if(window.Sfx) Sfx.play('collect'); }
+      else { garage.own.push(i.id); if(i.slot!=='upgrade') garage[i.slot]=i.id; armed=null; save(); if(window.Sfx) Sfx.play(i.price>=400?'win':'collect'); }
       render(box,progress,onChange); if(onChange) onChange();
       const again=box.querySelector(`.gitem[data-id="${i.id}"]`); if(again) again.focus();
     });
@@ -175,12 +227,19 @@
   .gsw{display:block;width:40px;height:40px;border-radius:50%;border:2px solid var(--line)}
   .gtr{width:14px;height:14px;margin:13px 0;box-shadow:20px 0 0 -2px var(--panel),-20px 0 0 -2px var(--panel)}
   .gmini{width:44px;height:44px}
+  .gitem small.gabout{font-size:11px;color:var(--muted)}
+  .gitem.gup{border-style:dashed}
+  .gx-pulse{animation:gxpulse 1s ease-in-out infinite alternate}
+  .gx-glow{animation:gxglow 1.2s ease-in-out infinite alternate}
+  @keyframes gxpulse{from{opacity:1}to{opacity:.2}}
+  @keyframes gxglow{from{opacity:1}to{opacity:.55}}
+  @media (prefers-reduced-motion:reduce){ .gx-pulse,.gx-glow{animation:none} }
   .dialog.gshop-dlg{max-width:760px}
   .board .sprite.trail.step i{background:var(--trail,var(--muted))}
   .coinpill{background:var(--coin);color:#2A1E00;border-radius:6px;padding:0 5px;font-size:11px}
   @media (max-width:600px){ .gshop{grid-template-columns:1fr} .gstage{height:120px} }`;
   const st=document.createElement('style'); st.textContent=css; document.head.appendChild(st);
 
-  window.Garage = {SHOP, ITEM, MEDAL_COINS, STAR3_COINS, earned, spent, balance, dress, roverSvg, vars, overlay, render, mergeCloud, reset,
+  window.Garage = {SHOP, ITEM, UPGRADES, MODELS, body, MEDAL_COINS, STAR3_COINS, earned, spent, balance, dress, roverSvg, vars, overlay, render, mergeCloud, reset,
     get state(){ return garage }};
 })();
