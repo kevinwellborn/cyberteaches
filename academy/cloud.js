@@ -353,14 +353,22 @@
   };
 
   // Digital Citizenship Classroom Edition (academy/digcit/, middle school): same shape, in its own field dct = {stars, reviews}.
-  Cloud.saveDct = async ({stars, reviews}) => {
+  // pals = the student's CyberPals (academy/digcit/pals.js): [{s, c, l, evo, at}], one per finished lesson.
+  Cloud.saveDct = async ({stars, reviews, pals}) => {
     if(!Cloud.user) return;
     const uid = Cloud.user.uid, base = who(), dct = reviews ? {stars, reviews} : {stars};
+    if(pals) dct.pals = pals;
     await db.collection('users').doc(uid).set({...base, dct}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
     if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, dct}, {merge: true});
     Cloud.profile = {...Cloud.profile, dct: {...((Cloud.profile || {}).dct || {}), ...dct}};
   };
+
+  // CyberPals Class Quest board (classes/{code}/palBoard/{uid}): a short name and the student's pals as short strings
+  // 'lesson:species:color' (+ ':e' when evolved). Classmates and the teacher read it to add up the class goal.
+  Cloud.savePalBoard = (code, pals) => db.collection('classes').doc(code).collection('palBoard').doc(Cloud.user.uid)
+    .set({name: shortName(who().name), pals, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+  Cloud.getPalBoard = code => db.collection('classes').doc(code).collection('palBoard').get().then(s => s.docs.map(d => ({uid: d.id, ...d.data()})));
 
   // Review and study guide scores go to the student's record AND the class roster row the teacher reads, in ONE commit,
   // so the student can never have a score that the teacher doesn't see (2026-12-14: some scores reached users/{uid}
