@@ -303,9 +303,11 @@
   // AP Cybersecurity Classroom Edition (academy/apcyber/): stars per challenge in their own field (cy.stars = {'1.1-3': 3, ...}).
   // The course page batches changes (a save at most every few seconds, and when the page is hidden), so a lesson costs only a few writes.
   // AP Cybersecurity Classroom Edition progress: cy.stars (challenge stars) and cy.reviews (unit review quiz {best, last, tries, at}).
-  Cloud.saveCy = async ({stars, reviews}) => {
+  // ctf = Capture the Flag results {u1: {'c1-1': {p: points, h: 1 if the hint was used, t: time}}} (academy/apcyber/ctf.js).
+  Cloud.saveCy = async ({stars, reviews, ctf}) => {
     if(!Cloud.user) return;
     const uid = Cloud.user.uid, base = who(), cy = reviews ? {stars, reviews} : {stars};
+    if(ctf && Object.keys(ctf).length) cy.ctf = ctf;
     await db.collection('users').doc(uid).set({...base, cy}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
     if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, cy}, {merge: true});
