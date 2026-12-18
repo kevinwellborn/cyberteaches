@@ -389,8 +389,9 @@ body{border-top:8px solid var(--lv,var(--accent))}
 <div id="modal"></div>
 
 <script src="course.js?v=30"></script>
-<script src="missions.js?v=2"></script>
+<script src="missions.js?v=3"></script>
 <script src="garage.js?v=1"></script>
+<script src="movie.js?v=1"></script>
 <script src="firebase-config.js"></script>
 <script src="cloud.js?v=43"></script>
 <script src="/academy/assigned.js?v=4" data-course="rover"></script>
@@ -1389,6 +1390,8 @@ function openMedalBook(){
   const m=$('#modal');
   m.innerHTML=`<div class="scrim"><div class="dialog mbook-dlg" role="dialog" aria-modal="true" aria-labelledby="mbt"><h2 id="mbt" style="font-size:26px">🏅 My Medal Book</h2>${Missions.medalBook(progress)}<div class="acts" style="margin-top:14px"><button class="btn primary" id="mbClose">Close</button></div></div></div>`;
   $('#mbClose').onclick=()=>{ m.innerHTML='' }; $('#mbClose').focus();
+  if(window.MissionMovie) m.querySelectorAll('.mbk.got').forEach(f=>{ f.tabIndex=0; f.style.cursor='pointer'; f.title+=' · click to watch the mission movie';
+    const go=()=>MissionMovie.play(+f.dataset.unit, f.dataset.level, {closeLabel:'Close'}); f.onclick=go; f.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go() } } });
 }
 function showWin(stars, used, target, promoted){
   const track=levelsOf(L.level), at=track.indexOf(L), nextL=track[at+1], last=!nextL, unitEnd = !last && nextL.unit!==L.unit;
@@ -1413,11 +1416,14 @@ function showWin(stars, used, target, promoted){
     <p>${msg}${extra}</p>
     ${certLine}
     ${coinLine}
-    <div class="acts">${mDone?'<button class="btn" id="medalBtn">🏅 Medal book</button>':''}<button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
+    <div class="acts">${mDone&&window.MissionMovie?'<button class="btn" id="movieBtn">🎬 Watch the movie</button>':''}${mDone?'<button class="btn" id="medalBtn">🏅 Medal book</button>':''}<button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
   const close=()=>{ m.innerHTML='' };
   $('#again').onclick=()=>{ close(); world.reset(); if(L.drive){ program=[]; changed() } };
   $('#nextBtn').onclick=()=>{ close(); location.hash = last ? 'home' : 'puzzle-'+nextL.n };
   if(mDone) $('#medalBtn').onclick=openMedalBook;
+  const movieLvl=L.level, movieUnit=L.unit;
+  if(mDone && window.MissionMovie){ $('#movieBtn').onclick=()=>MissionMovie.play(movieUnit, movieLvl, {closeLabel:'Close'});
+    MissionMovie.play(movieUnit, movieLvl, {onDone:()=>{ const b=$('#nextBtn'); if(b) b.focus() }}) }   // mission movie plays first (movie.js)
   if($('#shopBtn')) $('#shopBtn').onclick=openShop;
   if(window.Missions) Missions.animate(m);
   $('#nextBtn').focus();

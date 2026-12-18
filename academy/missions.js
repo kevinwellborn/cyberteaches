@@ -182,8 +182,8 @@
     const names = typeof LEVEL_NAMES!=='undefined' ? LEVEL_NAMES : {easy:'Easy',medium:'Medium',hard:'Hard'};
     const cells = Object.keys(MISSIONS).map(Number).map(n=>{
       const m=MISSIONS[n], lv=bestLevel(progress,n);
-      return `<figure class="mbk${lv?' got':''}" title="${lv?m.badge+' ('+names[lv]+')':'Finish Lesson '+n+' to earn this medal'}">
-        ${badgeSvg(n, lv||'hard', 58)}<figcaption><b>${lv?m.badge:'???'}</b><small>L${n} · ${m.name}${lv?' · '+names[lv]:''}</small></figcaption></figure>`;
+      return `<figure class="mbk${lv?' got':''}" data-unit="${n}" data-level="${lv||''}" title="${lv?m.badge+' ('+names[lv]+')':'Finish Lesson '+n+' to earn this medal'}">
+        ${badgeSvg(n, lv||'hard', 58)}<figcaption><b>${lv?m.badge:'???'}</b><small>L${n} · ${m.name}${lv?' · '+names[lv]:''}</small>${lv&&window.MissionMovie?'<small class="mbk-play">🎬 Watch movie</small>':''}</figcaption></figure>`;
     }).join('');
     return `<p class="mbk-sum"><b>${earnedCount(progress)}</b> of ${Object.keys(MISSIONS).length} medals collected. Finish every puzzle in a lesson to complete its mission and earn its medal. The ribbon shows the hardest level you finished.</p><div class="mbook">${cells}</div>`;
   }
@@ -229,6 +229,7 @@
   .mbk.got{border-color:var(--coin);background:linear-gradient(180deg,rgba(233,178,27,.14),transparent)}
   .mbk:not(.got) .mbadge{filter:grayscale(1) brightness(.75);opacity:.35}
   .mbk figcaption b{display:block;font-size:13px;line-height:1.2}
+  .mbk .mbk-play{color:var(--accent);font-weight:800}
   .mbk figcaption small{display:block;font-size:11px;color:var(--muted);line-height:1.25;margin-top:2px}
   .dialog.mbook-dlg{max-width:760px}
   @keyframes mdrive{from{left:0}to{left:calc(100% - 150px)}}
