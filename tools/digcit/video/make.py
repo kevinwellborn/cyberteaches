@@ -27,7 +27,7 @@ CASTS = {
         'wall': ('#EAF1FB', '#D7E4F7'), 'floor': '#C9D6EA'},
   # Kevin's pick (2026-12-17): cast A look with ElevenLabs voices, a kid voice for Jay and a robot voice for Bit.
   'E': {'kid': dict(name='Jay', voice='af_heart', pitch=1.12, eleven=os.environ.get('ELEVEN_KID', ''), kind='human', skin='#A86B45', hair='#2B1B14', style='puffs', shirt='#F2B33D', pants='#2F3E73', color='#E9A11B'),
-        'helper': dict(name='Bit', voice='am_michael', eleven=os.environ.get('ELEVEN_BIT', ''), robot=os.environ.get('ELEVEN_BIT_FX', '1') == '1', kind='robot', body='#4F7FE8', color='#5B8DEF'),
+        'helper': dict(name='Bit', voice='am_michael', eleven=os.environ.get('ELEVEN_BIT', ''), robot=True, kind='robot', look='logo', body='#22406A', color='#3CC59A'),
         'wall': ('#EAF1FB', '#D7E4F7'), 'floor': '#C9D6EA'},
   'B': {'kid': dict(name='Leo', voice='am_puck', speed=1.02, kind='human', skin='#F1C6A0', hair='#6B3E1E', style='short', shirt='#2E9363', pants='#3A3A4A', color='#2E9363'),
         'helper': dict(name='Nova', voice='bf_emma', speed=1.0, kind='human', skin='#6B4226', hair='#1A1110', style='long', shirt='#7B4FD6', pants='#1F2A44', color='#8B5CF6', tall=True),
@@ -158,13 +158,69 @@ def draw_robot(c, mouth, blink, gesture, side):
         d.rounded_rectangle([cx - 56, my - h // 2, cx + 56, my + h // 2 + 6], 12, fill=glow)
     return im.resize((CW, CH), Image.LANCZOS)
 
+def draw_logo_robot(c, mouth, blink, gesture, side):
+    """Bit in the CyberTeaches logo look: graduation cap, shield body (navy half with circuit lines, green-to-blue half
+    with an open book)."""
+    S = 2; w, h = CW * S, CH * S
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    navy, navy2, teal, cyan, blue, glow = rgb('#22406A'), rgb('#18304F'), rgb('#3CC59A'), rgb('#14CFE0'), rgb('#1A9AD6'), rgb('#3EF0D0')
+    cx = 360; toward = 1 if side == 'left' else -1
+    # arms (behind the body)
+    def arm(sh, out, raised):
+        hand = (sh[0] + out * 170, sh[1] - 170) if raised else (sh[0] + out * 45, sh[1] + 250)
+        thick(d, sh, hand, 46, navy); d.ellipse([hand[0] - 40, hand[1] - 40, hand[0] + 40, hand[1] + 40], fill=teal, outline=navy2, width=8)
+    arm((cx - 165, 640), -1, gesture and toward == -1); arm((cx + 165, 640), 1, gesture and toward == 1)
+    # glow under the shield point (it floats)
+    g = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([cx - 70, 1010, cx + 70, 1090], fill=(62, 240, 208, 150))
+    im.alpha_composite(g.filter(ImageFilter.GaussianBlur(14))); d = ImageDraw.Draw(im)
+    # shield body: left half navy, right half green -> blue, white gap in the middle like the logo
+    def qb(p0, p1, p2, n=24): return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in [k / n for k in range(n + 1)]]
+    top = qb((cx - 200, 575), (cx - 90, 560), (cx - 8, 520)) + qb((cx + 8, 520), (cx + 90, 560), (cx + 200, 575))
+    right = qb((cx + 205, 600), (cx + 210, 880), (cx, 1040)); left = qb((cx, 1040), (cx - 210, 880), (cx - 205, 600))
+    mask = Image.new('L', (w, h), 0); ImageDraw.Draw(mask).polygon(top + right + left, fill=255)
+    grad = Image.new('RGBA', (w, h)); gd = ImageDraw.Draw(grad)
+    for y in range(500, 1060):
+        t = (y - 520) / 520; t = max(0, min(1, t)); gd.line([(cx, y), (w, y)], fill=tuple(round(teal[i] * (1 - t) + blue[i] * t) for i in range(3)) + (255,))
+    gd.rectangle([0, 0, cx - 6, h], fill=navy); gd.rectangle([cx - 6, 0, cx + 6, h], fill=(0, 0, 0, 0))
+    body = Image.new('RGBA', (w, h), (0, 0, 0, 0)); body.paste(grad, (0, 0), mask); im.alpha_composite(body); d = ImageDraw.Draw(im)
+    # circuit lines on the navy half
+    for (x0, y0, x1, y1, x2, y2, col) in [(cx - 150, 640, cx - 150, 700, cx - 70, 760, cyan), (cx - 95, 600, cx - 95, 690, cx - 95, 900, teal), (cx - 40, 660, cx - 40, 740, cx - 40, 960, blue)]:
+        d.line([(x0, y0), (x1, y1), (x2, y2)], fill=col, width=12, joint='curve')
+        d.ellipse([x0 - 22, y0 - 22, x0 + 22, y0 + 22], outline=col, width=10)
+    # open book on the green half
+    bx, by = cx + 110, 720
+    for sgn in (-1, 1):
+        d.polygon([(bx, by + 20), (bx + sgn * 80, by - 10), (bx + sgn * 80, by + 110), (bx, by + 140)], fill=rgb('#7FF2E0'), outline=rgb('#FFFFFF'))
+        d.line([(bx, by + 20), (bx + sgn * 80, by - 10), (bx + sgn * 80, by + 110), (bx, by + 140)], fill=rgb('#FFFFFF'), width=8, joint='curve')
+    d.line([(bx, by + 20), (bx, by + 140)], fill=rgb('#FFFFFF'), width=8)
+    # neck + head
+    d.rounded_rectangle([cx - 45, 470, cx + 45, 540], 12, fill=navy2)
+    for x in (cx - 222, cx + 222): d.ellipse([x - 34, 290, x + 34, 358], fill=teal, outline=navy2, width=8)
+    d.rounded_rectangle([cx - 210, 175, cx + 210, 490], 90, fill=navy, outline=navy2, width=10)
+    d.rounded_rectangle([cx - 165, 215, cx + 165, 450], 60, fill=rgb('#0C1A2E'))
+    ex = 18 * toward
+    for x in (cx - 70, cx + 70):
+        if blink: thick(d, (x - 32 + ex, 310), (x + 32 + ex, 310), 14, glow)
+        else: d.rounded_rectangle([x - 28 + ex, 265, x + 28 + ex, 350], 28, fill=glow)
+    my = 400
+    if mouth == 0: d.arc([cx - 58, my - 56, cx + 58, my + 14], 25, 155, fill=glow, width=12)
+    else:
+        hh = [0, 14, 28, 42][mouth]; d.rounded_rectangle([cx - 54, my - hh // 2, cx + 54, my + hh // 2 + 6], 12, fill=glow)
+    # graduation cap with a green tassel
+    d.chord([cx - 175, 110, cx + 175, 250], 180, 360, fill=navy2)
+    d.rectangle([cx - 175, 150, cx + 175, 185], fill=navy2)
+    d.polygon([(cx, 40), (cx + 290, 125), (cx, 205), (cx - 290, 125)], fill=navy)
+    tx = cx + 250; d.line([(cx, 125), (tx, 140)], fill=teal, width=8); d.line([(tx, 140), (tx, 240)], fill=teal, width=10)
+    d.ellipse([tx - 16, 228, tx + 16, 260], fill=teal); d.polygon([(tx - 18, 255), (tx + 18, 255), (tx + 26, 320), (tx - 26, 320)], fill=teal)
+    return im.resize((CW, CH), Image.LANCZOS)
+
 class Actor:
     def __init__(self, c, side):
         self.c, self.side, self.cache = c, side, {}
     def sprite(self, mouth, blink, gesture):
         k = (mouth, blink, gesture)
         if k not in self.cache:
-            f = draw_robot if self.c['kind'] == 'robot' else draw_human
+            f = draw_logo_robot if self.c.get('look') == 'logo' else draw_robot if self.c['kind'] == 'robot' else draw_human
             self.cache[k] = f(self.c, mouth, blink, gesture, self.side)
         return self.cache[k]
 
