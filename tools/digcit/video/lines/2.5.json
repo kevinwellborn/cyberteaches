@@ -1,0 +1,118 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, my new flashlight app wants to see my contacts and my location. Is that normal?"
+ },
+ {
+  "who": "helper",
+  "text": "Good question, Jay! Today we're learning about app permissions."
+ },
+ {
+  "who": "helper",
+  "text": "When you open an app, it may ask to use parts of your device."
+ },
+ {
+  "who": "helper",
+  "text": "Your location."
+ },
+ {
+  "who": "helper",
+  "text": "Your camera and microphone."
+ },
+ {
+  "who": "helper",
+  "text": "Your contacts and photos."
+ },
+ {
+  "who": "helper",
+  "text": "And notifications."
+ },
+ {
+  "who": "helper",
+  "text": "A permission is like a key to one room of your house. Only hand out keys the app really needs."
+ },
+ {
+  "who": "kid",
+  "text": "I wouldn't give a stranger keys to every room!"
+ },
+ {
+  "who": "helper",
+  "text": "Ask, does this permission match what the app does?"
+ },
+ {
+  "who": "helper",
+  "text": "A map app needs your location. A video call app needs the camera and microphone."
+ },
+ {
+  "who": "helper",
+  "text": "But a flashlight app doesn't need your contacts. And a calculator doesn't need the camera."
+ },
+ {
+  "who": "kid",
+  "text": "So my flashlight app should only get the camera light."
+ },
+ {
+  "who": "helper",
+  "text": "Right. If a permission doesn't make sense, choose don't allow. Most apps still work."
+ },
+ {
+  "who": "helper",
+  "text": "For location, many phones give you choices. Always means the app can see where you are all the time."
+ },
+ {
+  "who": "helper",
+  "text": "Only while using the app means it sees your location only when it's open. That's usually the best choice."
+ },
+ {
+  "who": "helper",
+  "text": "Or never."
+ },
+ {
+  "who": "helper",
+  "text": "You can also turn off precise location, so the app only knows your general area."
+ },
+ {
+  "who": "kid",
+  "text": "Only while using. Got it!"
+ },
+ {
+  "who": "kid",
+  "text": "Why do apps ask for so much anyway?"
+ },
+ {
+  "who": "helper",
+  "text": "Many free apps make money by collecting data about you and showing ads. So they may ask for more than they need."
+ },
+ {
+  "who": "helper",
+  "text": "Check your settings every few months and turn off permissions you don't need."
+ },
+ {
+  "who": "helper",
+  "text": "And ask a parent before downloading new apps."
+ },
+ {
+  "who": "helper",
+  "text": "Tip. Read the permission request before you tap allow. It only takes a few seconds."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Permissions are keys to parts of your device."
+ },
+ {
+  "who": "helper",
+  "text": "Only allow what the app really needs."
+ },
+ {
+  "who": "helper",
+  "text": "For location, pick only while using the app."
+ },
+ {
+  "who": "helper",
+  "text": "And check your settings every few months."
+ },
+ {
+  "who": "kid",
+  "text": "I'm taking back my flashlight's extra keys! Let's go try the challenges!"
+ }
+]

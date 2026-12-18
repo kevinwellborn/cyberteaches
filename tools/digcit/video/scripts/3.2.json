@@ -1,0 +1,258 @@
+{
+ "id": "3.2",
+ "title": "Be an Upstander",
+ "unit": 3,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, people in my chat are being mean to someone. But I'm not the one doing it."
+    ],
+    [
+     "helper",
+     "That's when you get to choose, {kid}. Today we're learning to be an upstander."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Bystander or upstander?",
+    "cols": [
+     [
+      "BYSTANDER",
+      "#C2412F"
+     ],
+     [
+      "UPSTANDER",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Sees it and does nothing"
+     ],
+     [
+      0,
+      "Likes, shares or laughs"
+     ],
+     [
+      1,
+      "Sees it and helps"
+     ],
+     [
+      1,
+      "Takes the audience away"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "When cyberbullying happens, most people are not the bully or the target. They're watching."
+    ],
+    [
+     "helper",
+     "A bystander sees it and does nothing. Or joins in by liking, sharing, or laughing.",
+     2
+    ],
+    [
+     "helper",
+     "An upstander sees it and does something to help, in a safe way.",
+     4
+    ],
+    [
+     "helper",
+     "Bullies usually want an audience. Upstanders take the audience away."
+    ],
+    [
+     "kid",
+     "So I can make it stop just by not being the audience!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "What would you do?",
+    "group": "Art club chat",
+    "msgs": [
+     [
+      "ryn",
+      "Omar's drawing is so ugly lol",
+      "#D97E16"
+     ],
+     [
+      "bee_t",
+      "haha",
+      "#C2417A"
+     ],
+     [
+      "ryn",
+      "he should quit art club",
+      "#D97E16"
+     ],
+     [
+      "You",
+      "...",
+      "#3B5BDB"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Here's a chat. Ryn is making fun of Omar's drawing.",
+     1
+    ],
+    [
+     "helper",
+     "Bee laughs. Then Ryn says Omar should quit.",
+     3
+    ],
+    [
+     "helper",
+     "Now it's your turn to type.",
+     4
+    ],
+    [
+     "kid",
+     "It's hard. What if I'm the next target?"
+    ],
+    [
+     "helper",
+     "Lots of people feel that way. Or they think someone else will help. When everyone waits, nobody acts. You can be the one who does."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Safe ways to help",
+    "items": [
+     [
+      "trash",
+      "Don't join in: no likes, shares or laughs"
+     ],
+     [
+      "heart",
+      "Reach out privately: \"Are you OK?\""
+     ],
+     [
+      "speech",
+      "Say \"Not cool\" if it feels safe"
+     ],
+     [
+      "rules",
+      "Report it and tell a trusted adult"
+     ]
+    ],
+    "color": "#2E9363"
+   },
+   "lines": [
+    [
+     "helper",
+     "You don't have to be brave in front of everyone. First, don't join in.",
+     1
+    ],
+    [
+     "helper",
+     "Reach out privately to the person being hurt. That wasn't OK. Are you alright?",
+     2
+    ],
+    [
+     "helper",
+     "If it feels safe, say something like, not cool, let's stop. Or change the subject.",
+     3
+    ],
+    [
+     "helper",
+     "And report it on the app and tell a trusted adult.",
+     4
+    ],
+    [
+     "helper",
+     "Your safety comes first. A private message and telling an adult still help a lot."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Words that help",
+    "user": "{kidlow}_draws",
+    "text": "Hey Omar, I saw those comments. That wasn't fair. I really like your art. Want to sit together at lunch?",
+    "verdict": [
+     "KIND",
+     "Specific, private, and helpful."
+    ],
+    "plain": true
+   },
+   "lines": [
+    [
+     "kid",
+     "Here's what I'd send Omar."
+    ],
+    [
+     "helper",
+     "That's perfect. It's kind, it's specific, and it's private.",
+     1
+    ],
+    [
+     "kid",
+     "A kind message can make a huge difference to someone who feels alone."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Bystanders watch. Upstanders help.",
+     "Bullies want an audience; take it away.",
+     "Reach out privately and tell an adult.",
+     "Your safety comes first."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Bystanders watch. Upstanders help.",
+     1
+    ],
+    [
+     "helper",
+     "Bullies want an audience, so take it away.",
+     2
+    ],
+    [
+     "helper",
+     "Reach out privately, and tell an adult.",
+     3
+    ],
+    [
+     "helper",
+     "And your safety always comes first.",
+     4
+    ],
+    [
+     "kid",
+     "I'm going to be an upstander! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

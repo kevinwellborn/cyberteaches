@@ -1,0 +1,238 @@
+{
+ "id": "4.3",
+ "title": "Edited Photos and AI Fakes",
+ "unit": 4,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, look! A giant shark swimming down a city street! Eighty eight thousand likes!"
+    ],
+    [
+     "helper",
+     "That's wild, {kid}. But is it real? Today we're learning about edited photos and AI fakes."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Not every photo is real",
+    "items": [
+     [
+      "camera",
+      "Filters change colors and smooth skin"
+     ],
+     [
+      "trash",
+      "Editing adds or removes people and things"
+     ],
+     [
+      "eye",
+      "Cropping hides part of the story"
+     ],
+     [
+      "star",
+      "AI can make brand-new fake images and voices"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Photos and videos can be changed in many ways. Filters change colors, smooth skin, or add effects.",
+     1
+    ],
+    [
+     "helper",
+     "Editing can add or remove people and objects.",
+     2
+    ],
+    [
+     "helper",
+     "Cropping can hide part of the story, like the crowd outside the frame.",
+     3
+    ],
+    [
+     "helper",
+     "And AI tools can now create brand new images, voices, and videos of things that never happened.",
+     4
+    ],
+    [
+     "helper",
+     "Not all editing is bad. Fixing the lighting is fine. But edits that trick people can cause harm."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Deepfakes",
+    "items": [
+     [
+      "user",
+      "AI makes a real person seem to say or do things"
+     ],
+     [
+      "bell",
+      "Used for lies, scams and bullying"
+     ],
+     [
+      "shield",
+      "Never fake a real classmate or teacher"
+     ]
+    ],
+    "color": "#C2412F"
+   },
+   "lines": [
+    [
+     "helper",
+     "A deepfake is a video, picture, or voice made with AI so it looks like a real person said or did something they never did.",
+     1
+    ],
+    [
+     "helper",
+     "Deepfakes can spread lies, scam people, like a fake voice asking for money, or bully someone.",
+     2
+    ],
+    [
+     "helper",
+     "Never make or share a fake image of a real classmate, teacher, or anyone else. It's a form of cyberbullying, and it can even be against the law.",
+     3
+    ],
+    [
+     "kid",
+     "That's serious."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Spot the clues",
+    "user": "@wow_world_pics",
+    "text": "(A giant shark swimming down a city street) This happened in the city today!!! NOBODY is talking about it",
+    "verdict": [
+     "CHECK IT",
+     "Shocking, no source, one account."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's look for clues. Strange hands, fingers, or teeth. Blurry or bent backgrounds. Signs with scrambled text."
+    ],
+    [
+     "helper",
+     "Lighting or shadows that don't match. And in videos, lips that don't match the words, or a robotic voice."
+    ],
+    [
+     "kid",
+     "And it says nobody is talking about it. But a giant shark would be on every news site!"
+    ],
+    [
+     "helper",
+     "Great thinking. A shocking image with no source, from only one account, is a big clue.",
+     1
+    ],
+    [
+     "helper",
+     "But AI gets better every year, so clues don't always work. That's why we check."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "How to check",
+    "items": [
+     [
+      "SEARCH",
+      "Do reliable news sources show it?",
+      "#3B5BDB"
+     ],
+     [
+      "REVERSE IMAGE",
+      "Where did the picture first appear?",
+      "#D97E16"
+     ],
+     [
+      "LABELS",
+      "Look for \"AI-generated\" or \"Made with AI\"",
+      "#2E9363"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Read laterally. Search for the event. Do reliable news sources show it?",
+     1
+    ],
+    [
+     "helper",
+     "Use a reverse image search, searching with the picture, to see where it first appeared.",
+     2
+    ],
+    [
+     "helper",
+     "And look for labels like AI generated or made with AI.",
+     3
+    ],
+    [
+     "kid",
+     "And if I can't tell, I don't share it as real."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Photos can be filtered, edited, cropped or made by AI.",
+     "Deepfakes make real people seem to do fake things.",
+     "Look for clues, but always check.",
+     "Can't tell? Don't share it as real."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Photos can be filtered, edited, cropped, or made by AI.",
+     1
+    ],
+    [
+     "helper",
+     "Deepfakes make real people seem to do things they never did.",
+     2
+    ],
+    [
+     "helper",
+     "Look for clues, but always check.",
+     3
+    ],
+    [
+     "helper",
+     "And if you can't tell, don't share it as real.",
+     4
+    ],
+    [
+     "kid",
+     "No street sharks today! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

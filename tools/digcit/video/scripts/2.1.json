@@ -1,0 +1,285 @@
+{
+ "id": "2.1",
+ "title": "Private or Public?",
+ "unit": 2,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "Hey {helper}! I'm making a new profile. Should I put my address on it so friends can visit?"
+    ],
+    [
+     "helper",
+     "Whoa, wait, {kid}! Today we're learning what's private and what's public."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "What can I share?",
+    "cols": [
+     [
+      "NEVER SHARE",
+      "#C2412F"
+     ],
+     [
+      "ASK AN ADULT FIRST",
+      "#D97E16"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Passwords and login codes"
+     ],
+     [
+      0,
+      "Home address and phone number"
+     ],
+     [
+      0,
+      "Where you are right now"
+     ],
+     [
+      1,
+      "Your full name and birthday"
+     ],
+     [
+      1,
+      "Your school name"
+     ],
+     [
+      1,
+      "Photos of yourself"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Personal information is any detail that could help someone identify you, find you, or pretend to be you."
+    ],
+    [
+     "helper",
+     "Some things you should never share online. Your passwords and login codes. Your home address and phone number. And where you are right now.",
+     3
+    ],
+    [
+     "kid",
+     "So my address is a big no. Got it."
+    ],
+    [
+     "helper",
+     "Other things, ask a trusted adult first. Like your full name, your birthday, your school name, and photos of yourself.",
+     6
+    ],
+    [
+     "helper",
+     "A trusted adult is a parent, guardian, teacher, or school counselor who will help you."
+    ],
+    [
+     "kid",
+     "What can I share then?"
+    ],
+    [
+     "helper",
+     "Usually your hobbies, your favorite books, games, music, and food, and things you made."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Little pieces add up",
+    "user": "@ella_runs",
+    "text": "Practice done! Walking home now, still in my Lakeside Lions jersey!",
+    "verdict": [
+     "PUZZLE SOLVED",
+     "Name, team and time = a stranger knows where she is."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Look at this post from Ella. A first name in the username. A team jersey. And she says she's walking home right now."
+    ],
+    [
+     "kid",
+     "Each piece seems harmless."
+    ],
+    [
+     "helper",
+     "But a stranger can put the pieces together like a puzzle. Now they know who she is, where she goes, and when.",
+     1
+    ],
+    [
+     "kid",
+     "Wow. I never thought about it like that."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Photos say more than you think",
+    "items": [
+     [
+      "eye",
+      "House numbers and street signs"
+     ],
+     [
+      "shield",
+      "School logos and license plates"
+     ],
+     [
+      "user",
+      "Mail with your address"
+     ],
+     [
+      "globe",
+      "Hidden location saved in the photo file"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Before you share a photo, look at the background."
+    ],
+    [
+     "helper",
+     "House numbers and street signs.",
+     1
+    ],
+    [
+     "helper",
+     "School logos and car license plates.",
+     2
+    ],
+    [
+     "helper",
+     "Even mail on the table with your address on it.",
+     3
+    ],
+    [
+     "helper",
+     "And many phones save the place a photo was taken inside the photo file. You can turn that off in your camera settings.",
+     4
+    ],
+    [
+     "kid",
+     "I'm checking my camera settings tonight!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Public or private?",
+    "cols": [
+     [
+      "PUBLIC",
+      "#3B5BDB"
+     ],
+     [
+      "PRIVATE",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "More people can see it"
+     ],
+     [
+      0,
+      "You can't control who saves it"
+     ],
+     [
+      1,
+      "Only people you trust"
+     ],
+     [
+      1,
+      "Safer, but fewer people see it"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Making something public lets more people see it. That can be great for a science project or a fundraiser.",
+     1
+    ],
+    [
+     "helper",
+     "But you can't control who sees it, saves it, or shares it.",
+     2
+    ],
+    [
+     "helper",
+     "Keeping something private protects you, but fewer people can see it.",
+     4
+    ],
+    [
+     "helper",
+     "So before you share, ask two questions. Who needs to see this? And what could go wrong if a stranger saw it?"
+    ],
+    [
+     "kid",
+     "Two questions. Easy to remember."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Personal info can identify you, find you, or let someone pretend to be you.",
+     "Never share passwords, your address, or where you are right now.",
+     "Little pieces and photo backgrounds add up.",
+     "Ask: who needs to see this?"
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Personal information can identify you, find you, or let someone pretend to be you.",
+     1
+    ],
+    [
+     "helper",
+     "Never share passwords, your address, or where you are right now.",
+     2
+    ],
+    [
+     "helper",
+     "Little pieces and photo backgrounds can add up.",
+     3
+    ],
+    [
+     "helper",
+     "And before you go public, ask who needs to see it.",
+     4
+    ],
+    [
+     "kid",
+     "I'll keep my address offline. Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

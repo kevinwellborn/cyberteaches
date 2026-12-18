@@ -1,0 +1,241 @@
+{
+ "id": "4.1",
+ "title": "Fact, Opinion or Ad?",
+ "unit": 4,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I saw a post that says this drink makes you smarter in five minutes! It must be true, it has twelve thousand likes."
+    ],
+    [
+     "helper",
+     "Likes don't make it true, {kid}. Today we're learning fact, opinion, or ad."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "Three kinds of messages",
+    "items": [
+     [
+      "FACT",
+      "Can be checked: \"The library opens at 9.\"",
+      "#3B5BDB"
+     ],
+     [
+      "OPINION",
+      "What someone thinks: \"The library is the best.\"",
+      "#D97E16"
+     ],
+     [
+      "AD",
+      "Someone paid to get you to buy or click",
+      "#C2417A"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A fact can be checked and proven true or false. The library opens at nine.",
+     1
+    ],
+    [
+     "helper",
+     "An opinion is what someone thinks or feels. It can't be proven. The library is the best place to study.",
+     2
+    ],
+    [
+     "helper",
+     "An ad tries to get you to buy, download, click, or believe something. Someone paid for it.",
+     3
+    ],
+    [
+     "helper",
+     "Many posts mix all three. Your job is to notice which part is which."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Opinion clue words",
+    "items": [
+     [
+      "star",
+      "best, worst, amazing, terrible"
+     ],
+     [
+      "speech",
+      "I think, I believe, should"
+     ],
+     [
+      "user",
+      "everyone loves"
+     ],
+     [
+      "book",
+      "Ask: could I check this in a trusted source?"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Some words are clues that you're reading an opinion. Best, worst, amazing, terrible.",
+     1
+    ],
+    [
+     "helper",
+     "I think, I believe, should.",
+     2
+    ],
+    [
+     "helper",
+     "And everyone loves.",
+     3
+    ],
+    [
+     "helper",
+     "Opinions aren't bad. Reviews can be helpful. Just don't treat an opinion like a fact."
+    ],
+    [
+     "helper",
+     "Ask, could I check this in a trusted source? If yes, it's a fact claim. If no, it's probably an opinion.",
+     4
+    ],
+    [
+     "kid",
+     "That's a handy test!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Ads in disguise",
+    "user": "@ZoomFuel (Sponsored)",
+    "text": "Scientists are AMAZED! This drink makes you smarter in 5 minutes. Tap to buy now, only 2 hours left!",
+    "verdict": [
+     "IT'S AN AD",
+     "Labeled Sponsored, and it wants your money."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Some ads look like regular posts. Look closely at your drink post. See the word sponsored?"
+    ],
+    [
+     "kid",
+     "Oh! It's an ad!",
+     1
+    ],
+    [
+     "helper",
+     "Look for labels like sponsored, ad, promoted, paid partnership, or hashtag ad."
+    ],
+    [
+     "helper",
+     "And ask three questions. Who made this? What do they want me to do? Who benefits if I do it?"
+    ],
+    [
+     "kid",
+     "The drink company wants my money. And 'scientists are amazed' isn't even a real fact!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Clickbait",
+    "items": [
+     [
+      "bell",
+      "\"You WON'T BELIEVE what happened next!\""
+     ],
+     [
+      "eye",
+      "Makes you curious, shocked or scared"
+     ],
+     [
+      "globe",
+      "Clicks earn money from ads"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Clickbait is a headline or picture made to get you to click. You won't believe what happened next!",
+     1
+    ],
+    [
+     "helper",
+     "It makes you curious, shocked, or scared, and it often exaggerates or hides what the story is really about.",
+     2
+    ],
+    [
+     "helper",
+     "Why? Because clicks earn money from ads.",
+     3
+    ],
+    [
+     "kid",
+     "So big shocking headlines are a warning sign."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Facts can be checked. Opinions can't.",
+     "Clue words like best and should point to opinions.",
+     "Look for Sponsored, Ad or #ad labels.",
+     "Ask: who made this and what do they want?"
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Facts can be checked. Opinions can't.",
+     1
+    ],
+    [
+     "helper",
+     "Clue words like best and should point to opinions.",
+     2
+    ],
+    [
+     "helper",
+     "Look for sponsored, ad, or hashtag ad labels.",
+     3
+    ],
+    [
+     "helper",
+     "And ask, who made this, and what do they want?",
+     4
+    ],
+    [
+     "kid",
+     "I'm not buying that drink! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

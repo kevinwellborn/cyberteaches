@@ -1,0 +1,260 @@
+{
+ "id": "2.2",
+ "title": "Strong Passwords and 2-Step Login",
+ "unit": 2,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, my password is my dog's name and my birthday. Nobody will guess that!"
+    ],
+    [
+     "helper",
+     "Hmm, {kid}, a computer might guess it in seconds. Today we're making strong passwords."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Why passwords matter",
+    "items": [
+     [
+      "lock",
+      "A password is the key to your account"
+     ],
+     [
+      "user",
+      "Someone with it can post as you or lock you out"
+     ],
+     [
+      "clock",
+      "Computers try millions of guesses fast"
+     ],
+     [
+      "trash",
+      "Common passwords like 123456 are guessed first"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A password is like the key to your account.",
+     1
+    ],
+    [
+     "helper",
+     "If someone gets it, they can read your messages, post as you, spend your game money, or lock you out.",
+     2
+    ],
+    [
+     "kid",
+     "That would be terrible!"
+    ],
+    [
+     "helper",
+     "Attackers use computers that try millions of guesses very fast.",
+     3
+    ],
+    [
+     "helper",
+     "They start with common passwords like one two three four five six, and with names, pets, and birthdays.",
+     4
+    ],
+    [
+     "kid",
+     "Uh oh. That's exactly what mine is."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Make it long: use a passphrase",
+    "cols": [
+     [
+      "WEAK",
+      "#C2412F"
+     ],
+     [
+      "STRONG",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Max2013"
+     ],
+     [
+      0,
+      "Pet name + year"
+     ],
+     [
+      1,
+      "purple-tiger-pancake-rocket7"
+     ],
+     [
+      1,
+      "Random words, long and silly"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Here's a weak password. Max two thousand thirteen. A pet's name and a year.",
+     2
+    ],
+    [
+     "helper",
+     "Here's a strong one. Purple tiger pancake rocket seven.",
+     4
+    ],
+    [
+     "helper",
+     "That's called a passphrase. A few random words put together. Long is strong."
+    ],
+    [
+     "kid",
+     "And it's easy to remember! I can picture a purple tiger eating pancakes on a rocket!"
+    ],
+    [
+     "helper",
+     "Exactly. Silly pictures are easy to remember, but very hard for a computer to guess."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "One account, one password",
+    "items": [
+     [
+      "lock",
+      "Never reuse a password"
+     ],
+     [
+      "shield",
+      "A password manager remembers them for you"
+     ],
+     [
+      "user",
+      "Only a parent or guardian should know them"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "Can I use my new passphrase for all my accounts?"
+    ],
+    [
+     "helper",
+     "No! Never reuse the same password. Websites sometimes get hacked, and attackers try stolen passwords on every other site.",
+     1
+    ],
+    [
+     "helper",
+     "A password manager is an app that remembers your passwords for you. Ask a parent or guardian about using one.",
+     2
+    ],
+    [
+     "helper",
+     "And don't share passwords with friends, even best friends. Only a parent or guardian should know them.",
+     3
+    ],
+    [
+     "kid",
+     "Even my best friend? OK."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "2-step login",
+    "user": "GameVault (text message)",
+    "text": "Your GameVault login code is 582 019. Never share this code. GameVault staff will never ask for it.",
+    "verdict": [
+     "NEVER SHARE",
+     "The code is your second lock."
+    ],
+    "plain": true
+   },
+   "lines": [
+    [
+     "helper",
+     "Now the super power. 2-step login. You need two things to log in: your password, and a code sent to your phone or shown in an app."
+    ],
+    [
+     "helper",
+     "So even if someone steals your password, they can't get in without the code."
+    ],
+    [
+     "kid",
+     "What if someone messages me and says they're from the game, and asks for the code?"
+    ],
+    [
+     "helper",
+     "Never share a login code with anyone. Real staff will never ask for it.",
+     1
+    ],
+    [
+     "kid",
+     "Two locks are better than one!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "A password is the key to your account.",
+     "Long passphrases are strong and easy to remember.",
+     "Use a different password for every account.",
+     "Turn on 2-step login and never share codes."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. A password is the key to your account.",
+     1
+    ],
+    [
+     "helper",
+     "Long passphrases are strong and easy to remember.",
+     2
+    ],
+    [
+     "helper",
+     "Use a different password for every account.",
+     3
+    ],
+    [
+     "helper",
+     "And turn on 2-step login. Never share a login code.",
+     4
+    ],
+    [
+     "kid",
+     "Purple tiger pancake rocket! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

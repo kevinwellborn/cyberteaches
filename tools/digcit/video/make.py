@@ -312,8 +312,9 @@ def board_img(b, stage, meta, cast):
         d.text((w // 2, 250), f'UNIT {meta["unit"]} · LESSON {meta["id"]}', font=font('bold', 64), fill=rgb('#FFFFFF', 220), anchor='mm')
         lines = wrap(d, meta['title'], font('display', 150), w - 200)
         for i, ln in enumerate(lines): d.text((w // 2, 470 + i * 170 - (len(lines) - 1) * 85), ln, font=font('display', 150), fill=rgb('#FFFFFF'), anchor='mm')
-        d.rounded_rectangle([w // 2 - 520, 900, w // 2 + 520, 1010], 55, fill=rgb('#FFFFFF', 40))
-        d.text((w // 2, 955), f'Digital Citizenship · {UNIT_TITLES[meta["unit"]]}', font=font('bold', 56), fill=rgb('#FFFFFF'), anchor='mm')
+        sub = f'Digital Citizenship · {UNIT_TITLES[meta["unit"]]}'; pw = max(520, int(d.textlength(sub, font=font('bold', 56)) / 2) + 70)
+        d.rounded_rectangle([w // 2 - pw, 900, w // 2 + pw, 1010], 55, fill=rgb('#FFFFFF', 40))
+        d.text((w // 2, 955), sub, font=font('bold', 56), fill=rgb('#FFFFFF'), anchor='mm')
         d.text((w // 2, 1220), 'CyberTeaches', font=font('display', 70), fill=rgb(GOLD), anchor='mm')
     elif t == 'bullets':
         header(b['head']); y = 230; n = len(b['items']); rowh = min(190, (h - 260) // n)
@@ -372,16 +373,16 @@ def board_img(b, stage, meta, cast):
             d.rounded_rectangle([x0 + 50, py + 50, x1 - 50, py + 230], 30, fill=rgb('#F1F4F8'))
             d.text((x0 + 90, py + 95), b['comment'][0], font=font('bold', 48), fill=rgb('#5A6874'), anchor='lm')
             d.text((x0 + 90, py + 170), b['comment'][1], font=font('body', 52), fill=rgb(INK), anchor='lm')
-        else: d.rounded_rectangle([x0 + 50, py, x1 - 50, h - 160], 30, fill=rgb('#FFF1D6'))
-        for k, (bx, c2) in enumerate(() if b.get('comment') else ((x0 + 260, '#FF6B6B'), (x0 + 420, '#5B8DEF'), (x0 + 580, '#2E9363'), (x1 - 300, '#E9B21B'))):
+        elif not b.get('plain'): d.rounded_rectangle([x0 + 50, py, x1 - 50, h - 160], 30, fill=rgb('#FFF1D6'))
+        for k, (bx, c2) in enumerate(() if b.get('comment') or b.get('plain') else ((x0 + 260, '#FF6B6B'), (x0 + 420, '#5B8DEF'), (x0 + 580, '#2E9363'), (x1 - 300, '#E9B21B'))):
             by = py + 110 + (k % 2) * 40; d.ellipse([bx - 55, by - 70, bx + 55, by + 70], fill=rgb(c2)); d.line([(bx, by + 70), (bx + 10, by + 200)], fill=rgb('#8A95A1'), width=5)
-        if not b.get('comment'): d.text((x0 + 50, h - 100), '12 likes  ·  3 comments  ·  Share', font=font('bold', 46), fill=rgb('#5A6874'), anchor='lm')
+        if not b.get('comment') and not b.get('plain'): d.text((x0 + 50, h - 100), '12 likes  ·  3 comments  ·  Share', font=font('bold', 46), fill=rgb('#5A6874'), anchor='lm')
         if stage >= 1:
             st = Image.new('RGBA', (1100, 420), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
             sd.rounded_rectangle([10, 10, 1090, 410], 40, fill=rgb('#FFFFFF', 235), outline=rgb('#C2412F'), width=18)
             sd.text((550, 150), b['verdict'][0], font=font('display', 150), fill=rgb('#C2412F'), anchor='mm')
             for k, ln in enumerate(wrap(sd, b['verdict'][1], font('bold', 52), 980)): sd.text((550, 290 + k * 60), ln, font=font('bold', 52), fill=rgb(INK), anchor='mm')
-            st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, (int(h * .76) if b.get('comment') else h // 2 + 60) - st.height // 2))
+            st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, (int(h * .76) if b.get('comment') else int(h * .68)) - st.height // 2))
     elif t == 'recap':
         header(b['head']); y = 250
         for i, text in enumerate(b['items'][:stage]):

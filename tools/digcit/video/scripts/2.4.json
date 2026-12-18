@@ -1,0 +1,278 @@
+{
+ "id": "2.4",
+ "title": "Strangers and Online Gaming",
+ "unit": 2,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I made a new friend in my game! We've been chatting for weeks."
+    ],
+    [
+     "helper",
+     "Games can be really fun, {kid}. Today let's talk about online friends and staying safe."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Online friends",
+    "items": [
+     [
+      "globe",
+      "You can play with people from anywhere"
+     ],
+     [
+      "user",
+      "Someone you only met online is still a stranger"
+     ],
+     [
+      "eye",
+      "People can pretend to be someone else"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Games and apps let you play and talk with people from anywhere. Many of them are kind.",
+     1
+    ],
+    [
+     "helper",
+     "But someone you have only met online is still a stranger, even if you've chatted for weeks.",
+     2
+    ],
+    [
+     "helper",
+     "You can't see who they really are. People can pretend to be someone else.",
+     3
+    ],
+    [
+     "kid",
+     "So my game friend might not be a kid like me?"
+    ],
+    [
+     "helper",
+     "You can't be sure. That's why we watch for warning signs."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Warning signs",
+    "group": "Game chat",
+    "msgs": [
+     [
+      "ShadowWolf99",
+      "ur the best player on the team! how old r u?",
+      "#D97E16"
+     ],
+     [
+      "ShadowWolf99",
+      "i can send u 2000 gems if u add me on another app",
+      "#D97E16"
+     ],
+     [
+      "ShadowWolf99",
+      "dont tell ur parents tho",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Look at this chat. First, a compliment, then a personal question. How old are you?",
+     1
+    ],
+    [
+     "helper",
+     "Then a gift out of nowhere. Two thousand gems, if you move to another app.",
+     2
+    ],
+    [
+     "helper",
+     "Then, don't tell your parents.",
+     3
+    ],
+    [
+     "kid",
+     "That's creepy! Keeping secrets from parents is a big red flag."
+    ],
+    [
+     "helper",
+     "Yes. Stop chatting and tell a trusted adult if someone asks for personal information, photos, or your location, asks you to keep secrets, offers gifts, wants a private chat, or asks to meet."
+    ],
+    [
+     "helper",
+     "None of this is your fault. A safe adult will help you."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Game scams",
+    "items": [
+     [
+      "trash",
+      "\"Free\" game money that asks for your password"
+     ],
+     [
+      "scale",
+      "Trades where they never give their item"
+     ],
+     [
+      "shield",
+      "Fake moderators with a strange link"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Some players also try to steal your account or your items."
+    ],
+    [
+     "helper",
+     "Watch out for free game money generators that ask for your password.",
+     1
+    ],
+    [
+     "helper",
+     "Trades where they take your item and never give theirs.",
+     2
+    ],
+    [
+     "helper",
+     "And fake moderators who say you'll be banned unless you log in through their link.",
+     3
+    ],
+    [
+     "helper",
+     "Only buy or trade inside the real game, and ask a parent before you spend real money."
+    ],
+    [
+     "kid",
+     "No free gems. Got it!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Your safety tools",
+    "items": [
+     [
+      "shield",
+      "Block"
+     ],
+     [
+      "bell",
+      "Mute"
+     ],
+     [
+      "rules",
+      "Report"
+     ],
+     [
+      "lock",
+      "Friends-only chat"
+     ],
+     [
+      "user",
+      "Tell a trusted adult"
+     ]
+    ],
+    "color": "#2E9363"
+   },
+   "lines": [
+    [
+     "helper",
+     "You have safety tools. Block someone so they can't contact you.",
+     1
+    ],
+    [
+     "helper",
+     "Mute voice or text chat.",
+     2
+    ],
+    [
+     "helper",
+     "Report them to the game.",
+     3
+    ],
+    [
+     "helper",
+     "Set chat to friends only, or turn it off.",
+     4
+    ],
+    [
+     "helper",
+     "And tell a trusted adult. You won't be in trouble for asking for help.",
+     5
+    ],
+    [
+     "kid",
+     "And if something feels weird, I can just leave the chat?"
+    ],
+    [
+     "helper",
+     "Yes! Trust your feelings. You don't have to be polite to someone who makes you uncomfortable."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Someone you only met online is still a stranger.",
+     "Secrets, gifts, and private chats are warning signs.",
+     "Only trade inside the real game.",
+     "Block, mute, report, and tell an adult."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Someone you only met online is still a stranger.",
+     1
+    ],
+    [
+     "helper",
+     "Secrets, gifts, and private chats are warning signs.",
+     2
+    ],
+    [
+     "helper",
+     "Only buy or trade inside the real game.",
+     3
+    ],
+    [
+     "helper",
+     "And use your tools. Block, mute, report, and tell an adult.",
+     4
+    ],
+    [
+     "kid",
+     "Play smart, play safe! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

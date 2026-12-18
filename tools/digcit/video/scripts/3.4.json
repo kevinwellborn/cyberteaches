@@ -1,0 +1,270 @@
+{
+ "id": "3.4",
+ "title": "Block, Report, Tell",
+ "unit": 3,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, someone keeps sending me mean messages. I want to send something mean back!"
+    ],
+    [
+     "helper",
+     "I get it, {kid}. But there's a better way. Today, block, report, tell."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Your safety tools",
+    "items": [
+     [
+      "bell",
+      "Mute: hide their posts"
+     ],
+     [
+      "shield",
+      "Block: they can't message or find you"
+     ],
+     [
+      "rules",
+      "Report: send it to the safety team"
+     ],
+     [
+      "lock",
+      "Restrict: their comments only they can see"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Almost every app and game has tools to protect you."
+    ],
+    [
+     "helper",
+     "Mute hides someone's posts or messages from you. They usually don't know.",
+     1
+    ],
+    [
+     "helper",
+     "Block stops them from messaging you, seeing your posts, or finding you on that app.",
+     2
+    ],
+    [
+     "helper",
+     "Report sends the post, message, or account to the app's safety team, so they can remove it.",
+     3
+    ],
+    [
+     "helper",
+     "And on some apps, restrict makes their comments visible only to them.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "Don't respond, do save",
+    "items": [
+     [
+      "DON'T REPLY",
+      "Mean replies make it worse",
+      "#C2412F"
+     ],
+     [
+      "SCREENSHOT",
+      "Message, username and date",
+      "#D97E16"
+     ],
+     [
+      "THEN BLOCK",
+      "After you save the evidence",
+      "#2E9363"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Fighting back usually makes it worse, and can get you in trouble too. So don't reply.",
+     1
+    ],
+    [
+     "helper",
+     "Instead, save evidence. Take screenshots that show the message, the username, and the date or time.",
+     2
+    ],
+    [
+     "helper",
+     "Then block.",
+     3
+    ],
+    [
+     "kid",
+     "Should I show the screenshots to my friends?"
+    ],
+    [
+     "helper",
+     "No. That spreads it. Show them only to a trusted adult or the app's report team."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Telling is not tattling",
+    "cols": [
+     [
+      "TATTLING",
+      "#D97E16"
+     ],
+     [
+      "TELLING",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Getting someone in trouble"
+     ],
+     [
+      0,
+      "For something small"
+     ],
+     [
+      1,
+      "Getting help"
+     ],
+     [
+      1,
+      "When someone is being hurt"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "But won't telling an adult be tattling?"
+    ],
+    [
+     "helper",
+     "No. Tattling is trying to get someone in trouble for something small.",
+     2
+    ],
+    [
+     "helper",
+     "Telling is getting help when someone is being hurt.",
+     4
+    ],
+    [
+     "helper",
+     "Trusted adults include a parent or guardian, a teacher, a school counselor, or a coach. And if the first adult doesn't help, tell another one."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Tell an adult right away",
+    "items": [
+     [
+      "bell",
+      "Threats to hurt someone"
+     ],
+     [
+      "camera",
+      "Someone asking for private photos"
+     ],
+     [
+      "user",
+      "A stranger asking to meet up"
+     ],
+     [
+      "shield",
+      "Anything that makes you feel unsafe"
+     ]
+    ],
+    "color": "#C2412F"
+   },
+   "lines": [
+    [
+     "helper",
+     "Some things need an adult right away. Threats to hurt someone, including themselves.",
+     1
+    ],
+    [
+     "helper",
+     "Someone asking for or sharing private photos.",
+     2
+    ],
+    [
+     "helper",
+     "Someone you don't know asking to meet up.",
+     3
+    ],
+    [
+     "helper",
+     "Or messages that make you feel unsafe or very scared.",
+     4
+    ],
+    [
+     "helper",
+     "Adults can contact the school, the app, and in serious cases the police. If someone is in danger right now, call nine one one."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Mute, block, restrict and report protect you.",
+     "Don't reply. Save screenshots, then block.",
+     "Telling is getting help, not tattling.",
+     "Serious threats: tell an adult right away."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Mute, block, restrict, and report protect you.",
+     1
+    ],
+    [
+     "helper",
+     "Don't reply. Save screenshots, then block.",
+     2
+    ],
+    [
+     "helper",
+     "Telling is getting help, not tattling.",
+     3
+    ],
+    [
+     "helper",
+     "And for serious threats, tell an adult right away.",
+     4
+    ],
+    [
+     "kid",
+     "Block, report, tell! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

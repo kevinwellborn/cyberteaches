@@ -1,0 +1,269 @@
+{
+ "id": "3.3",
+ "title": "Group Chats and Tone",
+ "unit": 3,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, my friend just texted me 'k'. Is she mad at me?"
+    ],
+    [
+     "helper",
+     "Maybe, maybe not, {kid}. Today we're talking about tone in group chats."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Text loses tone",
+    "group": "Leah and Mia",
+    "msgs": [
+     [
+      "Leah",
+      "I can't come to the movie Saturday, sorry",
+      "#3B5BDB"
+     ],
+     [
+      "Mia",
+      "k",
+      "#C2417A"
+     ],
+     [
+      "Leah",
+      "are you mad at me??",
+      "#3B5BDB"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Tone is the feeling behind words. In person, people hear your voice and see your face."
+    ],
+    [
+     "helper",
+     "In a text, they only see the words. Look. Leah can't come to the movie.",
+     1
+    ],
+    [
+     "helper",
+     "Mia just writes k.",
+     2
+    ],
+    [
+     "helper",
+     "And now Leah is worried.",
+     3
+    ],
+    [
+     "kid",
+     "Mia might have just been busy!"
+    ],
+    [
+     "helper",
+     "Right. The reader fills in the tone, often with whatever mood they're in."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Caps, emojis and punctuation",
+    "items": [
+     [
+      "speech",
+      "ALL CAPS can read like shouting"
+     ],
+     [
+      "bell",
+      "\"Okay.\" with a period can seem cold"
+     ],
+     [
+      "heart",
+      "Emojis mean different things to different people"
+     ],
+     [
+      "clock",
+      "Lots of ????? can feel like pressure"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "All caps often reads like shouting.",
+     1
+    ],
+    [
+     "helper",
+     "A period at the end of a short reply, like okay period, can seem cold to some people.",
+     2
+    ],
+    [
+     "helper",
+     "Emojis can show tone, but they mean different things to different people. A skull might mean so funny to one friend and seem rude to another.",
+     3
+    ],
+    [
+     "helper",
+     "And lots of question marks or exclamation points can feel like pressure.",
+     4
+    ],
+    [
+     "kid",
+     "Wow. Little things change a lot."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "Pause before you send",
+    "items": [
+     [
+      "OUT LOUD?",
+      "How would it sound said to their face?",
+      "#0E7C86"
+     ],
+     [
+      "WRONG WAY?",
+      "Could it be read the wrong way?",
+      "#D97E16"
+     ],
+     [
+      "EVERYONE?",
+      "OK if the whole chat or a teacher saw it?",
+      "#C2417A"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "When you're upset, take a breath before you hit send. Ask, how would this sound if I said it out loud to their face?",
+     1
+    ],
+    [
+     "helper",
+     "Could it be read the wrong way?",
+     2
+    ],
+    [
+     "helper",
+     "Would I be OK if everyone in the chat, or a teacher, saw it?",
+     3
+    ],
+    [
+     "helper",
+     "If it's getting heated, move it to a call or talk in person. Or wait until you feel calm."
+    ],
+    [
+     "kid",
+     "You can't un-send a screenshot!"
+    ],
+    [
+     "helper",
+     "Exactly. Pausing for one minute can save a friendship."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Group chat manners",
+    "items": [
+     [
+      "eye",
+      "Everyone sees it, and anyone can screenshot"
+     ],
+     [
+      "user",
+      "Don't talk about someone who isn't there"
+     ],
+     [
+      "rules",
+      "Don't add or remove people to leave them out"
+     ],
+     [
+      "moon",
+      "Don't flood the chat late at night"
+     ]
+    ],
+    "color": "#2E9363"
+   },
+   "lines": [
+    [
+     "helper",
+     "Some group chat manners. Everyone sees your message, and anyone can screenshot it.",
+     1
+    ],
+    [
+     "helper",
+     "Don't talk about someone who isn't in the chat in ways you wouldn't say to them.",
+     2
+    ],
+    [
+     "helper",
+     "Don't add people without asking, or remove someone just to leave them out. Settle a problem with one person one-on-one.",
+     3
+    ],
+    [
+     "helper",
+     "And don't flood the chat late at night. People have notifications on.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Text loses tone, so people can misunderstand.",
+     "Caps, periods and emojis change how words feel.",
+     "Pause before you send when you are upset.",
+     "Remember: everyone in the chat can see it."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Text loses tone, so people can misunderstand.",
+     1
+    ],
+    [
+     "helper",
+     "Caps, periods, and emojis change how words feel.",
+     2
+    ],
+    [
+     "helper",
+     "Pause before you send when you're upset.",
+     3
+    ],
+    [
+     "helper",
+     "And remember, everyone in the chat can see it.",
+     4
+    ],
+    [
+     "kid",
+     "I'm going to ask Mia if she's OK. Then let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

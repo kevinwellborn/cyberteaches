@@ -1,0 +1,276 @@
+{
+ "id": "5.1",
+ "title": "Who Owns It?",
+ "unit": 5,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I found a cool song online for my video. If it's online, it's free to use, right?"
+    ],
+    [
+     "helper",
+     "Not so fast, {kid}! Today we're asking, who owns it?"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Creators own their work",
+    "items": [
+     [
+      "star",
+      "Songs, photos, drawings, videos, stories, games"
+     ],
+     [
+      "lock",
+      "The creator owns the copyright"
+     ],
+     [
+      "eye",
+      "No symbol needed; easy to download is not free"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "When someone makes something original, like a song, photo, drawing, video, story, or game,",
+     1
+    ],
+    [
+     "helper",
+     "they automatically own the copyright. They decide who can copy, share, change, or sell it.",
+     2
+    ],
+    [
+     "helper",
+     "It doesn't need a copyright symbol. And it doesn't matter if it's easy to download. Found online does not mean free to use.",
+     3
+    ],
+    [
+     "kid",
+     "Wait, so my drawings are protected too?"
+    ],
+    [
+     "helper",
+     "Yes! You're a creator too. Your work is protected the moment you make it."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Ways you CAN use work",
+    "items": [
+     [
+      "heart",
+      "Your own work"
+     ],
+     [
+      "speech",
+      "Permission: a clear yes from the creator"
+     ],
+     [
+      "book",
+      "Public domain: no one owns it anymore"
+     ],
+     [
+      "check",
+      "Creative Commons: follow the simple rules"
+     ]
+    ],
+    "color": "#2E9363"
+   },
+   "lines": [
+    [
+     "helper",
+     "So how can you use work? First, make it yourself.",
+     1
+    ],
+    [
+     "helper",
+     "Second, ask the creator and get a clear yes.",
+     2
+    ],
+    [
+     "helper",
+     "Third, public domain. That's work no one owns anymore, usually very old, like Shakespeare. It's free to use.",
+     3
+    ],
+    [
+     "helper",
+     "And fourth, Creative Commons. Creators pick a license that lets others use their work if they follow simple rules.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Creative Commons codes",
+    "cols": [
+     [
+      "CODE",
+      "#3B5BDB"
+     ],
+     [
+      "MEANS",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "BY"
+     ],
+     [
+      1,
+      "Give credit to the creator"
+     ],
+     [
+      0,
+      "NC"
+     ],
+     [
+      1,
+      "Don't use it to make money"
+     ],
+     [
+      0,
+      "ND"
+     ],
+     [
+      1,
+      "Don't change it"
+     ],
+     [
+      0,
+      "SA"
+     ],
+     [
+      1,
+      "Share your remix the same way"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Creative Commons uses short codes. B Y means give credit to the creator.",
+     2
+    ],
+    [
+     "helper",
+     "N C means non commercial. Don't use it to make money.",
+     4
+    ],
+    [
+     "helper",
+     "N D means no derivatives. Don't change it.",
+     6
+    ],
+    [
+     "helper",
+     "And S A means share alike. If you remix it, share yours with the same license.",
+     8
+    ],
+    [
+     "kid",
+     "So a photo marked C C B Y N C, I can use with credit, but not to sell stuff."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Fair use",
+    "items": [
+     [
+      "book",
+      "Sometimes OK: a small part for school, news or parody"
+     ],
+     [
+      "scale",
+      "Decided case by case"
+     ],
+     [
+      "check",
+      "When in doubt: your own, public domain or CC"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Fair use is part of US copyright law. It sometimes allows using a small part of someone's work for things like school projects, commentary, news, or parody.",
+     1
+    ],
+    [
+     "helper",
+     "But it's decided case by case.",
+     2
+    ],
+    [
+     "helper",
+     "When in doubt, use your own work, public domain, or Creative Commons.",
+     3
+    ],
+    [
+     "kid",
+     "I'll find a Creative Commons song for my video!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Creators own their work automatically.",
+     "Found online does not mean free to use.",
+     "Use your own work, permission, public domain or CC.",
+     "Follow the Creative Commons codes."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Creators own their work automatically.",
+     1
+    ],
+    [
+     "helper",
+     "Found online does not mean free to use.",
+     2
+    ],
+    [
+     "helper",
+     "Use your own work, permission, public domain, or Creative Commons.",
+     3
+    ],
+    [
+     "helper",
+     "And follow the Creative Commons codes.",
+     4
+    ],
+    [
+     "kid",
+     "Respect creators, because I'm one too! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

@@ -1,0 +1,256 @@
+{
+ "id": "4.4",
+ "title": "Influencers, Ads and Algorithms",
+ "unit": 4,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, how do apps make money if they're free?"
+    ],
+    [
+     "helper",
+     "Great question, {kid}! Today we're learning about influencers, ads, and algorithms."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "How \"free\" apps make money",
+    "items": [
+     [
+      "eye",
+      "Ads: more time on the app, more ads seen"
+     ],
+     [
+      "globe",
+      "Data about what you like"
+     ],
+     [
+      "star",
+      "In-app purchases: skins, coins, boosts"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Companies pay to show you ads. More time on the app means more ads seen.",
+     1
+    ],
+    [
+     "helper",
+     "Apps collect data about what you like, so ads can be targeted to you.",
+     2
+    ],
+    [
+     "helper",
+     "And they sell in-app purchases, like skins, coins, boosts, and subscriptions.",
+     3
+    ],
+    [
+     "helper",
+     "That's why people say, if the app is free, your attention and data help pay for it."
+    ],
+    [
+     "kid",
+     "Whoa. So I'm kind of paying with my time."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Influencers",
+    "user": "@SkylarPlays",
+    "text": "Obsessed with my new BassBlast headphones!! Link in bio, code SKY15 for 15% off",
+    "verdict": [
+     "MAYBE PAID",
+     "No #ad label, but it has a discount code."
+    ],
+    "comment": [
+     "@fan_44",
+     "need these!!"
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "An influencer is someone with many followers who can affect what people buy, think, or do."
+    ],
+    [
+     "helper",
+     "Companies often pay influencers or send free products. Look at Skylar's post. A discount code and a link."
+    ],
+    [
+     "kid",
+     "It doesn't say ad though."
+    ],
+    [
+     "helper",
+     "Paid posts should be labeled, but not everyone follows the rules. An honest review might be paid for.",
+     1
+    ],
+    [
+     "kid",
+     "So I should think twice before I buy."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Algorithms choose your feed",
+    "items": [
+     [
+      "rules",
+      "An algorithm is a set of steps"
+     ],
+     [
+      "eye",
+      "It watches what you watch, like and share"
+     ],
+     [
+      "clock",
+      "Its goal: keep you on the app"
+     ],
+     [
+      "bell",
+      "It can push more extreme content"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "An algorithm is a set of steps a computer follows.",
+     1
+    ],
+    [
+     "helper",
+     "Recommendation algorithms decide what you see next, based on what you watch, like, share, search, and how long you look.",
+     2
+    ],
+    [
+     "helper",
+     "Their goal is usually to keep you on the app.",
+     3
+    ],
+    [
+     "helper",
+     "That can show you cool new things. But it can also push more and more extreme or upsetting content, if that keeps people watching.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Pop the filter bubble",
+    "items": [
+     [
+      "user",
+      "Follow different kinds of creators"
+     ],
+     [
+      "globe",
+      "Search on purpose"
+     ],
+     [
+      "trash",
+      "Use \"Not interested\""
+     ],
+     [
+      "eye",
+      "Your feed is not the whole world"
+     ]
+    ],
+    "color": "#2E9363"
+   },
+   "lines": [
+    [
+     "helper",
+     "If you only see what the algorithm thinks you'll like, you can end up in a filter bubble. It starts to seem like everyone thinks the same."
+    ],
+    [
+     "helper",
+     "To break out, follow different kinds of creators and sources.",
+     1
+    ],
+    [
+     "helper",
+     "Search on purpose.",
+     2
+    ],
+    [
+     "helper",
+     "Use not interested buttons.",
+     3
+    ],
+    [
+     "helper",
+     "And remember, your feed is not the whole world.",
+     4
+    ],
+    [
+     "kid",
+     "I bet my friend's feed looks totally different from mine!"
+    ],
+    [
+     "helper",
+     "Probably! That's the algorithm at work."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Free apps earn money from ads, data and purchases.",
+     "Influencers may be paid to promote things.",
+     "Algorithms choose your feed to keep you watching.",
+     "Break your filter bubble on purpose."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Free apps earn money from ads, data, and purchases.",
+     1
+    ],
+    [
+     "helper",
+     "Influencers may be paid to promote things.",
+     2
+    ],
+    [
+     "helper",
+     "Algorithms choose your feed to keep you watching.",
+     3
+    ],
+    [
+     "helper",
+     "So break your filter bubble on purpose.",
+     4
+    ],
+    [
+     "kid",
+     "I'm in charge of my feed! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

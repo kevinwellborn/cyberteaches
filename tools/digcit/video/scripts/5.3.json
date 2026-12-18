@@ -1,0 +1,263 @@
+{
+ "id": "5.3",
+ "title": "Using AI Tools the Right Way",
+ "unit": 5,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, you're a robot. Can an AI chatbot just write my essay for me?"
+    ],
+    [
+     "helper",
+     "Let's talk about that, {kid}. Today we're learning to use AI tools the right way."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "What is generative AI?",
+    "items": [
+     [
+      "speech",
+      "Makes text, pictures, music or code from a prompt"
+     ],
+     [
+      "book",
+      "Learned patterns from huge amounts of data"
+     ],
+     [
+      "star",
+      "Predicts what comes next; no real feelings"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Generative AI tools, like chatbots and image makers, create new text, pictures, music, or code when you type a prompt, which is a request.",
+     1
+    ],
+    [
+     "helper",
+     "They learned patterns from huge amounts of text and images.",
+     2
+    ],
+    [
+     "helper",
+     "They predict what should come next. They don't know things the way people do, and they don't have feelings.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "AI makes mistakes",
+    "group": "StudyBot (made-up AI)",
+    "msgs": [
+     [
+      "You",
+      "Who was the first person to walk on Mars?",
+      "#3B5BDB"
+     ],
+     [
+      "StudyBot",
+      "The first person to walk on Mars was astronaut Dana Reeves in 2031.",
+      "#2E9363"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "Watch, I'll ask this chatbot something.",
+     1
+    ],
+    [
+     "helper",
+     "Look at that answer. It sounds very sure.",
+     2
+    ],
+    [
+     "kid",
+     "But nobody has walked on Mars yet!"
+    ],
+    [
+     "helper",
+     "Right. AI can sound confident and still be wrong. It can make up facts, quotes, books, or links. That's called a hallucination."
+    ],
+    [
+     "helper",
+     "AI can also show bias, unfair patterns from its training data. So always check important AI answers with reliable sources."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Honest use for school",
+    "cols": [
+     [
+      "HELPS YOU THINK",
+      "#2E9363"
+     ],
+     [
+      "THINKS FOR YOU",
+      "#C2412F"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Explain a hard idea simply"
+     ],
+     [
+      0,
+      "Quiz you before a test"
+     ],
+     [
+      0,
+      "Brainstorm, then you choose"
+     ],
+     [
+      1,
+      "Write your essay for you"
+     ],
+     [
+      1,
+      "Turn in AI work as yours"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "First, always follow your teacher's AI rules. Every class can be different."
+    ],
+    [
+     "helper",
+     "When AI is allowed, it can explain a hard idea, quiz you before a test, or help you brainstorm ideas that you choose yourself.",
+     3
+    ],
+    [
+     "helper",
+     "But turning in AI-written work as your own, when it's not allowed, is cheating, like plagiarism.",
+     5
+    ],
+    [
+     "helper",
+     "If you use AI, be honest and say how you used it."
+    ],
+    [
+     "kid",
+     "Use AI to help me think, not to think for me!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Privacy and safety with AI",
+    "items": [
+     [
+      "lock",
+      "No personal info: name, address, passwords"
+     ],
+     [
+      "user",
+      "Follow age rules; use approved tools"
+     ],
+     [
+      "shield",
+      "Never make fakes of real people"
+     ],
+     [
+      "heart",
+      "For serious problems, talk to a trusted adult"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Don't type personal information into AI tools. What you type may be saved.",
+     1
+    ],
+    [
+     "helper",
+     "Many AI tools have age rules. Use only tools your school or a parent says are OK.",
+     2
+    ],
+    [
+     "helper",
+     "Never use AI to make fake images or messages of real people.",
+     3
+    ],
+    [
+     "helper",
+     "And an AI chatbot is not a friend or a counselor. For serious problems, talk to a trusted adult.",
+     4
+    ],
+    [
+     "kid",
+     "Even you, {helper}?"
+    ],
+    [
+     "helper",
+     "Even me. I'm a cartoon robot. Real people are the best helpers."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "AI predicts; it does not really know.",
+     "AI can be confident and wrong, so check it.",
+     "Follow your teacher's AI rules and be honest.",
+     "Keep personal info out of AI tools."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. AI predicts. It doesn't really know.",
+     1
+    ],
+    [
+     "helper",
+     "It can be confident and wrong, so check it.",
+     2
+    ],
+    [
+     "helper",
+     "Follow your teacher's AI rules, and be honest about how you used it.",
+     3
+    ],
+    [
+     "helper",
+     "And keep personal information out of AI tools.",
+     4
+    ],
+    [
+     "kid",
+     "I'll write my own essay! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

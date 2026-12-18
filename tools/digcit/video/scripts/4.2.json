@@ -1,0 +1,252 @@
+{
+ "id": "4.2",
+ "title": "Check the Source",
+ "unit": 4,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}! Breaking news! Scientists say homework causes brain damage! I have to share this!"
+    ],
+    [
+     "helper",
+     "Wait, {kid}. Before we share, let's check the source."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Who made this?",
+    "items": [
+     [
+      "user",
+      "Is an author or group named? Are they experts?"
+     ],
+     [
+      "scale",
+      "Purpose: inform, sell, entertain, or make you angry?"
+     ],
+     [
+      "clock",
+      "When was it published?"
+     ],
+     [
+      "book",
+      "Does it show evidence?"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A source is where information comes from. Some are more reliable than others."
+    ],
+    [
+     "helper",
+     "Is there an author or organization named? Are they an expert on this?",
+     1
+    ],
+    [
+     "helper",
+     "What's the purpose? To inform, to sell, to entertain, or to make you angry?",
+     2
+    ],
+    [
+     "helper",
+     "When was it published? Old news can be shared as if it's new.",
+     3
+    ],
+    [
+     "helper",
+     "And does it show evidence, like data or links?",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Check this page",
+    "user": "dailytruth-breaking.co",
+    "text": "BREAKING: Scientists Say Homework Causes Brain Damage!! By Staff, no date. Share this before it gets deleted!",
+    "verdict": [
+     "UNRELIABLE",
+     "No author, no date, no evidence."
+    ],
+    "plain": true
+   },
+   "lines": [
+    [
+     "kid",
+     "Let's check my news story. The author is just 'Staff'. And there's no date."
+    ],
+    [
+     "helper",
+     "No evidence either. And 'share this before it gets deleted' tries to rush you."
+    ],
+    [
+     "helper",
+     "The web address is a strange one too. Dot co, not a news site you know.",
+     1
+    ],
+    [
+     "kid",
+     "So it's probably not true."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Read laterally",
+    "items": [
+     [
+      "globe",
+      "Open new tabs and search"
+     ],
+     [
+      "check",
+      "Do several reliable sources agree?"
+     ],
+     [
+      "eye",
+      "Only one website? Be careful"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Fact-checkers don't just read one page from top to bottom. They read laterally. That means sideways."
+    ],
+    [
+     "helper",
+     "They open new tabs and search what other sources say about the website and the claim.",
+     1
+    ],
+    [
+     "helper",
+     "If several reliable sources agree, like news outlets, government or university sites, or encyclopedias, it's more likely true.",
+     2
+    ],
+    [
+     "helper",
+     "If you only find it on one website, be careful.",
+     3
+    ],
+    [
+     "kid",
+     "Even if the website looks really professional?"
+    ],
+    [
+     "helper",
+     "Yes. A site can look professional and still be fake. Dot gov and dot edu are clues, but dot com and dot org can be used by anyone."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Stop before you share",
+    "cols": [
+     [
+      "MISINFORMATION",
+      "#D97E16"
+     ],
+     [
+      "DISINFORMATION",
+      "#C2412F"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "False"
+     ],
+     [
+      0,
+      "Shared by mistake"
+     ],
+     [
+      1,
+      "False"
+     ],
+     [
+      1,
+      "Shared on purpose to trick"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Misinformation is false information shared by mistake.",
+     2
+    ],
+    [
+     "helper",
+     "Disinformation is false information shared on purpose to trick people.",
+     4
+    ],
+    [
+     "helper",
+     "Both spread when people share without checking. So stop, check the source, look for other sources, then decide."
+    ],
+    [
+     "kid",
+     "And if I'm not sure, I don't share it!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "A source is where information comes from.",
+     "Check the author, purpose, date and evidence.",
+     "Read laterally: see what other sources say.",
+     "Not sure? Don't share."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. A source is where information comes from.",
+     1
+    ],
+    [
+     "helper",
+     "Check the author, purpose, date, and evidence.",
+     2
+    ],
+    [
+     "helper",
+     "Read laterally to see what other sources say.",
+     3
+    ],
+    [
+     "helper",
+     "And if you're not sure, don't share.",
+     4
+    ],
+    [
+     "kid",
+     "Homework is safe after all. Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

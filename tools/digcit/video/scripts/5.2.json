@@ -1,0 +1,250 @@
+{
+ "id": "5.2",
+ "title": "Give Credit",
+ "unit": 5,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I found a great paragraph for my report. Can I just copy and paste it?"
+    ],
+    [
+     "helper",
+     "Only if you give credit, {kid}! Today we're learning how to give credit."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "What is plagiarism?",
+    "items": [
+     [
+      "trash",
+      "Copy and paste with no quotes or credit"
+     ],
+     [
+      "speech",
+      "Changing a few words, same sentences"
+     ],
+     [
+      "user",
+      "Turning in someone else's work"
+     ],
+     [
+      "camera",
+      "Using images or music without credit"
+     ]
+    ],
+    "color": "#C2412F"
+   },
+   "lines": [
+    [
+     "helper",
+     "Plagiarism is using someone else's words, ideas, pictures, or work and presenting them as your own. It can be on purpose or by accident."
+    ],
+    [
+     "helper",
+     "Like copying and pasting with no quotation marks or credit.",
+     1
+    ],
+    [
+     "helper",
+     "Changing a few words, but keeping the same sentences.",
+     2
+    ],
+    [
+     "helper",
+     "Turning in a friend's work, or work from a website, as yours.",
+     3
+    ],
+    [
+     "helper",
+     "Or using images or music without saying where they came from.",
+     4
+    ],
+    [
+     "kid",
+     "And then I wouldn't learn anything either."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Two honest choices",
+    "cols": [
+     [
+      "QUOTE",
+      "#3B5BDB"
+     ],
+     [
+      "PARAPHRASE",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Exact words"
+     ],
+     [
+      0,
+      "In \"quotation marks\""
+     ],
+     [
+      0,
+      "Say who wrote it"
+     ],
+     [
+      1,
+      "Your own words"
+     ],
+     [
+      1,
+      "Your own sentences"
+     ],
+     [
+      1,
+      "Still say where it came from"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "To quote, copy the exact words, put them in quotation marks, and say who wrote them.",
+     3
+    ],
+    [
+     "helper",
+     "To paraphrase, explain the idea in your own words and sentences, and still say where the idea came from.",
+     6
+    ],
+    [
+     "kid",
+     "How do I paraphrase without copying by accident?"
+    ],
+    [
+     "helper",
+     "Read it, cover it up, then explain it like you're telling a friend. Then check you didn't copy phrases."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "How to give credit",
+    "user": "{kidlow} (school slideshow)",
+    "text": "Photo: \"Sunset over the lake\" by Rosa Kim, free-photo-share.example, CC BY-NC",
+    "verdict": [
+     "CREDITED",
+     "Who, what, where, and the license."
+    ],
+    "plain": true
+   },
+   "lines": [
+    [
+     "helper",
+     "A credit, or citation, answers a few questions. Who made it? What's it called? Where did you find it? When?"
+    ],
+    [
+     "helper",
+     "Here's a credit for a photo in a slideshow. The title, the creator, the website, and the license.",
+     1
+    ],
+    [
+     "kid",
+     "That's not hard at all!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Credit online too",
+    "items": [
+     [
+      "heart",
+      "Tag or name the creator when you share"
+     ],
+     [
+      "trash",
+      "Don't crop out the artist's name"
+     ],
+     [
+      "star",
+      "Creators need credit to get noticed"
+     ]
+    ],
+    "color": "#2E9363"
+   },
+   "lines": [
+    [
+     "helper",
+     "Credit isn't just for school. When you share a meme, art, a video clip, or a photo, tag or name the creator.",
+     1
+    ],
+    [
+     "helper",
+     "Reposting someone's art and cropping out their name is taking credit for their work.",
+     2
+    ],
+    [
+     "helper",
+     "Creators often depend on credit to get noticed.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Plagiarism is presenting others' work as your own.",
+     "Quote exact words, or paraphrase in your own words.",
+     "A credit says who, what, where and when.",
+     "Give credit online too."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Plagiarism is presenting others' work as your own.",
+     1
+    ],
+    [
+     "helper",
+     "Quote exact words, or paraphrase in your own words.",
+     2
+    ],
+    [
+     "helper",
+     "A credit says who, what, where, and when.",
+     3
+    ],
+    [
+     "helper",
+     "And give credit online too.",
+     4
+    ],
+    [
+     "kid",
+     "Credit where credit is due! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

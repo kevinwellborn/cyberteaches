@@ -1,0 +1,254 @@
+{
+ "id": "3.1",
+ "title": "What Is Cyberbullying?",
+ "unit": 3,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, my friends were teasing each other in our chat. Is that cyberbullying?"
+    ],
+    [
+     "helper",
+     "Not always, {kid}. Today we're learning what cyberbullying is, and what it isn't."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "Joke, conflict or bullying?",
+    "items": [
+     [
+      "FRIENDLY JOKE",
+      "Everyone laughs, and it stops if someone asks",
+      "#2E9363"
+     ],
+     [
+      "CONFLICT",
+      "An argument between equals; both can speak up",
+      "#D97E16"
+     ],
+     [
+      "BULLYING",
+      "On purpose, again and again, with more power",
+      "#C2412F"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A friendly joke is when everyone is laughing, even the person it's about, and it stops if someone asks.",
+     1
+    ],
+    [
+     "helper",
+     "Conflict is a disagreement between people with about the same power. It can hurt, but both sides can speak up.",
+     2
+    ],
+    [
+     "helper",
+     "Bullying is hurting someone on purpose, again and again, when one side has more power. More people, more popular, or the person can't make it stop.",
+     3
+    ],
+    [
+     "kid",
+     "So how can I tell if it's just a joke?"
+    ],
+    [
+     "helper",
+     "Ask, is the other person laughing too? Would it stop if they asked?"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "What makes it cyberbullying?",
+    "items": [
+     [
+      "speech",
+      "Bullying with texts, chats, games or posts"
+     ],
+     [
+      "clock",
+      "It can happen 24 hours a day"
+     ],
+     [
+      "globe",
+      "It reaches a big audience fast"
+     ],
+     [
+      "camera",
+      "Screenshots stay even after it's deleted"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Cyberbullying is bullying that happens with technology. Texts, group chats, games, social media, comments, and videos.",
+     1
+    ],
+    [
+     "helper",
+     "It can feel worse than in person, because it can happen twenty four hours a day.",
+     2
+    ],
+    [
+     "helper",
+     "It can reach a big audience fast.",
+     3
+    ],
+    [
+     "helper",
+     "And it can stay online as screenshots, even after it's deleted.",
+     4
+    ],
+    [
+     "kid",
+     "And people act meaner when they can't see your face."
+    ],
+    [
+     "helper",
+     "Sadly, that's true."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Can you spot it?",
+    "group": "Class chat",
+    "msgs": [
+     [
+      "tal_k",
+      "lol did u see what Pia wore today",
+      "#D97E16"
+     ],
+     [
+      "mira.b",
+      "she looks like a clown",
+      "#C2417A"
+     ],
+     [
+      "tal_k",
+      "let's make a new chat without her and post pics",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Look at this chat. They're making fun of Pia, who isn't even there.",
+     2
+    ],
+    [
+     "helper",
+     "Now they want to make a new chat without her, and post pictures.",
+     3
+    ],
+    [
+     "kid",
+     "That's exclusion. Leaving her out on purpose."
+    ],
+    [
+     "helper",
+     "Right. Other forms are harassment, which is mean messages over and over. Impersonation, which is pretending to be someone. Outing, which is sharing someone's secrets or photos. And spreading rumors."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "How it feels",
+    "items": [
+     [
+      "heart",
+      "Sad, scared, alone, embarrassed or angry"
+     ],
+     [
+      "book",
+      "It can hurt sleep, grades and friendships"
+     ],
+     [
+      "user",
+      "A real person is behind every screen name"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "People who are cyberbullied can feel sad, scared, alone, embarrassed, or angry.",
+     1
+    ],
+    [
+     "helper",
+     "Some stop wanting to go to school. It can hurt their sleep, grades, and friendships.",
+     2
+    ],
+    [
+     "helper",
+     "Remember, there's a real person behind every screen name.",
+     3
+    ],
+    [
+     "kid",
+     "If it would hurt to say it to someone's face, it hurts online too."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Jokes, conflict and bullying are different.",
+     "Bullying is on purpose, again and again, with more power.",
+     "Cyberbullying can follow someone everywhere, all day.",
+     "A real person is behind every screen."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Jokes, conflict, and bullying are different.",
+     1
+    ],
+    [
+     "helper",
+     "Bullying is on purpose, again and again, with more power.",
+     2
+    ],
+    [
+     "helper",
+     "Cyberbullying can follow someone everywhere, all day.",
+     3
+    ],
+    [
+     "helper",
+     "And there's a real person behind every screen.",
+     4
+    ],
+    [
+     "kid",
+     "Be kind online and off! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

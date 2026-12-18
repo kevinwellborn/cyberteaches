@@ -1,0 +1,262 @@
+{
+ "id": "5.4",
+ "title": "Digital Citizenship Campaign",
+ "unit": 5,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, we've learned so much! Footprints, passwords, scams, kindness, fake news, AI..."
+    ],
+    [
+     "helper",
+     "And now it's your turn to teach others, {kid}! Today we're making a digital citizenship campaign."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Your mission",
+    "items": [
+     [
+      "speech",
+      "A campaign is a planned set of messages"
+     ],
+     [
+      "user",
+      "It tries to change how people think or act"
+     ],
+     [
+      "star",
+      "Teach one digital citizenship skill"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A campaign is a planned set of messages,",
+     1
+    ],
+    [
+     "helper",
+     "that tries to change how people think or act.",
+     2
+    ],
+    [
+     "helper",
+     "You'll create one that teaches younger students, or your school, one digital citizenship skill.",
+     3
+    ],
+    [
+     "kid",
+     "I want to teach about strong passwords!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Plan it",
+    "items": [
+     [
+      "check",
+      "Topic: one clear skill"
+     ],
+     [
+      "user",
+      "Audience: who are you teaching?"
+     ],
+     [
+      "speech",
+      "Message: a short, catchy slogan"
+     ],
+     [
+      "book",
+      "Format: poster, video, slideshow or comic"
+     ],
+     [
+      "bell",
+      "Call to action: one thing to DO"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Plan it. Topic. Pick one clear skill, like use a passphrase.",
+     1
+    ],
+    [
+     "helper",
+     "Audience. Who are you teaching? Younger kids need simple words and pictures.",
+     2
+    ],
+    [
+     "helper",
+     "Message. One short, catchy idea, like a slogan.",
+     3
+    ],
+    [
+     "helper",
+     "Format. A poster, a short video, a slideshow, or a comic.",
+     4
+    ],
+    [
+     "helper",
+     "And call to action. One thing you want people to do.",
+     5
+    ],
+    [
+     "kid",
+     "My slogan is, long and strong! Make a passphrase from four random words!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "Create it responsibly",
+    "items": [
+     [
+      "YOUR OWN WORK",
+      "Or public domain and CC, with credit",
+      "#3B5BDB"
+     ],
+     [
+      "MADE-UP EXAMPLES",
+      "No real classmates' names or photos",
+      "#C2417A"
+     ],
+     [
+      "CHECKED FACTS",
+      "Check every fact with a reliable source",
+      "#2E9363"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Use what you learned. Use your own words and art, or public domain and Creative Commons images with credit.",
+     1
+    ],
+    [
+     "helper",
+     "Use made-up examples. No real classmates' names, photos, or private details.",
+     2
+    ],
+    [
+     "helper",
+     "Check every fact with a reliable source.",
+     3
+    ],
+    [
+     "helper",
+     "And if AI is allowed, use it only to brainstorm, and say how you used it."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Share and improve",
+    "items": [
+     [
+      "eye",
+      "Is the message clear in five seconds?"
+     ],
+     [
+      "user",
+      "Will my audience understand every word?"
+     ],
+     [
+      "check",
+      "Is the call to action easy to do?"
+     ],
+     [
+      "heart",
+      "Feedback: kind, specific, helpful"
+     ]
+    ],
+    "color": "#2E9363"
+   },
+   "lines": [
+    [
+     "helper",
+     "Good creators get feedback and revise. Show your draft to a partner and ask, is the message clear in five seconds?",
+     1
+    ],
+    [
+     "helper",
+     "Would my audience understand every word?",
+     2
+    ],
+    [
+     "helper",
+     "Is the call to action easy to do?",
+     3
+    ],
+    [
+     "helper",
+     "And give feedback that's kind, specific, and helpful. Like, I like the slogan, but could you make the small text bigger?",
+     4
+    ],
+    [
+     "kid",
+     "And keep it short and positive. Tell people what to do!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "A campaign teaches one skill to an audience.",
+     "Plan topic, audience, message, format, call to action.",
+     "Use your own work, made-up examples, checked facts.",
+     "Get feedback and improve."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. A campaign teaches one skill to an audience.",
+     1
+    ],
+    [
+     "helper",
+     "Plan your topic, audience, message, format, and call to action.",
+     2
+    ],
+    [
+     "helper",
+     "Use your own work, made-up examples, and checked facts.",
+     3
+    ],
+    [
+     "helper",
+     "Get feedback and improve.",
+     4
+    ],
+    [
+     "kid",
+     "Now I'm a digital citizen who teaches others! Let's go make our campaigns!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, my password is my dog's name and my birthday. Nobody will guess that!"
+ },
+ {
+  "who": "helper",
+  "text": "Hmm, Jay, a computer might guess it in seconds. Today we're making strong passwords."
+ },
+ {
+  "who": "helper",
+  "text": "A password is like the key to your account."
+ },
+ {
+  "who": "helper",
+  "text": "If someone gets it, they can read your messages, post as you, spend your game money, or lock you out."
+ },
+ {
+  "who": "kid",
+  "text": "That would be terrible!"
+ },
+ {
+  "who": "helper",
+  "text": "Attackers use computers that try millions of guesses very fast."
+ },
+ {
+  "who": "helper",
+  "text": "They start with common passwords like one two three four five six, and with names, pets, and birthdays."
+ },
+ {
+  "who": "kid",
+  "text": "Uh oh. That's exactly what mine is."
+ },
+ {
+  "who": "helper",
+  "text": "Here's a weak password. Max two thousand thirteen. A pet's name and a year."
+ },
+ {
+  "who": "helper",
+  "text": "Here's a strong one. Purple tiger pancake rocket seven."
+ },
+ {
+  "who": "helper",
+  "text": "That's called a passphrase. A few random words put together. Long is strong."
+ },
+ {
+  "who": "kid",
+  "text": "And it's easy to remember! I can picture a purple tiger eating pancakes on a rocket!"
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. Silly pictures are easy to remember, but very hard for a computer to guess."
+ },
+ {
+  "who": "kid",
+  "text": "Can I use my new passphrase for all my accounts?"
+ },
+ {
+  "who": "helper",
+  "text": "No! Never reuse the same password. Websites sometimes get hacked, and attackers try stolen passwords on every other site."
+ },
+ {
+  "who": "helper",
+  "text": "A password manager is an app that remembers your passwords for you. Ask a parent or guardian about using one."
+ },
+ {
+  "who": "helper",
+  "text": "And don't share passwords with friends, even best friends. Only a parent or guardian should know them."
+ },
+ {
+  "who": "kid",
+  "text": "Even my best friend? OK."
+ },
+ {
+  "who": "helper",
+  "text": "Now the super power. 2-step login. You need two things to log in: your password, and a code sent to your phone or shown in an app."
+ },
+ {
+  "who": "helper",
+  "text": "So even if someone steals your password, they can't get in without the code."
+ },
+ {
+  "who": "kid",
+  "text": "What if someone messages me and says they're from the game, and asks for the code?"
+ },
+ {
+  "who": "helper",
+  "text": "Never share a login code with anyone. Real staff will never ask for it."
+ },
+ {
+  "who": "kid",
+  "text": "Two locks are better than one!"
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. A password is the key to your account."
+ },
+ {
+  "who": "helper",
+  "text": "Long passphrases are strong and easy to remember."
+ },
+ {
+  "who": "helper",
+  "text": "Use a different password for every account."
+ },
+ {
+  "who": "helper",
+  "text": "And turn on 2-step login. Never share a login code."
+ },
+ {
+  "who": "kid",
+  "text": "Purple tiger pancake rocket! Let's go try the challenges!"
+ }
+]

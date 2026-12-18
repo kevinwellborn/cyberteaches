@@ -1,0 +1,106 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit! Breaking news! Scientists say homework causes brain damage! I have to share this!"
+ },
+ {
+  "who": "helper",
+  "text": "Wait, Jay. Before we share, let's check the source."
+ },
+ {
+  "who": "helper",
+  "text": "A source is where information comes from. Some are more reliable than others."
+ },
+ {
+  "who": "helper",
+  "text": "Is there an author or organization named? Are they an expert on this?"
+ },
+ {
+  "who": "helper",
+  "text": "What's the purpose? To inform, to sell, to entertain, or to make you angry?"
+ },
+ {
+  "who": "helper",
+  "text": "When was it published? Old news can be shared as if it's new."
+ },
+ {
+  "who": "helper",
+  "text": "And does it show evidence, like data or links?"
+ },
+ {
+  "who": "kid",
+  "text": "Let's check my news story. The author is just 'Staff'. And there's no date."
+ },
+ {
+  "who": "helper",
+  "text": "No evidence either. And 'share this before it gets deleted' tries to rush you."
+ },
+ {
+  "who": "helper",
+  "text": "The web address is a strange one too. Dot co, not a news site you know."
+ },
+ {
+  "who": "kid",
+  "text": "So it's probably not true."
+ },
+ {
+  "who": "helper",
+  "text": "Fact-checkers don't just read one page from top to bottom. They read laterally. That means sideways."
+ },
+ {
+  "who": "helper",
+  "text": "They open new tabs and search what other sources say about the website and the claim."
+ },
+ {
+  "who": "helper",
+  "text": "If several reliable sources agree, like news outlets, government or university sites, or encyclopedias, it's more likely true."
+ },
+ {
+  "who": "helper",
+  "text": "If you only find it on one website, be careful."
+ },
+ {
+  "who": "kid",
+  "text": "Even if the website looks really professional?"
+ },
+ {
+  "who": "helper",
+  "text": "Yes. A site can look professional and still be fake. Dot gov and dot edu are clues, but dot com and dot org can be used by anyone."
+ },
+ {
+  "who": "helper",
+  "text": "Misinformation is false information shared by mistake."
+ },
+ {
+  "who": "helper",
+  "text": "Disinformation is false information shared on purpose to trick people."
+ },
+ {
+  "who": "helper",
+  "text": "Both spread when people share without checking. So stop, check the source, look for other sources, then decide."
+ },
+ {
+  "who": "kid",
+  "text": "And if I'm not sure, I don't share it!"
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. A source is where information comes from."
+ },
+ {
+  "who": "helper",
+  "text": "Check the author, purpose, date, and evidence."
+ },
+ {
+  "who": "helper",
+  "text": "Read laterally to see what other sources say."
+ },
+ {
+  "who": "helper",
+  "text": "And if you're not sure, don't share."
+ },
+ {
+  "who": "kid",
+  "text": "Homework is safe after all. Let's go try the challenges!"
+ }
+]
