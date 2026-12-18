@@ -1,5 +1,6 @@
 // AP Cybersecurity Classroom Edition: the student course page.
 // Routes: #home · #L1.1 (Learn) · #L1.1/3 (challenge 3) · #L1.1/done · #R1 (Unit 1 review: study guide + quiz)
+// · #CTF1 (Unit 1 Capture the Flag, ctf-ui.js) · #badges (badge book: case badges + CTF trophies, cases.js)
 // Progress is saved in this browser (localStorage) and, when signed in, to the student's account and class roster
 // (users/{uid}.cy.stars and classes/{code}/students/{uid}.cy.stars) so the teacher sees it on the Teacher Dashboard.
 (function(){
@@ -15,13 +16,13 @@ const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
 // ---------- progress ----------
 let data = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch(e){ return {} } })();
-data.stars = data.stars || {}; data.learned = data.learned || {}; data.reviews = data.reviews || {};
+data.stars = data.stars || {}; data.learned = data.learned || {}; data.reviews = data.reviews || {}; data.ctf = data.ctf || {};
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch(e){} };
 let cloudTimer = null, cloudDirty = false;
 function saveCloud(now){
   cloudDirty = true; clearTimeout(cloudTimer);
   const go = () => { if(!cloudDirty || !Cloud || !Cloud.user || !Cloud.saveCy) return; cloudDirty = false;
-    Cloud.saveCy({stars: data.stars, reviews: data.reviews}).catch(e => { console.error('Could not save AP Cybersecurity progress', e); cloudDirty = true }) };
+    Cloud.saveCy({stars: data.stars, reviews: data.reviews, ctf: data.ctf}).catch(e => { console.error('Could not save AP Cybersecurity progress', e); cloudDirty = true }) };
   if(now) go(); else cloudTimer = setTimeout(go, 8000);
 }
 addEventListener('pagehide', () => saveCloud(true));
@@ -51,12 +52,50 @@ function lessonRow(o){
   const locked = isLocked(o.id), solved = CY.solved(data.stars, o.id), n = L.challenges.length, done = solved === n;
   const dots = `<span class="dots" aria-hidden="true">${L.challenges.map(c => `<i class="s${data.stars[c.key] || 0}"></i>`).join('')}</span>`;
   if(locked) return `<div class="lessonrow locked" title="${esc(lockMsg(o.id))}"><span class="num">${o.id}</span><span class="t"><b>${esc(L.title)}</b><small>${esc(L.tagline || '')}</small></span><span class="st">🔒 Locked</span></div>`;
-  return `<a class="lessonrow${done ? ' done' : ''}" href="#L${o.id}"><span class="num">${o.id}</span><span class="t"><b>${esc(L.title)}</b><small>${esc(L.tagline || '')}</small></span>
+  const k = CY.caseOf(o.id);
+  return `<a class="lessonrow${done ? ' done' : ''}" href="#L${o.id}"><span class="num">${done && k ? `<span class="minibadge" title="Case closed: ${esc(k.badge)} badge">${k.icon}</span>` : o.id}</span><span class="t"><b>${esc(L.title)}</b><small>${k ? `🗂️ ${esc(k.name)} · ${esc(k.client)}` : esc(L.tagline || '')}</small></span>
     <span class="st">${dots}${solved}/${n}${solved ? `<span class="sc" title="Lesson score out of 100">${CY.score(data.stars, o.id)}</span>` : ''}</span></a>`;
 }
+// ---------- career path, badges and Capture the Flag (cases.js, ctf.js, ctf-ui.js) ----------
+// Promotion banner: shown once when the job title goes up (data.career = the last title index this browser showed).
+function promoted(r){
+  if(data.career == null || data.career > r.i){ data.career = r.i; saveLocal(); return '' }
+  if(r.i === data.career) return '';
+  data.career = r.i; saveLocal(); setTimeout(sparkle, 200);
+  return `<section class="promo" role="status"><div class="pic">${r.icon}</div><div><span class="label">${esc(CY.AGENCY)} · promotion</span><h2>You were promoted to ${esc(r.name)}!</h2><p>${esc(r.about)} You have closed ${plural(r.cases, 'case')}.</p></div></section>`;
+}
+// A unit's Capture the Flag opens with the unit's last lesson (Unit 1 for everyone, like the lessons).
+const ctfOpen = u => { const last = CY.OUTLINE.filter(o => o.unit === +u).slice(-1)[0]; return !!(CY.ctfOf && CY.ctfOf(u) && last && CY.ready(last.id) && !isLocked(last.id)) };
+function ctfRow(u){
+  const C = CY.ctfOf && CY.ctfOf(u); if(!C) return '';
+  if(!ctfOpen(u)) return `<div class="lessonrow locked review ctfrow"><span class="num">🚩</span><span class="t"><b>Unit ${u} Capture the Flag: ${esc(C.title)}</b><small>Opens with the last lesson of the unit.</small></span><span class="st">🔒 Locked</span></div>`;
+  const pts = CY.ctfPoints(data.ctf, u), found = CY.ctfFound(data.ctf, u), n = C.tasks.length;
+  return `<a class="lessonrow review ctfrow${found === n ? ' done' : ''}" href="#CTF${u}"><span class="num">🚩</span><span class="t"><b>Unit ${u} Capture the Flag: ${esc(C.title)}</b><small>Find ${n} hidden flags in made-up logs, emails, files and web pages</small></span>
+    <span class="st">${found ? `${found}/${n} flags · <span class="sc" title="Points out of ${CY.ctfMax(u)}">${pts}</span>` : `${CY.ctfMax(u)} points`}</span></a>`;
+}
+function trophyFor(u){ const C = CY.ctfOf(u), f = CY.ctfFound(data.ctf, u), n = C.tasks.length; return f === n ? ['gold', '🏆', 'Gold: every flag'] : f >= Math.ceil(n / 2) ? ['silver', '🥈', 'Silver: half the flags'] : f ? ['bronze', '🥉', 'Bronze: first flag'] : null }
+function renderBadges(){
+  document.title = 'Badge book | AP Cybersecurity Classroom Edition';
+  const r = CY.career(data.stars), got = CY.LESSONS.filter(L => CY.done(data.stars, L.id)).length;
+  app.innerHTML = `<div class="lhead"><div><span class="kick" style="color:var(--accent)">${esc(CY.AGENCY)}</span><h1>🏅 Badge book</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
+    <section class="rankcard career"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">Your job title</span><h2>${esc(r.name)}</h2><small class="muted">${esc(r.about)}</small></div><div class="cstats"><span><b>${got}</b>/${CY.LESSONS.length} case badges</span></div></section>
+    ${CY.UNITS.map(u => { const C = CY.ctfOf && CY.ctfOf(u.u), t = C ? trophyFor(u.u) : null;
+      return `<section class="card bbook" style="${uStyle(u.u)}"><h2>Unit ${u.u}: ${esc(u.title)}</h2><div class="bgrid">${CY.OUTLINE.filter(o => o.unit === u.u).map(o => { const k = CY.caseOf(o.id), on = CY.done(data.stars, o.id);
+        return `<a class="bcell${on ? ' on' : ''}" href="#L${o.id}" title="${on ? 'Earned' : 'Close this case to earn it'}">${CY.badgeSVG(o.id, on, 84)}<b>${esc(k ? k.badge : o.title)}</b><small>${on ? 'Case closed' : `${CY.solved(data.stars, o.id)}/${(CY.get(o.id) || {challenges: []}).challenges.length} evidence`}</small></a>` }).join('')}
+        ${C ? `<a class="bcell trophy ${t ? t[0] + ' on' : ''}" href="#CTF${u.u}" title="Unit ${u.u} Capture the Flag"><span class="tro">${t ? t[1] : '🚩'}</span><b>${esc(C.title)}</b><small>${t ? t[2] : 'Capture the Flag'} · ${CY.ctfFound(data.ctf, u.u)}/${C.tasks.length}</small></a>` : ''}</div></section>` }).join('')}`;
+  scrollTo(0, 0);
+}
+function caseCard(L){
+  const k = CY.caseOf(L.id); if(!k) return '';
+  const closed = CY.done(data.stars, L.id);
+  return `<section class="casefile${closed ? ' closed' : ''}"><div class="tab">🗂️ ${esc(k.no)}</div><div class="cf-in"><div class="cf-badge">${CY.badgeSVG(L.id, closed, 72)}</div><div><span class="label">Client: ${esc(k.client)}</span><h2>${esc(k.name)}</h2><p>${esc(k.brief)}</p>
+    <small class="muted">${closed ? `✅ Case closed. You earned the <b>${esc(k.badge)}</b> badge.` : `Learn the facts below, then solve all ${L.challenges.length} challenges (your evidence) to close the case and earn the <b>${esc(k.badge)}</b> badge.`}</small></div></div>${closed ? '<div class="stamp">CLOSED</div>' : ''}</section>`;
+}
+
 function renderHome(){
   document.title = 'Free AP Cybersecurity Curriculum for Teachers: Classroom Edition with Labs | CyberTeaches';
-  const stars = CY.total(data.stars), r = CY.rank(stars), pct = r.next ? (stars - r.min) / (r.next.at - r.min) * 100 : 100;
+  const stars = CY.total(data.stars), r = CY.career(data.stars), pct = r.next ? (r.cases - r.min) / (r.next.at - r.min) * 100 : 100;
+  const promo = promoted(r), badges = CY.LESSONS.filter(L => CY.done(data.stars, L.id)).length, trophies = CY.CTF ? CY.CTF.filter(c => CY.ctfFound(data.ctf, c.u)).length : 0;
   const nextL = CY.LESSONS.find(L => !isLocked(L.id) && !CY.done(data.stars, L.id));
   const signedOut = Cloud && Cloud.enabled && Cloud.ready && !Cloud.user;
   app.innerHTML = `<section class="hero">
@@ -68,19 +107,20 @@ function renderHome(){
       <div class="radar" aria-hidden="true"><div class="sweep"></div><span class="dot" style="left:64%;top:28%"></span><span class="dot" style="left:30%;top:62%;animation-delay:1.3s"></span><span class="dot" style="left:72%;top:70%;animation-delay:2.6s"></span><div class="shield">🛡️</div></div>
     </section>
     <section class="introvid" aria-label="Intro video"><h2>▶ Watch: AP Cybersecurity Classroom Edition in a few minutes</h2><p class="muted">See how the lessons, challenges, stars and the Teacher Dashboard work.</p><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/PnKY5aO0Cv8" title="AP Cybersecurity Classroom Edition intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>
-    <section class="rankcard"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">Your rank</span><h2>${esc(r.name)}</h2>
+    ${promo}<section class="rankcard career"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">${esc(CY.AGENCY)} · your job title</span><h2>${esc(r.name)}</h2>
+      <div class="ladder" aria-label="Career path">${CY.CAREER.map((c, k) => `<span class="${k < r.i ? 'past' : k === r.i ? 'now' : ''}" title="${esc(c[1])}: ${c[0]} cases closed">${c[2]}</span>`).join('<i></i>')}</div>
       <div class="bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
-      <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
-      <div class="stars" title="Stars earned">${stars} ★</div></section>
+      <small class="muted">${r.next ? `Close ${plural(r.next.at - r.cases, 'more case')} to be promoted to ${r.next.icon} ${esc(r.next.name)}. A case closes when you solve every challenge of a lesson.` : 'You reached the top of the career path!'}</small></div>
+      <div class="cstats"><span title="Cases closed"><b>${r.cases}</b>/${CY.LESSONS.length} cases</span><span title="Stars earned"><b>${stars}</b> ★</span><a class="btn small" href="#badges">🏅 Badge book <small>${badges + trophies}</small></a></div></section>
     ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=apcyber">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
     ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=apcyber">Join your class</a> with the code from your teacher. Unit 1 is open to everyone.</p>` : ''}
-    <p class="muted" style="margin:0">⭐ 3 stars = right on the first try · 2 stars = second try · 1 star = solved later. Your lesson score is out of 100.</p>
+    <p class="muted" style="margin:0">🗂️ Every lesson is a case. Solve all its challenges to close the case and earn its badge. ⭐ 3 stars = right on the first try · 2 stars = second try · 1 star = solved later. Your lesson score is out of 100. 🚩 Each unit ends with a Capture the Flag.</p>
     ${CY.UNITS.map(u => {
       const os = CY.OUTLINE.filter(o => o.unit === u.u), ls = os.map(o => CY.get(o.id)).filter(Boolean);
       const tot = ls.reduce((t, L) => t + L.challenges.length, 0), sol = ls.reduce((t, L) => t + CY.solved(data.stars, L.id), 0);
       return `<section class="unit" style="${uStyle(u.u)}"><div class="uhead"><span class="ubadge">U${u.u}</span><div><h2>Unit ${u.u}: ${esc(u.title)}</h2><p>${esc(u.blurb)}</p></div>
         <div class="uprog">${tot ? `${sol}/${tot} challenges<div class="bar"><i style="width:${tot ? sol / tot * 100 : 0}%"></i></div>` : 'Coming soon'}</div></div>
-        ${os.map(lessonRow).join('')}${reviewRow(u.u)}${certRow(u.u)}</section>${CY.FINAL && u.u === CY.FINAL.units[CY.FINAL.units.length - 1] ? finalRow() : ''}` }).join('')}`;
+        ${os.map(lessonRow).join('')}${reviewRow(u.u)}${ctfRow(u.u)}${certRow(u.u)}</section>${CY.FINAL && u.u === CY.FINAL.units[CY.FINAL.units.length - 1] ? finalRow() : ''}` }).join('')}`;
 }
 
 // ---------- unit review: study guide + quiz ----------
@@ -473,6 +513,7 @@ function renderLearn(L){
   app.innerHTML = `<div style="${uStyle(L.unit)}">
     <div class="lhead"><div><span class="kick">UNIT ${L.unit} · LESSON ${L.id}</span><h1>${esc(L.title)}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
     ${stepsBar(L, 0)}
+    ${caseCard(L)}
     <div class="grid2"><div>
       <div class="goal"><b>Goal:</b> ${L.goal}</div>
       ${L.learn.map(s => `<section class="card"><h2>${esc(s.h)}</h2>${s.html}${s.scene ? scene(s.scene) : ''}${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}</section>`).join('')}
@@ -517,7 +558,7 @@ function renderChallenge(L, c){
   let tries = 0, solved = false;
   const total = L.challenges.length, nextHref = c.n < total ? `#L${L.id}/${c.n + 1}` : `#L${L.id}/done`;
   app.innerHTML = `<div style="${uStyle(L.unit)}">
-    <div class="lhead"><div><span class="kick">LESSON ${L.id} · ${esc(L.title).toUpperCase()}</span><h1>Challenge ${c.n} of ${total}</h1></div><span class="spacer"></span><a class="btn small" href="#L${L.id}">📖 Learn</a><a class="btn small" href="#home">All lessons</a></div>
+    <div class="lhead"><div><span class="kick">${CY.caseOf(L.id) ? `🗂️ ${esc(CY.caseOf(L.id).no)} · ${esc(CY.caseOf(L.id).name).toUpperCase()}` : `LESSON ${L.id} · ${esc(L.title).toUpperCase()}`}</span><h1>Challenge ${c.n} of ${total} <small class="evid">evidence ${CY.solved(data.stars, L.id)}/${total} found</small></h1></div><span class="spacer"></span><a class="btn small" href="#L${L.id}">📖 Learn</a><a class="btn small" href="#home">All lessons</a></div>
     ${stepsBar(L, c.n)}
     <section class="card chal"><div class="meta"><span class="ctype">${TYPE_NAMES[c.t] || 'Challenge'}</span>${tries0 ? `<span class="muted" title="Your best so far">Best: ${starsTxt(tries0)}</span>` : ''}</div>
       ${c.title ? `<h2>${esc(c.title)}</h2>` : ''}
@@ -657,17 +698,26 @@ function renderDone(L){
   const stars = L.challenges.reduce((t, c) => t + (data.stars[c.key] || 0), 0);
   app.innerHTML = `<div style="${uStyle(L.unit)}">${stepsBar(L, -1)}<section class="card donebox">
     <span class="label">Lesson ${L.id} · ${esc(L.title)}</span>
-    ${solved === n ? `<h1 style="margin:8px 0">Lesson complete! 🎉</h1><div class="big">${sc}<small style="font-size:22px">/100</small></div><p>You earned ${stars} of ${n * 3} stars.</p>`
+    ${solved === n ? `${CY.caseOf(L.id) ? `<div class="closedbox"><div class="stamp big">CASE CLOSED</div>${CY.badgeSVG(L.id, true, 120)}<p>New badge: <b>${esc(CY.caseOf(L.id).badge)}</b> · ${esc(CY.caseOf(L.id).name)}</p></div>` : ''}<h1 style="margin:8px 0">Lesson complete! 🎉</h1><div class="big">${sc}<small style="font-size:22px">/100</small></div><p>You earned ${stars} of ${n * 3} stars.</p>${promoted(CY.career(data.stars))}`
       : `<h1 style="margin:8px 0">Almost there</h1><p>You solved ${solved} of ${n} challenges. Finish the rest to complete the lesson: ${left.map(c => `<a href="#L${L.id}/${c.n}">${c.n}</a>`).join(', ')}.</p>`}
     ${L.recap ? `<div class="note" style="text-align:left"><b>Remember:</b> ${L.recap}</div>` : ''}
     <div class="acts">${solved === n && next ? (isLocked(next.id) ? `<span class="btn" aria-disabled="true">🔒 Lesson ${next.id} is locked</span>` : `<a class="btn primary" href="#L${next.id}">Next: Lesson ${next.id} →</a>`) : ''}
-      <a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
+      ${solved === n && CY.ctfOf && CY.ctfOf(L.unit) && ctfOpen(L.unit) && CY.OUTLINE.filter(o => o.unit === L.unit).slice(-1)[0].id === L.id ? `<a class="btn gold" href="#CTF${L.unit}">🚩 Unit ${L.unit} Capture the Flag</a>` : ''}<a class="btn" href="#badges">🏅 Badge book</a><a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
   if(solved === n) sparkle();
   scrollTo(0, 0);
 }
 
 // ---------- router ----------
 function route(){
+  if(location.hash === '#badges') return renderBadges();
+  const cf = location.hash.match(/^#CTF(\d)$/);
+  if(cf && window.CYCTF && CY.ctfOf(+cf[1])){
+    const u = +cf[1];
+    if(!ctfOpen(u)){
+      if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
+      app.innerHTML = `<div class="locknote card"><h1>🔒 Unit ${u} Capture the Flag is locked</h1><p>It opens with the last lesson of Unit ${u}. ${esc(lockMsg('x'))}</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
+    return CYCTF.render(app, u, {data, save: now => { saveLocal(); saveCloud(!!now) }, celebrate: sparkle});
+  }
   const rv = location.hash.match(/^#R(\d)$/);
   if(rv && CY.LESSONS.some(L => L.unit === +rv[1])){
     if(!reviewOpen(+rv[1])){
@@ -722,13 +772,17 @@ if(Cloud) Cloud.onChange(c => {
   const u = c.user, who = $('#who');
   if(u && c.profile && lastUid !== u.uid){
     lastUid = u.uid;
-    if(data.owner && data.owner !== u.uid) data = {stars: {}, learned: {}, reviews: {}};
+    if(data.owner && data.owner !== u.uid) data = {stars: {}, learned: {}, reviews: {}, ctf: {}};
     const cy = c.profile.cy || {};
     let more = false;
     Object.entries(cy.stars || {}).forEach(([k, s]) => { if((data.stars[k] || 0) < s){ data.stars[k] = s } });
     Object.entries(data.stars).forEach(([k, s]) => { if(((cy.stars || {})[k] || 0) < s) more = true });
     Object.entries(cy.reviews || {}).forEach(([k, r]) => { if(!data.reviews[k] || (data.reviews[k].best || 0) < (r.best || 0)) data.reviews[k] = r });
     Object.entries(data.reviews).forEach(([k, r]) => { if(((cy.reviews || {})[k] || {}).best !== r.best) more = true });
+    // Capture the Flag: keep the better record of each task (more points; a used hint stays used).
+    Object.entries(cy.ctf || {}).forEach(([uk, tasks]) => { const mine = data.ctf[uk] = data.ctf[uk] || {};
+      Object.entries(tasks || {}).forEach(([id, r]) => { const m = mine[id]; if(!m || (r.p || 0) > (m.p || 0)) mine[id] = r; else if(r.h && !m.h && !(m.p > 0)) m.h = 1 }) });
+    Object.entries(data.ctf).forEach(([uk, tasks]) => Object.entries(tasks).forEach(([id, r]) => { const c = ((cy.ctf || {})[uk] || {})[id]; if(!c || (c.p || 0) !== (r.p || 0) || !!c.h !== !!r.h) more = true }));
     data.owner = u.uid; saveLocal();
     if(more) saveCloud(true);   // stars earned in this browser before signing in go to the account
     staff = Cloud.isAdmin(u); staffPending = false;
@@ -736,7 +790,7 @@ if(Cloud) Cloud.onChange(c => {
       Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; locksReady = false; watchLocks() }, () => { staffPending = false; watchLocks() }) }
     watchLocks(); route();
   }
-  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}, reviews: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set([CY.FIRST]); route() }
+  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}, reviews: {}, ctf: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set([CY.FIRST]); route() }
   if(c.ready && !u && !locksReady){ locksReady = true; route() }
   who.innerHTML = '';
   if(u) who.insertAdjacentHTML('beforeend', `<span>👤 ${esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))}${c.profile && c.profile.className ? ' · ' + esc(c.profile.className) : ''}</span>`);

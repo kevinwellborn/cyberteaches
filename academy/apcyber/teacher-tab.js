@@ -62,17 +62,63 @@ function cyFinalSection(c){
         <td class="muted">${ago(e.at)}${e.tries > 1 ? ` <small>(try ${e.tries})</small>` : ''}</td>
         <td>${allowed ? '<span class="muted" title="The student can take the exam again. Their new turn-in replaces this one.">Allowed ✓</span>' : `<button class="btn sm" data-cyretake="${esc(s.uid)}" data-tries="${e.tries}" title="Let this student take the exam again. The new turn-in replaces this score.">Allow retake</button>`}</td></tr>` }).join('')}</tbody></table></div></section>`;
 }
+// ---------- Capture the Flag (academy/apcyber/ctf.js): cy.ctf = {u1: {'c1-1': {p: points, h: 1 if hint used, t}}} ----------
+const cyCtf = s => ((s.cy || {}).ctf) || {};
+let cyCtfShow = null;   // the projector leaderboard: null = closed, 0 = all units, N = Unit N
+const cyCtfShort = nm => { const w = String(nm || 'Student').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w[w.length - 1][0] + '.' : w[0] };
+function cyCtfRows(u){
+  return roster.map(s => { const x = cyCtf(s), pts = u ? CY.ctfPoints(x, u) : CY.ctfTotal(x), found = u ? CY.ctfFound(x, u) : (CY.CTF || []).reduce((t, C) => t + CY.ctfFound(x, C.u), 0);
+    const last = Math.max(0, ...Object.values(u ? (x['u' + u] || {}) : Object.assign({}, ...Object.values(x))).map(r => (r && r.p > 0 && r.t) || 0));
+    return {s, pts, found, last} }).filter(r => r.pts > 0).sort((a, b) => b.pts - a.pts || a.last - b.last);   // ties: who got there first
+}
+function cyCtfSection(){
+  if(!CY.CTF || !roster.length) return '';
+  const any = roster.some(s => CY.ctfTotal(cyCtf(s)) > 0);
+  return `<div class="toolbar"><h2>🚩 Capture the Flag</h2><div class="spacer"></div><button class="btn" id="cyCtfBoard" type="button">📺 Show leaderboard on the projector</button><button class="btn" id="cyCtfKey" type="button" title="Teacher only: every answer and where to find it">🔑 Answer key</button></div>
+    <p class="muted" style="margin:0 0 8px">Each unit ends with a Capture the Flag on the course page (it opens with the unit's last lesson). Students search made-up logs, emails, files and web pages for ${CY.CTF.reduce((t, C) => t + C.tasks.length, 0)} hidden flags and answers, using the Toolbox to decode them. A hint costs 25% of a mission's points; wrong answers cost nothing. Ties go to whoever finished first. Open a CTF to try it yourself: ${CY.CTF.map(C => `<a href="apcyber/#CTF${C.u}" target="_blank" rel="noopener">Unit ${C.u}</a>`).join(' · ')}.</p>
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${CY.CTF.map(C => `<th title="${esc(C.title)}: points out of ${CY.ctfMax(C.u)} (flags found)">Unit ${C.u}</th>`).join('')}<th>Total</th><th title="Hints used">Hints</th></tr></thead><tbody>${roster.map(s => { const x = cyCtf(s), hints = Object.values(x).reduce((t, m) => t + Object.values(m || {}).filter(r => r && r.h).length, 0);
+      return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${CY.CTF.map(C => { const f = CY.ctfFound(x, C.u); return `<td>${f ? `<b>${CY.ctfPoints(x, C.u)}</b> <small class="muted">(${f}/${C.tasks.length}${f === C.tasks.length ? ' 🏆' : ''})</small>` : '<span class="muted">·</span>'}</td>` }).join('')}<td><b>${CY.ctfTotal(x) || '·'}</b></td><td>${hints || '<span class="muted">0</span>'}</td></tr>` }).join('')}</tbody></table></div>${any ? '' : '<p class="muted" style="margin:8px 0 0">No flags captured yet.</p>'}</section>`;
+}
+function cyCtfPaint(){
+  let o = document.getElementById('cyCtfOverlay');
+  if(cyCtfShow == null){ if(o) o.remove(); return }
+  if(!o){ o = document.createElement('div'); o.id = 'cyCtfOverlay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', 'Capture the Flag leaderboard');
+    o.style.cssText = 'position:fixed;inset:0;z-index:9000;background:radial-gradient(circle at 30% 0,#173A4F,#0D1B2A 70%);color:#EAF2F6;overflow:auto;padding:28px clamp(16px,4vw,56px);font-family:var(--f-body,system-ui)';
+    document.body.appendChild(o);
+    o.addEventListener('click', e => { const b = e.target.closest('[data-ctfu]'); if(b){ cyCtfShow = +b.dataset.ctfu; cyCtfPaint() } if(e.target.closest('#cyCtfClose')){ cyCtfShow = null; cyCtfPaint() } });
+    document.addEventListener('keydown', function k(e){ if(e.key === 'Escape' && document.getElementById('cyCtfOverlay')){ cyCtfShow = null; cyCtfPaint(); document.removeEventListener('keydown', k) } }) }
+  const u = cyCtfShow, C = u ? CY.ctfOf(u) : null, rows = cyCtfRows(u).slice(0, 15), medal = ['🥇', '🥈', '🥉'], top = rows[0] ? rows[0].pts : 1;
+  o.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px"><div style="flex:1;min-width:260px"><div style="color:#8FE3D9;font-weight:800;letter-spacing:.08em;font-size:14px">🚩 CAPTURE THE FLAG · LIVE</div>
+      <h1 style="margin:4px 0 0;font-size:clamp(30px,4.6vw,54px);font-family:var(--f-display,system-ui)">${C ? esc(C.title) : 'All operations'}</h1></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${[0, ...CY.CTF.map(x => x.u)].map(k => `<button type="button" data-ctfu="${k}" style="border:2px solid ${k === u ? '#E9B21B' : 'rgba(255,255,255,.25)'};background:${k === u ? '#E9B21B' : 'transparent'};color:${k === u ? '#2A1E00' : '#fff'};border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer">${k ? 'Unit ' + k : 'All'}</button>`).join('')}<button type="button" id="cyCtfClose" style="border:2px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:10px;padding:7px 12px;font-weight:800;cursor:pointer">✕ Close</button></div></div>
+    ${rows.length ? `<ol style="list-style:none;margin:0;padding:0;display:grid;gap:10px">${rows.map((r, i) => `<li style="display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center;background:rgba(255,255,255,${i < 3 ? .12 : .06});border:1px solid rgba(143,227,217,.25);border-radius:14px;padding:10px 16px">
+      <span style="font-size:${i < 3 ? 40 : 26}px;text-align:center;font-weight:800">${medal[i] || i + 1}</span>
+      <div><div style="font-size:clamp(20px,2.4vw,30px);font-weight:800">${esc(cyCtfShort(r.s.name || r.s.username))}</div><div style="height:10px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:6px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(3, r.pts / top * 100)}%;background:linear-gradient(90deg,#8FE3D9,#E9B21B);border-radius:99px"></i></div></div>
+      <div style="text-align:right"><div style="font-size:clamp(22px,2.6vw,34px);font-weight:800;color:#E9B21B">${r.pts}</div><div style="color:#C9DAE3;font-size:15px">🚩 ${r.found} flag${r.found === 1 ? '' : 's'}</div></div></li>`).join('')}</ol>`
+      : `<p style="font-size:24px;color:#C9DAE3;margin-top:40px;text-align:center">No flags captured yet. The first flag puts you on the board!</p>`}
+    <p style="color:#8FA9B8;margin-top:16px;font-size:14px">Updates live as students capture flags. First names and last initials only. Press Esc to close.</p>`;
+}
+function cyCtfWire(c){
+  const b = $('#cyCtfBoard'); if(b) b.onclick = () => { cyCtfShow = 0; cyCtfPaint() };
+  // The tab opens right away (inside the click, so pop-up blockers allow it), then gets the key once it is decrypted.
+  const k = $('#cyCtfKey'); if(k) k.onclick = () => { if(!window.KeyLock) return; const w = window.open('', '_blank');
+    if(w) w.document.write('<p style="font-family:sans-serif">Opening the answer key…</p>');
+    KeyLock.run(k, async () => {
+      if(!w) throw Object.assign(new Error('Your browser blocked the new tab. Allow pop-ups for this site and try again.'), {teacher: true});
+      try { const html = await KeyLock.html('resources/apcyber/ctf/'); w.document.open(); w.document.write(html); w.document.close() } catch(e){ w.close(); throw e } }) };
+  if(cyCtfShow != null) cyCtfPaint();   // the projector board updates live with the roster
+}
 const cyUnits = () => CY.UNITS.filter(u => CY.LESSONS.some(L => L.unit === u.u));
 function cyTable(){
   const lessons = CY.LESSONS;
   const head1 = lessons.map(L => { const o = cyOpenRows.has(L.id), u = CY.unitOf(L.unit);
     return `<th class="lesson" colspan="${(o ? L.challenges.length : 0) + 1}" style="background:${u.color}"><button class="lessonbtn" data-cyl="${L.id}" aria-expanded="${o}" title="${o ? 'Hide' : 'Show'} each challenge">${o ? '▾' : '▸'} ${L.id}${o ? ': ' + esc(L.title) : ''}</button></th>` }).join('');
   const head2 = lessons.map(L => (cyOpenRows.has(L.id) ? L.challenges.map(c => `<th title="Challenge ${c.n}">${c.n}</th>`).join('') : '') + `<th class="score" title="Lesson ${L.id}: ${esc(L.title)}. Score out of 100">Score</th>`).join('');
-  const rows = roster.map(s => { const st = cyStars(s), tot = CY.total(st), r = CY.rank(tot);
+  const rows = roster.map(s => { const st = cyStars(s), tot = CY.total(st), r = CY.career(st);
     const cells = lessons.map(L => (cyOpenRows.has(L.id) ? L.challenges.map(c => { const v = st[c.key] || 0; return `<td><span class="cell s${v}" title="Challenge ${c.n}: ${v ? v + ' star' + (v > 1 ? 's' : '') : 'not done'}">${v ? '★'.repeat(v) : '·'}</span></td>` }).join('') : '')
       + `<td class="score"><b>${CY.solved(st, L.id) ? CY.score(st, L.id) : '·'}</b></td>`).join('');
-    return `<tr><td class="name"><b>${esc(s.name)}</b><small>${esc(s.email || (s.username ? 'Username: ' + s.username : ''))}</small></td>${cells}<td><b>${tot}</b> ★</td><td title="Rank">${r.icon} ${esc(r.name)}</td><td class="muted">${ago(s.updatedAt)}</td></tr>` }).join('');
-  return `<table><thead><tr><th class="name" rowspan="2">Student</th>${head1}<th rowspan="2">Stars</th><th rowspan="2">Rank</th><th rowspan="2">Last active</th></tr><tr>${head2}</tr></thead><tbody>${rows}</tbody></table>`;
+    return `<tr><td class="name"><b>${esc(s.name)}</b><small>${esc(s.email || (s.username ? 'Username: ' + s.username : ''))}</small></td>${cells}<td><b>${tot}</b> ★</td><td title="Cases closed (lessons with every challenge solved)"><b>${r.cases}</b>/${lessons.length}</td><td title="Job title on the SOC career path">${r.icon} ${esc(r.name)}</td><td class="muted">${ago(s.updatedAt)}</td></tr>` }).join('');
+  return `<table><thead><tr><th class="name" rowspan="2">Student</th>${head1}<th rowspan="2">Stars</th><th rowspan="2" title="Each lesson is a case. It closes when every challenge is solved, and earns a badge.">Cases</th><th rowspan="2" title="SOC career path: Intern, SOC Analyst (Tier 1, Tier 2), Incident Responder, Threat Hunter, Security Architect, CISO">Job title</th><th rowspan="2">Last active</th></tr><tr>${head2}</tr></thead><tbody>${rows}</tbody></table>`;
 }
 function renderCyber(err){
   const view = $('#classview'); if(!view) return;
@@ -81,7 +127,7 @@ function renderCyber(err){
   const open = new Set(CY.openList(c)), n = roster.length;
   const started = roster.filter(s => CY.total(cyStars(s)) > 0).length;
   const short = nm => { const w = String(nm || 'Student').trim().split(/\s+/); return w.length > 1 ? w[0] + ' ' + w[w.length - 1][0] + '.' : w[0] };
-  const board = roster.map(s => ({name: short(s.name), stars: CY.total(cyStars(s))})).filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+  const board = roster.map(s => ({name: short(s.name), stars: CY.total(cyStars(s)), st: cyStars(s)})).filter(r => r.stars > 0).sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
   let place = 0, prev = -1;
   const link = new URL('./?class=' + encodeURIComponent(c.code) + '&next=apcyber', location.href).href;  // signs the student in, fills in the class code, then opens the course
   view.innerHTML = `<div class="top2">
@@ -108,13 +154,15 @@ function renderCyber(err){
     ${n ? `<div class="toolbar"><h2>📝 Unit review quiz scores</h2></div>
     <p class="muted" style="margin:0 0 8px">Each unit has a study guide and a unit quiz on the course page (after the unit's lessons). It opens when a lesson in that unit is open. Each score is a total out of 100: the best multiple-choice try counts 75 and the written answers (Part 2) 25; a quiz without written answers is the multiple-choice score. * = written answers not graded yet. ✍️ opens a student's written answers: grade them with the AI coach and change any score, and the total updates.</p>
     <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${cyUnits().map(u => `<th>Unit ${u.u}</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${cyUnits().map(u => { const r = cyRev(s, u.u); const w = window.WR ? WR.chip(s, 'ucy' + u.u, (s.review || {})['ucy' + u.u]) : ''; const t = window.Score100 ? Score100.fromUnit(r, (s.review || {})['ucy' + u.u]) : null; return `<td>${r ? `${t ? Score100.cell(t) : `<b>${r.best}</b>`} <small class="muted">(${r.tries} ${r.tries === 1 ? 'try' : 'tries'})</small>${window.Focus ? Focus.chip(r) : ''}` : w ? '' : '<span class="muted">·</span>'}${w ? ' ' + w : ''}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
+    ${cyCtfSection()}
     ${cyFinalSection(c)}
     <div class="toolbar"><h2>🎓 AP Cybersecurity certificates</h2></div>
     <p class="muted" style="margin:0 0 8px">Students earn a unit certificate when they solve every challenge in the unit. They open it from the course page to print or save as a PDF.</p>
     <div class="locks">${cyUnits().map(u => { const ls = CY.LESSONS.filter(L => L.unit === u.u), got = roster.filter(s => ls.every(L => CY.done(cyStars(s), L.id))).length;
       return `<a class="lockbtn" href="apcyber/certificate.html?unit=${u.u}&preview=1" target="_blank" rel="noopener" style="text-decoration:none"><span class="lnum" style="background:${u.color}">U${u.u}</span><span class="ltitle">${esc(u.title)}</span><span class="lstate">🎓 ${got} earned · Preview</span></a>` }).join('')}</div>
-    ${board.length ? `<div class="toolbar"><h2>AP Cybersecurity leaderboard</h2></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Student</th><th>Stars</th><th>Rank</th></tr></thead><tbody>${board.map((r, i) => { if(r.stars !== prev){ place = i + 1; prev = r.stars } const rk = CY.rank(r.stars); return `<tr><td><b>${place === 1 ? '👑' : place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${rk.icon} ${esc(rk.name)}</td></tr>` }).join('')}</tbody></table></div></section>` : ''}`;
+    ${board.length ? `<div class="toolbar"><h2>AP Cybersecurity leaderboard</h2></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Student</th><th>Stars</th><th>Job title</th></tr></thead><tbody>${board.map((r, i) => { if(r.stars !== prev){ place = i + 1; prev = r.stars } const rk = CY.career(r.st); return `<tr><td><b>${place === 1 ? '👑' : place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${rk.icon} ${esc(rk.name)}</td></tr>` }).join('')}</tbody></table></div></section>` : ''}`;
   foldify(view);
+  cyCtfWire(c);
   const tw = $('#cyTable'); tw.onclick = e => { const b = e.target.closest('[data-cyl]'); if(!b) return; const id = b.dataset.cyl;
     cyOpenRows.has(id) ? cyOpenRows.delete(id) : cyOpenRows.add(id); const x = tw.scrollLeft; tw.innerHTML = cyTable(); tw.scrollLeft = x; const nb = tw.querySelector(`[data-cyl="${id}"]`); if(nb) nb.focus() };
   // Saved through the SDK and the REST route (school web filters), like the other courses' locks. The whole list is written each time.
@@ -134,8 +182,8 @@ function renderCyber(err){
   $('#cyCsv').onclick = () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const all = CY.LESSONS.flatMap(L => L.challenges);
-    const lines = [['Student', 'Email or username', ...CY.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Rank', ...cyUnits().flatMap(u => [...(window.Score100 ? Score100.csvHead('Unit ' + u.u + ' review') : ['Unit ' + u.u + ' review best']), ...(window.Focus ? Focus.csvHead('Unit ' + u.u + ' review') : [])]), ...all.map(ch => ch.key)].map(q).join(',')];
-    roster.forEach(s => { const st = cyStars(s); lines.push([s.name, s.email || s.username, ...CY.LESSONS.map(L => CY.score(st, L.id)), CY.total(st), CY.rank(CY.total(st)).name, ...cyUnits().flatMap(u => [...(window.Score100 ? Score100.csv(Score100.fromUnit(cyRev(s, u.u), (s.review || {})['ucy' + u.u])) : [(cyRev(s, u.u) || {}).best ?? '']), ...(window.Focus ? Focus.csv(cyRev(s, u.u)) : [])]), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
+    const lines = [['Student', 'Email or username', ...CY.LESSONS.map(L => 'Lesson ' + L.id + ' score'), 'Stars', 'Cases closed', 'Job title', ...(CY.CTF || []).map(x => 'Unit ' + x.u + ' CTF points /' + CY.ctfMax(x.u)), ...cyUnits().flatMap(u => [...(window.Score100 ? Score100.csvHead('Unit ' + u.u + ' review') : ['Unit ' + u.u + ' review best']), ...(window.Focus ? Focus.csvHead('Unit ' + u.u + ' review') : [])]), ...all.map(ch => ch.key)].map(q).join(',')];
+    roster.forEach(s => { const st = cyStars(s); lines.push([s.name, s.email || s.username, ...CY.LESSONS.map(L => CY.score(st, L.id)), CY.total(st), CY.casesClosed(st), CY.career(st).name, ...(CY.CTF || []).map(x => CY.ctfPoints(cyCtf(s), x.u)), ...cyUnits().flatMap(u => [...(window.Score100 ? Score100.csv(Score100.fromUnit(cyRev(s, u.u), (s.review || {})['ucy' + u.u])) : [(cyRev(s, u.u) || {}).best ?? '']), ...(window.Focus ? Focus.csv(cyRev(s, u.u)) : [])]), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' AP Cybersecurity.csv'; a.click();
   };
   // Final exam: retake permission (classes/{code}.cyRetake.{uid} = the try it replaces), Grade all with AI, CSV.
