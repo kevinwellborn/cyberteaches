@@ -1,0 +1,284 @@
+{
+ "id": "1.2",
+ "title": "My Digital Footprint",
+ "unit": 1,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "Hey {helper}! When I walk on the beach, I leave footprints all over the sand."
+    ],
+    [
+     "helper",
+     "You leave footprints online too, {kid}! Today we're talking about your digital footprint."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "What is a digital footprint?",
+    "items": [
+     [
+      "globe",
+      "A trail of data about what you do online"
+     ],
+     [
+      "speech",
+      "Posts, comments, likes, photos, videos and game chats"
+     ],
+     [
+      "eye",
+      "Searches, websites you visit, even where your phone has been"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A digital footprint is a trail of data about what you do online.",
+     1
+    ],
+    [
+     "helper",
+     "It includes your posts, comments, likes, photos, videos, and game chats.",
+     2
+    ],
+    [
+     "helper",
+     "And also your searches, the websites you visit, and even where your phone has been.",
+     3
+    ],
+    [
+     "kid",
+     "Even where my phone has been? That's a lot of footprints!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Active or passive?",
+    "cols": [
+     [
+      "ACTIVE",
+      "#0E7C86"
+     ],
+     [
+      "PASSIVE",
+      "#D97E16"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "A post or a comment"
+     ],
+     [
+      0,
+      "A photo you upload"
+     ],
+     [
+      0,
+      "Your profile"
+     ],
+     [
+      1,
+      "Websites you visit"
+     ],
+     [
+      1,
+      "Your location"
+     ],
+     [
+      1,
+      "How long you watch a video"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "There are two kinds of footprints. An active footprint is data you share on purpose."
+    ],
+    [
+     "helper",
+     "Like a post, a comment, a photo, or your profile.",
+     3
+    ],
+    [
+     "kid",
+     "And the other kind?"
+    ],
+    [
+     "helper",
+     "A passive footprint is data collected without you doing anything special."
+    ],
+    [
+     "helper",
+     "Like the websites you visit, your location, and how long you watch a video.",
+     6
+    ],
+    [
+     "helper",
+     "Apps use passive data to choose ads and recommendations for you."
+    ],
+    [
+     "kid",
+     "So that's why I keep seeing ads for sneakers!"
+    ],
+    [
+     "helper",
+     "Here's a trick. If you typed it or uploaded it, it's active. If an app recorded it in the background, it's passive."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "It lasts a long time",
+    "user": "@river.k",
+    "text": "Deleted my post from yesterday, so nobody will ever see it!",
+    "comment": [
+     "@jj_10",
+     "too late, I already screenshotted it lol"
+    ],
+    "verdict": [
+     "NOT GONE",
+     "Someone already saved a copy."
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "But if I post something I don't like, I can just delete it, right?"
+    ],
+    [
+     "helper",
+     "Look at this post. River deleted a post and thinks nobody will ever see it."
+    ],
+    [
+     "kid",
+     "Uh oh. Someone already took a screenshot.",
+     1
+    ],
+    [
+     "helper",
+     "Right. Online, delete doesn't always mean gone. Someone may have taken a screenshot, shared it, or saved a copy."
+    ],
+    [
+     "helper",
+     "And people you meet later can see your footprint: teachers, coaches, a club you want to join, a college, or a future boss."
+    ],
+    [
+     "helper",
+     "Your footprint is part of your reputation. That means what people think of you."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Build a positive footprint",
+    "color": "#2E9363",
+    "items": [
+     [
+      "star",
+      "Share things you made, learned or did to help others"
+     ],
+     [
+      "check",
+      "Use the Safe, Kind, True check"
+     ],
+     [
+      "camera",
+      "Ask before you post photos of other people"
+     ],
+     [
+      "trash",
+      "Look back at old posts and remove what you don't want"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "So how do I make a footprint I'm proud of?"
+    ],
+    [
+     "helper",
+     "Share things you made, learned, or did to help others.",
+     1
+    ],
+    [
+     "helper",
+     "Use the Safe, Kind, True check before you post.",
+     2
+    ],
+    [
+     "helper",
+     "Ask before you post photos of other people. Their footprint matters too.",
+     3
+    ],
+    [
+     "helper",
+     "And every so often, look at your old posts and remove what you no longer want.",
+     4
+    ],
+    [
+     "kid",
+     "A footprint I'd be happy for anyone to see!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Everything you do online leaves a digital footprint.",
+     "Active: data you share on purpose.",
+     "Passive: data collected in the background.",
+     "It lasts, so build one you're proud of!"
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Everything you do online leaves a digital footprint.",
+     1
+    ],
+    [
+     "helper",
+     "Active data is what you share on purpose.",
+     2
+    ],
+    [
+     "helper",
+     "Passive data is collected in the background.",
+     3
+    ],
+    [
+     "helper",
+     "Your footprint can last a long time, so build one you're proud of.",
+     4
+    ],
+    [
+     "kid",
+     "Time to leave some good footprints! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

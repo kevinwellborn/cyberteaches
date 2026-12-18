@@ -1,0 +1,298 @@
+{
+ "id": "1.4",
+ "title": "My Online Identity",
+ "unit": 1,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I'm making my first game profile! What should my username be?"
+    ],
+    [
+     "helper",
+     "Good thing you asked, {kid}. Let's talk about your online identity."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "My online identity",
+    "items": [
+     [
+      "user",
+      "My username"
+     ],
+     [
+      "camera",
+      "My avatar or profile picture"
+     ],
+     [
+      "speech",
+      "My bio"
+     ],
+     [
+      "globe",
+      "What I post"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Your online identity is how you show yourself online."
+    ],
+    [
+     "helper",
+     "It's your username, your avatar or profile picture,",
+     2
+    ],
+    [
+     "helper",
+     "your bio, and what you post.",
+     4
+    ],
+    [
+     "helper",
+     "You get to choose what to share. A good online identity shows your interests and personality, without giving away private details."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Safe usernames?",
+    "cols": [
+     [
+      "SAFE",
+      "#2E9363"
+     ],
+     [
+      "NOT SAFE",
+      "#C2412F"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "PixelPanda"
+     ],
+     [
+      0,
+      "StarChef_Draws"
+     ],
+     [
+      0,
+      "RocketReader"
+     ],
+     [
+      1,
+      "MayaLopez2013"
+     ],
+     [
+      1,
+      "JakeLincolnMS"
+     ],
+     [
+      1,
+      "Ava_OakStreet"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "I was going to use my full name and my birthday."
+    ],
+    [
+     "helper",
+     "Let's check. A safe username doesn't include your full name, birthday, age, school, town, or address."
+    ],
+    [
+     "helper",
+     "Pixel Panda, Star Chef Draws, and Rocket Reader are safe.",
+     3
+    ],
+    [
+     "helper",
+     "But Maya Lopez 2013 shows a full name and a birth year. Jake Lincoln M S shows a school. And Ava Oak Street shows where she lives.",
+     6
+    ],
+    [
+     "helper",
+     "Tip: pick something you like, plus a word or number that has nothing to do with your age or address."
+    ],
+    [
+     "kid",
+     "Okay! How about Comet Coder?"
+    ],
+    [
+     "helper",
+     "Great choice. And an avatar, a character that stands for you, is often safer than a real photo."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "What to show, what to hide",
+    "cols": [
+     [
+      "OK TO SHARE",
+      "#2E9363"
+     ],
+     [
+      "KEEP PRIVATE",
+      "#C2412F"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Hobbies"
+     ],
+     [
+      0,
+      "Favorite games or books"
+     ],
+     [
+      0,
+      "Things you made"
+     ],
+     [
+      1,
+      "Full name and address"
+     ],
+     [
+      1,
+      "Phone number and school"
+     ],
+     [
+      1,
+      "Birthday and passwords"
+     ],
+     [
+      1,
+      "Your daily schedule"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "What about my bio?"
+    ],
+    [
+     "helper",
+     "It's okay to share your hobbies, your favorite games or books, and things you made.",
+     3
+    ],
+    [
+     "helper",
+     "Keep private your full name, address, phone number, school, birthday, passwords, and your daily schedule.",
+     7
+    ],
+    [
+     "helper",
+     "And set your profile to private, or friends only, when you can."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "People can pretend",
+    "group": "Game chat",
+    "msgs": [
+     [
+      "xX_Gamer13_Xx",
+      "hey ur really good! how old r u? what school?",
+      "#D97E16"
+     ],
+     [
+      "CometCoder",
+      "I don't share that online. GG though!",
+      "#3B5BDB"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "But everyone in my game is a kid like me."
+    ],
+    [
+     "helper",
+     "Not always. Online, people can pretend to be someone else. A thirteen year old gamer could really be an adult."
+    ],
+    [
+     "helper",
+     "Look at this game chat. This player asks your age and your school.",
+     1
+    ],
+    [
+     "kid",
+     "I'd answer like this.",
+     2
+    ],
+    [
+     "helper",
+     "Perfect. You can't always know who's on the other side."
+    ],
+    [
+     "helper",
+     "And if someone pretends to be you, report the account and tell a trusted adult."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "My online identity: username, avatar, bio and posts.",
+     "Show your interests, not your private details.",
+     "Keep your profile private or friends only.",
+     "People can pretend. Report fake accounts."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Your online identity is your username, avatar, bio, and posts.",
+     1
+    ],
+    [
+     "helper",
+     "Show your interests, not your private details.",
+     2
+    ],
+    [
+     "helper",
+     "Keep your profile private, or friends only.",
+     3
+    ],
+    [
+     "helper",
+     "And remember, people can pretend. Report fake accounts and tell a trusted adult.",
+     4
+    ],
+    [
+     "kid",
+     "Comet Coder is ready! Let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

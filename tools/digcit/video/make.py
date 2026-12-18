@@ -263,6 +263,23 @@ def icon(d, name, x, y, r, col):
     elif name == 'globe':
         d.ellipse([x - s, y - s, x + s, y + s], outline=white, width=W_); d.ellipse([x - s * .45, y - s, x + s * .45, y + s], outline=white, width=max(4, W_ * 2 // 3))
         d.line([(x - s, y), (x + s, y)], fill=white, width=max(4, W_ * 2 // 3))
+    elif name == 'clock':
+        d.ellipse([x - s, y - s, x + s, y + s], outline=white, width=W_); d.line([(x, y), (x, y - s * .6)], fill=white, width=W_); d.line([(x, y), (x + s * .45, y)], fill=white, width=W_)
+    elif name == 'bell':
+        d.pieslice([x - s * .75, y - s * .9, x + s * .75, y + s * .6], 180, 360, fill=white); d.rectangle([x - s * .75, y - s * .15, x + s * .75, y + s * .45], fill=white)
+        d.rectangle([x - s * .95, y + s * .4, x + s * .95, y + s * .6], fill=white); d.ellipse([x - s * .22, y + s * .55, x + s * .22, y + s * .95], fill=white)
+    elif name == 'moon':
+        d.ellipse([x - s * .85, y - s * .85, x + s * .85, y + s * .85], fill=white); d.ellipse([x - s * .35, y - s * 1.05, x + s * 1.1, y + s * .45], fill=rgb(col))
+    elif name == 'eye':
+        d.ellipse([x - s, y - s * .55, x + s, y + s * .55], fill=white); d.ellipse([x - s * .35, y - s * .35, x + s * .35, y + s * .35], fill=rgb(col))
+    elif name == 'user':
+        d.ellipse([x - s * .4, y - s * .9, x + s * .4, y - s * .1], fill=white); d.chord([x - s * .85, y, x + s * .85, y + s * 1.5], 180, 360, fill=white)
+    elif name == 'trash':
+        d.rectangle([x - s * .8, y - s * .7, x + s * .8, y - s * .5], fill=white); d.polygon([(x - s * .6, y - s * .4), (x + s * .6, y - s * .4), (x + s * .45, y + s * .9), (x - s * .45, y + s * .9)], fill=white)
+    elif name == 'camera':
+        d.rounded_rectangle([x - s, y - s * .55, x + s, y + s * .75], r // 8, fill=white); d.ellipse([x - s * .4, y - s * .3, x + s * .4, y + s * .5], fill=rgb(col))
+        d.rectangle([x - s * .4, y - s * .8, x + s * .1, y - s * .5], fill=white)
+    elif name == 'play': d.polygon([(x - s * .5, y - s * .75), (x + s * .85, y), (x - s * .5, y + s * .75)], fill=white)
     else: d.text((x, y), name[:1].upper(), font=font('display', r), fill=white, anchor='mm')
 
 def board_img(b, stage, meta, cast):
@@ -291,6 +308,20 @@ def board_img(b, stage, meta, cast):
             f = font('bold', 66 if rowh > 150 else 58); ls = wrap(d, text, f, w - 330)
             for k, ln in enumerate(ls): d.text((230, y + (rowh - 30) // 2 + (k - (len(ls) - 1) / 2) * 72), ln, font=f, fill=rgb(INK), anchor='lm')
             y += rowh
+    elif t == 'columns':
+        header(b['head']); cols = b['cols']; cw = (w - 120 - 40) // 2
+        for k, (title, c2) in enumerate(cols):
+            x0 = 60 + k * (cw + 40)
+            d.rounded_rectangle([x0, 210, x0 + cw, h - 40], 40, fill=mix(c2, 0.9))
+            d.rounded_rectangle([x0, 210, x0 + cw, 320], 40, fill=rgb(c2)); d.rectangle([x0, 280, x0 + cw, 320], fill=rgb(c2))
+            d.text((x0 + cw // 2, 265), title, font=font('display', 58), fill=rgb('#FFFFFF'), anchor='mm')
+        n = [0, 0]; rowh = min(150, (h - 400) // max(1, max(sum(1 for it in b['items'] if it[0] == k) for k in (0, 1))))
+        for i, (k, text) in enumerate(b['items']):
+            if i >= stage: break
+            x0 = 60 + k * (cw + 40); y = 350 + n[k] * rowh; n[k] += 1
+            d.rounded_rectangle([x0 + 30, y, x0 + cw - 30, y + rowh - 22], 30, fill=rgb('#FFFFFF'), outline=rgb(cols[k][1]) if i == stage - 1 else rgb('#D3DCE3'), width=8 if i == stage - 1 else 4)
+            f = font('bold', 54); ls = wrap(d, text, f, cw - 120)
+            for j, ln in enumerate(ls): d.text((x0 + cw // 2, y + (rowh - 22) // 2 + (j - (len(ls) - 1) / 2) * 60), ln, font=f, fill=rgb(INK), anchor='mm')
     elif t == 'chat':
         header(b['head'])
         d.rounded_rectangle([360, 210, w - 360, h - 40], 50, fill=rgb('#F1F4F8'), outline=rgb('#C9D3DD'), width=6)
@@ -315,20 +346,26 @@ def board_img(b, stage, meta, cast):
         header(b['head']); x0, x1, y0 = 330, w - 330, 220
         d.rounded_rectangle([x0, y0, x1, h - 40], 40, fill=rgb('#FFFFFF'), outline=rgb('#C9D3DD'), width=6)
         d.ellipse([x0 + 40, y0 + 35, x0 + 140, y0 + 135], fill=rgb(cast['kid']['color']))
-        d.text((x0 + 90, y0 + 85), cast['kid']['name'][0], font=font('display', 60), fill=rgb('#FFFFFF'), anchor='mm')
+        d.text((x0 + 90, y0 + 85), re.sub(r'[^A-Za-z]', '', b['user'].format(kidlow=cast['kid']['name'].lower()))[:1].upper(), font=font('display', 60), fill=rgb('#FFFFFF'), anchor='mm')
         d.text((x0 + 170, y0 + 85), b['user'].format(kidlow=cast['kid']['name'].lower()), font=font('bold', 52), fill=rgb(INK), anchor='lm')
         f = font('body', 58); ls = wrap(d, b['text'], f, x1 - x0 - 100)
         for k, ln in enumerate(ls): d.text((x0 + 50, y0 + 190 + k * 70), ln, font=f, fill=rgb(INK), anchor='la')
-        py = y0 + 210 + len(ls) * 70; d.rounded_rectangle([x0 + 50, py, x1 - 50, h - 160], 30, fill=rgb('#FFF1D6'))
-        for k, (bx, c2) in enumerate(((x0 + 260, '#FF6B6B'), (x0 + 420, '#5B8DEF'), (x0 + 580, '#2E9363'), (x1 - 300, '#E9B21B'))):
+        py = y0 + 210 + len(ls) * 70
+        if b.get('comment'):
+            d.line([(x0 + 40, py + 10), (x1 - 40, py + 10)], fill=rgb('#D3DCE3'), width=4)
+            d.rounded_rectangle([x0 + 50, py + 50, x1 - 50, py + 230], 30, fill=rgb('#F1F4F8'))
+            d.text((x0 + 90, py + 95), b['comment'][0], font=font('bold', 48), fill=rgb('#5A6874'), anchor='lm')
+            d.text((x0 + 90, py + 170), b['comment'][1], font=font('body', 52), fill=rgb(INK), anchor='lm')
+        else: d.rounded_rectangle([x0 + 50, py, x1 - 50, h - 160], 30, fill=rgb('#FFF1D6'))
+        for k, (bx, c2) in enumerate(() if b.get('comment') else ((x0 + 260, '#FF6B6B'), (x0 + 420, '#5B8DEF'), (x0 + 580, '#2E9363'), (x1 - 300, '#E9B21B'))):
             by = py + 110 + (k % 2) * 40; d.ellipse([bx - 55, by - 70, bx + 55, by + 70], fill=rgb(c2)); d.line([(bx, by + 70), (bx + 10, by + 200)], fill=rgb('#8A95A1'), width=5)
-        d.text((x0 + 50, h - 100), '12 likes  ·  3 comments  ·  Share', font=font('bold', 46), fill=rgb('#5A6874'), anchor='lm')
+        if not b.get('comment'): d.text((x0 + 50, h - 100), '12 likes  ·  3 comments  ·  Share', font=font('bold', 46), fill=rgb('#5A6874'), anchor='lm')
         if stage >= 1:
             st = Image.new('RGBA', (1100, 420), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
             sd.rounded_rectangle([10, 10, 1090, 410], 40, fill=rgb('#FFFFFF', 235), outline=rgb('#C2412F'), width=18)
             sd.text((550, 150), b['verdict'][0], font=font('display', 150), fill=rgb('#C2412F'), anchor='mm')
             for k, ln in enumerate(wrap(sd, b['verdict'][1], font('bold', 52), 980)): sd.text((550, 290 + k * 60), ln, font=font('bold', 52), fill=rgb(INK), anchor='mm')
-            st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, h // 2 - st.height // 2 + 60))
+            st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, (int(h * .76) if b.get('comment') else h // 2 + 60) - st.height // 2))
     elif t == 'recap':
         header(b['head']); y = 250
         for i, text in enumerate(b['items'][:stage]):

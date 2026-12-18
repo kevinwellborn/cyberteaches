@@ -1,0 +1,321 @@
+{
+ "id": "1.3",
+ "title": "Screen Time and Balance",
+ "unit": 1,
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I watched videos until midnight last night. Now I'm so tired."
+    ],
+    [
+     "helper",
+     "Oof. Let's talk about screen time and balance, {kid}."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Not all screen time is the same",
+    "items": [
+     [
+      "star",
+      "Creating: make a video, code a game, write a story"
+     ],
+     [
+      "book",
+      "Learning: homework, research, a new skill"
+     ],
+     [
+      "speech",
+      "Connecting: video call grandma, play with friends"
+     ],
+     [
+      "play",
+      "Scrolling: video after video without really choosing"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Screen time is the time you spend on phones, tablets, computers, TVs, and game consoles. But not all screen time is the same."
+    ],
+    [
+     "helper",
+     "There's creating, like making a video, coding a game, or writing a story.",
+     1
+    ],
+    [
+     "helper",
+     "Learning, like homework, research, or a new skill.",
+     2
+    ],
+    [
+     "helper",
+     "Connecting, like video calling your grandma or playing with friends.",
+     3
+    ],
+    [
+     "helper",
+     "And scrolling, watching video after video without really choosing.",
+     4
+    ],
+    [
+     "kid",
+     "Last night was definitely scrolling."
+    ],
+    [
+     "helper",
+     "The goal is balance. Screens are one part of a day that also has sleep, movement, people, and time outside."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Apps are designed to keep you",
+    "color": "#D97E16",
+    "items": [
+     [
+      "play",
+      "Autoplay: the next video starts by itself"
+     ],
+     [
+      "rules",
+      "Endless scroll: the feed never ends"
+     ],
+     [
+      "star",
+      "Streaks: you lose something if you skip a day"
+     ],
+     [
+      "bell",
+      "Notifications: buzzes and red dots"
+     ],
+     [
+      "heart",
+      "Surprise rewards: random prizes and likes"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "But why is it so hard to stop?"
+    ],
+    [
+     "helper",
+     "Many apps earn more money when you stay longer. So they use design tricks to hold your attention."
+    ],
+    [
+     "helper",
+     "Autoplay. The next video starts by itself.",
+     1
+    ],
+    [
+     "helper",
+     "Endless scroll. The feed never ends.",
+     2
+    ],
+    [
+     "helper",
+     "Streaks. You lose something if you skip a day.",
+     3
+    ],
+    [
+     "kid",
+     "My game has a streak! I didn't want to lose it."
+    ],
+    [
+     "helper",
+     "Notifications. Buzzes and red dots pull you back in.",
+     4
+    ],
+    [
+     "helper",
+     "And surprise rewards. Random prizes or likes keep you checking.",
+     5
+    ],
+    [
+     "helper",
+     "Knowing the trick is the first step. When you notice it, you can decide for yourself."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Signs of too much",
+    "color": "#C2417A",
+    "items": [
+     [
+      "moon",
+      "Staying up late and tired at school"
+     ],
+     [
+      "rules",
+      "Homework or chores get skipped"
+     ],
+     [
+      "heart",
+      "Feeling grumpy, anxious or left out"
+     ],
+     [
+      "eye",
+      "Tired eyes or headaches"
+     ],
+     [
+      "clock",
+      "Losing track of time"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "How do I know if I'm using screens too much?"
+    ],
+    [
+     "helper",
+     "Watch for these signs. You stay up late and feel tired at school. Most middle schoolers need about nine hours of sleep or more.",
+     1
+    ],
+    [
+     "helper",
+     "Homework or chores keep getting skipped.",
+     2
+    ],
+    [
+     "helper",
+     "You feel grumpy, anxious, or left out after scrolling.",
+     3
+    ],
+    [
+     "helper",
+     "Your eyes feel tired, or you get headaches.",
+     4
+    ],
+    [
+     "helper",
+     "Or you lose track of time, and it's hard to stop.",
+     5
+    ],
+    [
+     "kid",
+     "Hmm. That's me sometimes."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Take control",
+    "color": "#2E9363",
+    "items": [
+     [
+      "bell",
+      "Turn off extra notifications and autoplay"
+     ],
+     [
+      "moon",
+      "Charge your phone outside your bedroom"
+     ],
+     [
+      "clock",
+      "Use a timer or the screen time setting"
+     ],
+     [
+      "eye",
+      "20-20-20: every 20 minutes, look 20 feet away for 20 seconds"
+     ],
+     [
+      "heart",
+      "Plan screen-free time for sleep, meals, movement and friends"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Small changes make a big difference. Turn off notifications you don't need, and turn off autoplay.",
+     1
+    ],
+    [
+     "helper",
+     "Charge your phone outside your bedroom at night.",
+     2
+    ],
+    [
+     "helper",
+     "Use a timer, or the screen time setting on your device.",
+     3
+    ],
+    [
+     "helper",
+     "Try the twenty, twenty, twenty rule. Every twenty minutes, look at something about twenty feet away for twenty seconds.",
+     4
+    ],
+    [
+     "helper",
+     "And plan screen-free time for sleep, meals, movement, and friends.",
+     5
+    ],
+    [
+     "kid",
+     "Tonight my phone is sleeping in the kitchen!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Creating, learning and connecting are not the same as endless scrolling.",
+     "Apps use autoplay, streaks and notifications to hold you.",
+     "Notice the tricks. Use settings and timers.",
+     "Keep a balanced day!"
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Creating, learning, and connecting are different from endless scrolling.",
+     1
+    ],
+    [
+     "helper",
+     "Apps use tricks like autoplay, streaks, and notifications to hold your attention.",
+     2
+    ],
+    [
+     "helper",
+     "Notice them, and use settings and timers.",
+     3
+    ],
+    [
+     "helper",
+     "And keep a balanced day.",
+     4
+    ],
+    [
+     "kid",
+     "Balance! Now let's go try the challenges!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}
