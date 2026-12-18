@@ -93,6 +93,18 @@ service cloud.firestore {
           && request.resource.data.solved is int && request.resource.data.solved >= 0 && request.resource.data.solved <= 2000;
         allow delete: if signedIn() && (request.auth.uid == uid || teacherOf(code));
       }
+      // CyberPals Class Quest board (Digital Citizenship, academy/digcit/pals.js): a short name and the student's pals as short
+      // strings ('1.1:lockit:red'). Students in the class and its teacher read it to add up the class goal; each student writes only their own row.
+      match /palBoard/{uid} {
+        allow read: if signedIn() && (teacherOf(code)
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('classCode', '') == code);
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/classes/$(code))
+          && request.resource.data.keys().hasOnly(['name', 'pals', 'updatedAt'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.pals is list && request.resource.data.pals.size() <= 60;
+        allow delete: if signedIn() && (request.auth.uid == uid || teacherOf(code));
+      }
       // Leaderboard: a short name, total stars, puzzles solved and today's starting total. Students in the class (and its teacher) can read it;
       // each student writes only their own row.
       match /board/{uid} {

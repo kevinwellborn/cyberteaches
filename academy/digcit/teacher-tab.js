@@ -55,6 +55,7 @@ function renderDct(err){
     ${n && Object.values(DCT.LABS || {}).some(l => l.sim) ? `<div class="toolbar"><h2>💻 Browser lab scores</h2></div>
     <p class="muted" style="margin:0 0 8px">Each unit's browser lab has 4 help desk cases. A case is scored out of 100 (investigate, theory, fix, verify, document); the lab score is the average of the 4 cases, best tries kept.</p>
     <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th>${Object.entries(DCT.LABS).filter(([, l]) => l.sim).map(([u, l]) => `<th title="${esc(l.sim)}">Unit ${u} lab</th>`).join('')}</tr></thead><tbody>${roster.map(s => `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td>${Object.entries(DCT.LABS).filter(([, l]) => l.sim).map(([u]) => { const r = (((s.dct || {}).reviews) || {})['lab' + u]; return `<td>${r ? `<b>${r.best}</b> <small class="muted">(${r.done || 0}/4 cases)</small>` : '<span class="muted">·</span>'}</td>` }).join('')}</tr>`).join('')}</tbody></table></div></section>` : ''}
+    ${window.DCT && DCT.PALS ? dctPals(c) : ''}
     ${dctUnits().length ? `<div class="toolbar"><h2>🎓 Digital Citizenship certificates</h2></div>
     <p class="muted" style="margin:0 0 8px">Students earn a unit certificate when they solve every challenge in the unit. They open it from the course page to print or save as a PDF.</p>
     <div class="locks">${dctUnits().map(u => { const ls = DCT.LESSONS.filter(L => L.unit === u.u), got = roster.filter(s => ls.every(L => DCT.done(dctStars(s), L.id))).length;
@@ -77,6 +78,10 @@ function renderDct(err){
   $('#dctLocks').onclick = e => { const b = e.target.closest('.lockbtn[data-dct]'); if(!b) return; b.classList.toggle('off'); paint(b); save(openNow()) };
   $('#dctUnlockAll').onclick = () => { document.querySelectorAll('#dctLocks .lockbtn[data-dct]').forEach(b => { b.classList.remove('off'); paint(b) }); save(openNow()) };
   $('#dctLockAll').onclick = () => { document.querySelectorAll('#dctLocks .lockbtn[data-dct]').forEach(b => { b.classList.add('off'); paint(b) }); save([]) };
+  const pb = $('#dctPalsToggle'); if(pb) pb.onclick = () => { const off = !c.palsOff; pb.disabled = true;
+    const done = () => { c.palsOff = off; renderDct() };
+    cref.update({palsOff: off}).then(done, e => { console.error(e); pb.disabled = false; alertLike('Could not save (' + (e.code || e.message) + '). Try again.') });
+    Cloud.restUpdate('classes/' + c.code, {palsOff: off}).then(done, e => console.error(e)) };
   $('#dctCsv').onclick = () => {
     const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     const all = DCT.LESSONS.flatMap(L => L.challenges);
@@ -84,4 +89,21 @@ function renderDct(err){
     roster.forEach(s => { const st = dctStars(s); lines.push([s.name, s.email || s.username, ...DCT.LESSONS.map(L => DCT.score(st, L.id)), DCT.total(st), DCT.rank(DCT.total(st)).name, ...dctUnits().flatMap(u => [...(window.Score100 ? Score100.csv(Score100.fromUnit(dctRev(s, u.u), (s.review || {})['udct' + u.u])) : [(dctRev(s, u.u) || {}).best ?? '']), ...(window.Focus ? Focus.csv(dctRev(s, u.u)) : [])]), ...all.map(ch => st[ch.key] || 0)].map(q).join(',')) });
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type: 'text/csv'})); a.download = (c.name || c.code) + ' Digital Citizenship.csv'; a.click();
   };
+}
+
+// CyberPals (digcit/pals.js): each student's collection book and the class's Class Quests, from the roster rows
+// (classes/{code}/students/{uid}.dct.pals). classes/{code}.palsOff turns CyberPals off for the class.
+const alertLike = t => { const e = $('#dctPalsErr'); if(e) e.textContent = t };
+function dctPals(c){
+  const P = DCT.PALS, off = !!c.palsOff, rows = roster.map(s => ({s, pals: ((s.dct || {}).pals) || []}));
+  const units = DCT.UNITS.filter(u => DCT.LESSONS.some(L => L.unit === u.u));
+  const unitIds = u => DCT.OUTLINE.filter(o => o.unit === u).map(o => o.id);
+  const quests = units.map(u => ({u, q: P.quest(u.u, rows, unitIds(u.u))}));
+  return `<div class="toolbar"><h2>🥚 CyberPals</h2><div class="spacer"></div><button class="btn" id="dctPalsToggle">${off ? 'Turn CyberPals on' : 'Turn CyberPals off'}</button></div>
+    <p class="muted" style="margin:0 0 8px">Students hatch an egg each time they finish a lesson and collect 12 original CyberPals in their book. Passing a unit review (80 or more) evolves that unit's pals. Each pal gives a small power (a hint, read aloud, cross out one wrong answer) usable once per lesson. Class Quests: the class gathers pals together; the goal size grows with the number of students playing. ${off ? '<b>CyberPals are off for this class.</b>' : ''}</p>
+    <p class="err" id="dctPalsErr" role="alert"></p>
+    ${off ? '' : `<section class="panel"><span class="label">Class Quests</span><div class="pquests">${quests.map(({u, q}) => `<div class="pq${q.done ? ' done' : ''}"><b style="color:${u.color}">Unit ${u.u}${q.done ? ' ✓ complete' : ''}</b>${q.goals.map(g => `<div class="pqg"><span>${esc(g.text)}</span><span class="muted">${g.have}/${g.need}</span></div>`).join('')}</div>`).join('')}</div></section>
+    <section class="panel"><div class="tablewrap"><table><thead><tr><th class="l">Student</th><th>Pals found</th><th>Hatched</th><th>Evolved</th><th>Shiny</th><th class="l">Book</th></tr></thead><tbody>${rows.map(({s, pals}) => {
+      const found = new Set(pals.map(p => p.s)).size;
+      return `<tr><td class="l"><b>${esc(s.name || s.username || 'Student')}</b></td><td><b>${found}</b> / 12</td><td>${pals.length}</td><td>${pals.filter(p => p.evo).length}</td><td>${pals.filter(p => p.c === 'gold').length || '·'}</td><td class="l"><span class="pbook">${pals.slice(-8).map(p => P.svg(p, 30)).join('')}</span></td></tr>` }).join('') || '<tr><td colspan="6" class="muted">No students yet.</td></tr>'}</tbody></table></div></section>`}`;
 }

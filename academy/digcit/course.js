@@ -16,13 +16,14 @@ const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 
 // ---------- progress ----------
 let data = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch(e){ return {} } })();
-data.stars = data.stars || {}; data.learned = data.learned || {}; data.reviews = data.reviews || {};
+const blank = d => { d = d || {}; ['stars', 'learned', 'reviews', 'used', 'luck', 'quests'].forEach(k => d[k] = d[k] || {}); d.pals = Array.isArray(d.pals) ? d.pals : []; return d };
+data = blank(data);
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch(e){} };
 let cloudTimer = null, cloudDirty = false;
 function saveCloud(now){
   cloudDirty = true; clearTimeout(cloudTimer);
   const go = () => { if(!cloudDirty || !Cloud || !Cloud.user || !Cloud.saveDct) return; cloudDirty = false;
-    Cloud.saveDct({stars: data.stars, reviews: data.reviews}).catch(e => { console.error('Could not save Digital Citizenship progress', e); cloudDirty = true }) };
+    Cloud.saveDct({stars: data.stars, reviews: data.reviews, pals: data.pals.map(({s, c, l, evo, at}) => ({s, c, l, evo: evo ? 1 : 0, at: at || 0}))}).catch(e => { console.error('Could not save Digital Citizenship progress', e); cloudDirty = true }) };
   if(now) go(); else cloudTimer = setTimeout(go, 8000);
 }
 addEventListener('pagehide', () => saveCloud(true));
@@ -78,6 +79,7 @@ function renderHome(){
       <div class="bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
       <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
       <div class="stars" title="Stars earned">${stars} ★</div></section>
+    ${palsCard()}
     ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=digcit">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
     ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=digcit">Join your class</a> with the code from your teacher. Unit 1 is free for everyone.</p>` : ''}
     ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 to 5, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Parents and homeschools:</b> <a href="../../homeschool/#start">get a free account</a>. <b>Students:</b> <a href="../?next=digcit">sign in and join your class</a>.</div>` : ''}
@@ -179,11 +181,13 @@ function renderReview(u){
     data.reviews['u' + u] = {best: Math.max(prev.best || 0, score), last: score, tries: (prev.tries || 0) + 1, at: Date.now(), ...(wqs.length || prev.w ? {w: wqs.length || prev.w} : {}), ...(away || {})};   // w = written questions shown (academy/score100.js)
     if(away) Focus.finish(fkey);
     saveLocal(); saveCloud(true);
+    const evolved = applyEvo(); data.newEvo = []; saveLocal();
     const wa = wans(), sent = Object.keys(wa).length && Cloud && Cloud.user && Cloud.saveReview;
     if(sent) Cloud.saveReview("dct" + u, {score, total: 100, missed: [], answers: wa}).catch(e => { console.error('Could not send the written answers', e); const w = $('#wqSent'); if(w) w.textContent = 'Your written answers could not be sent. Check your internet and press Check again.' });
     const tNow = window.Score100 ? Score100.calc(score, Object.keys(wa).length ? null : wprev, wqs.length > 0, wqs.length > 0 && !Object.keys(wa).length && !wprev) : null;   // this try + the written answers
     $('#rqResult').innerHTML = `<div class="card donebox" style="margin-top:14px"><h2>${score >= 90 ? '🏆' : score >= 70 ? '👍' : '📘'} ${right} of ${qs.length} right</h2>${tNow ? Score100.box(tNow, {mcLabel: 'Multiple choice (this try)', wLabel: 'Written answers', pendingText: sent ? 'sent to your teacher, not graded yet' : 'not sent: sign in to send them to your teacher'}) : `<p><b>${score} / 100</b></p>`}
       <p>${score >= 90 ? 'Excellent! You are ready for the unit test.' : score >= 70 ? 'Good work. Review the questions you missed in the study guide.' : 'Read the study guide again, then try the quiz once more.'} Best multiple-choice try: <b>${data.reviews['u' + u].best}</b> / 100.</p>${sent ? '<p id="wqSent">✍️ Your written answers were sent to your teacher.</p>' : ''}
+      ${evolved.length && !palsOff ? `<div class="palevo"><b>✨ You scored 80 or more, so your Unit ${u} CyberPals evolved!</b><div class="palrow">${evolved.map(p => `<span class="pop">${PALS.svg(p, 84)}</span>`).join('')}</div><a href="#pals">See your book</a></div>` : ''}
       <div class="acts"><button class="btn" id="rqAgain" type="button">Try again (new order)</button><a class="btn primary" href="#home">All lessons</a></div></div>`;
     $('#rqCheck').disabled = true; app.querySelectorAll('.rq input, .wq textarea').forEach(i => i.disabled = true);
     $('#rqAgain').onclick = () => renderReview(u);
@@ -256,7 +260,7 @@ function renderChallenge(L, c){
   let tries = 0, solved = false;
   const total = L.challenges.length, nextHref = c.n < total ? `#L${L.id}/${c.n + 1}` : `#L${L.id}/done`;
   app.innerHTML = `<div style="${uStyle(L.unit)}">
-    <div class="lhead"><div><span class="kick">LESSON ${L.id} · ${esc(L.title).toUpperCase()}</span><h1>Challenge ${c.n} of ${total}</h1></div><span class="spacer"></span><a class="btn small" href="#L${L.id}">📖 Learn</a><a class="btn small" href="#home">All lessons</a></div>
+    <div class="lhead"><div><span class="kick">LESSON ${L.id} · ${esc(L.title).toUpperCase()}</span><h1>Challenge ${c.n} of ${total}</h1></div><span class="spacer"></span>${eggChip(L)}<a class="btn small" href="#L${L.id}">📖 Learn</a><a class="btn small" href="#home">All lessons</a></div>
     ${stepsBar(L, c.n)}
     <section class="card chal"><div class="meta"><span class="ctype">${TYPE_NAMES[c.t] || 'Challenge'}</span>${tries0 ? `<span class="muted" title="Your best so far">Best: ${starsTxt(tries0)}</span>` : ''}</div>
       ${c.title ? `<h2>${esc(c.title)}</h2>` : ''}
@@ -281,7 +285,11 @@ function renderChallenge(L, c){
     $('#tryTxt').textContent = tries === 1 ? 'Second try is worth 2 stars.' : 'Keep going: solving it still earns a star.';
   };
   const check = handlers[c.t](c, work);
-  checkBtn.onclick = () => { if(solved) return; const r = check(); if(r == null) return; tries++; if(r === true) finish(); else miss(r) };
+  let shield = false;
+  checkBtn.onclick = () => { if(solved) return; const r = check(); if(r == null) return;
+    if(r !== true && shield){ shield = false; miss(r); $('#tryTxt').textContent = '🛡️ Shield! That try did not count. Your stars are safe.'; return }
+    tries++; if(r === true) finish(); else miss(r) };
+  palPowers(L, c, work, () => { shield = true }, say);
   // The AI coach (assets/ai/ai.js): a hint about what this student picked so far, and the challenge explained in the
   // student's home language for English learners. The challenge itself is looked up by the server (assets/ai/digcit.json).
   if(window.CTAI && DCT.AI_HINTS){
@@ -398,11 +406,169 @@ function renderDone(L){
     <span class="label">Lesson ${L.id} · ${esc(L.title)}</span>
     ${solved === n ? `<h1 style="margin:8px 0">Lesson complete! 🎉</h1><div class="big">${sc}<small style="font-size:22px">/100</small></div><p>You earned ${stars} of ${n * 3} stars.</p>`
       : `<h1 style="margin:8px 0">Almost there</h1><p>You solved ${solved} of ${n} challenges. Finish the rest to complete the lesson: ${left.map(c => `<a href="#L${L.id}/${c.n}">${c.n}</a>`).join(', ')}.</p>`}
+    ${solved === n ? hatchBox(L) : ''}
     ${L.recap ? `<div class="note" style="text-align:left"><b>Remember:</b> ${L.recap}</div>` : ''}
     <div class="acts">${solved === n && next ? (isLocked(next.id) ? `<span class="btn" aria-disabled="true">🔒 Lesson ${next.id} is locked</span>` : `<a class="btn primary" href="#L${next.id}">Next: Lesson ${next.id} →</a>`) : ''}
       <a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
   if(solved === n) sparkle();
+  wireHatch(L);
   scrollTo(0, 0);
+}
+
+// ---------- CyberPals (academy/digcit/pals.js, Kevin 2026-12-18) ----------
+// Each lesson has an egg that cracks as the student solves challenges and hatches into a random CyberPal when the lesson is
+// done. The book (#pals) shows all 12: gray shadows until hatched. A passed unit review (80+) evolves that unit's pals; a
+// finished Class Quest (classmates' pals added up from classes/{code}/palBoard) evolves every pal that matches its goals.
+// Each pal type gives a power the student can use once per lesson. The teacher can turn CyberPals off (classes/{code}.palsOff).
+const PALS = DCT.PALS;
+let palsOff = false, board = null, boardAt = 0, boardErr = false;
+const palOf = id => data.pals.find(p => p.l === id);
+const eggsWaiting = () => DCT.LESSONS.filter(L => DCT.done(data.stars, L.id) && !palOf(L.id));
+const unitIdsOf = u => DCT.OUTLINE.filter(o => o.unit === +u).map(o => o.id);
+const unitColor = u => (DCT.unitOf(u) || DCT.UNITS[0]).color;
+function applyEvo(quiet){
+  const fresh = [];
+  data.pals.forEach(p => { if(p.evo) return; const u = +p.l.split('.')[0], r = data.reviews['u' + u];
+    const byReview = r && r.best >= 80, byQuest = Object.keys(data.quests).some(q => (PALS.QUESTS[q] || []).some(g => PALS.goalMatch(g, p)));
+    if(byReview || byQuest){ p.evo = 1; fresh.push(p) } });
+  if(fresh.length){ data.newEvo = (data.newEvo || []).concat(fresh.map(p => p.l)); if(!quiet) savePals() }
+  return fresh;
+}
+function savePals(){ saveLocal(); saveCloud(true); pushBoard() }
+function pushBoard(){
+  const code = inClass && Cloud && Cloud.user && Cloud.profile && Cloud.profile.classCode;
+  if(!code || !Cloud.savePalBoard || palsOff) return;
+  Cloud.savePalBoard(code, data.pals.map(PALS.pack)).catch(e => console.error('Could not save the CyberPals class board', e));
+}
+// Class board: every classmate's pals. Read at most once a minute; a met quest is remembered in data.quests.
+function loadBoard(force){
+  const code = inClass && Cloud && Cloud.user && Cloud.profile && Cloud.profile.classCode;
+  if(!code || !Cloud.getPalBoard || palsOff) return Promise.resolve(null);
+  if(!force && board && Date.now() - boardAt < 60000) return Promise.resolve(board);
+  boardAt = Date.now();
+  return Cloud.getPalBoard(code).then(rows => {
+    boardErr = false;
+    if(data.pals.length && !rows.some(r => r.uid === Cloud.user.uid)) pushBoard();
+    board = rows.map(r => ({name: r.name, mine: r.uid === Cloud.user.uid, pals: (r.uid === Cloud.user.uid ? data.pals : (r.pals || []).map(PALS.unpack).filter(Boolean))}));
+    if(!board.some(r => r.mine) && data.pals.length) board.push({name: 'You', mine: true, pals: data.pals});
+    let met = false;
+    DCT.UNITS.forEach(u => { if(!data.quests[u.u] && PALS.quest(u.u, board, unitIdsOf(u.u)).done){ data.quests[u.u] = 1; met = true } });
+    if(met){ applyEvo(); saveLocal(); if(location.hash === '#pals' || location.hash === '#home' || !location.hash) route() }
+    return board;
+  }).catch(e => { console.error('Could not read the CyberPals class board', e); boardErr = true; return null });
+}
+
+function palsCard(){
+  if(palsOff) return '';
+  const found = new Set(data.pals.map(p => p.s)).size, eggs = eggsWaiting().length, last = data.pals.slice(-5).reverse();
+  return `<a class="palscard" href="#pals"><div class="palrow">${last.length ? last.map(p => PALS.svg(p, 58)).join('') : `<span class="pegg">${PALS.egg(0, 1, '#3B5BDB', 54)}</span>`}</div>
+    <div><span class="label">My CyberPals book</span><h2>${found} of 12 found</h2><small class="muted">${eggs ? `🥚 ${plural(eggs, 'egg')} ready to hatch!` : data.pals.length ? 'Finish a lesson to hatch a new egg.' : 'Finish a lesson to hatch your first CyberPal.'}</small></div>
+    <span class="btn ${eggs ? 'gold' : 'primary'}">${eggs ? 'Hatch now' : 'Open book'} →</span></a>`;
+}
+function eggChip(L){
+  if(palsOff) return '';
+  const p = palOf(L.id);
+  return `<a class="eggchip" href="#pals" title="${p ? 'You hatched ' + esc(PALS.name(p)) + ' in this lesson' : 'Your lesson egg: each challenge you solve cracks it. Finish the lesson to hatch it!'}">${p ? PALS.svg(p, 46) : PALS.egg(DCT.solved(data.stars, L.id), L.challenges.length, unitColor(L.unit), 40)}</a>`;
+}
+// Hatch box on the lesson done page (and for eggs waiting in the book).
+function hatchBox(L){
+  if(palsOff) return '';
+  const p = palOf(L.id);
+  if(p) return `<div class="hatch done"><div class="hpic">${PALS.svg(p, 120)}</div><p>You hatched <b>${esc(PALS.name(p))}</b> in this lesson. <a href="#pals">Open your CyberPals book</a></p></div>`;
+  return `<div class="hatch" id="hatch-${L.id.replace('.', '-')}"><div class="hpic"><div class="shake">${PALS.egg(L.challenges.length, L.challenges.length, unitColor(L.unit), 120)}</div></div>
+    <p><b>Your Lesson ${L.id} egg is ready!</b></p><button class="btn gold" type="button" data-hatch="${L.id}">🥚 Hatch it!</button></div>`;
+}
+function wireHatch(L, after){
+  const b = app.querySelector(`[data-hatch="${L.id}"]`); if(!b) return;
+  b.onclick = () => {
+    if(palOf(L.id)) return;
+    const box = b.closest('.hatch'), pic = box.querySelector('.hpic');
+    const p = {...PALS.roll(data.pals, Math.random, data.luck[L.id] ? 3 : 1), l: L.id, at: Date.now()};
+    const isNew = !data.pals.some(o => o.s === p.s), newColor = !data.pals.some(o => o.s === p.s && o.c === p.c);
+    data.pals.push(p); applyEvo(true); const evoNow = !!p.evo; data.newEvo = (data.newEvo || []).filter(l => l !== p.l); savePals();
+    b.disabled = true; pic.querySelector('.shake').classList.add('shakehard');
+    const sp = PALS.get(p.s), pw = PALS.POWERS[sp.power];
+    setTimeout(() => {
+      pic.innerHTML = `<div class="flash"></div><div class="half a"></div><div class="half b"></div><div class="pop">${PALS.svg({...p, evo: 0}, 150)}</div>`;
+      box.classList.add('done');
+      box.querySelector('p').innerHTML = `<b class="hname">${isNew ? 'NEW! ' : newColor ? 'New color! ' : ''}${esc(PALS.COLORS[p.c].name)} ${esc(sp.name)}</b>${p.c === 'gold' ? ' <span class="shinyban">✨ SHINY</span>' : ''}<br>
+        <small>${esc(sp.blurb)} Power: ${pw.icon} ${esc(pw.name)}: ${esc(pw.text)}</small>${evoNow ? '<br><b>✨ And it evolves right away into ' + esc(sp.evo) + '!</b>' : ''}<br><a href="#pals">Open your CyberPals book</a>`;
+      b.remove(); sparkle();
+      if(evoNow) setTimeout(() => { const d = pic.querySelector('.pop'); if(d){ d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); d.innerHTML = PALS.svg(p, 150) } }, 1600);
+      if(after) setTimeout(after, evoNow ? 2600 : 1400);
+    }, 750);
+  };
+}
+
+function renderBook(){
+  document.title = 'My CyberPals book | Digital Citizenship Classroom Edition';
+  const found = new Set(data.pals.map(p => p.s)).size, eggs = eggsWaiting(), newEvo = (data.newEvo || []).map(palOf).filter(Boolean);
+  data.newEvo = []; saveLocal();
+  const slot = s => { const mine = data.pals.filter(o => o.s === s.key), best = mine.find(o => o.evo && o.c === 'gold') || mine.find(o => o.evo) || mine.find(o => o.c === 'gold') || mine[mine.length - 1], pw = PALS.POWERS[s.power];
+    return `<div class="slot${best ? '' : ' locked'}${best && best.evo ? ' evo' : ''}"><span class="no">#${s.n}</span>${mine.length > 1 ? `<span class="cnt">×${mine.length}</span>` : ''}
+      <div class="pic">${PALS.svg(best || {s: s.key, c: 'blue'}, 104)}</div><b>${best ? esc(PALS.name(best)) : '???'}</b><small>${best ? pw.icon + ' ' + esc(pw.name) : 'Not found yet'}</small>
+      <div class="cdots">${Object.entries(PALS.COLORS).map(([k, v]) => `<i title="${esc(v.name)}${mine.some(o => o.c === k) ? '' : ': not yet'}" style="${mine.some(o => o.c === k) ? 'background:' + v.main + ';border-color:' + v.main : ''}"></i>`).join('')}</div></div>` };
+  const powers = [...new Set(data.pals.map(p => PALS.get(p.s).power))];
+  app.innerHTML = `<div class="palsbook">
+    <div class="lhead"><div><span class="kick">CYBERPALS</span><h1>My CyberPals book</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
+    ${newEvo.length ? `<section class="card palevo"><h2>✨ Your pals evolved!</h2><div class="palrow">${newEvo.map(p => `<span class="e"><span class="pop">${PALS.svg(p, 96)}</span>${esc(PALS.name(p))}</span>`).join('')}</div></section>` : ''}
+    ${eggs.length ? `<section class="card"><h2>🥚 ${plural(eggs.length, 'egg')} ready to hatch</h2><p class="muted" style="margin-top:4px">You finished ${eggs.length === 1 ? 'this lesson' : 'these lessons'}. Hatch ${eggs.length === 1 ? 'it' : 'them'} one at a time!</p>
+      <div class="hatchrow">${eggs.slice(0, 6).map(L => `<div><small class="muted">Lesson ${L.id}</small>${hatchBox(L)}</div>`).join('')}</div></section>` : ''}
+    <section class="card"><div class="bookhead"><h2>${found} of 12 found${found === 12 ? ' 🎉' : ''}</h2><div class="bar"><i style="width:${found / 12 * 100}%"></i></div></div>
+      <p class="muted" style="margin:0 0 12px">Each finished lesson hatches an egg. Until you have all 12 CyberPals, every egg is one you don't have yet. After that, look for new colors: blue, green, orange, red, purple and the rare ✨ gold shiny. Pass a unit review with 80 or more and that unit's pals evolve.</p>
+      <div class="book">${PALS.SPECIES.map(slot).join('')}</div></section>
+    <section class="card"><h2>Your pal powers</h2>${powers.length ? `<p class="muted" style="margin-top:4px">Each power works once per lesson. Find the power buttons under each challenge.</p><ul class="powerlist">${powers.map(k => { const w = PALS.POWERS[k], who = PALS.SPECIES.filter(s => s.power === k && data.pals.some(p => p.s === s.key)).map(s => s.name).join(', ');
+      return `<li><b>${w.icon} ${esc(w.name)}</b>: ${esc(w.text)} <small class="muted">(from ${esc(who)})</small></li>` }).join('')}</ul>` : '<p class="muted">Hatch your first pal to get its power.</p>'}</section>
+    <section class="card" id="quests"><h2>🤝 Class Quests</h2>${inClass ? '<p class="muted">Loading your class…</p>' : '<p class="muted" style="margin-top:4px">Join your teacher\'s class to work on Class Quests: the whole class gathers pals together, and when the goal is met, the quest pals evolve in everyone\'s book.</p>'}</section>
+    ${data.pals.length ? `<section class="card"><h2>Every pal you hatched</h2><div class="hlist">${DCT.LESSONS.filter(L => palOf(L.id)).map(L => { const p = palOf(L.id); return `<div><span>${PALS.svg(p, 56)}</span><b>${esc(PALS.name(p))}</b><small>${esc(PALS.COLORS[p.c].name)} · Lesson ${L.id}</small></div>` }).join('')}</div></section>` : ''}
+  </div>`;
+  eggs.slice(0, 6).forEach(L => wireHatch(L, () => { if(location.hash === '#pals') renderBook() }));
+  if(inClass) loadBoard(true).then(rows => { const q = $('#quests'); if(q && location.hash === '#pals') q.innerHTML = questHtml(rows) });
+  scrollTo(0, 0);
+}
+function questHtml(rows){
+  if(!rows) return `<h2>🤝 Class Quests</h2><p class="muted">${boardErr ? 'Could not load your class right now. Try again later.' : 'Loading…'}</p>`;
+  const units = DCT.UNITS.filter(u => DCT.LESSONS.some(L => L.unit === u.u && !isLocked(L.id)));
+  return `<h2>🤝 Class Quests</h2><p class="muted" style="margin-top:4px">Your whole class gathers these pals together in each unit's lessons. Every pal you hatch counts! When the class meets a goal, those pals evolve in everyone's book. ${rows.filter(r => r.pals.length).length} students are playing.</p>
+    ${units.map(u => { const q = PALS.quest(u.u, rows, unitIdsOf(u.u)), done = q.done || data.quests[u.u];
+      return `<div class="quest${done ? ' qdone' : ''}" style="--u:${u.color}"><h3>Unit ${u.u}: ${esc(u.title)}${done ? ' ✓ Complete!' : ''}</h3>${q.goals.map(g => { const pic = {s: g.s || 'bloop', c: g.c || 'blue', evo: done ? 1 : 0};
+        return `<div class="qgoal${g.done ? ' ok' : ''}"><span>${PALS.svg(pic, 50)}</span><div><b>${esc(g.text)}</b><div class="bar"><i style="width:${g.have / g.need * 100}%"></i></div></div><span class="qn">${g.have}/${g.need}</span></div>` }).join('')}</div>` }).join('')}`;
+}
+
+// Pal powers under a challenge: one use of each power type per lesson.
+function palPowers(L, c, work, shieldOn, say){
+  if(palsOff || !data.pals.length) return;
+  const have = [...new Set(data.pals.map(p => PALS.get(p.s).power))], used = new Set(data.used[L.id] || []);
+  const can = k => k === 'sniff' ? ['mc', 'multi', 'spot'].includes(c.t) : k === 'voice' ? 'speechSynthesis' in window : k === 'luck' ? !palOf(L.id) : true;
+  const box = document.createElement('div'); box.className = 'powers';
+  box.innerHTML = `<span class="label">Pal powers</span>${have.map(k => { const w = PALS.POWERS[k], p = data.pals.find(x => PALS.get(x.s).power === k);
+    return `<button type="button" class="pbtn" data-pw="${k}" ${used.has(k) || !can(k) ? 'disabled' : ''} title="${esc(w.text)}${used.has(k) ? ' (used in this lesson)' : !can(k) ? ' (not for this kind of challenge)' : ''}">${PALS.svg(p, 26)}<span>${w.icon} ${esc(w.name)}</span></button>` }).join('')}`;
+  $('.chal .check').after(box);
+  const use = k => { used.add(k); data.used[L.id] = [...used]; saveLocal(); box.querySelector(`[data-pw="${k}"]`).disabled = true };
+  const tip = html => { const t = document.createElement('div'); t.className = 'tip powertip'; t.innerHTML = html; box.after(t) };
+  box.onclick = e => {
+    const b = e.target.closest('.pbtn'); if(!b || b.disabled) return; const k = b.dataset.pw;
+    if(k === 'hint'){ use(k); tip(`💡 <b>Hint:</b> ${c.hint || L.recap || 'Read the question slowly and look for the key words.'}`) }
+    if(k === 'sniff'){
+      const pool = c.t === 'spot' ? [...work.querySelectorAll('.spotline:not(.sel):not([disabled])')].filter(x => !c.c.includes(+x.dataset.i))
+        : [...work.querySelectorAll('.opt:not(.sel):not([disabled])')].filter(x => c.t === 'mc' ? +x.dataset.i !== c.c : !c.c.includes(+x.dataset.i));
+      if(!pool.length) return tip('👃 Nothing left to sniff out here.');
+      use(k); const x = pool[Math.floor(Math.random() * pool.length)]; x.disabled = true; x.classList.add('gone'); x.title = 'Your pal sniffed this one out: it is not right.';
+      tip('👃 Your pal sniffed out one wrong answer and crossed it out.');
+    }
+    if(k === 'shield'){ use(k); shieldOn(); tip('🛡️ <b>Shield on!</b> If your next try is wrong, it will not count against your stars.') }
+    if(k === 'voice'){ use(k); try { speechSynthesis.cancel(); const t = [c.title, $('.chal .q').textContent, ...[...work.querySelectorAll('.opt span:last-child, .sortitem .txt, .orderlist .txt, .spotline')].map(x => x.textContent)].filter(Boolean).join('. ');
+      const u = new SpeechSynthesisUtterance(t); u.rate = .95; speechSynthesis.speak(u) } catch(err){ console.error(err) } }
+    if(k === 'spot'){
+      const words = L.vocab.map(v => v[0]).filter(w => w.length > 2).sort((a, b) => b.length - a.length);
+      const q = $('.chal .q'), re = words.length ? new RegExp('(' + words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'gi') : null;
+      let hit = 0;
+      if(re){ const tw = document.createTreeWalker(q, NodeFilter.SHOW_TEXT), nodes = []; while(tw.nextNode()) nodes.push(tw.currentNode);
+        nodes.forEach(n => { if(!re.test(n.nodeValue)) return; re.lastIndex = 0; const span = document.createElement('span'); span.innerHTML = esc(n.nodeValue).replace(re, m => (hit++, `<mark class="spotlit">${m}</mark>`)); n.replaceWith(span) }) }
+      use(k); tip(hit ? '🔦 The key words are lit up in the question.' : `🔦 Key words for this lesson: ${L.vocab.map(v => '<b>' + esc(v[0]) + '</b>').join(', ')}.`);
+    }
+    if(k === 'luck'){ use(k); data.luck[L.id] = 1; saveLocal(); tip('🍀 Shiny luck! Your Lesson ' + L.id + ' egg is now 3 times more likely to hatch a ✨ gold shiny pal.') }
+  };
 }
 
 // ---------- router ----------
@@ -414,6 +580,7 @@ function route(){
       app.innerHTML = `<div class="locknote card"><h1>🔒 Unit ${rv[1]} Review is locked</h1><p>It opens when your teacher opens a lesson in Unit ${rv[1]}.</p><a class="btn primary" href="#home">All lessons</a></div>`; return }
     return renderReview(+rv[1]);
   }
+  if(location.hash === '#pals') return palsOff ? renderHome() : renderBook();
   const m = location.hash.match(/^#L(\d\.\d+)(?:\/(\d+|done))?$/);
   if(!m){ renderHome(); return }
   const L = DCT.get(m[1]);
@@ -439,6 +606,8 @@ function watchLocks(){
   if(!code || !Cloud.restGet){ classOpen = new Set(DCT.freeIds()); done(); return }
   const check = () => Cloud.restGet('classes/' + code).then(c => {
     const next = new Set(DCT.openList(c)), same = next.size === classOpen.size && [...next].every(x => classOpen.has(x));
+    const off = !!(c && c.palsOff); if(off !== palsOff){ palsOff = off; if(locksReady && !/^#L.*\/\d+$/.test(location.hash)) route() }
+    if(!boardAt && !off) loadBoard();
     classOpen = next; if(!locksReady) done(); else if(!same && !/^#L.*\/\d+$/.test(location.hash)) route();
   }).catch(e => { console.error('Could not check lesson locks', e); done() });
   check(); lockTimer = setInterval(() => { if(!document.hidden) check() }, 60000);
@@ -449,13 +618,17 @@ if(Cloud) Cloud.onChange(c => {
   const u = c.user, who = $('#who');
   if(u && c.profile && lastUid !== u.uid){
     lastUid = u.uid;
-    if(data.owner && data.owner !== u.uid) data = {stars: {}, learned: {}, reviews: {}};
+    if(data.owner && data.owner !== u.uid) data = blank();
     const dct = c.profile.dct || {};
     let more = false;
     Object.entries(dct.stars || {}).forEach(([k, s]) => { if((data.stars[k] || 0) < s){ data.stars[k] = s } });
     Object.entries(data.stars).forEach(([k, s]) => { if(((dct.stars || {})[k] || 0) < s) more = true });
     Object.entries(dct.reviews || {}).forEach(([k, r]) => { if(!data.reviews[k] || (data.reviews[k].best || 0) < (r.best || 0)) data.reviews[k] = r });
     Object.entries(data.reviews).forEach(([k, r]) => { if(((dct.reviews || {})[k] || {}).best !== r.best) more = true });
+    (dct.pals || []).forEach(p => { const mine = data.pals.find(x => x.l === p.l);
+      if(!mine) data.pals.push({...p}); else { mine.s = p.s; mine.c = p.c; mine.evo = mine.evo || p.evo } });
+    if(data.pals.some(p => !(dct.pals || []).some(x => x.l === p.l && (!p.evo || x.evo)))) more = true;
+    applyEvo(true);
     data.owner = u.uid; saveLocal();
     if(more) saveCloud(true);   // stars earned in this browser before signing in go to the account
     staff = Cloud.isAdmin(u); staffPending = false;
@@ -463,7 +636,7 @@ if(Cloud) Cloud.onChange(c => {
       Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; locksReady = false; watchLocks() }, () => { staffPending = false; watchLocks() }) }
     watchLocks(); route();
   }
-  if(!u && lastUid){ lastUid = null; data = {stars: {}, learned: {}, reviews: {}}; saveLocal(); inClass = false; staff = false; classOpen = new Set(DCT.freeIds()); route() }
+  if(!u && lastUid){ lastUid = null; data = blank(); saveLocal(); inClass = false; staff = false; classOpen = new Set(DCT.freeIds()); route() }
   if(c.ready && !u && !locksReady){ locksReady = true; route() }
   who.innerHTML = '';
   if(u) who.insertAdjacentHTML('beforeend', `<span>👤 ${esc(u.displayName || (Cloud.isStudentLogin(u) ? 'Student' : u.email || 'Signed in'))}${c.profile && c.profile.className ? ' · ' + esc(c.profile.className) : ''}</span>`);
