@@ -336,6 +336,19 @@ def tts_lines(lines, cast, cache_dir):
         out.append(a)
     return out
 
+def load_clips(lines, folder, cast):
+    """Clips made by eleven.js: <who>-md5(voiceId|text)[:12].mp3, decoded to 24 kHz mono."""
+    v = json.load(open(os.path.join(folder, 'voices.json'))); out = []
+    for who, text in lines:
+        f = os.path.join(folder, f'{who}-' + hashlib.md5((v[who]['id'] + '|' + text).encode()).hexdigest()[:12] + '.mp3')
+        p = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', f, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], capture_output=True, check=True)
+        a = np.frombuffer(p.stdout, dtype='float32').copy()
+        if cast[who].get('robot') and os.environ.get('ROBOT_FX') == '1': a = robotize(a)
+        nz = np.where(np.abs(a) > 0.01)[0]
+        if len(nz): a = a[max(0, nz[0] - 600): nz[-1] + 1200]
+        out.append(a)
+    return out
+
 def chime(notes, dur=0.18):
     out = []
     for f in notes:
@@ -362,13 +375,20 @@ def caption_chunks(text, start, dur):
 # ---------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('lesson'); ap.add_argument('--cast', default='A'); ap.add_argument('--out', default='/tmp/digcit-video')
+    ap.add_argument('--lines', action='store_true', help='write lines/<id>.json for eleven.js and stop')
+    ap.add_argument('--audio', default='', help='folder of ElevenLabs clips made by eleven.js (audio/<id>)')
     ap.add_argument('--seconds', type=float, default=0, help='render only the first N seconds (preview)')
     a = ap.parse_args()
     meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]
     names = {'kid': cast['kid']['name'], 'helper': cast['helper']['name']}
     os.makedirs(a.out, exist_ok=True)
     flat = [(sc_i, ln[0], ln[1].format(**names), ln[2] if len(ln) > 2 else None) for sc_i, sc in enumerate(meta['scenes']) for ln in sc['lines']]
-    clips = tts_lines([(w, t) for _, w, t, _ in flat], cast, os.path.join(a.out, 'tts-cache'))
+    if a.lines:
+        os.makedirs(os.path.join(HERE, 'lines'), exist_ok=True)
+        json.dump([{'who': w, 'text': t} for _, w, t, _ in flat], open(os.path.join(HERE, 'lines', a.lesson + '.json'), 'w'), indent=1)
+        print('wrote lines', len(flat)); return
+    if a.audio: clips = load_clips([(w, t) for _, w, t, _ in flat], a.audio, cast)
+    else: clips = tts_lines([(w, t) for _, w, t, _ in flat], cast, os.path.join(a.out, 'tts-cache'))
     # timeline
     t = 1.2; events = []; scene_at = []; k = 0
     for sc_i, sc in enumerate(meta['scenes']):
