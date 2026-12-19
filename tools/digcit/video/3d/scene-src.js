@@ -23,62 +23,69 @@ const cap = (r, l) => new THREE.CapsuleGeometry(r, l, 10, 24);
 
 // ---------------------------------------------------------------- Jay
 function makeJay(){
-  const skin = std('#A86B45', {roughness: .6}), hair = std('#2B1B14', {roughness: .85}), shirt = std('#F2B33D', {roughness: .7}),
-        shirtD = std('#D99A26', {roughness: .75}), pants = std('#2F3E73', {roughness: .75}), shoe = std('#24262E', {roughness: .5}),
-        white = std('#FFFFFF', {roughness: .3}), dark = std('#1B1410', {roughness: .3}), mouthM = std('#6B2230', {roughness: .5}),
-        cheek = std('#E77B7B', {roughness: .8, transparent: true, opacity: .55}), sole = std('#FFFFFF', {roughness: .6});
+  // a middle schooler: teen proportions (head about 1/5.5 of her height), curly shoulder-length hair, hoodie, jeans, sneakers
+  const skin = std('#A86B45', {roughness: .55}), skinD = std('#94593A', {roughness: .6}), hair = std('#24160F', {roughness: .8}),
+        shirt = std('#F2B33D', {roughness: .75}), shirtD = std('#D99A26', {roughness: .8}), tee = std('#2E9C8F', {roughness: .7}),
+        jeans = std('#3A5A8C', {roughness: .8}), shoe = std('#F4F6F8', {roughness: .5}), shoeD = std('#3B5BDB', {roughness: .5}),
+        white = std('#FFFFFF', {roughness: .25}), iris = std('#5A3420', {roughness: .3}), dark = std('#120B08', {roughness: .2}),
+        mouthM = std('#6B2A30', {roughness: .5}), lip = std('#8A4A40', {roughness: .5}), cheek = std('#D9786A', {roughness: .9, transparent: true, opacity: .3});
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
-  // legs + shoes
   const legs = [];
   for (const s of [-1, 1]){
-    const leg = new THREE.Group(); leg.position.set(s * .1, .46, 0); body.add(leg);
-    mesh(cap(.085, .3), pants, 0, -.2, 0, leg);
-    const sh = mesh(new RoundedBoxGeometry(.17, .1, .27, 4, .045), shoe, 0, -.41, .04, leg);
-    mesh(new RoundedBoxGeometry(.175, .03, .275, 3, .012), sole, 0, -.45, .04, leg);
+    const leg = new THREE.Group(); leg.position.set(s * .085, .8, 0); body.add(leg);
+    mesh(cap(.068, .6), jeans, 0, -.37, 0, leg);
+    mesh(new RoundedBoxGeometry(.12, .085, .25, 4, .035), shoe, 0, -.76, .04, leg);
+    mesh(new RoundedBoxGeometry(.125, .025, .255, 3, .01), shoeD, 0, -.795, .04, leg);
     legs.push(leg);
   }
-  // hoodie
-  const torso = new THREE.Group(); torso.position.y = .5; body.add(torso);
-  const hb = mesh(cap(.25, .28), shirt, 0, .3, 0, torso); hb.scale.set(1, 1, .82);
-  mesh(new RoundedBoxGeometry(.3, .12, .05, 3, .02), shirtD, 0, .2, .2, torso);                 // pocket
-  for (const s of [-1, 1]) mesh(new THREE.CylinderGeometry(.008, .008, .16, 8), white, s * .05, .5, .2, torso);  // strings
-  const hood = mesh(new THREE.TorusGeometry(.15, .05, 12, 30), shirt, 0, .58, -.04, torso); hood.rotation.x = Math.PI / 2;
-  // arms (pivot at shoulder)
+  const torso = new THREE.Group(); torso.position.y = .8; body.add(torso);
+  const hb = mesh(cap(.175, .3), shirt, 0, .27, 0, torso); hb.scale.set(1.08, 1, .72);
+  mesh(new THREE.CylinderGeometry(.19, .19, .06, 32), shirtD, 0, .02, 0, torso).scale.z = .72;     // waistband
+  mesh(new RoundedBoxGeometry(.22, .09, .04, 3, .015), shirtD, 0, .13, .12, torso);              // pocket
+  for (const s of [-1, 1]) mesh(new THREE.CylinderGeometry(.006, .006, .14, 8), white, s * .04, .44, .125, torso);
+  const hood = mesh(new THREE.TorusGeometry(.11, .045, 12, 30), shirt, 0, .56, -.05, torso); hood.rotation.x = Math.PI / 2.4;
   const arms = [];
   for (const s of [-1, 1]){
-    const arm = new THREE.Group(); arm.position.set(s * .27, .5, 0); torso.add(arm);
-    mesh(cap(.07, .3), shirt, 0, -.19, 0, arm);
-    mesh(sph(.075), skin, 0, -.4, 0, arm);
-    arm.rotation.z = s * .12; arms.push(arm);
+    const arm = new THREE.Group(); arm.position.set(s * .205, .5, 0); torso.add(arm);
+    mesh(cap(.052, .42), shirt, 0, -.25, 0, arm);
+    mesh(new THREE.CylinderGeometry(.05, .05, .04, 16), shirtD, 0, -.48, 0, arm);
+    const hand = mesh(sph(.045), skin, 0, -.53, 0, arm); hand.scale.set(.85, 1.1, .7);
+    arm.rotation.z = s * .1; arms.push(arm);
   }
-  // head
-  const head = new THREE.Group(); head.position.y = 1.12; body.add(head);
-  mesh(new THREE.CylinderGeometry(.06, .07, .1, 16), skin, 0, -.02, 0, head);
-  const skull = mesh(sph(.3, 48, 36), skin, 0, .3, 0, head); skull.scale.set(1, .97, .95);
-  for (const s of [-1, 1]) mesh(sph(.06), skin, s * .29, .29, 0, head);                          // ears
-  const hairCap = mesh(new THREE.SphereGeometry(.315, 48, 32, 0, Math.PI * 2, 0, Math.PI * .52), hair, 0, .32, -.02, head);
-  hairCap.rotation.x = -.38;
-  for (const s of [-1, 1]) mesh(sph(.15), hair, s * .2, .55, -.05, head);                       // puffs
-  // face
-  const face = new THREE.Group(); face.position.set(0, .3, .27); head.add(face);
+  const head = new THREE.Group(); head.position.y = 1.36; body.add(head);
+  mesh(new THREE.CylinderGeometry(.042, .048, .12, 16), skin, 0, .02, 0, head);
+  const skull = mesh(sph(.135, 48, 36), skin, 0, .2, 0, head); skull.scale.set(.92, 1.08, 1);
+  skull.scale.set(.9, 1.1, .98);
+  for (const s of [-1, 1]){ const e = mesh(sph(.028), skin, s * .125, .19, 0, head); e.scale.set(.5, 1, .8) }
+  // curly hair: a cap plus curls around the back and sides down to the shoulders
+  const hc = mesh(new THREE.SphereGeometry(.145, 40, 28, 0, Math.PI * 2, 0, Math.PI * .5), hair, 0, .225, -.008, head); hc.rotation.x = -.32;
+  const r = rng(21);
+  for (let i = 0; i < 70; i++){
+    const a = Math.PI * (.12 + r() * 1.76) + Math.PI / 2, y = .02 + r() * .3, rad = .135 + (y < .17 ? .02 : 0) + r() * .02;
+    const z = Math.sin(a) * rad * .95, x = Math.cos(a) * rad;
+    if (z > .03 && y < .26) continue;                    // keep the face clear
+    mesh(sph(.036 + r() * .02, 14, 10), hair, x, y + .05, z - .02, head);
+  }
+  for (let i = 0; i < 9; i++){ const a = -.9 + i * .22; mesh(sph(.038, 14, 10), hair, Math.sin(a) * .1, .33 + Math.cos(a * 1.4) * .02, .08 - Math.abs(a) * .03, head) }   // fringe
+  const face = new THREE.Group(); face.position.set(0, .2, .118); head.add(face);
   const eyes = [];
   for (const s of [-1, 1]){
-    const e = new THREE.Group(); e.position.set(s * .105, .04, 0); face.add(e);
-    const wht = mesh(sph(.068), white, 0, 0, 0, e); wht.scale.set(1, 1.12, .5);
-    const pup = mesh(sph(.042), dark, 0, -.005, .03, e); pup.scale.set(1, 1.1, .5);
-    mesh(sph(.013), std('#FFFFFF', {emissive: col('#FFFFFF'), emissiveIntensity: .6}), .014, .018, .052, e);
+    const e = new THREE.Group(); e.position.set(s * .047, .012, 0); face.add(e);
+    const w = mesh(sph(.026, 24, 16), white, 0, 0, 0, e); w.scale.set(1.3, .95, .45);
+    const ir = mesh(sph(.017, 20, 14), iris, 0, -.002, .009, e); ir.scale.set(1, 1, .5);
+    mesh(sph(.009, 12, 10), dark, 0, -.002, .015, e).scale.z = .5;
+    mesh(sph(.004, 8, 6), std('#FFFFFF', {emissive: col('#FFFFFF'), emissiveIntensity: .7}), .006, .006, .019, e);
+    const lid = mesh(new THREE.TorusGeometry(.032, .0035, 6, 20, Math.PI * .7), dark, 0, -.006, .004, e); lid.rotation.z = Math.PI * .15; lid.scale.set(1, .8, 1);   // lashes line
     eyes.push(e);
   }
   const brows = [];
-  for (const s of [-1, 1]){
-    const b = mesh(cap(.014, .07), hair, s * .105, .14, .0, face); b.rotation.z = Math.PI / 2 + s * .12; brows.push(b);
-  }
-  mesh(sph(.025), std('#93593A'), 0, -.04, .03, face);                                          // nose
-  for (const s of [-1, 1]){ const c = mesh(sph(.05), cheek, s * .17, -.07, -.03, face); c.scale.set(1, .6, .3); c.castShadow = false }
-  const smile = mesh(new THREE.TorusGeometry(.06, .013, 10, 30, Math.PI), mouthM, 0, -.08, .015, face); smile.rotation.z = Math.PI;
-  const mouth = mesh(sph(.06), mouthM, 0, -.11, .01, face); mouth.scale.set(1, .5, .35);
-  const tongue = mesh(sph(.035), std('#E06C7A'), 0, -.125, .025, face); tongue.scale.set(1, .5, .4);
-  return {root, body, head, arms, legs, eyes, brows, smile, mouth, tongue, kind: 'kid', headY: 1.42};
+  for (const s of [-1, 1]){ const b = mesh(cap(.0045, .036), hair, s * .05, .066, .002, face); b.rotation.z = Math.PI / 2; b.userData.y = .066; brows.push(b) }
+  const nose = mesh(sph(.017, 16, 12), skinD, 0, -.03, .02, face); nose.scale.set(.9, 1.1, .9);
+  for (const s of [-1, 1]){ const c = mesh(sph(.025), cheek, s * .075, -.035, -.012, face); c.scale.set(1, .6, .3); c.castShadow = false }
+  const smile = mesh(new THREE.TorusGeometry(.032, .006, 8, 24, Math.PI), lip, 0, -.062, .006, face); smile.rotation.z = Math.PI;
+  const mouth = mesh(sph(.026, 20, 14), mouthM, 0, -.083, .004, face); mouth.scale.set(1, .5, .35);
+  const tongue = mesh(sph(.015), std('#D7656F'), 0, -.09, .012, face); tongue.scale.set(1, .5, .4);
+  return {root, body, head, arms, legs, eyes, brows, smile, mouth, tongue, kind: 'kid', headY: 1.58};
 }
 
 // ---------------------------------------------------------------- Bit (logo robot)
@@ -240,7 +247,7 @@ window.setup = async function(dataUrl){
   makeSet(scene, T.unit_color);
   const screen = makeScreen(scene, T.board_size[0] / T.board_size[1]);
   const jay = makeJay(), bit = makeBit();
-  jay.root.position.set(-2.7, 0, -1.0); jay.root.rotation.y = .38; jay.root.scale.setScalar(1.18);
+  jay.root.position.set(-2.7, 0, -1.0); jay.root.rotation.y = .38; jay.root.scale.setScalar(1.2);
   bit.root.position.set(2.7, .25, -1.0); bit.root.rotation.y = -.38; bit.root.scale.setScalar(1.08);
   scene.add(jay.root, bit.root);
   // textures
@@ -270,8 +277,8 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const SHOTS = {
   board: [V(0, 2.3, 6.1), V(0, 2.2, -4.3)],
   two:   [V(0, 1.95, 6.6), V(0, 1.85, -2.6)],
-  kid:   [V(-.6, 1.75, 2.5), V(-2.75, 1.6, -1.0)],
-  bit:   [V(.6, 1.85, 2.5), V(2.75, 1.78, -1.0)],
+  kid:   [V(-1.15, 1.95, 1.5), V(-2.7, 1.78, -1.0)],
+  bit:   [V(1.1, 1.95, 1.6), V(2.7, 1.8, -1.0)],
   end:   [V(0, 2.15, 7.2), V(0, 1.95, -3.2)],
 };
 
@@ -281,12 +288,12 @@ function poseCharacter(c, o){
   const m = o.mouth;
   c.mouth.visible = m > 0; c.smile.visible = m === 0;
   if (c.tongue) c.tongue.visible = m > 1;
-  c.mouth.scale.y = c.kind === 'kid' ? .25 + m * .22 : .4 + m * .55;
+  c.mouth.scale.y = c.kind === 'kid' ? .2 + m * .2 : .4 + m * .55;
   if (c.kind === 'kid'){ c.mouth.scale.x = .8 + m * .08 }
   // expressions
   const wow = o.expr === 'wow', happy = o.expr === 'happy', q = o.expr === 'question';
   if (c.kind === 'kid'){
-    c.brows.forEach((b, i) => { b.position.y = .14 + (wow ? .04 : q ? (i ? .045 : .01) : happy ? .02 : 0) });
+    c.brows.forEach((b, i) => { b.position.y = b.userData.y + (wow ? .012 : q ? (i ? .008 : .003) : happy ? .005 : .002) });
     c.smile.scale.set(happy ? 1.25 : 1, happy ? 1.3 : 1, 1);
   } else c.smile.scale.set(happy ? 1.25 : 1, happy ? 1.35 : 1, 1);
   // blink
@@ -337,12 +344,12 @@ window.renderAt = function(t){
       const g = speaking.show !== null || (w === 'kid' && txt.endsWith('!'));
       o.gesture = g ? Math.min(1, (t - speaking.start) / .3, (speaking.end - t) / .3 + .2) : 0;
       if (w === 'kid' && txt.includes('!')){ const hu = (t - speaking.start) / .45; if (hu >= 0 && hu <= 1) o.oy += .12 * Math.sin(Math.PI * hu) }
-      o.look = w === 'kid' ? -.25 : .25;                                    // face the camera
+      o.look = w === 'kid' ? .08 : -.08;                                    // face the camera
     } else if (other){
       if (speaking.text.includes('!') && t - speaking.start > .8) o.expr = 'happy';
       o.nod = Math.abs(Math.sin(t * 1.6)) * .06; o.look = w === 'kid' ? .45 : -.45;   // look at the speaker
     } else if (last && t - last.end < .35 && last.who === w && last.text.includes('!')) o.expr = 'happy';
-    if (ending){ o.expr = 'happy'; o.wave = true; o.mouth = 0; o.look = w === 'kid' ? -.3 : .3 }
+    if (ending){ o.expr = 'happy'; o.wave = true; o.mouth = 0; o.look = 0 }
     if (w === 'helper') o.oy += Math.sin(t * 2.2) * .05;
     // entrance
     const base = w === 'kid' ? -2.7 : 2.7; c.root.position.x = base;
