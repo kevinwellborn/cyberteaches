@@ -1292,7 +1292,8 @@ function schoolCheck(t){
 }
 // ---------- admin: public "teachers by state" map on the home page (counts only, never names or schools) ----------
 // Each time the Admin panel loads the teacher list, count APPROVED teachers (not parents) by state and, if the counts
-// changed, save them to stats/usMap. The home page reads that one public document. Rule: anyone reads, admin writes.
+// changed, save them to stats/usMap (plus counts per subject for the home page strip). The home page reads that one
+// public document. Rule: anyone reads, admin writes.
 // One-time fill (Dec 2026): 8 approved teachers asked for access before the form had a State question. Kevin looked
 // up their schools' states. Matched by a SHA-256 of the email so no names, emails or schools are in this public file.
 // Runs when the Admin panel loads and only sets a state that is still empty. Safe to delete after it has run once.
@@ -1318,14 +1319,15 @@ async function fillKnownStates(list){
 }
 let usMapLast='';
 function publishUsMap(list){
-  const states={}; let outside=0, teachers=0;
+  const states={}, subjects={}; let outside=0, teachers=0;
   list.map(contactRow).filter(r=>r.status==='approved'&&r.role==='teacher').forEach(r=>{
     teachers++;
+    const sub=REQ_SUBJECTS.includes(r.subject)?r.subject:'Other'; subjects[sub]=(subjects[sub]||0)+1;   // home page "teachers approved" strip
     if(r.state==='Outside the US') outside++;
     else if(Cloud.US_STATES.includes(r.state)) states[r.state]=(states[r.state]||0)+1;
   });
-  const sig=o=>JSON.stringify([Object.entries(o.states||{}).sort(),o.outside||0,o.teachers||0]);
-  const now={states,outside,teachers};
+  const sig=o=>JSON.stringify([Object.entries(o.states||{}).sort(),o.outside||0,o.teachers||0,Object.entries(o.subjects||{}).sort()]);
+  const now={states,outside,teachers,subjects};
   if(sig(now)===usMapLast) return; usMapLast=sig(now);
   const ref=Cloud.db.collection('stats').doc('usMap');
   ref.get().then(d=>{ if(d.exists&&sig(d.data())===sig(now)) return;

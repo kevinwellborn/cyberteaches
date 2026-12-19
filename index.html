@@ -330,6 +330,16 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 .tebook img{display:block;width:100%;height:auto}
 @media (max-width:980px){ .hero .wrap{grid-template-columns:minmax(0,1fr)} .tebook{width:min(260px,70%);transform:none} .hero{background:linear-gradient(180deg,rgba(11,27,46,.92),rgba(11,27,46,.86)),url(img/home/hero-cyber-lab.webp) center/cover no-repeat} }
 @media (prefers-reduced-motion: reduce){ .tebook{transition:none} }
+
+/* Teachers approved strip (Kevin 2026-12-19): live counts from the public, counts-only stats/usMap document. Hidden until it loads. */
+.joinband{background:var(--panel);border-bottom:1px solid var(--line)}
+.joinband .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;padding-top:22px;padding-bottom:22px}
+.jb-count{display:flex;align-items:baseline;gap:10px}
+.jb-count b{font:800 34px/1 var(--f-h);color:var(--teal)}
+.jb-count span{font-weight:600;color:var(--ink)}
+.jb-split{margin:0;color:var(--muted);font-size:14px;flex:1 1 220px}
+.jb-cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;flex:2 1 460px;justify-content:flex-end}
+.jb-cta p{margin:0;color:var(--ink-2);font-size:15px;flex:1 1 320px}
 </style>
 <script async src="/analytics.js?v=2"></script>
 <!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=10"><script defer src="/assets/site-nav.js?v=10"></script><!--/ct-nav-head-->
@@ -350,6 +360,12 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <div class="trust"><span><b>Industry certification</b> prep</span><span>Fits CTE pathways in <b>every state</b></span><span>Grades <b>6 to 12</b></span></div>
   </div>
   <a class="tebook" href="academy/apcyber/" aria-label="AP Cybersecurity Classroom Edition"><img src="img/home/ap-cyber-teacher-edition.webp" alt="Cover of CyberTeaches Guide to AP Cybersecurity, Teacher Edition, by Kevin Wellborn" width="760" height="986"></a>
+</div></section>
+
+<section class="joinband" id="joinband" hidden aria-label="Teachers using CyberTeaches"><div class="wrap">
+  <div class="jb-count"><b id="jbTeachers">0</b><span>teachers approved<span id="jbStates"></span></span></div>
+  <p class="jb-split" id="jbSplit" hidden></p>
+  <div class="jb-cta"><p><b>Apply today:</b> free access to every course, lesson plan, slide deck and answer key. Always up to date, with new lessons and materials added every week.</p><a class="btn primary" href="academy/teacher.html">Request free teacher access</a></div>
 </div></section>
 
 <div class="stats"><div class="wrap">
@@ -495,6 +511,16 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     var f = d.fields, st = (f.states && f.states.mapValue && f.states.mapValue.fields) || {}, counts = {};
     Object.keys(st).forEach(function(k){ var n = num(st[k]); if (n > 0) counts[k] = n });
     var names = Object.keys(counts);
+    // "Teachers approved" strip under the hero: total approved teachers, states, and a split by subject.
+    var total = num(f.teachers), outside = num(f.outside);
+    if (total >= 20) {
+      document.getElementById('jbTeachers').textContent = total;
+      document.getElementById('jbStates').textContent = ' in ' + names.length + ' states' + (outside ? ', plus ' + outside + ' outside the US' : '');
+      var sub = (f.subjects && f.subjects.mapValue && f.subjects.mapValue.fields) || {}, n = function(k){ return num(sub[k]) };
+      var cs = n('Computer Science'), cte = n('CTE (Career Technical Education)') + n('Information Technology / Networking') + n('Cybersecurity');
+      if (cs || cte) { var sp = document.getElementById('jbSplit'); sp.textContent = [cs ? cs + ' computer science teachers' : '', cte ? cte + ' CTE, IT and cybersecurity teachers' : ''].filter(Boolean).join(' · ') + (total - cs - cte > 0 ? ' · ' + (total - cs - cte) + ' in other subjects' : ''); sp.hidden = false }
+      document.getElementById('joinband').hidden = false;
+    }
     if (names.length < MIN_STATES) return;
     return fetch('/assets/img/us-states.svg').then(function(r){ return r.text() }).then(function(svg){
       var box = document.getElementById('usmapSvg');
