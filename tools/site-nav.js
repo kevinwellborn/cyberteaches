@@ -1,4 +1,4 @@
-// Shared site header (logo = home, Courses / For teachers / For districts / About menus, Award Tracker,
+// Shared site header (logo = home, Courses / For teachers / For schools / About menus,
 // Join a class for students, Teacher Dashboard), breadcrumbs and the full site footer, added to every page of the site.
 //   node tools/site-nav.js          add or refresh the header + footer on every page
 //   node tools/site-nav.js --check  list pages that are missing them (exit code 1 if any)
@@ -14,59 +14,66 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const V = 9; // bump when assets/site-nav.css or assets/site-nav.js change
+const V = 10; // bump when assets/site-nav.css or assets/site-nav.js change
 const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide(-\d+)?|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
 const SKIP_FILES = ['award-tracker/index.html'];
 
 const L = (href, name, note) => ({ href, name, note });
 const MENU = [
+  // Courses: one column per CTE pathway (same order as the course map on the home page), each course listed once.
+  // A course with both kinds links to its Classroom Edition; that page's edition bar links to the self-study twin.
   { id: 'courses', name: 'Courses', wide: true, groups: [
-    { name: 'Classroom courses', kind: 'class', note: 'For teachers and their classes', links: [
-      L('/academy/apcyber/', 'AP Cybersecurity Classroom Edition', 'Challenges, dashboard, teacher kit'),
-      L('/academy/apcsp/', 'AP CSP Classroom Edition', 'Challenges, dashboard, teacher kit'),
-      L('/academy/apcsa/', 'AP CSA Classroom Edition', 'Java challenges, dashboard, teacher kit'),
-      L('/academy/aiolympiad/', 'AI Olympiad Classroom Edition', 'USAAIO Round 1 prep, real Python'),
-      L('/academy/aiexplorers/', 'AI Explorers Classroom Edition', 'Middle school AI, grades 6 to 8'),
-      L('/academy/apnetworking/', 'AP Networking Classroom Edition', 'Challenges, dashboard, teacher kit'),
-      L('/academy/digcit/', 'Digital Citizenship Classroom Edition', 'Middle school online safety and media literacy'),
-      L('/academy/', 'Rover Coding', 'Block coding puzzles'),
-      L('/academy/python/', 'Python Quest', 'Type real Python'),
-      L('/app-builder/', 'App Builder', 'Build your own app'),
+    { name: 'Software and Systems', kind: 'sw', note: 'Pathway 1', links: [
+      L('/academy/', 'Rover Coding', 'Classroom · block coding'),
+      L('/academy/python/', 'Python Quest', 'Classroom · real Python'),
+      L('/app-builder/', 'App Builder', 'Classroom · build an app'),
+      L('/academy/apcsp/', 'AP CSP', 'Classroom · Self-study'),
+      L('/academy/apcsa/', 'AP CSA (Java)', 'Classroom · Self-study'),
     ] },
-    { name: 'Self-study courses', kind: 'self', note: 'Learn on your own, at your pace', links: [
-      L('/apcybersecurity/', 'AP Cybersecurity (self-study)', 'Videos and labs'),
-      L('/apcsp/', 'AP CSP (self-study)', 'Topic videos and study guide'),
-      L('/apcsa/', 'AP CSA (Java)'),
-      L('/networking/', 'AP Networking (self-study)', 'Labs, practice exams, syllabus'),
-      L('/securityplus/', 'CompTIA Security+'),
+    { name: 'Cybersecurity', kind: 'cy', note: 'Pathway 2', links: [
+      L('/academy/digcit/', 'Digital Citizenship', 'Classroom · middle school'),
+      L('/academy/apnetworking/', 'AP Networking', 'Classroom · Self-study'),
+      L('/academy/apcyber/', 'AP Cybersecurity', 'Classroom · Self-study'),
+      L('/securityplus/', 'CompTIA Security+', 'Self-study · certification'),
     ] },
-    { name: 'Practice and games', note: 'Use with either kind', links: [
+    { name: 'Artificial Intelligence', kind: 'ai', note: 'Pathway 3', links: [
+      L('/academy/aiexplorers/', 'AI Explorers', 'Classroom · Self-study'),
+      L('/academy/aiolympiad/', 'AI Olympiad prep', 'Classroom · Self-study'),
+      L('/#courses', 'All courses on one map', 'Every pathway, step by step'),
+    ] },
+    { name: 'Practice', note: 'Use with any course', links: [
       L('/apcybersecurity/exam/', 'AP Cybersecurity practice exams'),
       L('/apcsp/exam/', 'AP CSP practice exam'),
       L('/apcsa/exam/', 'AP CSA practice exams'),
       L('/apcybersecurity/cyber-range/', 'Cyber range practice'),
       L('/academy/quiz/', 'Join Quiz Battle', 'Class game code'),
-      L('/#courses', 'Courses by CTE pathway', 'Every course, step by step'),
       L('/#compare', 'Classroom or self-study?', 'Which one is for me'),
     ] },
   ] },
-  { id: 'teachers', name: 'For teachers', links: [
-    L('/academy/teacher.html', 'Teacher Dashboard', 'Classes, progress, lesson locks'),
-    L('/academy/resources/', 'Teacher resources', 'Slides, classwork, lesson plans'),
-    L('/academy/lessons/', 'Rover Coding curriculum', 'All 28 block coding lessons'),
-    L('/academy/python/lessons/', 'Python Quest curriculum', 'All 21 Python lessons'),
-    L('/cte-curriculum/', 'CTE pathway curriculum', 'ICT, IT and CS course sequences'),
-    L('/academy/quiz/host.html', 'Host a Quiz Battle'),
-    L('/teachers/', 'Guide for teachers'),
-    L('/homeschool/', 'Homeschool'),
-    L('/vocabulary/', 'Vocabulary lists'),
+  { id: 'teachers', name: 'For teachers', groups: [
+    { name: 'Teach', links: [
+      L('/academy/teacher.html', 'Teacher Dashboard', 'Classes, progress, lesson locks'),
+      L('/academy/quiz/host.html', 'Host a Quiz Battle'),
+      L('/teachers/', 'Guide for teachers'),
+    ] },
+    { name: 'Plan', links: [
+      L('/academy/resources/', 'Teacher resources', 'Slides, classwork, lesson plans'),
+      L('/academy/lessons/', 'Rover Coding curriculum', 'All 28 block coding lessons'),
+      L('/academy/python/lessons/', 'Python Quest curriculum', 'All 21 Python lessons'),
+      L('/vocabulary/', 'Vocabulary lists'),
+    ] },
+    { name: 'More', links: [
+      L('/cte-curriculum/', 'CTE pathway curriculum', 'ICT, IT and CS course sequences'),
+      L('/homeschool/', 'Homeschool'),
+    ] },
   ] },
-  { id: 'districts', name: 'For districts', href: '/cte/' },
+  { id: 'districts', name: 'For schools', href: '/cte/' },
   { id: 'about', name: 'About', links: [
     L('/about/', 'About CyberTeaches'),
     L('/about/#contact', 'Contact'),
     L('https://www.youtube.com/@cyberteaches', 'YouTube lessons'),
+    L('/congressional-award-tracker/', 'Congressional Award Tracker', 'Free app for students'),
   ] },
 ];
 
@@ -130,7 +137,7 @@ const NAMES = {
   'apcybersecurity/': 'AP Cybersecurity (self-study)', 'apcsp/': 'AP CSP (self-study)', 'apcsa/': 'AP CSA (Java)', 'securityplus/': 'Security+',
   'networking/': 'AP Networking', 'app-builder/': 'App Builder', 'app-builder/teacher.html': 'Teacher guide',
   'lessons/': 'Lessons', 'exam/': 'Practice exams', 'vocabulary/': 'Vocabulary', 'resources/': 'For teachers', 'cyber-range/': 'Cyber range',
-  'cte/': 'For districts', 'teachers/': 'For teachers', 'about/': 'About', 'privacy/': 'Privacy', 'terms/': 'Terms',
+  'cte/': 'For schools', 'teachers/': 'For teachers', 'about/': 'About', 'privacy/': 'Privacy', 'terms/': 'Terms',
   'accessibility/': 'Accessibility', 'homeschool/': 'Homeschool', 'award-tracker/': 'Award Tracker',
 };
 
@@ -190,7 +197,7 @@ function header(rel, hasMain, hasSkip) {
     const body = m.groups
       ? m.groups.map(g => `<div class="ctn-group${g.kind ? ' ctn-' + g.kind : ''}"><h3>${esc(g.name)}${g.note ? `<small>${esc(g.note)}</small>` : ''}</h3>${g.links.map(l => linkHtml(l, here)).join('')}</div>`).join('')
       : m.links.map(l => linkHtml(l, here)).join('');
-    return `<details class="ctn-dd${on}"><summary>${m.name}</summary><div class="ctn-panel${m.wide ? ' ctn-wide' : ''}">${body}</div></details>`;
+    return `<details class="ctn-dd${on}"><summary>${m.name}</summary><div class="ctn-panel${m.wide ? ' ctn-wide ctn-c' + m.groups.length : ''}">${body}</div></details>`;
   }).join('');
   const cr = crumbs(rel);
   const crumbHtml = cr.length ? `<nav class="ctn-crumbs" aria-label="Breadcrumb"><ol>${cr.map(([h, n], i) => i === cr.length - 1
@@ -199,7 +206,6 @@ function header(rel, hasMain, hasSkip) {
     + `<a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a>`
     + `<button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button>`
     + `<nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a>${items}`
-    + `<a class="ctn-award${sec === '' && /award-tracker/.test(rel) ? ' ctn-on' : ''}" href="/award-tracker/"><img src="/award-tracker-icon.png" alt="" width="22" height="22">Award Tracker</a>`
     + `<a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav>`
     + `<a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a>`
     + `<a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div>${crumbHtml}${editionBar(rel)}</div>${FIT}<!--/ct-nav-->`;
