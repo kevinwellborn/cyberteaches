@@ -113,7 +113,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <span class="eyebrow">Teacher materials</span>
     <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Every coding lesson comes ready to teach</h2>
     <ul class="checks">
-      <li><b>Lesson plans</b> with objectives, timing, vocabulary, CSTA computer science standards, California CTE (ICT) standards and WIDA ELL standards.</li>
+      <li><b>Lesson plans</b> with objectives, timing, vocabulary, CSTA computer science standards, CTE model curriculum standards and WIDA ELL standards.</li>
       <li><b>Slides</b> to project before students start the puzzles.</li>
       <li><b>Printable classwork</b> with an answer key, plus ELL supports: word banks, sentence frames and pictures.</li>
       <li><b>Digital classwork</b> as Word files you can post in Google Classroom.</li>
@@ -169,7 +169,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
       ['Which grades is it for?', 'Middle and high school, grades 6 to 12. Rover Coding and Python Quest work for beginners, and the AP courses and Security+ are for high school.'],
       ['Do my students need an email address?', 'No. Students can sign in with Google, or you can create a username and password for each student in the Teacher Dashboard.'],
       ['Does it work on Chromebooks and with Google Classroom?', 'Yes. Everything runs in the web browser, so Chromebooks, laptops and tablets work. Digital classwork comes as Word files you can post in Google Classroom, and you can share course links in any LMS.'],
-      ['Are the lessons aligned to standards?', 'The coding lesson plans list CSTA K-12 Computer Science Standards, California CTE Model Curriculum Standards for the ICT sector and WIDA English Language Development Standards. The AP courses follow the College Board course units.'],
+      ['Are the lessons aligned to standards?', 'The coding lesson plans list CSTA K-12 Computer Science Standards, CTE model curriculum standards for the Information Technology cluster (California ICT standards today, more states on request) and WIDA English Language Development Standards. The AP courses follow the College Board course units.'],
       ['Can I use it with Clever?', 'Yes, your school can add CyberTeaches as a link in the Clever Portal.'],
       ['Is there a free AP CSP or AP Cybersecurity curriculum?', 'Yes. The <a href="../academy/apcsp/">AP CSP Classroom Edition</a> and the <a href="../academy/apcyber/">AP Cybersecurity Classroom Edition</a> are free full courses for classes, with hands-on challenges, lesson plans, slides, classwork and the Teacher Dashboard.'],
       ['Can I try it before I sign up?', 'Yes. Rover Coding Lessons 1 to 6 and Python Quest Unit 1 work without an account, so you can play them as a student would. You can also read every lesson on the <a href="../academy/lessons/">Rover Coding curriculum</a> and <a href="../academy/python/lessons/">Python Quest curriculum</a> pages.'],
@@ -200,20 +200,20 @@ ${faq ? `<section class="block faq"><div class="wrap">
 </div></section>
 
 <section class="block" id="pathways"><div class="wrap">
-  <div class="head"><span class="eyebrow">Pathway maps</span><h2>Introductory, concentrator and capstone courses in every pathway</h2><p>Each pathway follows the course sequence CTE programs already use, and fits the California Information and Communication Technologies (ICT) industry sector. Students can start in middle school and finish with an AP exam or an industry certification.</p></div>
+  <div class="head"><span class="eyebrow">Pathway maps</span><h2>Introductory, concentrator and capstone courses in every pathway</h2><p>Each pathway follows the course sequence CTE programs already use, and fits the Information Technology career cluster that states use for CTE programs of study. Students can start in middle school and finish with an AP exam or an industry certification.</p></div>
   <div class="grid">
-    <div class="card path" style="--c:var(--c-acad)"><span class="tag">1 · California ICT: Software and Systems Development</span><h3>Software Development</h3>
+    <div class="card path" style="--c:var(--c-acad)"><span class="tag">1 · Career cluster: Information Technology · Software development</span><h3>Software Development</h3>
       <ol class="seq">${step('Intro', 'Rover Coding, then Python Quest', 'academy/', 'Block coding, then real Python')}${step('Concentrator', 'App Builder and AP CSP Classroom Edition', 'academy/apcsp/', 'Build an app, then the five Big Ideas')}${step('Capstone', 'AP CSA Classroom Edition (Java)', 'academy/apcsa/', 'Java challenges · 2 practice exams')}</ol>
       <p class="cred">Goal: <b>AP CSP and AP CSA exams</b> · <b>Python PCEP</b> ${soon}</p></div>
-    <div class="card path" style="--c:var(--c-cyber)"><span class="tag">2 · California ICT: Networking · Information Support and Services</span><h3>Cybersecurity</h3>
+    <div class="card path" style="--c:var(--c-cyber)"><span class="tag">2 · Career cluster: Information Technology · Networking and cybersecurity</span><h3>Cybersecurity</h3>
       <ol class="seq">${step('Intro', 'Digital Citizenship Classroom Edition', 'academy/digcit/', 'Middle school: online safety, privacy and media literacy')}${step('Intro', 'AP CSP Classroom Edition', 'academy/apcsp/', 'Data, algorithms and the Internet')}${step('Concentrator', 'AP Networking Classroom Edition', 'academy/apnetworking/', 'Troubleshooting labs · 2 practice exams')}${step('Concentrator', 'AP Cybersecurity Classroom Edition', 'academy/apcyber/', 'Labs, cyber range, 2 practice exams')}${step('Capstone', 'CompTIA Security+ prep', 'securityplus/', 'SY0-801 · 27 lessons · 11 labs')}</ol>
       <p class="cred">Goal: <b>AP exams</b> and <b>CompTIA Security+</b></p></div>
-    <div class="card path" style="--c:var(--c-sec)"><span class="tag">3 · Fits California ICT: Software and Systems Development</span><h3>Artificial Intelligence</h3>
+    <div class="card path" style="--c:var(--c-sec)"><span class="tag">3 · Career cluster: Information Technology · Data and AI</span><h3>Artificial Intelligence</h3>
       <ol class="seq">${step('Intro', 'AI Explorers Classroom Edition', 'academy/aiexplorers/', 'How computers learn, no coding to start')}${step('Bridge', 'Python Quest', 'academy/python/', 'Real Python in 21 lessons')}${step('Advanced', 'AI Olympiad Classroom Edition', 'academy/aiolympiad/', 'Python, data and machine learning')}</ol>
       <p class="cred">Goal: <b>USA AI Olympiad</b> Round 1</p></div>
   </div>
   <p style="margin-top:18px"><a class="btn" href="../cte-curriculum/">See every course in each CTE pathway</a></p>
-  <p class="note" style="margin-top:18px">Coding lesson plans already list CSTA computer science standards and WIDA English language development standards. Every Rover Coding lesson plan now also lists the matching California CTE Model Curriculum Standards for the ICT sector (anchor standards and the Software and Systems Development pathway). Using another state's standards? Tell us in the pilot form.</p>
+  <p class="note" style="margin-top:18px">Coding lesson plans already list CSTA computer science standards and WIDA English language development standards. Every Rover Coding lesson plan also lists matching CTE model curriculum standards (today the California ICT anchor and Software and Systems Development standards). Using your own state's standards? Tell us in the pilot form.</p>
 </div></section>
 
 <section class="block alt"><div class="wrap split">
@@ -272,13 +272,13 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <span class="eyebrow">Free pilot</span>
     <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Request a free pilot for your school or district</h2>
     <p>Tell us about your CTE program. We will reply by email, usually within two school days, to set up classes and a short onboarding call.</p>
-    <ul class="checks"><li>No cost and no contract</li><li>Start with one teacher or a whole pathway</li><li>California first, and every state is welcome</li></ul>
+    <ul class="checks"><li>No cost and no contract</li><li>Start with one teacher or a whole pathway</li><li>Open to schools and districts in every state</li></ul>
   </div>
   <form class="pilot" id="pilotForm" novalidate>
     <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
     <label>Work email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
     <label>Your role<select name="role" required><option value="">Choose one</option><option>CTE director or coordinator</option><option>District administrator</option><option>Principal or assistant principal</option><option>CTE teacher</option><option>Other</option></select></label>
-    <div class="two"><label>District<input name="district" required maxlength="120" autocomplete="organization"></label><label>State<input name="state" required maxlength="40" value="California"></label></div>
+    <div class="two"><label>District<input name="district" required maxlength="120" autocomplete="organization"></label><label>State<input name="state" required maxlength="40" autocomplete="address-level1"></label></div>
     <label>School (optional)<input name="school" maxlength="120"></label>
     <fieldset><legend>Pathways you're interested in</legend>
       <label class="chk"><input type="checkbox" name="pathways" value="Cybersecurity">Cybersecurity</label>
@@ -306,7 +306,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
       school: s(f.school.value), pathways: s(paths), students: s(f.students.value), message: s(f.message.value), at: s(new Date().toISOString()) } };
     go.disabled = true; msg.className = 'formmsg'; msg.textContent = 'Sending…';
     fetch(URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-      .then(function(r){ if (!r.ok) throw new Error(r.status); f.reset(); f.state.value = 'California'; msg.className = 'formmsg ok'; msg.textContent = 'Thank you! Your request was sent. We will email you soon.'; if (window.gtag) gtag('event', 'pilot_request') })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); f.reset(); msg.className = 'formmsg ok'; msg.textContent = 'Thank you! Your request was sent. We will email you soon.'; if (window.gtag) gtag('event', 'pilot_request') })
       .catch(function(){ msg.className = 'formmsg err'; msg.textContent = 'Sorry, the request did not go through. Please try again in a minute.' })
       .then(function(){ go.disabled = false });
   });
@@ -314,7 +314,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 </script>`,
     faq: [
       ['Is CyberTeaches really free for districts?', 'Yes, during early access every course, lesson plan, lab and the Teacher Dashboard are free for schools and districts. District plans with onboarding and support may be offered later, and pilot schools will hear about them first.'],
-      ['Which CTE industry sector does it fit?', 'The pathways fit the California Information and Communication Technologies (ICT) sector: Software and Systems Development, Networking, and Information Support and Services. Schools in other states use the same introductory, concentrator and capstone sequence.'],
+      ['Which CTE career cluster does it fit?', 'The pathways fit the Information Technology career cluster that states across the country use for CTE programs of study: software development, networking and cybersecurity, and data and AI, each with introductory, concentrator and capstone courses. In California this is the Information and Communication Technologies (ICT) sector.'],
       ['Which certifications do students prepare for?', 'The Security+ course prepares students for the CompTIA Security+ SY0-801 exam. Prep for CompTIA Tech+, Network+ and the Python Institute PCEP exam is planned. CyberTeaches is not affiliated with CompTIA or the Python Institute.'],
       ['Can middle schools join a pathway?', 'Yes. Rover Coding and Python Quest are introductory courses that work in middle school, with Easy, Medium and Hard levels for different grades, ages or experience.'],
       ['Do students need email accounts?', 'No. Teachers can create a username and password for each student, or students can sign in with a school Google account.'],
@@ -520,7 +520,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     shot: { src: 'img/landing/teacher-resources.webp', h: 982, href: '../academy/resources/', alt: 'Teacher resources with a lesson plan, slides and classwork for each lesson' },
     body: `
 <section class="block" id="sequences"><div class="wrap">
-  <div class="head"><span class="eyebrow">Course sequences</span><h2>Three CTE pathways, each in order from first course to capstone</h2><p>Use one course as an elective, or the whole sequence as a CTE program of study. Take the courses in the order shown. Pathways fit the California ICT industry sector and the Information Technology (Digital Technology) career cluster used in other states.</p></div>
+  <div class="head"><span class="eyebrow">Course sequences</span><h2>Three CTE pathways, each in order from first course to capstone</h2><p>Use one course as an elective, or the whole sequence as a CTE program of study. Take the courses in the order shown. Pathways fit the Information Technology career cluster that states across the country use for CTE programs of study.</p></div>
   <h3 style="margin:8px 0 12px">1. Software and Systems Development pathway</h3>
   ${rows([
     ['academy/lessons/', '1. Rover Coding', 'Introductory (middle school or high school)', 'Block coding: loops, if / else, variables, functions and lists in 28 lessons.'],
@@ -550,7 +550,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <span class="eyebrow">What a CTE program needs</span>
     <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">Standards, credentials and data in one place</h2>
     <ul class="checks">
-      <li><b>Standards-aligned lesson plans</b> with CSTA K-12 Computer Science Standards, California CTE Model Curriculum Standards (ICT anchor and pathway standards) and WIDA ELD standards.</li>
+      <li><b>Standards-aligned lesson plans</b> with CSTA K-12 Computer Science Standards, CTE model curriculum standards (California ICT anchor and pathway standards today) and WIDA ELD standards.</li>
       <li><b>Industry certification prep</b> for CompTIA Security+ now, with more IT and Python credentials planned. Credentials count toward Perkins V program quality.</li>
       <li><b>Work-based skills:</b> debugging, testing, documentation, teamwork and app projects that fit SkillsUSA, FBLA, CyberPatriot and the Congressional App Challenge.</li>
       <li><b>Progress data</b> per student and lesson, with a CSV download for program reports.</li>
@@ -567,8 +567,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 </div></section>`,
     faq: [
       ['What is a CTE computer science pathway?', 'A CTE pathway is a sequence of two or more courses in one career area, from an introductory course to a capstone. CyberTeaches has sequences for software development, cybersecurity (with networking) and artificial intelligence that schools use as CTE programs of study.'],
-      ['Does it fit the California ICT industry sector?', 'Yes. The pathways map to the ICT sector pathways Software and Systems Development, Networking, and Information Support and Services, and lesson plans list the matching California CTE Model Curriculum Standards.'],
-      ['We are not in California. Can we use it?', 'Yes. The same sequences fit the Information Technology (Digital Technology) career cluster in other states. Tell us your state standards in the <a href="../cte/#pilot">pilot form</a>.'],
+      ['Does it fit our state CTE program?', 'Yes. The sequences fit the Information Technology career cluster used for CTE programs of study across the country. In California they map to the ICT sector pathways Software and Systems Development, Networking, and Information Support and Services. Tell us your state standards in the <a href="../cte/#pilot">pilot form</a>.'],
       ['Is there a cost for districts?', 'No. Every course and tool is free during early access, including district pilots.'],
       ['Can middle schools start the pathway?', 'Yes. Rover Coding and Python Quest are introductory courses that work well in middle school CTE wheels and exploratory classes.'],
     ],
@@ -607,7 +606,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 </div></section>`,
     faq: [
       ['Is this a complete computer science curriculum?', 'Yes. It covers introductory programming (blocks and Python), app development, AP Computer Science Principles, AP Computer Science A and AP Cybersecurity, each with lessons, practice and teacher materials.'],
-      ['Which standards does it follow?', 'Coding lesson plans list CSTA K-12 Computer Science Standards, California CTE (ICT) standards and WIDA ELD standards. The AP courses follow the College Board course units.'],
+      ['Which standards does it follow?', 'Coding lesson plans list CSTA K-12 Computer Science Standards, CTE model curriculum standards and WIDA ELD standards. The AP courses follow the College Board course units.'],
       ['What programming languages do students learn?', 'Block-based coding first, then Python, pseudocode for AP CSP, and Java for AP CSA.'],
       ['Is it free?', 'Yes. All courses, lesson plans and the Teacher Dashboard are free.'],
     ],
