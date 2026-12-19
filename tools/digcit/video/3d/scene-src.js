@@ -291,7 +291,7 @@ window.setup = async function(dataUrl){
   const fill = new THREE.DirectionalLight('#FFFFFF', .5); fill.position.set(0, 2, 8); scene.add(fill);
   makeSet(scene, T.unit_color);
   const screen = makeScreen(scene, T.board_size[0] / T.board_size[1]);
-  const KIDBOT = /kid=bot/.test(location.search);
+  const KIDBOT = !/kid=human/.test(location.search);   // the kid robot plays Jay (Kevin 2026-12-19); ?kid=human for the teen Jay
   const jay = KIDBOT ? makeKidBot() : makeJay(), bit = makeBit();
   jay.root.position.set(-2.7, 0, -1.0); jay.root.rotation.y = .38; jay.root.scale.setScalar(KIDBOT ? 1.5 : 1.2);
   if (KIDBOT){ SHOTS.kid = [V(-1.25, 1.75, 1.4), V(-2.7, 1.45, -1.0)]; SHOTS.board = [V(0, 2.2, 6.1), V(0, 2.1, -4.3)] }
