@@ -8,7 +8,7 @@ Needs: pip install kokoro-onnx soundfile pillow numpy fonttools brotli; Kokoro m
 (kokoro-v1.0.onnx + voices-v1.0.bin from github.com/thewh1teagle/kokoro-onnx releases).
 Writes <out>/lesson-<id>-<cast>.mp4 and .srt (captions file for YouTube).
 """
-import hashlib, json, math, os, re, subprocess, sys, argparse, random
+import shutil, hashlib, json, math, os, re, subprocess, sys, argparse, random
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
@@ -515,6 +515,7 @@ def main():
     ap.add_argument('--lines', action='store_true', help='write lines/<id>.json for eleven.js and stop')
     ap.add_argument('--audio', default='', help='folder of ElevenLabs clips made by eleven.js (audio/<id>)')
     ap.add_argument('--seconds', type=float, default=0, help='render only the first N seconds (preview)')
+    ap.add_argument('--export3d', default='', help='write timeline, boards, captions and audio to this folder for the 3D renderer (3d/render.js)')
     a = ap.parse_args()
     meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]
     names = {'kid': cast['kid']['name'], 'helper': cast['helper']['name']}
@@ -587,7 +588,7 @@ def main():
     bx, by = (W - BW) // 2, 120
     shadow = Image.new('RGBA', (BW + 80, BH + 80), (0, 0, 0, 0)); ImageDraw.Draw(shadow).rounded_rectangle([40, 50, BW + 40, BH + 40], 34, fill=(20, 33, 43, 60))
     shadow = shadow.filter(ImageFilter.GaussianBlur(16))
-    ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+    ff = None if a.export3d else subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
                            '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', base + '.f32', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p',
                            '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest', '-movflags', '+faststart', base + '.mp4'], stdin=subprocess.PIPE)
     # ---- music bed + sound effects
@@ -601,6 +602,24 @@ def main():
         if st == 0 and sc_i > 0: put(whoosh(), t0 - 0.05)
         elif st > 0: put(pop(), t0)
     audio[:int(total * SR)].tofile(base + '.f32')
+    if a.export3d:
+        X = a.export3d; os.makedirs(X, exist_ok=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', base + '.f32', os.path.join(X, 'audio.wav')], check=True); os.remove(base + '.f32')
+        bfiles = {}
+        for (t0, sc_i, st) in marks:
+            if (sc_i, st) not in bfiles:
+                fn = f'board-{sc_i}-{st}.png'; board(sc_i, st).save(os.path.join(X, fn)); bfiles[(sc_i, st)] = fn
+        cfiles = {}
+        for (s0, e2, who, txt) in caps:
+            if (who, txt) not in cfiles:
+                fn = f'cap-{len(cfiles)}.png'; cap_img(who, txt).save(os.path.join(X, fn)); cfiles[(who, txt)] = fn
+        json.dump(dict(id=meta['id'], title=meta['title'], unit=meta['unit'], fps=FPS, total=total, scene_at=scene_at,
+                       board_size=[BW, BH], unit_color=UNIT_COLORS[meta['unit']],
+                       events=[dict(who=e['who'], text=e['text'], show=e['show'], scene=e['scene'], start=e['start'], end=e['end'], env=e['env']) for e in events],
+                       marks=[[t0, sc_i, st, bfiles[(sc_i, st)], meta['scenes'][sc_i]['board']['type']] for (t0, sc_i, st) in marks],
+                       caps=[[s0, e2, cfiles[(who, txt)]] for (s0, e2, who, txt) in caps]), open(os.path.join(X, 'timeline.json'), 'w'))
+        shutil.copy(base + '.srt', os.path.join(X, 'captions.srt'))
+        print('exported', X, f'{total:.1f}s'); return
     # ---- board transitions: new items pop in, scenes slide
     def ease_back(u): u = min(1, max(0, u)); return 1 + 2.70158 * (u - 1) ** 3 + 1.70158 * (u - 1) ** 2
     def ease_io(u): u = min(1, max(0, u)); return u * u * (3 - 2 * u)
