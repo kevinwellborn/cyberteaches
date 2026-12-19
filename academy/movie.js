@@ -58,10 +58,10 @@
 
   let stopFn=null;
   // 3D movies (movie3d.js, three.js, ~145 KB zipped) load only when one plays. Missions without a 3D scene keep the 2D movie.
-  const THREE_D = [5];
+  const THREE_D = Array.from({length:28},(_,i)=>i+1);
   let load3d=null;
   function load3D(){
-    if(!load3d) load3d=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='/academy/movie3d.js?v=1'; s.onload=()=>ok(); s.onerror=()=>{ load3d=null; no() }; document.head.appendChild(s) });
+    if(!load3d) load3d=new Promise((ok,no)=>{ const s=document.createElement('script'); s.src='/academy/movie3d.js?v=2'; s.onload=()=>ok(); s.onerror=()=>{ load3d=null; no() }; document.head.appendChild(s) });
     return load3d;
   }
   function play(unit, level, opts={}){
