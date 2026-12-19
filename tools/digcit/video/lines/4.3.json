@@ -28,6 +28,14 @@
   "text": "Not all editing is bad. Fixing the lighting is fine. But edits that trick people can cause harm."
  },
  {
+  "who": "kid",
+  "text": "Could AI make a picture of you surfing?"
+ },
+ {
+  "who": "helper",
+  "text": "Probably. But I can't swim. I'd rust."
+ },
+ {
   "who": "helper",
   "text": "A deepfake is a video, picture, or voice made with AI so it looks like a real person said or did something they never did."
  },
@@ -98,5 +106,21 @@
  {
   "who": "kid",
   "text": "No street sharks today! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, is that a photo of you on the moon?"
+ },
+ {
+  "who": "helper",
+  "text": "Nope. Made with AI. I've never been to the moon."
+ },
+ {
+  "who": "kid",
+  "text": "Thanks for telling me!"
+ },
+ {
+  "who": "helper",
+  "text": "Always label your fakes!"
  }
 ]

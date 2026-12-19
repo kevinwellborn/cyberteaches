@@ -146,6 +146,14 @@
     [
      "helper",
      "Yes. A site can look professional and still be fake. Dot gov and dot edu are clues, but dot com and dot org can be used by anyone."
+    ],
+    [
+     "kid",
+     "So reading sideways, like a crab?"
+    ],
+    [
+     "helper",
+     "Like a very smart crab with lots of tabs."
     ]
    ]
   },
@@ -238,6 +246,26 @@
     [
      "kid",
      "Homework is safe after all. Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, I read online that robots love to dance."
+    ],
+    [
+     "helper",
+     "I checked, and it's true! An expert agrees!"
+    ],
+    [
+     "kid",
+     "Which expert?"
+    ],
+    [
+     "helper",
+     "Me."
+    ],
+    [
+     "kid",
+     "That's not a reliable source, {helper}!"
     ]
    ]
   },
@@ -248,5 +276,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

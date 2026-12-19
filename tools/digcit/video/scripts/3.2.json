@@ -73,6 +73,14 @@
     [
      "kid",
      "So I can make it stop just by not being the audience!"
+    ],
+    [
+     "kid",
+     "Like taking the popcorn away at a bad movie?"
+    ],
+    [
+     "helper",
+     "Exactly! No audience, no show."
     ]
    ]
   },
@@ -244,6 +252,14 @@
     [
      "kid",
      "I'm going to be an upstander! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, are you an upstander?"
+    ],
+    [
+     "helper",
+     "I'm more of a hover-stander. I float. But yes!"
     ]
    ]
   },
@@ -254,5 +270,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

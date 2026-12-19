@@ -65,6 +65,14 @@
     [
      "helper",
      "Not all editing is bad. Fixing the lighting is fine. But edits that trick people can cause harm."
+    ],
+    [
+     "kid",
+     "Could AI make a picture of you surfing?"
+    ],
+    [
+     "helper",
+     "Probably. But I can't swim. I'd rust."
     ]
    ]
   },
@@ -224,6 +232,22 @@
     [
      "kid",
      "No street sharks today! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, is that a photo of you on the moon?"
+    ],
+    [
+     "helper",
+     "Nope. Made with AI. I've never been to the moon."
+    ],
+    [
+     "kid",
+     "Thanks for telling me!"
+    ],
+    [
+     "helper",
+     "Always label your fakes!"
     ]
    ]
   },
@@ -234,5 +258,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

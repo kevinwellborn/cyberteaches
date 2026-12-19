@@ -8,6 +8,14 @@
   "text": "Whoa, wait, Jay! Today we're learning what's private and what's public."
  },
  {
+  "who": "kid",
+  "text": "But what if they bring pizza?"
+ },
+ {
+  "who": "helper",
+  "text": "Pizza is great. Sharing your address online is not."
+ },
+ {
   "who": "helper",
   "text": "Personal information is any detail that could help someone identify you, find you, or pretend to be you."
  },
@@ -76,6 +84,18 @@
   "text": "I'm checking my camera settings tonight!"
  },
  {
+  "who": "kid",
+  "text": "So a photo of my cat is fine?"
+ },
+ {
+  "who": "helper",
+  "text": "Totally fine. Unless your cat is sitting on your mail."
+ },
+ {
+  "who": "kid",
+  "text": "She does that a lot."
+ },
+ {
   "who": "helper",
   "text": "Making something public lets more people see it. That can be great for a science project or a fundraiser."
  },
@@ -114,5 +134,21 @@
  {
   "who": "kid",
   "text": "I'll keep my address offline. Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, where do you live?"
+ },
+ {
+  "who": "helper",
+  "text": "Nice try. That's private information."
+ },
+ {
+  "who": "kid",
+  "text": "You're learning!"
+ },
+ {
+  "who": "helper",
+  "text": "I'm learning? I'm the teacher!"
  }
 ]

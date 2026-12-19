@@ -68,6 +68,18 @@
     [
      "helper",
      "Right. The reader fills in the tone, often with whatever mood they're in."
+    ],
+    [
+     "helper",
+     "Once I texted I'm fine in all caps. My toaster didn't talk to me for a week."
+    ],
+    [
+     "kid",
+     "Your toaster texts?"
+    ],
+    [
+     "helper",
+     "Not anymore."
     ]
    ]
   },
@@ -255,6 +267,22 @@
     [
      "kid",
      "I'm going to ask Mia if she's OK. Then let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, how do you show tone?"
+    ],
+    [
+     "helper",
+     "I flash my eyes. Like this."
+    ],
+    [
+     "kid",
+     "That just looks like a blink."
+    ],
+    [
+     "helper",
+     "It's a very friendly blink."
     ]
    ]
   },
@@ -265,5 +293,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

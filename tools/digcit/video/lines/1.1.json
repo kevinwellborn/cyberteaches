@@ -8,6 +8,14 @@
   "text": "Great question, Jay! Let's figure it out together."
  },
  {
+  "who": "kid",
+  "text": "Wait, do I need a passport to visit the internet?"
+ },
+ {
+  "who": "helper",
+  "text": "Nope! But you do need good manners. They never expire."
+ },
+ {
   "who": "helper",
   "text": "A citizen is a member of a community, like your town or your school."
  },
@@ -74,6 +82,22 @@
  {
   "who": "helper",
   "text": "And give credit when you use someone else's work."
+ },
+ {
+  "who": "kid",
+  "text": "Do robots have responsibilities too?"
+ },
+ {
+  "who": "helper",
+  "text": "Of course! Mine is to never drink juice near a keyboard."
+ },
+ {
+  "who": "kid",
+  "text": "Because you'd short-circuit?"
+ },
+ {
+  "who": "helper",
+  "text": "Because it's sticky!"
  },
  {
   "who": "kid",
@@ -170,5 +194,17 @@
  {
   "who": "kid",
   "text": "Safe, kind, true. Got it! Now let's go try the challenges!"
+ },
+ {
+  "who": "helper",
+  "text": "Be a good digital citizen, Jay. Or I'll tell my mom."
+ },
+ {
+  "who": "kid",
+  "text": "Robots have moms?"
+ },
+ {
+  "who": "helper",
+  "text": "Sure. She's a toaster."
  }
 ]

@@ -56,6 +56,14 @@
     [
      "kid",
      "Even where my phone has been? That's a lot of footprints!"
+    ],
+    [
+     "helper",
+     "Don't worry. Digital footprints don't get sand in your shoes."
+    ],
+    [
+     "kid",
+     "The best kind!"
     ]
    ]
   },
@@ -177,6 +185,14 @@
     [
      "helper",
      "Your footprint is part of your reputation. That means what people think of you."
+    ],
+    [
+     "kid",
+     "So the internet is like an elephant. It never forgets!"
+    ],
+    [
+     "helper",
+     "And it's much harder to fit in your backpack."
     ]
    ]
   },
@@ -270,6 +286,22 @@
     [
      "kid",
      "Time to leave some good footprints! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, do robots leave footprints?"
+    ],
+    [
+     "helper",
+     "Only when I step in oil."
+    ],
+    [
+     "kid",
+     "That's an oily footprint, {helper}."
+    ],
+    [
+     "helper",
+     "Details, details."
     ]
    ]
   },
@@ -280,5 +312,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

@@ -33,6 +33,18 @@
  },
  {
   "who": "helper",
+  "text": "Once I texted I'm fine in all caps. My toaster didn't talk to me for a week."
+ },
+ {
+  "who": "kid",
+  "text": "Your toaster texts?"
+ },
+ {
+  "who": "helper",
+  "text": "Not anymore."
+ },
+ {
+  "who": "helper",
   "text": "All caps often reads like shouting."
  },
  {
@@ -110,5 +122,21 @@
  {
   "who": "kid",
   "text": "I'm going to ask Mia if she's OK. Then let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, how do you show tone?"
+ },
+ {
+  "who": "helper",
+  "text": "I flash my eyes. Like this."
+ },
+ {
+  "who": "kid",
+  "text": "That just looks like a blink."
+ },
+ {
+  "who": "helper",
+  "text": "It's a very friendly blink."
  }
 ]

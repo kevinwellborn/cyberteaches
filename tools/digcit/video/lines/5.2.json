@@ -33,6 +33,10 @@
  },
  {
   "who": "helper",
+  "text": "And if you copy my jokes without credit, I'll be very, very sad. Beep."
+ },
+ {
+  "who": "helper",
   "text": "To quote, copy the exact words, put them in quotation marks, and say who wrote them."
  },
  {
@@ -90,5 +94,17 @@
  {
   "who": "kid",
   "text": "Credit where credit is due! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, how should I cite you?"
+ },
+ {
+  "who": "helper",
+  "text": "Bit the robot. Year: now. Location: right here. Rating: five stars."
+ },
+ {
+  "who": "kid",
+  "text": "You can't add a rating!"
  }
 ]

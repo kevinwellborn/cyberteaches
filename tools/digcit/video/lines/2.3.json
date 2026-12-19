@@ -25,6 +25,10 @@
  },
  {
   "who": "helper",
+  "text": "Exactly. And these fishermen don't want trout. They want your password."
+ },
+ {
+  "who": "helper",
   "text": "Let's check your message. It says hurry, thirty minutes. That's a red flag."
  },
  {
@@ -46,6 +50,14 @@
  {
   "who": "kid",
   "text": "Wow. Glad I didn't click."
+ },
+ {
+  "who": "kid",
+  "text": "Also, who spells prize like that?"
+ },
+ {
+  "who": "helper",
+  "text": "Scammers. They skipped spelling class to practice tricking people."
  },
  {
   "who": "helper",
@@ -102,5 +114,21 @@
  {
   "who": "kid",
   "text": "No free coins for me today. Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit! A prince wants to give me a million coins!"
+ },
+ {
+  "who": "helper",
+  "text": "Stop, check, report, and tell, Jay!"
+ },
+ {
+  "who": "kid",
+  "text": "Just kidding. I was testing you."
+ },
+ {
+  "who": "helper",
+  "text": "And I passed!"
  }
 ]

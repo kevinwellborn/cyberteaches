@@ -68,6 +68,14 @@
   "text": "Yes. A site can look professional and still be fake. Dot gov and dot edu are clues, but dot com and dot org can be used by anyone."
  },
  {
+  "who": "kid",
+  "text": "So reading sideways, like a crab?"
+ },
+ {
+  "who": "helper",
+  "text": "Like a very smart crab with lots of tabs."
+ },
+ {
   "who": "helper",
   "text": "Misinformation is false information shared by mistake."
  },
@@ -102,5 +110,25 @@
  {
   "who": "kid",
   "text": "Homework is safe after all. Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, I read online that robots love to dance."
+ },
+ {
+  "who": "helper",
+  "text": "I checked, and it's true! An expert agrees!"
+ },
+ {
+  "who": "kid",
+  "text": "Which expert?"
+ },
+ {
+  "who": "helper",
+  "text": "Me."
+ },
+ {
+  "who": "kid",
+  "text": "That's not a reliable source, Bit!"
  }
 ]

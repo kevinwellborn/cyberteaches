@@ -52,6 +52,14 @@
      "helper",
      "They predict what should come next. They don't know things the way people do, and they don't have feelings.",
      3
+    ],
+    [
+     "kid",
+     "So you don't know everything?"
+    ],
+    [
+     "helper",
+     "Shh. Don't tell anyone."
     ]
    ]
   },
@@ -249,6 +257,18 @@
     [
      "kid",
      "I'll write my own essay! Let's go try the challenges!"
+    ],
+    [
+     "helper",
+     "And I'll grade it!"
+    ],
+    [
+     "kid",
+     "Can you grade it nicely?"
+    ],
+    [
+     "helper",
+     "I'll grade it honestly. And nicely."
     ]
    ]
   },
@@ -259,5 +279,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

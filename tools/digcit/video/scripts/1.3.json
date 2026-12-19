@@ -14,6 +14,10 @@
     ],
     [
      "helper",
+     "Midnight? Even my battery goes to sleep before that!"
+    ],
+    [
+     "helper",
      "Oof. Let's talk about screen time and balance, {kid}."
     ]
    ]
@@ -145,6 +149,14 @@
     [
      "helper",
      "Knowing the trick is the first step. When you notice it, you can decide for yourself."
+    ],
+    [
+     "kid",
+     "So the videos are trying to trick me?"
+    ],
+    [
+     "helper",
+     "Kind of. Autoplay is like a snack bowl that refills itself. Delicious, but sneaky."
     ]
    ]
   },
@@ -307,6 +319,22 @@
     [
      "kid",
      "Balance! Now let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, how much screen time do you get?"
+    ],
+    [
+     "helper",
+     "Um... I am a screen."
+    ],
+    [
+     "kid",
+     "Then you need a break too!"
+    ],
+    [
+     "helper",
+     "Fine. Powering down for a nap... Just kidding!"
     ]
    ]
   },
@@ -317,5 +345,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

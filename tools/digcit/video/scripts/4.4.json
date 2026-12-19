@@ -145,6 +145,14 @@
      "helper",
      "That can show you cool new things. But it can also push more and more extreme or upsetting content, if that keeps people watching.",
      4
+    ],
+    [
+     "kid",
+     "So the algorithm knows I love cat videos?"
+    ],
+    [
+     "helper",
+     "It knows. It always knows."
     ]
    ]
   },
@@ -242,6 +250,18 @@
     [
      "kid",
      "I'm in charge of my feed! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, should I become an influencer?"
+    ],
+    [
+     "helper",
+     "Only if you influence people to be good digital citizens!"
+    ],
+    [
+     "kid",
+     "Deal!"
     ]
    ]
   },
@@ -252,5 +272,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

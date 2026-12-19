@@ -15,6 +15,14 @@
     [
      "helper",
      "Great question, {kid}! Let's figure it out together."
+    ],
+    [
+     "kid",
+     "Wait, do I need a passport to visit the internet?"
+    ],
+    [
+     "helper",
+     "Nope! But you do need good manners. They never expire."
     ]
    ]
   },
@@ -175,6 +183,22 @@
      "helper",
      "And give credit when you use someone else's work.",
      5
+    ],
+    [
+     "kid",
+     "Do robots have responsibilities too?"
+    ],
+    [
+     "helper",
+     "Of course! Mine is to never drink juice near a keyboard."
+    ],
+    [
+     "kid",
+     "Because you'd short-circuit?"
+    ],
+    [
+     "helper",
+     "Because it's sticky!"
     ]
    ]
   },
@@ -366,6 +390,18 @@
     [
      "kid",
      "Safe, kind, true. Got it! Now let's go try the challenges!"
+    ],
+    [
+     "helper",
+     "Be a good digital citizen, {kid}. Or I'll tell my mom."
+    ],
+    [
+     "kid",
+     "Robots have moms?"
+    ],
+    [
+     "helper",
+     "Sure. She's a toaster."
     ]
    ]
   },
@@ -376,5 +412,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

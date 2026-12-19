@@ -115,6 +115,18 @@
     [
      "kid",
      "My slogan is, long and strong! Make a passphrase from four random words!"
+    ],
+    [
+     "helper",
+     "Long and strong! I love it. Can my slogan be, {helper} is awesome?"
+    ],
+    [
+     "kid",
+     "That's not a digital citizenship skill."
+    ],
+    [
+     "helper",
+     "Worth a try."
     ]
    ]
   },
@@ -248,6 +260,18 @@
     [
      "kid",
      "Now I'm a digital citizen who teaches others! Let's go make our campaigns!"
+    ],
+    [
+     "helper",
+     "I'm so proud of you, {kid}. I might cry."
+    ],
+    [
+     "kid",
+     "Robots can cry?"
+    ],
+    [
+     "helper",
+     "Only oil. Don't worry, I brought a napkin."
     ]
    ]
   },
@@ -258,5 +282,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

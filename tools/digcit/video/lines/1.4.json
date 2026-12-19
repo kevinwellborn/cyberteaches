@@ -25,6 +25,14 @@
  },
  {
   "who": "kid",
+  "text": "Can my avatar be a taco wearing sunglasses?"
+ },
+ {
+  "who": "helper",
+  "text": "A cool taco who keeps private details private? Perfect."
+ },
+ {
+  "who": "kid",
   "text": "I was going to use my full name and my birthday."
  },
  {
@@ -50,6 +58,18 @@
  {
   "who": "helper",
   "text": "Great choice. And an avatar, a character that stands for you, is often safer than a real photo."
+ },
+ {
+  "who": "helper",
+  "text": "My first username was Robot Robot Robot."
+ },
+ {
+  "who": "kid",
+  "text": "Why three robots?"
+ },
+ {
+  "who": "helper",
+  "text": "The first two were taken."
  },
  {
   "who": "kid",
@@ -110,5 +130,17 @@
  {
   "who": "kid",
   "text": "Comet Coder is ready! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "What's your password, Bit?"
+ },
+ {
+  "who": "helper",
+  "text": "Nice try! I never share my password. Not even with my best friend."
+ },
+ {
+  "who": "kid",
+  "text": "Good answer!"
  }
 ]

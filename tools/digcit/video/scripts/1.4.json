@@ -59,6 +59,14 @@
     [
      "helper",
      "You get to choose what to share. A good online identity shows your interests and personality, without giving away private details."
+    ],
+    [
+     "kid",
+     "Can my avatar be a taco wearing sunglasses?"
+    ],
+    [
+     "helper",
+     "A cool taco who keeps private details private? Perfect."
     ]
    ]
   },
@@ -133,6 +141,18 @@
     [
      "helper",
      "Great choice. And an avatar, a character that stands for you, is often safer than a real photo."
+    ],
+    [
+     "helper",
+     "My first username was Robot Robot Robot."
+    ],
+    [
+     "kid",
+     "Why three robots?"
+    ],
+    [
+     "helper",
+     "The first two were taken."
     ]
    ]
   },
@@ -284,6 +304,18 @@
     [
      "kid",
      "Comet Coder is ready! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "What's your password, {helper}?"
+    ],
+    [
+     "helper",
+     "Nice try! I never share my password. Not even with my best friend."
+    ],
+    [
+     "kid",
+     "Good answer!"
     ]
    ]
   },
@@ -294,5 +326,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

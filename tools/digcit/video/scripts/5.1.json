@@ -60,6 +60,14 @@
     [
      "helper",
      "Yes! You're a creator too. Your work is protected the moment you make it."
+    ],
+    [
+     "kid",
+     "Even my drawing of you with a mustache?"
+    ],
+    [
+     "helper",
+     "Even that one. Which I have questions about."
     ]
    ]
   },
@@ -262,6 +270,22 @@
     [
      "kid",
      "Respect creators, because I'm one too! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, who owns your jokes?"
+    ],
+    [
+     "helper",
+     "I do. They're original."
+    ],
+    [
+     "kid",
+     "Then I'll give you credit when I tell them."
+    ],
+    [
+     "helper",
+     "Finally, some respect!"
     ]
    ]
   },
@@ -272,5 +296,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

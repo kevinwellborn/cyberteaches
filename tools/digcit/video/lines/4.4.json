@@ -64,6 +64,14 @@
   "text": "That can show you cool new things. But it can also push more and more extreme or upsetting content, if that keeps people watching."
  },
  {
+  "who": "kid",
+  "text": "So the algorithm knows I love cat videos?"
+ },
+ {
+  "who": "helper",
+  "text": "It knows. It always knows."
+ },
+ {
   "who": "helper",
   "text": "If you only see what the algorithm thinks you'll like, you can end up in a filter bubble. It starts to seem like everyone thinks the same."
  },
@@ -110,5 +118,17 @@
  {
   "who": "kid",
   "text": "I'm in charge of my feed! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, should I become an influencer?"
+ },
+ {
+  "who": "helper",
+  "text": "Only if you influence people to be good digital citizens!"
+ },
+ {
+  "who": "kid",
+  "text": "Deal!"
  }
 ]

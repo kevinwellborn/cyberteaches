@@ -5,6 +5,10 @@
  },
  {
   "who": "helper",
+  "text": "Midnight? Even my battery goes to sleep before that!"
+ },
+ {
+  "who": "helper",
   "text": "Oof. Let's talk about screen time and balance, Jay."
  },
  {
@@ -70,6 +74,14 @@
  {
   "who": "helper",
   "text": "Knowing the trick is the first step. When you notice it, you can decide for yourself."
+ },
+ {
+  "who": "kid",
+  "text": "So the videos are trying to trick me?"
+ },
+ {
+  "who": "helper",
+  "text": "Kind of. Autoplay is like a snack bowl that refills itself. Delicious, but sneaky."
  },
  {
   "who": "kid",
@@ -142,5 +154,21 @@
  {
   "who": "kid",
   "text": "Balance! Now let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, how much screen time do you get?"
+ },
+ {
+  "who": "helper",
+  "text": "Um... I am a screen."
+ },
+ {
+  "who": "kid",
+  "text": "Then you need a break too!"
+ },
+ {
+  "who": "helper",
+  "text": "Fine. Powering down for a nap... Just kidding!"
  }
 ]

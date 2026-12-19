@@ -24,6 +24,18 @@
   "text": "Many posts mix all three. Your job is to notice which part is which."
  },
  {
+  "who": "kid",
+  "text": "Fact: Bit is a robot. Opinion: Bit is the coolest robot."
+ },
+ {
+  "who": "helper",
+  "text": "Both sound true to me!"
+ },
+ {
+  "who": "kid",
+  "text": "Only one is a fact, Bit."
+ },
+ {
   "who": "helper",
   "text": "Some words are clues that you're reading an opinion. Best, worst, amazing, terrible."
  },
@@ -102,5 +114,17 @@
  {
   "who": "kid",
   "text": "I'm not buying that drink! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, is that drink really magic?"
+ },
+ {
+  "who": "helper",
+  "text": "Fact: it's a drink. Opinion: it's magic. Ad: please buy it."
+ },
+ {
+  "who": "kid",
+  "text": "I'll stick with water."
  }
 ]

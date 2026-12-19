@@ -56,6 +56,10 @@
     [
      "kid",
      "Like fishing, but they're trying to catch me!"
+    ],
+    [
+     "helper",
+     "Exactly. And these fishermen don't want trout. They want your password."
     ]
    ]
   },
@@ -96,6 +100,14 @@
     [
      "kid",
      "Wow. Glad I didn't click."
+    ],
+    [
+     "kid",
+     "Also, who spells prize like that?"
+    ],
+    [
+     "helper",
+     "Scammers. They skipped spelling class to practice tricking people."
     ]
    ]
   },
@@ -223,6 +235,22 @@
     [
      "kid",
      "No free coins for me today. Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}! A prince wants to give me a million coins!"
+    ],
+    [
+     "helper",
+     "Stop, check, report, and tell, {kid}!"
+    ],
+    [
+     "kid",
+     "Just kidding. I was testing you."
+    ],
+    [
+     "helper",
+     "And I passed!"
     ]
    ]
   },
@@ -233,5 +261,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

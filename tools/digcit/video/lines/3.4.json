@@ -102,5 +102,21 @@
  {
   "who": "kid",
   "text": "Block, report, tell! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, do robots have a block button?"
+ },
+ {
+  "who": "helper",
+  "text": "Yes! My favorite block is made of wood."
+ },
+ {
+  "who": "kid",
+  "text": "Not that kind of block!"
+ },
+ {
+  "who": "helper",
+  "text": "I know. I just really like that one."
  }
 ]

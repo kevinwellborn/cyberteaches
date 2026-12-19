@@ -28,6 +28,14 @@
   "text": "Yes! You're a creator too. Your work is protected the moment you make it."
  },
  {
+  "who": "kid",
+  "text": "Even my drawing of you with a mustache?"
+ },
+ {
+  "who": "helper",
+  "text": "Even that one. Which I have questions about."
+ },
+ {
   "who": "helper",
   "text": "So how can you use work? First, make it yourself."
  },
@@ -98,5 +106,21 @@
  {
   "who": "kid",
   "text": "Respect creators, because I'm one too! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, who owns your jokes?"
+ },
+ {
+  "who": "helper",
+  "text": "I do. They're original."
+ },
+ {
+  "who": "kid",
+  "text": "Then I'll give you credit when I tell them."
+ },
+ {
+  "who": "helper",
+  "text": "Finally, some respect!"
  }
 ]

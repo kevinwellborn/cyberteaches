@@ -69,6 +69,10 @@
     [
      "kid",
      "Uh oh. That's exactly what mine is."
+    ],
+    [
+     "helper",
+     "Don't feel bad. My first password was password. My computer laughed at me."
     ]
    ]
   },
@@ -172,6 +176,14 @@
     [
      "kid",
      "Even my best friend? OK."
+    ],
+    [
+     "kid",
+     "What about my dog? He can't read."
+    ],
+    [
+     "helper",
+     "True. But he might drool on your sticky note."
     ]
    ]
   },
@@ -246,6 +258,22 @@
     [
      "kid",
      "Purple tiger pancake rocket! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, how do robots remember so many passwords?"
+    ],
+    [
+     "helper",
+     "A password manager. And lots of snacks."
+    ],
+    [
+     "kid",
+     "Robots eat snacks?"
+    ],
+    [
+     "helper",
+     "Microchips, of course!"
     ]
    ]
   },
@@ -256,5 +284,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

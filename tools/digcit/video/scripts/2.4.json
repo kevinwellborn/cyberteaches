@@ -60,6 +60,22 @@
     [
      "helper",
      "You can't be sure. That's why we watch for warning signs."
+    ],
+    [
+     "kid",
+     "So Super Cool Kid one two three might be a grown-up?"
+    ],
+    [
+     "helper",
+     "Or a dog. Online, nobody can tell."
+    ],
+    [
+     "kid",
+     "A dog can't type!"
+    ],
+    [
+     "helper",
+     "That's what they want you to think."
     ]
    ]
   },
@@ -264,6 +280,22 @@
     [
      "kid",
      "Play smart, play safe! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, want to play a game after this?"
+    ],
+    [
+     "helper",
+     "Sure! Warning: I've never lost at tic-tac-toe."
+    ],
+    [
+     "kid",
+     "Because you've never played?"
+    ],
+    [
+     "helper",
+     "Let's just go."
     ]
    ]
   },
@@ -274,5 +306,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

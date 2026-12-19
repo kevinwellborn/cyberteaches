@@ -28,6 +28,14 @@
   "text": "Ask, is the other person laughing too? Would it stop if they asked?"
  },
  {
+  "who": "kid",
+  "text": "Like when my brother calls me Captain Snore?"
+ },
+ {
+  "who": "helper",
+  "text": "If you both laugh, and he stops when you ask, that's probably just a brother joke."
+ },
+ {
   "who": "helper",
   "text": "Cyberbullying is bullying that happens with technology. Texts, group chats, games, social media, comments, and videos."
  },
@@ -102,5 +110,25 @@
  {
   "who": "kid",
   "text": "Be kind online and off! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, does anyone ever tease you?"
+ },
+ {
+  "who": "helper",
+  "text": "My vacuum cleaner calls me Tin Can."
+ },
+ {
+  "who": "kid",
+  "text": "Does that bother you?"
+ },
+ {
+  "who": "helper",
+  "text": "Nope. We both laugh, and it stops when I ask."
+ },
+ {
+  "who": "kid",
+  "text": "That's a friendly joke!"
  }
 ]

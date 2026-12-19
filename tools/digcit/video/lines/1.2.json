@@ -25,6 +25,14 @@
  },
  {
   "who": "helper",
+  "text": "Don't worry. Digital footprints don't get sand in your shoes."
+ },
+ {
+  "who": "kid",
+  "text": "The best kind!"
+ },
+ {
+  "who": "helper",
   "text": "There are two kinds of footprints. An active footprint is data you share on purpose."
  },
  {
@@ -81,6 +89,14 @@
  },
  {
   "who": "kid",
+  "text": "So the internet is like an elephant. It never forgets!"
+ },
+ {
+  "who": "helper",
+  "text": "And it's much harder to fit in your backpack."
+ },
+ {
+  "who": "kid",
   "text": "So how do I make a footprint I'm proud of?"
  },
  {
@@ -122,5 +138,21 @@
  {
   "who": "kid",
   "text": "Time to leave some good footprints! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, do robots leave footprints?"
+ },
+ {
+  "who": "helper",
+  "text": "Only when I step in oil."
+ },
+ {
+  "who": "kid",
+  "text": "That's an oily footprint, Bit."
+ },
+ {
+  "who": "helper",
+  "text": "Details, details."
  }
 ]

@@ -28,6 +28,22 @@
   "text": "You can't be sure. That's why we watch for warning signs."
  },
  {
+  "who": "kid",
+  "text": "So Super Cool Kid one two three might be a grown-up?"
+ },
+ {
+  "who": "helper",
+  "text": "Or a dog. Online, nobody can tell."
+ },
+ {
+  "who": "kid",
+  "text": "A dog can't type!"
+ },
+ {
+  "who": "helper",
+  "text": "That's what they want you to think."
+ },
+ {
   "who": "helper",
   "text": "Look at this chat. First, a compliment, then a personal question. How old are you?"
  },
@@ -122,5 +138,21 @@
  {
   "who": "kid",
   "text": "Play smart, play safe! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, want to play a game after this?"
+ },
+ {
+  "who": "helper",
+  "text": "Sure! Warning: I've never lost at tic-tac-toe."
+ },
+ {
+  "who": "kid",
+  "text": "Because you've never played?"
+ },
+ {
+  "who": "helper",
+  "text": "Let's just go."
  }
 ]

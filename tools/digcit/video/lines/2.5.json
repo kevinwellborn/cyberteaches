@@ -56,6 +56,14 @@
   "text": "Right. If a permission doesn't make sense, choose don't allow. Most apps still work."
  },
  {
+  "who": "kid",
+  "text": "Why would a flashlight want my contacts? To invite them to a light party?"
+ },
+ {
+  "who": "helper",
+  "text": "A light party sounds fun. But no."
+ },
+ {
   "who": "helper",
   "text": "For location, many phones give you choices. Always means the app can see where you are all the time."
  },
@@ -114,5 +122,33 @@
  {
   "who": "kid",
   "text": "I'm taking back my flashlight's extra keys! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, which permissions do you have?"
+ },
+ {
+  "who": "helper",
+  "text": "Only one. Permission to tell jokes."
+ },
+ {
+  "who": "kid",
+  "text": "Who gave you that?"
+ },
+ {
+  "who": "helper",
+  "text": "Nobody. I just took it."
+ },
+ {
+  "who": "kid",
+  "text": "That's exactly what we said not to do!"
+ },
+ {
+  "who": "helper",
+  "text": "Oops. Asking now. May I tell jokes?"
+ },
+ {
+  "who": "kid",
+  "text": "Permission granted!"
  }
 ]

@@ -63,6 +63,14 @@
     [
      "helper",
      "Ask, is the other person laughing too? Would it stop if they asked?"
+    ],
+    [
+     "kid",
+     "Like when my brother calls me Captain Snore?"
+    ],
+    [
+     "helper",
+     "If you both laugh, and he stops when you ask, that's probably just a brother joke."
     ]
    ]
   },
@@ -240,6 +248,26 @@
     [
      "kid",
      "Be kind online and off! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, does anyone ever tease you?"
+    ],
+    [
+     "helper",
+     "My vacuum cleaner calls me Tin Can."
+    ],
+    [
+     "kid",
+     "Does that bother you?"
+    ],
+    [
+     "helper",
+     "Nope. We both laugh, and it stops when I ask."
+    ],
+    [
+     "kid",
+     "That's a friendly joke!"
     ]
    ]
   },
@@ -250,5 +278,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

@@ -28,6 +28,14 @@
   "text": "So I can make it stop just by not being the audience!"
  },
  {
+  "who": "kid",
+  "text": "Like taking the popcorn away at a bad movie?"
+ },
+ {
+  "who": "helper",
+  "text": "Exactly! No audience, no show."
+ },
+ {
   "who": "helper",
   "text": "Here's a chat. Ryn is making fun of Omar's drawing."
  },
@@ -98,5 +106,13 @@
  {
   "who": "kid",
   "text": "I'm going to be an upstander! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, are you an upstander?"
+ },
+ {
+  "who": "helper",
+  "text": "I'm more of a hover-stander. I float. But yes!"
  }
 ]

@@ -33,6 +33,10 @@
  },
  {
   "who": "helper",
+  "text": "Don't feel bad. My first password was password. My computer laughed at me."
+ },
+ {
+  "who": "helper",
   "text": "Here's a weak password. Max two thousand thirteen. A pet's name and a year."
  },
  {
@@ -70,6 +74,14 @@
  {
   "who": "kid",
   "text": "Even my best friend? OK."
+ },
+ {
+  "who": "kid",
+  "text": "What about my dog? He can't read."
+ },
+ {
+  "who": "helper",
+  "text": "True. But he might drool on your sticky note."
  },
  {
   "who": "helper",
@@ -110,5 +122,21 @@
  {
   "who": "kid",
   "text": "Purple tiger pancake rocket! Let's go try the challenges!"
+ },
+ {
+  "who": "kid",
+  "text": "Bit, how do robots remember so many passwords?"
+ },
+ {
+  "who": "helper",
+  "text": "A password manager. And lots of snacks."
+ },
+ {
+  "who": "kid",
+  "text": "Robots eat snacks?"
+ },
+ {
+  "who": "helper",
+  "text": "Microchips, of course!"
  }
 ]

@@ -21,6 +21,14 @@
  },
  {
   "who": "kid",
+  "text": "So you don't know everything?"
+ },
+ {
+  "who": "helper",
+  "text": "Shh. Don't tell anyone."
+ },
+ {
+  "who": "kid",
   "text": "Watch, I'll ask this chatbot something."
  },
  {
@@ -102,5 +110,17 @@
  {
   "who": "kid",
   "text": "I'll write my own essay! Let's go try the challenges!"
+ },
+ {
+  "who": "helper",
+  "text": "And I'll grade it!"
+ },
+ {
+  "who": "kid",
+  "text": "Can you grade it nicely?"
+ },
+ {
+  "who": "helper",
+  "text": "I'll grade it honestly. And nicely."
  }
 ]

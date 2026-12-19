@@ -256,6 +256,22 @@
     [
      "kid",
      "Block, report, tell! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, do robots have a block button?"
+    ],
+    [
+     "helper",
+     "Yes! My favorite block is made of wood."
+    ],
+    [
+     "kid",
+     "Not that kind of block!"
+    ],
+    [
+     "helper",
+     "I know. I just really like that one."
     ]
    ]
   },
@@ -266,5 +282,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

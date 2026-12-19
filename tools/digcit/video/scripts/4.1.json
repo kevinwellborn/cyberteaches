@@ -59,6 +59,18 @@
     [
      "helper",
      "Many posts mix all three. Your job is to notice which part is which."
+    ],
+    [
+     "kid",
+     "Fact: {helper} is a robot. Opinion: {helper} is the coolest robot."
+    ],
+    [
+     "helper",
+     "Both sound true to me!"
+    ],
+    [
+     "kid",
+     "Only one is a fact, {helper}."
     ]
    ]
   },
@@ -227,6 +239,18 @@
     [
      "kid",
      "I'm not buying that drink! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, is that drink really magic?"
+    ],
+    [
+     "helper",
+     "Fact: it's a drink. Opinion: it's magic. Ad: please buy it."
+    ],
+    [
+     "kid",
+     "I'll stick with water."
     ]
    ]
   },
@@ -237,5 +261,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

@@ -70,6 +70,10 @@
     [
      "kid",
      "And then I wouldn't learn anything either."
+    ],
+    [
+     "helper",
+     "And if you copy my jokes without credit, I'll be very, very sad. Beep."
     ]
    ]
   },
@@ -236,6 +240,18 @@
     [
      "kid",
      "Credit where credit is due! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, how should I cite you?"
+    ],
+    [
+     "helper",
+     "{helper} the robot. Year: now. Location: right here. Rating: five stars."
+    ],
+    [
+     "kid",
+     "You can't add a rating!"
     ]
    ]
   },
@@ -246,5 +262,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }

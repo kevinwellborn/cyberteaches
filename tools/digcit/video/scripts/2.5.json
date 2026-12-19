@@ -131,6 +131,14 @@
     [
      "helper",
      "Right. If a permission doesn't make sense, choose don't allow. Most apps still work."
+    ],
+    [
+     "kid",
+     "Why would a flashlight want my contacts? To invite them to a light party?"
+    ],
+    [
+     "helper",
+     "A light party sounds fun. But no."
     ]
    ]
   },
@@ -264,6 +272,34 @@
     [
      "kid",
      "I'm taking back my flashlight's extra keys! Let's go try the challenges!"
+    ],
+    [
+     "kid",
+     "{helper}, which permissions do you have?"
+    ],
+    [
+     "helper",
+     "Only one. Permission to tell jokes."
+    ],
+    [
+     "kid",
+     "Who gave you that?"
+    ],
+    [
+     "helper",
+     "Nobody. I just took it."
+    ],
+    [
+     "kid",
+     "That's exactly what we said not to do!"
+    ],
+    [
+     "helper",
+     "Oops. Asking now. May I tell jokes?"
+    ],
+    [
+     "kid",
+     "Permission granted!"
     ]
    ]
   },
@@ -274,5 +310,6 @@
    "lines": [],
    "hold": 4.0
   }
- ]
+ ],
+ "jokes": true
 }
