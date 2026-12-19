@@ -15,7 +15,7 @@ const srv = http.createServer((q, r) => {
   const browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
   const page = await browser.newPage({viewport: {width: 1920, height: 1080}});
   page.on('pageerror', e => console.error('page error:', e.message)); page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()) });
-  await page.goto(`http://127.0.0.1:${port}/page.html`);
+  await page.goto(`http://127.0.0.1:${port}/page.html${process.env.KID ? "?kid=" + process.env.KID : ""}`);
   await page.evaluate(d => window.setup(d), '/data');
   const T = JSON.parse(fs.readFileSync(path.join(dataDir, 'timeline.json'), 'utf8'));
   if (process.env.STILLS){

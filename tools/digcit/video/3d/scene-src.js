@@ -88,6 +88,51 @@ function makeJay(){
   return {root, body, head, arms, legs, eyes, brows, smile, mouth, tongue, kind: 'kid', headY: 1.58};
 }
 
+// ---------------------------------------------------------------- the kid robot (a small student robot who talks with Bit)
+function makeKidBot(){
+  const shell = std('#F2B33D', {roughness: .35, metalness: .1}), shellD = std('#D99A26', {roughness: .4, metalness: .1}),
+        white = std('#F7F9FC', {roughness: .3}), grey = std('#5B6B7A', {roughness: .4, metalness: .5}),
+        screen = std('#13213A', {roughness: .15, metalness: .3}), eyeG = std('#4FD2FF', {emissive: col('#2FB8F0'), emissiveIntensity: .9, roughness: .2}),
+        cheekG = std('#FF8FA3', {emissive: col('#FF8FA3'), emissiveIntensity: .8, transparent: true, opacity: .8}),
+        red = std('#E8505B', {emissive: col('#E8505B'), emissiveIntensity: .6, roughness: .3}), bag = std('#3B5BDB', {roughness: .6});
+  const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
+  const legs = [];
+  for (const s of [-1, 1]){
+    const leg = new THREE.Group(); leg.position.set(s * .11, .3, 0); body.add(leg);
+    mesh(new THREE.CylinderGeometry(.04, .04, .2, 16), grey, 0, -.12, 0, leg);
+    mesh(new RoundedBoxGeometry(.15, .1, .22, 4, .045), white, 0, -.25, .03, leg);
+    mesh(new RoundedBoxGeometry(.155, .03, .225, 3, .012), bag, 0, -.29, .03, leg);
+    legs.push(leg);
+  }
+  const torso = new THREE.Group(); torso.position.y = .3; body.add(torso);
+  mesh(new RoundedBoxGeometry(.42, .4, .32, 6, .14), shell, 0, .2, 0, torso);
+  mesh(new RoundedBoxGeometry(.22, .14, .04, 4, .04), white, 0, .2, .16, torso);           // chest panel
+  for (let i = 0; i < 3; i++) mesh(sph(.018, 12, 10), [red, eyeG, std('#7ED957', {emissive: col('#7ED957'), emissiveIntensity: .6})][i], -.06 + i * .06, .2, .18, torso);
+  mesh(new RoundedBoxGeometry(.32, .34, .12, 4, .05), bag, 0, .22, -.2, torso);              // backpack
+  mesh(new RoundedBoxGeometry(.2, .1, .04, 3, .02), std('#2C47B8', {roughness: .6}), 0, .14, -.27, torso);
+  const arms = [];
+  for (const s of [-1, 1]){
+    const arm = new THREE.Group(); arm.position.set(s * .23, .32, 0); torso.add(arm);
+    mesh(new THREE.CylinderGeometry(.03, .03, .2, 12), grey, 0, -.1, 0, arm);
+    mesh(sph(.055), shellD, 0, -.22, 0, arm);
+    arm.rotation.z = s * .15; arms.push(arm);
+  }
+  const head = new THREE.Group(); head.position.y = .72; body.add(head);
+  mesh(new THREE.CylinderGeometry(.04, .05, .06, 16), grey, 0, .0, 0, head);
+  mesh(new RoundedBoxGeometry(.56, .44, .42, 7, .16), shell, 0, .24, 0, head);
+  mesh(new RoundedBoxGeometry(.46, .32, .05, 5, .1), screen, 0, .24, .195, head);
+  for (const s of [-1, 1]){ const ear = mesh(new THREE.CylinderGeometry(.06, .06, .06, 24), white, s * .29, .24, 0, head); ear.rotation.z = Math.PI / 2 }
+  const ant = mesh(new THREE.CylinderGeometry(.012, .012, .16, 8), grey, 0, .53, 0, head);
+  const bulb = mesh(sph(.04), red, 0, .62, 0, head);
+  const face = new THREE.Group(); face.position.set(0, .25, .225); head.add(face);
+  const eyes = [];
+  for (const s of [-1, 1]){ const e = mesh(sph(.05, 24, 16), eyeG, s * .1, .03, 0, face); e.scale.set(.85, 1.1, .3); e.castShadow = false; eyes.push(e) }
+  for (const s of [-1, 1]){ const c = mesh(sph(.03), cheekG, s * .17, -.05, 0, face); c.scale.set(1.2, .6, .2); c.castShadow = false }
+  const smile = mesh(new THREE.TorusGeometry(.05, .011, 8, 30, Math.PI), eyeG, 0, -.05, 0, face); smile.rotation.z = Math.PI;
+  const mouth = mesh(new RoundedBoxGeometry(.1, .05, .02, 3, .02), eyeG, 0, -.07, 0, face);
+  return {root, body, head, arms, legs, eyes, brows: [], smile, mouth, kind: 'kid', bot: true, bulb, headY: .96};
+}
+
 // ---------------------------------------------------------------- Bit (logo robot)
 function shieldShape(half){
   // a shield outline 0.9 wide, 1.0 tall, origin at bottom tip; half = -1 left, 1 right, 0 whole
@@ -246,8 +291,10 @@ window.setup = async function(dataUrl){
   const fill = new THREE.DirectionalLight('#FFFFFF', .5); fill.position.set(0, 2, 8); scene.add(fill);
   makeSet(scene, T.unit_color);
   const screen = makeScreen(scene, T.board_size[0] / T.board_size[1]);
-  const jay = makeJay(), bit = makeBit();
-  jay.root.position.set(-2.7, 0, -1.0); jay.root.rotation.y = .38; jay.root.scale.setScalar(1.2);
+  const KIDBOT = /kid=bot/.test(location.search);
+  const jay = KIDBOT ? makeKidBot() : makeJay(), bit = makeBit();
+  jay.root.position.set(-2.7, 0, -1.0); jay.root.rotation.y = .38; jay.root.scale.setScalar(KIDBOT ? 1.5 : 1.2);
+  if (KIDBOT){ SHOTS.kid = [V(-1.25, 1.75, 1.4), V(-2.7, 1.45, -1.0)]; SHOTS.board = [V(0, 2.2, 6.1), V(0, 2.1, -4.3)] }
   bit.root.position.set(2.7, .25, -1.0); bit.root.rotation.y = -.38; bit.root.scale.setScalar(1.08);
   scene.add(jay.root, bit.root);
   // textures
@@ -274,7 +321,7 @@ window.setup = async function(dataUrl){
 };
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
-const SHOTS = {
+var SHOTS = {
   board: [V(0, 2.3, 6.1), V(0, 2.2, -4.3)],
   two:   [V(0, 1.95, 6.6), V(0, 1.85, -2.6)],
   kid:   [V(-1.15, 1.95, 1.5), V(-2.7, 1.78, -1.0)],
@@ -288,7 +335,7 @@ function poseCharacter(c, o){
   const m = o.mouth;
   c.mouth.visible = m > 0; c.smile.visible = m === 0;
   if (c.tongue) c.tongue.visible = m > 1;
-  c.mouth.scale.y = c.kind === 'kid' ? .2 + m * .2 : .4 + m * .55;
+  c.mouth.scale.y = c.kind === 'kid' && !c.bot ? .2 + m * .2 : .4 + m * .55;
   if (c.kind === 'kid'){ c.mouth.scale.x = .8 + m * .08 }
   // expressions
   const wow = o.expr === 'wow', happy = o.expr === 'happy', q = o.expr === 'question';
