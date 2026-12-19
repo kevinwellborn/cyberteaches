@@ -1,6 +1,6 @@
 # Voice the lines that have no ElevenLabs clip with free Kokoro voice B (Kevin 2026-12-19), saved under the same file names make.py looks for.
 import sys, json, os, hashlib, subprocess, glob
-sys.argv=['x']; sys.path.insert(0,'/home/user/cyberteaches/tools/digcit/video')
+LS=sys.argv[1:]; sys.argv=['x']; sys.path.insert(0,'/home/user/cyberteaches/tools/digcit/video')
 import make as M, numpy as np
 from kokoro_onnx import Kokoro
 k=Kokoro('/tmp/tts/kokoro-v1.0.onnx','/tmp/tts/voices-v1.0.bin')
@@ -19,7 +19,8 @@ for w in ('kid','helper'):
     tgt[w]=float(np.median(vals))
 print('target rms',tgt)
 n=0
-for L in sys.stdin.read().split():
+print('lessons',LS)
+for L in LS:
     d=f'/tmp/el2/{L}'; os.makedirs(d,exist_ok=True)
     if not os.path.exists(f'{d}/voices.json'): json.dump(VJ,open(f'{d}/voices.json','w'))
     for l in json.load(open(f'/home/user/cyberteaches/tools/digcit/video/lines/{L}.json')):
