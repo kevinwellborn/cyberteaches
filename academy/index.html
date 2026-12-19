@@ -197,6 +197,15 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.1
 .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .tourvid{max-width:760px;margin:6px 0 18px}
 .tourvid summary{cursor:pointer;font-weight:700;font-family:var(--f-display);padding:6px 0}
+.stop.chal{border-radius:16px;border-style:dashed;border-color:var(--flag);font-size:22px}
+.stop.chal.done{background:var(--accent-soft);border-style:solid;border-color:var(--accent);color:inherit}
+.stop.chal .st{color:var(--accent)}
+.dot.chal{border-radius:9px;border-style:dashed;border-color:var(--flag);width:auto;padding:0 8px;font-size:12px}
+.dot.chal.done{border-style:solid;border-color:var(--accent);background:var(--accent-soft);color:inherit}
+.chhint{margin-top:12px;border:2px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.chhint.open{border-style:solid;border-color:var(--accent);background:var(--accent-soft)}
+.chhint p{margin:4px 0 0}
+.chhint .muted{color:var(--muted)}
 .stop .cdot{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--coin);border:2px solid var(--panel)}
 .flag svg{width:64%;height:64%}
 .tank-in{width:100%;height:100%;display:grid;place-items:center;transition:transform .3s, filter .3s, opacity .3s}
@@ -389,6 +398,7 @@ body{border-top:8px solid var(--lv,var(--accent))}
 <div id="modal"></div>
 
 <script src="course.js?v=30"></script>
+<script src="challenges.js?v=1"></script>
 <script src="missions.js?v=3"></script>
 <script src="garage.js?v=2"></script>
 <script src="movie.js?v=2"></script>
@@ -559,6 +569,13 @@ function route(){
   leaveRacePage();
   if(location.hash==='#tourney'){ showTourney(); window.scrollTo(0,0); return }
   leaveTourneyPage();
+  const cm = location.hash.match(/^#challenge-(\d+)$/);   // the open challenge of a lesson (challenges.js)
+  if(cm){ const cu=+cm[1], ch=challengeOf(cu);
+    if(!ch){ showHome() }
+    else if(Cloud && !Cloud.ready && guestLocked(cu) && !lockedUnits.has(cu)){ authWaiting=true; showHome() }
+    else if(isLocked(cu)){ history.replaceState(null,'','#home'); showHome(); lockedMsg(cu) }
+    else showPuzzle(0, null, ch);
+    window.scrollTo(0,0); return }
   const m = location.hash.match(/^#puzzle-(\d+)$/);
   const n = m ? +m[1] : 0;
   // Until sign-in has been checked, don't bounce a signed-in student away from a puzzle link.
@@ -833,6 +850,15 @@ function showHome(){
       if(lockedU){ b.disabled=true; b.classList.remove('next'); b.setAttribute('aria-label','Puzzle '+l.k+' (locked)') }
       stops.appendChild(b);
     });
+    const ch=challengeOf(u.n);   // the open challenge comes after the guided puzzles (challenges.js)
+    if(ch){
+      const got=!!bonus[challengeKey(u.n)];
+      const b=h('button','stop chal'+(got?' done':''), '🎯'+(got?'<span class="st">✓</span>':''));
+      b.title='Open challenge: '+ch.title+' (just a goal, no steps)'; b.setAttribute('aria-label','Open challenge: '+ch.title+(got?' (solved)':''));
+      b.onclick=()=>{ location.hash='challenge-'+u.n };
+      if(lockedU){ b.disabled=true; b.setAttribute('aria-label','Open challenge (locked)') }
+      stops.appendChild(b);
+    }
     if(guestU){ card.style.cursor='pointer'; card.title='Sign in to unlock'; card.onclick=()=>signInMsg(u.n) }
     units.appendChild(card);
     REVIEWS.filter(r=>r.after===u.n).forEach(r=>reviewCards(r).forEach(c=>units.appendChild(c)));
@@ -858,9 +884,13 @@ const newNode=type=>{ const n={id:'b'+(uid++), type}; if(type==='repeat'){n.n=3;
 function reid(list){ list.forEach(n=>{ n.id='b'+(uid++); if(n.body) reid(n.body); if(n.elseBody) reid(n.elseBody) }); return list }
 
 // t: a Class Tournament match (tourney.js): {tourney:true, head, maxBlocks}. It starts empty, saves nothing and shows its own header.
-function showPuzzle(n, t){
+// ch: a lesson's open challenge (challenges.js): only a goal, no block goal or limit, hints only when the student is stuck.
+function showPuzzle(n, t, ch){
   if(window.Sfx) Sfx.music(!t);
-  L = t ? {...LEVELS[n-1], tourney:true, maxBlocks:t.maxBlocks} : LEVELS[n-1];
+  L = ch ? {...ch, challenge:true, n:challengeKey(ch.unit), level:curLevel, blocks:challengeBlocks(ch.unit), ideal:ch.best, hint:''}
+    : t ? {...LEVELS[n-1], tourney:true, maxBlocks:t.maxBlocks} : LEVELS[n-1];
+  if(ch) n=L.n;
+  chFails=0; chRan=false;
   program = L.drive||t ? [] : reid(JSON.parse(JSON.stringify(programs[n]||[])));
   selKey='root';
   const unit=UNITS[L.unit-1];
@@ -870,13 +900,22 @@ function showPuzzle(n, t){
   const app=$('#app'); app.innerHTML='';
   applyLevelTheme(L.level);
   const head=h('div');
-  if(t) head.innerHTML=t.head; else {
+  if(t) head.innerHTML=t.head; else if(L.challenge){
+  head.innerHTML=`<span class="label" style="color:${unit.color}">Lesson ${unit.n}: ${unit.title}</span><span class="lvl" style="border-color:var(--flag);color:var(--flag)">🎯 Open challenge</span>
+    <div class="ptitle"><h1>Challenge: ${L.title}</h1></div><div class="dots"></div>`;
+  levelsOf(curLevel, L.unit).forEach(l=>{
+    const d=h('button','dot'+(progress[l.n]?' done':''), l.k); d.setAttribute('aria-label','Puzzle '+l.k); d.onclick=()=>{ location.hash='puzzle-'+l.n }; $('.dots',head).appendChild(d);
+  });
+  const cd=h('button','dot chal cur'+(bonus[L.n]?' done':''),'🎯 Challenge'); cd.setAttribute('aria-label','Open challenge'); $('.dots',head).appendChild(cd);
+  } else {
   head.innerHTML=`<span class="label" style="color:${unit.color}">Lesson ${unit.n}: ${unit.title}</span><span class="lvl" style="${levelStyle(L.level)};background:var(--cs);border-color:var(--c);color:var(--c)">${LEVEL_NAMES[L.level]}</span>
     <div class="ptitle"><h1>Puzzle ${L.k}. ${L.title}</h1></div><div class="dots"></div>`;
   levelsOf(L.level, L.unit).forEach(l=>{
     const d=h('button','dot'+(progress[l.n]?' done':'')+(l.n===L.n?' cur':''), l.k); d.dataset.n=l.n;
     d.setAttribute('aria-label','Puzzle '+l.k); d.onclick=()=>{ location.hash='puzzle-'+l.n }; $('.dots',head).appendChild(d);
   });
+  const chU=challengeOf(L.unit);
+  if(chU){ const cd=h('button','dot chal'+(bonus[challengeKey(L.unit)]?' done':''),'🎯'); cd.title='Open challenge: '+chU.title; cd.setAttribute('aria-label','Open challenge: '+chU.title); cd.onclick=()=>{ location.hash='challenge-'+L.unit }; $('.dots',head).appendChild(cd) }
   if(window.Missions) head.insertAdjacentHTML('beforeend', Missions.strip(L.unit, progress, L.level));   // lesson mission track (missions.js)
   }
   app.appendChild(head);
@@ -893,17 +932,18 @@ function showPuzzle(n, t){
   // board pane
   const bp=h('section','pane');
   const pm=parseMap(L);
-  bp.innerHTML=`<div class="goal">${pm.goal?FLAG_SVG:pm.tankCount?ENEMY_SVG:GEM_SVG}<p><b>Goal:</b> ${L.goal}</p></div>`;
+  bp.innerHTML=`<div class="goal">${pm.goal?FLAG_SVG:pm.tankCount?ENEMY_SVG:GEM_SVG}<p><b>Goal:</b> ${L.goal}${L.challenge?'<br><span style="color:var(--muted);font-size:15px">No steps this time and no block goal. Plan your own way, test it, and fix it.</span>':''}</p></div>`;
   world=buildBoard(L); if(world.hud) bp.appendChild(world.hud); bp.appendChild(world.board);
   const ctr=h('div','controls');
   ctr.innerHTML=`<button class="btn primary" id="runBtn">▶ Run</button><button class="btn" id="resetBtn">↺ Reset</button><div class="spacer"></div>
     <label class="speed" for="spd">Speed <select id="spd"><option value="650">Slow</option><option value="380" selected>Normal</option><option value="150">Fast</option></select></label>`;
   bp.appendChild(ctr);
   const fb=h('div','feedback info', L.drive?'Drive with the arrow keys or the buttons. Space fires.':'Build a program, then press Run.'); fb.id='fb'; bp.appendChild(fb);
-  const hint=h('details','hint',`<summary>Need a hint?</summary><p>${L.hint}</p>`); if(t) hint.hidden=true; bp.appendChild(hint);   // tournament: the hint opens in overtime
+  if(L.challenge){ const ch=h('div','chhint'); ch.id='chHint'; ch.setAttribute('aria-live','polite'); bp.appendChild(ch); renderChHint() }
+  else { const hint=h('details','hint',`<summary>Need a hint?</summary><p>${L.hint}</p>`); if(t) hint.hidden=true; bp.appendChild(hint) }   // tournament: the hint opens in overtime
   // The AI coach (assets/ai/ai.js): a hint about this student's own program, and the puzzle explained in the student's
   // home language for English learners. Not in duels, races or tournaments.
-  lastFail=''; if(!t && !L.duel && !L.race && !L.drive && window.CTAI){ const ai=h('div'); bp.appendChild(ai); CTAI.hintBox(ai, ()=>({course:'rover', level:L.n, program:blocksText(), result:lastFail})); const ell=h('div'); bp.appendChild(ell); CTAI.ellBox(ell, ()=>({course:'rover', level:L.n})) }
+  lastFail=''; if(!t && !L.duel && !L.race && !L.drive && !L.challenge && window.CTAI){ const ai=h('div'); bp.appendChild(ai); CTAI.hintBox(ai, ()=>({course:'rover', level:L.n, program:blocksText(), result:lastFail})); const ell=h('div'); bp.appendChild(ell); CTAI.ellBox(ell, ()=>({course:'rover', level:L.n})) }
   bench.appendChild(bp);
 
   // shelf (drive mode puts a control pad here instead)
@@ -1168,7 +1208,7 @@ function renderProgram(){
   const ws=$('#ws'); if(!ws) return; ws.innerHTML='';
   ws.appendChild(renderSlot(program,'root',false));
   const c=countBlocks();
-  $('#count').textContent=c+' block'+(c===1?'':'s')+(L.duel?'':(L.maxBlocks?' of '+L.maxBlocks+' max':'')+' · goal '+L.ideal); $('#count').classList.toggle('full',!!L.maxBlocks&&c>=L.maxBlocks);
+  $('#count').textContent=c+' block'+(c===1?'':'s')+(L.duel||L.challenge?'':(L.maxBlocks?' of '+L.maxBlocks+' max':'')+' · goal '+L.ideal); $('#count').classList.toggle('full',!!L.maxBlocks&&c>=L.maxBlocks);
   let where='the main program';
   if(selKey!=='root'){ const [id,which]=selKey.split(':'); const n=findNode(id); if(n) where = n.type==='repeat'?'inside “repeat”': n.type==='until'?'inside “repeat until at flag”': n.type==='iftank'?'inside “if tank ahead”': n.type==='untilclear'?'inside “repeat until no tanks left”': n.type==='repeatvar'?'inside “repeat steps times”': n.type==='func'?'inside “define my function”': n.type==='funcn'?'inside “define my function (n)”': n.type==='repeatn'?'inside “repeat n times”': n.type==='foreach'?'inside “for each item in list”': n.type==='repeatitem'?'inside “repeat item times”': n.type==='while'?'inside “repeat while”': which==='elseBody'?'the “else” part':'the “if” part' }
   $('#target').innerHTML='New blocks go into <b>'+where+'</b>.'+(selKey!=='root'?' Tap the grey area to go back to the main program.':'');
@@ -1290,6 +1330,7 @@ function run(){
   if(countType('calln') && !countType('funcn')){ setFb('bad','“call my function with” needs a “define my function (n)” block. Add one and put the steps inside it.'); return }
   if(strayType('repeatn','funcn')){ setFb('bad','“repeat n times” only works inside “define my function (n)”. n is the number the call gives the function.'); return }
   if(strayType('repeatitem','foreach')){ setFb('bad','“repeat item times” only works inside “for each item in list”. item is the number the loop is on.'); return }
+  if(L.challenge){ chRan=true; renderChHint() }
   world.reset(); running=true; fnDepth=0; clearMarks();
   const btn=$('#runBtn'); btn.textContent='■ Stop';
   setFb('info','Running…');
@@ -1354,8 +1395,9 @@ function stopRun(manual){
 function finish(ok,msg){
   stopRun(); world.over=true;
   if(L.race && !ok) raceMoved();   // Flag Race: classmates see where my rover stopped (see race.js)
-  if(!ok){ sfx('fail'); setFb('bad',msg); return }
+  if(!ok){ sfx('fail'); setFb('bad',msg); if(L.challenge){ chFails++; renderChHint() } return }
   sfx('win');
+  if(L.challenge){ challengeSolved(); return }
   if(L.duel){ duelSolved(countBlocks()); return }   // duels count blocks, not stars (see duel.js)
   if(L.race){ raceSolved(countBlocks()); return }
   if(L.tourney){ tourneySolved(countBlocks()); return }   // Class Tournament: first to solve wins the match (see tourney.js)   // (the rover's spot is shared in the same save)   // Flag Race: first to the flag wins race stars (see race.js)
@@ -1376,13 +1418,55 @@ function finish(ok,msg){
   const ms=document.querySelector('#app .mission'); if(ms && window.Missions) ms.outerHTML=Missions.strip(L.unit, progress, L.level);
   showWin(stars, used, target, promoted);
 }
+// ---------- open challenges (challenges.js) ----------
+// Hints open one at a time: the first after CH_HINT_AT runs that did not work, the next after CH_HINT_AT more.
+// Repeated blocks open a loop nudge right away, because that is the moment to think about a loop.
+let chFails=0, chRan=false;   // chRan: the loop nudge waits for the first run, so it does not interrupt planning
+const CH_HINT_AT=2;
+function chLoopWord(unit){ return unit>=26 ? 'a loop (or a list loop)' : unit>=17 ? 'a loop or a function' : unit>=4 ? 'a repeat or repeat until block' : 'a repeat block' }
+function chShort(list){ return list.map(n=>BLOCKS[n.type] ? BLOCKS[n.type].label.replace(' …','') : n.type).join(', ') }
+function renderChHint(){
+  const box=$('#chHint'); if(!box || !L || !L.challenge) return;
+  const open=Math.min(L.hints.length, Math.floor(chFails/CH_HINT_AT));
+  const rep = chRan ? repeatedRun(program) : null;
+  const parts=[];
+  if(rep) parts.push(`<p>🔁 <b>Same blocks again and again?</b> Your program has <i>${esc(chShort(rep))}</i> more than once in a row. Could ${chLoopWord(L.unit)} do that for you?</p>`);
+  L.hints.slice(0,open).forEach((t,i)=>parts.push(`<p>💡 <b>Hint ${i+1}:</b> ${t}</p>`));
+  box.classList.toggle('open', parts.length>0);
+  box.innerHTML = parts.length ? parts.join('')
+    : `<p class="muted">💡 Hints stay hidden so you can think it through. ${chFails? `One more try that does not work and a hint opens.` : `If you get stuck after a couple of tries, a hint opens here.`}</p>`;
+}
+function challengeSolved(){
+  const used=countBlocks(), key=L.n, first=!bonus[key];
+  bonus[key]=true; store.set('bonus',bonus);
+  setFb('info','Challenge solved! Press Run again to watch it.');
+  const cd=document.querySelector('.dot.chal'); if(cd) cd.classList.add('done');
+  const rep=repeatedRun(program);
+  let msg = `You planned your own way and solved it with ${used} block${used===1?'':'s'}.`;
+  if(used<L.best) msg+=` That beats our best of ${L.best}. Amazing!`;
+  else if(used===L.best) msg+=` That matches our best program.`;
+  else msg+=` Our best is ${L.best} blocks. Can you find a shorter way?`;
+  if(rep && used>L.best) msg+=` Tip: <i>${esc(chShort(rep))}</i> shows up more than once in a row. Could ${chLoopWord(L.unit)} do that for you?`;
+  const nextU = UNITS.find(u=>u.n===L.unit+1);
+  const nextL = nextU ? levelsOf(curLevel, nextU.n)[0] : null;
+  const m=$('#modal');
+  m.innerHTML=`<div class="scrim"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="wt">
+    <h2 id="wt">🎯 Challenge complete!</h2>
+    <p>${msg}</p>
+    ${first?'<p style="color:var(--muted);font-size:15px">Open challenges are bonus work. They do not change your stars, so try other ways as often as you like.</p>':''}
+    <div class="acts"><button class="btn" id="again">Try again</button><button class="btn" id="mapBtn2">Course map</button>${nextL && !isLocked(nextU.n)?`<button class="btn primary" id="nextBtn">Lesson ${nextU.n}</button>`:''}</div></div></div>`;
+  const close=()=>{ m.innerHTML='' };
+  $('#again').onclick=()=>{ close(); world.reset() };
+  $('#mapBtn2').onclick=()=>{ close(); location.hash='home' };
+  const nb=$('#nextBtn'); if(nb){ nb.onclick=()=>{ close(); location.hash='puzzle-'+nextL.n }; nb.focus() } else $('#mapBtn2').focus();
+}
 let missionBefore=0, coinsBefore=0;
 function openShop(){
   if(!window.Garage) return;
   const m=$('#modal');
   m.innerHTML=`<div class="scrim"><div class="dialog gshop-dlg" role="dialog" aria-modal="true" aria-labelledby="gst"><h2 id="gst" style="font-size:26px">🛒 Rover shop</h2><div id="gbox"></div><div class="acts" style="margin-top:14px"><button class="btn primary" id="gsClose">Done</button></div></div></div>`;
   Garage.render($('#gbox'), progress);
-  $('#gsClose').onclick=()=>{ m.innerHTML=''; if(!location.hash.startsWith('#puzzle-')) showHome(); else if(world) Garage.dress(world.rover, world.rover.querySelector('.rover-in')) };
+  $('#gsClose').onclick=()=>{ m.innerHTML=''; if(!location.hash.startsWith('#puzzle-') && !location.hash.startsWith('#challenge-')) showHome(); else if(world) Garage.dress(world.rover, world.rover.querySelector('.rover-in')) };
   $('#gsClose').focus();
 }
 function openMedalBook(){
@@ -1400,6 +1484,7 @@ function showWin(stars, used, target, promoted){
             : `You solved it with ${used} blocks. Can you do it in ${target}? Match the goal for 3 stars${stars===1?` (${target+STAR2_SLACK} blocks gets 2)`:''}.`;
   const mc=world.m.coins;
   if(mc) msg += world.coins===mc ? (mc>1?` Bonus: you grabbed all ${mc} coins!`:' Bonus: you grabbed the coin!') : ` Bonus coins: ${world.coins} of ${mc}. Go back for the rest if you like a challenge.`;
+  const chEnd = (last||unitEnd) && challengeOf(L.unit) && !bonus[challengeKey(L.unit)] ? challengeOf(L.unit) : null;
   const extra = last ? ` Lesson ${L.unit} complete!${UPCOMING.length?` More lessons are coming soon: ${UPCOMING.map(u=>u.title).join(', ')}.`:' You finished the whole course!'}` : unitEnd ? ` Lesson ${L.unit} complete. Next up: Lesson ${L.unit+1}, ${UNITS[L.unit].title}.` : '';
   const cu=justCert; justCert=null;
   const certLine = cu ? `<p class="promo" style="display:block">🎓 <b>You finished Unit ${cu.u}!</b> <a href="certificate.html?unit=${cu.u}&level=${L.level}" target="_blank" rel="noopener">Get your certificate</a></p>` : '';
@@ -1416,6 +1501,7 @@ function showWin(stars, used, target, promoted){
     <p>${msg}${extra}</p>
     ${certLine}
     ${coinLine}
+    ${chEnd?`<p class="promo" style="display:block">🎯 <b>Ready for the open challenge?</b> “${esc(chEnd.title)}” gives you only a goal, no steps. <button type="button" class="linkbtn" id="chBtn">Try it</button></p>`:''}
     <div class="acts">${mDone&&window.MissionMovie?'<button class="btn" id="movieBtn">🎬 Watch the movie</button>':''}${mDone?'<button class="btn" id="medalBtn">🏅 Medal book</button>':''}<button class="btn" id="again">Try again</button><button class="btn primary" id="nextBtn">${last?'Back to course map':'Next puzzle'}</button></div></div></div>`;
   const close=()=>{ m.innerHTML='' };
   $('#again').onclick=()=>{ close(); world.reset(); if(L.drive){ program=[]; changed() } };
@@ -1425,6 +1511,7 @@ function showWin(stars, used, target, promoted){
   if(mDone && window.MissionMovie){ $('#movieBtn').onclick=()=>MissionMovie.play(movieUnit, movieLvl, {closeLabel:'Close'});
     MissionMovie.play(movieUnit, movieLvl, {onDone:()=>{ const b=$('#nextBtn'); if(b) b.focus() }}) }   // mission movie plays first (movie.js)
   if($('#shopBtn')) $('#shopBtn').onclick=openShop;
+  if($('#chBtn')){ const cu=L.unit; $('#chBtn').onclick=()=>{ close(); location.hash='challenge-'+cu } }
   if(window.Missions) Missions.animate(m);
   $('#nextBtn').focus();
 }
@@ -1561,7 +1648,7 @@ if(Cloud) Cloud.onChange(c=>{
     try{ Object.entries(JSON.parse(p.programs||'{}')).forEach(([n,prog])=>{ if(!programs[n]||!programs[n].length) programs[n]=prog }) }catch(e){}
     if(window.Garage){ if(owner && owner!==u.uid) Garage.reset(); Garage.mergeCloud(p.garage) }
     store.set('owner',u.uid); store.set('progress',progress); store.set('bonus',bonus); store.set('programs',programs);
-    if(location.hash==='#duel') showDuel(); else if(location.hash==='#race') showRace(); else if(location.hash==='#tourney') showTourney(); else if(!location.hash.startsWith('#puzzle-')) showHome();
+    if(location.hash==='#duel') showDuel(); else if(location.hash==='#race') showRace(); else if(location.hash==='#tourney') showTourney(); else if(!location.hash.startsWith('#puzzle-') && !location.hash.startsWith('#challenge-')) showHome();
     if(joinParam && p.classCode!==joinParam && !Cloud.isStudentLogin(u) && !(c.profileFailed && p.classCode)) openJoin(joinParam);
   }
   if(!u && lastUid){ lastUid=null; store.clear(); progress={}; bonus={}; programs={}; route() }
