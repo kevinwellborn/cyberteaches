@@ -337,6 +337,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 .jb-count{display:flex;align-items:baseline;gap:10px}
 .jb-count b{font:800 34px/1 var(--f-h);color:var(--teal)}
 .jb-count span{font-weight:600;color:var(--ink)}
+.jb-count #jbAbroad{font-weight:500;color:var(--muted,#475569)}
 .jb-cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;flex:2 1 460px;justify-content:flex-end}
 .jb-cta p{margin:0;color:var(--ink-2);font-size:15px;flex:1 1 320px}
 </style>
@@ -512,7 +513,8 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     // Reach strip under the hero (Kevin 2026-12-19: show states, not the teacher count, for now).
     if (names.length >= MIN_STATES) {
       document.getElementById('jbStates').textContent = names.length;
-      if (num(f.outside)) document.getElementById('jbAbroad').textContent = ', and abroad';
+      // Places of approved teachers outside the US, checked from approval emails 2026-12-19. Add new ones here.
+      if (num(f.outside)) document.getElementById('jbAbroad').textContent = ', plus teachers in the United Kingdom, China, Hong Kong, Taiwan, Jordan, Bulgaria and Ecuador';
       document.getElementById('joinband').hidden = false;
     }
     if (names.length < MIN_STATES) return;
