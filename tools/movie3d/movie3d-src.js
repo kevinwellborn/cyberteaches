@@ -291,8 +291,8 @@ function play(unit, level, opts={}){
     if(t<3){ const k=t/3; camPos.set(lerp(-90,-72,k), lerp(22,10,k), lerp(30,18,k)); look.set(lerp(-40,-58,k), lerp(9,3,k), 0) }
     else if(t<7.5){ const k=smooth(3,7.5,t); camPos.set(x - lerp(9,6,k), h + lerp(4,2.4,k), lerp(6,3.5,k)); look.set(x+3, h+1, 0) }
     else if(t<11){ const k=smooth(7.5,11,t); camPos.set(x + lerp(6,10,k), h + .9, lerp(-4,-6,k)); look.set(x, h+1.2, 0) }
-    else { const a = -2.3 + (t-11)*.2, up = U.launch ? Math.min(30, U.launch.position.y*.8) : 0, far = U.launch ? 17 + up*.4 : orbitFar;
-      camPos.set(29 + Math.cos(a)*far, (U.launch ? 6 : orbitUp) + (t-11)*.5 + up*.3, -1 + Math.sin(a)*far); look.set(31, (U.launch ? 2.2 : orbitLook) + up, -1) }
+    else { const a = -2.3 + (t-11)*.2, up = U.launch ? Math.min(30, U.launch.position.y*.8) : 0, far = U.launch ? 22 + up*.7 : orbitFar;
+      camPos.set(29 + Math.cos(a)*far, (U.launch ? 6 : orbitUp) + (t-11)*.5 + up*.3, -1 + Math.sin(a)*far); look.set(31, (U.launch ? 5 : orbitLook) + up, -1) }
     camera.position.copy(camPos); camera.lookAt(look);
     sunL.position.set(x+25, 40, 70); sunL.target.position.set(x, 0, 0);
     renderer.render(scene, camera);
