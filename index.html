@@ -277,13 +277,76 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 @media (max-width:760px){ .split{grid-template-columns:1fr} }
 @media (prefers-color-scheme:dark){ .pick.class .go{color:#A5B4FC} .pick.self .go{color:#FBBF24} }
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} .card,.frame{transition:none} }
+
+/* Organized home (2026-12-19): Who are you doors, one course map with a Classroom / Self-study filter, practice strip. */
+.anchor{display:block;position:relative;top:-90px;visibility:hidden;height:0}
+.doors .card{border-top:4px solid var(--c)}
+.dlinks{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:6px}
+.dlinks a{font-weight:600;color:var(--c);font-size:15px}.dlinks a:not(.go){color:var(--ink-2);font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.mtop{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.mtop .head{margin:0}
+.mfilter{display:inline-flex;flex-wrap:wrap;gap:4px;padding:5px;background:var(--panel-2);border-radius:12px}
+.mfilter button{min-height:42px;padding:0 16px;border:0;border-radius:9px;background:transparent;color:var(--ink-2);font:600 14px var(--f-b);cursor:pointer}
+.mfilter button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(15,30,46,.15)}
+.mlegend{display:flex;flex-wrap:wrap;gap:10px 28px;font-size:14px;color:var(--muted);margin:0 0 26px}
+.mlegend > span{flex:1 1 320px}.mlegend .kind{margin-right:6px}
+.mrow{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;margin-top:22px;scroll-margin-top:90px;box-shadow:var(--shadow);border-top:5px solid var(--c)}
+.mhead{display:flex;gap:16px;align-items:flex-start;padding:18px 22px;background:color-mix(in srgb,var(--c) 7%,var(--panel));border-bottom:1px solid var(--line)}
+.mhead h3{font-size:22px;margin:2px 0 4px}.mhead p{margin:0;color:var(--muted);font-size:14px}
+.msteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mstep{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0;position:relative}
+.mstep + .mstep{border-left:1px solid var(--line)}
+.mstep + .mstep::before{content:"→";position:absolute;left:-9px;top:14px;background:var(--panel);color:var(--c);font-weight:800;line-height:1}
+.mlabel{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c)}
+.mc{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;background:var(--panel);transition:opacity .2s}
+.mc h4{margin:0;font:700 17px/1.25 var(--f-h);color:var(--ink)}
+.mc p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}
+.eds{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ed{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:999px;font-weight:700;font-size:13px;color:#fff}
+.ed.class{background:#4338CA}.ed.self{background:#B45309}.ed:hover{filter:brightness(1.12)}
+#courses[data-show="class"] .mc:not([data-kinds~="class"]),#courses[data-show="self"] .mc:not([data-kinds~="self"]){opacity:.3}
+#courses[data-show="class"] .ed.self,#courses[data-show="self"] .ed.class{display:none}
+.mcompare{margin:22px 0 0;color:var(--muted)}.mcompare a{color:var(--teal);font-weight:700}
+#courses .compare{margin-top:28px;padding:0}
+.compare summary{cursor:pointer;list-style:none;padding:20px 26px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.compare summary::-webkit-details-marker{display:none}
+.compare summary::after{content:"Compare ▾";flex:none;font-weight:700;color:var(--teal);font-size:15px}
+.compare[open] summary::after{content:"Close ▴"}
+.compare[open] > :not(summary){margin-left:26px;margin-right:26px}.compare[open] .tablewrap{margin-bottom:24px}
+.practice{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.practice .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;padding-top:44px;padding-bottom:44px}
+.practice h2{font-size:26px;margin-top:6px}
+.practice .chips{display:flex;flex-wrap:wrap;gap:10px;flex:1 1 520px}
+.practice .chips a{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:500;font-size:15px}
+.practice .chips a:hover{border-color:var(--teal);color:var(--teal)}
+@media (max-width:900px){ .msteps{grid-template-columns:minmax(0,1fr)} .mstep + .mstep{border-left:0;border-top:1px solid var(--line)} .mstep + .mstep::before{content:"↓";left:18px;top:-10px;padding:0 6px} }
+@media (prefers-reduced-motion: reduce){ .mc{transition:none} }
+
+/* Hero picture (Kevin 2026-12-19): AP Cybersecurity Teacher Edition cover over a darkened cyber lab photo. Not an ad: it links to the free Classroom Edition. */
+.hero{background:linear-gradient(90deg,rgba(11,27,46,.94) 0%,rgba(11,27,46,.82) 45%,rgba(11,27,46,.45) 100%),url(img/home/hero-cyber-lab.webp) center/cover no-repeat}
+.hero .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}
+.tebook{display:block;justify-self:center;width:min(380px,100%);transform:perspective(1400px) rotateY(-14deg) rotateX(3deg);box-shadow:-2px 0 0 rgba(255,255,255,.15),30px 40px 70px rgba(0,0,0,.55);border-radius:4px 10px 10px 4px;overflow:hidden;transition:transform .25s}
+.tebook:hover{transform:perspective(1400px) rotateY(-6deg)}
+.tebook img{display:block;width:100%;height:auto}
+@media (max-width:980px){ .hero .wrap{grid-template-columns:minmax(0,1fr)} .tebook{width:min(260px,70%);transform:none} .hero{background:linear-gradient(180deg,rgba(11,27,46,.92),rgba(11,27,46,.86)),url(img/home/hero-cyber-lab.webp) center/cover no-repeat} }
+@media (prefers-reduced-motion: reduce){ .tebook{transition:none} }
+
+/* Reach strip (Kevin 2026-12-19): live state count from the public, counts-only stats/usMap document. Hidden until it loads. */
+.joinband{background:var(--panel);border-bottom:1px solid var(--line)}
+.joinband .wrap{display:flex;flex-wrap:wrap;gap:14px 36px;align-items:center;padding-top:22px;padding-bottom:22px}
+.jb-count{display:flex;align-items:baseline;gap:10px}
+.jb-count b{font:800 34px/1 var(--f-h);color:var(--teal)}
+.jb-count span{font-weight:600;color:var(--ink)}
+.jb-count #jbAbroad{font-weight:500;color:var(--muted,#475569)}
+.jb-cta{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;flex:2 1 460px;justify-content:flex-end}
+.jb-cta p{margin:0;color:var(--ink-2);font-size:15px;flex:1 1 320px}
 </style>
 <script async src="/analytics.js?v=2"></script>
-<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=9"><script defer src="/assets/site-nav.js?v=9"></script><!--/ct-nav-head-->
+<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=10"><script defer src="/assets/site-nav.js?v=10"></script><!--/ct-nav-head-->
 </head><body>
 <a class="skip" href="#main">Skip to main content</a>
 
-<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd"><summary>Courses</summary><div class="ctn-panel ctn-wide"><div class="ctn-group ctn-class"><h3>Classroom courses<small>For teachers and their classes</small></h3><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/apcsp/">AP CSP Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/apcsa/">AP CSA Classroom Edition<small>Java challenges, dashboard, teacher kit</small></a><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition<small>USAAIO Round 1 prep, real Python</small></a><a href="/academy/aiexplorers/">AI Explorers Classroom Edition<small>Middle school AI, grades 6 to 8</small></a><a href="/academy/apnetworking/">AP Networking Classroom Edition<small>Challenges, dashboard, teacher kit</small></a><a href="/academy/digcit/">Digital Citizenship Classroom Edition<small>Middle school online safety and media literacy</small></a><a href="/academy/">Rover Coding<small>Block coding puzzles</small></a><a href="/academy/python/">Python Quest<small>Type real Python</small></a><a href="/app-builder/">App Builder<small>Build your own app</small></a></div><div class="ctn-group ctn-self"><h3>Self-study courses<small>Learn on your own, at your pace</small></h3><a href="/apcybersecurity/">AP Cybersecurity (self-study)<small>Videos and labs</small></a><a href="/apcsp/">AP CSP (self-study)<small>Topic videos and study guide</small></a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking (self-study)<small>Labs, practice exams, syllabus</small></a><a href="/securityplus/">CompTIA Security+</a></div><div class="ctn-group"><h3>Practice and games<small>Use with either kind</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#courses">Courses by CTE pathway<small>Every course, step by step</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd"><summary>For teachers</summary><div class="ctn-panel"><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a><a href="/homeschool/">Homeschool</a><a href="/vocabulary/">Vocabulary lists</a></div></details><a class="" href="/cte/">For districts</a><details class="ctn-dd"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></div></details><a class="ctn-award" href="/award-tracker/"><img src="/award-tracker-icon.png" alt="" width="22" height="22">Award Tracker</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
+<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd"><summary>Courses</summary><div class="ctn-panel ctn-wide ctn-c4"><div class="ctn-group ctn-sw"><h3>Software and Systems<small>Pathway 1</small></h3><a href="/academy/">Rover Coding<small>Classroom · block coding</small></a><a href="/academy/python/">Python Quest<small>Classroom · real Python</small></a><a href="/app-builder/">App Builder<small>Classroom · build an app</small></a><a href="/academy/apcsp/">AP CSP<small>Classroom · Self-study</small></a><a href="/academy/apcsa/">AP CSA (Java)<small>Classroom · Self-study</small></a></div><div class="ctn-group ctn-cy"><h3>Cybersecurity<small>Pathway 2</small></h3><a href="/academy/digcit/">Digital Citizenship<small>Classroom · middle school</small></a><a href="/academy/apnetworking/">AP Networking<small>Classroom · Self-study</small></a><a href="/academy/apcyber/">AP Cybersecurity<small>Classroom · Self-study</small></a><a href="/securityplus/">CompTIA Security+<small>Self-study · certification</small></a></div><div class="ctn-group ctn-ai"><h3>Artificial Intelligence<small>Pathway 3</small></h3><a href="/academy/aiexplorers/">AI Explorers<small>Classroom · Self-study</small></a><a href="/academy/aiolympiad/">AI Olympiad prep<small>Classroom · Self-study</small></a><a href="/#courses">All courses on one map<small>Every pathway, step by step</small></a></div><div class="ctn-group"><h3>Practice<small>Use with any course</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd"><summary>For teachers</summary><div class="ctn-panel"><div class="ctn-group"><h3>Teach</h3><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a></div><div class="ctn-group"><h3>Plan</h3><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/vocabulary/">Vocabulary lists</a></div><div class="ctn-group"><h3>More</h3><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/homeschool/">Homeschool</a></div></div></details><a class="" href="/cte/">For schools</a><details class="ctn-dd"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a><a href="/congressional-award-tracker/">Congressional Award Tracker<small>Free app for students</small></a></div></details><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
 <div class="announce">New: free CTE pathway pilots for schools and districts. <a href="cte/">See the pathways</a></div>
 
 
@@ -293,10 +356,15 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     <span class="pill"><i></i>Free CTE curriculum for schools and districts</span>
     <h1>Career-ready cybersecurity and coding, <em>taught clearly.</em></h1>
     <p>Complete CTE pathways in cybersecurity, software development and networking, from a first block-coding lesson to AP courses and CompTIA Security+ certification prep. Lesson plans, hands-on labs and a live Teacher Dashboard, from a computer science teacher.</p>
-    <div class="ctas"><a class="btn primary" href="#pathways">Explore CTE pathways</a><a class="btn ghost" href="cte/#pilot">Request a free district pilot →</a></div>
-    <div class="trust"><span><b>Industry certification</b> prep</span><span>Fits <b>California ICT</b> pathways</span><span>Grades <b>6 to 12</b></span></div>
+    <div class="ctas"><a class="btn primary" href="#courses">See all courses</a><a class="btn ghost" href="#who">Not sure where to start? →</a></div>
+    <div class="trust"><span><b>Industry certification</b> prep</span><span>Fits CTE pathways in <b>every state</b></span><span>Grades <b>6 to 12</b></span></div>
   </div>
-  <a class="frame" href="academy/" aria-label="Open CyberTeaches Academy"><span class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">cyberteaches.com/academy</span></span><img src="img/home/academy-puzzle.png" alt="A rover coding puzzle in CyberTeaches Academy: drag blocks like move forward and repeat to collect crystals" width="1400" height="536"></a>
+  <a class="tebook" href="academy/apcyber/" aria-label="AP Cybersecurity Classroom Edition"><img src="img/home/ap-cyber-teacher-edition.webp" alt="Cover of CyberTeaches Guide to AP Cybersecurity, Teacher Edition, by Kevin Wellborn" width="760" height="986"></a>
+</div></section>
+
+<section class="joinband" id="joinband" hidden aria-label="Where teachers use CyberTeaches"><div class="wrap">
+  <div class="jb-count"><b id="jbStates">0</b><span>states where teachers already use CyberTeaches<span id="jbAbroad"></span></span></div>
+  <div class="jb-cta"><p><b>Made by a classroom teacher, shaped by teacher feedback.</b> Apply today for free access to every course, lesson plan, slide deck and answer key. Always up to date, with new lessons and materials added every week.</p><a class="btn primary" href="academy/teacher.html">Request free teacher access</a></div>
 </div></section>
 
 <div class="stats"><div class="wrap">
@@ -306,15 +374,75 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
   <div class="stat"><b>43</b><span>Hands-on labs</span></div>
 </div></div>
 
-<section class="block mapblock" id="usmap" hidden><div class="wrap">
-  <div class="usmap">
-    <div class="usmap-text"><h3>Teachers across the country</h3><p>Teachers across the country have already started using CyberTeaches in their classrooms.</p><p class="usmap-thanks">We are growing every day. Thank you to every teacher who has joined us. Happy teaching, and enjoy bringing computer science and cybersecurity to your students with CyberTeaches!</p><p class="usmap-note">Colored states show where verified teachers use CyberTeaches.</p></div>
-    <div class="usmap-svg" id="usmapSvg" role="img"></div>
+<section class="block who" id="who"><div class="wrap">
+  <div class="head"><span class="eyebrow">Start here</span><h2>Who are you?</h2><p>Pick one. Each door opens a page with just what you need.</p></div>
+  <div class="grid four doors">
+    <div class="card" style="--c:var(--c-cyber)"><span class="tag">Teachers</span><h3>I teach a class</h3><p>Make a class, pick a course, and get lesson plans, slides, answer keys and a live Teacher Dashboard.</p><div class="dlinks"><a class="go" href="teachers/">Teacher start page →</a><a href="academy/teacher.html">Teacher Dashboard</a></div></div>
+    <div class="card" style="--c:var(--c-acad)"><span class="tag">Students</span><h3>I'm a student</h3><p>Have a class code from your teacher? Join your class. No code yet? Rover Lessons 1-6 and Python Quest Unit 1 are free.</p><div class="dlinks"><a class="go" href="academy/?join=1">Join a class →</a><a href="learn-to-code/">Learn to code</a><a href="learn-cybersecurity/">Learn cybersecurity</a></div></div>
+    <div class="card" style="--c:var(--c-award)"><span class="tag">Families</span><h3>We homeschool</h3><p>A self-paced, self-grading sequence from middle school coding to AP, with a free parent dashboard.</p><div class="dlinks"><a class="go" href="homeschool/">Start at home →</a></div></div>
+    <div class="card" style="--c:var(--c-sec)"><span class="tag">Schools and districts</span><h3>I run a CTE program</h3><p>Full pathway sequences, standards maps, student privacy details and a free district pilot.</p><div class="dlinks"><a class="go" href="cte/">For schools and districts →</a><a href="cte/#pilot">Request a free pilot</a></div></div>
   </div>
 </div></section>
 
+<section class="block" id="courses"><div class="wrap">
+  <span class="anchor" id="pathways"></span>
+  <div class="mtop">
+    <div class="head"><span class="eyebrow">All courses</span><h2>One map of every course</h2><p>Every course belongs to a career pathway. Take the steps in order, from a first course in middle school to an AP exam or an industry certification. Each card shows how you can take it.</p></div>
+    <div class="mfilter" role="group" aria-label="Show courses for"><button type="button" data-f="all" aria-pressed="true">All courses</button><button type="button" data-f="class" aria-pressed="false">I teach a class</button><button type="button" data-f="self" aria-pressed="false">I learn on my own</button></div>
+  </div>
+  <span class="anchor" id="classroom"></span><span class="anchor" id="self-study"></span>
+  <div class="mlegend"><span><span class="kind class">Classroom</span> The teacher makes a class, students join with a code, and the teacher sees progress on the Teacher Dashboard. Comes with a teacher kit.</span><span><span class="kind self">Self-study</span> Learn on your own at your pace. No class code needed. Great for exam prep.</span></div>
+<section class="mrow" id="pw-software" style="--c:var(--c-acad)" aria-labelledby="pw-software-h"><span class="anchor" id="pws-software"></span><div class="mhead"><span class="pwnum">1</span><div><span class="pwict">Career cluster: Information Technology · Software development</span><h3 id="pw-software-h">Software and Systems Development</h3><p><b>Careers:</b> Software developer · App developer · Web developer · <b>Goal:</b> AP CSP and AP CSA exams</p></div></div><div class="msteps"><div class="mstep"><span class="mlabel">Step 1 · Intro</span><div class="mc" data-kinds="class"><h4>Rover Coding</h4><p>Block-coding puzzles with loops, conditions, variables and functions. 28 lessons, 840 puzzles in 3 levels. Lessons 1-6 free.</p><div class="eds"><a class="ed class" href="/academy/">Classroom<span aria-hidden="true">&nbsp;→</span></a></div></div><div class="mc" data-kinds="class"><h4>Python Quest</h4><p>Type real Python to guide an explorer through a jungle temple. 21 lessons in 7 units. Unit 1 free.</p><div class="eds"><a class="ed class" href="/academy/python/">Classroom<span aria-hidden="true">&nbsp;→</span></a></div></div></div><div class="mstep"><span class="mlabel">Step 2 · Concentrator</span><div class="mc" data-kinds="class"><h4>App Builder</h4><p>Find a real problem and build your own app, with a Congressional App Challenge track.</p><div class="eds"><a class="ed class" href="/app-builder/">Classroom<span aria-hidden="true">&nbsp;→</span></a></div></div><div class="mc" data-kinds="class self"><h4>AP CSP</h4><p>All five Big Ideas: code challenges, find-the-bug puzzles and projects up to the Create task.</p><div class="eds"><a class="ed class" href="/academy/apcsp/">Classroom<span aria-hidden="true">&nbsp;→</span></a><a class="ed self" href="/apcsp/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div></div><div class="mstep"><span class="mlabel">Step 3 · Capstone</span><div class="mc" data-kinds="class self"><h4>AP CSA (Java)</h4><p>Objects, loops, classes, arrays, ArrayLists and recursion, with Java tracing challenges and practice exams.</p><div class="eds"><a class="ed class" href="/academy/apcsa/">Classroom<span aria-hidden="true">&nbsp;→</span></a><a class="ed self" href="/apcsa/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div></div></div></section>
+<section class="mrow" id="pw-cyber" style="--c:var(--c-cyber)" aria-labelledby="pw-cyber-h"><span class="anchor" id="pws-cyber"></span><div class="mhead"><span class="pwnum">2</span><div><span class="pwict">Career cluster: Information Technology · Networking and cybersecurity</span><h3 id="pw-cyber-h">Cybersecurity</h3><p><b>Careers:</b> Security analyst · Network technician · IT security specialist · <b>Goal:</b> AP Networking and AP Cybersecurity exams · CompTIA Security+</p></div></div><div class="msteps"><div class="mstep"><span class="mlabel">Step 1 · Intro</span><div class="mc" data-kinds="class"><h4>Digital Citizenship</h4><p>Middle school online safety, privacy, passwords, phishing, kindness online and media literacy.</p><div class="eds"><a class="ed class" href="/academy/digcit/">Classroom<span aria-hidden="true">&nbsp;→</span></a></div></div><div class="mc" data-kinds="class self"><h4>AP CSP</h4><p>The same AP CSP course as in the Software pathway: data, algorithms and how the Internet works.</p><div class="eds"><a class="ed class" href="/academy/apcsp/">Classroom<span aria-hidden="true">&nbsp;→</span></a><a class="ed self" href="/apcsp/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div></div><div class="mstep"><span class="mlabel">Step 2 · Concentrator</span><div class="mc" data-kinds="class self"><h4>AP Networking</h4><p>How networks connect devices and move data, from Wi-Fi to IP addresses, routing and troubleshooting labs.</p><div class="eds"><a class="ed class" href="/academy/apnetworking/">Classroom<span aria-hidden="true">&nbsp;→</span></a><a class="ed self" href="/networking/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div><div class="mc" data-kinds="class self"><h4>AP Cybersecurity</h4><p>All 5 College Board units with hands-on labs, case files, Capture the Flags and practice exams.</p><div class="eds"><a class="ed class" href="/academy/apcyber/">Classroom<span aria-hidden="true">&nbsp;→</span></a><a class="ed self" href="/apcybersecurity/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div></div><div class="mstep"><span class="mlabel">Step 3 · Capstone</span><div class="mc" data-kinds="self"><h4>CompTIA Security+</h4><p>Prep for the SY0-801 certification exam, domain by domain. Students in a class can use it on their own.</p><div class="eds"><a class="ed self" href="/securityplus/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div></div></div></section>
+<section class="mrow" id="pw-ai" style="--c:var(--c-sec)" aria-labelledby="pw-ai-h"><span class="anchor" id="pws-ai"></span><div class="mhead"><span class="pwnum">3</span><div><span class="pwict">Career cluster: Information Technology · Data and AI</span><h3 id="pw-ai-h">Artificial Intelligence</h3><p><b>Careers:</b> Machine learning engineer · Data scientist · AI researcher · <b>Goal:</b> USA AI Olympiad (competition)</p></div></div><div class="msteps"><div class="mstep"><span class="mlabel">Step 1 · Intro</span><div class="mc" data-kinds="class self"><h4>AI Explorers</h4><p>Middle school AI: how computers learn from examples, why good data matters, and pictures as numbers. No coding to start.</p><div class="eds"><a class="ed class" href="/academy/aiexplorers/">Classroom<span aria-hidden="true">&nbsp;→</span></a><a class="ed self" href="/ai-explorers/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div></div><div class="mstep"><span class="mlabel">Step 2 · Bridge</span><div class="mc" data-kinds="class"><h4>Python Quest</h4><p>The same Python Quest as in the Software pathway. AI Olympiad uses real Python.</p><div class="eds"><a class="ed class" href="/academy/python/">Classroom<span aria-hidden="true">&nbsp;→</span></a></div></div></div><div class="mstep"><span class="mlabel">Step 3 · Advanced</span><div class="mc" data-kinds="class self"><h4>AI Olympiad prep</h4><p>Get ready for USA AI Olympiad Round 1: Python, data and the math behind machine learning.</p><div class="eds"><a class="ed class" href="/academy/aiolympiad/">Classroom<span aria-hidden="true">&nbsp;→</span></a><a class="ed self" href="/ai-olympiad/">Self-study<span aria-hidden="true">&nbsp;→</span></a></div></div></div></div></section>
+  <details class="compare" id="compare">
+    <summary><h3>Classroom Edition or self-study: which one is for me?</h3></summary>
+    <p>AP Cybersecurity, AP CSP, AP Networking, AI Olympiad and AI Explorers come in both kinds. They cover the same AP topics, but they are made for different people.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th scope="col"></th><th scope="col"><span class="kind class">Classroom Edition</span></th><th scope="col"><span class="kind self">Self-study course</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Made for</th><td>A teacher and their class</td><td>One learner on their own</td></tr>
+        <tr><th scope="row">Each lesson</th><td>Hands-on challenges with stars, ranks and scores</td><td>Reading, videos, quick checks and labs</td></tr>
+        <tr><th scope="row">Teacher Dashboard</th><td>Yes: progress, lesson locks, unit reviews, certificates</td><td>No</td></tr>
+        <tr><th scope="row">Teacher kit</th><td>Lesson plans, slides, ELL classwork, locked answer keys</td><td>No</td></tr>
+        <tr><th scope="row">Sign-in</th><td>Students join a class with a code (first unit free to try)</td><td>Optional, only to save progress</td></tr>
+        <tr><th scope="row">Price</th><td>Free</td><td>Free</td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</div></section>
+<script>
+// Course map filter: All / I teach a class / I learn on my own. Old links /#classroom and /#self-study still work.
+(function(){
+  var box = document.getElementById('courses'), btns = box.querySelectorAll('.mfilter button');
+  function set(f){ box.setAttribute('data-show', f); btns.forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false') }) }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-f')) }) });
+  function fromHash(){ var h = location.hash; if (h === '#compare') document.getElementById('compare').open = true; if (h === '#classroom' || /^#pw-/.test(h)) set(h === '#classroom' ? 'class' : 'all'); else if (h === '#self-study' || /^#pws-/.test(h)) set('self') }
+  fromHash(); window.addEventListener('hashchange', fromHash);
+})();
+</script>
+
+<section class="practice" id="practice"><div class="wrap">
+  <div><span class="eyebrow">Practice and games</span><h2>Practice for any course</h2></div>
+  <div class="chips"><a href="apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="apcsp/exam/">AP CSP practice exam</a><a href="apcsa/exam/">AP CSA practice exams</a><a href="apcybersecurity/cyber-range/">Cyber range</a><a href="academy/quiz/">Join Quiz Battle</a><a href="vocabulary/">Vocabulary lists</a></div>
+</div></section>
+
+<section class="block teach" id="teachers"><div class="wrap">
+  <div>
+    <span class="eyebrow">For teachers</span>
+    <h2>Everything you need to run the class</h2>
+    <div class="feat">
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><h3>Live Teacher Dashboard</h3><p>See every student's score for each lesson, class leaderboards and ranks. Lock lessons and set a level for each class or student.</p></div></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><div><h3>Ready-made lesson materials</h3><p>Slides, classwork, digital classwork for Google Classroom, and lesson plans with CSTA, California CTE and WIDA standards for every Academy lesson.</p></div></div>
+      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h3>Quiz Battle and Duels</h3><p>Run a live quiz game on the projector, and let students race each other in head-to-head coding duels.</p></div></div>
+    </div>
+    <div class="ctas"><a class="btn primary" href="academy/teacher.html">Open the Teacher Dashboard</a><a class="btn line" href="teachers/">Teacher guide</a><a class="btn line" href="academy/resources/">See teacher resources</a></div>
+  </div>
+  <div class="shot"><img src="img/home/teacher-dashboard.png" alt="Teacher Dashboard showing a class leaderboard and the Duel scoreboard" width="1280" height="580" loading="lazy"></div>
+</div></section>
+
 <section class="block vidblock" id="intro-videos"><div class="wrap">
-  <div class="head"><span class="eyebrow">Watch</span><h2>See our newest courses in a few minutes</h2><p>Short intro videos for teachers, students and families. Press play right here, then open the course.</p></div>
+  <div class="head"><span class="eyebrow">Watch</span><h2>See the courses in a few minutes</h2><p>Short intro videos for teachers, students and families. Press play right here, then open the course.</p></div>
   <!-- To add an intro video, put its 11-character YouTube id in data-yt. Empty = "coming soon". Embeds use youtube-nocookie (Academy has under-13 users). -->
   <div class="vtiles">
     <div class="vtile" id="classroom-video">
@@ -341,384 +469,11 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 </div></section>
 <script>document.querySelectorAll('#intro-videos .vid[data-yt]').forEach(function(v){var id=v.getAttribute('data-yt');if(!/^[\w-]{11}$/.test(id))return;var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id;f.title=v.getAttribute('data-title')||'Course intro video';f.allow='accelerometer; encrypted-media; picture-in-picture';f.allowFullscreen=true;f.loading='lazy';v.innerHTML='';v.appendChild(f)})</script>
 
-<section class="block paths" id="pathways"><div class="wrap">
-  <div class="head"><span class="eyebrow">CTE pathways</span><h2>Three pathways, from first lesson to certification</h2><p>Every course belongs to a career pathway with introductory, concentrator and capstone steps, so schools can build a full CTE sequence. Pick a pathway and take the courses in order.</p></div>
-  <div class="grid">
-    <div class="card" style="--c:var(--c-acad)"><span class="tag">Software developer · App developer</span><h3>Software and Systems Development</h3>
-      <ol class="seq"><li><span>Step 1 · Intro</span><a href="academy/">Rover Coding</a>, then <a href="python/">Python Quest</a></li><li><span>Step 2 · Concentrator</span><a href="app-builder/">App Builder</a> and <a href="academy/apcsp/">AP CSP</a></li><li><span>Step 3 · Capstone</span><a href="academy/apcsa/">AP CSA (Java)</a></li></ol>
-      <div class="facts"><span>Goal: <b>AP CSP and AP CSA exams</b></span><a class="go" href="#pw-software">All courses in this pathway ↓</a></div></div>
-    <div class="card" style="--c:var(--c-cyber)"><span class="tag">Security analyst · Network technician</span><h3>Cybersecurity</h3>
-      <ol class="seq"><li><span>Step 1 · Intro</span><a href="academy/digcit/">Digital Citizenship</a>, then <a href="academy/apcsp/">AP CSP</a></li><li><span>Step 2 · Concentrator</span><a href="academy/apnetworking/">AP Networking</a></li><li><span>Step 3 · Concentrator</span><a href="academy/apcyber/">AP Cybersecurity</a></li><li><span>Step 4 · Capstone</span><a href="securityplus/">CompTIA Security+ prep</a></li></ol>
-      <div class="facts"><span>Certification: <b>Security+</b></span><a class="go" href="#pw-cyber">All courses in this pathway ↓</a></div></div>
-    <div class="card" style="--c:var(--c-sec)"><span class="tag">Data scientist · Machine learning</span><h3>Artificial Intelligence</h3>
-      <ol class="seq"><li><span>Step 1 · Intro</span><a href="academy/aiexplorers/">AI Explorers</a></li><li><span>Step 2 · Bridge</span><a href="python/">Python Quest</a></li><li><span>Step 3 · Advanced</span><a href="academy/aiolympiad/">AI Olympiad prep</a></li></ol>
-      <div class="facts"><span>Goal: <b>USA AI Olympiad</b></span><a class="go" href="#pw-ai">All courses in this pathway ↓</a></div></div>
+<section class="block mapblock" id="usmap" hidden><div class="wrap">
+  <div class="usmap">
+    <div class="usmap-text"><h3>Teachers across the country</h3><p>Teachers across the country have already started using CyberTeaches in their classrooms.</p><p class="usmap-thanks">We are growing every day. Thank you to every teacher who has joined us. Happy teaching, and enjoy bringing computer science and cybersecurity to your students with CyberTeaches!</p><p class="usmap-note">Colored states show where verified teachers use CyberTeaches.</p></div>
+    <div class="usmap-svg" id="usmapSvg" role="img"></div>
   </div>
-  <div class="ctas" style="margin-top:24px"><a class="btn primary" href="#courses">See every course by pathway</a><a class="btn line" href="cte/">For CTE directors and districts</a><a class="btn line" href="cte/#pilot">Request a free pilot</a></div>
-</div></section>
-
-<section class="block who" id="who"><div class="wrap">
-  <div class="head"><span class="eyebrow">Start here</span><h2>Free computer science for every learner</h2></div>
-  <div class="grid four">
-    <a class="card" style="--c:var(--c-acad)" href="learn-to-code/"><h3>Students</h3><p>Coding games with blocks and real Python, from your first loop to AP CSP.</p><span class="go">Learn to code →</span></a>
-    <a class="card" style="--c:var(--c-cyber)" href="teachers/"><h3>Teachers</h3><p>Ready-to-teach curriculum with lesson plans, slides, standards and a live dashboard.</p><span class="go">For teachers →</span></a>
-    <a class="card" style="--c:var(--c-award)" href="homeschool/"><h3>Homeschool families</h3><p>A self-paced, self-grading sequence from middle school coding to AP, with a free parent dashboard.</p><span class="go">How to start at home →</span></a>
-    <a class="card" style="--c:var(--c-sec)" href="learn-cybersecurity/"><h3>Cybersecurity learners</h3><p>From phishing basics to AP Cybersecurity and the Security+ certification.</p><span class="go">Learn cybersecurity →</span></a>
-  </div>
-</div></section>
-
-<section class="block" id="courses"><div class="wrap">
-  <div class="head"><span class="eyebrow">Courses by CTE pathway</span><h2>Choose your pathway, then follow the steps</h2><p>Every course belongs to a career pathway. Take the steps in order, from a first introductory course to a capstone that ends with an AP exam or an industry certification. Students can start in middle school.</p></div>
-  <div class="split" aria-label="The two kinds of courses">
-    <a class="pick class" href="#classroom"><span class="kind class">Classroom</span><b>I teach a class</b><span>Class sign-in, Teacher Dashboard, lesson locks, lesson plans, slides and answer keys.</span><span class="go">See Classroom Editions ↓</span></a>
-    <a class="pick self" href="#self-study"><span class="kind self">Self-study</span><b>I am learning on my own</b><span>Start any time, go at your pace, no class code needed. Great for exam prep.</span><span class="go">See self-study courses ↓</span></a>
-  </div>
-
-  <div class="kindhead class" id="classroom"><span class="kind class">Classroom</span><h3>Classroom Editions: for teachers and their students</h3><p>The teacher makes a class on the Teacher Dashboard, students join with the class code, and the teacher sees everyone's progress. Each course comes with a teacher kit. Grouped by CTE pathway, in order.</p></div>
-  <nav class="pwnav" aria-label="CTE pathways"><a href="#pw-software" style="--c:var(--c-acad)"><b>1</b>Software and Systems Development</a><a href="#pw-cyber" style="--c:var(--c-cyber)"><b>2</b>Cybersecurity</a><a href="#pw-ai" style="--c:var(--c-sec)"><b>3</b>Artificial Intelligence</a></nav>
-  <section class="pw" id="pw-software" style="--c:var(--c-acad)" aria-labelledby="pw-software-h">
-    <div class="pwhead"><span class="pwnum">1</span><div><span class="pwict">California ICT pathway: Software and Systems Development</span><h3 id="pw-software-h">Software and Systems Development pathway</h3><p><b>Careers:</b> Software developer · App developer · Web developer · <b>Goal:</b> AP CSP and AP CSA exams · Python PCEP (coming)</p></div></div>
-    <div class="pwsteps">
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>Learn to code with games</h4></div>
-    <div class="grid">
-    <a class="card feature" style="--c:var(--c-acad)" href="academy/">
-      <div class="col">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="3"/><circle cx="9" cy="13" r="1.5"/><circle cx="15" cy="13" r="1.5"/><path d="M12 7V3"/></svg></div>
-        <span class="kind class">Classroom</span><span class="tag">Grades 6 to 12 · Class sign-in</span>
-        <h3>Rover Coding</h3>
-        <p>Block-coding puzzles for middle and high school. Guide a rover with loops, conditions, variables and functions, then program it to win tank battles.</p>
-        <div class="levels" aria-label="Three levels"><span class="lv" style="background:var(--easy)">Easy</span><span class="lv" style="background:var(--med);color:#3A2B00">Medium</span><span class="lv" style="background:var(--hard)">Hard</span></div>
-        <div class="facts"><span><b>28</b> lessons</span><span><b>840</b> puzzles</span><span>Teacher dashboard</span></div>
-        <span class="go">Start coding →</span>
-      </div>
-      <img src="img/home/academy-puzzle.png" alt="" width="1400" height="536" loading="lazy">
-    </a>
-    <a class="card feature" style="--c:var(--c-acad)" href="python/">
-      <div class="col">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-4 0-5 1.5-5 3.5V9h6v1H5.5C3.5 10 2 11.5 2 14s1.5 4 3.5 4H7v-2.5C7 13.5 8.5 12 10.5 12h4c1.5 0 2.5-1 2.5-2.5v-3C17 4.5 16 3 12 3z"/><path d="M12 21c4 0 5-1.5 5-3.5V15h-6v-1h7.5c2 0 3.5-1.5 3.5-4s-1.5-4-3.5-4H17"/><circle cx="9.5" cy="5.8" r=".6" fill="currentColor"/><circle cx="14.5" cy="18.2" r=".6" fill="currentColor"/></svg></div>
-        <span class="kind class">Classroom</span><span class="tag">Grades 6 to 12 · Class sign-in</span>
-        <h3>Python Quest</h3>
-        <p>Write real Python to guide an explorer through a jungle temple: commands, loops, objects with a sword and shield, if / else, while loops, and your own functions with def. Every lesson has a narrated video, practice levels with gadgets, and a study guide and quiz.</p>
-        <div class="facts"><span><b>21</b> lessons</span><span><b>7</b> units</span><span>Teacher dashboard</span></div>
-        <span class="go">Start Python Quest →</span>
-      </div>
-      <img src="img/home/python-quest.png" alt="Python Quest: an explorer facing a temple captain, with the student's Python code (a for loop with shield.defend and sword.attack) next to it" width="1400" height="537" loading="lazy">
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 2 · Concentrator</span>Build apps and learn AP computer science</h4></div>
-    <div class="grid">
-    <div class="card wide" style="--c:var(--c-acad)">
-      <div class="icon"><svg viewBox="0 0 24 24" style="width:46px;height:46px" fill="none" stroke="var(--c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 9l-2 2 2 2M14 9l2 2-2 2M11 18h2"/></svg></div>
-      <div class="text">
-        <span class="kind class">Classroom</span><span class="tag">Grades 6 to 12 · Project course · Class gradebook</span>
-        <h3>App Builder</h3>
-        <p>Design and build your own app. Find a real problem, learn variables, if / else, loops and lists by running real code, then publish your app. Includes a track for the Congressional App Challenge.</p>
-      </div>
-      <div class="links">
-        <a class="go" href="app-builder/">Start building →</a>
-        <a class="go" href="app-builder/#challenge">App Challenge track →</a>
-      </div>
-    </div>
-    <a class="card" style="--c:var(--c-acad)" href="academy/apcsp/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/><path d="M13 5l-2 14"/></svg></div>
-      <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP CSP Classroom Edition</h3>
-      <p>For teachers and students: code challenges and find-the-bug puzzles in every lesson, unit reviews and certificates, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork. Unit 1 is free for everyone.</p>
-      <div class="facts"><span><b>12</b> challenges a lesson</span><span>Teacher dashboard</span></div>
-      <span class="go">Open the Classroom Edition →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 3 · Capstone</span>Program in Java</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-acad)" href="academy/apcsa/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h11v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M9 3c-1 1.5 1 2.5 0 4M12.5 3c-1 1.5 1 2.5 0 4"/></svg></div>
-      <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP CSA Classroom Edition</h3>
-      <p>For teachers and students: Java tracing, predict-the-output and find-the-bug challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork. Unit 1 is free for everyone.</p>
-      <div class="facts"><span><b>12</b> challenges a lesson</span><span>Teacher dashboard</span></div>
-      <span class="go">Open the Classroom Edition →</span>
-    </a>
-    </div>
-    </div>
-    </div>
-  </section>
-  <section class="pw" id="pw-cyber" style="--c:var(--c-cyber)" aria-labelledby="pw-cyber-h">
-    <div class="pwhead"><span class="pwnum">2</span><div><span class="pwict">California ICT pathways: Networking · Information Support and Services</span><h3 id="pw-cyber-h">Cybersecurity pathway</h3><p><b>Careers:</b> Security analyst · Network technician · IT security specialist · <b>Goal:</b> AP CSP, AP Networking and AP Cybersecurity exams · CompTIA Security+</p></div></div>
-    <div class="pwsteps four">
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>Online safety, computing and the Internet</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="academy/digcit/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <span class="kind class">Classroom</span><span class="tag">Middle school · Class sign-in · New</span><h3>Digital Citizenship Classroom Edition</h3>
-      <p>Start in middle school: online safety, privacy, strong passwords, spotting phishing, kindness online and media literacy, with interactive challenges, lesson plans and ELL classwork. Unit 1 is free for everyone.</p>
-      <div class="facts"><span><b>12</b> challenges a lesson</span><span>Teacher dashboard</span></div>
-      <span class="go">Open the Classroom Edition →</span>
-    </a>
-    <a class="card shared" style="--c:var(--c-cyber)" href="#pw-software">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
-      <span class="tag">AP course · Shared with Software Development</span><h3>AP Computer Science Principles</h3>
-      <p>Start with AP CSP (Classroom Edition or self-study). Its lessons on data, algorithms and how the Internet works are the base for networking and security.</p>
-      <span class="go">Open AP CSP in the Software Development pathway ↑</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 2 · Concentrator</span>Build and fix networks</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="academy/apnetworking/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/></svg></div>
-      <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP Networking Classroom Edition</h3>
-      <p>For teachers and students: troubleshooting and configuration challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork. Unit 1 is free for everyone.</p>
-      <div class="facts"><span><b>12</b> challenges a lesson</span><span>Teacher dashboard</span></div>
-      <span class="go">Open the Classroom Edition →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 3 · Concentrator</span>Defend systems and networks</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="academy/apcyber/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8 11h8M8 14h5"/></svg></div>
-      <span class="kind class">Classroom</span><span class="tag">For teachers + students · Class sign-in · New</span><h3>AP Cybersecurity Classroom Edition</h3>
-      <p>For teachers and students: hands-on challenges in every lesson, stars and ranks, lesson locks and progress on the Teacher Dashboard, plus lesson plans, slides and ELL classwork.</p>
-      <div class="facts"><span><b>10+</b> challenges a lesson</span><span>Teacher dashboard</span></div>
-      <span class="go">Open the Classroom Edition →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 4 · Capstone</span>Earn an industry certification</h4></div>
-    <div class="grid">
-    <a class="card shared" style="--c:var(--c-cyber)" href="#pws-cyber">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-      <span class="tag">Self-study course · Students use it on their own</span><h3>CompTIA Security+ prep</h3>
-      <p>The capstone is a self-study course. Students in your class can use it on their own to prepare for the Security+ certification.</p>
-      <span class="go">See Security+ in Self-study courses ↓</span>
-    </a>
-    </div>
-    </div>
-    </div>
-  </section>
-  <section class="pw" id="pw-ai" style="--c:var(--c-sec)" aria-labelledby="pw-ai-h">
-    <div class="pwhead"><span class="pwnum">3</span><div><span class="pwict">Fits California ICT: Software and Systems Development</span><h3 id="pw-ai-h">Artificial Intelligence pathway</h3><p><b>Careers:</b> Machine learning engineer · Data scientist · AI researcher · <b>Goal:</b> USA AI Olympiad (competition)</p></div></div>
-    <div class="pwsteps">
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>How computers learn</h4></div>
-    <div class="grid">
-    <div class="card wide" style="--c:var(--c-sec)">
-      <div class="icon"><svg viewBox="0 0 24 24" style="width:46px;height:46px" fill="none" stroke="var(--c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
-      <div class="text">
-        <span class="kind class">Classroom</span><span class="tag">Grades 6 to 8 · 50-minute classes · Class sign-in · New</span>
-        <h3>AI Explorers Classroom Edition</h3>
-        <p>Middle school AI: how computers learn from examples, why good data matters, and how computers turn pictures into numbers, with no coding to start. Game-style challenges, lesson locks and progress on the Teacher Dashboard. Unit 1 is free for everyone.</p>
-      </div>
-      <div class="links">
-        <a class="go" href="academy/aiexplorers/">Open the Classroom Edition →</a>
-        <a class="go" href="ai-explorers/">Self-study version →</a>
-      </div>
-    </div>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 2 · Bridge</span>Real Python</h4></div>
-    <div class="grid">
-    <a class="card shared" style="--c:var(--c-sec)" href="#pw-software">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
-      <span class="tag">Shared with Software Development</span><h3>Python Quest first</h3>
-      <p>AI Olympiad uses real Python. Students who finish Python Quest (Step 1 of Software Development) are ready for it.</p>
-      <span class="go">See Python Quest ↑</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 3 · Advanced</span>Machine learning and competition prep</h4></div>
-    <div class="grid">
-    <div class="card wide" style="--c:var(--c-sec)">
-      <div class="icon"><svg viewBox="0 0 24 24" style="width:46px;height:46px" fill="none" stroke="var(--c)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h0a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"/><path d="M15 3a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h0a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg></div>
-      <div class="text">
-        <span class="kind class">Classroom</span><span class="tag">Grades 9 to 12 · 50-minute classes · Class sign-in · New</span>
-        <h3>AI Olympiad Classroom Edition</h3>
-        <p>Get high school students ready for USA AI Olympiad Round 1: Python, data and the math behind machine learning, with real Python challenges that run in the browser, lesson locks and progress on the Teacher Dashboard. Unit 1 is free for everyone.</p>
-      </div>
-      <div class="links">
-        <a class="go" href="academy/aiolympiad/">Open the Classroom Edition →</a>
-        <a class="go" href="ai-olympiad/">Self-study version →</a>
-      </div>
-    </div>
-    </div>
-    </div>
-    </div>
-  </section>
-
-  <div class="kindhead self" id="self-study"><span class="kind self">Self-study</span><h3>Self-study courses: learn on your own</h3><p>Read, watch and practice at your own pace. Sign in only if you want to save your progress. No teacher or class needed. Grouped by CTE pathway, in order.</p></div>
-  <nav class="pwnav" aria-label="CTE pathways"><a href="#pws-software" style="--c:var(--c-acad)"><b>1</b>Software and Systems Development</a><a href="#pws-cyber" style="--c:var(--c-cyber)"><b>2</b>Cybersecurity</a><a href="#pws-ai" style="--c:var(--c-sec)"><b>3</b>Artificial Intelligence</a></nav>
-  <section class="pw" id="pws-software" style="--c:var(--c-acad)" aria-labelledby="pws-software-h">
-    <div class="pwhead"><span class="pwnum">1</span><div><span class="pwict">California ICT pathway: Software and Systems Development</span><h3 id="pws-software-h">Software and Systems Development pathway</h3><p><b>Careers:</b> Software developer · App developer · Web developer · <b>Goal:</b> AP CSP and AP CSA exams · Python PCEP (coming)</p></div></div>
-    <div class="pwsteps two">
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>Learn AP computer science</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-acad)" href="apcsp/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">AP course · 5 Big Ideas · Practice exam</span><h3>AP CSP (self-study)</h3>
-      <p>Learn on your own with topic videos: creative development, data, algorithms and programming, networks, and the impact of computing.</p>
-      <div class="facts"><span><b>35</b> lessons</span><span><b>10</b> labs</span><span><b>140</b> AP-style questions</span></div>
-      <span class="go">Start the course →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 2 · Capstone</span>Program in Java</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-acad)" href="apcsa/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10h11v4a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M17 11h1.5a2 2 0 010 4H17M9 3c-1 1.5 1 2.5 0 4M13 3c-1 1.5 1 2.5 0 4M5 21h14"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">AP course · 4 units · Java</span><h3>AP Computer Science A</h3>
-      <p>Learn Java: objects and methods, if statements and loops, writing classes, arrays, ArrayLists, sorting, and recursion.</p>
-      <div class="facts"><span><b>53</b> lessons</span><span><b>318</b> practice questions</span><span><b>2</b> practice exams</span></div>
-      <span class="go">Start the course →</span>
-    </a>
-    </div>
-    </div>
-    </div>
-  </section>
-  <section class="pw" id="pws-cyber" style="--c:var(--c-cyber)" aria-labelledby="pws-cyber-h">
-    <div class="pwhead"><span class="pwnum">2</span><div><span class="pwict">California ICT pathways: Networking · Information Support and Services</span><h3 id="pws-cyber-h">Cybersecurity pathway</h3><p><b>Careers:</b> Security analyst · Network technician · IT security specialist · <b>Goal:</b> AP CSP, AP Networking and AP Cybersecurity exams · CompTIA Security+</p></div></div>
-    <div class="pwsteps four">
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>Computing and the Internet</h4></div>
-    <div class="grid">
-    <a class="card shared" style="--c:var(--c-cyber)" href="#pws-software">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div>
-      <span class="tag">AP course · Shared with Software Development</span><h3>AP Computer Science Principles</h3>
-      <p>Start with AP CSP (Classroom Edition or self-study). Its lessons on data, algorithms and how the Internet works are the base for networking and security.</p>
-      <span class="go">Open AP CSP in the Software Development pathway ↑</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 2 · Concentrator</span>Build and fix networks</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="networking/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5.5M12 12l6 5.5"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">AP course · 4 units · Labs</span><h3>AP Networking (self-study)</h3>
-      <p>How networks connect devices and move data, from cables and Wi-Fi to IP addresses, routing, and troubleshooting.</p>
-      <div class="facts"><span><b>4</b> labs</span><span><b>2</b> practice exams</span><span>Sample syllabus</span></div>
-      <span class="go">Start the course →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 3 · Concentrator</span>Defend systems and networks</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="apcybersecurity/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">AP course · 5 units · Videos and labs</span><h3>AP Cybersecurity (self-study)</h3>
-      <p>Learn on your own: all 5 College Board units, social engineering, physical security, networks, devices and cryptography, with videos and labs.</p>
-      <div class="facts"><span><b>24</b> lessons</span><span><b>11</b> labs</span><span>Videos</span></div>
-      <span class="go">Start the course →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 4 · Capstone</span>Earn an industry certification</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-cyber)" href="securityplus/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">Certification · SY0-801</span><h3>CompTIA Security+ (SY0-801)</h3>
-      <p>Prep for the new SY0-801 exam, domain by domain, including the new AI and zero trust topics.</p>
-      <div class="facts"><span><b>27</b> lessons</span><span><b>11</b> labs</span><span><b>116</b> exam-style questions</span></div>
-      <span class="go">Start the course →</span>
-    </a>
-    </div>
-    </div>
-    </div>
-  </section>
-  <section class="pw" id="pws-ai" style="--c:var(--c-sec)" aria-labelledby="pws-ai-h">
-    <div class="pwhead"><span class="pwnum">3</span><div><span class="pwict">Fits California ICT: Software and Systems Development</span><h3 id="pws-ai-h">Artificial Intelligence pathway</h3><p><b>Careers:</b> Machine learning engineer · Data scientist · AI researcher · <b>Goal:</b> USA AI Olympiad (competition)</p></div></div>
-    <div class="pwsteps two">
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 1 · Introductory</span>How computers learn</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-sec)" href="ai-explorers/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">Middle school AI · No coding to start</span><h3>AI Explorers (self-study)</h3>
-      <p>Learn on your own how computers learn from examples, why good data matters, and how computers turn pictures into numbers.</p>
-      <span class="go">Start AI Explorers →</span>
-    </a>
-    </div>
-    </div>
-    <div class="pwcol">
-    <div class="pwstep"><h4><span>Step 2 · Advanced</span>Machine learning and competition prep</h4></div>
-    <div class="grid">
-    <a class="card" style="--c:var(--c-sec)" href="ai-olympiad/">
-      <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v4a4 4 0 01-8 0z"/><path d="M8 6H5a3 3 0 003 3M16 6h3a3 3 0 01-3 3"/><path d="M12 12v4M9 20h6M10 16h4"/></svg></div>
-      <span class="kind self">Self-study</span><span class="tag">Grades 9 to 12 · Competition prep · New</span><h3>USA AI Olympiad Prep</h3>
-      <p>Start from zero and build toward the USA AI Olympiad: run real Python in the browser, fix bugs, solve puzzles, and beat boss rounds scored like Round 1.</p>
-      <div class="facts"><span><b>1</b> lesson (more coming)</span><span>Auto-checked exercises</span><span>Stars and badges</span></div>
-      <span class="go">Start Lesson 1 →</span>
-    </a>
-    </div>
-    </div>
-    </div>
-  </section>
-
-  <div class="compare" id="compare">
-    <h3>Classroom Edition or self-study: which one is for me?</h3>
-    <p>AP Cybersecurity, AP CSP, AP Networking, AI Olympiad and AI Explorers come in both kinds. They cover the same AP topics, but they are made for different people.</p>
-    <div class="tablewrap"><table>
-      <thead><tr><th scope="col"></th><th scope="col"><span class="kind class">Classroom Edition</span></th><th scope="col"><span class="kind self">Self-study course</span></th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Made for</th><td>A teacher and their class</td><td>One learner on their own</td></tr>
-        <tr><th scope="row">Each lesson</th><td>Hands-on challenges with stars, ranks and scores</td><td>Reading, videos, quick checks and labs</td></tr>
-        <tr><th scope="row">Teacher Dashboard</th><td>Yes: progress, lesson locks, unit reviews, certificates</td><td>No</td></tr>
-        <tr><th scope="row">Teacher kit</th><td>Lesson plans, slides, ELL classwork, locked answer keys</td><td>No</td></tr>
-        <tr><th scope="row">Sign-in</th><td>Students join a class with a code (first unit free to try)</td><td>Optional, only to save progress</td></tr>
-        <tr><th scope="row">Price</th><td>Free</td><td>Free</td></tr>
-      </tbody>
-    </table></div>
-    <div class="pairs">
-      <span><b>AP Cybersecurity:</b> <a href="academy/apcyber/">Classroom Edition</a> · <a href="apcybersecurity/">Self-study course</a></span>
-      <span><b>AP CSP:</b> <a href="academy/apcsp/">Classroom Edition</a> · <a href="apcsp/">Self-study course</a></span>
-      <span><b>AP CSA:</b> <a href="academy/apcsa/">Classroom Edition</a> · <a href="apcsa/">Self-study course</a></span>
-      <span><b>AI Olympiad:</b> <a href="academy/aiolympiad/">Classroom Edition</a> · <a href="ai-olympiad/">Self-study course</a></span>
-      <span><b>AI Explorers:</b> <a href="academy/aiexplorers/">Classroom Edition</a> · <a href="ai-explorers/">Self-study course</a></span>
-      <span><b>AP Networking:</b> <a href="academy/apnetworking/">Classroom Edition</a> · <a href="networking/">Self-study course</a></span>
-    </div>
-  </div>
-
-  <div class="grid more">
-    <div class="card wide" style="--c:var(--c-award)">
-      <div class="icon"><img src="award-tracker-icon.png" alt="" width="46" height="46"></div>
-      <div class="text">
-        <span class="tag">Free app · Web and iPhone</span>
-        <h3>Congressional Award Tracker</h3>
-        <p>Log your Congressional Award hours, see how close you are to each Certificate and Medal, and share your progress with your Advisor.</p>
-      </div>
-      <div class="links">
-        <a class="go" href="award-tracker/">Open the tracker →</a>
-        <a class="go" href="congressional-award-tracker/#video">▶ Watch how it works</a>
-        <a class="btn line sm" href="https://apps.apple.com/us/app/congressional-award-tracker/id6828575876" target="_blank" rel="noopener" aria-label="Get Congressional Award Tracker on the App Store">Get the iPhone app</a>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<section class="block teach" id="teachers"><div class="wrap">
-  <div>
-    <span class="eyebrow">For teachers</span>
-    <h2>Everything you need to run the class</h2>
-    <div class="feat">
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></span><div><h3>Live Teacher Dashboard</h3><p>See every student's score for each lesson, class leaderboards and ranks. Lock lessons and set a level for each class or student.</p></div></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></span><div><h3>Ready-made lesson materials</h3><p>Slides, classwork, digital classwork for Google Classroom, and lesson plans with CSTA, California CTE and WIDA standards for every Academy lesson.</p></div></div>
-      <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><h3>Quiz Battle and Duels</h3><p>Run a live quiz game on the projector, and let students race each other in head-to-head coding duels.</p></div></div>
-    </div>
-    <div class="ctas"><a class="btn primary" href="academy/teacher.html">Open the Teacher Dashboard</a><a class="btn line" href="teachers/">Teacher guide</a><a class="btn line" href="academy/resources/">See teacher resources</a></div>
-  </div>
-  <div class="shot"><img src="img/home/teacher-dashboard.png" alt="Teacher Dashboard showing a class leaderboard and the Duel scoreboard" width="1280" height="580" loading="lazy"></div>
 </div></section>
 
 <section class="block" id="reviews" data-reviews-section hidden><div class="wrap">
@@ -729,8 +484,7 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
 
 <section class="block" id="trust"><div class="wrap">
   <div class="head"><span class="eyebrow">Why teachers trust CyberTeaches</span><h2>Made for real classrooms</h2><p>Built by a classroom teacher, lined up with the AP course framework, and safe for students.</p></div>
-  <div class="grid four">
-    <a class="card" style="--c:var(--c-acad)" href="academy/quiz/host.html"><h3>Quiz Battle</h3><p>Run a live quiz game on the projector. Students sign in with their class login, type the game PIN and answer on any device. The projector shows the scoreboard between questions and a winners podium at the end.</p><span class="go">Host a Quiz Battle →</span></a>
+  <div class="grid">
     <a class="card" style="--c:var(--c-cyber)" href="academy/apcyber/"><h3>Follows the AP framework</h3><p>The AP courses follow the College Board course framework unit by unit, with AP-style practice questions and full practice exams.</p><span class="go">See the AP Cybersecurity course →</span></a>
     <a class="card" style="--c:var(--c-sec)" href="privacy/"><h3>Student privacy first</h3><p>No third-party ads and no selling student data. Pages students learn on load no analytics or trackers. Districts can read our privacy details and request a data privacy agreement.</p><span class="go">Read our privacy promise →</span></a>
     <a class="card" style="--c:var(--c-award)" href="about/"><h3>Made by a teacher</h3><p>Written by Kevin Wellborn, a computer science and cybersecurity teacher for nearly 20 years and an AP CSP Reader. Free for teachers and students.</p><span class="go">About CyberTeaches →</span></a>
@@ -756,6 +510,13 @@ footer .legal{border-top:1px solid rgba(255,255,255,.1);padding:18px 0 28px;disp
     var f = d.fields, st = (f.states && f.states.mapValue && f.states.mapValue.fields) || {}, counts = {};
     Object.keys(st).forEach(function(k){ var n = num(st[k]); if (n > 0) counts[k] = n });
     var names = Object.keys(counts);
+    // Reach strip under the hero (Kevin 2026-12-19: show states, not the teacher count, for now).
+    if (names.length >= MIN_STATES) {
+      document.getElementById('jbStates').textContent = names.length;
+      // Places of approved teachers outside the US, checked from approval emails 2026-12-19. Add new ones here.
+      if (num(f.outside)) document.getElementById('jbAbroad').textContent = ', plus teachers in the United Kingdom, China, Hong Kong, Taiwan, Jordan, Bulgaria and Ecuador';
+      document.getElementById('joinband').hidden = false;
+    }
     if (names.length < MIN_STATES) return;
     return fetch('/assets/img/us-states.svg').then(function(r){ return r.text() }).then(function(svg){
       var box = document.getElementById('usmapSvg');

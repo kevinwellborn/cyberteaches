@@ -303,9 +303,11 @@
   // AP Cybersecurity Classroom Edition (academy/apcyber/): stars per challenge in their own field (cy.stars = {'1.1-3': 3, ...}).
   // The course page batches changes (a save at most every few seconds, and when the page is hidden), so a lesson costs only a few writes.
   // AP Cybersecurity Classroom Edition progress: cy.stars (challenge stars) and cy.reviews (unit review quiz {best, last, tries, at}).
-  Cloud.saveCy = async ({stars, reviews}) => {
+  // ctf = Capture the Flag results {u1: {'c1-1': {p: points, h: 1 if the hint was used, t: time}}} (academy/apcyber/ctf.js).
+  Cloud.saveCy = async ({stars, reviews, ctf}) => {
     if(!Cloud.user) return;
     const uid = Cloud.user.uid, base = who(), cy = reviews ? {stars, reviews} : {stars};
+    if(ctf && Object.keys(ctf).length) cy.ctf = ctf;
     await db.collection('users').doc(uid).set({...base, cy}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
     if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, cy}, {merge: true});
@@ -353,14 +355,22 @@
   };
 
   // Digital Citizenship Classroom Edition (academy/digcit/, middle school): same shape, in its own field dct = {stars, reviews}.
-  Cloud.saveDct = async ({stars, reviews}) => {
+  // pals = the student's CyberPals (academy/digcit/pals.js): [{s, c, l, evo, at}], one per finished lesson.
+  Cloud.saveDct = async ({stars, reviews, pals}) => {
     if(!Cloud.user) return;
     const uid = Cloud.user.uid, base = who(), dct = reviews ? {stars, reviews} : {stars};
+    if(pals) dct.pals = pals;
     await db.collection('users').doc(uid).set({...base, dct}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
     if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, dct}, {merge: true});
     Cloud.profile = {...Cloud.profile, dct: {...((Cloud.profile || {}).dct || {}), ...dct}};
   };
+
+  // CyberPals Class Quest board (classes/{code}/palBoard/{uid}): a short name and the student's pals as short strings
+  // 'lesson:species:color' (+ ':e' when evolved). Classmates and the teacher read it to add up the class goal.
+  Cloud.savePalBoard = (code, pals) => db.collection('classes').doc(code).collection('palBoard').doc(Cloud.user.uid)
+    .set({name: shortName(who().name), pals, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+  Cloud.getPalBoard = code => db.collection('classes').doc(code).collection('palBoard').get().then(s => s.docs.map(d => ({uid: d.id, ...d.data()})));
 
   // Review and study guide scores go to the student's record AND the class roster row the teacher reads, in ONE commit,
   // so the student can never have a score that the teacher doesn't see (2026-12-14: some scores reached users/{uid}
