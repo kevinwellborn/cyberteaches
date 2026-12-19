@@ -515,6 +515,7 @@ def main():
     ap.add_argument('--lines', action='store_true', help='write lines/<id>.json for eleven.js and stop')
     ap.add_argument('--audio', default='', help='folder of ElevenLabs clips made by eleven.js (audio/<id>)')
     ap.add_argument('--seconds', type=float, default=0, help='render only the first N seconds (preview)')
+    ap.add_argument('--skip-missing', action='store_true', help='leave out lines whose ElevenLabs clip is missing (e.g. jokes not recorded yet)')
     ap.add_argument('--export3d', default='', help='write timeline, boards, captions and audio to this folder for the 3D renderer (3d/render.js)')
     a = ap.parse_args()
     meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]
@@ -525,6 +526,10 @@ def main():
         os.makedirs(os.path.join(HERE, 'lines'), exist_ok=True)
         json.dump([{'who': w, 'text': t} for _, w, t, _ in flat], open(os.path.join(HERE, 'lines', a.lesson + '.json'), 'w'), indent=1)
         print('wrote lines', len(flat)); return
+    if a.audio and a.skip_missing:
+        vj = json.load(open(os.path.join(a.audio, 'voices.json')))
+        has = lambda w, t: os.path.exists(os.path.join(a.audio, f'{w}-' + hashlib.md5((vj[w]['id'] + '|' + t).encode()).hexdigest()[:12] + '.mp3'))
+        n0 = len(flat); flat = [x for x in flat if has(x[1], x[2])]; print(f'skipping {n0 - len(flat)} lines with no clip', file=sys.stderr)
     if a.audio: clips = load_clips([(w, t) for _, w, t, _ in flat], a.audio, cast)
     else: clips = tts_lines([(w, t) for _, w, t, _ in flat], cast, os.path.join(a.out, 'tts-cache'))
     # timeline
