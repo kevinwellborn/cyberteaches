@@ -61,6 +61,19 @@ varied letter (A to D), so the order in `lessons/uN.js` is not the printed order
 - Teacher kit: `node tools/teacher-resources/digcit-build.js`, then `node tools/digcit/lock.js` (answer keys) and
   `node tools/site-nav.js`. Check lessons with `node tools/digcit/check.js`.
 
+## AI Foundations (AI literacy, grades 6 to 12)
+
+A no-coding Classroom Edition copied from Digital Citizenship (without CyberPals), one level for everyone. Step 1 of the
+AI pathway. 5 units, 20 lessons (outline in `units.js`), 12 challenges each; built unit by unit. Unit 1 is free. No live
+AI is used by students: every chatbot in the lessons is scripted.
+
+- `academy/aifound/` (namespace `AIF`, progress field `aif`, class lock field `aifOpen`, `Cloud.saveAif`, review key
+  `uaifN`, written review exam `aifclass-N`). Lessons are in `lessons/uN.js` (add the script tag in `index.html`,
+  `certificate.html` and `academy/teacher.html`). Adds a `bot` scene (scripted chatbot) and a `cards` scene (picture cards).
+- Teacher kit: `node tools/teacher-resources/aifound-build.js`, then `node tools/aifound/lock.js` (answer keys) and
+  `node tools/site-nav.js`. Check lessons with `node tools/aifound/check.js`; browser test:
+  `python3 -m http.server 8765` then `PW=$(npm root -g)/playwright node tools/aifound/e2e.js 1`.
+
 ## AP Computer Science A (high school)
 
 `apcsa/` covers all four units and 53 topics of the College Board AP CSA course framework (2025-26 revision): Using Objects

@@ -209,7 +209,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
       <ol class="seq">${step('Intro', 'Digital Citizenship Classroom Edition', 'academy/digcit/', 'Middle school: online safety, privacy and media literacy')}${step('Intro', 'AP CSP Classroom Edition', 'academy/apcsp/', 'Data, algorithms and the Internet')}${step('Concentrator', 'AP Networking Classroom Edition', 'academy/apnetworking/', 'Troubleshooting labs · 2 practice exams')}${step('Concentrator', 'AP Cybersecurity Classroom Edition', 'academy/apcyber/', 'Labs, cyber range, 2 practice exams')}${step('Capstone', 'CompTIA Security+ prep', 'securityplus/', 'SY0-801 · 27 lessons · 11 labs')}</ol>
       <p class="cred">Goal: <b>AP exams</b> and <b>CompTIA Security+</b></p></div>
     <div class="card path" style="--c:var(--c-sec)"><span class="tag">3 · Career cluster: Information Technology · Data and AI</span><h3>Artificial Intelligence</h3>
-      <ol class="seq">${step('Intro', 'AI Explorers Classroom Edition', 'academy/aiexplorers/', 'How computers learn, no coding to start')}${step('Bridge', 'Python Quest', 'academy/python/', 'Real Python in 21 lessons')}${step('Advanced', 'AI Olympiad Classroom Edition', 'academy/aiolympiad/', 'Python, data and machine learning')}</ol>
+      <ol class="seq">${step('Intro', 'AI Foundations Classroom Edition', 'academy/aifound/', 'AI literacy for grades 6-12, no coding')}${step('Intro', 'AI Explorers Classroom Edition', 'academy/aiexplorers/', 'How computers learn, no coding to start')}${step('Bridge', 'Python Quest', 'academy/python/', 'Real Python in 21 lessons')}${step('Advanced', 'AI Olympiad Classroom Edition', 'academy/aiolympiad/', 'Python, data and machine learning')}</ol>
       <p class="cred">Goal: <b>USA AI Olympiad</b> Round 1</p></div>
   </div>
   <p style="margin-top:18px"><a class="btn" href="../cte-curriculum/">See every course in each CTE pathway</a></p>
@@ -539,9 +539,10 @@ ${faq ? `<section class="block faq"><div class="wrap">
   ])}
   <h3 style="margin:26px 0 12px">3. Artificial Intelligence pathway (Software and Systems Development)</h3>
   ${rows([
-    ['academy/aiexplorers/', '1. AI Explorers Classroom Edition', 'Introductory (middle school)', 'How computers learn from examples, why good data matters, and how pictures become numbers.'],
-    ['academy/python/lessons/', '2. Python Quest', 'Bridge', 'Real Python, needed for the next course.'],
-    ['academy/aiolympiad/', '3. AI Olympiad Classroom Edition', 'Advanced', 'Python, data and the math behind machine learning, ready for USA AI Olympiad Round 1.'],
+    ['academy/aifound/', '1. AI Foundations Classroom Edition', 'Introductory (grades 6-12)', 'No-coding AI literacy: how AI learns from data, bias, generative AI and prompts, fact-checking, deepfakes, and using AI honestly and safely.'],
+    ['academy/aiexplorers/', '2. AI Explorers Classroom Edition', 'Introductory (middle school)', 'How computers learn from examples, why good data matters, and how pictures become numbers.'],
+    ['academy/python/lessons/', '3. Python Quest', 'Bridge', 'Real Python, needed for the next course.'],
+    ['academy/aiolympiad/', '4. AI Olympiad Classroom Edition', 'Advanced', 'Python, data and the math behind machine learning, ready for USA AI Olympiad Round 1.'],
   ])}
 </div></section>
 

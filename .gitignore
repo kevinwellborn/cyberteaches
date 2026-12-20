@@ -21,3 +21,5 @@ tools/apcsa/keys/
 tools/video-backup/.bunny
 # Digital Citizenship Classroom Edition plain answer keys: encrypt with node tools/digcit/lock.js, commit only answer-key.enc.json
 tools/digcit/keys/
+# AI Foundations Classroom Edition plain answer keys: encrypt with node tools/aifound/lock.js, commit only answer-key.enc.json
+tools/aifound/keys/
