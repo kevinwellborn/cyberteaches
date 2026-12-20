@@ -4,7 +4,7 @@
 // Simple student view: on their OWN course page, such students get a plain page: no site menus, breadcrumbs, footer,
 // course-kind bar, teacher/parent links or links to other courses; just a small bar with their course, class and Sign out.
 // The flag localStorage 'ct-student' = {name, url} lets assets/site-nav.js show "Back to my course" on other pages.
-// Load after cloud.js:  <script src="/academy/assigned.js?v=4" data-course="apcyber"></script>
+// Load after cloud.js:  <script src="/academy/assigned.js?v=5" data-course="apcyber"></script>
 (function(){
   const me = document.currentScript, HERE = me && me.dataset.course;
   const Cloud = window.Cloud;
@@ -16,6 +16,7 @@
     apcsp: ['AP CSP Classroom Edition', '/academy/apcsp/'],
     apnetworking: ['AP Networking Classroom Edition', '/academy/apnetworking/'],
     digcit: ['Digital Citizenship Classroom Edition', '/academy/digcit/'],
+    aifound: ['AI Foundations Classroom Edition', '/academy/aifound/'],
     apcsa: ['AP CSA Classroom Edition', '/academy/apcsa/'],
     aiolympiad: ['AI Olympiad Classroom Edition', '/academy/aiolympiad/'],
     aiexplorers: ['AI Explorers Classroom Edition', '/academy/aiexplorers/'],

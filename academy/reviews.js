@@ -11,7 +11,7 @@
   'use strict';
   const DAYS = 14, LATER_DAYS = 7, MIN_TEXT = 20, MAX_TEXT = 1000;
   const COURSE_NAMES = {rover: 'Rover Coding', python: 'Python Quest', apcyber: 'AP Cybersecurity Classroom Edition', apcsp: 'AP CSP Classroom Edition',
-    apcsa: 'AP CSA Classroom Edition', apnetworking: 'AP Networking Classroom Edition', aiolympiad: 'AI Olympiad Classroom Edition', aiexplorers: 'AI Explorers Classroom Edition', digcit: 'Digital Citizenship Classroom Edition'};
+    apcsa: 'AP CSA Classroom Edition', apnetworking: 'AP Networking Classroom Edition', aiolympiad: 'AI Olympiad Classroom Edition', aiexplorers: 'AI Explorers Classroom Edition', digcit: 'Digital Citizenship Classroom Edition', aifound: 'AI Foundations Classroom Edition'};
   const TITLES = ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Mx.', 'Coach', 'Professor'];
   const GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'];
   const gradesText = g => (Cloud.gradesText ? Cloud.gradesText(g) : (g || []).join(', '));

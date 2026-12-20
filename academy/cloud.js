@@ -366,6 +366,16 @@
     Cloud.profile = {...Cloud.profile, dct: {...((Cloud.profile || {}).dct || {}), ...dct}};
   };
 
+  // AI Foundations Classroom Edition (academy/aifound/, grades 6-12): same shape, in its own field aif = {stars, reviews}.
+  Cloud.saveAif = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), aif = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, aif}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, aif}, {merge: true});
+    Cloud.profile = {...Cloud.profile, aif: {...((Cloud.profile || {}).aif || {}), ...aif}};
+  };
+
   // CyberPals Class Quest board (classes/{code}/palBoard/{uid}): a short name and the student's pals as short strings
   // 'lesson:species:color' (+ ':e' when evolved). Classmates and the teacher read it to add up the class goal.
   Cloud.savePalBoard = (code, pals) => db.collection('classes').doc(code).collection('palBoard').doc(Cloud.user.uid)
@@ -579,7 +589,7 @@
       try {
         await db.collection('classes').doc(code).set({
           name, teacherUid: Cloud.user.uid, teacherName: Cloud.user.displayName || '',
-          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad, aiexplorers, digcit); students see only it. Missing = every course (older classes).
+          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad, aiexplorers, digcit, aifound); students see only it. Missing = every course (older classes).
           ...(course ? {course} : {}),
           // New classes start with every lesson locked except Lesson 1 (and the review study guides); the teacher unlocks them on the dashboard.
           locked: typeof UNITS !== 'undefined' ? [...UNITS.filter(u => u.n !== 1).map(u => u.n), ...(typeof REVIEWS !== 'undefined' ? REVIEWS.map(q => q.guideId) : [])] : [],
