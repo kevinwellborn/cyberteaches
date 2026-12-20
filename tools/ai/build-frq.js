@@ -103,6 +103,16 @@ function build() {
       out[`dctclass-${u}`] = {exam: `Digital Citizenship Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'Digital Citizenship (middle school)', kind: 'written', context: 'A unit review question for a middle school student. The scenario is in the question itself.', parts};
     }
   }
+  {
+    // AI Foundations Classroom Edition (grades 6-12 AI literacy): the written questions of each unit review (academy/aifound/written.js).
+    const AIF = load(['academy/aifound/units.js', 'academy/aifound/written.js'], 'AIF');
+    for (const [u, qs] of Object.entries(AIF.WRITTEN)) {
+      const unit = AIF.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`aifclass-${u}`] = {exam: `AI Foundations Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AI Foundations (AI literacy, grades 6-12)', kind: 'written', context: 'A unit review question for a middle or high school student. The scenario is in the question itself.', parts};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 

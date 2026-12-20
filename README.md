@@ -64,15 +64,20 @@ varied letter (A to D), so the order in `lessons/uN.js` is not the printed order
 ## AI Foundations (AI literacy, grades 6 to 12)
 
 A no-coding Classroom Edition copied from Digital Citizenship (without CyberPals), one level for everyone. Step 1 of the
-AI pathway. 5 units, 20 lessons (outline in `units.js`), 12 challenges each; built unit by unit. Unit 1 is free. No live
-AI is used by students: every chatbot in the lessons is scripted.
+AI pathway. 5 units, 20 lessons (outline in `units.js`), 12 challenges each (240), all built. Unit 1 is free. No live
+AI is used by students: every chatbot in the lessons is scripted. Each unit has a review (written questions in
+`written.js`, then `node tools/ai/build-frq.js && node tools/ai/build-reviews.js`), a certificate and a browser AI Lab.
 
 - `academy/aifound/` (namespace `AIF`, progress field `aif`, class lock field `aifOpen`, `Cloud.saveAif`, review key
   `uaifN`, written review exam `aifclass-N`). Lessons are in `lessons/uN.js` (add the script tag in `index.html`,
   `certificate.html` and `academy/teacher.html`). Adds a `bot` scene (scripted chatbot) and a `cards` scene (picture cards).
 - Teacher kit: `node tools/teacher-resources/aifound-build.js`, then `node tools/aifound/lock.js` (answer keys) and
   `node tools/site-nav.js`. Check lessons with `node tools/aifound/check.js`; browser test:
-  `python3 -m http.server 8765` then `PW=$(npm root -g)/playwright node tools/aifound/e2e.js 1`.
+  `python3 -m http.server 8765` then `PW=$(npm root -g)/playwright node tools/aifound/e2e.js 1 2 3 4 5`.
+- AI Labs: `lab.html?unit=N` (engine `lab.js`, data `labs.js` = `AIF.SIM_LABS`, which also sets `AIF.LABS` for the course
+  page and dashboard). 4 missions per unit; kinds label, train (nearest neighbor), threshold, prompt, claims, decide, bot.
+  Score = activity 70 + check questions 30, saved as `reviews.labN`. `node tools/aifound/check.js -v` proves every
+  train/threshold/bot mission can reach 100%; `node tools/aifound/lab-e2e.js` plays all missions in a browser.
 
 ## AP Computer Science A (high school)
 
