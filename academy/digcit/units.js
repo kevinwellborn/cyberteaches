@@ -74,9 +74,34 @@
   DCT.FIRST = '1.1';
   DCT.freeIds = () => DCT.OUTLINE.filter(o => o.unit === DCT.FREE_UNIT).map(o => o.id);
   DCT.openList = cls => (cls && Array.isArray(cls.dctOpen)) ? cls.dctOpen.map(String) : DCT.freeIds();
-  // Videos from the CyberTeaches YouTube channel, one per lesson (watched in class): {'1.1': {short: '<id>'}}. A lesson
-  // without a video skips the Watch card, and its slides use a "Read with a partner" step instead.
-  DCT.VIDEOS = {};
+  // Videos from the CyberTeaches YouTube channel, one per lesson (watched in class): {'1.1': {short: '<id>', at: '<ISO time>'}}.
+  // 3D videos, playlist "Digital Citizenship" (PLZMSoRi2ChAY), scheduled on YouTube one a day at 7 PM Pacific. `at` = that
+  // publish time: before it the video is still private, so the lesson shows "Video coming" instead of the player.
+  // A lesson without a video skips the Watch card, and its slides use a "Read with a partner" step instead.
+  DCT.VIDEOS = {
+    '1.1': {short: 'oikfW17xd_c', at: '2026-12-20T19:00:00-08:00'},
+    '1.2': {short: 'MvdUmjykbs0', at: '2026-12-21T19:00:00-08:00'},
+    '1.3': {short: 'u94f5bw87vU', at: '2026-12-22T19:00:00-08:00'},
+    '1.4': {short: 'DlSSNJo6AtU', at: '2026-12-23T19:00:00-08:00'},
+    '2.1': {short: 'UO-imq5866k', at: '2026-12-24T19:00:00-08:00'},
+    '2.2': {short: 'CX38G12m1Fc', at: '2026-12-25T19:00:00-08:00'},
+    '2.3': {short: 'nLbbWDYDXOw', at: '2026-12-26T19:00:00-08:00'},
+    '2.4': {short: 'yOf_CYfWxVI', at: '2026-12-27T19:00:00-08:00'},
+    '2.5': {short: 'qQVNxnGGU68', at: '2026-12-28T19:00:00-08:00'},
+    '3.1': {short: '8YM5i2onyio', at: '2026-12-29T19:00:00-08:00'},
+    '3.2': {short: '02Kl7WQjwOI', at: '2026-12-30T19:00:00-08:00'},
+    '3.3': {short: 'TjaJOD0qcIU', at: '2026-12-31T19:00:00-08:00'},
+    '3.4': {short: 'zbQH7Z4eMas', at: '2027-01-01T19:00:00-08:00'},
+    '4.1': {short: 'NdhDTBW6X2U', at: '2027-01-02T19:00:00-08:00'},
+    '4.2': {short: 'WTekuJDnD54', at: '2027-01-03T19:00:00-08:00'},
+    '4.3': {short: 'un7M6Jjls_c', at: '2027-01-04T19:00:00-08:00'},
+    '4.4': {short: 'yoafZS4aAvw', at: '2027-01-05T19:00:00-08:00'},
+    '5.1': {short: 'fu82aOBjqD4', at: '2027-01-06T19:00:00-08:00'},
+    '5.2': {short: 'dYf8lz5woPM', at: '2027-01-07T19:00:00-08:00'},
+    '5.3': {short: 'b1nAegBxIeU', at: '2027-01-08T19:00:00-08:00'},
+    '5.4': {short: '3mC0b5XGL4c', at: '2027-01-09T19:00:00-08:00'}
+  };
+  DCT.videoLive = (v, now) => !!(v && v.short) && (!v.at || (now || Date.now()) >= Date.parse(v.at));
   DCT.UNIT_VIDEOS = {};
   // The AI coach ("Stuck?" hint and "Explain in my language") needs learnHelp support for course 'digcit'
   // (assets/ai/digcit.json + a functions deploy). Off until then.
