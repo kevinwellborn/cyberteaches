@@ -82,6 +82,19 @@ function build() {
         questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
     }
   }
+  // AI Foundations Classroom Edition unit reviews (#R1-#R5): written questions in academy/aifound/written.js, saved as review.uaifN.
+  {
+    const vm = require('vm'), ctx = {window: {}};
+    vm.createContext(ctx);
+    for (const f of ['academy/aifound/units.js', 'academy/aifound/written.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, {filename: f});
+    const AIF = ctx.window.AIF;
+    for (const [u, qs] of Object.entries(AIF.WRITTEN)) {
+      const unit = AIF.UNITS.find(x => x.u === +u);
+      out['uaif' + u] = {name: `Unit ${u} Review`, title: unit.title, course: 'AI Foundations Classroom Edition (no-code AI literacy for grades 6-12)',
+        lessons: AIF.OUTLINE.filter(o => o.unit === +u).map(o => o.id), page: `/academy/aifound/#R${u}`,
+        questions: qs.map(q => ({q: q.q, frame: q.frame, points: q.points, sample: q.sample}))};
+    }
+  }
   return JSON.stringify(out, null, 1) + '\n';
 }
 const json = build();

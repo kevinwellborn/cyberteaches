@@ -27,6 +27,8 @@ const FONTS = '\n<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible
 const CSTA = {
   '2-DA-08': 'Collect data using computational tools and transform the data to make it more useful and reliable.',
   '2-DA-09': 'Refine computational models based on the data they have generated.',
+  '2-NI-05': 'Explain how physical and digital security measures protect electronic information.',
+  '2-NI-06': 'Apply multiple methods of encryption to model the secure transmission of information.',
   '2-IC-20': 'Compare tradeoffs associated with computing technologies that affect people\'s everyday activities and career options.',
   '2-IC-21': 'Discuss issues of bias and accessibility in the design of existing technologies.',
   '2-IC-23': 'Describe tradeoffs between allowing information to be public and keeping information private and secure.',
@@ -42,6 +44,7 @@ const CTE = {
   '2.0': 'Communications: acquire and use accurate vocabulary and communicate clearly in oral, written and visual forms.',
   '4.0': 'Technology: use existing and emerging technology to explore, research and solve problems.',
   '5.0': 'Problem Solving and Critical Thinking: use critical thinking and a systematic approach to solve problems.',
+  '6.0': 'Health and Safety: demonstrate health and safety procedures, regulations, and personal health practices.',
   '8.0': 'Ethics and Legal Responsibilities: practice ethical and legal behavior in the workplace and community.',
   '9.0': 'Leadership and Teamwork: work in teams, share responsibility, and respect the ideas and perspectives of others.',
   '10.0': 'Technical Knowledge and Skills: apply the technical knowledge and skills of the industry sector.'

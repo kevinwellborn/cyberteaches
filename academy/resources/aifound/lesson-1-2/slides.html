@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Foundations Lesson 1.2 Slides · Rules or Learning?</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../slides.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.slide .mail{font-size:24px}.slide .mail .h{font-size:19px}
+.tag{display:inline-block;background:var(--lv);color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:2px 12px;margin-left:6px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;font-size:24px}
+.types div{border:2px solid #cfd8e3;border-radius:12px;padding:12px 14px;background:var(--lv-soft);color:#10302e}
+.types b{display:block;font-size:27px;color:var(--lv)}
+.sc{font-size:27px;margin:0 0 12px}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#B0306E;--lv-ink:#FFFFFF;--lv-soft:#F8E3EE;--accent:#B0306E;--accent-soft:#F8E3EE">
+<div class="deck" id="deck">
+
+<section class="slide title-slide">
+  <span class="label" style="font-size:22px">AI Foundations · Unit 1 · Lesson 1.2</span>
+  <h1 style="margin:18px 0 22px">Rules or Learning?</h1>
+  <p style="font-size:32px;max-width:940px">Programs follow rules people write; AI learns rules from examples</p>
+  <div class="foot"><span>cyberteaches.com/academy/aifound</span><span>Press → to start</span></div>
+  <div class="note">Two-period lesson. Day 1: warm-up, video, teaching slides, guided practice, Learn step and challenges 1 to 6. Day 2: challenges 7 to 12, classwork, AP practice, exit ticket.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Today we will</span>
+  <h2>Learning goals</h2>
+  <ul class="big" style="font-weight:400;font-size:32px"><li>Explain how a rule-based program and a machine learning model each make decisions.</li><li>Describe the steps to build a model: collect, label, train, test, use.</li><li>Choose rules or machine learning for a problem and justify the choice.</li><li>Explain that a model is limited by the labels it was trained on.</li></ul>
+  <div class="note">Read the goals aloud. Students check them off with the exit ticket on Day 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Warm-up · 5 minutes</span>
+  <h2>Write the rule</h2>
+  <div class="mail" style="font-size:24px;white-space:pre-line;background:#FFFBEA">Write ONE rule a computer could use
+to tell a cat from a dog in a photo.
+Start with: IF ___ THEN ___.</div>
+  <p style="font-size:28px;margin:14px 0 0">Write your rule, then trade with a partner. Can your partner think of an animal that breaks it?</p>
+  <p class="reveal" style="font-size:27px;margin-top:12px">Every rule breaks somewhere: tiny dogs, cats with round ears, a dog in a sweater. When rules cannot cover real life, we teach computers with examples instead. That is machine learning.</p>
+  <div class="note">Students answer on paper or by voting. Click or press → to reveal.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Watch</span>
+  <h2>CyberTeaches video</h2>
+  <div class="row" style="gap:28px;align-items:center">
+    
+    <div class="grow" style="font-size:26px"><p style="margin-top:0"><b>While you watch,</b> write down:</p><p>1. Two new ideas</p><p>2. One question</p></div>
+  </div>
+  <div class="note">Pause to connect the video to the warm-up.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Two ways</span>
+  <h2>Write rules or learn from examples</h2>
+  <div class="types"><div><b>Rule-based</b>A person writes every IF ... THEN step</div><div><b>Machine learning</b>The computer finds the pattern in labeled examples</div><div><b>Rules fit</b>Clear problems: grades, schedules, game rules</div><div><b>Learning fits</b>Messy problems: photos, voices, handwriting</div></div>
+  <div class="note">Use the warm-up rules as examples of rules breaking.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">New words</span>
+  <h2>Example, label, train, model</h2>
+  <div class="types"><div><b>Example</b>One piece of data, like one photo</div><div><b>Label</b>The right answer: &quot;cat&quot;</div><div><b>Train</b>Show many labeled examples</div><div><b>Model</b>The learned pattern that makes guesses</div></div>
+  <div class="note">Act it out: hold up drawings labeled cat or dog, then a new one without a label. The class is the model.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Steps</span>
+  <h2>Building a model</h2>
+  <div class="types"><div><b>1. Collect</b>Gather lots of examples</div><div><b>2. Label</b>Add the right answers</div><div><b>3. Train and test</b>Learn, then check on new examples</div><div><b>4. Use</b>Put it in an app</div></div>
+  <div class="note">Stress testing on NEW examples. We dig into this in Unit 2.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Trade-off</span>
+  <h2>Which one should we use?</h2>
+  <div class="types"><div><b>Rules</b>Predictable and easy to explain</div><div><b>Machine learning</b>Handles mess but can be wrong</div><div><b>Both</b>Many apps: AI recognizes, rules act</div><div><b>Don&#39;t overuse AI</b>One clear rule? Use the rule</div></div>
+  <div class="note">Ask for a school problem where AI would be overkill (late bell, lunch prices).</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Guided practice · think, pair, share</span>
+  <h2>Rules or machine learning?</h2>
+  <p class="sc"><b>1.</b> A vending machine gives a snack when you pay $2 <span class="reveal"><span class="tag">Rules: one clear step</span></span></p>
+  <p class="sc"><b>2.</b> An app tells which plant is in your photo <span class="reveal"><span class="tag">Machine learning: messy photos</span></span></p>
+  <p class="sc"><b>3.</b> A thermostat turns on heat below 68°F <span class="reveal"><span class="tag">Rules: one clear number</span></span></p>
+  <p class="sc"><b>4.</b> An app turns your voice into text <span class="reveal"><span class="tag">Machine learning: every voice sounds different</span></span></p>
+  <div class="note">Pairs agree on an answer before each reveal. Ask for evidence: &quot;I think ___ because ___.&quot;</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Hands-on</span>
+  <h2>Your turn online</h2>
+  <p style="font-size:32px">Go to <b>cyberteaches.com/academy/aifound</b> → Lesson <b>1.2</b></p>
+  <div class="row" style="gap:24px">
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 1</p><p style="margin:0">Read the Learn step, then challenges 1 to 6.</p></div>
+    <div class="box grow"><p class="big" style="margin:0 0 8px">Day 2</p><p style="margin:0">Challenges 7 to 12. Go for 3 stars: right on the first try!</p></div>
+  </div>
+  <div class="note">Students must be signed in and in your class for their stars to show on the Teacher Dashboard. Make sure the lesson is open for the class.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Classwork</span>
+  <h2>Practice on paper</h2>
+  <ul class="big" style="font-weight:400;font-size:32px">
+    <li><b>Part A</b> Rules or machine learning?</li><li><b>Part B</b> Why the rule broke</li><li><b>Part C</b> Build-a-model steps</li><li><b>Part D</b> Check your understanding</li><li><b>Part E</b> Words and pictures</li>
+  </ul>
+  <div class="note">Parts A to D in pairs, Part E alone. Review Part B together.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Check your understanding</span>
+  <h2>Try one</h2>
+  <p style="font-size:27px">Which problem is best for a rule-based program?</p>
+  <ol type="A" style="font-size:27px;line-height:1.6"><li>Recognizing voices</li><li>Charging $5 per hour for parking</li><li>Finding cats in photos</li><li>Reading messy handwriting</li></ol>
+  <p class="reveal" style="font-size:28px"><b>B.</b> Charging $5 per hour for parking</p>
+  <div class="note">Students choose on their own first, then discuss the most tempting wrong answer and why it is wrong.</div>
+</section>
+
+<section class="slide">
+  <span class="label kicker">Exit ticket</span>
+  <h2>Before you go</h2>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;font-size:24px"><div class="mail" style="margin:0;text-align:center;min-width:90px;padding:6px 10px"><div style="font-size:1.8em">🧮</div><b>Tip calculator</b></div><div class="mail" style="margin:0;text-align:center;min-width:90px;padding:6px 10px"><div style="font-size:1.8em">🌿</div><b>Plant identifier app</b></div><div class="mail" style="margin:0;text-align:center;min-width:90px;padding:6px 10px"><div style="font-size:1.8em">🚦</div><b>Crosswalk light timer</b></div></div>
+  <p style="font-size:28px;margin-top:16px">1. Which tool needs machine learning? Why? &nbsp; 2. Name the four words: one photo is an ___, its right answer is a ___, teaching is ___, the learned pattern is a ___. &nbsp; 3. Give one reason to use rules instead of AI.</p>
+  <p class="reveal" style="font-size:26px">The plant identifier: photos of plants are messy and varied · example, label, train(ing), model · rules are predictable, easy to explain and fine for clear problems.</p>
+  <div class="note">Collect answers on sticky notes or in your LMS. Reveal after students write theirs.</div>
+</section>
+
+</div>
+<div class="notes" id="notes"><b>Teacher notes</b><span id="noteText"></span></div>
+<div class="bar"><button id="prev" aria-label="Previous slide">←</button><span id="num" style="color:#fff;font:700 14px var(--f-body);align-self:center;min-width:52px;text-align:center"></span><button id="next" aria-label="Next slide">→</button><button id="nBtn" title="Teacher notes (N)">Notes</button><button id="fBtn" title="Full screen (F)">Full screen</button></div>
+<script src="../../resources.js"></script>
+<script src="../../slides.js"></script>
+</body></html>

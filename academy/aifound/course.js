@@ -107,13 +107,14 @@ function reviewRow(u){
   return `<a class="lessonrow review${r && r.best >= 80 ? ' done' : ''}" href="#R${u}"><span class="num">📝</span><span class="t"><b>Unit ${u} Review</b><small>Study guide and a ${reviewQs(u).length}-question unit quiz</small></span>
     <span class="st">${r ? (t => t ? `Total <span class="sc" title="${t.hasW ? `Multiple choice ${t.mc}/${t.mcMax} + written ${t.graded ? t.wr + '/' + t.wrMax : 'not graded yet'}` : 'Best quiz score'} = ${t.total}/100${t.graded ? '' : ' so far'}">${t.total}${t.graded ? '' : '*'}</span>` : `Best <span class="sc" title="Best quiz score out of 100">${r.best}</span>`)(unitTotal(u)) : 'Not taken yet'}</span></a>`;
 }
-// Unit team lab (AIF.LABS): the project lab from the self-study course, done in teams of four over a few class periods.
+// Unit AI Lab (AIF.LABS, set in labs.js): 4 browser missions per unit (lab.html?unit=N). A team-lab link is added only if a lab has a url.
 function labRow(u){
   const lab = (AIF.LABS || {})[u]; if(!lab) return '';
   const r = data.reviews['lab' + u], ls = AIF.LESSONS.filter(L => L.unit === u);
-  const sim = !lab.sim || !ls.length ? '' : !reviewOpen(u) ? `<div class="lessonrow locked review"><span class="num">💻</span><span class="t"><b>Unit ${u} browser lab: ${esc(lab.sim)}</b><small>${esc(lab.simShort || 'Troubleshoot with real tools')}</small></span><span class="st">🔒 Locked</span></div>`
-    : `<a class="lessonrow review${r && r.done >= 4 && r.best >= 80 ? ' done' : ''}" href="lab.html?unit=${u}"><span class="num">💻</span><span class="t"><b>Unit ${u} browser lab: ${esc(lab.sim)}</b><small>${esc(lab.simBlurb || '')}</small></span>
-    <span class="st">${r ? `${r.done || 0}/4 cases <span class="sc" title="Lab score out of 100">${r.best || 0}</span>` : 'Not started'}</span></a>`;
+  const sim = !lab.sim || !ls.length ? '' : !reviewOpen(u) ? `<div class="lessonrow locked review"><span class="num">💻</span><span class="t"><b>Unit ${u} AI Lab: ${esc(lab.sim)}</b><small>${esc(lab.simShort || '4 hands-on AI missions')}</small></span><span class="st">🔒 Locked</span></div>`
+    : `<a class="lessonrow review${r && r.done >= 4 && r.best >= 80 ? ' done' : ''}" href="lab.html?unit=${u}"><span class="num">💻</span><span class="t"><b>Unit ${u} AI Lab: ${esc(lab.sim)}</b><small>${esc(lab.simBlurb || '')}</small></span>
+    <span class="st">${r ? `${r.done || 0}/4 missions <span class="sc" title="Lab score out of 100">${r.best || 0}</span>` : 'Not started'}</span></a>`;
+  if(!lab.url) return sim;
   return sim + `<a class="lessonrow review" href="${lab.url}" target="_blank" rel="noopener"><span class="num">🧪</span><span class="t"><b>Unit ${u} team lab: ${esc(lab.title)}</b><small>${esc(lab.blurb)} Teams of 4 · about ${lab.periods} class periods · opens in a new tab</small></span>
     <span class="st">Lab ${lab.n} ↗</span></a>`;
 }
