@@ -15,12 +15,19 @@ const srv = http.createServer((q, r) => {
   const browser = await chromium.launch({args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']});
   const page = await browser.newPage({viewport: {width: 1920, height: 1080}});
   page.on('pageerror', e => console.error('page error:', e.message)); page.on('console', m => { if (m.type() === 'error') console.error('console:', m.text()) });
-  await page.goto(`http://127.0.0.1:${port}/page.html${process.env.KID ? "?kid=" + process.env.KID : ""}`);
+  await page.goto(`http://127.0.0.1:${port}/page.html${process.env.KID ? "?kid=" + process.env.KID : "?x"}${process.env.NOCAP ? "&nocap" : ""}`);
   await page.evaluate(d => window.setup(d), '/data');
   const T = JSON.parse(fs.readFileSync(path.join(dataDir, 'timeline.json'), 'utf8'));
   if (process.env.STILLS){
     for (const t of process.env.STILLS.split(',').map(Number)){ const url = await page.evaluate(t => window.renderAt(t), t); fs.writeFileSync(`${outFile}-${t}.jpg`, Buffer.from(url.split(',')[1], 'base64')) }
     await browser.close(); srv.close(); return;
+  }
+  if (process.env.FRAMES_DIR){                       // chunked mode: write frames START..END-1 as JPEGs (skips ones already there)
+    const T0 = JSON.parse(fs.readFileSync(path.join(dataDir, 'timeline.json'), 'utf8')), N = Math.floor(T0.total * T0.fps), D = process.env.FRAMES_DIR;
+    fs.mkdirSync(D, {recursive: true}); const a = +(process.env.START || 0), b = Math.min(N, +(process.env.END || N)), until = Date.now() + 1000 * +(process.env.MAX_SECONDS || 1e9);
+    for (let i = a; i < b && Date.now() < until; i++){ const f = path.join(D, String(i).padStart(5, '0') + '.jpg'); if (fs.existsSync(f)) continue;
+      const url = await page.evaluate(t => window.renderAt(t), i / T0.fps); fs.writeFileSync(f + '.tmp', Buffer.from(url.split(',')[1], 'base64')); fs.renameSync(f + '.tmp', f) }
+    console.log('frames', fs.readdirSync(D).filter(x => x.endsWith('.jpg')).length, '/', N); await browser.close(); srv.close(); return;
   }
   const total = secs ? Math.min(+secs, T.total) : T.total, n = Math.floor(total * T.fps);
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-c:v', 'mjpeg', '-r', String(T.fps), '-i', '-', '-i', path.join(dataDir, 'audio.wav'),

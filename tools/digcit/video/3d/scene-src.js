@@ -421,6 +421,6 @@ window.renderAt = function(t){
   // ---- captions on top
   og.drawImage(renderer.domElement, 0, 0);
   const cp = T.caps.find(c => c[0] <= t && t < c[1]);
-  if (cp) og.drawImage(caps[cp[2]], (W - 1700) / 2, 910);
+  if (cp && !/nocap/.test(location.search)) og.drawImage(caps[cp[2]], (W - 1700) / 2, 910);
   return out.toDataURL('image/jpeg', .93);
 };
