@@ -138,7 +138,7 @@ window.AP_BOOK = {
   author: 'Kevin Wellborn',
   tagline: 'Understand the concepts. Practice the decisions. Includes the new SY0-801 topics.',
   description: 'Every SY0-801 exam objective explained in 21 chapters, with scenarios, case studies, and practice questions. 136 explanatory figures, detailed answer explanations, and a 90-question practice exam. Each chapter links to the matching CyberTeaches video lessons.',
-  buyUrl: 'https://www.amazon.com/dp/B0HNDS8HNL',
+  buyUrl: 'https://www.amazon.com/dp/B0HNDS8HNL?tag=kevinwellborn-20',
   cover: 'book-cover.jpg',
   chapters: {
     '1.1': 'Chapter 1, Security Concepts and Controls',

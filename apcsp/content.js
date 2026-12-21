@@ -147,7 +147,7 @@ window.AP_BOOK = {
   author: 'Kevin Wellborn',
   tagline: 'A study guide for all 5 Big Ideas, written to go with these free lessons.',
   description: 'Clear explanations of every Big Idea, worked examples in AP pseudocode, vocabulary review, and AP-style practice questions. Watch the matching video lessons on the CyberTeaches YouTube channel.',
-  buyUrl: 'https://www.amazon.com/dp/B0HN67PZWG',
+  buyUrl: 'https://www.amazon.com/dp/B0HN67PZWG?tag=kevinwellborn-20',
   cover: 'book-cover.jpg',
   chapters: {}
 };

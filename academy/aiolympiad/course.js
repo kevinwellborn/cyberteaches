@@ -74,7 +74,7 @@ function renderHome(){
     practice()
 print(<span class="s">"Round 1 ready"</span>)</pre></div>
     </section>
-    ${AIO.INTRO_VIDEO ? `<section class="introvid" aria-label="Intro video"><h2>▶ Watch: Start here with the AI Olympiad</h2><p class="muted">A short CyberTeaches intro to the course and USAAIO Round 1.</p><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${AIO.INTRO_VIDEO}" title="AI Olympiad intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div></section>` : ''}
+    ${AIO.INTRO_VIDEO ? `<section class="introvid" aria-label="Intro video"><h2>▶ Watch: Start here with the AI Olympiad</h2><p class="muted">A short CyberTeaches intro to the course and USAAIO Round 1.</p><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${AIO.INTRO_VIDEO}" title="AI Olympiad intro video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>${window.aioBookNote ? aioBookNote() : ''}</section>` : ''}
     <section class="rankcard"><div class="ricon">${r.icon}</div><div class="rk"><span class="label">Your rank</span><h2>${esc(r.name)}</h2>
       <div class="bar"><i style="width:${Math.max(2, Math.min(100, pct))}%"></i></div>
       <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
@@ -199,7 +199,7 @@ function renderLearn(L){
       <div class="check" style="margin-top:18px"><a class="btn primary" href="#L${L.id}/1" id="startBtn">${AIO.solved(data.stars, L.id) ? 'Go to the challenges' : 'Start the challenges'} →</a><span class="muted">${L.challenges.length} challenges</span></div>
     </div><aside>
       ${v.short ? `<section class="card"><h2>Watch</h2><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${v.short}" title="CyberTeaches video for Lesson ${L.id}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-        ${v.long ? `<p class="muted" style="font-size:15px;margin:0">Want more? Watch the longer video at home: <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">${esc(L.title)} explained</a>.</p>` : ''}</section>` : ''}
+        ${v.long ? `<p class="muted" style="font-size:15px;margin:0">Want more? Watch the longer video at home: <a href="https://www.youtube.com/watch?v=${v.long}" target="_blank" rel="noopener">${esc(L.title)} explained</a>.</p>` : ''}${window.aioBookNote ? aioBookNote() : ''}</section>` : ''}
       <section class="card"><h2>Words to know</h2><div class="vocab">${L.vocab.map(w => `<div><b>${esc(w[0])}</b>${esc(w[1])}${w[2] ? `<br><small lang="es">Español: ${esc(w[2])}</small>` : ''}</div>`).join('')}</div></section>
       ${L.frames ? `<section class="card"><h2>Say it</h2><ul>${L.frames.map(f => `<li>${esc(f)}</li>`).join('')}</ul></section>` : ''}
     </aside></div></div>`;

@@ -207,7 +207,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <script src="../academy/firebase-config.js"></script>
 <script src="../academy/cloud.js?v=45"></script>
 <script src="../account.js"></script>
-<script src="content.js"></script>
+<script src="content.js?v=2"></script>
 <script src="questions.js"></script>
 <script src="labs.js"></script>
 <script src="figures.js"></script>
@@ -264,7 +264,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
     return BOOK.cover ? `<img src="${esc(BOOK.cover)}" alt="Cover of ${esc(BOOK.title)}">` : `<div class="cover" aria-hidden="true">${esc(BOOK.title)}</div>`;
   }
   function buyBtn(){
-    return BOOK.buyUrl ? `<a class="btn primary" href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener">Get the book</a>` : '';
+    return BOOK.buyUrl ? `<a class="btn primary" href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored">Get the book</a><small style="display:block;margin-top:6px;opacity:.75">As an Amazon Associate I earn from qualifying purchases.</small>` : '';
   }
   function bookCard(big){
     if (!hasBook) return '';
