@@ -3,7 +3,8 @@
 // order (items in the right order), spot (lines + c = clue lines), type (ans = accepted answers, 're:' = regex).
 // Scenes: email, sms, chat, browser, table, paper, note, code (AP-style pseudocode; lines starting with // are comments).
 // q/a/items text is raw HTML: write code with angle brackets only inside scenes or spot lines (those are escaped).
-// teacher = the lesson plan, slides and classwork built by tools/teacher-resources/apcsp-build.js.
+// teacher = removed here. The full lessons (with the teacher kit) are in tools/apcsp/keys/lessons (git-ignored,
+// encrypted copy tools/apcsp/lessons-src.enc.json). Edit those, then run node tools/lessons-split.js apcsp.
 (function(CSPC){
 CSPC.lesson({
   id: '1.1', title: 'Collaboration', tagline: 'Computing innovations, diverse teams, pair programming and feedback',
@@ -79,45 +80,12 @@ CSPC.lesson({
       a: ['Making the app download faster', 'Including people with many different accents and backgrounds when designing and testing the app', 'Adding more colors to the app screen', 'Releasing the app to fewer people'], c: 1,
       why: 'Testing with a diverse group of users brings in different perspectives. That would have shown early that the assistant did not work for many accents, so the team could fix the bias before release.' }
   ],
-  teacher: {
-    overview: 'Computing innovations are almost always built by teams. Students learn what makes something a computing innovation, why diverse perspectives lead to better and less biased programs, and how developers work together: pair programming with a driver and a navigator, online collaboration tools, interpersonal skills for resolving conflict, and giving and using specific feedback. This lesson sets up the team routines students will use all year.',
-    objectives: ['Define a computing innovation and classify examples as physical, software or idea-based.', 'Explain how diverse perspectives on a team help avoid bias and lead to better solutions.',
-      'Describe the driver and navigator roles in pair programming and why partners switch often.', 'Choose collaboration tools and interpersonal strategies that fit a team situation.', 'Give specific, kind feedback and explain how teams use feedback to improve a program.'],
-    skills: [['Computational solution design', 'investigate the needs of different users before building a solution'], ['Responsible computing', 'collaborate in the development of programs'], ['Computing innovations', 'explain how a computing innovation is designed and who it affects']],
-    csta: ['3A-AP-22', '3A-AP-19', '3A-IC-25'], cte: ['9.0', '2.0', '5.0'],
-    wida: ['discuss team roles with a partner using the sentence frames', 'explain orally why a diverse team builds a better app', 'write specific feedback using the frame "___ could be better because ___."'],
-    warmup: { title: 'Who built it?', scene: { note: 'Think of an app you use every day.\nDid one person build it, or a team?\nWhat kinds of people would you want on that team?' },
-      prompt: 'Write your app and three kinds of people you would put on its team. Share with a partner.', reveal: 'Popular apps are built by teams of designers, programmers, testers and people who understand the users. Different kinds of people notice different needs.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Computing innovations', html: '<p>A <b>computing innovation</b> includes a <b>computer program</b> as a key part of how it works.</p><p>It can be <b>physical</b> (a smartwatch), <b>software</b> (a game) or an <b>idea or service</b> (online shopping).</p>', note: 'Quick check: thumbs up or down. A paper calendar? A calendar app that sends reminders?' },
-      { kicker: 'Why teams', title: 'Diverse perspectives reduce bias', cards: [['More ideas', 'Different people think of different solutions'], ['Fewer blind spots', 'Teammates notice problems you would miss'], ['Less bias', 'The program works for more kinds of people'], ['Shared skills', 'People learn from each other']], note: 'Ask: what could go wrong if only one kind of person designs an app used by millions?' },
-      { kicker: 'How to pair', title: 'Pair programming', cards: [['Driver', 'Types the code and focuses on the current line'], ['Navigator', 'Reviews each line, catches mistakes, plans ahead'], ['Switch', 'Trade roles every 10 to 15 minutes'], ['Talk', 'Think out loud so your partner can follow']], note: 'Model it: you drive, a student navigates for one minute, then switch.' },
-      { kicker: 'Working together', title: 'Tools, skills and feedback', cards: [['Collaboration tools', 'Shared documents, chat, video calls, shared code with version history'], ['Interpersonal skills', 'Communicate, listen, build consensus, resolve conflict'], ['Feedback', 'Specific, kind and about the work, not the person'], ['Give credit', 'Comment where code came from when you use or adapt it']], note: 'AP questions often ask which practice best helps a team. The answer usually involves diverse input, feedback or clear communication.' }
-    ],
-    guided: { title: 'Helpful or not?', items: [['"Your app is bad."', 'Not helpful: not specific'], ['"The font is too small to read on a phone. Try making it bigger."', 'Helpful: specific with a suggestion'], ['"I couldn\'t find how to log out."', 'Helpful: names a real problem'], ['"Just start over."', 'Not helpful: no reason or detail']] },
-    misconceptions: ['"The best programs are made by one genius." Almost all computing innovations are built and improved by teams.', '"The navigator is just watching." The navigator reviews, catches errors and plans, which is real work.', '"Feedback means criticism." Good feedback is specific and kind, and it can point out what works well too.'],
-    career: 'Software engineers, UX designers and product managers work in teams every day: they pair program, review each other\'s code, and test their apps with real users before release.',
-    exit: { scene: { chat: [['Sam', 'I\'ll type and you just sit there.'], ['Rio', 'Can I help find bugs?']] },
-      qs: ['What role should Rio take?', 'Name one benefit of a diverse team.', 'Write one piece of specific feedback for any app you use.'], a: 'Navigator, and they should switch roles often · more ideas, fewer blind spots or less bias · any comment that names a specific part and a change.' },
-    classwork: {
-      A: { title: 'Computing innovation or not?', skill: 'Computing innovations', instr: 'Decide if each item is a computing innovation. If it is, write what the program does.', cols: ['Item', 'Computing innovation? (yes / no)', 'What the program does'],
-        rows: [['A ride-sharing app', 'Yes', 'Matches riders with nearby drivers and shows the route and price'], ['A paper flash card', 'No', 'No program'], ['A smart thermostat', 'Yes', 'Learns your schedule and changes the temperature automatically'],
-          ['A video streaming service', 'Yes', 'Stores videos and recommends shows based on what you watched'], ['A bicycle', 'No', 'No program (unless it has a computer, like an e-bike display)']] },
-      B: { title: 'Build a diverse team', skill: 'Computational solution design', scene: { note: 'Your class is designing an app that helps students find their bus each afternoon.\nSome students ride different buses, some are new to the school, some are learning English,\nand some have a visual impairment.' },
-        qs: [['List three different kinds of people you want on the design team or as testers. Explain why for each.', 3, 'Any three with reasons, for example: a student who rides the bus (knows the real problem), an English learner (checks the app is easy to read or offers other languages), a student with a visual impairment (checks the app works with a screen reader and large text), a new student (checks it is easy to learn).'], ['Describe one problem the app might have if the team were all the same kind of person.', 2, 'For example: the app could be English-only, use tiny text or colors only, or assume everyone already knows the bus numbers, so it would not work well for many students (bias).']] },
-      C: { title: 'What should the team do?', skill: 'Responsible computing', instr: 'Write what the team should do and why.',
-        items: [['In a pair, one partner has typed the whole time and the other is bored.', 'Switch roles every 10 to 15 minutes so both partners drive and navigate and both learn.'], ['Two teammates disagree about the app\'s color scheme and stop talking.', 'Listen to each other\'s reasons, then build consensus, for example by testing both options with users.'], ['A tester says, "The app is confusing."', 'Ask follow-up questions to get specific feedback: which screen, what they tried, and what they expected.']] },
-      D: [
-        { q: 'Which of the following best describes a benefit of having people with diverse backgrounds on a programming team?', a: ['The team will finish the program without any bugs.', 'The team is more likely to notice the needs of different users and reduce bias.', 'The team will not need to test the program.', 'The team will need fewer members.'], c: 1 },
-        { q: 'In pair programming, what is the main job of the navigator?', a: ['Typing all of the code', 'Reviewing the code as it is written and planning the next steps', 'Testing the program after the driver finishes it', 'Writing a separate version of the program'], c: 1 },
-        { q: 'Which of the following is a computing innovation?', a: ['A printed dictionary', 'A wristband that tracks sleep and sends data to an app', 'A wooden chair', 'A paper ticket for a concert'], c: 1 },
-        { q: 'A developer uses part of a classmate\'s program in her own project. Which action is most appropriate?', a: ['Use it without telling anyone', 'Change the variable names so no one notices', 'Ask permission and give credit in a comment in the code', 'Delete the classmate\'s copy'], c: 2 }
-      ],
-      reflect: ['Think of a time you worked in a group. What did one teammate notice that you did not?', 'Answers vary. Look for a specific example of a different perspective that improved the result.'],
-      E: { pics: [['👩‍💻⌨️ The person who types the code is the…', ['driver', 'navigator', 'user'], 0], ['👥🌍 A team with people from different backgrounds has…', ['diverse perspectives', 'more bugs', 'no feedback'], 0]],
-        bank: ['navigator', 'feedback', 'team', 'bias'], frames: [['The ___ reviews the code and plans ahead.', 'navigator'], ['Most apps are built by a ___, not one person.', 'team'], ['Diverse teams help reduce ___ in programs.', 'bias'], ['Users give ___ so we can improve the app.', 'feedback']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following best describes a benefit of having people with diverse backgrounds on a programming team?","a":["The team will finish the program without any bugs.","The team is more likely to notice the needs of different users and reduce bias.","The team will not need to test the program.","The team will need fewer members."],"c":1},
+    {"q":"In pair programming, what is the main job of the navigator?","a":["Typing all of the code","Reviewing the code as it is written and planning the next steps","Testing the program after the driver finishes it","Writing a separate version of the program"],"c":1},
+    {"q":"Which of the following is a computing innovation?","a":["A printed dictionary","A wristband that tracks sleep and sends data to an app","A wooden chair","A paper ticket for a concert"],"c":1},
+    {"q":"A developer uses part of a classmate's program in her own project. Which action is most appropriate?","a":["Use it without telling anyone","Change the variable names so no one notices","Ask permission and give credit in a comment in the code","Delete the classmate's copy"],"c":2}
+  ] } }
 });
 CSPC.lesson({
   id: '1.2', title: 'Program Function and Purpose', tagline: 'Why programs exist, and how inputs, events and outputs make them work',
@@ -180,45 +148,12 @@ CSPC.lesson({
       a: ['It makes the program run faster on every computer', 'It helps the programmer design a program that meets the needs of its users', 'It means the program will not need any input', 'It removes the need to test the program'], c: 1,
       why: 'Knowing the purpose (the problem it solves or what it creates) guides design choices so the program actually does what users need.' }
   ],
-  teacher: {
-    overview: 'Students learn that every computing innovation has a purpose, either solving a problem or enabling creative expression, and that we describe a program by its behavior. They identify inputs in many forms (text, touch, audio, visual), outputs, and events, and read simple event-driven code in AP-style pseudocode. This vocabulary is used in every later unit and on the Create performance task.',
-    objectives: ['Describe the purpose of a computing innovation as solving a problem or creative expression.', 'Define program, statement, code segment and behavior.',
-      'Identify inputs in different forms (text, tactile, audio, visual) and outputs.', 'Explain how events trigger code in event-driven programs.', 'Describe a program\'s behavior in terms of its inputs, events and outputs.'],
-    skills: [['Computational solution design', 'describe the purpose of a program and the problem it solves'], ['Code analysis', 'explain how a code segment behaves when an event happens'], ['Computing innovations', 'identify the inputs and outputs of a computing innovation']],
-    csta: ['3A-AP-16', '3A-AP-17', '3A-AP-23'], cte: ['5.0', '4.0', '2.0'],
-    wida: ['describe the inputs and outputs of an app to a partner', 'explain orally how an event makes code run', 'write a sentence using "When the user ___, the program ___."'],
-    warmup: { title: 'What goes in, what comes out?', scene: { note: 'Think about a vending machine.\nWhat do you put in or press?\nWhat comes out?' },
-      prompt: 'List two inputs and two outputs of a vending machine. Then do the same for one app on your phone.', reveal: 'Inputs: money, a button press. Outputs: a snack, change, a message on the screen. Apps work the same way: inputs go in, the program decides, outputs come out.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Programs have a purpose', html: '<p>Computing innovations are made to <b>solve a problem</b> or for <b>creative expression</b>.</p><p>The purpose guides how the program is designed.</p>', note: 'Ask students to name an app and its purpose in one sentence.' },
-      { kicker: 'Words', title: 'Program, code segment, behavior', cards: [['Program', 'A set of instructions (statements) the computer follows'], ['Code segment', 'A small part of a program'], ['Behavior', 'What the program does while it runs'], ['Describe it', 'With its inputs and outputs']], note: 'AP questions describe behavior in words; students must match it to code.' },
-      { kicker: 'In and out', title: 'Inputs and outputs', cards: [['Text input', 'Typing a search'], ['Tactile input', 'Tapping, clicking, pressing'], ['Audio / visual input', 'Voice, camera, QR code'], ['Output', 'Screen, sound, vibration, data sent away']], note: 'Have students point to an input and an output in a familiar app.' },
-      { kicker: 'Events', title: 'Event-driven programs', cards: [['Event', 'A click, key press, tap or timer'], ['Event-driven', 'Code runs when its event happens'], ['Example', 'WHEN jumpButton IS CLICKED, the jump code runs'], ['Not top to bottom', 'Order depends on what the user does']], note: 'Model a game: students act as code that runs only when you clap (the event).' }
-    ],
-    guided: { title: 'Input, event or output?', items: [['Typing your name into a form', 'Input'], ['A timer ending a quiz', 'Event'], ['A map showing your route', 'Output'], ['Pressing the "Send" button', 'Event (and tactile input)']] },
-    misconceptions: ['"Programs always run top to bottom." Event-driven code runs when events happen.', '"Input only means typing." Touch, voice, camera and sensors are inputs too.', '"Output is only what you see." Sound, vibration and data sent to other programs are outputs too.'],
-    career: 'App developers and game designers plan every screen by asking: what can the user do (inputs and events), and what should happen next (outputs)?',
-    exit: { scene: { note: 'A fitness app counts your steps and buzzes when you reach 10,000.' },
-      qs: ['What is the purpose of the app?', 'Name one input and one output.', 'What event makes the phone buzz?'], a: 'To help people stay active (solve a problem) · input: steps from the motion sensor; output: the buzz or the step count on screen · reaching 10,000 steps.' },
-    classwork: {
-      A: { title: 'Purpose, inputs and outputs', skill: 'Computing innovations', instr: 'For each program, write its purpose and one input and one output.', cols: ['Program', 'Purpose', 'One input', 'One output'],
-        rows: [['A navigation app', 'Solve a problem: find a route', 'The address you type or say', 'Directions on the map and spoken turns'], ['A drawing app', 'Creative expression', 'Finger or stylus on the screen', 'Lines and colors on the screen'],
-          ['A school attendance scanner', 'Solve a problem: record who is at school', 'The student ID card scanned by the camera', 'A green check and a saved record'], ['A karaoke app', 'Creative expression and fun', 'The singer\'s voice (audio)', 'Lyrics on screen and a score']] },
-      B: { title: 'Read the event code', skill: 'Code analysis', scene: { code: 'WHEN startButton IS CLICKED\n{\n   DISPLAY("Get ready!")\n   seconds ← 3\n}\nWHEN key "r" IS PRESSED\n{\n   seconds ← 0\n   DISPLAY("Reset")\n}' },
-        qs: [['Name the two events in this program and what each one does.', 3, 'Clicking startButton displays "Get ready!" and sets seconds to 3. Pressing the r key sets seconds to 0 and displays "Reset".'], ['A user clicks start, then presses r. What is displayed, in order?', 2, '"Get ready!" then "Reset".']] },
-      C: { title: 'Describe the behavior', skill: 'Computational solution design', instr: 'Describe what the program does using "When the user ___, the program ___."',
-        items: [['A music app with a heart button', 'When the user taps the heart, the program saves the song to the favorites list and turns the heart red.'], ['A quiz game with a timer', 'When the timer reaches zero, the program ends the question and shows the right answer.'], ['A translation app', 'When the user speaks a sentence, the program shows and says the sentence in another language.']] },
-      D: [
-        { q: 'Which of the following is an example of an event in a program?', a: ['A variable that stores a score', 'A user clicking a button', 'A list of names', 'The program\'s title'], c: 1 },
-        { q: 'A photo app lets users add stickers to their pictures for fun. What is the main purpose of this app?', a: ['To solve a math problem', 'Creative expression', 'To store passwords', 'To test hardware'], c: 1 },
-        { q: 'Which of the following best describes the output of a program?', a: ['Data sent from the program, such as text on a screen or a sound', 'The code the programmer types', 'The keyboard the user presses', 'The time it takes to write the program'], c: 0 },
-        { q: 'A program displays a message only when the user presses the Enter key. Which describes this program?', a: ['It has no inputs', 'It is event-driven', 'It runs only once and stops', 'It has no outputs'], c: 1 }
-      ],
-      reflect: ['Pick an app you use. Describe its purpose and one event it responds to.', 'Answers vary. Look for a clear purpose (problem or creative expression) and a real event, such as a tap or a key press, with what it triggers.'],
-      E: { pics: [['⌨️ Typing your name into an app is an…', ['input', 'output', 'event'], 0], ['🔊 A song playing from the app is an…', ['input', 'output', 'event'], 1]],
-        bank: ['input', 'output', 'event', 'purpose'], frames: [['A tap or a click is an ___.', 'event'], ['The ___ of a map app is to find a route.', 'purpose'], ['Text on the screen is an ___.', 'output'], ['My voice command is an ___.', 'input']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following is an example of an event in a program?","a":["A variable that stores a score","A user clicking a button","A list of names","The program's title"],"c":1},
+    {"q":"A photo app lets users add stickers to their pictures for fun. What is the main purpose of this app?","a":["To solve a math problem","Creative expression","To store passwords","To test hardware"],"c":1},
+    {"q":"Which of the following best describes the output of a program?","a":["Data sent from the program, such as text on a screen or a sound","The code the programmer types","The keyboard the user presses","The time it takes to write the program"],"c":0},
+    {"q":"A program displays a message only when the user presses the Enter key. Which describes this program?","a":["It has no inputs","It is event-driven","It runs only once and stops","It has no outputs"],"c":1}
+  ] } }
 });
 
 CSPC.lesson({
@@ -279,45 +214,12 @@ CSPC.lesson({
       a: ['Writing all of the code before showing anyone', 'Surveying students about how they find study partners now and what they would want', 'Choosing the app\'s colors', 'Making the app work only on the newest phones'], c: 1,
       why: 'Investigating with real users, here by surveying students, reveals their needs before and during development.' }
   ],
-  teacher: {
-    overview: 'Students learn how programs are developed: a cycle of investigating, designing, prototyping and testing that repeats (iterative) while the program grows in small pieces (incremental). They practice finding user requirements and constraints through interviews, surveys and observation, and learn why program documentation, comments and giving credit for others\' code matter. These are the habits students will use on the Create performance task.',
-    objectives: ['Describe the phases of a development process: investigate, design, prototype, test.', 'Explain the difference between iterative and incremental development.',
-      'Identify ways to investigate user needs and tell requirements apart from constraints.', 'Explain the purpose of program documentation and comments.', 'Give credit in code for code segments written by someone else.'],
-    skills: [['Computational solution design', 'investigate user needs and describe requirements'], ['Algorithms and program development', 'develop a program in increments and iterations'], ['Responsible computing', 'acknowledge code written by others']],
-    csta: ['3A-AP-16', '3A-AP-19', '3A-AP-23'], cte: ['5.0', '9.0', '8.0'],
-    wida: ['sequence the phases of development with a partner using first, then, next', 'explain orally why a team tests early and often', 'write a useful comment and explain it: "This comment explains ___."'],
-    warmup: { title: 'First draft?', scene: { note: 'Think about writing an essay.\nDo you get it perfect on the first try?\nWhat do you do between the first draft and the final copy?' },
-      prompt: 'Write the steps you take from an idea to a final essay. Share with a partner.', reveal: 'Plan, draft, get feedback, revise, repeat. Programs are built the same way: in cycles of building, testing and improving.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Develop in cycles', cards: [['Investigate', 'Learn what users need'], ['Design', 'Plan with sketches or flowcharts'], ['Prototype', 'Build a simple working version'], ['Test', 'Try it and gather feedback'], ['Repeat', 'Improve and go around again']], note: 'Draw the cycle on the board. Ask where feedback comes from.' },
-      { kicker: 'Two ideas', title: 'Iterative and incremental', cards: [['Iterative', 'Repeat build, test, improve'], ['Incremental', 'Add one small piece at a time'], ['Together', 'Small pieces, each improved through iterations'], ['Why', 'Catch problems early, while the program is small']], note: 'AP questions describe a team\'s process and ask which kind it is.' },
-      { kicker: 'Users first', title: 'Requirements and constraints', cards: [['Requirement', 'What the program must do'], ['Constraint', 'A limit: device, time, cost, rules'], ['Specification', 'The written list of requirements'], ['Investigate', 'Interviews, surveys, observation, prototypes']], note: 'Have students write one requirement and one constraint for a school app.' },
-      { kicker: 'For people', title: 'Documentation and credit', cards: [['Documentation', 'Describes how code works and how to use it'], ['Comments', 'Notes in the code; the computer ignores them'], ['When', 'While you build, not just at the end'], ['Credit', 'Name the source of code you didn\'t write']], note: 'Show a bad comment and a good comment side by side.' }
-    ],
-    guided: { title: 'Iterative or incremental?', items: [['The team adds a new level to the game each week and tests it.', 'Incremental'], ['The team keeps changing the menu after each round of user tests.', 'Iterative'], ['A team surveys users before writing code.', 'Investigate phase'], ['A note in the code says where a function came from.', 'Comment giving credit']] },
-    misconceptions: ['"Good programmers get it right the first time." Real development is a cycle of testing and improving.', '"Comments slow the program down." The computer ignores comments.', '"Documentation is written at the end." It is most useful when written during development.'],
-    career: 'Product managers interview users and write specifications; developers build in sprints, small increments that are tested and improved every week or two.',
-    exit: { scene: { note: 'A team builds a recipe app. Week 1: search recipes. Week 2: save favorites. Week 3: share with friends.\nAfter each week, they test with users and fix what is confusing.' },
-      qs: ['Is this process incremental, iterative or both? Why?', 'Name one way the team could find out what users want.', 'Why should they add comments as they go?'], a: 'Both: they add pieces each week (incremental) and improve after each test (iterative) · interviews, surveys, observing users or testing prototypes · so teammates understand the code now and later.' },
-    classwork: {
-      A: { title: 'Name the phase', skill: 'Algorithms and program development', instr: 'Write the development phase (investigate, design, prototype or test) for each activity.', cols: ['Activity', 'Phase'],
-        rows: [['Interviewing the cafeteria staff about lunch lines', 'Investigate'], ['Sketching the screens on paper', 'Design'], ['Building a simple version with only the menu screen', 'Prototype'],
-          ['Watching five students use the app and timing them', 'Test'], ['Making a flowchart of what happens after "Order"', 'Design']] },
-      B: { title: 'Plan an app', skill: 'Computational solution design', scene: { note: 'Your class wants an app that helps students sign up for after-school clubs.' },
-        qs: [['Write two requirements and one constraint for this app.', 3, 'Requirements, for example: list all clubs with meeting times; let students sign up; send a reminder before meetings. Constraint, for example: must work on school Chromebooks; must be ready by September; must not collect home addresses.'], ['Describe one way to investigate what students want before building.', 2, 'For example: survey students about which clubs interest them and how they sign up now; interview club advisors; observe the current paper sign-up.']] },
-      C: { title: 'Improve the documentation', skill: 'Responsible computing', instr: 'Each comment is weak. Rewrite it to be useful.',
-        items: [['// does stuff  (above code that adds up the prices in a cart)', '// Adds up the prices of all items in the cart to find the total'], ['// x  (above a variable that stores the number of lives left)', '// Number of lives the player has left; the game ends at 0'], ['(no comment above a sorting function copied from a website)', '// Sorting function adapted from [website or author name]']] },
-      D: [
-        { q: 'Which of the following best describes an iterative development process?', a: ['Writing the whole program once and never changing it', 'Repeating cycles of building, testing and improving the program', 'Letting users write the code', 'Testing the program only after it is released'], c: 1 },
-        { q: 'What is the main purpose of comments in a program?', a: ['To make the program run faster', 'To explain the code to people who read it', 'To give the program input', 'To hide errors'], c: 1 },
-        { q: 'A developer adds one new feature at a time to an app and tests each feature before starting the next. This is an example of', a: ['incremental development', 'an overflow error', 'event-driven input', 'a constraint'], c: 0 },
-        { q: 'Which is the best way to find out the requirements for a new app for librarians?', a: ['Ask librarians what tasks they need help with and watch how they work', 'Copy another app exactly', 'Choose features at random', 'Skip planning and start coding'], c: 0 }
-      ],
-      reflect: ['Think of something you made more than once to get it right. How was that like iterative development?', 'Answers vary. Look for a cycle: try, get feedback or notice a problem, improve, try again.'],
-      E: { pics: [['🔁 Build, test, improve, and repeat. This is…', ['iterative', 'random', 'finished'], 0], ['📝 A note in the code for people is a…', ['comment', 'bug', 'output'], 0]],
-        bank: ['prototype', 'comment', 'test', 'iterative'], frames: [['A simple first version is a ___.', 'prototype'], ['We ___ the program to find problems.', 'test'], ['Repeating build, test and improve is ___.', 'iterative'], ['A ___ explains the code to people.', 'comment']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following best describes an iterative development process?","a":["Writing the whole program once and never changing it","Repeating cycles of building, testing and improving the program","Letting users write the code","Testing the program only after it is released"],"c":1},
+    {"q":"What is the main purpose of comments in a program?","a":["To make the program run faster","To explain the code to people who read it","To give the program input","To hide errors"],"c":1},
+    {"q":"A developer adds one new feature at a time to an app and tests each feature before starting the next. This is an example of","a":["incremental development","an overflow error","event-driven input","a constraint"],"c":0},
+    {"q":"Which is the best way to find out the requirements for a new app for librarians?","a":["Ask librarians what tasks they need help with and watch how they work","Copy another app exactly","Choose features at random","Skip planning and start coding"],"c":0}
+  ] } }
 });
 
 CSPC.lesson({
@@ -380,45 +282,12 @@ CSPC.lesson({
       a: ['The program is guaranteed to have no errors', 'Testing gives confidence the program works, but cannot prove it has no errors for every possible input', 'The program no longer needs comments', 'Any future change will also be correct'], c: 1,
       why: 'Testing checks the inputs you tried. It increases confidence, but untested inputs could still reveal errors, so good test cases include boundaries and unusual values.' }
   ],
-  teacher: {
-    overview: 'Students learn to recognize the four kinds of program errors named in AP CSP (syntax, logic, run-time and overflow), to design test cases that include boundary values, and to debug with hand tracing, extra output statements, visualizations and debuggers. They read AP-style pseudocode to locate and fix bugs, a skill they will use on almost every Unit 3 question and on the exam.',
-    objectives: ['Identify syntax, logic, run-time and overflow errors.', 'Find and correct an error in a code segment.',
-      'Design test cases with normal, boundary and out-of-range inputs and expected outputs.', 'Hand trace a code segment to determine its output.', 'Choose a debugging strategy that fits a situation.'],
-    skills: [['Code analysis', 'identify and correct errors in a code segment'], ['Code analysis', 'determine the output of a code segment by tracing it'], ['Algorithms and program development', 'test a program with chosen inputs and expected outputs']],
-    csta: ['3A-AP-21', '3A-AP-17', '3A-AP-23'], cte: ['5.0', '10.0', '4.0'],
-    wida: ['tell a partner which kind of error each example shows, using the sentence frame', 'explain orally how a boundary test catches a bug', 'write a test case and justify it: "One good test case is ___ because ___."'],
-    warmup: { title: 'Spot the mistake', scene: { note: 'A recipe says: "Bake the cookies at 3500 degrees for 10 minutes."\nAnother says: "Mix flour, then sugar, then... (the page ends)"' },
-      prompt: 'What is wrong with each recipe? Which one could you still follow, and what would happen?', reveal: 'The first one can be followed but gives a terrible result (like a logic error). The second one can\'t be finished at all (like a syntax error that stops the program).' },
-    teach: [
-      { kicker: 'Big idea', title: 'Four kinds of errors', cards: [['Syntax', 'Breaks language rules; won\'t run'], ['Logic', 'Runs, but gives wrong results'], ['Run-time', 'Crashes while running (divide by 0, bad index)'], ['Overflow', 'Number too big for its memory']], note: 'Give a quick example of each and have students vote on the type.' },
-      { kicker: 'Logic errors', title: 'The program runs, the answer is wrong', html: '<p>Average of three scores, but the code divides by <b>2</b>.</p><p>Common logic errors: wrong operator, &gt; instead of ≥, resetting a counter, wrong order of steps.</p>', note: 'Show the score > 60 example: test with 60 to reveal it.' },
-      { kicker: 'Testing', title: 'Test cases and boundaries', cards: [['Test case', 'An input and its expected output'], ['Normal', 'A typical value'], ['Boundary', 'At the edge: 0, first, last, exactly the limit'], ['Out of range', 'Just outside, or invalid input']], note: 'Boundaries catch < versus ≤ bugs, the most common AP debugging question.' },
-      { kicker: 'Debugging', title: 'Find and fix', cards: [['Hand trace', 'Track variables on paper'], ['Extra output', 'DISPLAY variables mid-program'], ['Debugger', 'Pause and inspect variables'], ['Re-test', 'Run every test case after a fix']], note: 'Model a trace table on the board with x, y and output columns.' }
-    ],
-    guided: { title: 'Which kind of error?', items: [['DISPLAY(total is missing a parenthesis.', 'Syntax'], ['A game gives 2 points instead of 1 for each coin.', 'Logic'], ['The program tries to divide by a variable that is 0.', 'Run-time'], ['A counter grows past the largest number the computer can store.', 'Overflow']] },
-    misconceptions: ['"If it runs, it is correct." Logic errors run without any warning.', '"A few tests prove the program works." Testing builds confidence but can\'t prove there are no errors.', '"Debugging means starting over." Tracing and test cases usually find the one line to fix.'],
-    career: 'Software testers and QA engineers write test cases, including edge cases, for every feature; developers use debuggers every day to pause code and inspect variables.',
-    exit: { scene: { code: 'IF (age > 18)\n{\n   DISPLAY("Adult")\n}' },
-      qs: ['This should display "Adult" for age 18 and up. What kind of error is it?', 'What test case reveals the bug?', 'How do you fix it?'], a: 'Logic error · age = 18 (expected "Adult", but nothing is displayed) · change the condition to age ≥ 18.' },
-    classwork: {
-      A: { title: 'Name the error', skill: 'Code analysis', instr: 'Write the kind of error (syntax, logic, run-time or overflow) and explain why.', cols: ['Situation', 'Kind of error', 'Why'],
-        rows: [['A program shows the wrong total because it subtracts tax instead of adding it.', 'Logic', 'It runs but gives a wrong result'], ['The command DISPLAY is spelled DISPLY.', 'Syntax', 'It breaks the language rules, so it won\'t run'],
-          ['The program asks for item 10 of a list with 5 items and stops.', 'Run-time', 'It fails while running'], ['A step counter reaches a number too large for its memory.', 'Overflow', 'The number is too big for the space set aside'], ['A quiz says 69% is passing when 70% is required.', 'Logic', 'Wrong comparison (> or ≥ mistake) gives wrong results']] },
-      B: { title: 'Trace and fix', skill: 'Code analysis', scene: { code: '// Should display the total cost of 3 tickets at $8 each\ntickets ← 3\nprice ← 8\ntotal ← tickets + price\nDISPLAY(total)' },
-        qs: [['Hand trace the code. What does it display? What should it display?', 2, 'It displays 11 (3 + 8). It should display 24 (3 × 8).'], ['Name the kind of error and write the corrected line.', 2, 'Logic error. total ← tickets * price']] },
-      C: { title: 'Write test cases', skill: 'Algorithms and program development', instr: 'Write one good test case (input and expected output) and say why it is useful.',
-        items: [['A program gives free entry to children under 5 and charges everyone else $10.', 'Input 5, expected $10 (boundary); also 4 → free and 0 → free.'], ['A program finds the largest number in a list.', 'Input [3, 9, 2] → 9; also a list where the largest is first or last, like [9, 1, 2], or all negative numbers.'], ['A program accepts passwords of 8 to 20 characters.', 'Input a 7-character password → rejected, and an 8-character one → accepted (boundaries).']] },
-      D: [
-        { q: 'A program runs without stopping but displays the wrong answer. Which kind of error is most likely?', a: ['Syntax error', 'Logic error', 'Overflow error', 'Run-time error'], c: 1 },
-        { q: 'Which test value is most useful for checking a condition that should be true when a score is 50 or more?', a: ['10', '50', '75', '100'], c: 1 },
-        { q: 'A program tries to divide a number by zero and stops. What kind of error is this?', a: ['Run-time error', 'Syntax error', 'Logic error', 'Comment error'], c: 0 },
-        { q: 'Which strategy is most helpful to see the value of a variable while a program runs?', a: ['Removing all comments', 'Adding a statement that displays the variable', 'Making the program shorter', 'Changing the variable\'s name'], c: 1 }
-      ],
-      reflect: ['Why are logic errors harder to find than syntax errors?', 'Syntax errors stop the program and are pointed out right away; logic errors let the program run and only show up as wrong results, so you need test cases or tracing to find them.'],
-      E: { pics: [['🐞 Finding and fixing mistakes in code is…', ['debugging', 'drawing', 'sorting'], 0], ['✏️ A missing ")" in the code is a…', ['syntax error', 'logic error', 'feature'], 0]],
-        bank: ['test', 'logic', 'syntax', 'trace'], frames: [['A wrong answer from a running program is a ___ error.', 'logic'], ['A typo in a command is a ___ error.', 'syntax'], ['I ___ the code on paper to find the bug.', 'trace'], ['I ___ the program with boundary values.', 'test']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A program runs without stopping but displays the wrong answer. Which kind of error is most likely?","a":["Syntax error","Logic error","Overflow error","Run-time error"],"c":1},
+    {"q":"Which test value is most useful for checking a condition that should be true when a score is 50 or more?","a":["10","50","75","100"],"c":1},
+    {"q":"A program tries to divide a number by zero and stops. What kind of error is this?","a":["Run-time error","Syntax error","Logic error","Comment error"],"c":0},
+    {"q":"Which strategy is most helpful to see the value of a variable while a program runs?","a":["Removing all comments","Adding a statement that displays the variable","Making the program shorter","Changing the variable's name"],"c":1}
+  ] } }
 });
 
 })(typeof window !== 'undefined' ? window.CSPC : globalThis.CSPC);

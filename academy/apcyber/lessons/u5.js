@@ -53,7 +53,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: What is the root cause of most injection attacks?', a: ['The app trusts user input without checking it', 'The server is too slow', 'Users choose long passwords', 'The website uses HTTPS'], c: 0,
       why: 'Injection happens when input is treated as code. The fix is to check input and keep it separate from commands (next lessons).' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Which attack runs code in other users' browsers?","a":["Cross-site scripting","SQL injection","DDoS","Port scan"],"c":0},
     {"q":"The input ' OR 1=1 -- is a sign of…","a":["SQL injection","Phishing","Tailgating","Brute force"],"c":0},
     {"q":"Changing id=10 to id=11 in a URL and seeing someone else's data is…","a":["Broken access control","Encryption","Hashing","A firewall"],"c":0},
@@ -109,7 +109,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which control best prevents one employee from secretly sending money to a fake company?', a: ['Require one person to request a payment and a different person to approve it', 'Encrypt the payment database', 'Install antivirus on the accounting computer', 'Use a longer Wi-Fi password'], c: 0,
       why: 'Separation of duties means fraud would need two people working together.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Deciding what a logged-in user may do is…","a":["Authorization","Authentication","Encryption","Hashing"],"c":0},
     {"q":"Report cards should be labeled…","a":["Confidential","Public","Internal for all staff","Not labeled"],"c":0},
     {"q":"Splitting a task so one person cannot finish it alone is…","a":["Separation of duties","RBAC","Least privilege","Data retention"],"c":0},
@@ -166,7 +166,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: An attacker steals an AES-256 encrypted drive but not the key. What is most likely?', a: ['The attacker cannot read the data in any practical amount of time', 'The attacker reads it in minutes by trying every key', 'The data is automatically deleted', 'The attacker can read it if they rename the files'], c: 0,
       why: 'A 256-bit key space is far too large to brute force. Protecting the key is what matters.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Scrambled data after encryption is called…","a":["Ciphertext","Plaintext","A hash table","A port"],"c":0},
     {"q":"Symmetric encryption uses…","a":["One shared key","A public and private key pair","No key","Only passwords"],"c":0},
     {"q":"Which is the modern symmetric standard?","a":["AES","Caesar","HTTP","FTP"],"c":0},
@@ -222,7 +222,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A software company signs its updates. What does checking the signature protect against?', a: ['Installing an update that was changed or faked by an attacker', 'Slow downloads', 'Running out of storage', 'Weak Wi-Fi passwords'], c: 0,
       why: 'A valid signature from the company\'s private key proves the update is authentic and unchanged.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"To send Ana a secret, encrypt with…","a":["Ana's public key","Ana's private key","Your public key","No key"],"c":0},
     {"q":"A digital signature is made with the sender's…","a":["Private key","Public key","Password hash","Certificate authority"],"c":0},
     {"q":"Who signs website certificates?","a":["A certificate authority","The user","The Wi-Fi router","The browser"],"c":0},
@@ -276,7 +276,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A website shows each user\'s comment on a public page. Which control best prevents cross-site scripting?', a: ['Encode the comments as plain text before showing them', 'Encrypt the database', 'Use a longer admin password', 'Add a CAPTCHA to the home page'], c: 0,
       why: 'Output encoding turns any script in a comment into harmless text for every viewer.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"The main defense against SQL injection is…","a":["Parameterized queries","Output encoding","A bigger server","Hiding the form"],"c":0},
     {"q":"The main defense against XSS is…","a":["Output encoding","Parameterized queries","A guest network","Antivirus"],"c":0},
     {"q":"An allow list…","a":["Accepts only known-good input","Blocks only known-bad input","Allows everything","Encrypts input"],"c":0},
@@ -336,7 +336,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which control would most quickly alert a school that an attacker modified its website\'s login page?', a: ['File integrity monitoring on the web server', 'A guest Wi-Fi network', 'A data classification policy', 'Security awareness posters'], c: 0,
       why: 'FIM compares file hashes and alerts when an important file changes unexpectedly.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"A record of who read or changed data is…","a":["An audit log","A firewall","A certificate","A VLAN"],"c":0},
     {"q":"If a file changes, its hash…","a":["Changes completely","Stays the same","Gets shorter","Is deleted"],"c":0},
     {"q":"What is a baseline?","a":["A picture of normal activity","A type of malware","An encryption key","A Wi-Fi standard"],"c":0},

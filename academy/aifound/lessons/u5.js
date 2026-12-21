@@ -63,44 +63,12 @@ AIF.lesson({
       a: ['Ignore AI', 'Learn how AI works, practice human skills, and keep learning', 'Let AI do all your homework', 'Only learn one skill forever'], c: 1,
       why: 'Understanding AI plus strong human skills and a habit of learning prepares you for changing jobs.' }
   ],
-  teacher: {
-    overview: 'Students analyze jobs as bundles of tasks and decide which tasks AI might automate, which it might assist (augment), and which people will still lead. They identify durable human skills (empathy, creativity, judgment, checking AI) and explore careers that build AI or use it across fields, including new roles like AI trainers.',
-    objectives: ['Break a job into tasks and predict how AI might change each one.', 'Explain the difference between automating and augmenting.', 'Identify human skills that remain valuable.', 'Describe at least two careers that build or use AI.'],
-    skills: [['Career readiness', 'explore AI-related careers'], ['AI literacy', 'explain automation vs. augmentation'], ['Critical thinking', 'analyze jobs as tasks']],
-    csta: ['2-IC-20', '3B-AP-08', '3A-IC-24'], cte: ['10.0', '4.0', '2.0'],
-    wida: ['interview a partner about a dream job using "One task in this job is ___"', 'sort task cards with "AI might automate / assist ___ because ___"', 'write a short career paragraph using the word bank'],
-    warmup: { title: 'A day in the job', scene: { note: 'Pick a job you know (cook, coach, nurse, mechanic).\nList 5 tasks that person does in a day.\nCircle one task a computer could help with.' },
-      prompt: 'Share your list with a partner.', reveal: 'Jobs are bundles of tasks. AI usually changes some tasks, not the whole job at once. Today we look closely at which tasks.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Jobs = tasks', cards: [['Vet', 'Exam, X-rays, notes, owners'], ['Teacher', 'Plan, teach, grade, care'], ['Farmer', 'Plant, water, check, sell'], ['Question', 'Which tasks change?']], note: 'Build a task list for one job as a class.' },
-      { kicker: 'Two ways', title: 'Automate vs. assist', cards: [['Automate', 'AI does it mostly alone'], ['Example', 'Sorting packages'], ['Assist', 'AI helps a person'], ['Example', 'Code suggestions']], note: 'Students give one more example of each.' },
-      { kicker: 'Human skills', title: 'What people bring', cards: [['Empathy', 'Understanding people'], ['Creativity', 'New ideas'], ['Judgment', 'Right choices'], ['Checking AI', 'Spotting mistakes']], note: 'Connect to fact-checking (3.3) and oversight (4.4).' },
-      { kicker: 'Careers', title: 'Build it or use it', cards: [['Build', 'Data scientist, ML engineer'], ['New', 'AI trainer, AI safety researcher'], ['Use', 'Nurse, designer, mechanic, farmer'], ['Next step', 'AI Explorers, Python Quest']], note: 'Show the AI pathway: AI Foundations → AI Explorers → Python Quest → AI Olympiad.' }
-    ],
-    guided: { title: 'Automate, assist, or human-led?', items: [['Scheduling appointments', 'Automate'], ['Suggesting a diagnosis for a doctor to check', 'Assist'], ['Telling a family difficult news', 'Human-led'], ['Translating a menu', 'Automate or assist']] },
-    misconceptions: ['"AI will take all jobs." AI changes tasks; many jobs change rather than disappear, and new jobs appear.', '"AI careers are only for math geniuses." AI work needs writers, designers, ethicists and many other skills.', '"If I learn AI once, I\'m done." AI changes fast; keep learning.'],
-    career: 'This whole lesson is career exploration: data scientists, ML engineers, AI trainers, AI safety researchers, and AI-assisted roles in health, design, agriculture and more.',
-    exit: { scene: { note: 'Job: librarian' },
-      qs: ['Name one task AI might automate in this job.', 'Name one task AI might assist.', 'Name one task people will still lead, and why.'], a: 'Examples: checking books in and out · recommending books or finding sources · helping a student find a book they love; it takes empathy and conversation.' },
-    classwork: {
-      A: { title: 'Task map', skill: 'Critical thinking', instr: 'For each job, name one task for each column.', cols: ['Job', 'AI might automate / assist', 'People still lead'],
-        rows: [['Chef', 'Automate: tracking inventory · Assist: suggesting recipes', 'Tasting and creating new dishes'], ['Mechanic', 'Assist: diagnosing engine sounds', 'Explaining repairs to customers'], ['Reporter', 'Assist: transcribing interviews', 'Deciding what is true and newsworthy'],
-          ['Coach', 'Assist: analyzing game video', 'Motivating the team'], ['Pharmacist', 'Automate: counting pills', 'Advising patients about medicine']] },
-      B: { title: 'The help desk', skill: 'Career readiness', scene: { chat: [['Manager', 'Our new AI chatbot answers simple customer questions now.'], ['Worker', 'So what do I do?']] },
-        qs: [['What new or changed tasks might the worker do?', 3, 'Handle hard or sensitive questions, check that the chatbot\'s answers are right, improve the chatbot\'s examples, and help upset customers.'], ['Which human skills will help the worker most?', 2, 'Empathy, problem solving, judgment, and checking AI\'s work.']] },
-      C: { title: 'My AI career', skill: 'Career readiness', instr: 'Answer each question.',
-        items: [['Pick a career you are interested in.', 'Answers vary.'], ['How might AI change one task in that career?', 'Answers vary: name a task and whether AI automates or assists it.'], ['What human skill will you practice for it?', 'Answers vary: empathy, creativity, judgment, teamwork, checking AI.']] },
-      D: [
-        { q: 'A job is made of many…', a: ['tasks', 'tokens', 'passwords', 'pixels'], c: 0 },
-        { q: 'AI suggesting code to a programmer is an example of…', a: ['automating', 'assisting', 'hacking', 'deleting'], c: 1 },
-        { q: 'Which is a human skill AI finds hard?', a: ['Sorting photos', 'Empathy', 'Adding numbers', 'Copying text'], c: 1 },
-        { q: 'Which job builds AI?', a: ['Data scientist', 'Lifeguard', 'Baker', 'Painter'], c: 0 }
-      ],
-      reflect: ['How do you feel about AI changing jobs: excited, worried, or both? Explain.', 'Answers vary. Look for a reason and a connection to tasks or skills.'],
-      E: { pics: [['🤖📦 A machine does a task mostly alone:', ['automate', 'appeal', 'verify'], 0], ['🤝💗 Understanding how others feel:', ['empathy', 'accuracy', 'token'], 0]],
-        bank: ['task', 'automate', 'augment', 'empathy'], frames: [['One piece of work in a job is a ___.', 'task'], ['Robots sorting packages ___ the work.', 'automate'], ['AI that helps a doctor will ___ the doctor.', 'augment'], ['Comforting a patient takes ___.', 'empathy']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A job is made of many…","a":["tasks","tokens","passwords","pixels"],"c":0},
+    {"q":"AI suggesting code to a programmer is an example of…","a":["automating","assisting","hacking","deleting"],"c":1},
+    {"q":"Which is a human skill AI finds hard?","a":["Sorting photos","Empathy","Adding numbers","Copying text"],"c":1},
+    {"q":"Which job builds AI?","a":["Data scientist","Lifeguard","Baker","Painter"],"c":0}
+  ] } }
 });
 AIF.lesson({
   id: '5.2', title: 'Design an AI Solution', tagline: 'Start with a real problem and real people, then decide if AI fits',
@@ -166,44 +134,12 @@ AIF.lesson({
       a: ['Count how many times they said "AI"', 'Check a real goal, like fewer late arrivals or less landfill waste', 'Ask only the team members', 'Look at the logo'], c: 1,
       why: 'Success means the problem got smaller for real users, measured with real numbers or feedback.' }
   ],
-  teacher: {
-    overview: 'Students practice a human-centered design process for AI: understand users, write a problem statement, brainstorm (including non-AI options), judge whether AI is the right tool, and plan data, risks, safeguards and success measures. They critique sample plans and begin shaping their own capstone idea.',
-    objectives: ['Write a clear problem statement for real users.', 'Decide whether AI is a good fit for a problem and explain why.', 'Plan data, risks and safeguards for an AI solution.', 'Choose a way to measure success and improve with feedback.'],
-    skills: [['Design thinking', 'follow a human-centered process'], ['AI literacy', 'judge when AI fits'], ['Ethics', 'plan for risks and safeguards']],
-    csta: ['3A-IC-25', '2-IC-21', '3B-AP-08'], cte: ['5.0', '9.0', '8.0'],
-    wida: ['interview a partner about a school problem using "What is hard about ___?"', 'say a problem statement aloud using the frame "___ need a way to ___"', 'write a short design plan using the word bank'],
-    warmup: { title: 'Fix the school', scene: { note: 'Name one small problem at our school.\n(Lunch lines? Lost items? Finding classes?)\nWho has the problem? What would help?' },
-      prompt: 'List problems as a class, then vote on one to design for together.', reveal: 'Good design starts here: real people and a real problem. Only later do we ask whether AI can help.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Problem first, AI second', html: '<p>Start with people and a problem.</p><p>Ask: what is the <b>simplest</b> tool that solves it?</p><p>Sometimes AI, sometimes a rule, a checklist or a timer.</p>', note: 'Recall Lesson 1.2: rules or learning.' },
-      { kicker: 'Process', title: 'Design steps', cards: [['Understand', 'Talk to users'], ['Define', 'Problem statement'], ['Brainstorm', 'AI and non-AI ideas'], ['Plan & test', 'Prototype, feedback, improve']], note: 'Model with the class problem from the warm-up.' },
-      { kicker: 'Fit check', title: 'Is AI the right tool?', cards: [['Good fit', 'Fuzzy patterns + good data'], ['Poor fit', 'A simple rule works'], ['Poor fit', 'No good data'], ['Careful', 'High-stakes mistakes']], note: 'Sort 5 problems together.' },
-      { kicker: 'Plan', title: 'Data, risks, safeguards, success', cards: [['Data', 'Fair, varied, private'], ['Risks', 'Mistakes, bias, privacy'], ['Safeguards', 'Human checks, labels, appeal'], ['Success', 'A real measure']], note: 'This becomes the capstone planning sheet.' }
-    ],
-    guided: { title: 'Good fit for AI?', items: [['Translate signs for new families', 'Yes: language patterns'], ['Ring the lunch bell', 'No: a timer'], ['Find damaged books from photos', 'Maybe: test it'], ['Choose class presidents', 'No: people vote']] },
-    misconceptions: ['"Every problem needs AI." Many problems are better solved by simple tools.', '"If it works in our test, it works for everyone." Test with varied users.', '"Design is done when we build it." Feedback and improvement keep going.'],
-    career: 'UX designers, product managers and AI product teams use this exact process. They interview users, write problem statements and decide whether AI is worth it.',
-    exit: { scene: { note: 'Idea: an AI that guesses which cafeteria food students will want each day.' },
-      qs: ['Write a problem statement for this idea.', 'Is AI a good fit? Why or why not?', 'Name one risk and one safeguard.'], a: 'Example: "Our cafeteria needs a way to reduce wasted food by predicting how much of each meal to make." · maybe: it\'s a pattern from past data, but a simple survey might work too · risk: wrong predictions leave students hungry; safeguard: staff review and keep extra backup meals.' },
-    classwork: {
-      A: { title: 'AI or simpler tool?', skill: 'AI literacy', instr: 'Decide if AI is a good fit for each problem, and explain.', cols: ['Problem', 'AI or simpler tool?', 'Why'],
-        rows: [['Identify plant diseases from leaf photos', 'AI', 'Visual patterns; lots of photo data'], ['Remind a class about a field trip', 'Simpler tool', 'A calendar alert works'], ['Suggest reading books based on what a student liked', 'AI', 'Recommendation patterns'],
-          ['Lock the doors at 6 pm', 'Simpler tool', 'A timer or schedule works'], ['Decide who wins the science fair', 'People', 'Judgment; should be human-led']] },
-      B: { title: 'Fix the design plan', skill: 'Ethics', scene: { note: 'Plan: An AI camera in the hallway guesses which students are "up to no good"\nand sends their names to the principal automatically.' },
-        qs: [['List at least two problems with this plan.', 3, 'High-stakes guesses about students with no human check; likely bias and false positives; privacy of students being filmed; no appeal; unclear what "up to no good" means.'], ['Suggest a better, safer solution to the real problem.', 2, 'Example: define the real problem (e.g., hallway crowding), talk to students and staff, and try non-AI solutions like more hall monitors or staggered passing times.']] },
-      C: { title: 'Start your capstone idea', skill: 'Design thinking', instr: 'Begin planning your own AI solution for Lesson 5.4.',
-        items: [['Who are your users, and what is their problem?', 'Answers vary: names a specific group and problem.'], ['Is AI a good fit? Why?', 'Answers vary: mentions patterns and data, or explains why a simpler tool might be better.'], ['Name one risk and one safeguard.', 'Answers vary: e.g., privacy risk with a consent safeguard; bias risk with testing on varied users.']] },
-      D: [
-        { q: 'What comes first in design?', a: ['Pick an AI tool', 'Understand users', 'Make a logo', 'Launch'], c: 1 },
-        { q: 'AI is a good fit when…', a: ['a simple rule works', 'there are fuzzy patterns and good data', 'there is no data', 'mistakes can\'t be checked'], c: 1 },
-        { q: 'A safeguard is…', a: ['a step that protects people', 'a kind of bug', 'a password', 'an ad'], c: 0 },
-        { q: 'A prototype is…', a: ['the final product', 'an early version for testing', 'a robot', 'a lesson'], c: 1 }
-      ],
-      reflect: ['Think of a problem in your life or community. Would AI help, or would a simpler tool work better? Explain.', 'Answers vary. Look for a clear problem and a reasoned fit judgment.'],
-      E: { pics: [['👤📱 A person who uses a product:', ['user', 'token', 'filter'], 0], ['🛡️ A step that protects people from harm:', ['safeguard', 'deepfake', 'prompt'], 0]],
-        bank: ['user', 'problem statement', 'safeguard', 'prototype'], frames: [['A ___ is a person who uses my tool.', 'user'], ['"Students need a way to find lost items" is a ___.', 'problem statement'], ['A human check is a ___.', 'safeguard'], ['An early version for testing is a ___.', 'prototype']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What comes first in design?","a":["Pick an AI tool","Understand users","Make a logo","Launch"],"c":1},
+    {"q":"AI is a good fit when…","a":["a simple rule works","there are fuzzy patterns and good data","there is no data","mistakes can't be checked"],"c":1},
+    {"q":"A safeguard is…","a":["a step that protects people","a kind of bug","a password","an ad"],"c":0},
+    {"q":"A prototype is…","a":["the final product","an early version for testing","a robot","a lesson"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '5.3', title: 'Build a Simple AI Helper', tagline: 'Plan how a helper bot understands questions and answers safely',
@@ -266,44 +202,12 @@ AIF.lesson({
       a: ['It writes brand-new essays', 'It matches questions to intents and gives prepared answers, so it is more limited but more predictable', 'It is always smarter', 'There is no difference'], c: 1,
       why: 'Intent bots choose from answers you wrote. That makes them limited but predictable, which is good for simple help.' }
   ],
-  teacher: {
-    overview: 'Students plan a no-code helper chatbot the way many website bots work: group user questions into intents, write varied example phrases (training data) and prepared responses, design a safe fallback, and test with new questions from other people. They build in safety (no personal data collection, hand off serious issues to people) and compare intent bots with generative chatbots. The Unit 5 AI Lab lets them build and test one in the browser.',
-    objectives: ['Define intent, example phrase, response and fallback.', 'Group user questions into intents and write varied example phrases.', 'Design a safe fallback and low-confidence behavior.', 'Test a bot with new questions and improve it.'],
-    skills: [['Computational thinking', 'organize inputs into categories'], ['AI literacy', 'train and test a simple model'], ['Design', 'build a safe, helpful user experience']],
-    csta: ['3B-AP-08', '2-DA-09', '3A-DA-12'], cte: ['10.0', '5.0', '4.0'],
-    wida: ['write question cards and group them with a partner using "This question is about ___"', 'take turns playing the bot and the user, answering with the matching response or the fallback', 'write a short test report using sentence frames'],
-    warmup: { title: 'Same question, different words', scene: { note: 'How many ways can you ask:\n"What time does the school day end?"\nWrite as many as you can in 1 minute.' },
-      prompt: 'Share and count. Who has the most unusual one?', reveal: 'People ask the same thing many ways. A helper bot needs many example phrases to recognize them all. Today we plan one.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Intents', cards: [['Intent', 'What the user wants'], ['Examples', 'Many ways to ask'], ['Response', 'Prepared answer'], ['Fallback', '"I\'m not sure, ask a person"']], note: 'Use a library or school front-office bot example.' },
-      { kicker: 'Training', title: 'Varied example phrases', html: '<p>"When do you close?" · "Open late?" · "Hours on Saturday?"</p><p>More variety → better matching on new questions.</p><p>It is training data, just like Unit 1.</p>', note: 'Have students add 3 more phrases to an intent.' },
-      { kicker: 'Safety', title: 'Fallback and handoff', cards: [['Not sure?', 'Say so'], ['Low confidence', 'Ask a clarifying question'], ['Serious issue', 'Hand off to a person'], ['Privacy', 'Don\'t collect personal info']], note: 'Never invent answers; connect to hallucinations (3.3).' },
-      { kicker: 'Test', title: 'Test with new questions', cards: [['Others write tests', 'New wording'], ['Track results', 'Right or wrong intent'], ['Fix failures', 'Add examples or intents'], ['Test again', 'Repeat']], note: 'Preview the Unit 5 AI Lab.' }
-    ],
-    guided: { title: 'Which intent?', items: [['"Where can I park?"', 'directions/parking'], ['"Do you sell gift cards?"', 'products'], ['"Can you call my mom?"', 'fallback: not something the bot can do'], ['"I feel unsafe."', 'Hand off to a real person right away']] },
-    misconceptions: ['"A bot understands every question." It matches patterns from examples; it needs a fallback.', '"A few examples are enough." Varied examples make the bot much better.', '"A bot should always answer something." Making things up is worse than saying "I\'m not sure."'],
-    career: 'Conversation designers and chatbot developers plan intents, write responses and test bots. Customer support teams review bot logs to improve them.',
-    exit: { scene: { note: 'A movie theater bot has intents: showtimes, tickets, snacks.' },
-      qs: ['Write two example phrases for "snacks".', 'Write a good fallback.', 'Why test with questions from other people?'], a: 'e.g., "Do you sell popcorn?" "What snacks do you have?" · "Sorry, I\'m not sure. Please ask at the ticket counter." · others use different words, like real users.' },
-    classwork: {
-      A: { title: 'Sort into intents', skill: 'Computational thinking', instr: 'A zoo bot has intents: hours, tickets, animals. Write the intent for each question.', cols: ['User question', 'Intent', 'Why'],
-        rows: [['"When does the zoo open?"', 'hours', 'Asks about time'], ['"How much is a kid ticket?"', 'tickets', 'Asks about price'], ['"Do you have penguins?"', 'animals', 'Asks about animals'],
-          ['"Are you open on Monday?"', 'hours', 'Asks about days open'], ['"Can I buy tickets online?"', 'tickets', 'Asks about buying tickets']] },
-      B: { title: 'Test report', skill: 'AI literacy', scene: { table: [['Test question', 'Expected', 'Bot chose'], ['"What time do you close?"', 'hours', 'hours ✅'], ['"Do you have giraffes?"', 'animals', 'animals ✅'], ['"Is there a student discount?"', 'tickets', 'fallback ❌'], ['"Is it open when it rains?"', 'hours', 'animals ❌']] },
-        qs: [['What is the bot\'s accuracy on these tests? Show your work.', 3, '2 correct out of 4 = 2 ÷ 4 = 50%.'], ['How would you fix the two failures?', 2, 'Add example phrases about discounts to "tickets," and add weather/rain phrases to "hours" (or create a new "weather" intent). Then test again.']] },
-      C: { title: 'Plan your bot', skill: 'Design', instr: 'Plan a helper bot for your school front office.',
-        items: [['Name 3 intents.', 'Examples: hours, lost_and_found, events.'], ['Write 3 example phrases for one intent.', 'Answers vary: three different wordings of the same goal.'], ['Write your fallback and say what the bot does if someone feels unsafe.', 'Example fallback: "I\'m not sure. Please visit the front office." If someone feels unsafe, the bot tells them to talk to a staff member right away and shows how to reach one.']] },
-      D: [
-        { q: 'An intent is…', a: ['what a user wants', 'a password', 'a picture', 'a type of virus'], c: 0 },
-        { q: 'Varied example phrases help the bot…', a: ['match new ways of asking', 'run slower', 'collect addresses', 'make up answers'], c: 0 },
-        { q: 'A good fallback…', a: ['makes up an answer', 'admits it is not sure and points to a person', 'stays silent', 'asks for your password'], c: 1 },
-        { q: 'The best test questions are written by…', a: ['only you', 'other people who use different words', 'the bot', 'nobody'], c: 1 }
-      ],
-      reflect: ['What is one way a helper bot could make your school easier? What should it never do?', 'Answers vary. Look for a realistic use and a safety limit (no personal info, no made-up answers, hand off serious issues).'],
-      E: { pics: [['🎯❓ What the user wants:', ['intent', 'deepfake', 'bias'], 0], ['🤷➡️🧑 "I\'m not sure, please ask a person":', ['fallback', 'upload', 'token'], 0]],
-        bank: ['intent', 'example phrase', 'fallback', 'test case'], frames: [['"hours" is an ___.', 'intent'], ['"When do you close?" is an ___.', 'example phrase'], ['When the bot isn\'t sure, it uses the ___.', 'fallback'], ['One question I try to check the bot is a ___.', 'test case']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"An intent is…","a":["what a user wants","a password","a picture","a type of virus"],"c":0},
+    {"q":"Varied example phrases help the bot…","a":["match new ways of asking","run slower","collect addresses","make up answers"],"c":0},
+    {"q":"A good fallback…","a":["makes up an answer","admits it is not sure and points to a person","stays silent","asks for your password"],"c":1},
+    {"q":"The best test questions are written by…","a":["only you","other people who use different words","the bot","nobody"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '5.4', title: 'Capstone: Pitch Your AI Idea', tagline: 'Pitch an AI solution that is useful, fair and safe',
@@ -364,43 +268,11 @@ AIF.lesson({
       a: ['One that never mentions data or risks', 'One that explains the data, admits risks, and adds human checks, labels and a way to appeal', 'One with the most exciting music', 'One that promises the AI is perfect'], c: 1,
       why: 'Responsible AI is fair, safe, private and checked by people. Your pitch should show all of that.' }
   ],
-  teacher: {
-    overview: 'In this capstone, students (in teams of 2-4) design and pitch an AI solution to a real school or community problem using everything from the course: AI vs. rules, data and training, mistakes and bias, generative AI limits, privacy, security and fairness. Pitches cover problem and users, how the AI helps, data, risks, safeguards and success measures. Students give and receive constructive feedback with "I like, I wonder, what if."',
-    objectives: ['Design an AI solution for a real problem with specific users.', 'Explain the data, risks and safeguards of the solution.', 'Choose measurable success criteria.', 'Deliver a clear, timed pitch and give constructive feedback.'],
-    skills: [['Communication', 'deliver a persuasive pitch'], ['Responsible AI', 'apply risks and safeguards'], ['Teamwork', 'plan and present together']],
-    csta: ['3A-IC-25', '3A-IC-24', '3B-AP-08'], cte: ['2.0', '9.0', '8.0'],
-    wida: ['rehearse pitch lines with a partner using the six sentence frames', 'give oral feedback using "I like ___. I wonder ___. What if ___?"', 'write a one-page pitch plan with the word bank and frames'],
-    warmup: { title: 'Elevator pitch', scene: { note: 'You have 20 seconds in an elevator with the principal.\nConvince them to add one thing to the school.\nGo!' },
-      prompt: 'Practice with a partner, then switch.', reveal: 'A good pitch is short, clear and has a reason. Today you will pitch an AI idea, and you will show that it is useful, doable and responsible.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Useful, doable, responsible', cards: [['Useful', 'Real problem, real users'], ['Doable', 'Data exists; AI fits'], ['Responsible', 'Risks + safeguards'], ['Measured', 'How you\'ll know']], note: 'Show the rubric categories.' },
-      { kicker: 'Recipe', title: 'Six-part pitch', cards: [['Problem + users', '30 sec'], ['How AI helps + data', '1 min'], ['Risks + safeguards', '1 min'], ['Success measure', '30 sec']], note: 'Give teams the planning sheet from classwork.' },
-      { kicker: 'Tough questions', title: 'Be ready for judges', html: '<p>"Why AI and not a rule?"</p><p>"What happens when it\'s wrong?"</p><p>"Does it work for everyone?"</p><p>"Where does the data come from, and is it private?"</p>', note: 'Teams practice answering one tough question.' },
-      { kicker: 'Feedback', title: 'I like, I wonder, what if', cards: [['I like', 'A specific strength'], ['I wonder', 'A question'], ['What if', 'An idea to improve'], ['Kind + specific', 'Always']], note: 'Model feedback on the LineSmart example.' }
-    ],
-    guided: { title: 'Data, risk, or safeguard?', items: [['"We use 3,000 labeled leaf photos."', 'Data'], ['"It may miss diseases on dark leaves."', 'Risk'], ['"A gardener checks unsure results."', 'Safeguard'], ['"Fewer plants die this season."', 'Success measure']] },
-    misconceptions: ['"Mentioning risks makes my idea look bad." It shows responsibility and makes the pitch stronger.', '"AI makes any idea better." Judges want to know why AI fits.', '"Feedback means criticizing." Constructive feedback is kind, specific and helpful.'],
-    career: 'Entrepreneurs, product managers and engineers pitch ideas all the time. Many AI teams now require a responsible AI review, just like the risks and safeguards in this pitch.',
-    exit: { scene: { note: 'Your team\'s AI idea' },
-      qs: ['State your problem and users in one sentence.', 'Name your biggest risk and its safeguard.', 'How will you measure success?'], a: 'Answers vary. Look for specific users and problem, a realistic risk (mistakes, bias, privacy) with a matching safeguard, and a measurable success criterion.' },
-    classwork: {
-      A: { title: 'Pitch plan', skill: 'Responsible AI', instr: 'Fill in each part of the example pitch. Then make one for your own idea.', cols: ['Pitch part', 'LineSmart example', 'Your idea'],
-        rows: [['Problem + users', '200 students wait 15 minutes in the lunch line', 'Answers vary'], ['How AI helps', 'Predicts busy times so a second line opens early', 'Answers vary'], ['Data', 'Two years of daily line counts, menus and weather', 'Answers vary'],
-          ['Risks + safeguards', 'Wrong guesses on special days → staff can open the line anytime', 'Answers vary'], ['Success', 'Average wait time drops below 7 minutes', 'Answers vary']] },
-      B: { title: 'Judge the pitch', skill: 'Critical thinking', scene: { paper: 'Pitch: "HomeworkHero AI watches students through their webcams at home\nto make sure they do homework. It sends a report to teachers every night.\nIt will be 100% accurate. There are no risks."' },
-        qs: [['Give this pitch constructive feedback using "I like, I wonder, what if."', 3, 'Example: I like that you want to help students finish homework. I wonder how students and families feel about being filmed at home, and what happens when it\'s wrong. What if you made an opt-in reminder app with no camera instead?'], ['List two problems a judge would raise.', 2, 'Serious privacy problem (webcams at home); claims 100% accuracy and no risks; no human oversight or appeal; may be unfair to students with different home situations.']] },
-      C: { title: 'Prepare for questions', skill: 'Communication', instr: 'Write your team\'s answer to each judge question.',
-        items: [['Why use AI instead of a simple rule?', 'Answers vary: explain the pattern and the data.'], ['What happens when your AI is wrong?', 'Answers vary: describe a human check, fallback or appeal.'], ['Does it work for all users? How do you know?', 'Answers vary: describe testing with varied users.']] },
-      D: [
-        { q: 'A pitch is…', a: ['a short presentation to convince people', 'a password', 'a kind of AI', 'a long essay'], c: 0 },
-        { q: '"A teacher reviews every AI suggestion" is a…', a: ['risk', 'safeguard', 'data source', 'problem'], c: 1 },
-        { q: 'Which is a good success measure?', a: ['Wait time drops from 15 to 7 minutes', 'We said AI 20 times', 'The logo is blue', 'The pitch was long'], c: 0 },
-        { q: 'Constructive feedback is…', a: ['mean', 'kind, specific and helpful', 'only "good job"', 'silent'], c: 1 }
-      ],
-      reflect: ['What did you learn in AI Foundations that changed how you think about AI? How will you use AI differently now?', 'Answers vary. Look for a specific idea from the course (data, bias, hallucinations, privacy, fairness) and a change in behavior.'],
-      E: { pics: [['🎤💡 A short talk to convince people:', ['pitch', 'token', 'filter'], 0], ['👥👂 The people listening:', ['audience', 'dataset', 'appeal'], 0]],
-        bank: ['pitch', 'audience', 'evidence', 'constructive feedback'], frames: [['My team gives a ___ about our AI idea.', 'pitch'], ['The ___ listens to our pitch.', 'audience'], ['"200 students wait 15 minutes" is ___.', 'evidence'], ['"I like... I wonder... What if..." is ___.', 'constructive feedback']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A pitch is…","a":["a short presentation to convince people","a password","a kind of AI","a long essay"],"c":0},
+    {"q":"\"A teacher reviews every AI suggestion\" is a…","a":["risk","safeguard","data source","problem"],"c":1},
+    {"q":"Which is a good success measure?","a":["Wait time drops from 15 to 7 minutes","We said AI 20 times","The logo is blue","The pitch was long"],"c":0},
+    {"q":"Constructive feedback is…","a":["mean","kind, specific and helpful","only \"good job\"","silent"],"c":1}
+  ] } }
 });
 })(typeof window !== "undefined" ? window.AIF : globalThis.AIF);

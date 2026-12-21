@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const { addTag } = require('../video-backup/tag'); // backup videos on slides + lesson plans
 const ROOT = path.join(__dirname, '../..'), APC = path.join(ROOT, 'academy/apcsp'), OUT = path.join(ROOT, 'academy/resources/apcsp'), KEYS = path.join(ROOT, 'tools/apcsp/keys');
 require(path.join(APC, 'units.js'));
-fs.readdirSync(path.join(APC, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'lessons', f)));
+require('../lessons-split.js').load('apcsp');   // the FULL lessons with the teacher kit (tools/apcsp/keys/lessons, git-ignored; restore: node tools/lessons-split.js apcsp unlock)
 const CSPC = globalThis.CSPC;
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const strip = h => String(h).replace(/<[^>]+>/g, '');

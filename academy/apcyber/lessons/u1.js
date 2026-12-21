@@ -2,7 +2,7 @@
 // Challenge types: mc (c = right index, no = {index: feedback}), multi (c = right indexes), sort (bins + items [text, bin]),
 // order (items in the right order), spot (lines + c = clue lines), type / term (ans = accepted answers, 're:' = regex).
 // teacher = removed here. The full lessons (with the teacher kit) are in tools/apcyber/keys/lessons (git-ignored,
-// encrypted copy tools/apcyber/lessons-src.enc.json). Edit those, then run node tools/apcyber/lessons.js.
+// encrypted copy tools/apcyber/lessons-src.enc.json). Edit those, then run node tools/lessons-split.js apcyber.
 (function(CY){
 CY.lesson({
   id: '1.1', title: 'Understanding Social Engineering', tagline: 'Phishing, pretexting, tailgating and the levers attackers pull',
@@ -76,7 +76,7 @@ CY.lesson({
       a: ['Multi-factor authentication on her account', 'A longer email signature', 'Blocking all email attachments', 'A bigger inbox'], c: 0,
       why: 'With multi-factor authentication (MFA), the attacker also needs a second factor, like a code on her phone, so the stolen password alone is not enough.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Which of the following best explains why social engineering attacks are often successful?","a":["They exploit weaknesses in encryption algorithms.","They exploit human trust and emotions to get around technical controls.","They require physical access to a server room.","They only work on outdated operating systems."],"c":1},
     {"q":"An attacker researches a principal on social media, then emails her about her recent conference trip with a malicious attachment. Which best describes this attack?","a":["Tailgating","Baiting","Spear phishing","Vishing"],"c":2},
     {"q":"Which control would best reduce the impact if an employee enters a password on a phishing page?","a":["Requiring multi-factor authentication","Requiring weekly password changes","Blocking all email attachments","Increasing inbox size"],"c":0},
@@ -139,7 +139,7 @@ CY.lesson({
       a: ['Pay through the city\'s official app or website that you look up yourself', 'Scan the code with a different phone', 'Pay only if the page has a padlock', 'Pay a small amount first to test it'], c: 0,
       why: 'A fake QR sticker (quishing) can cover the real one. Going directly to the official app or site avoids the attacker\'s link. A padlock does not prove the site is real.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"A user visits https://bank.com.security-alert.net. Which part of the address identifies who controls the site?","a":["bank.com","security-alert.net","https","security-alert"],"c":1},
     {"q":"Which statement about HTTPS is true?","a":["It proves a website is owned by the company in its logo.","It encrypts data between the browser and the server.","It blocks all malware.","It is only used by banks."],"c":1},
     {"q":"An attacker registers \"rnicrosoft.com\" to fool users. What is this technique called?","a":["Tailgating","Typosquatting","Encryption","Port scanning"],"c":1},
@@ -198,7 +198,7 @@ CY.lesson({
       a: ['Require employees to connect through the company VPN before accessing company systems', 'Ask employees to choose the network with the strongest signal', 'Allow employees to share files with nearby devices', 'Tell employees to turn off device firewalls when traveling'], c: 0,
       why: 'A required VPN encrypts all traffic to company systems no matter which network employees use, which protects against eavesdropping and evil twins.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"An attacker sets up a wireless access point named \"Airport_WiFi\" next to the real one. Which attack is this?","a":["Evil twin","Brute force","SQL injection","Tailgating"],"c":0},
     {"q":"Which best describes how a VPN protects a user on public Wi-Fi?","a":["It encrypts traffic between the device and the VPN server.","It removes malware from the device.","It hides the screen from nearby people.","It makes the Wi-Fi password stronger."],"c":0},
     {"q":"A user sees a certificate warning when visiting a familiar banking site on hotel Wi-Fi. What is the most likely risk?","a":["An on-path attacker may be intercepting the connection.","The bank has closed.","The laptop battery is low.","The site is loading too slowly."],"c":0},
@@ -258,7 +258,7 @@ CY.lesson({
       a: ['Require out-of-band verification and two approvers for every payment change', 'Ban all video calls', 'Give finance staff faster computers', 'Post executives\' voices online so staff can recognize them'], c: 0,
       why: 'Verifying through a separate channel and requiring two approvers stops a single convincing call from moving money.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Why is \"look for spelling mistakes\" less reliable for detecting phishing today?","a":["AI tools can write messages with no mistakes.","Email no longer allows misspellings.","Spam filters correct spelling.","Phishing emails are always short."],"c":0},
     {"q":"An attacker hides text in a web page that tells an AI assistant to send the user's files to an outside address. What is this called?","a":["Prompt injection","Tailgating","Port scanning","Typosquatting"],"c":0},
     {"q":"Which control best protects a company against deepfake requests to transfer money?","a":["Requiring verification through a separate channel and two approvers","Using only video calls for payment requests","Allowing any executive to approve payments alone","Posting employee phone numbers online"],"c":0},
@@ -315,7 +315,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A school tunes its AI alert system to be much stricter. What is the most likely result?', a: ['Fewer missed attacks, but more false positives for analysts to review', 'No more alerts of any kind', 'Fewer false positives and fewer missed attacks at the same time', 'The system stops needing human review'], c: 0,
       why: 'Stricter settings catch more (fewer false negatives) but also flag more harmless activity (more false positives). It is a trade-off.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"An intrusion detection system fails to alert during a real attack. What is this outcome?","a":["False negative","False positive","True positive","True negative"],"c":0},
     {"q":"What must an anomaly-based detection system establish before it can flag unusual behavior?","a":["A baseline of normal behavior","A list of all users' passwords","A firewall rule for every port","A backup of every file"],"c":0},
     {"q":"Why do organizations keep a human in the loop for AI security decisions?","a":["AI can make mistakes or be manipulated, and some decisions have high impact","Humans read logs faster than AI","AI tools cannot run at night","Laws ban AI from reading logs"],"c":0},

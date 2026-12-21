@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), DIR = path.join(ROOT, 'academy/apcsa');
 require(path.join(DIR, 'units.js'));
-fs.readdirSync(path.join(DIR, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(DIR, 'lessons', f)));
+require('../lessons-split.js').load('apcsa');   // the FULL lessons with the teacher kit (tools/apcsa/keys/lessons, git-ignored; restore: node tools/lessons-split.js apcsa unlock)
 if (fs.existsSync(path.join(DIR, 'labs'))) fs.readdirSync(path.join(DIR, 'labs')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(DIR, 'labs', f)));
 const CSAC = globalThis.CSAC; let bad = 0;
 const err = (L, m) => { bad++; console.log(L + ': ' + m) };

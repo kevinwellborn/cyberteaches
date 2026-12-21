@@ -83,45 +83,12 @@ APN.lesson({
       no: { 3: 'If the switch had failed, computers could not reach the printer or the server either.' },
       why: 'Local traffic (printer, server) works, so the inside of the network is fine. The modem\'s Online light is off and every computer is affected, so the link to the ISP is the problem.' }
   ],
-  teacher: {
-    overview: 'Students troubleshoot a home or small office (SOHO) network. They learn the parts of a SOHO network (modem, router with built-in switch and access point, endpoint devices, ISP), narrow a problem by scope (one device, everyone, one service), and test from the device outward with ipconfig, ping to the gateway and to the internet, indicator lights and the router admin page. They recognize APIPA addresses, wrong static settings, frozen equipment, loose cables and ISP outages, and choose the simplest fix that matches the evidence. The Unit 2 browser lab builds directly on this lesson.',
-    objectives: ['Name the parts of a SOHO network and what each one does.', 'Narrow a network problem by its scope: one device, every device, or one service.', 'Use ipconfig, ping and indicator lights to find where along the path a connection fails.',
-      'Explain what a 169.254 (APIPA) address means.', 'Choose and justify a solution for common SOHO root causes, then verify and document it.'],
-    skills: [['Troubleshoot', 'determine the root cause of a SOHO network issue'], ['Troubleshoot', 'determine a solution to a SOHO network issue']],
-    csta: ['3A-NI-04', '3A-CS-03', '2-NI-04'], cte: ['5.0', '4.0', '2.0'],
-    wida: ['describe the path from a device to the internet using the words modem, router and ISP', 'explain a test result to a partner with the frame "The ping to the gateway ___, which means ___."', 'write a short note that documents the scope, evidence and fix of a network problem'],
-    warmup: { title: 'The internet is down!', scene: { note: 'Your little brother yells: "The internet is broken!"\nWhat three questions would you ask him first?\nWhat would you look at before you touch any cables?' },
-      prompt: 'Write your three questions. Share with a partner and circle the one that tells you the most.', reveal: 'The most useful question is about scope: is it only his device, every device, or one game or website? The answer tells you where to look first.' },
-    teach: [
-      { kicker: 'The parts', title: 'Inside a SOHO network', cards: [['ISP', 'The company that brings the internet to the home'], ['Modem', 'Connects the home to the ISP'], ['Router', 'Connects devices; switch + Wi-Fi in one box; the default gateway'], ['Endpoints', 'Laptops, phones, TVs, printers, smart speakers']], note: 'If possible, bring a home router and modem and point out the ports and lights.' },
-      { kicker: 'Narrow it down', title: 'How big is the problem?', cards: [['One device', 'Check that device: settings, Wi-Fi, cable'], ['Every device', 'Check router, modem, ISP'], ['One site or app', 'Probably that service']], note: 'Then test from the device outward: device → router → modem → ISP.' },
-      { kicker: 'Evidence', title: 'ipconfig, ping, lights', html: '<p><b>ipconfig</b>: my address, mask and gateway. <b>169.254</b> = no address from the router.</p><p><b>ping the gateway</b>: can I reach the router?</p><p><b>ping the internet</b>: can I get past the router?</p><p><b>Lights and admin page</b>: is the WAN connection up?</p>', note: 'Demo ipconfig and ping on the projector. Have students predict the result before you press Enter.' },
-      { kicker: 'Decide', title: 'Match the evidence to a fix', cards: [['WAN down, ISP no outage', 'Reseat cables; restart modem, then router'], ['ISP outage', 'Wait or use a hotspot'], ['One device on wrong network', 'Set it to get an address automatically'], ['169.254 address', 'Reconnect Wi-Fi or cable; check the router']], note: 'Remind students: a factory reset erases every setting, so it is a last resort.' }
-    ],
-    guided: { title: 'Where is the problem?', items: [['ping gateway works; ping internet fails; all devices', 'Past the router: modem, cable or ISP'], ['169.254 address on one laptop only', 'That laptop is not getting an address: check its Wi-Fi or cable'], ['One device has 192.168.0.x; others 192.168.1.x', 'Wrong static settings: set to automatic'], ['Only one game\'s servers fail on every device', 'The game service, not the home network']] },
-    misconceptions: ['"The Wi-Fi is down" and "the internet is down" are the same thing. Devices can be connected to Wi-Fi with full bars while the router\'s link to the ISP is down.', '"Resetting the router fixes everything." A factory reset erases every setting and rarely fixes the root cause.', '"Order does not matter when restarting." The modem must be online before the router starts.'],
-    career: 'Desktop support technicians and ISP field technicians troubleshoot home and small office networks every day. Phone support agents walk customers through these same checks: lights, restarting in order, and ipconfig.',
-    exit: { scene: { term: { title: 'Command Prompt', lines: ['>ping 192.168.1.1', 'Reply from 192.168.1.1: time=3ms', '>ping 8.8.8.8', 'Request timed out.'] } },
-      qs: ['The router answers but the internet does not. Where is the problem?', 'Name one thing you would check next.', 'In what order do you restart the modem and router?'], a: 'Past the router (modem, cable to the modem, or ISP) · the modem lights, the WAN status, the ISP outage page · modem first, then the router.' },
-    classwork: {
-      A: { title: 'Scope it', skill: 'Troubleshoot', instr: 'For each problem, write the scope (one device, every device, or one service) and the first thing you would check.', cols: ['Problem', 'Scope', 'First check'],
-        rows: [['Only the smart TV cannot stream; phones and laptops work fine', 'One device', 'The TV\'s Wi-Fi connection or cable, and its network settings'], ['No device can load any website; the modem\'s Online light is off', 'Every device', 'The modem and its cables; the ISP outage page'], ['One messaging app is down on every phone; everything else works', 'One service', 'The app\'s status page; nothing to fix at home'],
-          ['A new laptop shows a 169.254 address', 'One device', 'Its Wi-Fi connection (right network and password) or cable'], ['Every device is very slow at 7 PM every night', 'Every device', 'How much bandwidth is being used (streaming, downloads) and the ISP plan speed']] },
-      B: { title: 'Read the evidence', skill: 'Troubleshoot', scene: { table: [['Evidence', 'Result'], ['Scope', 'Every device in the house'], ['Laptop ipconfig', 'IP 192.168.1.42, gateway 192.168.1.1'], ['ping 192.168.1.1', '4 replies, 2 ms'], ['ping 8.8.8.8', 'Request timed out (4 of 4)'], ['Modem lights', 'Power green, Online blinking orange'], ['ISP outage page', 'No outage in your area']] },
-        qs: [['Where is the root cause most likely? Use three pieces of evidence.', 3, 'Between the router and the ISP, most likely the modem or the cable to it. Evidence: the laptop has a normal address and reaches the router, nothing past the router answers, the modem\'s Online light is blinking orange, and the ISP reports no outage.'], ['Describe the fix, how you would verify it, and what you would document.', 3, 'Fix: check and reseat the cables between the modem and the wall and the router, then restart the modem first and the router second. Verify: the Online light is steady, the WAN status is Connected, and several devices load websites. Document: scope, evidence, steps taken, result.']] },
-      C: { title: 'What should the technician do?', skill: 'Troubleshoot', instr: 'Write the next step and why.',
-        items: [['A technician wants to factory reset the router because the internet is down. The ISP app shows an outage.', 'Do not reset. The root cause is the ISP outage; wait for the ISP or use a hotspot. A reset erases all settings and will not help.'], ['Only one desktop is offline. It has the address 10.0.0.25 and every other device has 192.168.1.x.', 'Set the desktop back to obtain an IP address automatically (DHCP), then run ipconfig and ping the gateway to verify.'], ['A laptop shows full Wi-Fi bars but cannot load anything. Other devices are fine.', 'Run ipconfig: check for a 169.254 address or wrong settings, make sure it joined the right network, then ping the gateway.']] },
-      D: [
-        { q: 'A device has the IP address 169.254.12.80. What does this most likely mean?', a: ['It has a normal home address', 'It could not get an address from the DHCP server on the router', 'It is directly on the internet', 'It is the router'], c: 1 },
-        { q: 'A ping to the default gateway works, but a ping to an internet address fails on every device. Where is the problem?', a: ['On one laptop', 'Between the router and the internet', 'In the website', 'In the keyboard'], c: 1 },
-        { q: 'When restarting home network equipment, which should be turned on first?', a: ['The router', 'The modem', 'The laptop', 'It does not matter'], c: 1 },
-        { q: 'Only one device on a home network cannot get online, and all others work. Where should you look first?', a: ['The ISP', 'The modem', 'That one device', 'The power company'], c: 2 }
-      ],
-      reflect: ['Think about the last time the internet was "down" for you. Was it one device, every device, or one app? What do you think the root cause was?', 'Answers vary. Look for a clear scope and a cause that matches it.'],
-      E: { pics: [['📡 This box connects your home to the ISP. It is a…', ['modem', 'printer', 'switch'], 0], ['🔢 169.254.x.x means the device…', ['did not get an address', 'is fast', 'is the router'], 0]],
-        bank: ['modem', 'router', 'gateway', 'ipconfig'], frames: [['The ___ connects my home to the ISP.', 'modem'], ['The ___ connects all the devices in my home.', 'router'], ['I type ___ to see my IP address.', 'ipconfig'], ['The router is the default ___.', 'gateway']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A device has the IP address 169.254.12.80. What does this most likely mean?","a":["It has a normal home address","It could not get an address from the DHCP server on the router","It is directly on the internet","It is the router"],"c":1},
+    {"q":"A ping to the default gateway works, but a ping to an internet address fails on every device. Where is the problem?","a":["On one laptop","Between the router and the internet","In the website","In the keyboard"],"c":1},
+    {"q":"When restarting home network equipment, which should be turned on first?","a":["The router","The modem","The laptop","It does not matter"],"c":1},
+    {"q":"Only one device on a home network cannot get online, and all others work. Where should you look first?","a":["The ISP","The modem","That one device","The power company"],"c":2}
+  ] } }
 });
 APN.lesson({
   id: '2.2', title: 'MAC and IP Addresses', tagline: 'How devices are identified on a network, and how to document a network',
@@ -195,45 +162,12 @@ APN.lesson({
       a: ['Both its MAC address and its IP address changed', 'Its IP address changed, but its MAC address stayed the same', 'Its MAC address changed, but its IP address stayed the same', 'Neither address changed'], c: 1,
       why: 'The IP address is logical and given by each network, so it changed. The MAC address is built into the network card, so it stayed the same. (Some phones and laptops can use a random "private" MAC per network for privacy, but the built-in one does not change.)' }
   ],
-  teacher: {
-    overview: 'Students learn how devices are identified on a network. They compare MAC addresses (physical, 48-bit, hexadecimal, set by the maker, used inside the local network) with IP addresses (logical, given by the network, used between networks). They read IPv4 addresses and subnet masks, decide if an address is valid, and classify addresses as private, public, loopback or APIPA. They learn how NAT lets a home share one public address, and they document a network in a table using the router\'s connected devices list and ipconfig /all.',
-    objectives: ['Compare MAC addresses and IP addresses.', 'Read an IPv4 address and decide whether it is valid.', 'Classify IPv4 addresses as private, public, loopback or APIPA.',
-      'Use a subnet mask of 255.255.255.0 to decide if two devices are on the same local network.', 'Document the devices on a network in a table.'],
-    skills: [['Analyze', 'describe MAC addresses'], ['Analyze', 'describe IP addresses and IPv4 address types'], ['Document', 'document a network']],
-    csta: ['3A-NI-04', '3A-NI-05', '3B-NI-03'], cte: ['5.0', '2.0', '11.0'],
-    wida: ['compare the two addresses orally using the words physical and logical', 'classify addresses with a partner using the frame "The IP address ___ is private because ___."', 'write a network table and one sentence that explains why it is useful'],
-    warmup: { title: 'Fingerprint and mailing address', scene: { note: 'You have a fingerprint and a mailing address.\nWhich one changes if you move to a new city?\nWhich one stays the same your whole life?' },
-      prompt: 'Answer both questions, then guess: which one is like a MAC address, and which one is like an IP address?', reveal: 'A MAC address is like a fingerprint: it is built in and stays with the device. An IP address is like a mailing address: it depends on where (which network) the device is right now.' },
-    teach: [
-      { kicker: 'Two addresses', title: 'MAC vs. IP', cards: [['MAC (physical)', '48 bits, 12 hex digits, set by the maker, used inside the LAN'], ['IP (logical)', 'Given by the network, changes between networks, used to route between networks']], note: 'Have students run ipconfig /all (or check Wi-Fi details on a phone) and find both addresses.' },
-      { kicker: 'Read it', title: 'IPv4 and the subnet mask', html: '<p><b>192.168.1.37</b>: four octets, each 0 to 255.</p><p>Mask <b>255.255.255.0</b>: first three octets = network, last octet = host.</p><p>192.168.1.37 and 192.168.1.120: <b>same network</b>. 192.168.2.5: different network.</p>', note: 'Quick check: hold up an address card; students show thumbs up (valid) or down (not valid).' },
-      { kicker: 'Types', title: 'Kinds of IPv4 addresses', cards: [['Private', '10.x · 172.16 to 172.31 · 192.168'], ['Public', 'Used on the internet; one per home from the ISP'], ['Loopback', '127.0.0.1 = this device'], ['APIPA', '169.254 = no DHCP answer']], note: 'NAT on the router lets all the private devices share the one public address.' },
-      { kicker: 'Document', title: 'A network table', cards: [['Name and type', 'Laptop-Ana, laptop'], ['MAC and IP', 'From ipconfig /all and the router'], ['Connection', 'Wi-Fi or Ethernet port 2; location'], ['Dynamic or static', 'Assigned automatically or set by hand']], note: 'Show a router\'s connected devices page (a screenshot is fine) and build a table together.' }
-    ],
-    guided: { title: 'Name the address', items: [['A4:83:E7:12:6B:C0', 'MAC address (12 hex digits)'], ['192.168.1.54', 'Private IPv4 address'], ['127.0.0.1', 'Loopback: this device'], ['169.254.9.2', 'APIPA: no address from DHCP']] },
-    misconceptions: ['"The IP address is built into the device." The IP address is given by the network; the MAC address is built in.', '"192.168 addresses are on the internet." They are private and only used inside a local network; NAT shares one public address.', '"Any four numbers make an IP address." Each octet must be from 0 to 255.'],
-    career: 'Network administrators keep documentation of every device, address and port. Help desk staff use MAC and IP addresses to find a device on the network, and security analysts use them to spot devices that should not be there.',
-    exit: { scene: { table: [['Address', 'Type?'], ['172.18.0.5', '?'], ['127.0.0.1', '?'], ['10.1.1.400', '?']] },
-      qs: ['What type is 172.18.0.5?', 'What does 127.0.0.1 mean?', 'Is 10.1.1.400 valid? Why?'], a: 'Private · loopback, this device · no, 400 is more than 255.' },
-    classwork: {
-      A: { title: 'Classify the address', skill: 'Analyze', instr: 'Write the type (private, public, loopback, APIPA, MAC, or not valid) and explain how you know.', cols: ['Address', 'Type', 'How I know'],
-        rows: [['192.168.4.12', 'Private', 'It starts with 192.168'], ['169.254.33.8', 'APIPA', 'It starts with 169.254: the device did not get an address from DHCP'], ['8.8.8.8', 'Public', 'Not in a private, loopback or APIPA range'],
-          ['00:1A:2B:3C:4D:5E', 'MAC', '12 hexadecimal digits in pairs'], ['192.168.1.256', 'Not valid', '256 is more than 255']] },
-      B: { title: 'Document the network', skill: 'Document', scene: { table: [['Router: connected devices', 'MAC', 'IP', 'Connection'], ['Laptop-Ana', '3C:52:82:4A:9F:10', '192.168.1.37', 'Wi-Fi'], ['Printer', '00:1B:44:11:3A:B7', '192.168.1.250', 'Ethernet port 2'], ['Smart-TV', 'B8:27:EB:90:12:44', '192.168.1.60', 'Wi-Fi'], ['unknown', 'D2:41:7A:00:9C:13', '192.168.1.88', 'Wi-Fi']] },
-        qs: [['Which device should the family investigate, and why?', 3, 'The "unknown" device (MAC D2:41:7A:00:9C:13, IP 192.168.1.88). It is not named and may not belong to the family; it could be a new device or someone using the Wi-Fi without permission.'], ['Add two columns that would make this table more useful and explain why.', 3, 'For example: location (where the device is, to find it quickly) and dynamic or static address (so you know which addresses never change, like the printer\'s). Device type or owner also work.']] },
-      C: { title: 'Same network or not?', skill: 'Analyze', instr: 'The mask is 255.255.255.0. Decide if each pair is on the same local network and explain.',
-        items: [['192.168.1.10 and 192.168.1.200', 'Same: the first three octets (192.168.1) match.'], ['192.168.1.10 and 192.168.10.1', 'Different: the third octet is 1 in one and 10 in the other.'], ['10.0.5.4 and 10.0.5.99', 'Same: the first three octets (10.0.5) match.']] },
-      D: [
-        { q: 'Which address is a MAC address?', a: ['192.168.1.1', '7C:BB:8A:20:5D:01', '255.255.255.0', '127.0.0.1'], c: 1 },
-        { q: 'Which IPv4 address is private?', a: ['8.8.8.8', '172.16.4.2', '142.250.72.14', '1.1.1.1'], c: 1 },
-        { q: 'What lets many devices in a home share one public IP address?', a: ['APIPA', 'NAT', 'Loopback', 'A MAC address'], c: 1 },
-        { q: 'A laptop joins a new network. Which address will most likely change?', a: ['Its MAC address', 'Its IP address', 'Both', 'Neither'], c: 1 }
-      ],
-      reflect: ['Why would a technician want network documentation before a problem happens instead of after?', 'Answers vary. Look for: it is faster to troubleshoot, you know what is normal, and you can spot unknown devices.'],
-      E: { pics: [['🔖 A4:83:E7:12:6B:C0 is a…', ['MAC address', 'IP address', 'password'], 0], ['🏠 192.168.1.20 is a…', ['private address', 'public address', 'MAC address'], 0]],
-        bank: ['MAC', 'IP', 'private', 'loopback'], frames: [['The ___ address is built into the network card.', 'MAC'], ['The router gives my device an ___ address.', 'IP'], ['192.168.1.5 is a ___ address.', 'private'], ['127.0.0.1 is the ___ address.', 'loopback']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which address is a MAC address?","a":["192.168.1.1","7C:BB:8A:20:5D:01","255.255.255.0","127.0.0.1"],"c":1},
+    {"q":"Which IPv4 address is private?","a":["8.8.8.8","172.16.4.2","142.250.72.14","1.1.1.1"],"c":1},
+    {"q":"What lets many devices in a home share one public IP address?","a":["APIPA","NAT","Loopback","A MAC address"],"c":1},
+    {"q":"A laptop joins a new network. Which address will most likely change?","a":["Its MAC address","Its IP address","Both","Neither"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '2.3', title: 'Upgrading My Network', tagline: 'Choosing devices, cables and wireless, and deciding between dynamic and static addresses',
@@ -309,45 +243,12 @@ APN.lesson({
       a: ['Static addresses for every device, typed in by hand', 'Dynamic addresses for everything, including the server and printer', 'Fixed addresses (static or reserved) for the server and printer, and DHCP for the computers and guest phones', 'Public addresses for every device'], c: 2,
       why: 'Shared devices need addresses that do not change, so give the server and printer static or reserved addresses. Dynamic addressing is easiest for everything else, especially guests.' }
   ],
-  teacher: {
-    overview: 'Students plan upgrades to a home or small office network. They identify endpoint devices (including IoT) and their needs, compare transmission media (twisted-pair copper like Cat5e and Cat6, fiber optic, and Wi-Fi bands) by speed, distance, cost and interference, and match media to needs. They compare dynamic addressing (DHCP pool and leases) with static addressing and DHCP reservations, choose a static address outside the DHCP pool, and explain IP address conflicts.',
-    objectives: ['Identify endpoint devices and describe their network needs.', 'Compare copper, fiber and wireless transmission media by speed, distance, cost and interference.', 'Choose transmission media for a given need.',
-      'Compare dynamic (DHCP) and static addressing and explain DHCP reservations.', 'Choose a valid static address outside the DHCP pool and explain IP address conflicts.'],
-    skills: [['Analyze', 'identify endpoint devices'], ['Design', 'choose transmission media'], ['Configure', 'compare dynamic and static addressing']],
-    csta: ['3A-NI-04', '3A-CS-02', '3B-NI-03'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['describe what an endpoint device needs using the words speed and distance', 'justify a choice with the frame "The ___ should use ___ because it needs ___."', 'write a short upgrade plan with at least three choices and reasons'],
-    warmup: { title: 'Cable or Wi-Fi?', scene: { note: 'Think about your home or classroom.\nWhich devices use a cable?\nWhich devices use Wi-Fi?\nWhy do you think each one was set up that way?' },
-      prompt: 'List two devices on a cable and two on Wi-Fi with a reason for each.', reveal: 'Devices that stay in one place and need fast, steady speed often use cables. Devices that move use Wi-Fi. Upgrading a network means matching each device to the best connection.' },
-    teach: [
-      { kicker: 'Endpoints', title: 'What does each device need?', cards: [['Gaming PC / console', 'Fast, steady, low delay'], ['Phones and laptops', 'Freedom to move'], ['IoT devices', 'Little bandwidth, many addresses'], ['Cameras', 'Steady upload all day']], note: 'Ask students to count the connected devices in their own home.' },
-      { kicker: 'Media', title: 'Copper, fiber, wireless', cards: [['Copper (Cat5e, Cat6)', 'Cheap, fast, ≈100 m'], ['Fiber optic', 'Light in glass; km; no electrical interference'], ['Wi-Fi 2.4 GHz', 'Farther, slower'], ['Wi-Fi 5/6 GHz', 'Faster, shorter range']], note: 'Pass around a Cat6 cable and, if you have one, a fiber patch cable.' },
-      { kicker: 'Addressing', title: 'Dynamic vs. static', html: '<p><b>Dynamic (DHCP)</b>: automatic, from a pool, leases can change. Most devices.</p><p><b>Static</b>: set by hand, never changes. Printers, servers, cameras.</p><p><b>Reservation</b>: the router always gives the same address to one MAC.</p>', note: 'Show a router\'s DHCP settings page. Point out the pool range.' },
-      { kicker: 'Avoid conflicts', title: 'Choosing a static address', cards: [['Same network', '192.168.1.x if the router is 192.168.1.1'], ['Outside the pool', 'Pool 100 to 199? Use 2 to 99 or 200 to 254'], ['Not the router', '192.168.1.1 is taken'], ['Document it', 'Write it in the network table']], note: 'A conflict happens when two devices end up with the same IP address.' }
-    ],
-    guided: { title: 'Pick the best choice', items: [['Console next to the router', 'Copper Ethernet (Cat6)'], ['Office 400 m away', 'Fiber optic'], ['Shared printer', 'Static address or DHCP reservation outside the pool'], ['Guest phones', 'Wi-Fi with dynamic addresses']] },
-    misconceptions: ['"Wi-Fi is always as fast as a cable." Wi-Fi is shared and weakens with walls and distance; a cable is steadier.', '"Any address works for a static IP." It must be on the right network and outside the DHCP pool.', '"Fiber is always the best." It is fast and long-range but costs more; copper is the better value for short runs.'],
-    career: 'Network technicians and low-voltage cabling installers choose and install cables and access points. IT technicians in small offices set up DHCP, reservations and static addresses for printers and servers.',
-    exit: { scene: { table: [['DHCP pool', '192.168.1.50 to 192.168.1.150'], ['Router', '192.168.1.1']] },
-      qs: ['Name a good static address for a printer.', 'Which media would you use for a 500 m link?', 'Why do phones use dynamic addresses?'], a: 'Any 192.168.1.2 to .49 or .151 to .254 · fiber optic · they move between networks and do not need a fixed address; DHCP sets them up automatically.' },
-    classwork: {
-      A: { title: 'Match the media', skill: 'Design', instr: 'Choose copper Ethernet, fiber or Wi-Fi for each need and give a reason.', cols: ['Need', 'Media', 'Reason'],
-        rows: [['A desktop used for video editing, 6 m from the router', 'Copper Ethernet', 'Fast and steady; short run; cheap'], ['A link between two school buildings 600 m apart', 'Fiber', 'Far beyond the 100 m copper limit'], ['Students\' laptops that move between classrooms', 'Wi-Fi', 'Devices move'],
-          ['A security camera on a metal workshop wall next to big motors', 'Fiber (or shielded cable)', 'Electrical interference'], ['A smart speaker in a far bedroom', 'Wi-Fi 2.4 GHz', 'Little bandwidth; 2.4 GHz reaches farther']] },
-      B: { title: 'Plan the addresses', skill: 'Configure', scene: { table: [['Router settings', 'Value'], ['Router', '192.168.1.1'], ['DHCP pool', '192.168.1.100 to 192.168.1.200'], ['Devices', '2 laptops, 3 phones, 1 printer, 1 media server, 1 smart TV, guests']] },
-        qs: [['Which devices should have fixed addresses? Choose an address for each and explain.', 3, 'The printer and the media server (they must always be found at the same address). For example, printer 192.168.1.20 and media server 192.168.1.21: same network, outside the pool (100 to 200), not the router.'], ['Explain what could go wrong if the printer were given the static address 192.168.1.150.', 3, 'It is inside the DHCP pool, so the router could also give 192.168.1.150 to another device, causing an IP address conflict and printing or connection failures.']] },
-      C: { title: 'Fix the plan', skill: 'Design', instr: 'Explain what is wrong and how to fix it.',
-        items: [['Run a Cat6 cable 160 m to the barn.', 'Copper Ethernet only reaches about 100 m. Use fiber (or a wireless bridge or a switch in the middle).'], ['Give the media server whatever address DHCP hands out.', 'The address could change and the TVs would lose it. Use a DHCP reservation or a static address outside the pool.'], ['Put every IoT device on 5 GHz in far rooms.', 'Use 2.4 GHz for far, low-bandwidth IoT devices; it reaches farther through walls.']] },
-      D: [
-        { q: 'Which transmission media is NOT affected by electrical interference?', a: ['Cat5e copper', 'Cat6 copper', 'Fiber optic', '2.4 GHz Wi-Fi'], c: 2 },
-        { q: 'About how far can a single twisted-pair Ethernet cable run?', a: ['10 meters', '100 meters', '1,000 meters', '10 kilometers'], c: 1 },
-        { q: 'Which device most needs a fixed (static or reserved) IP address?', a: ['A visitor\'s phone', 'A shared network printer', 'A tablet', 'A laptop'], c: 1 },
-        { q: 'What can happen if a static address is set inside the DHCP pool?', a: ['Faster Wi-Fi', 'An IP address conflict', 'A new MAC address', 'Nothing'], c: 1 }
-      ],
-      reflect: ['If you could upgrade one thing about your home or school network, what would it be and why?', 'Answers vary. Look for a clear need and a matching choice of device, media or addressing.'],
-      E: { pics: [['💡 This cable sends data as light. It is…', ['fiber optic', 'copper', 'Wi-Fi'], 0], ['🖨️ A shared printer should have a…', ['static address', 'new MAC', 'public address'], 0]],
-        bank: ['fiber', 'Wi-Fi', 'DHCP', 'static'], frames: [['___ gives devices addresses automatically.', 'DHCP'], ['A printer needs a ___ address.', 'static'], ['For 500 meters, I use ___.', 'fiber'], ['Phones that move use ___.', 'Wi-Fi']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which transmission media is NOT affected by electrical interference?","a":["Cat5e copper","Cat6 copper","Fiber optic","2.4 GHz Wi-Fi"],"c":2},
+    {"q":"About how far can a single twisted-pair Ethernet cable run?","a":["10 meters","100 meters","1,000 meters","10 kilometers"],"c":1},
+    {"q":"Which device most needs a fixed (static or reserved) IP address?","a":["A visitor's phone","A shared network printer","A tablet","A laptop"],"c":1},
+    {"q":"What can happen if a static address is set inside the DHCP pool?","a":["Faster Wi-Fi","An IP address conflict","A new MAC address","Nothing"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '2.4', title: 'AI Suggestions and Media Servers', tagline: 'Checking an AI-generated network plan, and setting up a media server safely',
@@ -422,45 +323,12 @@ APN.lesson({
       a: ['Accept it, because it meets the budget and connects all devices', 'Reject the whole design and never use AI tools', 'Keep the parts that meet the requirements, but change the Wi-Fi to WPA3 with a strong password and turn off remote admin from the internet', 'Ask the AI to make the network faster'], c: 2,
       why: 'Evaluate each part. The design meets some requirements, but two suggestions create serious security risks. Keep what works and fix what is unsafe.' }
   ],
-  teacher: {
-    overview: 'Students evaluate AI-generated network designs and suggestions and configure a home media server. They check AI output against the user\'s requirements, verify facts with trusted sources, catch hallucinations, reject suggestions that weaken security, and protect private details when using AI tools. They then set up a media server or NAS: wired connection, fixed address, user accounts and permissions, updates, and a careful choice about remote access, port forwarding and UPnP.',
-    objectives: ['Evaluate an AI-generated network design against requirements, accuracy, security and cost.', 'Identify hallucinations and unsafe suggestions in AI output.', 'Explain what information should never be shared with an AI tool.',
-      'Configure a media server with a wired connection, a fixed address and appropriate permissions.', 'Explain the risks of port forwarding and UPnP, and choose safer options for remote access.'],
-    skills: [['Evaluate', 'evaluate an AI-generated network design or suggestion'], ['Configure', 'configure a media server']],
-    csta: ['3A-IC-24', '3A-NI-06', '3B-NI-03'], cte: ['5.0', '7.0', '11.0'],
-    wida: ['evaluate an AI suggestion orally using the words requirement and unsafe', 'explain a judgment with the frame "The AI suggestion meets the requirement ___ but not ___."', 'write a short setup checklist for a media server'],
-    warmup: { title: 'Would you trust it?', scene: { note: 'You ask a chatbot: "How do I make my Wi-Fi faster?"\nIt answers: "Turn off your Wi-Fi password. Passwords slow down Wi-Fi."\nWould you do it? Why or why not?' },
-      prompt: 'Write yes or no and one reason. Then write one way you could check the answer.', reveal: 'No. The answer is false and unsafe: encryption does not noticeably slow modern Wi-Fi, and an open network lets anyone join. Always check AI answers against trusted sources.' },
-    teach: [
-      { kicker: 'Evaluate', title: 'Four checks for AI advice', cards: [['Requirements', 'Does it do what the user needs?'], ['Accuracy', 'Are the facts and settings right?'], ['Security', 'Does it weaken protection?'], ['Cost and fit', 'Too much? Missing something?']], note: 'Model grading an AI plan line by line on the board.' },
-      { kicker: 'Be careful', title: 'Hallucinations and privacy', html: '<p>A <b>hallucination</b> is a confident but false AI answer.</p><p>Verify with manuals, standards and trusted sites.</p><p><b>Never share</b> passwords or your public IP address with a chatbot.</p>', note: 'If your school allows it, ask a chatbot a networking question live and fact-check it together.' },
-      { kicker: 'Media server', title: 'Set it up right', cards: [['Wired', 'Ethernet for steady streaming'], ['Fixed address', 'Reservation or static IP'], ['Accounts', 'Read-only for most, full control for one'], ['Updated', 'Patch the software; back up photos']], note: 'Show a NAS or media server settings page if you have one.' },
-      { kicker: 'Remote access', title: 'Think before you forward', cards: [['Port forwarding', 'Opens the server to the whole internet'], ['UPnP', 'Devices open ports by themselves: turn off if not needed'], ['Safer', 'Keep it off, or use a VPN or the maker\'s secure sign-in']], note: 'Connect to Unit 1: an open door is an attack surface.' }
-    ],
-    guided: { title: 'Accept, fix or reject?', items: [['"Use Ethernet for the TV next to the router."', 'Accept: fits the need'], ['"Static printer address inside the DHCP pool."', 'Fix: move it outside the pool'], ['"Turn off the firewall for speed."', 'Reject: unsafe and false'], ['"Buy a $900 rack switch" for a $200 budget', 'Reject: does not fit the requirements']] },
-    misconceptions: ['"AI answers are always correct." AI tools can be confidently wrong; verify important facts.', '"If a suggestion works, it is safe." A plan can work and still be insecure, like an open Wi-Fi network.', '"Remote access is free convenience." Port forwarding exposes the server to the whole internet.'],
-    career: 'Network technicians and IT consultants increasingly use AI tools to draft designs and troubleshoot, but they are responsible for checking the results. Home technology installers set up media servers and NAS devices for families and small businesses.',
-    exit: { scene: { chat: [['AI assistant', 'Set your media server to a random DHCP address and forward port 32400 so you can watch anywhere.']] },
-      qs: ['Name one problem with this suggestion.', 'What address setting should the server have?', 'What is a safer way to watch from outside the home?'], a: 'A random address can change so TVs lose it; port forwarding exposes the server to the internet · a DHCP reservation or static address · keep remote access off, or use a VPN or the maker\'s secure sign-in.' },
-    classwork: {
-      A: { title: 'Grade the AI plan', skill: 'Evaluate', instr: 'For each AI suggestion, write Accept, Fix or Reject and give a reason. Requirements: $300 budget, 2 floors, 15 devices, a shared printer.', cols: ['AI suggestion', 'Accept / Fix / Reject', 'Reason'],
-        rows: [['Wi-Fi 6 router with one mesh point ($240)', 'Accept', 'Meets the budget and covers two floors'], ['Give the printer the address 192.168.1.140 (pool 100 to 200)', 'Fix', 'Inside the DHCP pool: use a reservation or an address outside the pool'], ['Leave the router admin password as "admin"', 'Reject', 'Default passwords are easy to guess'],
-          ['Turn on WPA3 with a long passphrase', 'Accept', 'Strong wireless encryption'], ['Buy three extra routers for every room ($450)', 'Reject', 'Over budget and not needed with mesh']] },
-      B: { title: 'Configure the media server', skill: 'Configure', scene: { table: [['Requirement', 'Detail'], ['Who uses it', 'Parents, two teens, guests on movie night'], ['Libraries', 'Movies, Music, Family photos'], ['Streams to', 'Living room TV (Ethernet), phones (Wi-Fi)'], ['Router DHCP pool', '192.168.1.100 to 192.168.1.199']] },
-        qs: [['Describe the connection, address and permissions you would set. Explain each.', 3, 'Ethernet to the router for steady streaming; a DHCP reservation or static address such as 192.168.1.21 (outside the pool) so devices always find it; accounts for each person: teens and guests read-only, parents full control (only parents can delete family photos).'], ['The family asks for remote access from anywhere. What would you tell them?', 3, 'Port forwarding would expose the server to the internet. If they do not really need it, keep it off. If they do, use the maker\'s secure remote sign-in or a VPN, a strong password, and keep the software updated; turn off UPnP.']] },
-      C: { title: 'Check the fact', skill: 'Evaluate', instr: 'Each statement came from an AI tool. Write true or false and how you would check it.',
-        items: [['"Copper Ethernet cable can run 500 meters."', 'False: about 100 meters. Check the Ethernet cable standard or a cable maker\'s specifications.'], ['"5 GHz Wi-Fi reaches farther through walls than 2.4 GHz."', 'False: 2.4 GHz reaches farther; 5 GHz is faster at short range. Check the router maker\'s guide.'], ['"A DHCP reservation always gives a device the same IP address."', 'True. Check the router\'s manual or settings page.']] },
-      D: [
-        { q: 'What is an AI hallucination?', a: ['A picture made by AI', 'A confident AI answer that is false', 'A slow AI answer', 'An AI that refuses to answer'], c: 1 },
-        { q: 'Which should you NOT share with an AI chatbot?', a: ['The number of rooms in your house', 'Your Wi-Fi password', 'The type of router you have', 'How many devices you have'], c: 1 },
-        { q: 'Which setting best helps TVs always find a media server?', a: ['A DHCP reservation', 'UPnP on', 'An open Wi-Fi network', 'Port forwarding'], c: 0 },
-        { q: 'Why is port forwarding to a media server risky?', a: ['It uses more electricity', 'It lets anyone on the internet try to reach the server', 'It deletes files', 'It changes the Wi-Fi name'], c: 1 }
-      ],
-      reflect: ['Have you ever gotten a wrong answer from an AI tool or a search? How did you find out it was wrong?', 'Answers vary. Look for a specific way to verify information, like a trusted source or testing it.'],
-      E: { pics: [['🤖 A confident but false AI answer is a…', ['hallucination', 'password', 'router'], 0], ['🎬 A box that streams movies to the TV is a…', ['media server', 'modem', 'cable'], 0]],
-        bank: ['requirements', 'permissions', 'media server', 'verify'], frames: [['I ___ AI answers with a trusted source.', 'verify'], ['A good plan meets the user\'s ___.', 'requirements'], ['The ___ stores our movies and photos.', 'media server'], ['___ decide who can delete files.', 'permissions']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is an AI hallucination?","a":["A picture made by AI","A confident AI answer that is false","A slow AI answer","An AI that refuses to answer"],"c":1},
+    {"q":"Which should you NOT share with an AI chatbot?","a":["The number of rooms in your house","Your Wi-Fi password","The type of router you have","How many devices you have"],"c":1},
+    {"q":"Which setting best helps TVs always find a media server?","a":["A DHCP reservation","UPnP on","An open Wi-Fi network","Port forwarding"],"c":0},
+    {"q":"Why is port forwarding to a media server risky?","a":["It uses more electricity","It lets anyone on the internet try to reach the server","It deletes files","It changes the Wi-Fi name"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '2.5', title: 'Security Needs of a Home Network', tagline: 'Finding the weak spots in a home or small office network and choosing controls',
@@ -538,45 +406,12 @@ APN.lesson({
       a: ['Change the Wi-Fi name', 'Change the default admin password to a strong unique one', 'Turn WPS on', 'Shorten the Wi-Fi passphrase so it is easier to share'], c: 1,
       why: 'The default admin password is the easiest way for an attacker to take full control of the router. Updating the firmware is the next priority. The Wi-Fi settings are already reasonable.' }
   ],
-  teacher: {
-    overview: 'Students audit the security of a home or small office network. They identify common SOHO vulnerabilities (default credentials, outdated firmware, weak or old Wi-Fi encryption, WPS, remote management, UPnP, unpatched IoT devices), explain impacts in terms of confidentiality, integrity and availability, and choose controls. They rank risks by likelihood and impact, and sort controls into technical, administrative and physical types.',
-    objectives: ['Identify common vulnerabilities in a SOHO network.', 'Explain the impact of a vulnerability using the CIA triad.', 'Choose controls that reduce SOHO risks.',
-      'Rank risks by likelihood and impact to decide what to fix first.', 'Classify controls as technical, administrative or physical.'],
-    skills: [['Analyze', 'explain the impacts of SOHO vulnerabilities'], ['Secure', 'identify controls for SOHO vulnerabilities']],
-    csta: ['3A-NI-05', '3A-NI-06', '3B-NI-04'], cte: ['5.0', '6.0', '11.0'],
-    wida: ['describe a router setting as a vulnerability or a control', 'explain an impact with the frame "If an attacker used it, the impact could be ___."', 'write a ranked list of three fixes with reasons'],
-    warmup: { title: 'Is your house locked?', scene: { note: 'A house has: a front door with the key under the mat,\na back window that does not close,\nand a spare key given to a neighbor you trust.\nWhich is the biggest problem? Why?' },
-      prompt: 'Rank the three from biggest to smallest risk. Compare with a partner.', reveal: 'The key under the mat is easy to find and opens everything, like a default router password. Networks have the same kinds of weak spots, and we fix the biggest risks first.' },
-    teach: [
-      { kicker: 'Weak spots', title: 'Common SOHO vulnerabilities', cards: [['Default credentials', 'admin / admin on the router or camera'], ['Old firmware', 'Known flaws, never patched'], ['Weak Wi-Fi', 'Open, WEP, short password, WPS PIN'], ['Extra features', 'Remote management, UPnP'], ['IoT devices', 'Default passwords, no updates']], note: 'Show a router admin page (screenshot) and find the weak spots together.' },
-      { kicker: 'Impact', title: 'What could happen?', cards: [['Confidentiality', 'Someone sees your traffic or camera'], ['Integrity', 'Someone changes router DNS settings'], ['Availability', 'Bandwidth stolen; botnet slows the network']], note: 'Link back to the CIA triad from Unit 1.' },
-      { kicker: 'Controls', title: 'Lock it down', cards: [['Strong admin password', 'Change the default first'], ['Update firmware', 'Automatic if possible'], ['WPA3 + passphrase', 'WPA2 only for older devices'], ['Turn off', 'WPS, remote management, UPnP'], ['Guest network', 'Visitors and IoT']], note: 'Most of these cost nothing.' },
-      { kicker: 'Prioritize', title: 'Risk = likelihood × impact', html: '<p>Fix the most likely, most harmful risk first.</p><p><b>Technical</b>: WPA3, updates. <b>Administrative</b>: rules and policies. <b>Physical</b>: lock up the router.</p>', note: 'Have students rank the weak spots on the sample admin page.' }
-    ],
-    guided: { title: 'Name the vulnerability and the control', items: [['Admin password "admin"', 'Change to a strong unique password'], ['Firmware from 2021, update available', 'Install the update; turn on automatic updates'], ['WEP encryption', 'Switch to WPA3 (or WPA2) with a long passphrase'], ['Camera with default password, no updates', 'Change password, move to guest/IoT network, replace']] },
-    misconceptions: ['"Nobody would attack my home network." Automated tools scan the internet for routers with default passwords and known flaws all day.', '"Hiding the Wi-Fi name makes it secure." Hidden names are easy to find; strong encryption and passwords matter.', '"Once set up, a router is safe forever." New flaws are found, so firmware needs updates.'],
-    career: 'Cybersecurity technicians and IT support staff audit small business networks, write simple security policies and set up routers securely. Many managed service providers do this for dozens of small offices.',
-    exit: { scene: { table: [['Router setting', 'Value'], ['Admin password', 'admin'], ['Wi-Fi', 'WPA2, "sunshine"'], ['Remote management', 'On']] },
-      qs: ['Name the biggest vulnerability.', 'What is one possible impact?', 'Name two controls.'], a: 'The default admin password with remote management on · an attacker takes over the router and changes DNS or watches traffic · change the admin password, turn off remote management, use a long passphrase or WPA3, update firmware.' },
-    classwork: {
-      A: { title: 'Vulnerability, impact, control', skill: 'Secure', instr: 'For each vulnerability, write a possible impact (and the CIA letter) and a control.', cols: ['Vulnerability', 'Impact (C, I or A)', 'Control'],
-        rows: [['Router admin password is "admin"', 'Attacker changes router settings (I) or watches traffic (C)', 'Change to a strong, unique admin password'], ['Wi-Fi password is "12345678"', 'Strangers use the Wi-Fi and the bandwidth (A) or see traffic (C)', 'Long passphrase with WPA3'], ['Router firmware never updated', 'Attackers use a known flaw to take control (C, I, A)', 'Update firmware; turn on automatic updates'],
-          ['Smart camera with default password', 'Strangers watch the camera (C)', 'Change the password; separate IoT network'], ['Remote management on', 'Anyone on the internet can try to log in (C, I, A)', 'Turn it off']] },
-      B: { title: 'Rank the risks', skill: 'Analyze', scene: { table: [['Small office router', 'Setting'], ['Admin password', 'Default'], ['Firmware', '3 years old'], ['Wi-Fi', 'WPA2, 22-character passphrase'], ['WPS PIN', 'On'], ['Guest network', 'Off (visitors use the main Wi-Fi)']] },
-        qs: [['Rank the three most serious vulnerabilities and explain your order.', 3, 'For example: 1) default admin password (very likely, full control), 2) old firmware (known flaws), 3) visitors on the main Wi-Fi with no guest network, or the WPS PIN (can be guessed). The Wi-Fi passphrase is already strong.'], ['For your top two, name a control and its type (technical, administrative or physical).', 3, 'Change the admin password (technical, plus an administrative policy to keep it secret); update the firmware and turn on automatic updates (technical). Guest network for visitors (technical) with a rule that visitors use it (administrative).']] },
-      C: { title: 'What should they do?', skill: 'Secure', instr: 'Write the best next step and why.',
-        items: [['A family finds a device called "unknown" on their router with a MAC address nobody recognizes.', 'Identify it; if no one owns it, block it, change the Wi-Fi passphrase, use WPA3, and turn off the WPS PIN.'], ['A small office still uses WEP because "it works."', 'WEP can be cracked in minutes. Switch to WPA3 (or WPA2) with a long passphrase.'], ['A router has UPnP on, but no one uses gaming or apps that need it.', 'Turn UPnP off to stop devices from opening ports by themselves.']] },
-      D: [
-        { q: 'Which is a vulnerability?', a: ['WPA3 encryption', 'A router using its default admin password', 'A guest network', 'Automatic updates'], c: 1 },
-        { q: 'A stranger using your Wi-Fi slows down your video calls. Which part of the CIA triad is hurt?', a: ['Confidentiality', 'Integrity', 'Availability', 'None'], c: 2 },
-        { q: 'Which Wi-Fi security choice is best for a home?', a: ['Open', 'WEP', 'WPA', 'WPA3'], c: 3 },
-        { q: 'Which is an administrative control?', a: ['A firewall', 'A rule that visitors use the guest network', 'A locked closet', 'WPA3'], c: 1 }
-      ],
-      reflect: ['Which vulnerability from this lesson do you think is most common in homes you know? What would you tell the owner?', 'Answers vary. Look for a real vulnerability and a matching control explained in plain language.'],
-      E: { pics: [['🔓 The router password is still "admin." This is a…', ['vulnerability', 'control', 'cable'], 0], ['🛡️ Installing updates is a…', ['control', 'vulnerability', 'botnet'], 0]],
-        bank: ['vulnerability', 'control', 'firmware', 'WPA3'], frames: [['A weak spot is a ___.', 'vulnerability'], ['Something that reduces risk is a ___.', 'control'], ['The router\'s software is called ___.', 'firmware'], ['The strongest Wi-Fi security is ___.', 'WPA3']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is a vulnerability?","a":["WPA3 encryption","A router using its default admin password","A guest network","Automatic updates"],"c":1},
+    {"q":"A stranger using your Wi-Fi slows down your video calls. Which part of the CIA triad is hurt?","a":["Confidentiality","Integrity","Availability","None"],"c":2},
+    {"q":"Which Wi-Fi security choice is best for a home?","a":["Open","WEP","WPA","WPA3"],"c":3},
+    {"q":"Which is an administrative control?","a":["A firewall","A rule that visitors use the guest network","A locked closet","WPA3"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '2.6', title: 'Firewalls and Segmentation', tagline: 'Using firewall rules and separate network groups to protect a home or small office',
@@ -654,44 +489,11 @@ APN.lesson({
       a: ['One network for everything, with a strong Wi-Fi password', 'Staff computers and printer on the main segment; thermostats on an IoT segment; patients on a guest segment with internet only; default deny inbound', 'Patients and staff on the same network so the printer is easy to use', 'Turn off the firewall so all devices can talk'], c: 1,
       why: 'Group devices by trust and need. Patient records stay on the trusted segment, smart devices and patients are kept away from it, and the firewall blocks new inbound connections.' }
   ],
-  teacher: {
-    overview: 'Students learn how firewalls and segmentation protect a home or small office network. They tell inbound from outbound traffic, read simple firewall rules (direction, source, destination, port, action), explain top-down rule order and default deny inbound, and compare network and host-based firewalls. They segment a network into main, IoT and guest groups by trust and need, apply least privilege with narrow exceptions, and explain how segmentation limits the spread of an attack. This sets up VLANs and enterprise segmentation in Unit 3.',
-    objectives: ['Explain what a firewall does and tell inbound from outbound traffic.', 'Read simple firewall rules and predict whether traffic is allowed, using top-down order and default deny.', 'Compare network firewalls and host-based firewalls.',
-      'Group devices into segments (main, IoT, guest) based on trust and need.', 'Apply least privilege by adding narrow rules for needed exceptions.'],
-    skills: [['Secure', 'explain firewalls and segmentation'], ['Design', 'group devices on a network']],
-    csta: ['3A-NI-06', '3A-NI-05', '3B-NI-04'], cte: ['5.0', '6.0', '11.0'],
-    wida: ['explain a firewall rule aloud using the words allow, deny, inbound and outbound', 'justify device groups with the frame "I would put the ___ on the ___ network because ___."', 'write a short segmentation plan with three groups'],
-    warmup: { title: 'Who gets in?', scene: { note: 'Your school has: a front office, classrooms, a staff room and a gym.\nWho is allowed in each place?\nWhy doesn\'t every visitor get a key to every room?' },
-      prompt: 'Write one rule for visitors and one rule for students. Share with a partner.', reveal: 'Schools group spaces by who needs them and check people at the door. Networks do the same: firewalls are the door check, and segmentation is the separate rooms.' },
-    teach: [
-      { kicker: 'Firewalls', title: 'Allow or deny', cards: [['Inbound', 'From the internet in'], ['Outbound', 'From your devices out'], ['Rule parts', 'Direction, source, destination, port, action'], ['Default deny inbound', 'Block new connections from outside']], note: 'Show a router\'s firewall page or a sample rule table.' },
-      { kicker: 'Rule order', title: 'Top down, first match wins', html: '<p>1. Allow outbound 443 · 2. Deny inbound to camera · 3. <b>Deny all inbound</b></p><p>The catch-all deny goes <b>last</b>.</p><p><b>Host-based firewalls</b> protect each laptop on any network.</p>', note: 'Trace two or three sample connections through the rule list.' },
-      { kicker: 'Segmentation', title: 'Separate rooms for devices', cards: [['Main', 'Trusted family or staff computers, printer'], ['IoT', 'Smart TV, camera, plugs: internet only'], ['Guest', 'Visitors, client isolation']], note: 'VLANs do the same thing in businesses (Unit 3).' },
-      { kicker: 'Design', title: 'Trust + need = group', cards: [['Trust', 'Updated, owned devices vs. unknown or unpatched'], ['Need', 'What must it reach?'], ['Least privilege', 'Only the access it needs'], ['Exceptions', 'One narrow rule, documented']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Which group, and why?', items: [['Parent\'s work laptop', 'Main: trusted, needs the printer'], ['Smart doorbell', 'IoT: less trusted, needs only the internet'], ['Visitor\'s tablet', 'Guest: not trusted, internet only'], ['Smart TV that streams from the media server', 'IoT with one narrow rule to the media server']] },
-    misconceptions: ['"A firewall blocks everything bad." It only follows its rules; a rule that allows too much lets attacks through.', '"The router firewall means I can turn off the laptop firewall." The host firewall protects the device on every network.', '"A guest network is only for convenience." It is a security segment that keeps visitors away from your devices.'],
-    career: 'Network security engineers and firewall administrators write and review firewall rules and design segmented networks. In small businesses, IT technicians set up guest and IoT networks to protect business data.',
-    exit: { scene: { table: [['#', 'Direction', 'Destination', 'Action'], ['1', 'Outbound', 'Any', 'Allow'], ['2', 'Inbound', 'Any', 'Deny']] },
-      qs: ['Can a laptop open a website?', 'Can someone on the internet reach the printer?', 'Which network should a smart camera join?'], a: 'Yes, rule 1 allows outbound · no, rule 2 denies new inbound connections · the IoT network.' },
-    classwork: {
-      A: { title: 'Allowed or denied?', skill: 'Secure', instr: 'Use the rules below (checked top to bottom) to decide each connection. Rules: 1) Allow outbound to Any on 443 and 80. 2) Allow inbound from Any to Game console on 3074. 3) Deny all inbound.', cols: ['Connection', 'Allowed or denied?', 'Which rule?'],
-        rows: [['A laptop opens an HTTPS website', 'Allowed', 'Rule 1'], ['Someone on the internet connects to the printer', 'Denied', 'Rule 3'], ['A game server connects to the console on port 3074', 'Allowed', 'Rule 2'],
-          ['Someone on the internet connects to the console on port 22', 'Denied', 'Rule 3'], ['A phone opens an HTTP website (port 80)', 'Allowed', 'Rule 1']] },
-      B: { title: 'Segment the office', skill: 'Design', scene: { table: [['Device', 'Owner / notes'], ['4 staff laptops', 'Company owned, updated'], ['Office printer', 'Used by staff'], ['Accounting PC', 'Payroll and bank records'], ['2 smart TVs (lobby)', 'Show ads'], ['Security camera', 'No updates since 2022'], ['Customer Wi-Fi', 'Up to 20 phones']] },
-        qs: [['Group the devices into segments and explain each group.', 3, 'Main/staff: staff laptops, printer, accounting PC (trusted, need each other). IoT: smart TVs and camera (less trusted, internet only; camera unpatched). Guest: customer phones (untrusted, internet only, client isolation). The accounting PC could even get its own segment.'], ['Write two firewall rules for your design and explain them.', 3, 'For example: deny IoT and guest segments to the staff segment (keeps them away from records); deny all new inbound connections from the internet (default deny). Possibly allow the camera to reach only its recorder.']] },
-      C: { title: 'Fix the rules', skill: 'Secure', instr: 'Explain what is wrong and how to fix it.',
-        items: [['Rule 1: Deny all inbound. Rule 2: Allow inbound to game console on 3074.', 'Rule 2 will never be used because rule 1 matches first. Put the allow rule above the deny-all rule.'], ['Allow inbound from Any to the file server on all ports.', 'Too open. Remove it; staff should use a VPN, or allow only the needed service from known addresses.'], ['All devices, including guests and cameras, are on one network.', 'Create guest and IoT segments; keep trusted computers on the main network.']] },
-      D: [
-        { q: 'A laptop at home connecting to a website is which kind of traffic?', a: ['Inbound', 'Outbound', 'Loopback', 'Guest'], c: 1 },
-        { q: 'Firewall rules are usually checked in what order?', a: ['Bottom to top, last match wins', 'Top to bottom, first match wins', 'Random order', 'Alphabetical order'], c: 1 },
-        { q: 'Which device belongs on an IoT network?', a: ['A parent\'s work laptop', 'A smart thermostat', 'The family printer', 'A file server'], c: 1 },
-        { q: 'What is the main security benefit of segmentation?', a: ['Faster downloads', 'It limits how far an attack can spread', 'It removes the need for passwords', 'It gives devices public addresses'], c: 1 }
-      ],
-      reflect: ['Think about the devices in your home. How would you group them into main, IoT and guest networks? Which device was hardest to decide?', 'Answers vary. Look for groups based on trust and need, and a reason for the hardest choice.'],
-      E: { pics: [['🧱 This allows or denies traffic. It is a…', ['firewall', 'modem', 'cable'], 0], ['🏘️ Splitting a network into parts is…', ['segmentation', 'ping', 'DHCP'], 0]],
-        bank: ['firewall', 'segmentation', 'inbound', 'guest'], frames: [['A ___ allows or denies traffic.', 'firewall'], ['Visitors use the ___ network.', 'guest'], ['Traffic from the internet into my home is ___.', 'inbound'], ['___ keeps groups of devices apart.', 'segmentation']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A laptop at home connecting to a website is which kind of traffic?","a":["Inbound","Outbound","Loopback","Guest"],"c":1},
+    {"q":"Firewall rules are usually checked in what order?","a":["Bottom to top, last match wins","Top to bottom, first match wins","Random order","Alphabetical order"],"c":1},
+    {"q":"Which device belongs on an IoT network?","a":["A parent's work laptop","A smart thermostat","The family printer","A file server"],"c":1},
+    {"q":"What is the main security benefit of segmentation?","a":["Faster downloads","It limits how far an attack can spread","It removes the need for passwords","It gives devices public addresses"],"c":1}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.APN : globalThis.APN);

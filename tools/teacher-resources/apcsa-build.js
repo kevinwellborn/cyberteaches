@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const { addTag } = require('../video-backup/tag'); // backup videos on slides + lesson plans
 const ROOT = path.join(__dirname, '../..'), APC = path.join(ROOT, 'academy/apcsa'), OUT = path.join(ROOT, 'academy/resources/apcsa'), KEYS = path.join(ROOT, 'tools/apcsa/keys');
 require(path.join(APC, 'units.js'));
-fs.readdirSync(path.join(APC, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'lessons', f)));
+require('../lessons-split.js').load('apcsa');   // the FULL lessons with the teacher kit (tools/apcsa/keys/lessons, git-ignored; restore: node tools/lessons-split.js apcsa unlock)
 if (fs.existsSync(path.join(APC, 'labs'))) fs.readdirSync(path.join(APC, 'labs')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'labs', f)));
 const CSAC = globalThis.CSAC;
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));

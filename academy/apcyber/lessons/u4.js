@@ -50,7 +50,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Malware spread to 200,000 computers in one day by exploiting a Windows flaw, without users clicking anything. Which type was it, and what would have prevented it?', a: ['A worm; installing the security patch', 'A trojan; a longer password', 'A virus; a privacy screen', 'Spyware; a guest network'], c: 0,
       why: 'Spreading by itself through a software flaw is a worm. Patching the flaw closes the door.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Which malware spreads by itself without anyone clicking?","a":["Worm","Trojan","Keylogger","Adware"],"c":0},
     {"q":"A vulnerability with no patch because the maker does not know about it is…","a":["A zero-day","A firewall","A DMZ","A hash"],"c":0},
     {"q":"Malware disguised as a useful program is a…","a":["Trojan","Worm","Rootkit","Patch"],"c":0},
@@ -108,7 +108,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which change would most improve the security of a school\'s staff logins?', a: ['Require MFA with an authenticator app', 'Require passwords to change every week', 'Allow 6-character passwords', 'Add a second security question'], c: 0,
       why: 'MFA blocks most password attacks, even when a password is stolen. Weekly changes lead to weak, predictable passwords.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"A fingerprint is an example of something you…","a":["Are","Know","Have","Hash"],"c":0},
     {"q":"Trying one common password on thousands of accounts is…","a":["Password spraying","Brute force on one account","Phishing","Hashing"],"c":0},
     {"q":"Which makes a password strongest?","a":["Length","One symbol","A capital first letter","Your birthday"],"c":0},
@@ -164,7 +164,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which control best protects student data on a laptop that might be lost or stolen?', a: ['Full-disk encryption with a strong screen lock', 'A brighter screen', 'A larger hard drive', 'Turning off the firewall'], c: 0,
       why: 'Encryption plus a lock means a thief cannot read the data, even by removing the drive.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"All the ways an attacker could get into a device is called the…","a":["Attack surface","Firewall","Hash","Backup"],"c":0},
     {"q":"Which protects a stolen laptop's data?","a":["Full-disk encryption","A bigger screen","More games","An admin account"],"c":0},
     {"q":"In the 3-2-1 rule, how many copies are offsite?","a":["1","2","3","0"],"c":0},
@@ -219,7 +219,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: An analyst sees a new administrator account, disabled antivirus and connections to an unknown IP address on a staff laptop. What should happen first?', a: ['Isolate the laptop from the network', 'Ignore it until the end of the week', 'Delete the event logs to save space', 'Give the new account a stronger password'], c: 0,
       why: 'Several IoCs together mean a likely compromise. Contain first, then investigate.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Evidence that a device may be hacked is called…","a":["An indicator of compromise","A patch","A firewall rule","A backup"],"c":0},
     {"q":"What is the first response step for an infected computer?","a":["Disconnect it from the network","Pay the ransom","Delete the logs","Share the files"],"c":0},
     {"q":"Malware that adds a startup task so it runs after a restart is using…","a":["Persistence","Encryption","MFA","Segmentation"],"c":0},

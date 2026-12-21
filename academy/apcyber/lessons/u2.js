@@ -51,7 +51,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A company encrypts its customer database. Which part of the CIA triad does this mainly protect?', a: ['Confidentiality', 'Availability', 'Integrity', 'Accountability'], c: 0,
       why: 'Encryption keeps people who are not allowed from reading the data. That protects confidentiality.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"An attacker floods a school's website with traffic so students cannot reach it. Which security goal is most affected?","a":["Availability","Confidentiality","Integrity","Non-repudiation"],"c":0},
     {"q":"Which statement best describes a vulnerability?","a":["A weakness that could be exploited","A person who attacks systems","A control that stops attacks","The cost of an attack"],"c":0},
     {"q":"A security team rates a risk as very likely but with very low impact. Compared with a risk that is likely and has high impact, it should usually be…","a":["handled after the higher risk","handled first","ignored forever","given the same priority"],"c":0},
@@ -105,7 +105,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A small device that looks like a USB drive acts like a keyboard and types commands when plugged in. What is the best way to reduce this risk?', a: ['Block unknown USB devices and train staff never to plug in found devices', 'Use a longer Wi-Fi password', 'Add more monitors', 'Turn off the screen saver'], c: 0,
       why: 'Device control (blocking unapproved USB devices) plus training stops a malicious USB device from running commands.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"An employee holds a secure door open for a visitor who does not have a badge. Which attack does this allow?","a":["Piggybacking","Dumpster diving","Phishing","Badge cloning"],"c":0},
     {"q":"Why is physical security important to cybersecurity?","a":["Physical access can bypass many digital controls","Physical security replaces passwords","Attackers never use physical methods","It only matters for banks"],"c":0},
     {"q":"An attacker searches a company's trash for printed network diagrams. This is…","a":["Dumpster diving","Shoulder surfing","Tailgating","Malware"],"c":0},
@@ -161,7 +161,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A company wants to discourage break-ins at night and also have evidence if one happens. Which single control best does both?', a: ['Visible security cameras that record', 'A clean desk policy', 'A longer password policy', 'Encrypted email'], c: 0,
       why: 'Visible cameras deter people who see them, and the recordings detect and document what happened.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Which control is designed mainly to prevent tailgating into a secure area?","a":["Access control vestibule","Security awareness poster","Camera recording","Visitor sign-in sheet only"],"c":0},
     {"q":"A security camera that records an intruder is primarily a…","a":["Detective control","Corrective control","Managerial control","Compensating password"],"c":0},
     {"q":"Giving employees badge access only to the rooms they need for their job is an example of…","a":["Least privilege","Defense in depth","Social engineering","Availability"],"c":0},
@@ -217,7 +217,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Badge logs show an employee\'s badge opening the data center every night at 1 a.m., but the employee works days and has not lost the badge. What should the security team do first?', a: ['Compare camera footage with the badge logs and talk to the employee', 'Ignore it because the badge is valid', 'Delete the logs to save space', 'Give the employee a second badge'], c: 0,
       why: 'Investigate with more evidence: the camera shows who used the badge, and the employee can confirm whether the badge was cloned or lent.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"The same badge opens doors at two buildings 20 miles apart one minute apart. What is the most likely explanation?","a":["The badge was cloned","The reader is slow","The employee drove fast","The log is normal"],"c":0},
     {"q":"A tamper-evident seal on a server case is torn. What does this tell you?","a":["Someone may have opened the case","The server is overheating","The badge reader failed","Nothing important"],"c":0},
     {"q":"Why do cameras and logs need someone to review them or send alerts?","a":["Evidence only helps if someone notices it","Cameras stop attacks by themselves","Logs delete attackers","Reviews make doors stronger"],"c":0},

@@ -65,44 +65,12 @@ AIF.lesson({
       a: ['A magic know-it-all', 'A helpful word predictor whose answers you should check', 'A real person hiding in the computer', 'A search engine that is never wrong'], c: 1,
       why: 'Chatbots can be useful helpers, but they predict words. You still have to check important facts.' }
   ],
-  teacher: {
-    overview: 'Students learn what generative AI is and how a chatbot writes: it was trained on huge amounts of text and predicts a likely next token, one after another. They play next-word prediction games, see why the same prompt can give different answers, and connect the mechanism to its limits: confident errors, out-of-date facts and repeated bias.',
-    objectives: ['Define generative AI and tell it apart from AI that sorts or labels.', 'Explain next-word (token) prediction in plain language.', 'Explain why chatbot answers vary and can be wrong or out of date.', 'Describe a chatbot as a pattern-based word predictor, not a person.'],
-    skills: [['AI literacy', 'explain how chatbots generate text'], ['Critical thinking', 'separate sounding right from being right'], ['Communication', 'explain a technical idea in plain words']],
-    csta: ['2-IC-20', '3A-IC-24', '2-DA-09'], cte: ['5.0', '4.0', '10.0'],
-    wida: ['play a next-word game with a partner using "I predict the next word is ___ because ___"', 'explain orally how a chatbot writes using the sequence words first, next, then', 'write two sentences about a chatbot limit using the word bank'],
-    warmup: { title: 'Finish the sentence', scene: { note: 'Peanut butter and ___\nHappy birthday to ___\nThe sky is ___\nHow did you know?' },
-      prompt: 'Finish each sentence fast, then explain how you knew.', reveal: 'You predicted from patterns you have seen many times. A chatbot does the same thing with word pieces, using patterns from huge amounts of text.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Generative AI creates', cards: [['Sorting AI', 'Spam or not? Cat or dog?'], ['Generative AI', 'Writes, draws, makes music'], ['Chatbot', 'Writes answers in a conversation'], ['Same root', 'Learns patterns from data']], note: 'Ask students to list generative AI tools they have seen.' },
-      { kicker: 'How it writes', title: 'Predict the next token', cards: [['Train', 'Huge amounts of text'], ['Prompt', 'Your starting words'], ['Predict', 'A likely next piece'], ['Repeat', 'Until the answer is done']], note: 'Play "story chain": each student adds the most likely next word.' },
-      { kicker: 'Why it varies', title: 'A little chance', html: '<p>The chatbot picks from several likely words, with some chance.</p><p>Same prompt → slightly different answers.</p><p>Good for brainstorming, but it means you cannot treat one answer as the only truth.</p>', note: 'Show two different made-up answers to the same prompt.' },
-      { kicker: 'Limits', title: 'Sounds right ≠ is right', cards: [['Confident errors', 'Smooth but false'], ['Out of date', 'Training stopped at some point'], ['Bias', 'Unfair patterns in the text'], ['No feelings', 'It is a program']], note: 'Preview Lesson 3.3 on fact-checking.' }
-    ],
-    guided: { title: 'True or false about chatbots?', items: [['Chatbots predict the next word', 'True'], ['Chatbots understand like people', 'False'], ['The same prompt always gives the same answer', 'False'], ['A chatbot can sound sure and still be wrong', 'True']] },
-    misconceptions: ['"A chatbot looks up the right answer in a giant database." It predicts likely words from patterns.', '"If it sounds confident, it must be right." Confidence is just a writing style.', '"Chatbots think and feel." They are programs that generate text.'],
-    career: 'Machine learning researchers build and train language models. Content designers and AI trainers write example conversations and rate answers to make chatbots more helpful and safe.',
-    exit: { scene: { bot: { name: 'QuickBot', prompt: 'What day is it today?', reply: 'Today is Tuesday, March 3rd!' } },
-      qs: ['How did QuickBot write this answer?', 'Why might it be wrong?', 'Name one thing generative AI can create besides text.'], a: 'By predicting likely next tokens from its training patterns · it may not know today\'s date, so it predicted a likely-sounding date · pictures, music, voices or video.' },
-    classwork: {
-      A: { title: 'Generative or not?', skill: 'AI literacy', instr: 'Write generative or not generative, and explain.', cols: ['AI tool', 'Generative?', 'Why'],
-        rows: [['Writes a birthday card message', 'Generative', 'It creates new text'], ['Sorts photos by who is in them', 'Not generative', 'It labels existing photos'], ['Draws a robot riding a bike', 'Generative', 'It creates a new picture'],
-          ['Blocks spam calls', 'Not generative', 'It sorts calls into spam or not'], ['Makes background music for a video', 'Generative', 'It creates new music']] },
-      B: { title: 'The next-word game', skill: 'Critical thinking', scene: { cards: [['1️⃣', 'Brush your ___'], ['2️⃣', 'Rain, rain, go ___'], ['3️⃣', 'Thank you very ___']] },
-        qs: [['Write the most likely next word for each. Explain how a chatbot would choose the same words.', 3, 'teeth, away, much. A chatbot learned from lots of text that these words very often follow, so it predicts them as the most likely next tokens.'], ['Why can a chatbot that is good at this game still give a wrong answer?', 2, 'It picks words that sound likely, not words it has checked. A likely-sounding sentence can still be false or out of date.']] },
-      C: { title: 'Explain it to a younger student', skill: 'Communication', instr: 'Answer each question in simple words.',
-        items: [['What is a chatbot?', 'A computer program that writes answers to you in a conversation.'], ['How does it write?', 'It guesses the next word (token) again and again, using patterns it learned from lots of text.'], ['Why should you check what it says?', 'Because it can sound sure and still be wrong or out of date.']] },
-      D: [
-        { q: 'Generative AI is AI that…', a: ['only sorts things', 'creates new content', 'never uses data', 'is always right'], c: 1 },
-        { q: 'A chatbot writes by…', a: ['predicting the next token', 'calling a person', 'copying one book', 'reading your mind'], c: 0 },
-        { q: 'A small piece of text a chatbot works with is a…', a: ['pixel', 'token', 'cookie', 'file'], c: 1 },
-        { q: 'Why can the same prompt give different answers?', a: ['The chatbot picks words with some chance', 'It is always broken', 'It deletes old answers', 'Prompts are random'], c: 0 }
-      ],
-      reflect: ['If a chatbot gave you a confident answer for homework, what would you do before trusting it?', 'Answers vary. Look for checking with a reliable source, a textbook or the teacher, especially for facts, dates and numbers.'],
-      E: { pics: [['🤖💬 A program that writes answers in a conversation:', ['chatbot', 'printer', 'token'], 0], ['⌨️ The words you type to tell AI what you want:', ['prompt', 'label', 'virus'], 0]],
-        bank: ['generative AI', 'chatbot', 'prompt', 'token'], frames: [['AI that creates new things is ___.', 'generative AI'], ['I type a ___ to ask the AI something.', 'prompt'], ['A small piece of text is a ___.', 'token'], ['A ___ writes answers in a conversation.', 'chatbot']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Generative AI is AI that…","a":["only sorts things","creates new content","never uses data","is always right"],"c":1},
+    {"q":"A chatbot writes by…","a":["predicting the next token","calling a person","copying one book","reading your mind"],"c":0},
+    {"q":"A small piece of text a chatbot works with is a…","a":["pixel","token","cookie","file"],"c":1},
+    {"q":"Why can the same prompt give different answers?","a":["The chatbot picks words with some chance","It is always broken","It deletes old answers","Prompts are random"],"c":0}
+  ] } }
 });
 AIF.lesson({
   id: '3.2', title: 'Writing Good Prompts', tagline: 'Clear instructions get better answers',
@@ -167,44 +135,12 @@ AIF.lesson({
       a: ['Type one word and hope', 'Give a task, context, format and limits, then revise if needed', 'Use as many capital letters as possible', 'Always ask for the longest answer'], c: 1,
       why: 'Clear task + context + format + limits, then revise. That is the recipe.' }
   ],
-  teacher: {
-    overview: 'Students learn that a prompt is an instruction and practice writing strong prompts with four parts: task, context, format and limits. They improve weak prompts, plan follow-up revisions, and learn two guardrails: a good prompt does not make an answer true, and private information never goes into a prompt.',
-    objectives: ['Identify the task, context, format and limits in a prompt.', 'Rewrite a vague prompt to be specific.', 'Write follow-up prompts that revise an answer.', 'Explain why strong prompts still need fact-checking and privacy care.'],
-    skills: [['Communication', 'write clear, specific instructions'], ['AI literacy', 'use prompting strategies'], ['Problem solving', 'revise based on results']],
-    csta: ['2-IC-20', '3B-AP-08', '3A-IC-24'], cte: ['5.0', '2.0', '4.0'],
-    wida: ['give a partner directions to draw a shape, first vaguely and then specifically, and compare the results', 'label prompt parts aloud using "This part is the ___ because ___"', 'write one strong prompt using a prompt frame: "I am ___. Please ___ in ___ format."'],
-    warmup: { title: 'Draw what I say', scene: { note: 'Partner A: "Draw a house."\nPartner B: "Draw a red house with 2 windows,\na blue door and a tree on the left."\nWhich drawing matches what was wanted?' },
-      prompt: 'Try both instructions with a partner and compare drawings.', reveal: 'Clear, specific instructions get results closer to what you want. Prompts for AI work the same way.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Vague in, vague out', html: '<p><b>"volcanoes"</b> → the chatbot has to guess.</p><p><b>"Explain how volcanoes erupt in 3 bullets for a 7th grade quiz"</b> → it knows what you need.</p>', note: 'Show both made-up answers side by side.' },
-      { kicker: 'Recipe', title: 'Four parts of a strong prompt', cards: [['Task', 'What to do'], ['Context', 'Who it\'s for, why'], ['Format', 'List, table, steps'], ['Limits', 'Length, level, avoid']], note: 'Color-code a sample prompt with four highlighters.' },
-      { kicker: 'Revise', title: 'Prompting is a conversation', cards: [['Too long?', '"Make it 50 words."'], ['Too hard?', '"Use simple words."'], ['Off topic?', '"Focus only on ___."'], ['Boring?', '"Add an example from sports."']], note: 'Have students suggest revisions for a bad made-up answer.' },
-      { kicker: 'Guardrails', title: 'Good prompts, still careful', cards: [['Check facts', 'Good prompt ≠ true answer'], ['Private info', 'Never names, addresses, passwords'], ['Learn', 'Ask to be quizzed, not to cheat'], ['Rules', 'Follow your teacher\'s AI policy']], note: 'Connect to Unit 4 lessons.' }
-    ],
-    guided: { title: 'Make it stronger', items: [['"dogs"', '"List 5 tips for training a puppy, in short bullets"'], ['"math help"', '"Explain how to find the area of a triangle with one example"'], ['"write a story"', '"Write a 100-word funny story about a cat astronaut for a 4th grader"'], ['"history"', '"Give me 3 key causes of the American Revolution in simple words"']] },
-    misconceptions: ['"Longer prompts are always better." Clear and specific beats long and messy.', '"If the answer is bad, the AI is useless." Revise the prompt first.', '"A perfect prompt guarantees a correct answer." Always check facts.'],
-    career: 'Prompting is now part of many jobs: marketers, teachers, programmers and analysts all write clear instructions for AI tools. Clear writing is the core skill.',
-    exit: { scene: { note: 'Weak prompt: "help with essay"' },
-      qs: ['Rewrite this prompt so it has a task, context and format.', 'Name one thing you should never put in a prompt.', 'If the answer is too long, what follow-up would you type?'], a: 'Example: "I am in 8th grade writing an essay on recycling. Give me 3 ideas for my opening sentence as a numbered list." · passwords, home address, full name or other private info · "Make it shorter, about 50 words."' },
-    classwork: {
-      A: { title: 'Find the parts', skill: 'AI literacy', instr: 'Write the task, context and format of each prompt.', cols: ['Prompt', 'Task', 'Context / Format'],
-        rows: [['"I have a spelling test Friday. Quiz me on 10 words, one at a time."', 'Quiz me on 10 words', 'Spelling test Friday / one at a time'], ['"Explain the water cycle in 4 steps for a 6th grader."', 'Explain the water cycle', '6th grader / 4 steps'],
-          ['"Make a table comparing frogs and toads for my science poster."', 'Compare frogs and toads', 'Science poster / table'], ['"Give me 3 title ideas for my story about a lost robot."', 'Give title ideas', 'Story about a lost robot / 3 ideas'], ['"Summarize this paragraph in 2 sentences for my notes."', 'Summarize', 'My notes / 2 sentences']] },
-      B: { title: 'Fix the conversation', skill: 'Problem solving', scene: { bot: { name: 'HelpBot', prompt: 'animals', reply: 'Animals are living things that eat, breathe, and move. There are millions of kinds of animals...' } },
-        qs: [['Sam needed facts about desert animals for a slideshow. Write a stronger prompt.', 3, 'Example: "Give me 4 interesting facts about animals that live in the desert, for a middle school slideshow, in short bullet points."'], ['Name two follow-up prompts Sam could use if the answer was still not right.', 2, 'Examples: "Make each fact one sentence." "Focus on animals in the Sahara." "Add how each animal survives the heat."']] },
-      C: { title: 'Write your own', skill: 'Communication', instr: 'Write a strong prompt for each goal.',
-        items: [['Study for a test on the solar system', 'Example: "I have a test on the solar system. Quiz me with 5 multiple choice questions and tell me the answers after."'], ['Get ideas for a birthday party', 'Example: "Give me 5 cheap party game ideas for 10 kids aged 11, as a list."'], ['Understand a hard word', 'Example: "Explain the word photosynthesis in one simple sentence and give an example."']] },
-      D: [
-        { q: 'Which is the TASK in "Make a quiz on fractions for a 6th grader"?', a: ['Make a quiz', 'for a 6th grader', 'fractions', 'on'], c: 0 },
-        { q: 'A table, bullet list or 3 sentences is the prompt\'s…', a: ['context', 'format', 'password', 'token'], c: 1 },
-        { q: 'If an answer is too long, you should…', a: ['give up', 'revise: "make it shorter"', 'type in capital letters', 'add your address'], c: 1 },
-        { q: 'A strong prompt means the answer is…', a: ['always true', 'more likely to fit what you need, but still needs checking', 'private', 'copyrighted'], c: 1 }
-      ],
-      reflect: ['Think of something you want to learn. Write the best prompt you can for it. Which part was hardest to write?', 'Answers vary. Look for a task, context, format and at least one limit.'],
-      E: { pics: [['🎯 What you want the AI to do:', ['task', 'token', 'test set'], 0], ['📐 A table or a list is the answer\'s:', ['format', 'bias', 'password'], 0]],
-        bank: ['prompt', 'context', 'format', 'revise'], frames: [['A ___ is the instruction I type.', 'prompt'], ['"I am in 7th grade" is ___.', 'context'], ['"Use 3 bullet points" is the ___.', 'format'], ['If the answer is not right, I ___ my prompt.', 'revise']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is the TASK in \"Make a quiz on fractions for a 6th grader\"?","a":["Make a quiz","for a 6th grader","fractions","on"],"c":0},
+    {"q":"A table, bullet list or 3 sentences is the prompt's…","a":["context","format","password","token"],"c":1},
+    {"q":"If an answer is too long, you should…","a":["give up","revise: \"make it shorter\"","type in capital letters","add your address"],"c":1},
+    {"q":"A strong prompt means the answer is…","a":["always true","more likely to fit what you need, but still needs checking","private","copyrighted"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '3.3', title: 'Made-Up Answers and Fact-Checking', tagline: 'Chatbots can invent facts, so check before you trust',
@@ -270,44 +206,12 @@ AIF.lesson({
       a: ['Trust everything', 'Trust nothing ever', 'Use them as a starting point and verify important facts', 'Only trust long answers'], c: 2,
       why: 'Chatbots can help you start, but important facts need checking with reliable sources.' }
   ],
-  teacher: {
-    overview: 'Students learn that chatbots can hallucinate: produce confident, false facts, quotes, books and links. They identify which kinds of claims need checking (dates, numbers, quotes, sources, health and safety), compare reliable and unreliable sources, and practice a simple fact-checking routine, including checking AI-supplied links.',
-    objectives: ['Define an AI hallucination and explain why it happens.', 'Identify claims in an AI answer that need verification.', 'Choose reliable sources to verify claims.', 'Decide what to do with claims that cannot be verified.'],
-    skills: [['Media literacy', 'verify claims with reliable sources'], ['AI literacy', 'explain hallucinations'], ['Critical thinking', 'find the claims that matter most']],
-    csta: ['3A-IC-24', '2-IC-20', '2-DA-08'], cte: ['5.0', '4.0', '10.0'],
-    wida: ['highlight claims in an AI answer with a partner and say "We should check ___ because it is a ___"', 'sort source cards orally using "This source is reliable because ___"', 'write a short fact-check report using sentence frames'],
-    warmup: { title: 'Two truths and a hallucination', scene: { note: '1. Octopuses have three hearts.\n2. Honey can last a very long time without spoiling.\n3. Penguins can fly short distances in warm weather.\nWhich one is made up? How could you check?' },
-      prompt: 'Vote, then name a source you could use to check.', reveal: 'Number 3 is false. A chatbot could write all three in the same confident voice. Today we learn to spot and check made-up answers.' },
-    teach: [
-      { kicker: 'Big idea', title: 'AI can make things up', cards: [['Hallucination', 'Sounds real, is false'], ['Why', 'Predicts likely words'], ['Not lying', 'No intent, just patterns'], ['Looks confident', 'Style is not proof']], note: 'Show the made-up FactBot answer about bees.' },
-      { kicker: 'Watch for', title: 'Claims to check', cards: [['Dates & numbers', 'Years, stats, prices'], ['Quotes', 'Real words from real people?'], ['Sources', 'Books, articles, links'], ['Health, money, safety', 'Ask an expert']], note: 'Have students circle these in a sample answer.' },
-      { kicker: 'How', title: 'Check the source', cards: [['Reliable', 'Textbook, library, official site'], ['Two agree', 'Cross-check'], ['Open links', 'AI links can be fake'], ['Can\'t verify?', 'Leave it out']], note: 'Model checking one claim live with a textbook or library database.' },
-      { kicker: 'Habit', title: 'AI as a starting point', html: '<p>Use AI to get ideas or a first draft of understanding.</p><p>Then <b>verify</b> before you use facts in schoolwork.</p><p>Cite the real source you checked, not the chatbot alone.</p>', note: 'Connect to the class AI policy in Lesson 4.1.' }
-    ],
-    guided: { title: 'Check it or OK?', items: [['"Water is wet."', 'OK: common knowledge'], ['"This study found 83% of kids..."', 'Check: number + study'], ['"The president said, \'...\'"', 'Check: quote'], ['"Take 4 pills for a headache."', 'Ask an expert: health']] },
-    misconceptions: ['"AI got it from the internet, so it is true." Chatbots predict words and can invent facts.', '"If it gives a link, it is real." Links and sources can be made up.', '"Hallucinations are rare, so I don\'t need to check." They are common enough that important facts always need checking.'],
-    career: 'Fact-checkers, journalists and librarians verify claims for a living. Many companies now hire people to review AI answers for accuracy before they reach customers.',
-    exit: { scene: { bot: { name: 'FactBot', prompt: 'When was our town founded?', reply: 'Your town was founded in 1742 by Captain Elias Hart.' } },
-      qs: ['What in this answer needs checking?', 'Name one reliable source you could use.', 'What should you do if you can\'t verify it?'], a: 'The date 1742 and the founder\'s name · the town or city official website, the local library or historical society · leave it out or say it is unverified.' },
-    classwork: {
-      A: { title: 'Check it or OK?', skill: 'Media literacy', instr: 'Decide if each claim needs checking, and say where you would check.', cols: ['Claim from a chatbot', 'Check it?', 'Where to check'],
-        rows: [['"The Moon goes around Earth."', 'No: common knowledge', 'Science textbook if unsure'], ['"Lions sleep exactly 22 hours a day."', 'Yes: exact number', 'Zoo or science agency website'], ['"Author Ana Ruiz said, \'Read every day.\'"', 'Yes: quote', 'Interview or the author\'s official site'],
-          ['"This cold medicine is safe for kids."', 'Yes: health', 'A doctor, pharmacist or the label'], ['"The Great Wall is in China."', 'No: common knowledge', 'Encyclopedia if unsure']] },
-      B: { title: 'Catch the hallucination', skill: 'Critical thinking', scene: { bot: { name: 'FactBot', prompt: 'Tell me about honeybees.', reply: 'Honeybees live in hives and make honey. A hive can have thousands of bees. Bees can fly to the Moon and back in one day. Scientist Dr. Lena Moss proved this in 2012.' } },
-        qs: [['Which claims are hallucinations? How can you tell?', 3, '"Bees can fly to the Moon and back in one day" is impossible, and the "Dr. Lena Moss 2012" claim is a specific name and date that should be checked and is likely made up. The first sentences are well-known facts.'], ['What would you do before putting any of this in a report?', 2, 'Verify each important claim in reliable sources like a science textbook or an official agriculture or science website, and leave out anything that can\'t be verified.']] },
-      C: { title: 'My fact-check routine', skill: 'AI literacy', instr: 'Answer each question.',
-        items: [['What types of claims do you always check?', 'Dates, numbers, quotes, sources, and anything about health, money or safety.'], ['Name two reliable sources.', 'Examples: a textbook, a library database, a government agency website, a museum website.'], ['Why can\'t you trust a link just because the AI gave it?', 'AI can make up links or misread what a source says.']] },
-      D: [
-        { q: 'An AI hallucination is…', a: ['a made-up answer that sounds real', 'a computer virus', 'a type of prompt', 'a loud noise'], c: 0 },
-        { q: 'Which claim most needs checking?', a: ['"Dogs are animals."', '"Exactly 9,412 people visited in 1998."', '"The sky can look blue."', '"Fish live in water."'], c: 1 },
-        { q: 'Which is a reliable source?', a: ['A random comment', 'A museum website', 'An unknown account', 'The chatbot itself'], c: 1 },
-        { q: 'If you can\'t verify a claim, you should…', a: ['use it anyway', 'leave it out', 'make up a source', 'post it'], c: 1 }
-      ],
-      reflect: ['Have you ever believed something online that turned out to be false? How would fact-checking have helped?', 'Answers vary. Look for a specific checking step and a reliable source.'],
-      E: { pics: [['🤖❌ AI writes something false that sounds real:', ['hallucination', 'password', 'format'], 0], ['🔍✅ To check that something is true:', ['verify', 'delete', 'share'], 0]],
-        bank: ['hallucination', 'verify', 'source', 'reliable'], frames: [['A made-up AI answer is a ___.', 'hallucination'], ['I ___ facts before I use them.', 'verify'], ['A textbook is a ___ source.', 'reliable'], ['Where information comes from is its ___.', 'source']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"An AI hallucination is…","a":["a made-up answer that sounds real","a computer virus","a type of prompt","a loud noise"],"c":0},
+    {"q":"Which claim most needs checking?","a":["\"Dogs are animals.\"","\"Exactly 9,412 people visited in 1998.\"","\"The sky can look blue.\"","\"Fish live in water.\""],"c":1},
+    {"q":"Which is a reliable source?","a":["A random comment","A museum website","An unknown account","The chatbot itself"],"c":1},
+    {"q":"If you can't verify a claim, you should…","a":["use it anyway","leave it out","make up a source","post it"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '3.4', title: 'AI Pictures, Voices and Deepfakes', tagline: 'AI can make fake photos, videos and voices that look and sound real',
@@ -373,43 +277,11 @@ AIF.lesson({
       a: ['If you see it in a video, it must be real', 'AI can make convincing fake pictures, videos and voices, so check the source before believing or sharing', 'Only experts can be fooled by deepfakes', 'Voices can never be copied'], c: 1,
       why: 'Anyone can be fooled. Checking the source and pausing before sharing protects you and others.' }
   ],
-  teacher: {
-    overview: 'Students learn that generative AI can create images from text, clone voices and alter video. They define deepfakes, analyze how they are used to scam, spread false news and bully, and practice a source-based verification routine (pause, who posted first, trusted confirmation, call back on a known number). They set norms for responsible use: consent, labeling and pausing before sharing.',
-    objectives: ['Explain how AI can generate images, voices and video.', 'Define deepfake and describe its harms.', 'Use source-based steps to check whether media is real.', 'Apply rules for responsible AI media: consent, labeling and not spreading fakes.'],
-    skills: [['Media literacy', 'verify images, videos and audio'], ['Ethics', 'consent and kindness with AI media'], ['Safety', 'recognize voice-clone scams']],
-    csta: ['3A-IC-24', '2-IC-23', '3A-IC-29'], cte: ['5.0', '8.0', '10.0'],
-    wida: ['sort AI media use cards as responsible or harmful with a partner using "This is ___ because ___"', 'role-play a call-back check for a voice scam using "Let me call you back on the number I know"', 'write a class rule for AI media using sentence frames'],
-    warmup: { title: 'Real or AI?', scene: { note: 'Picture A: a cat sleeping on a laptop.\nPicture B: a cat surfing a giant wave.\nPicture C: a cat in a library reading.\nWhich could be AI-made? How can you be sure?' },
-      prompt: 'Vote for each, then discuss how you could actually know.', reveal: 'Any of them could be AI-made, even the normal-looking one. Looking closely is not enough anymore: we check the source.' },
-    teach: [
-      { kicker: 'What AI can make', title: 'Pictures, voices, video', cards: [['Images', 'From a text prompt'], ['Voice clones', 'From a short recording'], ['Video edits', 'Change faces or words'], ['Deepfake', 'Fake real person']], note: 'Show a clearly labeled, made-up AI image example from a classroom-safe tool if available.' },
-      { kicker: 'Harms', title: 'How deepfakes hurt', cards: [['Scams', 'Fake voice asks for money'], ['False news', 'Fake leader video'], ['Bullying', 'Fake photo of a classmate'], ['Trust', 'People doubt real media too']], note: 'Emphasize that making fakes of classmates can break school rules and laws.' },
-      { kicker: 'Check', title: 'Source over pixels', cards: [['Pause', 'Don\'t share yet'], ['Who posted first?', 'Trusted or unknown'], ['Confirmed?', 'Trusted news, official sites'], ['Voice scam?', 'Call back on a known number']], note: 'Practice with the cousin voice message scenario.' },
-      { kicker: 'Rules', title: 'Create responsibly', cards: [['Consent', 'Ask before using real people'], ['Label', 'Say it is AI-made'], ['Kind', 'Never to embarrass'], ['Report', 'Tell an adult about harmful fakes']], note: 'Have students write one class rule together.' }
-    ],
-    guided: { title: 'Responsible or not?', items: [['AI art of a robot city for your story, labeled', 'Responsible'], ['Fake video of a classmate dancing badly', 'Harmful: no consent, bullying'], ['A voice message asking for gift cards fast', 'Likely scam: call back'], ['Sharing a shocking video before checking', 'Not responsible: pause first']] },
-    misconceptions: ['"I can always tell when something is fake." Modern deepfakes can fool anyone.', '"A fake photo of a friend is just a joke." Without consent it can be bullying and may break rules or laws.', '"If many people shared it, it must be real." Popular is not the same as true.'],
-    career: 'Digital forensics analysts and trust and safety teams detect fake media. Journalists verify videos before reporting, and artists use AI tools ethically with clear labels.',
-    exit: { scene: { sms: { from: 'Unknown number', body: '🎤 "Hey, it\'s your coach. I need you to send me your mom\'s credit card number for the team trip, today only!"' } },
-      qs: ['What makes this message suspicious?', 'What should you do?', 'Name one rule for making AI pictures responsibly.'], a: 'Unknown number, urgency, asking for card info; voices can be cloned · don\'t reply with info; tell a parent; call the coach back on a known number · get consent before using real people, label AI-made media, never use it to embarrass someone.' },
-    classwork: {
-      A: { title: 'Responsible or harmful?', skill: 'Ethics', instr: 'Decide and explain each one.', cols: ['AI media use', 'Responsible or harmful?', 'Why'],
-        rows: [['An AI picture of a dragon for your comic, labeled AI-made', 'Responsible', 'Creative, labeled, no real person'], ['A fake voice of a principal canceling school', 'Harmful', 'Tricks people, uses a real person'], ['A fake photo of a classmate with a silly face, posted online', 'Harmful', 'No consent; can be bullying'],
-          ['Your own voice turned into a robot voice for a video', 'Responsible', 'It is your own voice, your choice'], ['A fake news video about a storm that never happened', 'Harmful', 'Spreads false news and fear']] },
-      B: { title: 'The voice message', skill: 'Safety', scene: { sms: { from: 'Unknown number', body: '🎤 Voice message: "Hi, it\'s me, your cousin! I lost my phone and I\'m stuck. Please send gift card codes right now, don\'t tell anyone!"' } },
-        qs: [['List three red flags in this message.', 3, 'Unknown number; urgency ("right now"); secrecy ("don\'t tell anyone"); gift card codes; the voice could be AI-cloned.'], ['Write what you would do, step by step.', 2, 'Don\'t send anything. Call my cousin back on the number I already know or ask a family member. Tell a trusted adult. Block or report the number.']] },
-      C: { title: 'Check before you share', skill: 'Media literacy', instr: 'A video shows a giant shark swimming down a city street after a storm. Answer each question.',
-        items: [['What is the first thing you do?', 'Pause and don\'t share it yet.'], ['How do you check it?', 'Find who posted it first and see if trusted news or the city\'s official accounts report it.'], ['If no trusted source reports it, what then?', 'Treat it as likely fake and don\'t share it.']] },
-      D: [
-        { q: 'A deepfake is…', a: ['a fake media made with AI to look like a real person', 'a deep lake', 'a safe password', 'a kind of virus'], c: 0 },
-        { q: 'A voice call sounds like your cousin asking for money fast. You should…', a: ['send it quickly', 'call back on a number you know', 'send your password', 'post it'], c: 1 },
-        { q: 'Before making an AI picture of a real friend, you need their…', a: ['password', 'consent', 'address', 'phone'], c: 1 },
-        { q: 'The best way to check if a viral video is real is to…', a: ['count the likes', 'check the source and trusted news', 'look only at the colors', 'share it and ask'], c: 1 }
-      ],
-      reflect: ['Write one rule your class should follow about making AI pictures or videos. Why is it important?', 'Answers vary. Look for consent, labeling, kindness or not spreading fakes, with a reason.'],
-      E: { pics: [['🎭📹 A fake video of a real person made with AI:', ['deepfake', 'prompt', 'token'], 0], ['✋✅ Permission from a person:', ['consent', 'bias', 'format'], 0]],
-        bank: ['deepfake', 'consent', 'voice clone', 'label'], frames: [['A fake video of a real person is a ___.', 'deepfake'], ['I need ___ before using a friend\'s photo.', 'consent'], ['An AI copy of a voice is a ___.', 'voice clone'], ['I ___ my picture as AI-made.', 'label']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A deepfake is…","a":["a fake media made with AI to look like a real person","a deep lake","a safe password","a kind of virus"],"c":0},
+    {"q":"A voice call sounds like your cousin asking for money fast. You should…","a":["send it quickly","call back on a number you know","send your password","post it"],"c":1},
+    {"q":"Before making an AI picture of a real friend, you need their…","a":["password","consent","address","phone"],"c":1},
+    {"q":"The best way to check if a viral video is real is to…","a":["count the likes","check the source and trusted news","look only at the colors","share it and ask"],"c":1}
+  ] } }
 });
 })(typeof window !== "undefined" ? window.AIF : globalThis.AIF);

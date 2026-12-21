@@ -55,41 +55,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: A fitness app publishes a public map of the most popular running routes of its users. Which of the following is the most likely <b>unintended harmful</b> effect?', a: ['Runners discover new routes', 'The map reveals where particular people live or exercise at regular times', 'City planners add water fountains to busy routes', 'The app gains new users'], c: 1,
       why: 'Location data that seems harmless when combined can expose where individuals live and when they are away, a harm the designers may not have considered.' }
   ],
-  teacher: {
-    overview: 'Students analyze computing innovations from more than one point of view. They identify beneficial and harmful effects of the same innovation, recognize unintended consequences (good and bad), explain why creators cannot predict every use, and describe habits of responsible computing. This supports the AP skill of explaining impacts on society, economy and culture.',
-    objectives: ['Identify beneficial and harmful effects of a computing innovation.', 'Explain how an effect can be beneficial for one group and harmful for another.', 'Give an example of an unintended consequence.', 'Explain why not all effects can be predicted.', 'Describe ways developers can reduce harm.'],
-    skills: [['Computing innovations', 'explain beneficial and harmful effects of an innovation'], ['Responsible computing', 'consider how an innovation affects different groups'], ['Computational solution design', 'plan for misuse and unintended effects']],
-    csta: ['3A-IC-24', '3B-IC-25', '3A-IC-27'], cte: ['8.0', '5.0', '2.0'],
-    wida: ['state an opinion with a reason: "One benefit is ___ because ___"', 'complete a two-column chart of benefits and harms', 'discuss "helpful for ___ but harmful for ___" with a partner'],
-    warmup: { title: 'Good, bad or both?', scene: { note: 'Think about video games.\nWrite one way they help people.\nWrite one way they can hurt people.' },
-      prompt: 'Share with a partner. Did you agree?', reveal: 'Games build problem-solving skills and friendships, and can also take time from sleep or schoolwork. Almost every innovation has both kinds of effects.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Two sides', html: '<p>One innovation can be <b>beneficial</b> and <b>harmful</b>.</p><p>It can help one group and hurt another.</p>', note: 'Use the table on the Learn page. Ask for a third column: who is affected?' },
-      { kicker: 'Surprise', title: 'Unintended consequences', cards: [['Not planned', 'People find new uses'], ['Can be good', 'Maps used for rescue'], ['Can be bad', 'Drones used for spying'], ['Cannot predict all', 'So keep watching']], note: 'Ask students for an app they use in a way it was not designed for.' },
-      { kicker: 'Act', title: 'Responsible computing', cards: [['Ask', 'Who could this harm?'], ['Test', 'With many kinds of users'], ['Listen', 'Collect feedback'], ['Improve', 'Update after release']], note: 'AP free-response style: name the innovation, one benefit, one harm, and who is affected.' }
-    ],
-    guided: { title: 'Benefit, harm or both?', items: [['Self-driving cars', 'Both: fewer crashes, but lost driving jobs'], ['Email', 'Both: fast communication, but spam and scams'], ['Online classes', 'Both: learn anywhere, but need a device and Internet'], ['Facial recognition to unlock a phone', 'Both: convenient, but privacy and accuracy concerns']] },
-    misconceptions: ['"Technology is neutral, so it has no effects." Every innovation changes how people live.', '"Unintended means bad." Unintended effects can be beneficial.', '"If creators are careful, nothing bad will happen." Not every use can be predicted.'],
-    career: 'Product managers, UX researchers and trust and safety teams study how real people use products so they can increase benefits and reduce harms.',
-    exit: { scene: { note: 'A new app lets students anonymously post comments about their school.' }, qs: ['Name one beneficial effect.', 'Name one harmful effect.', 'Name one thing the developers could do to reduce harm.'], a: 'For example honest feedback for the school · for example bullying or false rumors · for example moderation, reporting tools or limits on naming people' },
-    classwork: {
-      A: { title: 'Two sides', skill: 'Computing innovations', instr: 'Write one benefit and one harm for each innovation.', cols: ['Innovation', 'A benefit', 'A harm'],
-        rows: [['Social media', 'Staying connected with friends and family', 'Cyberbullying or false information'], ['Ride-sharing apps', 'Easy, quick transportation', 'Less work for taxi drivers; location tracking'], ['Smart speakers', 'Hands-free help and information', 'They may record private conversations'], ['Online banking', 'Pay bills from anywhere', 'Risk of account theft'], ['AI chatbots', 'Quick answers and tutoring', 'Wrong answers or cheating on schoolwork']] },
-      B: { title: 'Case study', skill: 'Responsible computing', scene: { note: 'A town installs cameras that read license plates to find stolen cars.\nLater, the stored data is also used to see who visits certain buildings.' },
-        qs: [['What was the intended, beneficial use?', 1, 'Finding stolen cars.'], ['What is the unintended effect, and why could it be harmful? Who is affected?', 3, 'The data is used to track where ordinary people go. It harms privacy for every driver, who did not agree to be tracked.']] },
-      C: { title: 'Reduce the harm', skill: 'Computational solution design', instr: 'Suggest one way the developers could reduce each harm.',
-        items: [['A game keeps children playing late at night.', 'Add time limits, reminders or parent controls.'], ['A translation app makes more mistakes for some languages.', 'Test with speakers of many languages and improve the data.'], ['A photo app shows the location of every picture.', 'Turn location sharing off by default and ask first.']] },
-      D: [
-        { q: 'Which statement best describes the effects of computing innovations?', a: ['They are always beneficial', 'They are always harmful', 'They can have both beneficial and harmful effects', 'They have no effect on society'], c: 2 },
-        { q: 'A messaging app built for friends is used by scammers to trick people. This is an example of:', a: ['An intended use', 'An unintended harmful effect', 'A beneficial effect', 'Fault tolerance'], c: 1 },
-        { q: 'Why is it impossible to remove every harmful effect before an innovation is released?', a: ['Testing is too expensive', 'Creators cannot predict every way it will be used', 'Harm is required', 'Users never change their behavior'], c: 1 },
-        { q: 'A tool helps doctors find diseases earlier but sometimes gives false alarms. This shows that:', a: ['The tool should never be used', 'An innovation can be beneficial and harmful at the same time', 'Doctors are not needed', 'Medical tools have no risks'], c: 1 }
-      ],
-      reflect: ['Choose an app you use often. Who benefits from it, and who might be harmed?', 'Answers vary. Look for at least two different groups of people and a specific effect for each.'],
-      E: { pics: [['👍 An effect that helps people is…', ['beneficial', 'harmful', 'binary'], 0], ['😮 A result that nobody planned is…', ['unintended', 'sorted', 'lossless'], 0]],
-        bank: ['beneficial', 'harmful', 'both', 'unintended'], frames: [['A ___ effect helps people.', 'beneficial'], ['A ___ effect hurts people.', 'harmful'], ['Most innovations have ___ kinds of effects.', 'both'], ['An ___ effect was not planned.', 'unintended']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which statement best describes the effects of computing innovations?","a":["They are always beneficial","They are always harmful","They can have both beneficial and harmful effects","They have no effect on society"],"c":2},
+    {"q":"A messaging app built for friends is used by scammers to trick people. This is an example of:","a":["An intended use","An unintended harmful effect","A beneficial effect","Fault tolerance"],"c":1},
+    {"q":"Why is it impossible to remove every harmful effect before an innovation is released?","a":["Testing is too expensive","Creators cannot predict every way it will be used","Harm is required","Users never change their behavior"],"c":1},
+    {"q":"A tool helps doctors find diseases earlier but sometimes gives false alarms. This shows that:","a":["The tool should never be used","An innovation can be beneficial and harmful at the same time","Doctors are not needed","Medical tools have no risks"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '5.2', title: 'Digital Divide', tagline: 'Who has access to computing and the Internet, and who does not',
@@ -152,41 +123,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: Which of the following actions is most likely to <b>reduce</b> the digital divide?', a: ['Offering a faster, more expensive Internet plan in cities that already have service', 'Providing low-cost Internet service and devices to households that do not have them', 'Requiring all job applications to be submitted online', 'Releasing a new phone with a larger screen'], c: 1,
       why: 'The divide is about who lacks access. Low-cost service and devices for those households directly close the gap.' }
   ],
-  teacher: {
-    overview: 'Students define the digital divide and examine the socioeconomic, geographic and demographic factors behind it. They analyze how unequal access affects school, work and health, evaluate which actions reduce or widen the gap, and connect the topic to equity in the design of computing innovations.',
-    objectives: ['Define the digital divide.', 'Identify socioeconomic, geographic and demographic causes.', 'Explain how lack of access affects opportunities.', 'Evaluate actions that reduce or widen the divide.', 'Explain that individuals, organizations and governments can affect the divide.'],
-    skills: [['Computing innovations', 'explain how access to computing differs among groups'], ['Responsible computing', 'evaluate solutions for equity and access'], ['Data analysis', 'interpret information about access']],
-    csta: ['3B-IC-26', '3A-IC-24', '3A-IC-25'], cte: ['8.0', '5.0', '2.0'],
-    wida: ['describe causes with "because": "Some people lack access because ___"', 'sort action cards into "reduces" and "widens"', 'write one solution using the frame "One way to reduce the digital divide is ___"'],
-    warmup: { title: 'A day offline', scene: { note: 'Imagine you have no Internet and no device for one full week.\nList three things that become harder.' },
-      prompt: 'Share your list. Which item would hurt your schoolwork the most?', reveal: 'For many people this is everyday life, not a thought experiment. The gap between people with and without access is called the digital divide.' },
-    teach: [
-      { kicker: 'Big idea', title: 'The digital divide', html: '<p>The gap between people who <b>have access</b> to computing and the Internet and people who <b>do not</b>.</p>', note: 'Emphasize that it exists inside your own community, not only between countries.' },
-      { kicker: 'Causes', title: 'Why the gap exists', cards: [['Socioeconomic', 'Cost of devices and service'], ['Geographic', 'Rural or remote areas'], ['Demographic', 'Age, language, disability'], ['Infrastructure', 'Cables, towers, electricity']], note: 'Have students give a local example of each.' },
-      { kicker: 'Act', title: 'Closing the gap', cards: [['Libraries and schools', 'Free devices and Wi-Fi'], ['Low-cost programs', 'Affordable service'], ['Build networks', 'Reach rural areas'], ['Teach skills', 'Digital literacy classes']], note: 'AP questions ask which action reduces the divide. The answer gives access to people who lack it.' }
-    ],
-    guided: { title: 'Reduce or widen?', items: [['Free Wi-Fi on school buses', 'Reduces'], ['Tickets sold only through a smartphone app', 'Widens'], ['Loaning hotspots from the library', 'Reduces'], ['Online-only tutoring with no in-person option', 'Widens']] },
-    misconceptions: ['"Everyone has the Internet now." Many people have no access, or only slow or shared access.', '"The digital divide is only about poor countries." It exists within every country and community.', '"Giving out devices solves everything." People also need service, skills and support.'],
-    career: 'Network planners, librarians, nonprofit technologists and policy makers work to bring affordable access and digital skills to more communities.',
-    exit: { scene: { note: 'A city offers vaccine appointments only on a website.' }, qs: ['Who might be left out?', 'Which kind of factor is the cause for a person who cannot afford Internet?', 'Suggest one fix.'], a: 'People without Internet, devices or digital skills · socioeconomic · add a phone line or in-person sign-up, or public computers' },
-    classwork: {
-      A: { title: 'Name the cause', skill: 'Computing innovations', instr: 'Write socioeconomic, geographic or demographic for each situation.', cols: ['Situation', 'Kind of cause'],
-        rows: [['An island has no undersea Internet cable', 'Geographic'], ['A family must choose between Internet service and other bills', 'Socioeconomic'], ['A grandparent has never used a touch screen', 'Demographic'], ['A student lives in a canyon with no cell signal', 'Geographic'], ['A job seeker cannot afford a computer', 'Socioeconomic']] },
-      B: { title: 'Plan for everyone', skill: 'Responsible computing', scene: { note: 'Next year, your school will give all tests on a website that students open at home.\nA survey shows 1 in 6 students has no reliable Internet at home.' },
-        qs: [['Explain how this plan could widen the digital divide.', 2, 'Students without reliable Internet could miss tests or do worse for reasons that have nothing to do with what they know.'], ['Suggest two changes that would make the plan fair.', 3, 'For example: give tests during class, lend hotspots or devices, open the computer lab after school, or offer a paper option.']] },
-      C: { title: 'Who can help?', skill: 'Responsible computing', instr: 'Write one action each group could take to reduce the digital divide.',
-        items: [['An individual', 'Volunteer to teach computer skills or donate a working device.'], ['A company', 'Offer low-cost plans or build service in areas without it.'], ['A government', 'Pay for rural broadband or free public Wi-Fi.']] },
-      D: [
-        { q: 'The digital divide refers to differences in:', a: ['The speed of different processors', 'Access to computing devices and the Internet', 'The number of bits in a byte', 'Programming languages'], c: 1 },
-        { q: 'Which factor is a geographic cause of the digital divide?', a: ['The cost of a laptop', 'Living far from Internet infrastructure', 'A person\'s age', 'A person\'s language'], c: 1 },
-        { q: 'Which action would most likely widen the digital divide?', a: ['Free public Wi-Fi in parks', 'A device loan program at school', 'Moving a public service to an app that needs the newest phones', 'Free digital skills classes'], c: 2 },
-        { q: 'Why does the digital divide matter?', a: ['It affects access to education, jobs and services', 'It makes computers slower', 'It only affects video games', 'It does not matter'], c: 0 }
-      ],
-      reflect: ['Where in your community can someone get free Internet access? Is it enough?', 'Answers vary: libraries, schools, community centers. Look for thoughtful reasons about hours, distance or number of devices.'],
-      E: { pics: [['📶❌ The gap in access to technology is the digital…', ['divide', 'drive', 'data'], 0], ['⚖️ A word for fairness is…', ['equity', 'entropy', 'overflow'], 0]],
-        bank: ['access', 'cost', 'rural', 'library'], frames: [['Some people do not have ___ to the Internet.', 'access'], ['One cause is the ___ of devices.', 'cost'], ['___ areas may have no fast Internet.', 'rural'], ['A ___ can offer free computers.', 'library']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"The digital divide refers to differences in:","a":["The speed of different processors","Access to computing devices and the Internet","The number of bits in a byte","Programming languages"],"c":1},
+    {"q":"Which factor is a geographic cause of the digital divide?","a":["The cost of a laptop","Living far from Internet infrastructure","A person's age","A person's language"],"c":1},
+    {"q":"Which action would most likely widen the digital divide?","a":["Free public Wi-Fi in parks","A device loan program at school","Moving a public service to an app that needs the newest phones","Free digital skills classes"],"c":2},
+    {"q":"Why does the digital divide matter?","a":["It affects access to education, jobs and services","It makes computers slower","It only affects video games","It does not matter"],"c":0}
+  ] } }
 });
 CSPC.lesson({
   id: '5.3', title: 'Computing Bias', tagline: 'How unfairness gets into programs and data, and how to reduce it',
@@ -242,41 +184,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: A city uses a program to decide where to send road repair crews. The program uses reports submitted through a smartphone app. Which of the following is the most likely source of bias?', a: ['Roads in neighborhoods where fewer people use the app will be reported and repaired less often', 'The program will run too slowly', 'Smartphones cannot take pictures of roads', 'Repair crews will work too fast'], c: 0,
       why: 'The data only comes from people who have and use the app. Neighborhoods with fewer smartphone users are underrepresented, so their roads get less attention.' }
   ],
-  teacher: {
-    overview: 'Students learn that computing innovations can reflect existing human biases. They trace bias to unrepresentative data and to design and testing decisions made at any level of development, recognize biased outcomes in scenarios, and propose actions that reduce bias, such as representative data, diverse teams and testing across groups.',
-    objectives: ['Define bias in computing.', 'Explain how biased or incomplete data leads to biased results.', 'Explain how design and testing choices can introduce bias.', 'Recognize a biased outcome and who it affects.', 'Describe actions that reduce bias.'],
-    skills: [['Responsible computing', 'explain how bias exists in computing innovations'], ['Data analysis', 'judge whether data is representative'], ['Computational solution design', 'propose ways to reduce bias']],
-    csta: ['3A-IC-25', '3A-IC-24', '3B-IC-25'], cte: ['8.0', '5.0', '9.0'],
-    wida: ['explain a cause and effect: "The data left out ___, so ___"', 'sort data set cards into "representative" and "likely biased"', 'suggest a fix using "The team should ___"'],
-    warmup: { title: 'The class survey', scene: { note: 'To choose the music for a school dance, the committee asks only the students in the marching band.' },
-      prompt: 'Will the playlist be fair for the whole school? Why or why not?', reveal: 'Probably not. The band members may not represent everyone\'s taste. Programs that learn from a narrow group have the same problem.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Bias in computing', html: '<p>Programs can <b>reflect human bias</b>.</p><p>People write the code and create the data.</p>', note: 'Stress: a computer is not automatically fair.' },
-      { kicker: 'Sources', title: 'Where bias comes from', cards: [['Data', 'Missing or unfair examples'], ['Design', 'Who the product assumes you are'], ['Testing', 'Who tried it before release'], ['Any level', 'Bias can enter at every stage']], note: 'Use the table from the Learn page. Ask who is harmed in each row.' },
-      { kicker: 'Act', title: 'Reducing bias', cards: [['Representative data', 'Include everyone affected'], ['Diverse teams', 'More points of view'], ['Test by group', 'Compare the results'], ['Appeal', 'Let people correct decisions']], note: 'Link back to Lesson 1.1 on diverse teams and Lesson 2.3 on bias in data.' }
-    ],
-    guided: { title: 'Biased or not?', items: [['A spell checker trained only on American spelling, used worldwide', 'Biased data'], ['A survey sent to a random sample of all users', 'Representative'], ['A hand dryer sensor tested on only a few skin tones', 'Biased testing'], ['An app reviewed by a team with many backgrounds', 'Reduces bias']] },
-    misconceptions: ['"Computers are objective, so their decisions are fair." Programs reflect their data and designers.', '"More data fixes bias." More data from the same narrow group keeps the bias.', '"Bias is always on purpose." Most computing bias is unintentional.'],
-    career: 'Data scientists, AI ethicists and UX researchers audit programs for bias before and after release so that products work for everyone.',
-    exit: { scene: { note: 'A program that predicts which students need tutoring was trained on data from one large city high school.\nIt will be used in small rural schools.' }, qs: ['Why might it be biased?', 'Who could be harmed?', 'Name one way to reduce the bias.'], a: 'The data does not represent rural schools · rural students who need help but are not flagged, or who are flagged wrongly · add data from rural schools and test the results there' },
-    classwork: {
-      A: { title: 'Spot the source', skill: 'Responsible computing', instr: 'Write the likely source of bias: data, design or testing.', cols: ['Situation', 'Source of bias'],
-        rows: [['A hiring tool learned from past decisions that favored one group', 'Data'], ['An app\'s buttons are too small for people with limited hand control', 'Design'], ['A camera feature was tried only by the engineers', 'Testing'], ['A map app learned from data collected only in big cities', 'Data'], ['A form has no way to enter a name with an accent mark', 'Design']] },
-      B: { title: 'Case study', skill: 'Data analysis', scene: { note: 'A music app recommends new songs.\nIt learned from the listening history of its first 10,000 users,\nwho were almost all college students in one country.' },
-        qs: [['Explain why the recommendations may be biased.', 2, 'The data represents only one age group in one country, so the app will favor the music that group likes.'], ['Who may get poor recommendations? Give two ways to reduce the bias.', 3, 'Older and younger listeners and people in other countries. Add listening data from many ages and countries, and test the recommendations with those groups.']] },
-      C: { title: 'Fix it', skill: 'Computational solution design', instr: 'Suggest one way to reduce the bias.',
-        items: [['A speech tool works poorly for children\'s voices.', 'Add recordings of children to the training data and test with children.'], ['An online form allows only one last name.', 'Change the design to accept any name format.'], ['A team of five similar people designs an app for a whole city.', 'Add people with different backgrounds or gather feedback from many residents.']] },
-      D: [
-        { q: 'Which best explains how bias gets into a computing innovation?', a: ['Computers make random choices', 'It reflects the data and decisions of the people who created it', 'Bias comes only from hardware', 'It cannot happen'], c: 1 },
-        { q: 'A program is trained mostly on data from one group. What is the most likely result?', a: ['It works best for that group', 'It works equally well for everyone', 'It works best for other groups', 'It cannot run'], c: 0 },
-        { q: 'Which action is most likely to reduce bias?', a: ['Using less data', 'Testing only with the development team', 'Using data that represents all affected groups', 'Hiding how the program works'], c: 2 },
-        { q: 'At which stage of software development can bias be introduced?', a: ['Only when collecting data', 'Only when testing', 'Only after release', 'At any stage'], c: 3 }
-      ],
-      reflect: ['Have you ever used technology that did not work well for you or someone you know? What might have caused it?', 'Answers vary: voice assistants, autocorrect with names, sensors. Look for a link to data or design that left people out.'],
-      E: { pics: [['⚖️❌ Unfair treatment of some groups is…', ['bias', 'binary', 'bandwidth'], 0], ['👥🌍 A team with many backgrounds is…', ['diverse', 'sorted', 'lossy'], 0]],
-        bank: ['bias', 'data', 'diverse', 'test'], frames: [['___ means some people are treated unfairly.', 'bias'], ['Programs learn from ___.', 'data'], ['A ___ team notices more problems.', 'diverse'], ['We ___ the program with many groups.', 'test']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which best explains how bias gets into a computing innovation?","a":["Computers make random choices","It reflects the data and decisions of the people who created it","Bias comes only from hardware","It cannot happen"],"c":1},
+    {"q":"A program is trained mostly on data from one group. What is the most likely result?","a":["It works best for that group","It works equally well for everyone","It works best for other groups","It cannot run"],"c":0},
+    {"q":"Which action is most likely to reduce bias?","a":["Using less data","Testing only with the development team","Using data that represents all affected groups","Hiding how the program works"],"c":2},
+    {"q":"At which stage of software development can bias be introduced?","a":["Only when collecting data","Only when testing","Only after release","At any stage"],"c":3}
+  ] } }
 });
 CSPC.lesson({
   id: '5.4', title: 'Crowdsourcing', tagline: 'Citizen science and getting help, ideas and money from many people online',
@@ -335,41 +248,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: A research team wants to identify animals in 2 million photos from forest cameras. The team has five members. Which approach best uses crowdsourcing?', a: ['The five members look at every photo themselves', 'The team posts the photos online and asks volunteers to label the animals, with several volunteers checking each photo', 'The team deletes most of the photos', 'The team buys a faster camera'], c: 1,
       why: 'Many volunteers can label far more photos than five people can, and having several volunteers label each photo helps keep the results accurate.' }
   ],
-  teacher: {
-    overview: 'Students learn how widespread Internet access makes crowdsourcing and citizen science possible. They identify examples, explain the benefits of scale, speed, cost and diverse perspectives, and evaluate the limits: errors, bias, privacy and unequal participation. They also describe methods for checking the quality of crowdsourced data.',
-    objectives: ['Define crowdsourcing, citizen science and crowdfunding.', 'Identify examples of crowdsourcing.', 'Explain benefits of crowdsourcing and citizen science.', 'Describe risks such as incorrect or biased contributions.', 'Describe ways to check the quality of crowdsourced data.'],
-    skills: [['Computing innovations', 'explain how people collaborate at scale using the Internet'], ['Data analysis', 'judge the reliability of crowdsourced data'], ['Responsible computing', 'consider privacy and credit for contributors']],
-    csta: ['3A-IC-27', '3A-IC-24', '3A-DA-11'], cte: ['9.0', '4.0', '5.0'],
-    wida: ['give an example using "Many people ___ so that ___"', 'sort cards into "benefit" and "concern"', 'explain how to check data with "One way to check is ___"'],
-    warmup: { title: 'Count the birds', scene: { note: 'A scientist wants to know how many robins live in your whole state.\nShe has one helper and three months.' },
-      prompt: 'How could she get enough data? Who could help?', reveal: 'Ask thousands of people to report the robins they see in an app. That is citizen science, a kind of crowdsourcing.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Crowdsourcing', html: '<p>Getting <b>input, work or money</b> from <b>many people</b> online.</p><p>Reviews, traffic reports, shared encyclopedias, crowdfunding.</p>', note: 'Ask students which crowdsourced information they used this week.' },
-      { kicker: 'Science', title: 'Citizen science', cards: [['Who', 'Members of the public'], ['How', 'Their own devices'], ['What', 'Collect or analyze data'], ['Why', 'More data from more places']], note: 'Show a real citizen science project site if time allows.' },
-      { kicker: 'Think', title: 'Benefits and limits', cards: [['Scale and speed', 'Thousands of helpers'], ['Diverse views', 'Local knowledge'], ['Errors and bias', 'Check the quality'], ['Privacy and credit', 'Protect and thank contributors']], note: 'AP questions ask for a benefit of citizen science or how the Internet enables it.' }
-    ],
-    guided: { title: 'Crowdsourcing or not?', items: [['Users vote on the best answer in a help forum', 'Crowdsourcing'], ['A company hires one expert to write a report', 'Not crowdsourcing'], ['Volunteers measure air quality with home sensors for a study', 'Citizen science'], ['2,000 people each pledge money for a new board game', 'Crowdfunding']] },
-    misconceptions: ['"Crowdsourced information is always wrong." With good checks it can be very accurate.', '"Crowdsourced information is always right." Any contribution may be mistaken or biased.', '"Citizen science needs trained scientists." Its strength is that anyone can take part.'],
-    career: 'Scientists, open-source developers and community managers design projects that organize the work of thousands of online volunteers.',
-    exit: { scene: { note: 'An app asks hikers to photograph and report trail damage in national parks.' }, qs: ['Is this crowdsourcing? Why?', 'Name one benefit for park rangers.', 'Name one way to check the reports.'], a: 'Yes, many people contribute information online · many more reports from many trails at low cost · compare several reports of the same place, or have a ranger review them' },
-    classwork: {
-      A: { title: 'What kind?', skill: 'Computing innovations', instr: 'Write crowdsourcing, citizen science or crowdfunding (citizen science and crowdfunding are kinds of crowdsourcing).', cols: ['Example', 'Kind'],
-        rows: [['People report flooding on a city map', 'Crowdsourcing'], ['Volunteers count frogs for university researchers', 'Citizen science'], ['Fans give money online to help a band record an album', 'Crowdfunding'], ['Users add missing roads to an open map', 'Crowdsourcing'], ['Home computers analyze protein data for medical research', 'Citizen science']] },
-      B: { title: 'Design a project', skill: 'Data analysis', scene: { note: 'Your class wants to find out which streets near school have the most litter.\nYou have 30 students with phones and two weeks.' },
-        qs: [['Describe how you would crowdsource the data. What would each student report?', 3, 'Each student photographs and reports litter with the street name and date in a shared form or map.'], ['Name one problem that could make the data unreliable, and how you would fix it.', 2, 'For example students counting differently or reporting the same street twice. Agree on rules and compare several reports for each street.']] },
-      C: { title: 'Benefit or concern?', skill: 'Responsible computing', instr: 'Write benefit or concern and explain.',
-        items: [['A review site has thousands of honest ratings.', 'Benefit: lots of information from many people.'], ['A company pays for fake five-star reviews.', 'Concern: crowdsourced information can be false.'], ['A project publishes volunteers\' home addresses with their data.', 'Concern: privacy of contributors.']] },
-      D: [
-        { q: 'Which is the best example of citizen science?', a: ['A scientist publishes a paper', 'Volunteers record the temperature in their yards and share it with researchers', 'A company sells weather apps', 'A student reads a science book'], c: 1 },
-        { q: 'What has made large-scale crowdsourcing possible?', a: ['Widespread access to the Internet', 'Faster printers', 'Bigger monitors', 'Longer school days'], c: 0 },
-        { q: 'Which is a concern with crowdsourced data?', a: ['There is too little of it', 'Some contributions may be inaccurate or biased', 'It always costs more than expert data', 'It cannot be shared online'], c: 1 },
-        { q: 'Why might a project ask several volunteers to complete the same task?', a: ['To waste time', 'To compare answers and catch errors', 'To use more electricity', 'To hide the results'], c: 1 }
-      ],
-      reflect: ['If you could start a citizen science project in your town, what would you study?', 'Answers vary. Look for a clear question and data that many people could realistically collect.'],
-      E: { pics: [['👥➡️📊 Getting help from many people online is…', ['crowdsourcing', 'compression', 'conditionals'], 0], ['🔬🧑‍🤝‍🧑 The public helping with research is citizen…', ['science', 'search', 'sorting'], 0]],
-        bank: ['many', 'Internet', 'check', 'volunteers'], frames: [['Crowdsourcing uses ___ people.', 'many'], ['The ___ connects the contributors.', 'Internet'], ['We must ___ the data for mistakes.', 'check'], ['Citizen science uses ___.', 'volunteers']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is the best example of citizen science?","a":["A scientist publishes a paper","Volunteers record the temperature in their yards and share it with researchers","A company sells weather apps","A student reads a science book"],"c":1},
+    {"q":"What has made large-scale crowdsourcing possible?","a":["Widespread access to the Internet","Faster printers","Bigger monitors","Longer school days"],"c":0},
+    {"q":"Which is a concern with crowdsourced data?","a":["There is too little of it","Some contributions may be inaccurate or biased","It always costs more than expert data","It cannot be shared online"],"c":1},
+    {"q":"Why might a project ask several volunteers to complete the same task?","a":["To waste time","To compare answers and catch errors","To use more electricity","To hide the results"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '5.5', title: 'Legal and Ethical Concerns', tagline: 'Intellectual property, copyright, licenses, open source and plagiarism',
@@ -429,41 +313,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: A developer wants other programmers to freely use and improve her program, as long as they credit her. Which approach best matches her goal?', a: ['Keep the code secret and sell the program', 'Release the code under an open-source license that requires credit', 'Remove her name from the program', 'Forbid anyone from viewing the code'], c: 1,
       why: 'An open-source license makes the code available for use and improvement, and can require that the original author is credited.' }
   ],
-  teacher: {
-    overview: 'Students learn that digital work is intellectual property that belongs to its creator. They compare copyright with ways of sharing (Creative Commons, open source, open access), practice choosing legal and ethical uses of other people\'s work, cite reused code, recognize plagiarism, and distinguish what is legal from what is ethical.',
-    objectives: ['Define intellectual property and copyright.', 'Compare Creative Commons, open source and open access.', 'Decide whether a use of someone else\'s work is legal and ethical.', 'Cite sources, including reused code.', 'Distinguish legal from ethical concerns.'],
-    skills: [['Responsible computing', 'use the work of others legally and ethically'], ['Computing innovations', 'explain how licenses and open sharing affect innovation'], ['Code analysis', 'credit code segments used from other sources']],
-    csta: ['3A-IC-28', '3A-AP-20', '3B-IC-28'], cte: ['8.0', '2.0', '5.0'],
-    wida: ['explain a choice with "I may use this if I ___"', 'match terms to definitions with cards', 'write a code comment that cites a source'],
-    warmup: { title: 'Whose is it?', scene: { note: 'You draw a comic and post it online.\nA week later, a classmate prints it on T-shirts and sells them.' },
-      prompt: 'How do you feel? What should your classmate have done first?', reveal: 'The comic is your intellectual property. Your classmate needed your permission. Creators of songs, photos and code have the same rights.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Intellectual property', html: '<p>What you create <b>belongs to you</b>.</p><p><b>Copyright</b> protects it automatically.</p>', note: 'No © symbol is needed. Assume work is protected unless a license says otherwise.' },
-      { kicker: 'Sharing', title: 'Open licenses', cards: [['Creative Commons', 'Creator states how you may reuse'], ['Open source', 'Code free to use and change'], ['Open access', 'Research free to read'], ['Always', 'Read and follow the license']], note: 'Show a Creative Commons label and ask what it allows.' },
-      { kicker: 'Do right', title: 'Cite, do not plagiarize', cards: [['Plagiarism', 'Others\' work shown as yours'], ['Cite', 'Who, where, what you changed'], ['Legal', 'Allowed by law'], ['Ethical', 'The right thing to do']], note: 'The AP Create task requires students to cite any code or media they did not create.' }
-    ],
-    guided: { title: 'Okay or not?', items: [['Using an open-source library and keeping its license notice', 'Okay'], ['Copying a friend\'s code and removing their name', 'Not okay: plagiarism'], ['Using a Creative Commons photo with the required credit', 'Okay'], ['Posting a paid e-book for everyone to download', 'Not okay: copyright violation']] },
-    misconceptions: ['"If it is on the Internet, it is free to use." Most online work is copyrighted.', '"Changing a few words makes it mine." It is still plagiarism without credit.', '"Open source means no rules." Open-source licenses have terms that must be followed.'],
-    career: 'Software engineers check licenses before adding libraries, and designers, writers and musicians rely on copyright and licenses to be credited and paid.',
-    exit: { scene: { note: 'You find a free sound effect labeled: "Creative Commons: use with credit, not for sale."' }, qs: ['Can you use it in a free school game?', 'What must you do?', 'Can you sell the game with it?'], a: 'Yes · credit the creator · not without separate permission' },
-    classwork: {
-      A: { title: 'Match the term', skill: 'Computing innovations', instr: 'Write the term: copyright, Creative Commons, open source, open access or plagiarism.', cols: ['Description', 'Term'],
-        rows: [['Software code anyone can use, study and change', 'Open source'], ['Turning in a copied essay as your own', 'Plagiarism'], ['The legal right of creators over their work', 'Copyright'], ['A license that says "share with credit"', 'Creative Commons'], ['Research papers free for anyone to read', 'Open access']] },
-      B: { title: 'Use it the right way', skill: 'Responsible computing', scene: { note: 'For your app you want:\n1) a photo you found with an image search\n2) a sorting procedure from an open-source project\n3) a paragraph from an online encyclopedia' },
-        qs: [['For each item, explain what you must do before using it.', 3, 'Photo: find the owner and license or ask permission, or choose a Creative Commons image. Code: follow the open-source license and credit it in a comment. Paragraph: quote or rewrite in your own words and cite the source.'], ['Write a code comment that properly credits the sorting procedure.', 2, 'For example: // Sorting procedure adapted from the open-source project "QuickTools" by A. Chen (MIT license). Changed to sort by name.']] },
-      C: { title: 'Legal? Ethical?', skill: 'Responsible computing', instr: 'Write whether each is legal, ethical, both or neither, and explain.',
-        items: [['Citing a website you used for a report.', 'Both legal and ethical.'], ['An app collects far more data than it needs, as its long terms of service allow.', 'Possibly legal, but ethically questionable.'], ['Selling copies of a game you did not make.', 'Neither: it violates copyright and is unfair to the creator.']] },
-      D: [
-        { q: 'Who owns a program that a person writes?', a: ['Anyone who finds it', 'The person or organization that created it', 'The computer maker', 'No one'], c: 1 },
-        { q: 'Which lets a creator tell the public in advance how their work may be reused?', a: ['A Creative Commons license', 'Plagiarism', 'An IP address', 'A firewall'], c: 0 },
-        { q: 'Which is an example of plagiarism?', a: ['Using an open-source library and crediting it', 'Copying code from a website and claiming you wrote it', 'Writing original code', 'Quoting an article with a citation'], c: 1 },
-        { q: 'Which statement is true?', a: ['Anything legal is always ethical', 'An action can be legal and still raise ethical concerns', 'Ethics only matter outside computing', 'Copyright applies only to books'], c: 1 }
-      ],
-      reflect: ['Why do you think some creators choose to share their work with an open license?', 'Answers vary: to help others learn, to get improvements from the community, to spread their work, while still receiving credit.'],
-      E: { pics: [['©️ The right of creators to control copies is…', ['copyright', 'crowdfunding', 'compression'], 0], ['📝❌ Using someone\'s work as your own is…', ['plagiarism', 'permission', 'protocol'], 0]],
-        bank: ['creator', 'permission', 'credit', 'license'], frames: [['A work belongs to its ___.', 'creator'], ['Ask for ___ before you use it.', 'permission'], ['Give ___ to the author.', 'credit'], ['Read the ___ to see what is allowed.', 'license']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Who owns a program that a person writes?","a":["Anyone who finds it","The person or organization that created it","The computer maker","No one"],"c":1},
+    {"q":"Which lets a creator tell the public in advance how their work may be reused?","a":["A Creative Commons license","Plagiarism","An IP address","A firewall"],"c":0},
+    {"q":"Which is an example of plagiarism?","a":["Using an open-source library and crediting it","Copying code from a website and claiming you wrote it","Writing original code","Quoting an article with a citation"],"c":1},
+    {"q":"Which statement is true?","a":["Anything legal is always ethical","An action can be legal and still raise ethical concerns","Ethics only matter outside computing","Copyright applies only to books"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '5.6', title: 'Safe Computing', tagline: 'Personal data, strong authentication, encryption, and attacks to watch for',
@@ -530,41 +385,11 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: Which of the following best describes how public key encryption keeps a message private?', a: ['The sender and receiver share one secret key that both keep hidden', 'The message is encrypted with the receiver\'s public key and can only be decrypted with the receiver\'s private key', 'The message is encrypted with the sender\'s private key and anyone can decrypt it', 'The message is compressed so nobody can read it'], c: 1,
       why: 'The public key can be shared openly because it only encrypts. Decryption needs the private key, which the receiver never shares.' }
   ],
-  teacher: {
-    overview: 'Students learn to protect themselves and their data. They identify personally identifiable information and how it is collected and combined, describe strong passwords and multifactor authentication, compare symmetric and public key encryption and the role of certificates, and recognize phishing, malware, keylogging and rogue access points.',
-    objectives: ['Identify PII and explain risks of sharing it.', 'Classify authentication factors and recognize multifactor authentication.', 'Compare symmetric and public key encryption.', 'Recognize phishing, malware, viruses, keylogging and rogue access points.', 'Choose safe computing practices.'],
-    skills: [['Responsible computing', 'protect personal data and devices'], ['Computing innovations', 'explain how encryption and authentication provide security'], ['Data analysis', 'recognize how collected data can be combined']],
-    csta: ['3A-NI-05', '3A-NI-06', '3A-NI-07', '3A-IC-29', '3A-IC-30'], cte: ['8.0', '10.0', '5.0'],
-    wida: ['classify factor cards as "something you know / have / are"', 'explain a phishing clue with "This is suspicious because ___"', 'use the frame "The ___ key encrypts and the ___ key decrypts"'],
-    warmup: { title: 'What does the Internet know?', scene: { note: 'A stranger sees these public posts:\n"First day at Lincoln High!"  (photo in a team jersey, number 12)\n"Practice every day until 5."\n"Home alone this weekend."' },
-      prompt: 'What could the stranger figure out? Which post is the most risky?', reveal: 'The school, the team, the schedule and when the house is unprotected. Small pieces of personal information can be combined into a detailed picture.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Protect your PII', html: '<p><b>PII</b> identifies or describes you.</p><p>Online data is <b>hard to delete</b> and can be <b>combined</b>.</p>', note: 'Ask students to list PII they would never post.' },
-      { kicker: 'Prove it', title: 'Authentication', cards: [['Knowledge', 'Password, PIN'], ['Possession', 'Phone, security key'], ['Inherence', 'Fingerprint, face'], ['MFA', 'Two or more different kinds']], note: 'Classic AP trap: password + PIN is not multifactor.' },
-      { kicker: 'Scramble it', title: 'Encryption', cards: [['Symmetric', 'One shared key'], ['Public key', 'Public encrypts, private decrypts'], ['Certificates', 'Prove who owns a key'], ['HTTPS', 'Encrypted web traffic']], note: 'Act it out with a locked box: anyone can close the padlock (public key); only the owner has the key (private key).' },
-      { kicker: 'Watch out', title: 'Attacks', cards: [['Phishing', 'Tricks you into sharing data'], ['Malware and viruses', 'Harmful software'], ['Keylogging', 'Records your typing'], ['Rogue access point', 'Fake Wi-Fi']], note: 'Students who want more can try the AP Cybersecurity Classroom Edition.' }
-    ],
-    guided: { title: 'Name it', items: [['An email asking you to "verify your password"', 'Phishing'], ['A fingerprint to unlock a phone', 'Inherence factor'], ['The same key locks and unlocks the data', 'Symmetric encryption'], ['Fake "Free Airport WiFi"', 'Rogue access point']] },
-    misconceptions: ['"Two passwords are multifactor." The factors must be different kinds.', '"The public key must be kept secret." Only the private key is secret.', '"Deleting a post removes it from the Internet." Copies and records may remain.'],
-    career: 'Security analysts, privacy officers and IT administrators protect accounts and data with authentication, encryption and user training.',
-    exit: { scene: { note: 'Login: password, then a fingerprint.\nMessage: "Your account is closing! Send your password now."' }, qs: ['Which two factor types does the login use?', 'What attack is the message?', 'Which key decrypts in public key encryption?'], a: 'Knowledge and inherence · phishing · the receiver\'s private key' },
-    classwork: {
-      A: { title: 'Classify the factor', skill: 'Responsible computing', instr: 'Write knowledge, possession or inherence.', cols: ['Proof', 'Factor type'],
-        rows: [['A password', 'Knowledge'], ['A code texted to your phone', 'Possession'], ['A face scan', 'Inherence'], ['The answer to a security question', 'Knowledge'], ['A bank card', 'Possession']] },
-      B: { title: 'Spot the phish', skill: 'Responsible computing', scene: { email: { from: 'IT Help <support@school-helpdesk-login.example>', subject: 'Your mailbox is full', body: 'Dear user, your mailbox will be deleted today. Confirm your username and password here to keep your account.' } },
-        qs: [['List three clues that this is a phishing message.', 3, 'A strange sender address, a generic greeting, urgency ("deleted today"), and a request for a username and password.'], ['What should you do?', 2, 'Do not click or reply. Report it to a teacher or the real IT office and delete it.']] },
-      C: { title: 'Name the threat or defense', skill: 'Computing innovations', instr: 'Write the term and one way to stay safe.',
-        items: [['A hidden program records what you type.', 'Keylogging. Keep software updated and run antivirus scans.'], ['A fake Wi-Fi network in a cafe.', 'Rogue access point. Use known networks and avoid logging in on public Wi-Fi.'], ['A file that copies itself into other programs.', 'A virus (malware). Do not open unknown attachments; use antivirus software.']] },
-      D: [
-        { q: 'Which is an example of personally identifiable information?', a: ['The time of sunrise', 'A person\'s Social Security number', 'The population of a city', 'A recipe'], c: 1 },
-        { q: 'Which pair is multifactor authentication?', a: ['A password and a PIN', 'A fingerprint and a face scan', 'A password and a code sent to a phone', 'Two security questions'], c: 2 },
-        { q: 'In public key encryption, which key is used to decrypt a message?', a: ['The sender\'s public key', 'The receiver\'s public key', 'The receiver\'s private key', 'No key'], c: 2 },
-        { q: 'A technique that tricks a user into providing personal information is called:', a: ['Encryption', 'Phishing', 'Authentication', 'Routing'], c: 1 }
-      ],
-      reflect: ['What is one change you will make to protect your accounts or personal information?', 'Answers vary: turn on MFA, use unique passwords, post less personal information, check links before clicking.'],
-      E: { pics: [['🎣📧 A message that tricks you into giving a password is…', ['phishing', 'sorting', 'routing'], 0], ['🔒 Scrambling data so others cannot read it is…', ['encryption', 'iteration', 'overflow'], 0]],
-        bank: ['PII', 'password', 'private', 'phishing'], frames: [['Your address is ___.', 'PII'], ['A strong ___ is long and hard to guess.', 'password'], ['Only the ___ key can decrypt the message.', 'private'], ['A fake "verify your account" email is ___.', 'phishing']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is an example of personally identifiable information?","a":["The time of sunrise","A person's Social Security number","The population of a city","A recipe"],"c":1},
+    {"q":"Which pair is multifactor authentication?","a":["A password and a PIN","A fingerprint and a face scan","A password and a code sent to a phone","Two security questions"],"c":2},
+    {"q":"In public key encryption, which key is used to decrypt a message?","a":["The sender's public key","The receiver's public key","The receiver's private key","No key"],"c":2},
+    {"q":"A technique that tricks a user into providing personal information is called:","a":["Encryption","Phishing","Authentication","Routing"],"c":1}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSPC : globalThis.CSPC);

@@ -80,45 +80,12 @@ APN.lesson({
       a: ['Put every device on one Wi-Fi network to save money', 'Wire the staff desktops and printer, and run an internal network for staff and a separate guest network for patients', 'Wire the patients\' phones so they get steady connections', 'Give patients the internal network password so they can use the printer'], c: 1,
       why: 'The staff desktops and printer stay in one place and handle private records, so they are wired and on the internal network. Patients get a separate guest network with internet only, which keeps them away from patient records.' }
   ],
-  teacher: {
-    overview: 'Students plan the equipment for a larger network, like a school, clinic or tournament. They group endpoint devices by role, decide which devices should be wired and which use Wi-Fi, choose guest, internal and administrator wireless networks, calculate the number of WAPs from capacity (about 30 to 50 mobile devices or about 20 computers per WAP, rounding up and adding WAPs for walls and floors), and count switch ports as wired devices plus WAPs plus uplinks. The router is the default gateway. This plan becomes the basis for segmentation later in the unit.',
-    objectives: ['Group endpoint devices by role and describe what each group needs.', 'Decide which devices should use wired connections and which should use Wi-Fi.', 'Choose guest, internal and administrator wireless networks for an organization.',
-      'Calculate the number of WAPs needed from device counts and WAP capacity.', 'Count the switch ports, switches and cables needed for a network plan.'],
-    skills: [['Design', 'plan devices and connections'], ['Analyze', 'calculate WAPs and switch ports']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-CS-02'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['describe what a device needs using the words wired, wireless, speed and reliable', 'explain a WAP calculation aloud with the frame "We need ___ WAPs because ___."', 'write a short equipment plan with device groups and counts'],
-    warmup: { title: 'Wi-Fi at a concert', scene: { note: 'A stadium concert has 20,000 fans.\nAlmost every fan has a phone.\nWhy does the Wi-Fi often stop working at big events?\nWhat would you need to plan to make it work?' },
-      prompt: 'Write two things the stadium would need to plan. Share with a partner.', reveal: 'One access point can only serve so many devices. Big events need many WAPs, separate networks for staff and fans, and wired connections for the equipment that cannot fail. That is network planning.' },
-    teach: [
-      { kicker: 'Endpoints', title: 'Group devices by role', cards: [['Guests', 'Phones and laptops that move'], ['High performance', 'Gaming PCs, video stations'], ['Staff and management', 'Private systems'], ['Fixed devices', 'Servers, printers, cameras']], note: 'Ask: which group needs the most protection? Which needs the most speed?' },
-      { kicker: 'Wireless', title: 'Three networks, many WAPs', cards: [['Guest', 'Internet only'], ['Internal', 'Staff, private resources'], ['Admin', 'Network managers only'], ['Capacity', '≈30 to 50 phones or ≈20 computers per WAP; round up']], note: 'Work one example: 250 phones ÷ 40 = 6.25, so 7 WAPs.' },
-      { kicker: 'Wired', title: 'Count the ports', html: '<p><b>Ports = wired devices + WAPs + uplinks</b></p><p>16 gaming PCs + 4 judges\' laptops + 1 server + 3 WAPs + 1 uplink = <b>25 ports</b></p><p>A 24-port switch is not enough: add a second switch.</p>', note: 'Students often forget the WAPs and the uplink. Make them say the formula out loud.' },
-      { kicker: 'Plan', title: 'A complete equipment plan', cards: [['Devices and roles', 'Who, what, how many'], ['Wired or Wi-Fi', 'Match to needs'], ['WAPs and SSIDs', 'Show the arithmetic'], ['Ports, switches, router', 'The gateway to the internet']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Wired or Wi-Fi, and how many?', items: [['Tournament gaming PCs', 'Wired: speed, low delay'], ['300 fans\' phones, 40 per WAP', '300 ÷ 40 = 7.5, so 8 WAPs'], ['12 wired PCs, 3 WAPs, 1 uplink', '16 switch ports'], ['A visiting coach\'s laptop', 'Guest network']] },
-    misconceptions: ['"One powerful WAP can cover everyone." Each WAP serves a limited number of devices; big crowds need many WAPs.', '"Switch ports are only for computers." WAPs and the uplink to the router need ports too.', '"Round to the nearest whole number." Always round WAPs up, or some devices will have no access point.'],
-    career: 'Network engineers and event IT technicians plan networks for schools, stadiums, hospitals and esports tournaments. Wireless engineers do site surveys to decide how many access points are needed and where to put them.',
-    exit: { scene: { paper: 'Esports club: 10 wired gaming PCs, 1 printer\n90 fans\' phones, one WAP serves 40\nOne uplink to the router' },
-      qs: ['How many WAPs are needed?', 'How many switch ports are needed?', 'Which network should the fans join?'], a: '90 ÷ 40 = 2.25, so 3 WAPs · 10 + 1 + 3 + 1 = 15 ports · the guest network.' },
-    classwork: {
-      A: { title: 'Wired or wireless?', skill: 'Design', instr: 'Decide whether each device should be wired or use Wi-Fi, and give a reason.', cols: ['Device', 'Wired or Wi-Fi?', 'Reason'],
-        rows: [['A school\'s file server', 'Wired', 'Stays in one place and must always be reachable'], ['Students\' tablets that move between classrooms', 'Wi-Fi', 'They move with the students'], ['A video editing workstation', 'Wired', 'Big file transfers need fast, steady speed'],
-          ['A parent\'s phone at open house', 'Wi-Fi (guest)', 'A visitor device that moves'], ['A security camera in the hallway', 'Wired', 'Must record all day without interruption']] },
-      B: { title: 'Plan the tournament', skill: 'Analyze', scene: { table: [['Device', 'Count'], ['Gaming PCs (wired)', '20'], ['Judges\' laptops (wired)', '4'], ['Stream server (wired)', '1'], ['Fans\' phones', '300'], ['WAP capacity (open hall)', '50 phones'], ['Uplink to router', '1']] },
-        qs: [['How many WAPs are needed? Show your arithmetic.', 2, '300 ÷ 50 = 6 WAPs.'], ['How many switch ports are needed? Will one 24-port switch work? Explain.', 3, '20 + 4 + 1 + 6 WAPs + 1 uplink = 32 ports. One 24-port switch is not enough; use a 48-port switch or two connected switches.'], ['Which wireless networks should the event run, and who uses each one?', 3, 'A guest network for fans (internet only), an internal network for staff and judges, and an administrator network for the IT team.']] },
-      C: { title: 'Fix the plan', skill: 'Analyze', instr: 'Explain what is wrong with each plan and how to fix it.',
-        items: [['250 phones, one WAP serves 40: "We need 6 WAPs."', '250 ÷ 40 = 6.25. Round up to 7 WAPs, or 10 phones have no access point.'], ['"10 wired PCs and 2 WAPs need 10 switch ports."', 'The WAPs and the uplink also need ports: 10 + 2 + 1 = 13 ports.'], ['"Guests and the payroll computer share the staff Wi-Fi."', 'Put guests on a separate guest network with internet only, away from the payroll computer.']] },
-      D: [
-        { q: 'One WAP serves 40 phones. How many WAPs are needed for 120 phones?', a: ['2', '3', '4', '5'], c: 1 },
-        { q: 'Which device should be wired?', a: ['A visitor\'s phone', 'A server that streams video all day', 'A tablet that moves between rooms', 'A guest\'s laptop'], c: 1 },
-        { q: 'Which wireless network is for visitors with internet access only?', a: ['Administrator network', 'Internal network', 'Guest network', 'Server network'], c: 2 },
-        { q: 'What is the router called in a device\'s network settings?', a: ['The DHCP pool', 'The default gateway', 'The SSID', 'The uplink'], c: 1 }
-      ],
-      reflect: ['Think about an event at your school (a game, a play or an assembly). How many WAPs do you think it would need, and which devices should be wired? Explain your thinking.', 'Answers vary. Look for a device count, a WAP calculation that rounds up, and wired choices tied to speed or reliability.'],
-      E: { pics: [['📶 This connects Wi-Fi devices to the network. It is a…', ['WAP', 'printer', 'cable'], 0], ['🔌 A cable plugs into this on a switch. It is a…', ['port', 'SSID', 'phone'], 0]],
-        bank: ['WAP', 'wired', 'guest', 'port'], frames: [['A ___ connects Wi-Fi devices to the network.', 'WAP'], ['Visitors join the ___ network.', 'guest'], ['A server should be ___ because it must always work.', 'wired'], ['Every cable needs a switch ___.', 'port']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"One WAP serves 40 phones. How many WAPs are needed for 120 phones?","a":["2","3","4","5"],"c":1},
+    {"q":"Which device should be wired?","a":["A visitor's phone","A server that streams video all day","A tablet that moves between rooms","A guest's laptop"],"c":1},
+    {"q":"Which wireless network is for visitors with internet access only?","a":["Administrator network","Internal network","Guest network","Server network"],"c":2},
+    {"q":"What is the router called in a device's network settings?","a":["The DHCP pool","The default gateway","The SSID","The uplink"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '3.2', title: 'Switching and Topologies', tagline: 'How data crosses a segmented network, ways to segment it, and how to connect it all',
@@ -195,45 +162,12 @@ APN.lesson({
       a: ['One SSID for everyone with a long password', 'Two SSIDs on the same WAPs, Guest mapped to a guest VLAN and Staff mapped to a staff VLAN, each with its own subnet', 'A mesh topology for the guest rooms', 'Give the booking system a public IP address'], c: 1,
       why: 'Multiple SSIDs let the same WAPs serve both groups. Mapping each SSID to its own VLAN and subnet keeps guest traffic separate, and the router can then block guests from the staff segment.' }
   ],
-  teacher: {
-    overview: 'Students explain how data moves in a segmented network: within a segment the switch forwards frames by MAC address, and between segments traffic goes to the default gateway, where the router uses its routing table. They compare physical segmentation, VLANs, subnetting and multiple SSIDs mapped to VLANs, choose star, mesh or hybrid topologies based on cost, fault tolerance and staffing, and critique an AI-generated LAN design for missing segments, unmet requirements, poor devices and extra complexity.',
-    objectives: ['Explain how a switch and a router move data within and between segments.', 'Compare physical segmentation, VLANs, subnetting and multiple SSIDs.', 'Choose a segmentation method for a scenario, including "without new hardware."',
-      'Compare star, mesh and hybrid topologies and choose one for a scenario.', 'Evaluate an AI-generated network design against the requirements.'],
-    skills: [['Analyze', 'trace data across segments'], ['Design', 'choose segmentation and topology'], ['Evaluate', 'check an AI design']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-IC-25'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['explain the path of data aloud using the words switch, router and gateway', 'compare two topologies with the frame "A ___ topology fits because ___."', 'write two sentences that critique an AI design'],
-    warmup: { title: 'Mail in a big school', scene: { note: 'You drop a note in your classroom\'s mailbox.\nIf it is for someone in your room, it gets delivered right away.\nIf it is for another building, where does it go first?' },
-      prompt: 'Draw how a note travels to another building. Compare with a partner.', reveal: 'Notes for your own room go straight to the person (like a switch). Notes for another building go to the main office first, which knows where every building is (like a router and its routing table).' },
-    teach: [
-      { kicker: 'Moving data', title: 'Switch or router?', cards: [['Same segment', 'Switch forwards by MAC'], ['Different segment', 'Send to the default gateway'], ['Router', 'Routing table picks the segment'], ['Destination switch', 'Delivers the frame']], note: 'Act it out: two taped-off segments, one student is the router.' },
-      { kicker: 'Segmentation', title: 'Four ways to separate', cards: [['Physical', 'Separate hardware; strongest; costly'], ['VLAN', 'Ports on one switch; no new hardware'], ['Subnetting', 'Own IP range per segment'], ['Multiple SSIDs', 'One WAP, many Wi-Fi networks → VLANs']], note: '"Without adding hardware" usually means VLANs.' },
-      { kicker: 'Topologies', title: 'Star, mesh, hybrid', cards: [['Star', 'Cheap, simple, single point of failure'], ['Mesh', 'Fault tolerant, costly, needs staff'], ['Hybrid', 'Stars joined by a redundant core'], ['Bus and ring', 'Avoided for new networks']], note: 'Have students name a business for each topology.' },
-      { kicker: 'AI designs', title: 'Trust, but verify', cards: [['Prompt with', 'Traffic, security, redundancy, layout'], ['Missing segments', 'Guests with staff?'], ['Unmet requirements', 'No redundancy?'], ['Too complex', 'Full mesh for a tiny office?']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Switch, router, or which method?', items: [['10.0.1.25 to 10.0.1.40 (/24)', 'Switch, same segment'], ['10.0.1.25 to 10.0.3.12 (/24)', 'Default gateway, then router'], ['Separate cameras with no new hardware', 'VLANs'], ['A hospital that must not go down', 'Mesh or hybrid with redundant links']] },
-    misconceptions: ['"All traffic goes through the router." Traffic inside a segment is delivered by the switch; only traffic between segments goes to the router.', '"VLANs need new switches." VLANs divide the switches you already have.', '"Mesh is always better." Mesh costs more and needs skilled staff; a small shop is better served by a star.'],
-    career: 'Network engineers design segmented LANs with VLANs and redundant cores for schools, hospitals and data centers. Network architects choose topologies by weighing cost against how much an outage would hurt the organization.',
-    exit: { scene: { paper: 'Staff laptop 10.0.1.25/24, gateway 10.0.1.1\nGuest phone 10.0.2.50/24' },
-      qs: ['Does traffic from the laptop to the phone go through the router?', 'Name one way to separate guests without new hardware.', 'What is the biggest weakness of a star topology?'], a: 'Yes, they are in different segments · VLANs (or SSIDs mapped to VLANs) · the central switch is a single point of failure.' },
-    classwork: {
-      A: { title: 'Which method?', skill: 'Design', instr: 'Name the segmentation method each organization uses and one strength of it.', cols: ['Situation', 'Method', 'Strength'],
-        rows: [['A bank buys separate switches and cables for its vault cameras', 'Physical', 'Strongest isolation'], ['A school assigns switch ports 1 to 12 to staff and 13 to 24 to students', 'VLAN', 'No new hardware'], ['A clinic gives patients 10.5.2.0/24 and staff 10.5.1.0/24', 'Subnetting', 'Router can filter by address range'],
-          ['A café\'s WAP broadcasts "Cafe-Guest" and "Cafe-Staff"', 'Multiple SSIDs (mapped to VLANs)', 'Same WAPs serve both groups'], ['A city office does all four together', 'Combined', 'Layers of separation']] },
-      B: { title: 'Critique the AI design', skill: 'Evaluate', scene: { paper: 'Prompt: "Design a network for a 3-floor library. Patrons, staff and the catalog server. It must stay up during open hours."\nAI design: one 48-port switch in the basement; every device on one VLAN; one WAP per floor for 200 patrons per floor; star topology.' },
-        qs: [['Identify two problems with the AI design.', 3, 'Any two: everyone is on one VLAN (patrons can reach staff and the server); one WAP per floor for 200 patrons is too few (at 40 per WAP you need 5 per floor); one central switch with no backup is a single point of failure even though it must stay up.'], ['Describe changes that fix the problems you found.', 3, 'Create patron (guest), staff and server VLANs with their own subnets and SSIDs; add WAPs (5 per floor at 40 each); add a second core switch or redundant links (hybrid).']] },
-      C: { title: 'Trace the path', skill: 'Analyze', instr: 'For each case, write whether the switch alone delivers the data or whether it goes through the router. All masks are /24.',
-        items: [['10.0.1.10 sends to 10.0.1.99', 'Switch alone: same segment (10.0.1.0).'], ['10.0.1.10 sends to 10.0.2.10', 'Through the router: different segments.'], ['192.168.5.20 sends to 192.168.6.20', 'Through the router: 192.168.5.0 and 192.168.6.0 are different networks.']] },
-      D: [
-        { q: 'Inside one segment, a switch forwards frames using which address?', a: ['IP address', 'MAC address', 'Port number', 'Website name'], c: 1 },
-        { q: 'Which method separates groups without new hardware?', a: ['Physical segmentation', 'VLANs', 'A second router', 'New cables'], c: 1 },
-        { q: 'Which topology has a single point of failure at the center?', a: ['Star', 'Mesh', 'Hybrid with redundant links', 'Full mesh'], c: 0 },
-        { q: 'Which is a problem to look for in an AI design?', a: ['It uses VLANs', 'Guests share a network with staff', 'Each VLAN has its own subnet', 'It meets every requirement'], c: 1 }
-      ],
-      reflect: ['Your school\'s network has students, teachers, cameras and guests. Which segmentation methods would you use, and which topology? Explain one tradeoff you made.', 'Answers vary. Look for VLANs or subnets per group, a topology justified by cost or reliability, and a stated tradeoff.'],
-      E: { pics: [['🔀 This forwards frames by MAC address. It is a…', ['switch', 'router', 'modem'], 0], ['⭐ Every device connects to one center. This is a…', ['star', 'mesh', 'ring'], 0]],
-        bank: ['switch', 'router', 'VLAN', 'mesh'], frames: [['A ___ forwards frames inside a segment.', 'switch'], ['A ___ sends traffic between segments.', 'router'], ['A ___ separates devices on one switch.', 'VLAN'], ['A ___ topology has many paths.', 'mesh']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Inside one segment, a switch forwards frames using which address?","a":["IP address","MAC address","Port number","Website name"],"c":1},
+    {"q":"Which method separates groups without new hardware?","a":["Physical segmentation","VLANs","A second router","New cables"],"c":1},
+    {"q":"Which topology has a single point of failure at the center?","a":["Star","Mesh","Hybrid with redundant links","Full mesh"],"c":0},
+    {"q":"Which is a problem to look for in an AI design?","a":["It uses VLANs","Guests share a network with staff","Each VLAN has its own subnet","It meets every requirement"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '3.3', title: 'Configuring and Verifying a LAN', tagline: 'Static and DHCP settings, subnet masks and CIDR, and checking that the network works',
@@ -310,44 +244,12 @@ APN.lesson({
       a: ['The printer will be on a different network from the staff', 'DHCP may give 10.20.1.150 to another device, causing an IP address conflict', 'The printer will get an APIPA address', 'The printer will need a new MAC address'], c: 1,
       why: 'The static address is inside the DHCP pool, so the DHCP server can hand the same address to a laptop. Two devices with one address cause a conflict. Choose a static address outside the pool, like 10.20.1.20, or use a DHCP reservation.' }
   ],
-  teacher: {
-    overview: 'Students configure and verify devices on a LAN. They compare static configuration (IP, mask, gateway by hand) with DHCP pools (range, mask, gateway, lease) and read ipconfig output, including the Physical Address. They convert between subnet masks and CIDR (/24 to /30), use block size (256 minus the last mask octet) to decide whether two addresses are on the same network, build a LAN in order (design, cables, switch through the console, router, WAPs) and verify it with ipconfig and ping (ICMP), including a guest network that must reach the internet but not internal resources.',
-    objectives: ['Compare static IP configuration with DHCP pools and leases.', 'Read ipconfig output to verify a device\'s IP address, mask, gateway and MAC address.', 'Convert between subnet masks and CIDR notation.',
-      'Use block size to decide whether two addresses are on the same network.', 'Put the steps for building and verifying a LAN in order, including a guest network.'],
-    skills: [['Configure', 'set static and DHCP settings'], ['Analyze', 'compare addresses and masks'], ['Troubleshoot', 'verify with ipconfig and ping']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-CS-02'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['read a mask aloud with the frame "/___ means the mask is ___."', 'explain a same-network decision using the words block, network and router', 'write the steps to build a LAN in order with first, next and last'],
-    warmup: { title: 'Seat numbers', scene: { note: 'Your school\'s seats are numbered 1 to 256.\nRows hold 64 seats each.\nAre seat 130 and seat 190 in the same row?\nAre seat 60 and seat 70?' },
-      prompt: 'Answer both questions and explain how you decided.', reveal: 'Rows of 64 are 1 to 64, 65 to 128, 129 to 192 and 193 to 256. Seats 130 and 190 share a row; 60 and 70 do not. Subnets work the same way: the block size tells you where each network starts and ends.' },
-    teach: [
-      { kicker: 'Settings', title: 'Static or DHCP?', cards: [['Static', 'IP, mask, gateway by hand; servers, printers'], ['DHCP pool', 'Range, mask, gateway, lease'], ['Verify', 'ipconfig /all, ip a'], ['MAC address', 'Physical / hardware / ether address']], note: 'Show ipconfig /all on a classroom computer.' },
-      { kicker: 'Masks', title: 'CIDR and masks', html: '<p>/24 = 255.255.255.0 · /25 = .128 · /26 = .192 · /27 = .224</p><p>/28 = .240 · /29 = .248 · /30 = .252</p><p><b>Block size = 256 − last octet</b></p>', note: 'Drill: say a CIDR, students say the mask and block size.' },
-      { kicker: 'Same network?', title: 'Find the block', cards: [['/26', 'Blocks of 64: .0 .64 .128 .192'], ['.130 and .190', 'Same block (.128 to .191)'], ['.60 and .70', 'Different blocks'], ['Different networks', 'Need a router']], note: 'Do three pairs on the board before the guided practice.' },
-      { kicker: 'Build', title: 'Order matters', cards: [['1 Design', 'Diagram, segments, IP plan'], ['2 Cables', 'Make, test, label; safety glasses'], ['3 Switch, router, WAPs', 'Console, gateway, DHCP, SSIDs'], ['4 Verify', 'ipconfig and ping; guests blocked inside']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Mask, block, network?', items: [['/27', '255.255.255.224, block 32'], ['255.255.255.248', '/29, block 8'], ['10.1.1.20/28 and 10.1.1.30/28', 'Same network (.16 to .31)'], ['10.1.1.30/28 and 10.1.1.33/28', 'Different (.33 is in .32 to .47)']] },
-    misconceptions: ['"Close numbers are on the same network." 10.0.5.60/26 and 10.0.5.70/26 are only 10 apart but in different networks.', '"Any address works as a static address." A static address inside the DHCP pool can cause a conflict.', '"If guests can browse, the guest network is done." You must also test that guests cannot reach internal devices.'],
-    career: 'Network administrators configure switches, routers and DHCP servers and keep the IP plan up to date. Field technicians build and test cabling and verify new networks before handing them over.',
-    exit: { scene: { paper: 'Mask /25\nAddresses: 172.16.4.100 and 172.16.4.140' },
-      qs: ['What is the mask in dotted decimal?', 'What is the block size?', 'Are the two addresses on the same network?'], a: '255.255.255.128 · 128 · no: .100 is in .0 to .127, .140 is in .128 to .255.' },
-    classwork: {
-      A: { title: 'Masks and blocks', skill: 'Analyze', instr: 'Fill in the missing values.', cols: ['CIDR', 'Subnet mask', 'Block size'],
-        rows: [['/24', '255.255.255.0', '256'], ['/25', '255.255.255.128', '128'], ['/26', '255.255.255.192', '64'], ['/28', '255.255.255.240', '16'], ['/30', '255.255.255.252', '4']] },
-      B: { title: 'Verify the new LAN', skill: 'Troubleshoot', scene: { term: { title: 'Command Prompt (guest phone app)', lines: ['IPv4 Address: 10.40.2.75', 'Subnet Mask: 255.255.255.0', 'Default Gateway: 10.40.2.1', '>ping 8.8.8.8', 'Reply from 8.8.8.8: time=15ms', '>ping 10.40.1.20 (staff file server)', 'Reply from 10.40.1.20: time=2ms'] } },
-        qs: [['Is the guest phone on the same network as the staff file server? Explain using the mask.', 2, 'No. With /24, the guest phone is on 10.40.2.0 and the file server is on 10.40.1.0, which are different networks.'], ['What do the ping results show about the guest network setup?', 3, 'The internet works, but the guest can also reach the staff file server. The guest network is not isolated from internal resources.'], ['Describe a fix and how you would verify it.', 3, 'Add a rule on the router that denies traffic from the guest segment to the staff segment (allow only the internet). Verify that the guest can still ping 8.8.8.8 but the ping to 10.40.1.20 now fails.']] },
-      C: { title: 'Same network?', skill: 'Analyze', instr: 'Decide whether each pair is on the same network. Show the block.',
-        items: [['192.168.10.5/26 and 192.168.10.62/26', 'Same: both in .0 to .63.'], ['192.168.10.62/26 and 192.168.10.65/26', 'Different: .62 is in .0 to .63, .65 is in .64 to .127.'], ['10.8.8.200/27 and 10.8.8.220/27', 'Same: block 32, both in .192 to .223.']] },
-      D: [
-        { q: 'What is the mask for /24?', a: ['255.0.0.0', '255.255.0.0', '255.255.255.0', '255.255.255.255'], c: 2 },
-        { q: 'What is the block size for /26?', a: ['26', '32', '64', '192'], c: 2 },
-        { q: 'Which device should get a static address?', a: ['A visitor\'s phone', 'A network printer', 'A student\'s laptop', 'A guest tablet'], c: 1 },
-        { q: 'Which command shows a Windows computer\'s IP address, mask and gateway?', a: ['ping', 'ipconfig', 'tracert', 'nslookup'], c: 1 }
-      ],
-      reflect: ['Why do you think network technicians always test what should be blocked, and not only what should work? Give an example from this lesson.', 'Answers vary. Look for the idea that a working connection can hide a security gap, such as a guest reaching the staff server.'],
-      E: { pics: [['📋 A range of addresses that DHCP hands out is a…', ['pool', 'cable', 'port'], 0], ['🏓 This command tests whether a device answers. It is…', ['ping', 'print', 'paste'], 0]],
-        bank: ['static', 'mask', 'ping', 'DHCP'], frames: [['A server gets a ___ address.', 'static'], ['___ gives laptops addresses automatically.', 'DHCP'], ['The subnet ___ shows the network part.', 'mask'], ['I use ___ to test a connection.', 'ping']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is the mask for /24?","a":["255.0.0.0","255.255.0.0","255.255.255.0","255.255.255.255"],"c":2},
+    {"q":"What is the block size for /26?","a":["26","32","64","192"],"c":2},
+    {"q":"Which device should get a static address?","a":["A visitor's phone","A network printer","A student's laptop","A guest tablet"],"c":1},
+    {"q":"Which command shows a Windows computer's IP address, mask and gateway?","a":["ping","ipconfig","tracert","nslookup"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '3.4', title: 'Subnetting and Segmentation Security', tagline: 'Finding the weak spots in a segmented LAN, choosing controls, and carving an address block into subnets',
@@ -428,44 +330,12 @@ APN.lesson({
       a: ['Give patrons a longer Wi-Fi password', 'Put patrons, staff and the checkout system in separate subnets and deny patron traffic to the checkout system by default', 'Buy faster laptops for the staff', 'Allow all traffic so the checkout system is always reachable'], c: 1,
       why: 'Separate subnets plus deny-by-default rules keep patrons away from the checkout system while staff keep the access they need. A longer password does not separate anyone.' }
   ],
-  teacher: {
-    overview: 'Students identify threats to a segmented LAN (no separation, weak Wi-Fi, unknown devices, weak rules) and connect each impact to the CIA triad and to the missing separation that allowed it. They choose controls that apply least privilege and deny by default (isolated guest Wi-Fi, separate ranges and pools, physical separation, WPA2/WPA3, MAC filtering, closing unused ports, DHCP reservations, only essential services). They subnet an address block: hosts plus 2, round up to a power of 2, CIDR = 32 minus host bits, usable = block minus 2, network and broadcast addresses, no overlaps.',
-    objectives: ['Identify threats to a segmented LAN and describe their impact using the CIA triad.', 'Choose controls that apply least privilege and deny by default.', 'Find the smallest subnet that fits a number of hosts.',
-      'Find the network address, broadcast address and usable hosts of a subnet.', 'Check a subnet plan for wrong sizes, overlaps and misconfigured addresses.'],
-    skills: [['Secure', 'choose segmentation controls'], ['Analyze', 'subnet an address block']],
-    csta: ['3A-NI-05', '3A-NI-06', '3B-NI-04'], cte: ['5.0', '6.0', '11.0'],
-    wida: ['explain an impact with the frame "Because ___ is not separated, an attacker could ___."', 'say the subnetting steps aloud in order with first, then and finally', 'write a three-row subnet plan with ranges'],
-    warmup: { title: 'Lockers and hallways', scene: { note: 'Imagine every student in your school could open every locker.\nWhat could go wrong?\nWhat rule would you make to fix it?' },
-      prompt: 'Write one thing that could go wrong and one rule that fixes it.', reveal: 'If everyone can open everything, one bad actor can reach it all. Giving each person only the locker they need is least privilege. Networks use segments and deny-by-default rules for the same reason.' },
-    teach: [
-      { kicker: 'Threats', title: 'Where boundaries fail', cards: [['No separation', 'Flat network'], ['Weak Wi-Fi', 'Old protocol, shared password'], ['Unknown devices', 'Open switch ports'], ['Loose rules', 'Allow too much']], note: 'For each, ask: confidentiality, integrity or availability?' },
-      { kicker: 'Controls', title: 'Least privilege', cards: [['Separate', 'Guest isolation, ranges, physical'], ['Wireless', 'Unique SSID, WPA2/WPA3'], ['Who connects', 'MAC filtering, close ports, reservations'], ['Deny by default', 'Only essential services']], note: 'Students pick three controls for a library LAN.' },
-      { kicker: 'Subnetting', title: 'Hosts + 2, round up', html: '<p>Guest 100 → 102 → <b>128</b> → /25 → 126 usable</p><p>Staff 50 → 52 → <b>64</b> → /26 → 62 usable</p><p>Cameras 20 → 22 → <b>32</b> → /27 → 30 usable</p>', note: 'Place the largest subnet first to avoid overlaps.' },
-      { kicker: 'Check a plan', title: 'Network and broadcast', cards: [['Network', 'First address (.128)'], ['Broadcast', 'Network + block − 1 (.191)'], ['Usable', '.129 to .190'], ['Outside the plan?', 'Misconfigured or unknown device']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Size it and place it', items: [['A segment with 25 hosts', '27 → 32 → /27, 30 usable'], ['A segment with 62 hosts', '64 → /26, 62 usable'], ['Broadcast of 10.0.0.64/26', '10.0.0.127'], ['Network of 10.0.0.75/27', '10.0.0.64']] },
-    misconceptions: ['"A /26 holds 64 devices." It has 64 addresses but only 62 usable hosts.', '"Subnets can share a few addresses." Overlapping ranges break routing; every range must be separate.', '"Segmenting is enough." Without deny-by-default rules and connection controls, segments can still be crossed.'],
-    career: 'Network administrators keep the IP address plan for an organization and assign new subnets as it grows. Security analysts review segmentation and firewall rules to limit lateral movement.',
-    exit: { scene: { paper: 'Block: 172.20.8.0/24\nSegment A needs 60 hosts\nSegment B needs 28 hosts' },
-      qs: ['What CIDR does Segment A need?', 'What CIDR does Segment B need?', 'If A is 172.20.8.0, what is A\'s broadcast address?'], a: '/26 (62 usable) · /27 (30 usable) · 172.20.8.63.' },
-    classwork: {
-      A: { title: 'Size each subnet', skill: 'Analyze', instr: 'Find the block size, CIDR and usable hosts for each segment.', cols: ['Hosts needed', 'Block size and CIDR', 'Usable hosts'],
-        rows: [['10', '16, /28', '14'], ['30', '32, /27', '30'], ['31', '64, /26', '62'], ['100', '128, /25', '126'], ['2 (a link between routers)', '4, /30', '2']] },
-      B: { title: 'Plan the school', skill: 'Design', scene: { table: [['Department', 'Hosts'], ['Classrooms', '110'], ['Staff', '45'], ['Cameras', '20'], ['Printers', '9']] },
-        qs: [['Write a subnet plan for 10.30.0.0/24 with the CIDR and range for each department, largest first.', 4, 'Classrooms /25 10.30.0.0 to .127 (126 usable); Staff /26 .128 to .191 (62); Cameras /27 .192 to .223 (30); Printers /28 .224 to .239 (14). No overlaps.'], ['Name two controls that apply least privilege between these segments.', 2, 'Deny classroom and camera traffic to the staff segment by default, allowing only needed services (for example, printing); shut down unused ports; MAC filtering or DHCP reservations for printers and cameras.']] },
-      C: { title: 'Find the mistake', skill: 'Analyze', instr: 'Explain what is wrong in each plan and fix it.',
-        items: [['Lab: 33 hosts → /27', '33 + 2 = 35 needs 64 addresses: use /26 (62 usable). A /27 has only 30 usable.'], ['Staff 10.0.0.128/26 and Printers 10.0.0.160/28', 'Overlap: Staff covers .128 to .191, which includes .160. Move Printers to .192/28.'], ['A printer in 10.0.0.192/28 is given 10.0.0.207', '.207 is the broadcast address of .192/28 (192 + 16 − 1). Use .193 to .206.']] },
-      D: [
-        { q: 'How many usable hosts does a /27 have?', a: ['27', '30', '32', '62'], c: 1 },
-        { q: 'A segment needs 14 hosts. Which is the smallest subnet that fits?', a: ['/26', '/27', '/28', '/29'], c: 2 },
-        { q: 'What is the first address of a subnet called?', a: ['Broadcast address', 'Gateway', 'Network address', 'MAC address'], c: 2 },
-        { q: 'Which control applies least privilege?', a: ['Allow all traffic between segments', 'Deny traffic by default and allow only needed services', 'Share one Wi-Fi password with everyone', 'Leave unused switch ports on'], c: 1 }
-      ],
-      reflect: ['Which step of subnetting is easiest to forget, and how will you remember it on a test?', 'Answers vary. Many students name the +2 for the network and broadcast addresses; look for a concrete strategy.'],
-      E: { pics: [['📢 The last address of a subnet reaches every device. It is the…', ['broadcast', 'gateway', 'printer'], 0], ['🔒 Only the access you need is…', ['least privilege', 'full access', 'no password'], 0]],
-        bank: ['subnet', 'broadcast', 'least privilege', 'overlap'], frames: [['A ___ is a smaller range of addresses.', 'subnet'], ['The ___ address is the last one in a subnet.', 'broadcast'], ['Two subnets must never ___.', 'overlap'], ['___ means only the access that is needed.', 'least privilege']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"How many usable hosts does a /27 have?","a":["27","30","32","62"],"c":1},
+    {"q":"A segment needs 14 hosts. Which is the smallest subnet that fits?","a":["/26","/27","/28","/29"],"c":2},
+    {"q":"What is the first address of a subnet called?","a":["Broadcast address","Gateway","Network address","MAC address"],"c":2},
+    {"q":"Which control applies least privilege?","a":["Allow all traffic between segments","Deny traffic by default and allow only needed services","Share one Wi-Fi password with everyone","Leave unused switch ports on"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '3.5', title: 'Firewall Rules and Filtering', tagline: 'MAC filtering, choosing and placing firewalls, and writing ACL rules in the right order',
@@ -544,45 +414,12 @@ APN.lesson({
       a: ['A stateless firewall', 'A stateful firewall with only port rules', 'A next-generation firewall (NGFW) at the perimeter', 'MAC filtering on the guest Wi-Fi'], c: 2,
       why: 'Only an NGFW can recognize and filter traffic by application and includes intrusion prevention. Port rules alone cannot tell two apps apart if they use the same ports.' }
   ],
-  teacher: {
-    overview: 'Students control traffic in a segmented LAN. They explain MAC filtering and port security, and how a MAC flooding attack overflows a switch\'s CAM table so the switch fails open. They compare stateless, stateful and next-generation firewalls and choose a placement (perimeter, internal around segments or a DMZ, host-based). They write and order ACL rules (allow 443, 53 and 22 for admins; deny 80, 23 and 21; specific rules first; DENY ALL last) and trace packets using top-down, first-match logic.',
-    objectives: ['Explain how MAC filtering and port security stop unknown devices and MAC flooding.', 'Compare stateless, stateful and next-generation firewalls.', 'Choose a firewall placement: perimeter, internal (including a DMZ) or host-based.',
-      'Trace a packet through an ACL using top-down, first-match order.', 'Write and order ACL rules with specific rules first and DENY ALL last.'],
-    skills: [['Secure', 'choose and place firewalls'], ['Analyze', 'trace packets through an ACL'], ['Configure', 'write ACL rules']],
-    csta: ['3A-NI-06', '3A-NI-05', '3B-NI-04'], cte: ['5.0', '6.0', '11.0'],
-    wida: ['trace a packet aloud with the frame "Rule ___ matches first, so ___."', 'compare two firewall types using the words remember, connection and application', 'write a four-rule ACL with a reason for each rule'],
-    warmup: { title: 'The guest list', scene: { note: 'A party has a bouncer with a list of rules:\n1. Let in anyone on the VIP list.\n2. Let in anyone with a ticket.\n3. Nobody else gets in.\nWhat happens if rule 3 is read first?' },
-      prompt: 'Explain what happens if the rules are read in a different order.', reveal: 'If "nobody else gets in" were read first, nobody would ever get in. Firewall ACLs work the same way: rules are read top to bottom, the first match wins, and the block-everything rule goes last.' },
-    teach: [
-      { kicker: 'MAC filtering', title: 'Approved devices only', cards: [['MAC filtering', 'Approved addresses only'], ['Port security', '1 or 2 MACs per port'], ['MAC flooding', 'Fake MACs overflow the CAM table'], ['Fail open', 'Switch floods every port']], note: 'Remind students that MACs can be spoofed: layer your defenses.' },
-      { kicker: 'Firewalls', title: 'Type and placement', cards: [['Stateless', 'Each packet alone; simple'], ['Stateful', 'Tracks connections; logs'], ['NGFW', '+ intrusion prevention, app filtering'], ['Placement', 'Perimeter, internal/DMZ, host']], note: 'Every scenario needs two answers: type and where.' },
-      { kicker: 'ACLs', title: 'Top down, first match', html: '<p>1 ALLOW 443 → web · 2 ALLOW UDP 53 → DNS · 3 ALLOW 22 from admin · 4 DENY 23 · <b>5 DENY ALL</b></p><p>Specific rules first. DENY ALL last.</p>', note: 'Trace three packets together before the guided practice.' },
-      { kicker: 'Tracing', title: 'Check every field', cards: [['Protocol', 'TCP or UDP?'], ['Source', 'Which segment?'], ['Destination', 'Which server?'], ['Port', '443, 53, 22, 23…']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Allowed or denied?', items: [['Guest → web server, TCP 443', 'Allowed, rule 1'], ['Guest → web server, TCP 22', 'Denied, rule 5'], ['Staff 10.20.1.40 → switch, TCP 22', 'Allowed, rule 3'], ['Anyone → any, TCP 23', 'Denied, rule 4']] },
-    misconceptions: ['"The firewall checks every rule and picks the best one." It stops at the first match.', '"MAC filtering makes a network secure." MACs can be spoofed; it is one layer.', '"Any firewall can block one app and allow another." Only an NGFW filters by application.'],
-    career: 'Firewall administrators and network security engineers write and audit ACLs and firewall policies. Security operations analysts review firewall logs to spot blocked attacks.',
-    exit: { scene: { table: [['Rule', 'Action', 'Traffic'], ['1', 'ALLOW', 'any → web server TCP 443'], ['2', 'DENY', 'any → any TCP 80'], ['3', 'DENY', 'ALL']] },
-      qs: ['A phone opens the web server on TCP 443. Allowed or denied?', 'A laptop opens the web server on TCP 80. Which rule decides?', 'What happens if rule 3 moves to the top?'], a: 'Allowed by rule 1 · rule 2 denies it · everything is blocked.' },
-    classwork: {
-      A: { title: 'Trace the packets', skill: 'Analyze', instr: 'Use the ACL: 1) ALLOW TCP any → 10.20.5.10 port 443. 2) ALLOW UDP any → 10.20.5.53 port 53. 3) ALLOW TCP 10.20.1.0/24 → any port 22. 4) DENY TCP any → any port 23. 5) DENY ALL.', cols: ['Packet', 'Allowed or denied?', 'Which rule?'],
-        rows: [['Guest 10.20.9.15 → 10.20.5.10, TCP 443', 'Allowed', 'Rule 1'], ['Staff 10.20.1.8 → 10.20.5.53, UDP 53', 'Allowed', 'Rule 2'], ['Guest 10.20.9.15 → 10.20.5.10, TCP 22', 'Denied', 'Rule 5'],
-          ['Staff 10.20.1.8 → switch 10.20.0.2, TCP 22', 'Allowed', 'Rule 3'], ['Staff 10.20.1.8 → switch 10.20.0.2, TCP 23', 'Denied', 'Rule 4']] },
-      B: { title: 'Protect the tournament', skill: 'Secure', scene: { table: [['Segment', 'Devices'], ['Players', 'Gaming PCs'], ['Judges', 'Laptops with the score system'], ['Public', 'Live-stream web server'], ['Guests', 'Fans\' phones']] },
-        qs: [['Choose a firewall type and placement for the live-stream web server. Explain.', 3, 'Put the web server in a DMZ behind a stateful firewall or NGFW at the perimeter, with an internal firewall between the DMZ and the Players and Judges segments, so a hacked server cannot reach them.'], ['Write three ACL rules, in order, that let fans reach the stream but not the judges\' score system.', 3, '1) ALLOW TCP Guests → web server port 443. 2) DENY ALL Guests → Judges segment. 3) DENY ALL (bottom). Specific allow first, DENY ALL last.']] },
-      C: { title: 'Fix the ACL', skill: 'Configure', instr: 'Explain what is wrong and how to fix it.',
-        items: [['1 DENY ALL · 2 ALLOW TCP any → web 443', 'DENY ALL at the top blocks everything. Move it to the bottom.'], ['ALLOW TCP any → switches port 23 for management', 'Telnet sends passwords in plain text. Use SSH (port 22) from the admin segment only.'], ['ALLOW ALL from Guests → any', 'Too open: guests can reach internal segments. Allow only the internet (for example, 443 and 53) and deny guest traffic to internal segments.']] },
-      D: [
-        { q: 'In an ACL, which rule is applied?', a: ['The last rule that matches', 'The first rule that matches', 'The most specific rule anywhere', 'Every rule that matches'], c: 1 },
-        { q: 'Which firewall tracks connections and keeps logs?', a: ['Stateless', 'Stateful', 'MAC filter', 'Hub'], c: 1 },
-        { q: 'Where should a public web server go?', a: ['On the staff segment', 'In a DMZ', 'On the guest Wi-Fi', 'In the payroll office'], c: 1 },
-        { q: 'What does a MAC flooding attack overflow?', a: ['The DHCP pool', 'The CAM table', 'The routing table', 'The DNS cache'], c: 1 }
-      ],
-      reflect: ['Why do you think the order of firewall rules causes so many mistakes in real networks? What habit would help you avoid them?', 'Answers vary. Look for first-match logic and a habit such as tracing test packets or always keeping DENY ALL last.'],
-      E: { pics: [['🧱 This allows or denies traffic with rules. It is a…', ['firewall', 'switch', 'cable'], 0], ['📜 An ordered list of allow and deny rules is an…', ['ACL', 'SSID', 'IP'], 0]],
-        bank: ['first', 'DENY ALL', 'DMZ', 'MAC'], frames: [['The ___ rule that matches is applied.', 'first'], ['___ goes at the bottom of the list.', 'DENY ALL'], ['A public web server goes in the ___.', 'DMZ'], ['___ filtering allows only approved devices.', 'MAC']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"In an ACL, which rule is applied?","a":["The last rule that matches","The first rule that matches","The most specific rule anywhere","Every rule that matches"],"c":1},
+    {"q":"Which firewall tracks connections and keeps logs?","a":["Stateless","Stateful","MAC filter","Hub"],"c":1},
+    {"q":"Where should a public web server go?","a":["On the staff segment","In a DMZ","On the guest Wi-Fi","In the payroll office"],"c":1},
+    {"q":"What does a MAC flooding attack overflow?","a":["The DHCP pool","The CAM table","The routing table","The DNS cache"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '3.6', title: 'Fixing a Segmented LAN', tagline: 'Documenting a network, matching evidence to root causes, and fixing and verifying problems',
@@ -658,44 +495,11 @@ APN.lesson({
       a: ['Ask one user if it seems better', 'Ping the file server from a staff laptop, confirm the file share opens, and confirm that a guest device still cannot reach the file server', 'Restart the firewall', 'Check that the Wi-Fi signal is above −70 dBm'], c: 1,
       why: 'A complete verification proves the fix works (staff can ping and open the share) and proves the security still works (guests are still blocked). Then update the document and log.' }
   ],
-  teacher: {
-    overview: 'Students document, diagnose and fix a segmented LAN. They list the parts of a complete network document (labeled diagram, device names and roles, IP scheme with static addresses, segments with rules, update log) and match evidence to root causes and tools: APIPA means DHCP (ipconfig); a gateway or mask that does not match the scheme means wrong static settings; a blocked path means a firewall rule (ping and logs); signal below −70 dBm or noise means weak Wi-Fi (signal analyzer); reboots or under 110 V mean power (power analyzer). They choose fixes, verify internal and external access (including what must stay blocked) and document the result.',
-    objectives: ['Describe the parts of a complete network document and audit one for gaps.', 'Match evidence to the most likely root cause and the tool that confirms it.', 'Choose a solution that fixes the root cause of a segmented LAN problem.',
-      'Verify a fix by testing what should work and what should stay blocked.', 'Write a complete three-part answer: root cause, solution, verification.'],
-    skills: [['Troubleshoot', 'find root causes from evidence'], ['Document', 'audit and update network documentation']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-AP-21'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['explain a diagnosis with the frame "The evidence ___ points to ___."', 'read dBm values aloud and compare them using stronger and weaker', 'write a three-part troubleshooting answer'],
-    warmup: { title: 'What changed?', scene: { note: 'Your phone worked perfectly yesterday.\nToday the music app will not open.\nLast night you installed an update and changed a setting.\nWhere would you look first, and why?' },
-      prompt: 'Write where you would look first and why.', reveal: 'When something that worked stops working, ask what changed. Network teams keep an update log for exactly this reason: most problems start with a change.' },
-    teach: [
-      { kicker: 'Documentation', title: 'What a good document has', cards: [['Diagram', 'Labeled devices and segments'], ['Devices', 'Names and roles'], ['IP scheme', 'Subnets, gateways, pools, statics'], ['Rules and log', 'Firewall rules; who changed what']], note: 'Students audit a deliberately incomplete document.' },
-      { kicker: 'Evidence', title: 'Evidence → root cause → tool', cards: [['169.254', 'DHCP · ipconfig'], ['Wrong gateway/mask', 'Settings · compare to scheme'], ['Blocked path', 'Firewall · ping, logs'], ['Below −70 dBm / under 110 V', 'Wi-Fi · signal analyzer / Power · power analyzer']], note: 'Card sort: evidence cards to cause cards.' },
-      { kicker: 'Fixes', title: 'Fix the root cause', cards: [['DHCP', 'Restart, expand pool, shorten lease'], ['Settings', 'Match the IP scheme'], ['Firewall', 'Reorder or correct rules'], ['Wi-Fi / power', 'Move WAP, avoid EMI / circuit, UPS']], note: 'Every answer: cause + fix + verification.' },
-      { kicker: 'Verify', title: 'Prove it, then write it down', cards: [['ipconfig', 'Right settings'], ['ping', 'Gateway, other segment, internet'], ['Still blocked?', 'Guests cannot reach staff'], ['Document', 'Update the log']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Cause and fix', items: [['Laptop shows 169.254.5.9', 'DHCP: expand pool or restart DHCP'], ['10.0.30.70 in a 10.0.30.0/26 segment', 'Outside the subnet: use .2 to .62'], ['Tablet reads −81 dBm in the back room', 'Weak Wi-Fi: add or move a WAP'], ['Switch reboots, outlet at 103 V', 'Power: dedicated circuit or UPS']] },
-    misconceptions: ['"−80 dBm is stronger than −50 dBm because 80 is bigger." Closer to zero is stronger.', '"Restarting fixed it, so we are done." Restarting often treats the symptom; find and fix the root cause.', '"It works, so verification is done." Also check that blocked paths are still blocked.'],
-    career: 'Network support technicians and NOC (network operations center) analysts diagnose outages in large networks using documentation, logs and tools like signal and power analyzers. Good documentation habits are one of the skills employers value most.',
-    exit: { scene: { paper: 'Camera segment: 10.0.50.0/27, gateway 10.0.50.1\nCamera-4: static 10.0.50.40, gateway 10.0.50.1' },
-      qs: ['What range is the camera segment?', 'What is wrong with Camera-4?', 'How would you verify the fix?'], a: '10.0.50.0 to 10.0.50.31 · .40 is outside the segment; give it a free address in .2 to .30 · ping the gateway and the camera recorder from Camera-4 (or ping Camera-4 from the recorder) and confirm video records.' },
-    classwork: {
-      A: { title: 'Evidence and tools', skill: 'Troubleshoot', instr: 'Write the likely root cause and the tool that confirms it.', cols: ['Evidence', 'Root cause', 'Tool'],
-        rows: [['IP address 169.254.77.3', 'No DHCP address (pool full or DHCP down)', 'ipconfig'], ['Mask 255.255.0.0 in a /24 segment', 'Wrong static settings', 'ipconfig vs. the IP scheme'], ['Gateway answers, server segment does not; log shows DENY', 'Firewall rule', 'ping and the firewall log'],
-          ['Signal −79 dBm at the front desk', 'Weak Wi-Fi', 'Wi-Fi signal analyzer'], ['Router reboots; outlet reads 101 V', 'Power problem', 'Power analyzer']] },
-      B: { title: 'Game day morning', skill: 'Troubleshoot', scene: { table: [['Evidence', 'Reading'], ['Judge-Laptop-3 address', '10.0.30.70 /26 (static)'], ['Judges segment', '10.0.30.0/26, gateway 10.0.30.1'], ['ping 10.0.30.1', 'Request timed out'], ['Other judges\' laptops', 'Working normally']] },
-        qs: [['Identify the root cause using the evidence.', 2, 'The static address 10.0.30.70 is outside the Judges subnet (.0 to .63 for /26), so the laptop is not on the same network as its gateway.'], ['Describe a solution.', 2, 'Change the address to a free address inside the subnet (for example 10.0.30.20, not in use and outside any DHCP pool) or set the laptop to DHCP.'], ['Describe how you would verify the fix and what you would document.', 3, 'Run ipconfig, ping the gateway and the score server; confirm the score system opens. Log the symptom, the wrong address, the new address and the result, and update the IP scheme.']] },
-      C: { title: 'Complete the answer', skill: 'Troubleshoot', instr: 'Each answer is missing a part. Add the missing part.',
-        items: [['"The DHCP pool was full, so I expanded it." (missing: verification)', 'Run ipconfig /renew on an affected laptop, confirm it gets a 10.x address, and ping the gateway and a website.'], ['"I moved the WAP away from the microwave, and I checked the signal." (missing: root cause evidence)', 'The signal dropped below −70 dBm every lunch period when the microwave ran, showing interference.'], ['"The laptop\'s gateway was wrong. I verified with ping." (missing: solution)', 'Changed the gateway to match the IP scheme (or set the laptop back to DHCP).']] },
-      D: [
-        { q: 'Which reading is the weakest Wi-Fi signal?', a: ['−45 dBm', '−60 dBm', '−70 dBm', '−85 dBm'], c: 3 },
-        { q: 'A 169.254 address points to a problem with…', a: ['DHCP', 'DNS', 'Power', 'Firewall rules'], c: 0 },
-        { q: 'Which tool measures voltage at an outlet?', a: ['ipconfig', 'Signal analyzer', 'Power analyzer', 'ping'], c: 2 },
-        { q: 'What should a network update log record?', a: ['Users\' passwords', 'What changed, when, who and why', 'Only the date the network was built', 'The color of each cable'], c: 1 }
-      ],
-      reflect: ['Think of a time something broke for you (a device, an app or a game). How would an update log or documentation have helped you fix it faster?', 'Answers vary. Look for the link between a change and the problem, and how a record of it speeds up the fix.'],
-      E: { pics: [['🔋 A battery that keeps equipment on during an outage is a…', ['UPS', 'WAP', 'VLAN'], 0], ['📶 Wi-Fi strength is measured in…', ['dBm', 'GB', 'volts'], 0]],
-        bank: ['log', 'dBm', 'UPS', 'verify'], frames: [['The update ___ shows what changed.', 'log'], ['A signal of −80 ___ is weak.', 'dBm'], ['A ___ keeps the switch on when the power drops.', 'UPS'], ['After a fix, I always ___ it worked.', 'verify']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which reading is the weakest Wi-Fi signal?","a":["−45 dBm","−60 dBm","−70 dBm","−85 dBm"],"c":3},
+    {"q":"A 169.254 address points to a problem with…","a":["DHCP","DNS","Power","Firewall rules"],"c":0},
+    {"q":"Which tool measures voltage at an outlet?","a":["ipconfig","Signal analyzer","Power analyzer","ping"],"c":2},
+    {"q":"What should a network update log record?","a":["Users' passwords","What changed, when, who and why","Only the date the network was built","The color of each cable"],"c":1}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.APN : globalThis.APN);

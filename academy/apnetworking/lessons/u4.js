@@ -68,45 +68,12 @@ APN.lesson({
       a: ['Only confidentiality was compromised', 'Integrity was compromised by the unauthorized change, which then compromised availability when the pump stopped', 'Only availability was compromised because no data was stolen', 'Nothing was compromised because the account was a real account'], c: 1,
       why: 'An unauthorized change to the settings is an integrity compromise, and the pump stopping is an availability compromise. Because water is critical infrastructure, the impact on the public could be serious.' }
   ],
-  teacher: {
-    overview: 'Students begin Unit 4 by connecting network evidence to the CIA triad. They define confidentiality, integrity and availability, sort evidence from access logs, alerts, error reports, damaged files and outages into the property it shows was compromised, and read a short log in order to find the attack and the evidence of harm. They explain the impacts of unreliable connectivity: delays, errors and lost productivity (worse at peak times), danger in critical infrastructure (emergency services, power, water, healthcare, food supply, military), and financial loss, reputational damage and lost public trust from repeated outages.',
-    objectives: ['Define confidentiality, integrity and availability.', 'Use evidence from logs, alerts and reports to decide which CIA property was compromised.', 'Read a log in order to identify an attack and its result.',
-      'Explain the impacts of unreliable connectivity on people and organizations, including at peak times.', 'Explain why outages in critical infrastructure are especially serious.'],
-    skills: [['Analyze', 'match evidence to the CIA triad'], ['Explain', 'describe the impacts of outages']],
-    csta: ['3A-NI-05', '3A-IC-24', '3B-NI-04'], cte: ['5.0', '6.0', '11.0'],
-    wida: ['explain a piece of evidence with the frame "This shows ___ was compromised because ___."', 'describe an impact using the words delay, lost and trust', 'write a short incident summary with evidence and impact'],
-    warmup: { title: 'Seen, changed or gone?', scene: { note: 'Three things happen to your school locker:\n1. Someone reads your diary.\n2. Someone changes your homework answers.\n3. Someone super-glues the lock shut.\nWhich one is worst? Why?' },
-      prompt: 'Rank the three and explain your ranking to a partner.', reveal: 'Read = confidentiality, changed = integrity, glued shut = availability. Security teams call these the CIA triad, and every incident hurts one or more of them.' },
-    teach: [
-      { kicker: 'CIA triad', title: 'What security protects', cards: [['Confidentiality', 'Only the right people see it'], ['Integrity', 'Accurate, not changed without permission'], ['Availability', 'Works when needed']], note: 'Ask for one school example of each.' },
-      { kicker: 'Evidence', title: 'Seen, changed or unreachable?', cards: [['Confidentiality', 'Unauthorized access, exfiltration, exposed passwords'], ['Integrity', 'Unauthorized changes, logs that disagree, corruption'], ['Availability', 'No access, slow, dropped, high traffic, errors'], ['Sources', 'Logs, alerts, error reports, files, outages']], note: 'Card sort: 12 evidence cards into C, I or A.' },
-      { kicker: 'Logs', title: 'Read the story in order', html: '<p>02:10 Port scan → 02:14 212 failed logins → 02:19 login success → <b>02:23 2.4 GB outbound</b></p><p>The attack, then the harm: <b>exfiltration</b> (confidentiality).</p>', note: 'Point out that the first three lines alone do not prove data left.' },
-      { kicker: 'Impacts', title: 'Why outages matter', cards: [['Everyday', 'Delays, errors, lost productivity'], ['Peak times', 'Worst when demand is highest'], ['Critical infrastructure', 'Lives at risk'], ['Repeated', 'Money, reputation, public trust']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Which property, which impact?', items: [['Student records posted online', 'Confidentiality'], ['Grades changed by an unknown account', 'Integrity'], ['Payment system down on Black Friday', 'Availability; worse at peak time'], ['911 dispatch offline for 20 minutes', 'Availability; critical infrastructure, lives at risk']] },
-    misconceptions: ['"Every attack is a confidentiality problem." Changed data is integrity and outages are availability.', '"An outage is only a problem for the IT team." It costs customers, money, reputation and sometimes safety.', '"A failed login log entry means data was stolen." Look for evidence that data actually left or changed.'],
-    career: 'Security operations center (SOC) analysts and incident responders read logs and alerts, decide what was compromised, and write incident reports for managers. Critical infrastructure security is one of the fastest-growing areas of cybersecurity.',
-    exit: { scene: { log: ['14:02 ERROR  Website: 503 Service Unavailable', '14:03 WARN   Incoming traffic 40x normal', '14:20 ERROR  Checkout page timed out'] },
-      qs: ['Which CIA property is compromised?', 'Name one impact on the business.', 'Why would this be worse at noon on a holiday sale?'], a: 'Availability · lost sales, frustrated customers or reputational damage · more customers are trying to buy at peak time.' },
-    classwork: {
-      A: { title: 'Sort the evidence', skill: 'Analyze', instr: 'Write the CIA property each piece of evidence shows was compromised and explain why.', cols: ['Evidence', 'Property', 'Why'],
-        rows: [['A spreadsheet of employee addresses was emailed to a stranger', 'Confidentiality', 'Data was seen by someone who should not see it'], ['The website shows a fake message after someone edited the home page', 'Integrity', 'Content was changed without permission'], ['Staff cannot log in to email all morning', 'Availability', 'The system did not work when needed'],
-          ['The firewall log and the server log show different times for the same event', 'Integrity', 'Logs that do not match may have been changed'], ['A laptop\'s saved passwords were exported to a USB drive', 'Confidentiality', 'Credentials were exposed']] },
-      B: { title: 'The Saturday morning incident', skill: 'Analyze', scene: { log: ['Sat 09:41  WARN   Register 4 payment timeout', 'Sat 09:43  ERROR  Payment server unreachable from all registers', 'Sat 09:44  ALERT  Store network traffic 30x normal from one guest device', 'Sat 11:52  INFO   Payment server reachable again'] },
-        qs: [['Which CIA property was compromised? Use the log as evidence.', 2, 'Availability: from 09:43 to 11:52 the payment server was unreachable from all registers.'], ['Explain two impacts on the store and its customers.', 3, 'Customers could not pay and left or waited in long lines (lost sales and lost productivity); the outage happened at a peak time; repeated outages could damage the store\'s reputation and customers\' trust.'], ['What does the 09:44 entry suggest about the root cause?', 2, 'One guest device flooding the network suggests the guest Wi-Fi shares the network with the payment system, so guest traffic can overwhelm it.']] },
-      C: { title: 'Explain the impact', skill: 'Explain', instr: 'Explain one impact of each outage on the people involved.',
-        items: [['A school\'s attendance system is down on the first day of school', 'Teachers cannot record attendance, the office does not know who is absent, and student safety checks are delayed.'], ['A power company\'s control network is offline during a heat wave', 'Operators cannot balance the grid, which could lead to blackouts that endanger people who need air conditioning or medical devices.'], ['An online store goes down every Friday night for a month', 'Lost sales each time, angry customers, bad reviews and lost trust, so customers shop elsewhere.']] },
-      D: [
-        { q: 'Which property is compromised when data is changed without permission?', a: ['Confidentiality', 'Integrity', 'Availability', 'Speed'], c: 1 },
-        { q: 'Which is evidence of exfiltration?', a: ['A large transfer to an unknown outside address', 'A normal login during work hours', 'A completed backup', 'A printer running out of paper'], c: 0 },
-        { q: 'Which is critical infrastructure?', a: ['A music streaming app', 'A water treatment plant', 'A video game', 'A shopping website'], c: 1 },
-        { q: 'When is an outage at a store usually worst?', a: ['When the store is closed', 'At its busiest time', 'During inventory counts', 'On a holiday when it is closed'], c: 1 }
-      ],
-      reflect: ['Which kind of compromise (confidentiality, integrity or availability) would bother you most for your own data, and why?', 'Answers vary. Look for a clear choice tied to a personal example and a reason.'],
-      E: { pics: [['🔐 Only the right people can see the data. This is…', ['confidentiality', 'availability', 'speed'], 0], ['⏱️ The system works when you need it. This is…', ['availability', 'integrity', 'privacy'], 0]],
-        bank: ['confidentiality', 'integrity', 'availability', 'log'], frames: [['Stolen data hurts ___.', 'confidentiality'], ['Changed data hurts ___.', 'integrity'], ['A system that is down hurts ___.', 'availability'], ['A ___ lists events with times.', 'log']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which property is compromised when data is changed without permission?","a":["Confidentiality","Integrity","Availability","Speed"],"c":1},
+    {"q":"Which is evidence of exfiltration?","a":["A large transfer to an unknown outside address","A normal login during work hours","A completed backup","A printer running out of paper"],"c":0},
+    {"q":"Which is critical infrastructure?","a":["A music streaming app","A water treatment plant","A video game","A shopping website"],"c":1},
+    {"q":"When is an outage at a store usually worst?","a":["When the store is closed","At its busiest time","During inventory counts","On a holiday when it is closed"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '4.2', title: 'Protocols and the OSI Model', tagline: 'The rules devices follow to find each other, move data and talk, and the layers that organize them',
@@ -176,45 +143,12 @@ APN.lesson({
     { t: 'mc', q: 'AP-style: A video calling application sends audio in real time. Lost audio data is not useful if it arrives late, so the application should not wait to resend it. Which of the following transport protocols best fits this need?', a: ['TCP', 'UDP', 'SMTP', 'ARP'], c: 1,
       why: 'UDP is connectionless and fast with no resends, which fits real-time audio. TCP acknowledges and resends, adding delay. SMTP sends email and ARP finds MAC addresses; neither is a transport protocol.' }
   ],
-  teacher: {
-    overview: 'Students learn the protocols that make networks work and organize them with the OSI and TCP/IP models. They describe protocols that identify (MAC and ARP, IP, DHCP, DNS), package and verify (ICMP, TCP for accuracy, UDP for speed) and interact (HTTP/HTTPS, FTP/SFTP, SMTP, POP3, IMAP). They place devices, units of data and protocols on OSI layers 1 to 7, map OSI to the four TCP/IP layers, and choose bottom-up, top-down or middle-out troubleshooting for a symptom.',
-    objectives: ['Describe what common protocols do: identify, package and verify, or interact.', 'Compare TCP and UDP and choose one for an application.', 'Place devices, units of data and protocols on the correct OSI layer.',
-      'Map the OSI model to the TCP/IP model.', 'Choose a bottom-up, top-down or middle-out troubleshooting approach for a symptom.'],
-    skills: [['Analyze', 'match protocols to their jobs and layers'], ['Troubleshoot', 'choose an approach with the models']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-CS-02'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['explain a protocol with the frame "___ is used for ___ because ___."', 'name the OSI layers in order using numbers and names', 'write a short justification for a troubleshooting approach'],
-    warmup: { title: 'Sending a letter', scene: { note: 'To mail a birthday card you:\nwrite the message, put it in an envelope,\nwrite the address, add a stamp, drop it in a mailbox.\nWhich step would you check first if the card never arrived?' },
-      prompt: 'List the steps and circle the one you would check first.', reveal: 'Each step has its own job, like the layers of the OSI model. When something fails, you check the steps in a smart order: that is troubleshooting with a model.' },
-    teach: [
-      { kicker: 'Identify', title: 'Finding each other', cards: [['MAC and ARP', 'Network card ID; IP → MAC'], ['IP', 'Address for routing'], ['DHCP', 'Automatic IP settings'], ['DNS', 'Name → IP address']], note: 'Hook: ping 8.8.8.8 works but no website loads. Why? (DNS)' },
-      { kicker: 'Move and talk', title: 'Package, verify, interact', cards: [['ICMP', 'ping, traceroute'], ['TCP vs UDP', 'Accuracy vs speed'], ['Web and files', 'HTTP/HTTPS, FTP/SFTP'], ['Email', 'SMTP sends; POP3, IMAP receive']], note: 'Students sort apps into TCP or UDP.' },
-      { kicker: 'Models', title: 'OSI and TCP/IP', html: '<p>1 Physical (bits) · 2 Data link (frames, MAC) · 3 Network (packets, IP) · 4 Transport (segments, TCP/UDP) · 5 to 7 (data)</p><p>TCP/IP: Network access (1 to 2) · Internet (3) · Transport (4) · Application (5 to 7)</p>', note: 'Layer bingo works well here.' },
-      { kicker: 'Troubleshooting', title: 'Pick an approach', cards: [['Bottom-up', 'No connection at all: cables first'], ['Top-down', 'One app fails'], ['Middle-out', 'Start with ping at Layer 3'], ['Match the symptom', 'Justify your choice']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Protocol, layer or approach?', items: [['Turns a name into an IP address', 'DNS'], ['A router works at…', 'Layer 3, network'], ['Live online game', 'UDP'], ['Only one website fails', 'Top-down']] },
-    misconceptions: ['"UDP is unreliable, so it is bad." UDP is the right choice when speed matters more than resending.', '"Switches use IP addresses." Switches forward by MAC address at Layer 2; routers use IP at Layer 3.', '"If ping works, the internet works." Ping uses IP addresses; DNS can still be broken.'],
-    career: 'Network engineers and help desk technicians use the OSI model every day to narrow down problems. Certifications like CompTIA Network+ test the protocols and layers in this lesson.',
-    exit: { scene: { paper: 'A gamer says voice chat cuts out, but file downloads always finish.' },
-      qs: ['Which protocol does voice chat likely use?', 'Which protocol do the downloads likely use?', 'At which OSI layer do both work?'], a: 'UDP · TCP · Layer 4, transport.' },
-    classwork: {
-      A: { title: 'Protocol map', skill: 'Analyze', instr: 'Write what each protocol does and its OSI layer.', cols: ['Protocol or item', 'What it does', 'OSI layer'],
-        rows: [['DNS', 'Turns names into IP addresses', 'Application (7)'], ['TCP', 'Reliable delivery with resends', 'Transport (4)'], ['IP', 'Addresses packets for routing', 'Network (3)'],
-          ['MAC address', 'Identifies a network card on the local network', 'Data link (2)'], ['Ethernet cable', 'Carries bits as signals', 'Physical (1)']] },
-      B: { title: 'One web request, every layer', skill: 'Analyze', scene: { paper: 'A student opens https://www.example-library.org on a school laptop over Wi-Fi.' },
-        qs: [['List the protocols used, from looking up the name to loading the page.', 3, 'DNS finds the IP address; TCP sets up a reliable connection; IP routes the packets; HTTPS requests and encrypts the page; ARP/MAC addresses deliver frames to the router; Wi-Fi radio carries the bits.'], ['The laptop can ping 8.8.8.8 but the page will not load by name. Which protocol is likely failing and which approach would you use?', 3, 'DNS. Middle-out or top-down: Layer 3 already works (ping), so check name resolution (nslookup) and the DNS server setting.']] },
-      C: { title: 'Choose the approach', skill: 'Troubleshoot', instr: 'Choose bottom-up, top-down or middle-out and justify it.',
-        items: [['No device in the library can connect; the switch has no lights', 'Bottom-up: a physical problem (power or cables) is likely.'], ['Only the video app fails; websites and email work', 'Top-down: lower layers work, so start with the app.'], ['A laptop "has no internet" and you do not know why', 'Middle-out: ping the gateway and an internet address first, then go up or down.']] },
-      D: [
-        { q: 'Which protocol turns names into IP addresses?', a: ['DHCP', 'DNS', 'ARP', 'SMTP'], c: 1 },
-        { q: 'Which protocol is best for a live video call?', a: ['TCP', 'UDP', 'FTP', 'POP3'], c: 1 },
-        { q: 'At which OSI layer do routers work?', a: ['Layer 1', 'Layer 2', 'Layer 3', 'Layer 4'], c: 2 },
-        { q: 'Which protocol sends email?', a: ['SMTP', 'IMAP', 'DNS', 'ICMP'], c: 0 }
-      ],
-      reflect: ['Pick an app you use every day. Which protocols do you think it uses, and why would it use TCP or UDP?', 'Answers vary. Look for at least two protocols and a TCP/UDP choice justified by accuracy or speed.'],
-      E: { pics: [['📖 Turns a website name into an IP address:', ['DNS', 'UDP', 'MAC'], 0], ['🎮 A fast protocol with no resends, for games:', ['UDP', 'TCP', 'FTP'], 0]],
-        bank: ['protocol', 'DNS', 'TCP', 'layer'], frames: [['A ___ is a set of rules for communicating.', 'protocol'], ['___ turns names into IP addresses.', 'DNS'], ['___ resends lost data.', 'TCP'], ['A switch works at ___ 2.', 'layer']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which protocol turns names into IP addresses?","a":["DHCP","DNS","ARP","SMTP"],"c":1},
+    {"q":"Which protocol is best for a live video call?","a":["TCP","UDP","FTP","POP3"],"c":1},
+    {"q":"At which OSI layer do routers work?","a":["Layer 1","Layer 2","Layer 3","Layer 4"],"c":2},
+    {"q":"Which protocol sends email?","a":["SMTP","IMAP","DNS","ICMP"],"c":0}
+  ] } }
 });
 APN.lesson({
   id: '4.3', title: 'The Command Line and SFTP', tagline: 'Reading the prompt, moving around with paths, and connecting securely with SSH and SFTP',
@@ -291,45 +225,12 @@ APN.lesson({
       a: ['cd /var/log/rx then get errors.log', 'cd /var/log/rx then put errors.log', 'pwd then put errors.log', 'ls errors.log then exit'], c: 0,
       why: 'Move to the log\'s folder on the server with cd /var/log/rx, then download it with get errors.log. (get /var/log/rx/errors.log also works.) put would upload instead.' }
   ],
-  teacher: {
-    overview: 'Students use the command line like network analysts. They explain why the CLI is used (automation, less overhead, CLI-only devices), read Linux and Windows prompts (user, host, folder, ~ for home, / for root, $ for a normal user), and use pwd, ls, ls -a and cd with absolute and relative paths. They identify the command, options and arguments, and use help and man. They compare SSH (encrypted, port 22) with Telnet (plain text, port 23) and use SFTP (port 22) with get to download and put to upload, while ls, cd and pwd act on the remote side.',
-    objectives: ['Explain why network analysts use a CLI.', 'Read a prompt to identify the user, computer and current folder.', 'Navigate with pwd, ls and cd using absolute and relative paths.',
-      'Identify the command, options and arguments in a command line.', 'Use SSH and SFTP securely, choosing get or put correctly.'],
-    skills: [['Configure', 'use the CLI'], ['Secure', 'choose SSH and SFTP over Telnet and FTP']],
-    csta: ['3A-NI-04', '3A-NI-06', '3A-CS-02'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['read a prompt aloud with the frame "I am ___ on ___ in the folder ___."', 'explain get and put using the words download, upload, my computer and the server', 'write the commands for a short task in order'],
-    warmup: { title: 'Directions without a map', scene: { note: 'A new student asks how to get to the library.\nOne friend says: "Go to the front door, then walk to Room 120."\nAnother says: "From here, go out this door and turn left."\nWhich directions work from anywhere in the school?' },
-      prompt: 'Write which set of directions works from anywhere and why.', reveal: 'Directions from a fixed starting point (the front door) work from anywhere, like an absolute path from /. Directions from "here" only work where you are standing, like a relative path.' },
-    teach: [
-      { kicker: 'The CLI', title: 'Read the prompt', cards: [['user@host', 'Who and which computer'], ['~', 'Home folder'], ['/', 'Root directory'], ['$ or >', 'Linux user / Windows']], note: 'Open a terminal and point to each part of the prompt.' },
-      { kicker: 'Moving around', title: 'pwd, ls, cd', cards: [['pwd', 'Where am I?'], ['ls, ls -a', 'List; include hidden files'], ['cd', 'Change folder; cd .. goes up'], ['Paths', 'Absolute /var/log · relative logs']], note: 'Path scavenger hunt in a prepared folder tree.' },
-      { kicker: 'Commands', title: 'Command, option, argument', html: '<p><b>ls</b> <b>-a</b> <b>/var/log</b></p><p>command · option (dash) · argument (what to act on)</p><p>Stuck? <b>help</b> or <b>man ls</b></p>', note: 'Have students label three command lines.' },
-      { kicker: 'Secure remote', title: 'SSH and SFTP', cards: [['SSH, port 22', 'Encrypted remote session'], ['Telnet, port 23', 'Plain text: never'], ['SFTP get', 'Download to me'], ['SFTP put', 'Upload to the server']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Which command?', items: [['Show where I am', 'pwd'], ['Show hidden files too', 'ls -a'], ['Download backup.zip with SFTP', 'get backup.zip'], ['Open a secure remote session', 'ssh user@host']] },
-    misconceptions: ['"get and put are from the server\'s point of view." They are from yours: you get from the server and put onto it.', '"cd var/log and cd /var/log are the same." The first is relative to where you are; the second starts at the root.', '"SFTP and FTP are the same thing." SFTP runs over SSH and is encrypted; FTP is not.'],
-    career: 'System administrators and network analysts spend much of their day in the CLI: connecting with SSH, collecting logs with SFTP, and automating tasks with scripts.',
-    exit: { scene: { term: { title: 'Terminal', prompt: '$', lines: ['tech@rx-srv:/home/tech$ '] } },
-      qs: ['Which computer is the technician on?', 'Write a command that goes to /var/log using an absolute path.', 'With SFTP, which command uploads notes.txt?'], a: 'rx-srv · cd /var/log · put notes.txt.' },
-    classwork: {
-      A: { title: 'What does it do?', skill: 'Configure', instr: 'Explain what each command does.', cols: ['Command', 'What it does', 'Runs on (local or remote)'],
-        rows: [['pwd', 'Prints the current folder', 'Where the prompt is'], ['ls -a', 'Lists files, including hidden ones', 'Where the prompt is'], ['cd ..', 'Moves up one folder', 'Where the prompt is'],
-          ['sftp> get sales.csv', 'Downloads sales.csv from the server', 'Copies from remote to local'], ['sftp> put fix.txt', 'Uploads fix.txt to the server', 'Copies from local to remote']] },
-      B: { title: 'Collect the evidence', skill: 'Configure', scene: { paper: 'Store server: 10.40.2.15, user analyst\nEvidence: /var/log/pos/register.log\nYour report to upload: incident-notes.txt\nRule: no plain-text protocols.' },
-        qs: [['Write the commands, in order, to connect, download the log and upload your report.', 4, 'sftp analyst@10.40.2.15 → cd /var/log/pos → get register.log → put incident-notes.txt → exit. (get /var/log/pos/register.log also works.)'], ['Explain why you used SFTP instead of FTP or Telnet.', 2, 'SFTP runs over SSH, so the password and the files are encrypted. FTP and Telnet send everything, including the password, in plain text.']] },
-      C: { title: 'Fix the command', skill: 'Configure', instr: 'Explain what is wrong and write the correct command.',
-        items: [['To download report.pdf with SFTP: put report.pdf', 'put uploads. Use get report.pdf.'], ['To manage a switch remotely: telnet 10.0.0.2', 'Telnet is plain text. Use ssh admin@10.0.0.2.'], ['From /home/student, to reach /var/log: cd var/log', 'That is relative and looks for /home/student/var/log. Use cd /var/log.']] },
-      D: [
-        { q: 'What does ~ mean in a Linux prompt?', a: ['The root directory', 'The user\'s home folder', 'An error', 'A hidden file'], c: 1 },
-        { q: 'Which port do SSH and SFTP use?', a: ['21', '22', '23', '80'], c: 1 },
-        { q: 'Which path is absolute?', a: ['logs', '../logs', '/var/log', 'reports/june'], c: 2 },
-        { q: 'In SFTP, which command downloads a file?', a: ['put', 'get', 'cd', 'pwd'], c: 1 }
-      ],
-      reflect: ['Why do you think many network devices have only a CLI and no graphical screen? Give two reasons.', 'Answers vary. Look for low memory and processing needs, remote management over slow links, and automation.'],
-      E: { pics: [['⬇️ In SFTP, this command downloads a file:', ['get', 'put', 'ls'], 0], ['🔐 An encrypted remote session uses…', ['SSH', 'Telnet', 'FTP'], 0]],
-        bank: ['pwd', 'get', 'put', 'SSH'], frames: [['___ shows the folder I am in.', 'pwd'], ['I ___ a file from the server.', 'get'], ['I ___ a file onto the server.', 'put'], ['___ encrypts a remote session.', 'SSH']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What does ~ mean in a Linux prompt?","a":["The root directory","The user's home folder","An error","A hidden file"],"c":1},
+    {"q":"Which port do SSH and SFTP use?","a":["21","22","23","80"],"c":1},
+    {"q":"Which path is absolute?","a":["logs","../logs","/var/log","reports/june"],"c":2},
+    {"q":"In SFTP, which command downloads a file?","a":["put","get","cd","pwd"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '4.4', title: 'Routing Across the Internet', tagline: 'Gateways, NAT, routing tables, metrics, routing protocols and traceroute',
@@ -400,45 +301,12 @@ APN.lesson({
       a: ['The store\'s internal network is causing the delay', 'The delay starts past the store\'s network, between the ISP and the payment processor\'s network, so the store should report it to its ISP or the processor', 'The registers need new network cards', 'The store should restart every register'], c: 1,
       why: 'The store\'s own gateway and the first ISP hops are fast. The jump at hop 4 is outside the store\'s network, so the store should report the hop and timing to whoever owns it.' }
   ],
-  teacher: {
-    overview: 'Students follow data across the internet. They explain that traffic for another network goes to the default gateway and then hop by hop between routers, and that NAT lets many private addresses share one public address and hides internal addresses. They read routing table entries (destination and mask, next hop, interface, metric), choose the lowest-metric route, use the default route 0.0.0.0/0, compare static and dynamic routing, and match RIP (hop count), OSPF and IS-IS (link state, cost) and BGP (policy between ISPs). They read traceroute and tracert output to find where delay starts or replies stop and who owns that hop.',
-    objectives: ['Explain the role of the default gateway and hops in reaching another network.', 'Explain how NAT lets many devices share one public IP address.', 'Read a routing table and choose a route using the lowest metric and the default route.',
-      'Compare RIP, OSPF, IS-IS and BGP.', 'Use traceroute output to find where a delay or failure starts.'],
-    skills: [['Analyze', 'read routing tables and traceroute'], ['Explain', 'describe NAT and routing protocols']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-CS-02'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['explain a route choice with the frame "The router will use ___ because ___."', 'describe a traceroute using the words hop, delay and jump', 'write a short report that names where a delay starts'],
-    warmup: { title: 'Road trip', scene: { note: 'You drive from your school to a stadium 300 miles away.\nThe map app shows two routes:\nRoute A: 5 hours. Route B: 7 hours.\nWhich would you take? What could make the app change its mind?' },
-      prompt: 'Pick a route and name two things that could change the choice.', reveal: 'You pick the route with the lowest cost (time). Traffic jams or a closed road change the costs. Routers do the same with metrics, and routing protocols update them when links get congested or fail.' },
-    teach: [
-      { kicker: 'Leaving home', title: 'Gateway, NAT, hops', cards: [['Different network', 'Send to the default gateway'], ['NAT', 'Many private → one public address'], ['Hides', 'Internal addresses stay private'], ['Hop', 'One router-to-router forward']], note: 'Ask: what address does a website see when you visit from school?' },
-      { kicker: 'Routing tables', title: 'Lowest metric wins', html: '<p>10.8.0.0/16 via 172.16.0.2 · metric <b>20</b> ✔</p><p>10.8.0.0/16 via 172.16.0.6 · metric 110</p><p>0.0.0.0/0 via 203.0.113.1 · default route</p>', note: 'Stress: metric is a cost, not bandwidth.' },
-      { kicker: 'Protocols', title: 'Static and dynamic', cards: [['Static', 'Typed in; does not adapt'], ['RIP', 'Hop count'], ['OSPF, IS-IS', 'Link state, cost'], ['BGP', 'Policy between ISPs']], note: 'Match scenarios to protocols.' },
-      { kicker: 'traceroute', title: 'Find the jump', cards: [['Each row', 'One hop, three times'], ['Jump that stays', 'Delay starts on that link'], ['* * *', 'No reply'], ['Who owns it?', 'Us, the ISP or the destination']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Read the route', items: [['Two routes: metric 15 and 40', 'Metric 15'], ['Destination matches no route but 0.0.0.0/0', 'Default route'], ['traceroute: 2 ms, 9 ms, 10 ms, 160 ms, 165 ms', 'Delay starts between hop 3 and hop 4'], ['Routes between ISPs by policy', 'BGP']] },
-    misconceptions: ['"A higher metric is better." The lowest metric (cost) wins.', '"The default route is always used first." It is used only when nothing more specific matches.', '"A slow traceroute hop is always our problem." Check who owns the hop: our network, the ISP or the destination.'],
-    career: 'Network engineers at ISPs and large companies configure routing protocols like OSPF and BGP. NOC analysts use traceroute daily to find where outages start and who must fix them.',
-    exit: { scene: { table: [['Destination', 'Next hop', 'Metric'], ['10.50.0.0/16', '172.20.0.1', '45'], ['10.50.0.0/16', '172.20.0.5', '12'], ['0.0.0.0/0', '198.51.100.1', '1']] },
-      qs: ['Which next hop is used for 10.50.3.3?', 'Which next hop is used for 1.1.1.1?', 'What does NAT do?'], a: '172.20.0.5 (metric 12) · 198.51.100.1 (default route) · lets many private addresses share one public address and hides them.' },
-    classwork: {
-      A: { title: 'Choose the route', skill: 'Analyze', instr: 'Routing table: 10.8.0.0/16 via 172.16.0.2 (metric 20); 10.8.0.0/16 via 172.16.0.6 (metric 110); 192.168.40.0/24 via 172.16.0.10 (metric 5); 0.0.0.0/0 via 203.0.113.1 (metric 1).', cols: ['Destination', 'Next hop', 'Why'],
-        rows: [['10.8.9.1', '172.16.0.2', 'Matches 10.8.0.0/16; metric 20 is lower than 110'], ['192.168.40.77', '172.16.0.10', 'Matches 192.168.40.0/24'], ['8.8.4.4', '203.0.113.1', 'No specific match, so the default route'],
-          ['10.8.200.5 (after the 172.16.0.2 link fails)', '172.16.0.6', 'The backup route (metric 110) is the only one left'], ['192.168.41.5', '203.0.113.1', 'Not in 192.168.40.0/24, so the default route']] },
-      B: { title: 'A payment\'s journey', skill: 'Analyze', scene: { term: { title: 'Command Prompt', lines: ['>tracert pay.example-processor.com', ' 1     1 ms     1 ms     2 ms  192.168.20.1', ' 2     8 ms     9 ms     8 ms  198.51.100.1', ' 3   210 ms   205 ms   215 ms  198.51.100.45', ' 4   212 ms   208 ms   214 ms  203.0.113.2', ' 5   209 ms   211 ms   213 ms  203.0.113.25'] } },
-        qs: [['Where does the delay start? Use the output.', 2, 'Between hop 2 and hop 3: times jump from about 8 ms to about 210 ms at hop 3 (198.51.100.45) and stay high.'], ['Who most likely owns the hop where the delay starts, and who should the store contact?', 2, 'Hop 3 is inside the ISP\'s network (198.51.100.x, after the store gateway), so the store should contact its ISP with this output.'], ['Explain why the processor sees the store as one address.', 2, 'The store router uses NAT, so every register\'s private address is translated to the store\'s single public address.']] },
-      C: { title: 'Correct the statement', skill: 'Explain', instr: 'Each statement is wrong. Correct it.',
-        items: [['"Routers choose the highest metric."', 'Routers choose the lowest metric (the lowest cost).'], ['"BGP is used inside a small office to count hops."', 'BGP routes between ISPs by policy; RIP counts hops.'], ['"NAT gives each laptop its own public address."', 'NAT lets many laptops share one public address.']] },
-      D: [
-        { q: 'Which route does a router prefer?', a: ['Highest metric', 'Lowest metric', 'Newest route', 'Longest route'], c: 1 },
-        { q: 'What is 0.0.0.0/0?', a: ['A broadcast address', 'The default route', 'A private network', 'A MAC address'], c: 1 },
-        { q: 'Which protocol uses hop count?', a: ['RIP', 'OSPF', 'BGP', 'IS-IS'], c: 0 },
-        { q: 'In traceroute output, what does * * * mean?', a: ['A very fast reply', 'No reply from that hop', 'The destination was reached', 'A NAT address'], c: 1 }
-      ],
-      reflect: ['Think about how a map app reroutes you around traffic. How is that like dynamic routing? How is it different?', 'Answers vary. Look for lowest cost, updates when conditions change, and one difference (for example, routers share routes with each other automatically).'],
-      E: { pics: [['🦘 One forward from router to router is a…', ['hop', 'port', 'frame'], 0], ['🏷️ Many private addresses share one public address with…', ['NAT', 'DNS', 'SSH'], 0]],
-        bank: ['hop', 'metric', 'NAT', 'traceroute'], frames: [['The lowest ___ wins.', 'metric'], ['___ shows every hop on the path.', 'traceroute'], ['___ hides internal addresses.', 'NAT'], ['Each router-to-router forward is a ___.', 'hop']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which route does a router prefer?","a":["Highest metric","Lowest metric","Newest route","Longest route"],"c":1},
+    {"q":"What is 0.0.0.0/0?","a":["A broadcast address","The default route","A private network","A MAC address"],"c":1},
+    {"q":"Which protocol uses hop count?","a":["RIP","OSPF","BGP","IS-IS"],"c":0},
+    {"q":"In traceroute output, what does * * * mean?","a":["A very fast reply","No reply from that hop","The destination was reached","A NAT address"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '4.5', title: 'Monitoring and Defending a Large Network', tagline: 'Threats from inside and out, choosing controls, IDS and IPS, and configuring VLANs',
@@ -510,45 +378,12 @@ APN.lesson({
       a: ['Firewall rules that block traffic from the guest VLAN to the server VLAN', 'A longer DHCP lease time on the guest network', 'A faster internet connection', 'Moving the alerts to a separate log file'], c: 0,
       why: 'The source is in the guest segment. Segmentation with rules that deny guest-to-server traffic stops the attack at its source, before any login attempt reaches the database.' }
   ],
-  teacher: {
-    overview: 'Students defend a large network from the inside out. They connect user misuse, physical threats (tailgating, theft) and lateral movement to their impacts, rank risks by likelihood times impact, and choose cost-effective, scalable policy (AUP, password and access, data handling), physical (fencing, cameras, card readers, vestibules, locked cabinets, cable locks, training) and technical (lockout, least privilege, segmentation, firewalls, monitoring) controls. They compare an IDS (alerts) with an IPS (blocks), sort log entries into threat and performance signs, and configure VLANs: plan, create with ID and name, assign access and trunk ports, and verify with show vlan brief, ping and traceroute.',
-    objectives: ['Match impacts to user misuse, physical threats and lateral movement.', 'Choose cost-effective controls using likelihood times impact.', 'Classify controls as policy, physical or technical.',
-      'Compare an IDS and an IPS and read their alerts for threat and performance signs.', 'Describe the steps to configure and verify VLANs, including access and trunk ports.'],
-    skills: [['Secure', 'choose controls'], ['Analyze', 'read IDS and IPS logs'], ['Configure', 'set up VLANs']],
-    csta: ['3A-NI-05', '3A-NI-06', '3B-NI-04'], cte: ['5.0', '6.0', '11.0'],
-    wida: ['match an impact to a threat with the frame "___ was caused by ___."', 'justify a control using the words likely, impact and cost', 'write the VLAN steps in order with first, next and last'],
-    warmup: { title: 'Locks and lunch money', scene: { note: 'Your school has $1,000 for security this year.\nProblems: phones stolen from the gym, a door that is always propped open,\nand one hacked teacher email last year.\nHow would you spend the money?' },
-      prompt: 'Split the $1,000 and explain your choices to a partner.', reveal: 'Security teams rank problems by how likely they are and how bad they would be, then pick the cheapest controls that work. That is likelihood times impact.' },
-    teach: [
-      { kicker: 'Threats', title: 'Impact → source', cards: [['User misuse', 'Unauthorized access, exposure, disruption'], ['Physical', 'Device access, theft, tampering'], ['Lateral movement', 'Widespread compromise, outages, lost admin control']], note: 'Pairs match impact cards to sources.' },
-      { kicker: 'Controls', title: 'Likelihood × impact', cards: [['Policy', 'AUP, passwords, data handling'], ['Physical', 'Card readers, vestibules, cable locks, training'], ['Technical', 'Lockout, least privilege, VLANs, firewalls, monitoring'], ['Choose', 'Cost-effective and scalable']], note: 'Rank controls for a fictional warehouse.' },
-      { kicker: 'Monitoring', title: 'IDS alerts, IPS blocks', cards: [['Threat signs', 'Failed logins, after hours, bad IPs, scans'], ['Performance signs', 'Spikes, drops, timeouts'], ['IDS', 'Detects and alerts'], ['IPS', 'Inline; blocks']], note: 'Ask the two questions: threat or performance? what next?' },
-      { kicker: 'VLANs', title: 'Plan, create, assign, verify', html: '<p>vlan 10 · name REGISTERS</p><p>Access ports → one VLAN, end devices · Trunk → many VLANs, uplinks</p><p>Verify: <b>show vlan brief</b>, ping, traceroute</p>', note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Name it', items: [['Visitor follows staff through a door', 'Tailgating (physical); vestibule'], ['212 failed logins then success', 'Brute force; account lockout'], ['Watches and alerts only', 'IDS'], ['Switch-to-router link carrying 3 VLANs', 'Trunk port']] },
-    misconceptions: ['"An IDS stops attacks." It only alerts; an IPS blocks.', '"The most expensive control is the best." Pick the control that fits the likelihood and impact at a reasonable cost.', '"Every port on a VLAN switch is a trunk." End devices use access ports; only uplinks are trunks.'],
-    career: 'SOC analysts monitor IDS and IPS alerts around the clock. Physical security specialists and network administrators work together on controls like card readers, cameras and VLANs.',
-    exit: { scene: { log: ['22:41  ALERT  Login to HR server by account "temp-intern" (after hours)', '22:44  ALERT  12 GB transfer from HR server to 203.0.113.77'] },
-      qs: ['Threat or performance sign?', 'Which device would have blocked the transfer automatically: IDS or IPS?', 'Name one policy control that applies.'], a: 'Threat (after-hours access and a large transfer out) · IPS · an access policy (least privilege for temporary accounts), data handling rules or an AUP.' },
-    classwork: {
-      A: { title: 'Choose a control', skill: 'Secure', instr: 'Name the kind of threat and one control that fits. Explain why.', cols: ['Problem', 'Threat type', 'Control and reason'],
-        rows: [['Staff share one login for the point-of-sale system', 'User misuse', 'Password and access policy with unique accounts, so actions can be traced'], ['A visitor walks into the server room', 'Physical', 'Card reader and locked door: only authorized staff enter'], ['Malware spread from one PC to 40 others', 'Lateral movement', 'Segmentation and least privilege limit how far it spreads'],
-          ['Laptops disappear from a classroom cart', 'Physical', 'Cable locks or a locked cart: cheap and directly stops theft'], ['Hundreds of failed logins on the VPN', 'Outside attack (brute force)', 'Account lockout and MFA stop password guessing']] },
-      B: { title: 'Harden the grocery store', skill: 'Configure', scene: { table: [['Device', 'Ports'], ['8 registers', 'fa0/1 to fa0/8'], ['6 staff laptops', 'fa0/9 to fa0/14'], ['Customer Wi-Fi WAP', 'fa0/15'], ['Uplink to router', 'gi0/1']] },
-        qs: [['Describe a VLAN plan with IDs and names for this switch.', 2, 'VLAN 10 REGISTERS (fa0/1 to fa0/8), VLAN 20 STAFF (fa0/9 to fa0/14), VLAN 30 GUEST (fa0/15).'], ['Which ports are access ports and which is a trunk? Explain.', 2, 'fa0/1 to fa0/15 are access ports, each carrying one VLAN to a device. gi0/1 is a trunk because it carries all three VLANs to the router.'], ['How would you verify the configuration?', 2, 'show vlan brief to check port assignments; ping within a VLAN (should work) and from guest to register VLAN (should fail if rules deny it); traceroute between VLANs through the router.']] },
-      C: { title: 'Read the alerts', skill: 'Analyze', instr: 'Decide whether each entry is a threat sign or a performance sign, and what should happen next.',
-        items: [['Port scan from a guest device across the server subnet', 'Threat. Block the device (IPS or firewall) and check the guest segment rules.'], ['Packet drops on the uplink at 4% during peak hours', 'Performance. Check the link\'s capacity and errors; consider upgrading or balancing traffic.'], ['Login from a known malicious IP address', 'Threat. Block the address, reset the account\'s password and check what it accessed.']] },
-      D: [
-        { q: 'Which system blocks attacks inline?', a: ['IDS', 'IPS', 'DHCP', 'DNS'], c: 1 },
-        { q: 'Following someone through a secure door is called…', a: ['Phishing', 'Tailgating', 'Scanning', 'Spoofing'], c: 1 },
-        { q: 'Which is a technical control?', a: ['An acceptable use policy', 'A cable lock', 'Account lockout', 'Security training'], c: 2 },
-        { q: 'Which port carries many VLANs to the router?', a: ['Access port', 'Trunk port', 'Console port', 'Guest port'], c: 1 }
-      ],
-      reflect: ['Which control from this lesson would help your school the most for the least money? Explain using likelihood and impact.', 'Answers vary. Look for a specific control tied to a likely, high-impact problem and its low cost.'],
-      E: { pics: [['🚨 This watches traffic and sends alerts:', ['IDS', 'UPS', 'VLAN'], 0], ['🚪 Following someone through a locked door is…', ['tailgating', 'routing', 'pinging'], 0]],
-        bank: ['IDS', 'IPS', 'VLAN', 'trunk'], frames: [['An ___ sends alerts.', 'IDS'], ['An ___ blocks attacks.', 'IPS'], ['A ___ separates devices on a switch.', 'VLAN'], ['A ___ port carries many VLANs.', 'trunk']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which system blocks attacks inline?","a":["IDS","IPS","DHCP","DNS"],"c":1},
+    {"q":"Following someone through a secure door is called…","a":["Phishing","Tailgating","Scanning","Spoofing"],"c":1},
+    {"q":"Which is a technical control?","a":["An acceptable use policy","A cable lock","Account lockout","Security training"],"c":2},
+    {"q":"Which port carries many VLANs to the router?","a":["Access port","Trunk port","Console port","Guest port"],"c":1}
+  ] } }
 });
 APN.lesson({
   id: '4.6', title: 'IPv6 and Reliable Networks', tagline: 'Why the internet needs IPv6, how to write IPv6 addresses, and how to keep a network available as it grows',
@@ -623,44 +458,11 @@ APN.lesson({
       a: ['Keep one router and one internet link, and use NAT for all new devices', 'Add a secondary router, a backup internet link with failover and UPS power, set up monitoring, and plan IPv6 addressing for the new devices', 'Replace every cable with a faster one', 'Put every device on one flat network for simplicity'], c: 1,
       why: 'Redundant routers, links and power remove single points of failure for payments, monitoring catches problems early, and IPv6 gives room for many new devices.' }
   ],
-  teacher: {
-    overview: 'Students finish the course by designing for the future. They explain why IPv6 is needed (about 4.3 billion IPv4 addresses), describe an IPv6 address (128 bits, 8 hextets in hexadecimal separated by colons, 2^128 addresses, a simpler header), and compress and expand addresses by dropping leading (not trailing) zeros and using :: once for one run of zero hextets. They plan availability for a growing network: redundancy (UPS or generator, secondary router or switch, mobile or satellite backup link, backups), monitoring and alerting, security that protects availability, and documented updates and patches.',
-    objectives: ['Explain why IPv6 is needed and compare it with IPv4.', 'Describe the parts of an IPv6 address.', 'Compress and expand IPv6 addresses correctly.',
-      'Identify single points of failure and choose redundancy to remove them.', 'Plan monitoring, security and documented updates to keep a network available as it grows.'],
-    skills: [['Analyze', 'compress and expand IPv6 addresses'], ['Design', 'plan for availability and growth']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-NI-06'], cte: ['5.0', '4.0', '11.0'],
-    wida: ['explain a compression step with the frame "I drop ___ and replace ___ with ::."', 'name a single point of failure and a backup using the words if, fails and backup', 'write a short availability plan with three improvements'],
-    warmup: { title: 'Running out of numbers', scene: { note: 'Your school gives every student a 3-digit ID number (000 to 999).\nThe school grows to 1,500 students.\nWhat goes wrong? How would you fix it for good?' },
-      prompt: 'Write the problem and your fix. Share with a partner.', reveal: '3 digits allow only 1,000 IDs. The fix is longer IDs. The internet had the same problem with 32-bit IPv4 addresses, and IPv6 uses 128-bit addresses.' },
-    teach: [
-      { kicker: 'IPv6', title: 'Why and what', cards: [['IPv4', '32 bits, ≈4.3 billion addresses'], ['IPv6', '128 bits, 2¹²⁸ addresses'], ['Format', '8 hextets, hexadecimal, colons'], ['Bonus', 'Simpler header']], note: 'Count the hextets and bits of a sample address together.' },
-      { kicker: 'Compression', title: 'Two rules', html: '<p>1. Drop <b>leading</b> zeros: 0db8 → db8 · ff00 stays ff00</p><p>2. One run of zero hextets → <b>::</b> (once)</p><p>2001:0db8:0000:0000:0000:ff00:0042:8329 → <b>2001:db8::ff00:42:8329</b></p>', note: 'Drill: compress and expand 12 addresses.' },
-      { kicker: 'Availability', title: 'Keep it running', cards: [['Redundancy', 'UPS, backup router/switch, backup link, backups'], ['Monitoring', 'Alerts before users call'], ['Security', 'Firewalls, IPS, access control'], ['Patches', 'Tested and documented']], note: 'Ask: if this one thing fails, does the business stop?' },
-      { kicker: 'Growth', title: 'Plan five years ahead', cards: [['Scale', 'Room for VLANs, subnets, IPv6'], ['No single points of failure', 'For critical systems'], ['Cost vs outage', 'Spend where downtime hurts'], ['Document', 'Plans and changes']], note: 'Do the guided practice as a class.' }
-    ],
-    guided: { title: 'Compress, expand, protect', items: [['2001:0db8:0000:0000:0000:0000:0000:0001', '2001:db8::1'], ['fe80::1 expanded', 'fe80:0000:0000:0000:0000:0000:0000:0001'], ['One internet link for a pharmacy', 'Add a backup link with failover'], ['Power flickers at the server room', 'UPS']] },
-    misconceptions: ['"Drop every zero." Only leading zeros are dropped; ff00 keeps its zeros.', '"Use :: wherever there are zeros." It can be used only once.', '"Redundancy means buying two of everything." Add backups where an outage would really hurt.'],
-    career: 'Network architects plan IPv6 rollouts and redundant designs for companies and governments. Site reliability engineers (SREs) design systems to stay available and use monitoring to catch problems early.',
-    exit: { scene: { paper: '2001:0db8:0000:0000:00ab:0000:0000:0000' },
-      qs: ['Compress this address.', 'How many bits are in it?', 'Name one way to remove a single point of failure.'], a: '2001:db8:0:0:ab:: (the longest run of zero hextets, at the end, becomes ::) · 128 · a backup internet link, a second router or switch, or a UPS.' },
-    classwork: {
-      A: { title: 'Compress and expand', skill: 'Analyze', instr: 'Fill in the missing form.', cols: ['Full address', 'Compressed', 'Rule used'],
-        rows: [['2001:0db8:0000:0000:0000:ff00:0042:8329', '2001:db8::ff00:42:8329', 'Drop leading zeros; :: once'], ['fe80:0000:0000:0000:0204:61ff:fe9d:f156', 'fe80::204:61ff:fe9d:f156', 'Drop leading zeros; :: once'], ['2001:0db8:0000:0000:0001:0000:0000:0001', '2001:db8::1:0:0:1', ':: only once; other zeros become 0'],
-          ['2001:0db8:0000:0000:0000:0000:0000:0001', '2001:db8::1', ':: replaces six zero hextets'], ['abcd:0000:0000:0000:0000:0000:0000:1200', 'abcd::1200', 'Trailing zeros stay']] },
-      B: { title: 'The urgent-care clinic plan', skill: 'Design', scene: { table: [['Current setup', 'Note'], ['One internet link', 'Down 3 times last quarter'], ['One router, one switch', 'No spares'], ['No UPS', 'Power flickers in storms'], ['No monitoring', 'Staff call IT when things break'], ['Patches installed "when someone remembers"', 'No records']] },
-        qs: [['Identify two single points of failure and the impact of each.', 2, 'The single internet link (check-in and electronic records stop when it fails); the single router or switch (the whole clinic network stops if it fails); also no UPS (power flickers take everything down).'], ['Describe four improvements, one for each availability area.', 4, 'Redundancy: backup mobile or satellite link with failover, spare or secondary router and switch, UPS. Monitoring: alerts to IT when devices or links fail. Security: firewall and IPS to block floods. Updates: a tested, documented patch schedule.']] },
-      C: { title: 'Fix the mistake', skill: 'Analyze', instr: 'Each compression is wrong. Explain the mistake and write the correct form.',
-        items: [['2001:0db8:0000:0000:0000:ff00:0042:8329 → 2001:db8::ff:42:8329', 'ff00 lost its trailing zeros. Correct: 2001:db8::ff00:42:8329.'], ['2001:0db8:0000:0000:0001:0000:0000:0001 → 2001:db8::1::1', ':: was used twice. Correct: 2001:db8::1:0:0:1.'], ['2001:0db8:00a0:0000:0000:0000:0000:0001 → 2001:db8:a::1', '00a0 becomes a0, not a. Correct: 2001:db8:a0::1.']] },
-      D: [
-        { q: 'How many hextets are in a full IPv6 address?', a: ['4', '6', '8', '16'], c: 2 },
-        { q: 'Which zeros can be dropped in a hextet?', a: ['Leading zeros', 'Trailing zeros', 'All zeros', 'No zeros'], c: 0 },
-        { q: 'How many times can :: appear in one address?', a: ['Once', 'Twice', 'Three times', 'As many as needed'], c: 0 },
-        { q: 'Which change adds redundancy?', a: ['A new Wi-Fi name', 'A backup internet link with failover', 'Brighter monitors', 'Shorter passwords'], c: 1 }
-      ],
-      reflect: ['Think about something you rely on every day (a phone, a bus route, the school Wi-Fi). What is its single point of failure, and what backup would you add?', 'Answers vary. Look for a clearly named single point of failure and a matching backup.'],
-      E: { pics: [['🔢 IPv6 addresses are this many bits long:', ['128', '32', '8'], 0], ['🔋 A backup that takes over when the main part fails is…', ['redundancy', 'a hextet', 'a port'], 0]],
-        bank: ['IPv6', 'hextet', '::', 'redundancy'], frames: [['___ has 128-bit addresses.', 'IPv6'], ['One group of 4 hex digits is a ___.', 'hextet'], ['___ can be used only once.', '::'], ['A backup router adds ___.', 'redundancy']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"How many hextets are in a full IPv6 address?","a":["4","6","8","16"],"c":2},
+    {"q":"Which zeros can be dropped in a hextet?","a":["Leading zeros","Trailing zeros","All zeros","No zeros"],"c":0},
+    {"q":"How many times can :: appear in one address?","a":["Once","Twice","Three times","As many as needed"],"c":0},
+    {"q":"Which change adds redundancy?","a":["A new Wi-Fi name","A backup internet link with failover","Brighter monitors","Shorter passwords"],"c":1}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.APN : globalThis.APN);
