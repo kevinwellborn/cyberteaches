@@ -2,9 +2,7 @@
 // Run: node tools/apcyber/check.js
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), DIR = path.join(ROOT, 'academy/apcyber');
-require(path.join(DIR, 'units.js'));
-fs.readdirSync(path.join(DIR, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(DIR, 'lessons', f)));
-const CY = globalThis.CY; let bad = 0;
+const CY = require('./lessons.js').load(); let bad = 0;   // the FULL lessons with the teacher kit (tools/apcyber/keys/lessons)
 const err = (L, m) => { bad++; console.log(L + ': ' + m) };
 for (const L of CY.LESSONS) {
   if (!CY.OUTLINE.find(o => o.id === L.id)) err(L.id, 'not in CY.OUTLINE');

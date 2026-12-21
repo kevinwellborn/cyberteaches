@@ -1,4 +1,4 @@
-// Builds the AP Cybersecurity Classroom Edition teacher resources from the lesson data (academy/apcyber/lessons/u*.js):
+// Builds the AP Cybersecurity Classroom Edition teacher resources from the full lesson data (tools/apcyber/keys/lessons/u*.js; restore with node tools/apcyber/lessons.js unlock):
 //   academy/resources/apcyber/index.html                         lesson list + pacing
 //   academy/resources/apcyber/lesson-1-1/lesson-plan.html        2-period plan: objectives, CSTA + CA CTE + WIDA, vocabulary, procedure
 //   academy/resources/apcyber/lesson-1-1/slides.html             slides with teacher notes and the CyberTeaches video
@@ -10,9 +10,7 @@
 const fs = require('fs'), path = require('path');
 const { addTag } = require('../video-backup/tag'); // backup videos on slides + lesson plans
 const ROOT = path.join(__dirname, '../..'), APC = path.join(ROOT, 'academy/apcyber'), OUT = path.join(ROOT, 'academy/resources/apcyber'), KEYS = path.join(ROOT, 'tools/apcyber/keys');
-require(path.join(APC, 'units.js'));
-fs.readdirSync(path.join(APC, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'lessons', f)));
-const CY = globalThis.CY;
+const CY = require('../apcyber/lessons.js').load();   // the FULL lessons with the teacher kit (tools/apcyber/keys/lessons, git-ignored)
 const esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const strip = h => String(h).replace(/<[^>]+>/g, '');
 const slug = id => 'lesson-' + id.replace('.', '-');

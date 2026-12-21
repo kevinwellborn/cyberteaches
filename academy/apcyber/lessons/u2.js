@@ -51,41 +51,12 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A company encrypts its customer database. Which part of the CIA triad does this mainly protect?', a: ['Confidentiality', 'Availability', 'Integrity', 'Accountability'], c: 0,
       why: 'Encryption keeps people who are not allowed from reading the data. That protects confidentiality.' }
   ],
-  teacher: {
-    overview: 'Students learn the vocabulary that the rest of the course is built on. They classify attacks by the part of the CIA triad they harm, tell threats from vulnerabilities, rank risks with likelihood and impact, sort controls into managerial, technical and physical, and explain defense in depth.',
-    objectives: ['Classify an attack by its effect on confidentiality, integrity or availability.', 'Distinguish threats, vulnerabilities and risk.', 'Rank risks using likelihood and impact.', 'Classify controls as managerial, technical or physical.', 'Explain defense in depth with an example.'],
-    skills: [['Analyze risk', 'rate risks by likelihood and impact'], ['Mitigate risk', 'choose and layer controls'], ['Detect attacks', 'name what an attack harmed']],
-    csta: ['3A-NI-05', '3A-NI-06', '3A-NI-08'], cte: ['A5.2', 'A5.3', '8.8'],
-    wida: ['classify examples into groups and explain the choice to a partner', 'explain cause and effect: what happens when each part of the CIA triad fails', 'argue which risk to fix first, with evidence from a risk table'],
-    warmup: { title: 'Seen, changed or blocked?', scene: { paper: '1. Someone reads your private messages.\n2. Someone changes your game score to 0.\n3. You can\'t log in to your game for a whole day.' },
-      prompt: 'Which of these would bother you the most? Why?', reveal: 'Each one breaks a different part of the CIA triad: 1 = confidentiality, 2 = integrity, 3 = availability.' },
-    teach: [
-      { kicker: 'Big idea', title: 'The CIA triad', cards: [['Confidentiality', 'Only the right people see it'], ['Integrity', 'It stays correct'], ['Availability', 'It works when needed']], note: 'Quick check: seen = C, changed = I, blocked = A.' },
-      { kicker: 'Analyze risk', title: 'Threat + vulnerability = risk', cards: [['Vulnerability', 'A weakness: unlocked door, old software'], ['Threat', 'Who or what could use it: thief, hacker, flood'], ['Risk', 'Likelihood × impact']], note: 'Example: a house key under the mat (vulnerability) + a burglar (threat).' },
-      { kicker: 'Mitigate risk', title: 'Controls in layers', cards: [['Managerial', 'Policies, training, plans'], ['Technical', 'Firewalls, encryption, MFA'], ['Physical', 'Locks, fences, guards'], ['Defense in depth', 'Many layers, so one failure is not the end']], note: 'Use a castle picture: moat, wall, gate, guards, keep.' }
-    ],
-    guided: { title: 'C, I or A?', items: [['A hacker leaks celebrity photos.', 'Confidentiality'], ['A virus changes numbers in a spreadsheet.', 'Integrity'], ['The school Wi-Fi goes down during a test.', 'Availability'], ['An attacker edits a news site to post fake headlines.', 'Integrity']] },
-    misconceptions: ['"Threat and vulnerability mean the same thing." A threat is who or what; a vulnerability is the weakness.', '"Ransomware is only a confidentiality problem." Its main effect is on availability (and often confidentiality too, if data is stolen).', '"One strong control is enough." Every control can fail; layer them.'],
-    career: 'Risk analysts and GRC (governance, risk and compliance) specialists build risk registers, rate risks by likelihood and impact, and recommend controls to leaders.',
-    exit: { scene: { paper: 'The school\'s gradebook server is in an unlocked closet. Last week a student changed his own grades.' }, qs: ['Which part of the CIA triad was harmed?', 'Name the vulnerability.', 'Name one control.'], a: 'Integrity · the unlocked closet (and weak access control) · a lock on the closet, gradebook permissions, change logs.' },
-    classwork: {
-      A: { title: 'C, I or A?', skill: 'Analyze risk', instr: 'Write which part of the CIA triad each event harms, and the clue word that told you.', cols: ['Event', 'C, I or A?', 'Clue'],
-        rows: [['A hacker steals 5,000 customer emails.', 'Confidentiality', 'steals (seen)'], ['A storm cuts power to the data center for a day.', 'Availability', 'cuts power (blocked)'], ['Malware changes the amounts on bank transfers.', 'Integrity', 'changes'], ['A website is flooded with fake traffic and goes down.', 'Availability', 'goes down'], ['An employee reads salary files she should not see.', 'Confidentiality', 'reads']] },
-      B: { title: 'Rank the risks', skill: 'Analyze risk', scene: { table: [['Risk', 'Likelihood', 'Impact'], ['1. Stolen staff password from phishing', 'High', 'High'], ['2. Projector bulb burns out', 'Medium', 'Low'], ['3. Fire in the server room', 'Low', 'High'], ['4. Student guesses a weak Wi-Fi password', 'High', 'Medium']] },
-        qs: [['Rank the four risks from highest to lowest. Explain your top choice.', 3, '1, 4, 3, 2 (3 and 4 can be argued). Phishing is both likely and high impact.'], ['Pick one risk and name one managerial, one technical and one physical control for it.', 3, 'Example for risk 1: training (managerial), MFA (technical), locked server room (physical, less direct). Accept reasonable answers.']] },
-      C: { title: 'Threat or vulnerability?', skill: 'Analyze risk', instr: 'Name the threat and the vulnerability in each story.',
-        items: [['A burglar gets in through a broken back window.', 'Threat: the burglar. Vulnerability: the broken window.'], ['A hacker breaks into a website that never got a security update.', 'Threat: the hacker. Vulnerability: the missing update.'], ['A flood ruins servers kept in the basement.', 'Threat: the flood. Vulnerability: servers stored in the basement.']] },
-      D: [
-        { q: 'An attacker floods a school\'s website with traffic so students cannot reach it. Which security goal is most affected?', a: ['Availability', 'Confidentiality', 'Integrity', 'Non-repudiation'], c: 0 },
-        { q: 'Which statement best describes a vulnerability?', a: ['A weakness that could be exploited', 'A person who attacks systems', 'A control that stops attacks', 'The cost of an attack'], c: 0 },
-        { q: 'A security team rates a risk as very likely but with very low impact. Compared with a risk that is likely and has high impact, it should usually be…', a: ['handled after the higher risk', 'handled first', 'ignored forever', 'given the same priority'], c: 0 },
-        { q: 'Which is an example of a managerial control?', a: ['A written acceptable use policy', 'A firewall', 'A door lock', 'Disk encryption'], c: 0 }
-      ],
-      reflect: ['Why is defense in depth better than one very strong control?', 'Any single control can fail or be bypassed. With layers, another control still protects the data when one fails.'],
-      E: { pics: [['🔒 Only the right people can see the data. This is…', ['confidentiality', 'availability', 'a threat'], 0], ['🚪 An unlocked door is a…', ['vulnerability', 'firewall', 'password'], 0]],
-        bank: ['integrity', 'availability', 'threat', 'risk'], frames: [['A changed grade harms ___.', 'integrity'], ['A website that is down harms ___.', 'availability'], ['A hacker is a ___.', 'threat'], ['___ = likelihood × impact.', 'risk']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+    {"q":"An attacker floods a school's website with traffic so students cannot reach it. Which security goal is most affected?","a":["Availability","Confidentiality","Integrity","Non-repudiation"],"c":0},
+    {"q":"Which statement best describes a vulnerability?","a":["A weakness that could be exploited","A person who attacks systems","A control that stops attacks","The cost of an attack"],"c":0},
+    {"q":"A security team rates a risk as very likely but with very low impact. Compared with a risk that is likely and has high impact, it should usually be…","a":["handled after the higher risk","handled first","ignored forever","given the same priority"],"c":0},
+    {"q":"Which is an example of a managerial control?","a":["A written acceptable use policy","A firewall","A door lock","Disk encryption"],"c":0}
+  ] } }
 });
 
 CY.lesson({
@@ -134,42 +105,12 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A small device that looks like a USB drive acts like a keyboard and types commands when plugged in. What is the best way to reduce this risk?', a: ['Block unknown USB devices and train staff never to plug in found devices', 'Use a longer Wi-Fi password', 'Add more monitors', 'Turn off the screen saver'], c: 0,
       why: 'Device control (blocking unapproved USB devices) plus training stops a malicious USB device from running commands.' }
   ],
-  teacher: {
-    overview: 'Students explore how attackers get physical access to people, buildings and devices: tailgating and piggybacking, impersonation, shoulder surfing, dumpster diving, theft, malicious USB devices, badge cloning and unattended computers. They connect each attack to the CIA triad and explain why physical access can defeat digital controls.',
-    objectives: ['Explain why physical access can defeat digital security.', 'Identify tailgating, piggybacking, impersonation, shoulder surfing and dumpster diving.', 'Describe physical attacks on devices: theft, malicious USB devices, badge cloning, unattended computers.', 'Find physical vulnerabilities in a described space.'],
-    skills: [['Detect attacks', 'recognize physical attack techniques'], ['Analyze risk', 'find physical weaknesses in a space'], ['Mitigate risk', 'suggest a fix for each weakness']],
-    csta: ['3A-NI-05', '3A-NI-06'], cte: ['A5.2', 'A5.3', '8.8'],
-    wida: ['describe a space using location words (next to, behind, inside)', 'explain how an attack works with sequence words (first, then, finally)', 'argue which weakness is the most serious, with a reason'],
-    warmup: { title: 'Hold the door?', scene: { paper: 'You badge into the school\'s staff entrance. A friendly adult with a coffee and a laptop bag says, "Thanks! Forgot my badge again." and walks in behind you.' },
-      prompt: 'What would you do? What could go wrong?', reveal: 'This is tailgating (or piggybacking if you hold the door). Politely ask them to check in at the front office. Being helpful is exactly what the attacker counts on.' },
-    teach: [
-      { kicker: 'Big idea', title: 'If they can touch it, they can own it', html: '<p>Physical access can defeat passwords, firewalls and antivirus.</p><p>An attacker in the server room can unplug, steal or add a device.</p>', note: 'Ask: what could someone do in 5 minutes alone with an unlocked teacher laptop?' },
-      { kicker: 'Attacks on places', title: 'Getting inside', cards: [['Tailgating', 'Following someone in without permission'], ['Piggybacking', 'Being let in on purpose'], ['Impersonation', 'Fake uniform, clipboard or story'], ['Shoulder surfing', 'Watching someone type'], ['Dumpster diving', 'Reading the trash']], note: 'Many of these are social engineering in person.' },
-      { kicker: 'Attacks on devices', title: 'Hands on the hardware', cards: [['Theft', 'Laptops, phones and drives'], ['Malicious USB', 'Baiting; devices that act like keyboards'], ['Badge cloning', 'Copying contactless cards'], ['Unattended devices', 'Logged in and left alone']], note: 'Connect to CIA: theft of an unencrypted laptop harms confidentiality.' }
-    ],
-    guided: { title: 'Name the attack', items: [['Someone reads a PIN at the ATM over your shoulder.', 'Shoulder surfing'], ['A fake delivery driver asks to drop a package in the server room.', 'Impersonation'], ['A worker holds the door for a stranger on purpose.', 'Piggybacking'], ['Printed passwords are found in the recycling.', 'Dumpster diving']] },
-    misconceptions: ['"Cybersecurity is only about computers." Doors, trash and people are part of it.', '"Tailgating and piggybacking are different attacks with different goals." The difference is only whether the insider knowingly lets them in.', '"A found USB drive is safe if you just look at the files." Plugging it in can be enough to run an attack.'],
-    career: 'Physical penetration testers are hired (with written permission) to test whether they can get into buildings, and security consultants write up what they find.',
-    exit: { scene: { paper: 'At a hospital, a man in scrubs follows a nurse through a badge door, finds an empty computer still logged in, and plugs in a USB drive.' }, qs: ['Name two physical attacks in this story.', 'Name one fix.'], a: 'Tailgating, unattended logged-in computer, malicious USB · auto screen lock, challenge people without badges, block USB devices.' },
-    classwork: {
-      A: { title: 'Name the physical attack', skill: 'Detect attacks', instr: 'Write the attack (tailgating, piggybacking, impersonation, shoulder surfing, dumpster diving, theft, malicious USB or badge cloning) and what the attacker could get.', cols: ['Scenario', 'Attack', 'What could they get?'],
-        rows: [['A stranger walks into the staff lounge right behind a teacher who never noticed.', 'Tailgating', 'Access to staff areas and computers'], ['Someone in "phone company" clothes asks to see the network closet.', 'Impersonation', 'Physical access to network equipment'],
-          ['A thief grabs a laptop bag from a car.', 'Theft', 'Data on the laptop'], ['A hidden reader copies badges at a crowded event.', 'Badge cloning', 'A working copy of a badge'], ['Old reports with student IDs are in the outdoor recycling bin.', 'Dumpster diving', 'Names and ID numbers']] },
-      B: { title: 'Walk the office', skill: 'Analyze risk', scene: { paper: 'Main office, 12:15 p.m.\n· The workroom door to the server closet is propped open.\n· A sticky note on the principal\'s monitor says "Pwd: Tigers#1".\n· A visitor without a badge is waiting by the copier.\n· Printed attendance lists are in the recycling bin.\n· The office manager\'s computer is unlocked; she is at lunch.' },
-        qs: [['List four physical weaknesses.', 4, 'Propped server closet door; password on a sticky note; visitor without a badge; sensitive papers in recycling; unlocked unattended computer.'], ['Which one is most serious? Why?', 2, 'Accept a reasoned answer, for example the open server closet: it gives access to equipment that holds everyone\'s data.']] },
-      C: { title: 'What should they do?', skill: 'Mitigate risk', instr: 'Write the safest action.',
-        items: [['A student finds a USB drive labeled "Test Answers" in the hallway.', 'Do not plug it in. Give it to a teacher or IT.'], ['A worker with no badge asks you to let him into the server room "to fix the Wi-Fi."', 'Do not let him in. Send him to the front office to check in and be escorted.'], ['You need to throw away old printouts with student names.', 'Shred them instead of putting them in the trash or recycling.']] },
-      D: [
-        { q: 'An employee holds a secure door open for a visitor who does not have a badge. Which attack does this allow?', a: ['Piggybacking', 'Dumpster diving', 'Phishing', 'Badge cloning'], c: 0 },
-        { q: 'Why is physical security important to cybersecurity?', a: ['Physical access can bypass many digital controls', 'Physical security replaces passwords', 'Attackers never use physical methods', 'It only matters for banks'], c: 0 },
-        { q: 'An attacker searches a company\'s trash for printed network diagrams. This is…', a: ['Dumpster diving', 'Shoulder surfing', 'Tailgating', 'Malware'], c: 0 },
-        { q: 'Which control best reduces the impact of a stolen laptop?', a: ['Full-disk encryption', 'A bigger screen', 'A faster processor', 'A desktop wallpaper policy'], c: 0 }
-      ],
-      reflect: ['Why do physical attacks like tailgating often work on friendly, helpful people?', 'Attackers count on politeness: people hold doors and help with boxes. Being helpful feels right, so people do not question it.'],
-      E: { pics: [['🚪🚶 Following someone through a locked door is…', ['tailgating', 'encryption', 'a backup'], 0], ['🗑️📄 Looking in the trash for passwords is…', ['dumpster diving', 'a firewall', 'availability'], 0]],
-        bank: ['shred', 'badge', 'USB', 'lock'], frames: [['I ___ papers with names on them.', 'shred'], ['Every visitor needs a ___.', 'badge'], ['I never plug in a found ___ drive.', 'USB'], ['I ___ my computer when I walk away.', 'lock']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+    {"q":"An employee holds a secure door open for a visitor who does not have a badge. Which attack does this allow?","a":["Piggybacking","Dumpster diving","Phishing","Badge cloning"],"c":0},
+    {"q":"Why is physical security important to cybersecurity?","a":["Physical access can bypass many digital controls","Physical security replaces passwords","Attackers never use physical methods","It only matters for banks"],"c":0},
+    {"q":"An attacker searches a company's trash for printed network diagrams. This is…","a":["Dumpster diving","Shoulder surfing","Tailgating","Malware"],"c":0},
+    {"q":"Which control best reduces the impact of a stolen laptop?","a":["Full-disk encryption","A bigger screen","A faster processor","A desktop wallpaper policy"],"c":0}
+  ] } }
 });
 
 CY.lesson({
@@ -220,41 +161,12 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A company wants to discourage break-ins at night and also have evidence if one happens. Which single control best does both?', a: ['Visible security cameras that record', 'A clean desk policy', 'A longer password policy', 'Encrypted email'], c: 0,
       why: 'Visible cameras deter people who see them, and the recordings detect and document what happened.' }
   ],
-  teacher: {
-    overview: 'Students design layered physical security for a building: perimeter controls (fences, lighting, bollards), entry controls (badges, guards, visitor processes), sensitive rooms (locks, access control vestibules, cameras), and device protection (cable locks, locked racks). They classify controls by function (deterrent, preventive, detective, corrective) and apply least privilege to physical access.',
-    objectives: ['Describe physical controls for each zone of a building.', 'Classify controls as deterrent, preventive, detective or corrective.', 'Explain how an access control vestibule prevents tailgating.', 'Apply least privilege to physical access.', 'Recommend controls for a server room or classroom.'],
-    skills: [['Mitigate risk', 'choose controls for each zone'], ['Analyze risk', 'compare controls by what they do'], ['Detect attacks', 'pick controls that notice intrusions']],
-    csta: ['3A-NI-06', '3A-NI-07', '3A-NI-08'], cte: ['A5.2', 'A5.3', '2.6'],
-    wida: ['describe a building plan with location and order words', 'explain the purpose of a control: "A ___ stops ___ because ___."', 'argue for a design choice and respond to a partner\'s idea'],
-    warmup: { title: 'Protect the cookie jar', scene: { paper: 'You have a jar of cookies at home that your little brother keeps stealing.\nList 3 things you could do to protect it.' },
-      prompt: 'Write your three ideas. Then sort them: does each one discourage, stop, notice, or fix?', reveal: 'Example: a "Do not touch" note (deterrent), a lock box (preventive), a camera (detective), buying more cookies (corrective). Buildings use the same four ideas.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Secure in layers', cards: [['Perimeter', 'Fence, gate, lighting, bollards'], ['Entrance', 'Badges, guards, visitor check-in'], ['Sensitive rooms', 'Locks, vestibules, cameras'], ['Devices', 'Cable locks, locked racks, encryption']], note: 'Draw the zones as rings, like an onion. The server room is the center.' },
-      { kicker: 'Control types', title: 'Deter, prevent, detect, correct', cards: [['Deterrent', 'Signs, lights'], ['Preventive', 'Locks, fences, vestibules'], ['Detective', 'Cameras, alarms, logs'], ['Corrective', 'Repairs, restores, new locks']], note: 'A visible camera is both a deterrent and a detective control.' },
-      { kicker: 'Mitigate risk', title: 'Vestibules and least privilege', html: '<p><b>Access control vestibule:</b> door 2 opens only after door 1 closes. One person at a time.</p><p><b>Least privilege:</b> each badge opens only the doors its owner needs.</p>', note: 'Ask: which doors should a student ID open? A custodian? The IT manager?' }
-    ],
-    guided: { title: 'Which type of control?', items: [['A barbed wire fence', 'Preventive'], ['"Beware of dog" sign', 'Deterrent'], ['A motion sensor that alerts a guard', 'Detective'], ['Rebuilding a damaged door with a stronger one', 'Corrective']] },
-    misconceptions: ['"A camera stops attacks." A camera deters and detects; it does not physically prevent entry.', '"Everyone should have access everywhere in case of emergencies." Least privilege still applies; emergencies use special procedures.', '"Physical security is only for big companies." Schools protect server closets, records and devices too.'],
-    career: 'Physical security managers and facility security officers design building access, manage badge systems and guards, and run security audits.',
-    exit: { scene: { paper: 'Your school\'s server closet is in a hallway students use. It has a regular key lock, and five different teachers have keys.' }, qs: ['Name one weakness.', 'Recommend two controls.'], a: 'Too many keys / students nearby / no logging · badge reader for IT only (least privilege), camera, locked rack, move or alarm the room.' },
-    classwork: {
-      A: { title: 'Classify the control', skill: 'Mitigate risk', instr: 'Write the control type (deterrent, preventive, detective or corrective) and whether it is physical or managerial.', cols: ['Control', 'Type', 'Physical or managerial?'],
-        rows: [['Bright lights in the parking lot', 'Deterrent', 'Physical'], ['A badge reader on the IT office door', 'Preventive', 'Physical'], ['Reviewing camera footage each morning', 'Detective', 'Managerial (process)'], ['A rule that visitors are escorted at all times', 'Preventive', 'Managerial'], ['Replacing a broken window with safety glass', 'Corrective', 'Physical']] },
-      B: { title: 'Secure the server room', skill: 'Mitigate risk · Analyze risk', scene: { paper: 'Floor plan notes:\n· Server room is next to the student entrance.\n· One wooden door with a key lock; 9 staff have keys.\n· No camera. Window faces the bike racks.\n· The room gets very hot in the afternoon.' },
-        qs: [['List three weaknesses in this server room.', 3, 'Next to the student entrance; key lock with 9 key holders; no camera; window to the outside; overheating (availability).'], ['Recommend four controls and name the type of each one.', 4, 'Example: badge reader for IT only (preventive, least privilege), camera (detective/deterrent), cover or secure the window (preventive), proper cooling (availability), locked racks (preventive).']] },
-      C: { title: 'Least privilege', skill: 'Mitigate risk', instr: 'Write which areas each person\'s badge should open, and one area it should not.',
-        items: [['A science teacher', 'Opens: her classroom, the staff lounge, the science storage room. Not: the server room.'], ['A custodian on the night shift', 'Opens: the hallways and rooms they clean, during their shift. Not: locked records rooms or the server racks.'], ['The district network technician', 'Opens: the server room and network closets. Not: student records offices unless needed.']] },
-      D: [
-        { q: 'Which control is designed mainly to prevent tailgating into a secure area?', a: ['Access control vestibule', 'Security awareness poster', 'Camera recording', 'Visitor sign-in sheet only'], c: 0 },
-        { q: 'A security camera that records an intruder is primarily a…', a: ['Detective control', 'Corrective control', 'Managerial control', 'Compensating password'], c: 0 },
-        { q: 'Giving employees badge access only to the rooms they need for their job is an example of…', a: ['Least privilege', 'Defense in depth', 'Social engineering', 'Availability'], c: 0 },
-        { q: 'Which is a deterrent control?', a: ['A warning sign about guard dogs', 'Restoring from a backup', 'A locked door', 'An intrusion alarm log'], c: 0 }
-      ],
-      reflect: ['Why should a server room have several layers of physical protection instead of one strong lock?', 'If one layer fails (a lost key, a propped door), the other layers still protect the servers. That is defense in depth.'],
-      E: { pics: [['🔒 A lock on a door is a…', ['preventive control', 'detective control', 'threat'], 0], ['📹 A camera that records is a…', ['detective control', 'password', 'vestibule'], 0]],
-        bank: ['badge', 'escort', 'shred', 'fence'], frames: [['A ___ goes around the parking lot.', 'fence'], ['I tap my ___ to open the door.', 'badge'], ['Staff ___ visitors in the building.', 'escort'], ['We ___ old papers.', 'shred']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+    {"q":"Which control is designed mainly to prevent tailgating into a secure area?","a":["Access control vestibule","Security awareness poster","Camera recording","Visitor sign-in sheet only"],"c":0},
+    {"q":"A security camera that records an intruder is primarily a…","a":["Detective control","Corrective control","Managerial control","Compensating password"],"c":0},
+    {"q":"Giving employees badge access only to the rooms they need for their job is an example of…","a":["Least privilege","Defense in depth","Social engineering","Availability"],"c":0},
+    {"q":"Which is a deterrent control?","a":["A warning sign about guard dogs","Restoring from a backup","A locked door","An intrusion alarm log"],"c":0}
+  ] } }
 });
 
 CY.lesson({
@@ -305,40 +217,11 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Badge logs show an employee\'s badge opening the data center every night at 1 a.m., but the employee works days and has not lost the badge. What should the security team do first?', a: ['Compare camera footage with the badge logs and talk to the employee', 'Ignore it because the badge is valid', 'Delete the logs to save space', 'Give the employee a second badge'], c: 0,
       why: 'Investigate with more evidence: the camera shows who used the badge, and the employee can confirm whether the badge was cloned or lent.' }
   ],
-  teacher: {
-    overview: 'Students act as security analysts reviewing physical evidence: badge logs, camera notes, alarms, visitor logs and tamper-evident seals. They find anomalies (after-hours entries, repeated denials, impossible travel, tailgating), decide which events should trigger alerts, and explain why detective controls only work when someone reviews the evidence.',
-    objectives: ['Identify detective physical controls and the evidence they create.', 'Find anomalies in badge and visitor logs.', 'Correlate two sources of evidence (camera and badge log).', 'Decide which events should create alerts.', 'Describe the first steps of responding to a physical alarm.'],
-    skills: [['Detect attacks', 'find anomalies in logs'], ['Analyze risk', 'decide which events matter most'], ['Mitigate risk', 'set alert rules and response steps']],
-    csta: ['3A-NI-05', '3A-NI-06', '3B-DA-05'], cte: ['A5.2', 'A5.3', '8.8'],
-    wida: ['describe a log entry using time and sequence words', 'explain an anomaly: "This is unusual because ___."', 'argue a conclusion using two pieces of evidence'],
-    warmup: { title: 'Who ate the cake?', scene: { paper: 'Kitchen camera: 2:10 a.m., someone opens the fridge.\nDoor log: back door opened 2:05 a.m.\nYour sister\'s phone: unlocked at 2:03 a.m.\nYour dog: asleep on the couch all night.' },
-      prompt: 'Who do you think ate the cake? What evidence do you trust most?', reveal: 'Putting several sources together (correlating evidence) tells the story better than one source alone. Security teams do the same with badge logs and cameras.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Detective controls create evidence', cards: [['Badge logs', 'Who, which door, when'], ['Cameras', 'What actually happened'], ['Alarms and sensors', 'Door forced, held open, glass break'], ['Tamper-evident seals', 'Shows if it was opened'], ['Visitor logs', 'Who visited whom']], note: 'Detection matters because prevention can always fail.' },
-      { kicker: 'Detect attacks', title: 'What breaks the pattern?', cards: [['Odd hours', '3 a.m., holidays'], ['Impossible travel', 'Two places one minute apart'], ['Repeated denials', 'Someone trying badges'], ['Mismatch', 'Two people on camera, one swipe']], note: 'Model reading a log line by line: time, badge, door, result.' },
-      { kicker: 'Mitigate risk', title: 'Someone has to look', html: '<p>Evidence nobody reviews is just storage.</p><ul class="big"><li>Set <b>alerts</b> for unusual events</li><li><b>Review</b> logs regularly</li><li><b>Preserve</b> evidence for investigations</li></ul>', note: 'Ask students what alert rules they would write for the school.' }
-    ],
-    guided: { title: 'Normal or investigate?', items: [['Custodian badge at 6 p.m. on a school day', 'Normal (their shift)'], ['Principal badge at the server room at 2 a.m.', 'Investigate'], ['Same badge at two buildings one minute apart', 'Investigate: possible clone'], ['Broken tamper seal on a network switch', 'Investigate']] },
-    misconceptions: ['"Cameras stop break-ins." They deter and record, but someone has to review them or get alerts.', '"A granted badge entry means the right person entered." Badges can be lent, stolen or cloned; correlate with video.', '"Detective controls are less important than preventive ones." Both are needed; prevention fails sometimes.'],
-    career: 'Security operations center (SOC) analysts and physical security officers monitor alarms and camera feeds, review access logs and start incident response.',
-    exit: { scene: { log: ['22:47  1088 K. Diaz  Records room  DENIED', '22:48  1088 K. Diaz  Records room  DENIED', '22:52  1088 K. Diaz  Records room  GRANTED'] }, qs: ['What is suspicious here?', 'What should the security team do next?'], a: 'Late at night, two denials then a grant (maybe guessing a PIN or a borrowed badge) · check camera video, ask K. Diaz, set an after-hours alert for the records room.' },
-    classwork: {
-      A: { title: 'What evidence does it make?', skill: 'Detect attacks', instr: 'For each detective control, write what evidence it creates and one attack it could help detect.', cols: ['Detective control', 'Evidence it creates', 'Attack it can detect'],
-        rows: [['Badge reader log', 'Who opened which door, and when', 'Badge used after hours, cloned badge'], ['Security camera (CCTV)', 'Video of people and events', 'Tailgating, theft'], ['Door-held-open alarm', 'An alert when a door stays open', 'Tailgating, propped door'], ['Tamper-evident seal', 'A broken or peeled seal', 'Someone opened a device or box'], ['Visitor log', 'Visitor names, host, times in and out', 'A visitor who never signed out']] },
-      B: { title: 'Investigate the badge log', skill: 'Detect attacks · Analyze evidence', scene: { log: ['TIME   BADGE  NAME       DOOR           RESULT', '07:50  2001   P. Okafor  Main entrance  GRANTED', '01:12  2014   L. Chen    Server room    GRANTED', '10:05  2020   D. Silva   Lab 3          DENIED', '10:05  2020   D. Silva   Lab 3          DENIED', '10:06  2020   D. Silva   Lab 3          DENIED', '13:40  2014   L. Chen    North campus   GRANTED', '13:41  2014   L. Chen    South campus   GRANTED', '16:30  2001   P. Okafor  Main entrance  GRANTED'] },
-        qs: [['Which lines are suspicious? Explain each one.', 3, '01:12 server room (after hours); three denials for D. Silva at Lab 3 (trying to get in without access); L. Chen at two campuses one minute apart (impossible travel, cloned badge).'], ['What should the security team do next?', 3, 'Check the camera video for those times, talk to the badge owners, disable or replace badge 2014, and set alerts for after-hours server room access.']] },
-      C: { title: 'Write an alert rule', skill: 'Detect attacks', instr: 'Write a rule that would send an alert for each situation.',
-        items: [['Someone enters the server room at night.', 'Alert when the server room door opens between 7 p.m. and 6 a.m.'], ['Someone tries a door again and again.', 'Alert after 3 denied attempts at the same door within 5 minutes.'], ['A door is propped open.', 'Alert when a secure door stays open longer than 30 seconds.']] },
-      D: [
-        { q: 'The same badge opens doors at two buildings 20 miles apart one minute apart. What is the most likely explanation?', a: ['The badge was cloned', 'The reader is slow', 'The employee drove fast', 'The log is normal'], c: 0 },
-        { q: 'A tamper-evident seal on a server case is torn. What does this tell you?', a: ['Someone may have opened the case', 'The server is overheating', 'The badge reader failed', 'Nothing important'], c: 0 },
-        { q: 'Why do cameras and logs need someone to review them or send alerts?', a: ['Evidence only helps if someone notices it', 'Cameras stop attacks by themselves', 'Logs delete attackers', 'Reviews make doors stronger'], c: 0 },
-        { q: 'Which is a detective control?', a: ['A glass-break sensor', 'A locked fence gate', 'A warning sign', 'A security policy poster'], c: 0 }
-      ],
-      reflect: ['Why is it important to keep logs and video safe after an incident?', 'They are evidence. If they are deleted or changed, the team cannot prove what happened or who did it.'],
-      E: { pics: [['📹 A camera makes…', ['video evidence', 'a password', 'a lock'], 0], ['🚨 An alarm sends an…', ['alert', 'email attachment', 'invoice'], 0]],
-        bank: ['log', 'alert', 'camera', 'seal'], frames: [['The badge ___ shows who opened the door.', 'log'], ['The ___ records video of the hallway.', 'camera'], ['The torn ___ shows someone opened the box.', 'seal'], ['The system sends an ___ at night.', 'alert']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+    {"q":"The same badge opens doors at two buildings 20 miles apart one minute apart. What is the most likely explanation?","a":["The badge was cloned","The reader is slow","The employee drove fast","The log is normal"],"c":0},
+    {"q":"A tamper-evident seal on a server case is torn. What does this tell you?","a":["Someone may have opened the case","The server is overheating","The badge reader failed","Nothing important"],"c":0},
+    {"q":"Why do cameras and logs need someone to review them or send alerts?","a":["Evidence only helps if someone notices it","Cameras stop attacks by themselves","Logs delete attackers","Reviews make doors stronger"],"c":0},
+    {"q":"Which is a detective control?","a":["A glass-break sensor","A locked fence gate","A warning sign","A security policy poster"],"c":0}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CY : globalThis.CY);
