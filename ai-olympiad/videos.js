@@ -55,3 +55,13 @@ window.aioVid = function (k) {
   if (typeof v === 'string') return v;
   return (!v.at || Date.now() >= Date.parse(v.at)) ? v.id : '';
 };
+// Optional study books (Amazon, with Kevin's affiliate tag). Shown under the course videos.
+window.AIO_BOOKS = [
+  { label: 'Volume 1', url: 'https://www.amazon.com/dp/B0HVVMRNN8?tag=kevinwellborn-20' },
+  { label: 'Volume 2', url: 'https://www.amazon.com/dp/B0HVX9SC3L?tag=kevinwellborn-20' },
+];
+window.aioBookNote = function () {
+  return '<p class="aio-books" style="font-size:15px;margin:8px 0 14px">📘 Want to go deeper? Optional study books with worked examples for every lesson: ' +
+    window.AIO_BOOKS.map(function (b) { return '<a href="' + b.url + '" target="_blank" rel="noopener sponsored">' + b.label + '</a>'; }).join(' · ') +
+    '<br><small style="color:#5b6478">As an Amazon Associate I earn from qualifying purchases.</small></p>';
+};
