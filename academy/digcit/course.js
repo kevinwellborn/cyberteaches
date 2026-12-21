@@ -1,6 +1,6 @@
 // Digital Citizenship Classroom Edition: the student course page (copied from AP Networking). Built from the AP Cybersecurity
 // Classroom Edition (academy/apcyber/course.js); keep the two in step when fixing shared behavior.
-// Routes: #home · #L1.1 (Learn) · #L3.10/3 (challenge 3) · #L1.1/done · #R1 (Unit 1 review: study guide + quiz)
+// Routes: #home · #L1.1 (Learn) · #L3.10/3 (challenge 3) · #L1.1/done · #R1 (Unit 1 review: study guide + quiz) · #pals (CyberPals book) · #medals (mission medal book)
 // Progress is saved in this browser (localStorage) and, when signed in, to the student's account and class roster
 // (users/{uid}.dct.stars and classes/{code}/students/{uid}.dct.stars) so the teacher sees it on the Teacher Dashboard.
 (function(){
@@ -13,6 +13,7 @@ const KEY = 'cyberteaches:digcit';
 const uStyle = u => { const x = DCT.unitOf(u) || DCT.UNITS[0]; return `--u:${x.color};--u-soft:color-mix(in srgb, ${x.color} 14%, var(--panel))` };
 const starsTxt = n => n ? '★'.repeat(n) + '☆'.repeat(3 - n) : '☆☆☆';
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const MS = DCT.Missions;   // lesson missions + medals (missions.js)
 
 // ---------- progress ----------
 let data = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch(e){ return {} } })();
@@ -54,7 +55,7 @@ function lessonRow(o){
   const dots = `<span class="dots" aria-hidden="true">${L.challenges.map(c => `<i class="s${data.stars[c.key] || 0}"></i>`).join('')}</span>`;
   if(locked) return `<div class="lessonrow locked" title="${esc(lockMsg(o.id))}"><span class="num">${o.id}</span><span class="t"><b>${esc(L.title)}</b><small>${esc(L.tagline || '')}</small></span><span class="st">🔒 Locked</span></div>`;
   return `<a class="lessonrow${done ? ' done' : ''}" href="#L${o.id}"><span class="num">${o.id}</span><span class="t"><b>${esc(L.title)}</b><small>${esc(L.tagline || '')}</small></span>
-    <span class="st">${dots}${solved}/${n}${solved ? `<span class="sc" title="Lesson score out of 100">${DCT.score(data.stars, o.id)}</span>` : ''}</span></a>`;
+    <span class="st">${MS && done && MS.tier(data.stars, L) ? MS.medal(L, MS.tier(data.stars, L), 26) : ''}${dots}${solved}/${n}${solved ? `<span class="sc" title="Lesson score out of 100">${DCT.score(data.stars, o.id)}</span>` : ''}</span></a>`;
 }
 function renderHome(){
   document.title = 'Free Digital Citizenship Curriculum for Middle School: Digital Citizenship Classroom Edition | CyberTeaches';
@@ -80,6 +81,7 @@ function renderHome(){
       <small class="muted">${r.next ? `Earn ${plural(r.next.at - stars, 'more star')} to become ${r.next.icon} ${esc(r.next.name)}` : 'The highest rank!'}</small></div>
       <div class="stars" title="Stars earned">${stars} ★</div></section>
     ${palsCard()}
+    ${MS ? MS.card(data.stars) : ''}
     ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=digcit">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
     ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=digcit">Join your class</a> with the code from your teacher. Unit 1 is free for everyone.</p>` : ''}
     ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 to 5, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Parents and homeschools:</b> <a href="../../homeschool/#start">get a free account</a>. <b>Students:</b> <a href="../?next=digcit">sign in and join your class</a>.</div>` : ''}
@@ -208,6 +210,7 @@ function renderLearn(L){
     <div class="lhead"><div><span class="kick">UNIT ${L.unit} · LESSON ${L.id}</span><h1>${esc(L.title)}</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
     ${stepsBar(L, 0)}
     <div class="grid2"><div>
+      ${MS ? MS.briefing(data.stars, L) : ''}
       <div class="goal"><b>Goal:</b> ${L.goal}</div>
       ${L.learn.map(s => `<section class="card"><h2>${esc(s.h)}</h2>${s.html}${s.scene ? scene(s.scene) : ''}${s.tip ? `<div class="tip">💡 ${s.tip}</div>` : ''}</section>`).join('')}
       <div class="check" style="margin-top:18px"><a class="btn primary" href="#L${L.id}/1" id="startBtn">${DCT.solved(data.stars, L.id) ? 'Go to the challenges' : 'Start the challenges'} →</a><span class="muted">${L.challenges.length} challenges</span></div>
@@ -263,6 +266,7 @@ function renderChallenge(L, c){
   app.innerHTML = `<div style="${uStyle(L.unit)}">
     <div class="lhead"><div><span class="kick">LESSON ${L.id} · ${esc(L.title).toUpperCase()}</span><h1>Challenge ${c.n} of ${total}</h1></div><span class="spacer"></span>${eggChip(L)}<a class="btn small" href="#L${L.id}">📖 Learn</a><a class="btn small" href="#home">All lessons</a></div>
     ${stepsBar(L, c.n)}
+    <div id="mStrip">${MS ? MS.strip(data.stars, L) : ''}</div>
     <section class="card chal"><div class="meta"><span class="ctype">${TYPE_NAMES[c.t] || 'Challenge'}</span>${tries0 ? `<span class="muted" title="Your best so far">Best: ${starsTxt(tries0)}</span>` : ''}</div>
       ${c.title ? `<h2>${esc(c.title)}</h2>` : ''}
       ${scene(c.scene)}
@@ -274,7 +278,8 @@ function renderChallenge(L, c){
   let lastMsg = '';
   const say = (ok, html) => { fb.className = 'fb show ' + (ok ? 'ok' : 'no'); fb.innerHTML = html };
   const finish = () => {
-    solved = true; const st = tries <= 1 ? 3 : tries === 2 ? 2 : 1; award(c, st);
+    solved = true; const st = tries <= 1 ? 3 : tries === 2 ? 2 : 1, before = MS ? MS.count(data.stars, L).done : 0; award(c, st);
+    if(MS && MS.count(data.stars, L).done !== before){ const ms = $('#mStrip'); ms.innerHTML = MS.strip(data.stars, L, before); MS.animate(ms) }
     say(true, `<span class="earn">${starsTxt(st)}</span><b>${({3: 'Perfect, first try!', 2: 'Nice work, second try.', 1: 'Solved!'})[st]}</b> ${c.why || ''}`);
     checkBtn.hidden = true; nextBtn.hidden = false; nextBtn.focus();
     if(st === 3) sparkle();
@@ -407,12 +412,22 @@ function renderDone(L){
     <span class="label">Lesson ${L.id} · ${esc(L.title)}</span>
     ${solved === n ? `<h1 style="margin:8px 0">Lesson complete! 🎉</h1><div class="big">${sc}<small style="font-size:22px">/100</small></div><p>You earned ${stars} of ${n * 3} stars.</p>`
       : `<h1 style="margin:8px 0">Almost there</h1><p>You solved ${solved} of ${n} challenges. Finish the rest to complete the lesson: ${left.map(c => `<a href="#L${L.id}/${c.n}">${c.n}</a>`).join(', ')}.</p>`}
+    ${solved === n && MS ? MS.complete(data.stars, L) : ''}
     ${solved === n ? hatchBox(L) : ''}
     ${L.recap ? `<div class="note" style="text-align:left"><b>Remember:</b> ${L.recap}</div>` : ''}
     <div class="acts">${solved === n && next ? (isLocked(next.id) ? `<span class="btn" aria-disabled="true">🔒 Lesson ${next.id} is locked</span>` : `<a class="btn primary" href="#L${next.id}">Next: Lesson ${next.id} →</a>`) : ''}
       <a class="btn" href="#L${L.id}/1">Replay challenges</a><a class="btn" href="#home">All lessons</a></div></section></div>`;
   if(solved === n) sparkle();
   wireHatch(L);
+  scrollTo(0, 0);
+}
+
+// ---------- mission medal book (missions.js, Kevin 2026-12-21) ----------
+function renderMedals(){
+  document.title = 'My mission medals: Digital Citizenship | CyberTeaches';
+  app.innerHTML = `<div class="lhead"><div><span class="kick">DIGITAL CITIZENSHIP · NETVILLE MISSIONS</span><h1>🏅 My medal book</h1></div><span class="spacer"></span><a class="btn small" href="#home">All lessons</a></div>
+    <p class="muted" style="margin:6px 0 16px">${MS.earned(data.stars)} of ${DCT.LESSONS.length} medals collected. Every lesson is a mission in Netville, a made-up town. Finish all 12 challenges of a lesson to earn its medal: <b>gold</b> = every challenge right on the first try, <b>silver</b> = 30 or more of 36 stars, <b>bronze</b> = finished. Replay a lesson any time to win a better medal.</p>
+    ${MS.book(data.stars)}`;
   scrollTo(0, 0);
 }
 
@@ -582,6 +597,7 @@ function route(){
     return renderReview(+rv[1]);
   }
   if(location.hash === '#pals') return palsOff ? renderHome() : renderBook();
+  if(location.hash === '#medals' && MS) return renderMedals();
   const m = location.hash.match(/^#L(\d\.\d+)(?:\/(\d+|done))?$/);
   if(!m){ renderHome(); return }
   const L = DCT.get(m[1]);
