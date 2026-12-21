@@ -1,0 +1,315 @@
+{
+ "id": "6.2",
+ "title": "Planning Your Program",
+ "unit": 6,
+ "course": "AP CSP Classroom Edition",
+ "unit_title": "Create Performance Task",
+ "color": "#5B3FB5",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I'm ready to build my Create task program! I just need an idea. And a plan. And maybe some code."
+    ],
+    [
+     "helper",
+     "So, everything. Good news: a plan makes the rest much easier."
+    ],
+    [
+     "kid",
+     "Can my plan be, step one, be awesome?"
+    ],
+    [
+     "helper",
+     "Step one is a little more specific."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Purpose and function",
+    "cols": [
+     [
+      "Purpose: WHY",
+      "#3B5BDB"
+     ],
+     [
+      "Function: WHAT",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "Help a student build a daily reading habit"
+     ],
+     [
+      1,
+      "Takes minutes read on 5 days and a goal"
+     ],
+     [
+      1,
+      "Shows how many days met the goal"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Start with two questions. The purpose is why your program exists, the problem it solves.",
+     1
+    ],
+    [
+     "helper",
+     "Our example is a Reading Log. Its purpose: help a student build a daily reading habit.",
+     1
+    ],
+    [
+     "helper",
+     "The function is what it does when it runs. You type the minutes you read on five days, and a goal.",
+     2
+    ],
+    [
+     "helper",
+     "And it shows how many days met the goal.",
+     3
+    ],
+    [
+     "kid",
+     "Purpose is why. Function is what. Easy!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Input and output",
+    "items": [
+     [
+      "user",
+      "Input: 5 numbers of minutes, and a goal"
+     ],
+     [
+      "eye",
+      "Output: the number of days that met the goal"
+     ],
+     [
+      "check",
+      "The output must depend on the input"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Next, decide what goes in and what comes out.",
+     1
+    ],
+    [
+     "helper",
+     "Input: five numbers of minutes, and a goal. Output: how many days met that goal.",
+     2
+    ],
+    [
+     "helper",
+     "The output has to depend on the input. Different numbers in, different answer out.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "A list that manages complexity",
+    "items": [
+     [
+      "book",
+      "The list minutes stores every day"
+     ],
+     [
+      "trash",
+      "Without it: day1, day2, day3... and an IF for each"
+     ],
+     [
+      "star",
+      "With it: one loop works for 5 days or 30"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Your list has to make the program easier to write or change. That's called managing complexity.",
+     1
+    ],
+    [
+     "helper",
+     "Ask yourself, what would I need without the list? Here, a separate variable for every day, and a separate IF for each one.",
+     2
+    ],
+    [
+     "kid",
+     "Thirty days means thirty variables? My keyboard would quit."
+    ],
+    [
+     "helper",
+     "With the list, one loop works for five days or thirty.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "A procedure that does real work",
+    "items": [
+     [
+      "rules",
+      "countGoalDays(log, goal)"
+     ],
+     [
+      "scale",
+      "Parameter goal changes the result"
+     ],
+     [
+      "check",
+      "Sequencing, selection (IF), iteration (loop)"
+     ],
+     [
+      "bell",
+      "Returns how many days met the goal"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Now design one procedure that does an important job. Ours is called count goal days.",
+     1
+    ],
+    [
+     "helper",
+     "It has a parameter, goal. Change the goal, and the result changes. That's what makes a parameter useful.",
+     2
+    ],
+    [
+     "helper",
+     "Inside, it needs steps in order, an IF, and a loop. It loops through each day, and if the day meets the goal, it adds one.",
+     3
+    ],
+    [
+     "helper",
+     "Then it returns the count.",
+     4
+    ],
+    [
+     "kid",
+     "So a procedure that only says welcome won't work?"
+    ],
+    [
+     "helper",
+     "Right. No parameter, no IF, no loop. Nice try, though."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Keep it small",
+    "items": [
+     [
+      "check",
+      "Small and finished beats big and unfinished"
+     ],
+     [
+      "clock",
+      "Build in small steps, test each step"
+     ],
+     [
+      "book",
+      "Use the planning sheet in the Project Pack"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "One more tip. Keep the idea small. A small program that meets every requirement beats a giant game that isn't finished.",
+     1
+    ],
+    [
+     "helper",
+     "Build in small steps, and test each step.",
+     2
+    ],
+    [
+     "helper",
+     "The Create Task Project Pack has a planning sheet to help.",
+     3
+    ],
+    [
+     "kid",
+     "So no twenty-level space adventure?"
+    ],
+    [
+     "helper",
+     "Maybe after the exam."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Purpose is why. Function is what it does.",
+     "Input goes in. Output depends on it.",
+     "A list that replaces many variables.",
+     "A procedure with a parameter, an IF and a loop."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Purpose is why. Function is what the program does.",
+     1
+    ],
+    [
+     "helper",
+     "Input goes in, and the output depends on it.",
+     2
+    ],
+    [
+     "helper",
+     "Use a list that replaces lots of separate variables.",
+     3
+    ],
+    [
+     "helper",
+     "And write a procedure with a parameter, an IF, and a loop.",
+     4
+    ],
+    [
+     "kid",
+     "My plan is ready! Next, I build it!"
+    ],
+    [
+     "helper",
+     "Next lesson. Build, test, and record."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

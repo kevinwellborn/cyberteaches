@@ -1,0 +1,293 @@
+{
+ "id": "6.4",
+ "title": "Written Response Practice",
+ "unit": 6,
+ "course": "AP CSP Classroom Edition",
+ "unit_title": "Create Performance Task",
+ "color": "#5B3FB5",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, on exam day I have to write about my own program? What if I forget how it works?"
+    ],
+    [
+     "helper",
+     "That's why we practice. And you get to look at your Project Reference."
+    ],
+    [
+     "kid",
+     "So I can bring my code, but not my robot friend?"
+    ],
+    [
+     "helper",
+     "Sadly, I'm not allowed in the exam room."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Four kinds of questions",
+    "items": [
+     [
+      "star",
+      "Written Response 1: design, function and purpose"
+     ],
+     [
+      "rules",
+      "2(a): your algorithm"
+     ],
+     [
+      "check",
+      "2(b): errors and testing"
+     ],
+     [
+      "book",
+      "2(c): your list and procedure (abstraction)"
+     ],
+     [
+      "clock",
+      "60 minutes, 1 point each"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "You answer four kinds of questions about your program. The first is about your program's design, function, and purpose.",
+     1
+    ],
+    [
+     "helper",
+     "Two a is about your algorithm: how your procedure works, step by step.",
+     2
+    ],
+    [
+     "helper",
+     "Two b is about errors and testing.",
+     3
+    ],
+    [
+     "helper",
+     "And two c is about your list and your procedure, and how they manage complexity.",
+     4
+    ],
+    [
+     "helper",
+     "You have sixty minutes, and each kind of question is worth one point.",
+     5
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Answer the exact question",
+    "items": [
+     [
+      "eye",
+      "1. Name the exact part of your code"
+     ],
+     [
+      "speech",
+      "2. Say what it does in this program"
+     ],
+     [
+      "scale",
+      "3. Explain why, or what would change"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Here's a three-step recipe. First, name the exact part of your code, like the list minutes, or the parameter goal.",
+     1
+    ],
+    [
+     "helper",
+     "Second, say what it does in this program.",
+     2
+    ],
+    [
+     "helper",
+     "Third, explain why it matters, or what would change.",
+     3
+    ],
+    [
+     "kid",
+     "Name it, say what it does, explain why. That's a recipe I can follow!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "How does your list manage complexity?",
+    "cols": [
+     [
+      "Weak answer",
+      "#C2417A"
+     ],
+     [
+      "Strong answer",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "The list makes my code shorter and better."
+     ],
+     [
+      1,
+      "The list minutes stores the minutes for every day."
+     ],
+     [
+      1,
+      "Without it I would need day1, day2... and an IF for each."
+     ],
+     [
+      1,
+      "With it, one FOR EACH loop works for any number of days."
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's compare two answers. The question: how does your list manage complexity?",
+     1
+    ],
+    [
+     "helper",
+     "Weak answer: the list makes my code shorter and better. That's too vague. It earns nothing.",
+     1
+    ],
+    [
+     "kid",
+     "Ouch. Shorter and better is what I was going to write."
+    ],
+    [
+     "helper",
+     "Strong answer: the list minutes stores the minutes for every day.",
+     2
+    ],
+    [
+     "helper",
+     "Without it, I'd need a variable for each day, and an IF for each one.",
+     3
+    ],
+    [
+     "helper",
+     "With the list, the same loop works for any number of days.",
+     4
+    ],
+    [
+     "kid",
+     "It names the list, says what it does, and explains what would change. The recipe!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Practice like the real thing",
+    "items": [
+     [
+      "speech",
+      "Write in full sentences"
+     ],
+     [
+      "book",
+      "Use course words: parameter, argument, list, call"
+     ],
+     [
+      "rules",
+      "Selection = IF. Iteration = loop."
+     ],
+     [
+      "check",
+      "Answer every part of the question"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "When you practice, write in full sentences.",
+     1
+    ],
+    [
+     "helper",
+     "Use the words from this course: parameter, argument, list, and call.",
+     2
+    ],
+    [
+     "helper",
+     "Say selection when you mean your IF, and iteration when you mean your loop.",
+     3
+    ],
+    [
+     "helper",
+     "And check that every part of the question has an answer.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Four kinds of questions, about YOUR code.",
+     "Name it, say what it does, explain why.",
+     "Be specific. Vague answers earn nothing.",
+     "Full sentences, course words, every part."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. You answer four kinds of questions about your own code.",
+     1
+    ],
+    [
+     "helper",
+     "Name the part, say what it does, and explain why.",
+     2
+    ],
+    [
+     "helper",
+     "Be specific. Vague answers earn nothing.",
+     3
+    ],
+    [
+     "helper",
+     "Write full sentences, use course words, and answer every part.",
+     4
+    ],
+    [
+     "kid",
+     "I'm ready for exam day! Well, almost. Can we practice one more time?"
+    ],
+    [
+     "helper",
+     "As many times as you want. That's what practice is for."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}

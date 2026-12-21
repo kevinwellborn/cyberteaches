@@ -1,0 +1,134 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I'm ready to build my Create task program! I just need an idea. And a plan. And maybe some code."
+ },
+ {
+  "who": "helper",
+  "text": "So, everything. Good news: a plan makes the rest much easier."
+ },
+ {
+  "who": "kid",
+  "text": "Can my plan be, step one, be awesome?"
+ },
+ {
+  "who": "helper",
+  "text": "Step one is a little more specific."
+ },
+ {
+  "who": "helper",
+  "text": "Start with two questions. The purpose is why your program exists, the problem it solves."
+ },
+ {
+  "who": "helper",
+  "text": "Our example is a Reading Log. Its purpose: help a student build a daily reading habit."
+ },
+ {
+  "who": "helper",
+  "text": "The function is what it does when it runs. You type the minutes you read on five days, and a goal."
+ },
+ {
+  "who": "helper",
+  "text": "And it shows how many days met the goal."
+ },
+ {
+  "who": "kid",
+  "text": "Purpose is why. Function is what. Easy!"
+ },
+ {
+  "who": "helper",
+  "text": "Next, decide what goes in and what comes out."
+ },
+ {
+  "who": "helper",
+  "text": "Input: five numbers of minutes, and a goal. Output: how many days met that goal."
+ },
+ {
+  "who": "helper",
+  "text": "The output has to depend on the input. Different numbers in, different answer out."
+ },
+ {
+  "who": "helper",
+  "text": "Your list has to make the program easier to write or change. That's called managing complexity."
+ },
+ {
+  "who": "helper",
+  "text": "Ask yourself, what would I need without the list? Here, a separate variable for every day, and a separate IF for each one."
+ },
+ {
+  "who": "kid",
+  "text": "Thirty days means thirty variables? My keyboard would quit."
+ },
+ {
+  "who": "helper",
+  "text": "With the list, one loop works for five days or thirty."
+ },
+ {
+  "who": "helper",
+  "text": "Now design one procedure that does an important job. Ours is called count goal days."
+ },
+ {
+  "who": "helper",
+  "text": "It has a parameter, goal. Change the goal, and the result changes. That's what makes a parameter useful."
+ },
+ {
+  "who": "helper",
+  "text": "Inside, it needs steps in order, an IF, and a loop. It loops through each day, and if the day meets the goal, it adds one."
+ },
+ {
+  "who": "helper",
+  "text": "Then it returns the count."
+ },
+ {
+  "who": "kid",
+  "text": "So a procedure that only says welcome won't work?"
+ },
+ {
+  "who": "helper",
+  "text": "Right. No parameter, no IF, no loop. Nice try, though."
+ },
+ {
+  "who": "helper",
+  "text": "One more tip. Keep the idea small. A small program that meets every requirement beats a giant game that isn't finished."
+ },
+ {
+  "who": "helper",
+  "text": "Build in small steps, and test each step."
+ },
+ {
+  "who": "helper",
+  "text": "The Create Task Project Pack has a planning sheet to help."
+ },
+ {
+  "who": "kid",
+  "text": "So no twenty-level space adventure?"
+ },
+ {
+  "who": "helper",
+  "text": "Maybe after the exam."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Purpose is why. Function is what the program does."
+ },
+ {
+  "who": "helper",
+  "text": "Input goes in, and the output depends on it."
+ },
+ {
+  "who": "helper",
+  "text": "Use a list that replaces lots of separate variables."
+ },
+ {
+  "who": "helper",
+  "text": "And write a procedure with a parameter, an IF, and a loop."
+ },
+ {
+  "who": "kid",
+  "text": "My plan is ready! Next, I build it!"
+ },
+ {
+  "who": "helper",
+  "text": "Next lesson. Build, test, and record."
+ }
+]

@@ -1,0 +1,74 @@
+{
+ "id": "6.1", "title": "Understanding the Create Task", "unit": 6,
+ "course": "AP CSP Classroom Edition", "unit_title": "Create Performance Task", "color": "#5B3FB5",
+ "scenes": [
+  {"board": {"type": "title"}, "lines": [
+    ["kid", "Hey {helper}! My teacher says we have to build our own program for the AP exam. Is that true?"],
+    ["helper", "It is, {kid}! It's called the Create performance task. Let's see exactly what it asks for."],
+    ["kid", "Can my program be a robot that does my homework?"],
+    ["helper", "Nice try. You still have to write about it yourself."]]},
+  {"board": {"type": "bullets", "head": "What is the Create task?", "items": [
+      ["star", "A program YOU design and build"],
+      ["scale", "30% of your AP score"],
+      ["clock", "At least 9 hours of class time"],
+      ["bell", "Due April 30 (2026-27 school year)"]]}, "lines": [
+    ["helper", "The Create task is the project part of the AP exam. You design and build a program of your own choice.", 1],
+    ["helper", "A game, a quiz, a tracker, a tool for a hobby. It counts for thirty percent of your score.", 2],
+    ["helper", "You get at least nine hours of class time to work on it.", 3],
+    ["helper", "And in the 2026-27 school year, it's due April thirtieth.", 4],
+    ["kid", "Thirty percent? That's a lot of points for one program!"]]},
+  {"board": {"type": "check3", "head": "Three things you submit", "items": [
+      ["PROGRAM CODE", "A PDF of ALL your code", "#3B5BDB"],
+      ["VIDEO", "Program running: 1 minute or less, no voice", "#C2417A"],
+      ["PROJECT REFERENCE", "4 screenshots of your procedure and list", "#2E9363"]]}, "lines": [
+    ["helper", "You upload three things to the AP Digital Portfolio.", 1],
+    ["helper", "First, your program code, saved as a PDF. All of it.", 2],
+    ["helper", "Second, a video of your program running. One minute or less, and no talking.", 3],
+    ["kid", "No talking? That's going to be hard for me."],
+    ["helper", "I've noticed.", 3],
+    ["helper", "Third, the Personalized Project Reference. Four screenshots: your procedure, where you call it, your list being filled, and your list being used."]]},
+  {"board": {"type": "bullets", "head": "Your program must have", "items": [
+      ["user", "INPUT from a user, a device or a file"],
+      ["book", "A LIST that makes the program easier"],
+      ["rules", "A PROCEDURE you wrote, with a PARAMETER"],
+      ["check", "An algorithm with sequencing, selection and iteration"],
+      ["bell", "A CALL to your procedure"],
+      ["eye", "OUTPUT based on the input"]]}, "lines": [
+    ["helper", "Your code must include six things. One, input. From a user, a device, or a file.", 1],
+    ["helper", "Two, a list that makes your program easier to write or change.", 2],
+    ["helper", "Three, a procedure you wrote yourself, with a name and at least one parameter.", 3],
+    ["helper", "Four, inside that procedure, an algorithm with sequencing, selection, and iteration. That's steps in order, an if, and a loop.", 4],
+    ["helper", "Five, a call to your procedure. And six, output based on the input.", 6],
+    ["kid", "Input, list, procedure, algorithm, call, output. Got it!"]]},
+  {"board": {"type": "columns", "head": "Working with others", "cols": [["OK with a partner", "#2E9363"], ["Only by YOU", "#C2417A"]], "items": [
+      [0, "Planning and writing the program code"], [1, "The video"], [1, "The Personalized Project Reference"], [0, "Code from others or AI, if you understand it AND credit it"], [1, "The written responses on exam day"]]}, "lines": [
+    ["helper", "You may work with a partner to plan and write the program code.", 1],
+    ["helper", "But the video and the project reference must be made by you alone.", 3],
+    ["helper", "You can use code from other places, even from an AI tool, but only if you understand it, and you credit it in a comment.", 4],
+    ["kid", "And if I don't credit it?"],
+    ["helper", "Then it's plagiarism, and it scores zero. And your teacher can't fix your code once the official task starts.", 5]]},
+  {"board": {"type": "bullets", "head": "Exam day: 6 points", "items": [
+      ["play", "1 point: the video"],
+      ["check", "1 point: the program requirements"],
+      ["speech", "4 points: written responses about YOUR code"],
+      ["clock", "60 minutes, with your Project Reference"]]}, "lines": [
+    ["helper", "The whole task is worth six points. One for the video.", 1],
+    ["helper", "One for meeting the program requirements.", 2],
+    ["helper", "And four for written responses about your own code, on exam day.", 3],
+    ["helper", "You get sixty minutes, and you can look at your project reference while you write.", 4],
+    ["kid", "So the screenshots are like a cheat sheet I'm allowed to use!"],
+    ["helper", "Exactly. So make them good."]]},
+  {"board": {"type": "recap", "head": "Recap", "items": [
+      "Build your own program: 30% of your AP score.",
+      "Submit code, a short video and a Project Reference.",
+      "Input, list, procedure, algorithm, call, output.",
+      "Credit others' code. Video and reference are yours alone."]}, "lines": [
+    ["helper", "Let's recap. You build your own program, and it's thirty percent of your score.", 1],
+    ["helper", "You submit your code, a short video, and your project reference.", 2],
+    ["helper", "Your program needs input, a list, a procedure, an algorithm, a call, and output.", 3],
+    ["helper", "Credit any code you didn't write. And the video and reference are yours alone.", 4],
+    ["kid", "I'm going to build the best program ever! What should I make?"],
+    ["helper", "Something you care about. We'll plan it next lesson."]]},
+  {"board": {"type": "end"}, "lines": [], "hold": 4.0}
+ ]
+}

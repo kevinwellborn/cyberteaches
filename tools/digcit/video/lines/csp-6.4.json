@@ -1,0 +1,122 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, on exam day I have to write about my own program? What if I forget how it works?"
+ },
+ {
+  "who": "helper",
+  "text": "That's why we practice. And you get to look at your Project Reference."
+ },
+ {
+  "who": "kid",
+  "text": "So I can bring my code, but not my robot friend?"
+ },
+ {
+  "who": "helper",
+  "text": "Sadly, I'm not allowed in the exam room."
+ },
+ {
+  "who": "helper",
+  "text": "You answer four kinds of questions about your program. The first is about your program's design, function, and purpose."
+ },
+ {
+  "who": "helper",
+  "text": "Two a is about your algorithm: how your procedure works, step by step."
+ },
+ {
+  "who": "helper",
+  "text": "Two b is about errors and testing."
+ },
+ {
+  "who": "helper",
+  "text": "And two c is about your list and your procedure, and how they manage complexity."
+ },
+ {
+  "who": "helper",
+  "text": "You have sixty minutes, and each kind of question is worth one point."
+ },
+ {
+  "who": "helper",
+  "text": "Here's a three-step recipe. First, name the exact part of your code, like the list minutes, or the parameter goal."
+ },
+ {
+  "who": "helper",
+  "text": "Second, say what it does in this program."
+ },
+ {
+  "who": "helper",
+  "text": "Third, explain why it matters, or what would change."
+ },
+ {
+  "who": "kid",
+  "text": "Name it, say what it does, explain why. That's a recipe I can follow!"
+ },
+ {
+  "who": "helper",
+  "text": "Let's compare two answers. The question: how does your list manage complexity?"
+ },
+ {
+  "who": "helper",
+  "text": "Weak answer: the list makes my code shorter and better. That's too vague. It earns nothing."
+ },
+ {
+  "who": "kid",
+  "text": "Ouch. Shorter and better is what I was going to write."
+ },
+ {
+  "who": "helper",
+  "text": "Strong answer: the list minutes stores the minutes for every day."
+ },
+ {
+  "who": "helper",
+  "text": "Without it, I'd need a variable for each day, and an IF for each one."
+ },
+ {
+  "who": "helper",
+  "text": "With the list, the same loop works for any number of days."
+ },
+ {
+  "who": "kid",
+  "text": "It names the list, says what it does, and explains what would change. The recipe!"
+ },
+ {
+  "who": "helper",
+  "text": "When you practice, write in full sentences."
+ },
+ {
+  "who": "helper",
+  "text": "Use the words from this course: parameter, argument, list, and call."
+ },
+ {
+  "who": "helper",
+  "text": "Say selection when you mean your IF, and iteration when you mean your loop."
+ },
+ {
+  "who": "helper",
+  "text": "And check that every part of the question has an answer."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. You answer four kinds of questions about your own code."
+ },
+ {
+  "who": "helper",
+  "text": "Name the part, say what it does, and explain why."
+ },
+ {
+  "who": "helper",
+  "text": "Be specific. Vague answers earn nothing."
+ },
+ {
+  "who": "helper",
+  "text": "Write full sentences, use course words, and answer every part."
+ },
+ {
+  "who": "kid",
+  "text": "I'm ready for exam day! Well, almost. Can we practice one more time?"
+ },
+ {
+  "who": "helper",
+  "text": "As many times as you want. That's what practice is for."
+ }
+]

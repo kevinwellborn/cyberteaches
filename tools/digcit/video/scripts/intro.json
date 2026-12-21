@@ -1,0 +1,58 @@
+{
+ "id": "intro", "title": "Start Here", "unit": 1,
+ "kicker": "DIGITAL CITIZENSHIP · COURSE INTRO", "unit_title": "Be safe, kind and smart online",
+ "label": "Digital Citizenship · Start Here",
+ "end_head": "Let's start with Lesson 1.1!", "end_sub": "What Is a Digital Citizen?",
+ "scenes": [
+  {"board": {"type": "title"}, "lines": [
+    ["kid", "Hi! I'm {kid}. And this is my friend {helper}!"],
+    ["helper", "Hello! Welcome to Digital Citizenship, a course about being safe, kind, and smart online."],
+    ["kid", "{helper} knows everything about the internet."],
+    ["helper", "Almost everything. I still don't understand why people put pineapple on pizza."]]},
+  {"board": {"type": "bullets", "head": "What you will learn", "items": [
+      ["user", "Unit 1: My Digital Life"],
+      ["lock", "Unit 2: Privacy and Safety"],
+      ["heart", "Unit 3: Kindness and Community"],
+      ["eye", "Unit 4: News and Media Literacy"],
+      ["star", "Unit 5: Create and Share Responsibly"]]}, "lines": [
+    ["helper", "The course has five units and twenty-one lessons.", 1],
+    ["helper", "Unit one is your digital life: your footprint, your screen time, and your online identity.", 1],
+    ["helper", "Unit two is privacy and safety: strong passwords, scams, and app permissions.", 2],
+    ["helper", "Unit three is kindness: what cyberbullying is, and how to be an upstander.", 3],
+    ["helper", "Unit four is news and media: how to check a source, and how to spot edited photos and AI fakes.", 4],
+    ["helper", "And unit five is creating and sharing, including using AI tools the right way.", 5],
+    ["kid", "Wait, so I learn how to spot fake news? I'm going to be a detective!"],
+    ["helper", "A media detective. You even get a rank for it."]]},
+  {"board": {"type": "bullets", "head": "How each lesson works", "items": [
+      ["play", "Watch a short video with us"],
+      ["book", "Learn the key ideas and words"],
+      ["check", "Solve 12 challenges"],
+      ["star", "Earn stars: 3 for right on the first try"]]}, "lines": [
+    ["helper", "Every lesson works the same way. First, you watch a short video with {kid} and me.", 1],
+    ["helper", "Then you read the key ideas and new words.", 2],
+    ["helper", "Then you solve twelve challenges. Real situations, like a strange message, or a mean post in a group chat.", 3],
+    ["helper", "Get it right on the first try, and you earn three stars.", 4],
+    ["kid", "Three stars! What do stars do?"]]},
+  {"board": {"type": "check3", "head": "Stars, ranks and certificates", "items": [
+      ["RANKS", "From Digital Newcomer to Digital Citizen Hero", "#3B5BDB"],
+      ["UNIT REVIEWS", "Show what you learned in each unit", "#C2417A"],
+      ["CERTIFICATES", "Earn one for every unit you finish", "#2E9363"]]}, "lines": [
+    ["helper", "Stars raise your rank. You start as a Digital Newcomer, and you can climb all the way to Digital Citizen Hero.", 1],
+    ["helper", "At the end of each unit, there's a review to show what you learned.", 2],
+    ["helper", "And when you finish a unit, you earn a certificate.", 3],
+    ["kid", "I'm going to hang all five certificates on my wall!"],
+    ["helper", "You'll need a bigger wall."]]},
+  {"board": {"type": "bullets", "head": "Getting started", "items": [
+      ["globe", "Unit 1 is free for everyone"],
+      ["user", "Your teacher can open Units 2 to 5 for your class"],
+      ["shield", "Everyone in our lessons is made up"],
+      ["heart", "Bring your questions, and be kind"]]}, "lines": [
+    ["helper", "Unit one is free for everyone. Just open Lesson 1.1 and start.", 1],
+    ["helper", "Your teacher can open units two to five for your class.", 2],
+    ["helper", "And every person, app, and message in our lessons is made up, so you can practice safely.", 3],
+    ["helper", "Bring your questions. And remember, be kind.", 4],
+    ["kid", "Safe, kind, and smart. Let's go, {helper}!"],
+    ["helper", "Let's go! See you in Lesson 1.1."]]},
+  {"board": {"type": "end"}, "lines": [], "hold": 4.0}
+ ]
+}

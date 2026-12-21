@@ -300,7 +300,7 @@ def icon(d, name, x, y, r, col):
 
 def board_img(b, stage, meta, cast):
     S = 2; w, h = BW * S, BH * S
-    col = b.get('color') or UNIT_COLORS[meta['unit']]
+    col = b.get('color') or meta.get('color') or UNIT_COLORS[meta['unit']]
     im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     d.rounded_rectangle([0, 0, w - 1, h - 1], 60, fill=rgb('#FFFFFF'), outline=rgb('#D3DCE3'), width=6)
     t = b['type']
@@ -309,10 +309,10 @@ def board_img(b, stage, meta, cast):
         d.text((70, 88), text, font=font('display', 92), fill=rgb('#FFFFFF'), anchor='lm')
     if t == 'title':
         d.rounded_rectangle([0, 0, w - 1, h - 1], 60, fill=rgb(col))
-        d.text((w // 2, 250), f'UNIT {meta["unit"]} · LESSON {meta["id"]}', font=font('bold', 64), fill=rgb('#FFFFFF', 220), anchor='mm')
+        d.text((w // 2, 250), meta.get('kicker') or f'UNIT {meta["unit"]} · LESSON {meta["id"]}', font=font('bold', 64), fill=rgb('#FFFFFF', 220), anchor='mm')
         lines = wrap(d, meta['title'], font('display', 150), w - 200)
         for i, ln in enumerate(lines): d.text((w // 2, 470 + i * 170 - (len(lines) - 1) * 85), ln, font=font('display', 150), fill=rgb('#FFFFFF'), anchor='mm')
-        sub = f'Digital Citizenship · {UNIT_TITLES[meta["unit"]]}'; pw = max(520, int(d.textlength(sub, font=font('bold', 56)) / 2) + 70)
+        sub = f'{meta.get("course", "Digital Citizenship")} · {meta.get("unit_title") or UNIT_TITLES[meta["unit"]]}'; pw = max(520, int(d.textlength(sub, font=font('bold', 56)) / 2) + 70)
         d.rounded_rectangle([w // 2 - pw, 900, w // 2 + pw, 1010], 55, fill=rgb('#FFFFFF', 40))
         d.text((w // 2, 955), sub, font=font('bold', 56), fill=rgb('#FFFFFF'), anchor='mm')
         d.text((w // 2, 1220), 'CyberTeaches', font=font('display', 70), fill=rgb(GOLD), anchor='mm')
@@ -392,8 +392,8 @@ def board_img(b, stage, meta, cast):
             y += 270
     elif t == 'end':
         d.rounded_rectangle([0, 0, w - 1, h - 1], 60, fill=rgb(NAVY))
-        d.text((w // 2, 330), 'Now try the challenges!', font=font('display', 120), fill=rgb('#FFFFFF'), anchor='mm')
-        d.text((w // 2, 520), f'Lesson {meta["id"]} · {meta["title"]}', font=font('bold', 64), fill=rgb('#C9D3F5'), anchor='mm')
+        d.text((w // 2, 330), meta.get('end_head', 'Now try the challenges!'), font=font('display', 120), fill=rgb('#FFFFFF'), anchor='mm')
+        d.text((w // 2, 520), meta.get('end_sub') or f'Lesson {meta["id"]} · {meta["title"]}', font=font('bold', 64), fill=rgb('#C9D3F5'), anchor='mm')
         d.text((w // 2, 720), 'cyberteaches.com', font=font('display', 110), fill=rgb(GOLD), anchor='mm')
         d.text((w // 2, 1180), 'All people, usernames, apps and messages in this video are made up.', font=font('body', 46), fill=rgb('#AEB8D6'), anchor='mm')
     return im.resize((BW, BH), Image.LANCZOS)
@@ -586,7 +586,7 @@ def main():
     for y in range(H): bd.line([(0, y), (W, y)], fill=tuple(round(c1[i] + (c2[i] - c1[i]) * y / H) for i in range(3)) + (255,))
     bd.rectangle([0, 860, W, H], fill=rgb(cast['floor'])); bd.rectangle([0, 856, W, 866], fill=mix(cast['floor'], .25, '#000000'))
     bd.text((40, 34), 'CyberTeaches', font=font('display', 38), fill=rgb(NAVY), anchor='la')
-    bd.text((W - 40, 40), f'Digital Citizenship · Lesson {meta["id"]}', font=font('bold', 32), fill=rgb('#5A6874'), anchor='ra')
+    bd.text((W - 40, 40), meta.get('label') or f'{meta.get("course", "Digital Citizenship")} · Lesson {meta["id"]}', font=font('bold', 32), fill=rgb('#5A6874'), anchor='ra')
     actors = {'kid': Actor(cast['kid'], 'left'), 'helper': Actor(cast['helper'], 'right')}
     pos = {'kid': (40, 300), 'helper': (W - 40 - CW, 300)}
     rnd = random.Random(7); blinks = {w: sorted(rnd.uniform(0, total) for _ in range(int(total / 3.2))) for w in actors}
@@ -619,7 +619,7 @@ def main():
             if (who, txt) not in cfiles:
                 fn = f'cap-{len(cfiles)}.png'; cap_img(who, txt).save(os.path.join(X, fn)); cfiles[(who, txt)] = fn
         json.dump(dict(id=meta['id'], title=meta['title'], unit=meta['unit'], fps=FPS, total=total, scene_at=scene_at,
-                       board_size=[BW, BH], unit_color=UNIT_COLORS[meta['unit']],
+                       board_size=[BW, BH], unit_color=meta.get('color') or UNIT_COLORS[meta['unit']],
                        events=[dict(who=e['who'], text=e['text'], show=e['show'], scene=e['scene'], start=e['start'], end=e['end'], env=e['env']) for e in events],
                        marks=[[t0, sc_i, st, bfiles[(sc_i, st)], meta['scenes'][sc_i]['board']['type']] for (t0, sc_i, st) in marks],
                        caps=[[s0, e2, cfiles[(who, txt)]] for (s0, e2, who, txt) in caps]), open(os.path.join(X, 'timeline.json'), 'w'))

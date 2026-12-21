@@ -1,0 +1,138 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I have my plan! Now I'm going to type all my code at once, really fast!"
+ },
+ {
+  "who": "helper",
+  "text": "Please don't. Let's build it the smart way, in checkpoints."
+ },
+ {
+  "who": "kid",
+  "text": "Checkpoints? Like in a video game?"
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. Save your progress, so you don't start over."
+ },
+ {
+  "who": "helper",
+  "text": "Build a little, test it, then add the next part. Checkpoint one, your plan."
+ },
+ {
+  "who": "helper",
+  "text": "Two, get the input stored in your list."
+ },
+ {
+  "who": "helper",
+  "text": "Three, write your procedure with its parameter, IF, and loop."
+ },
+ {
+  "who": "helper",
+  "text": "Four, call it and show the output."
+ },
+ {
+  "who": "helper",
+  "text": "Five, test it. And six, record your video and take your screenshots."
+ },
+ {
+  "who": "helper",
+  "text": "A test case is an input, plus the result you expect. Say the list is thirty, ten, forty-five, twenty, and five."
+ },
+ {
+  "who": "helper",
+  "text": "Call count goal days with a goal of twenty. You expect three: thirty, forty-five, and twenty."
+ },
+ {
+  "who": "helper",
+  "text": "Now call it with sixty. You expect zero, because the IF is never true."
+ },
+ {
+  "who": "kid",
+  "text": "Two calls, two different results. And different parts of the code run!"
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. Exam questions ask about calls just like these."
+ },
+ {
+  "who": "helper",
+  "text": "Your video shows input, the program working, and the output."
+ },
+ {
+  "who": "helper",
+  "text": "One minute or less, and thirty megabytes or less."
+ },
+ {
+  "who": "helper",
+  "text": "No voice, and nothing that shows who you are. Text captions are fine."
+ },
+ {
+  "who": "kid",
+  "text": "Can I add dramatic music?"
+ },
+ {
+  "who": "helper",
+  "text": "No sound with talking. Let your program be the star."
+ },
+ {
+  "who": "helper",
+  "text": "Now the four screenshots. One, your whole procedure."
+ },
+ {
+  "who": "helper",
+  "text": "Two, a place where you call it."
+ },
+ {
+  "who": "helper",
+  "text": "Three, where data gets stored in your list. Four, where that same list is used, like in a loop."
+ },
+ {
+  "who": "helper",
+  "text": "The screenshots must have no comments, and the text must be easy to read."
+ },
+ {
+  "who": "kid",
+  "text": "Got it. Big, clear, no comments."
+ },
+ {
+  "who": "helper",
+  "text": "Last, in your program code PDF, add comments that credit any code, pictures, or data you didn't make."
+ },
+ {
+  "who": "helper",
+  "text": "That includes code from AI tools."
+ },
+ {
+  "who": "helper",
+  "text": "Keep those comments out of your four screenshots."
+ },
+ {
+  "who": "kid",
+  "text": "Credit in the code, clean screenshots. Done!"
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Build in checkpoints, and test each one."
+ },
+ {
+  "who": "helper",
+  "text": "Test your procedure with two different arguments."
+ },
+ {
+  "who": "helper",
+  "text": "Your video is one minute or less, with no voice."
+ },
+ {
+  "who": "helper",
+  "text": "Take four clean screenshots, and credit every source."
+ },
+ {
+  "who": "kid",
+  "text": "Built, tested, recorded! What's left?"
+ },
+ {
+  "who": "helper",
+  "text": "The written responses. We'll practice those next."
+ }
+]

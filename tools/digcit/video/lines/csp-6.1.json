@@ -1,0 +1,154 @@
+[
+ {
+  "who": "kid",
+  "text": "Hey Bit! My teacher says we have to build our own program for the AP exam. Is that true?"
+ },
+ {
+  "who": "helper",
+  "text": "It is, Jay! It's called the Create performance task. Let's see exactly what it asks for."
+ },
+ {
+  "who": "kid",
+  "text": "Can my program be a robot that does my homework?"
+ },
+ {
+  "who": "helper",
+  "text": "Nice try. You still have to write about it yourself."
+ },
+ {
+  "who": "helper",
+  "text": "The Create task is the project part of the AP exam. You design and build a program of your own choice."
+ },
+ {
+  "who": "helper",
+  "text": "A game, a quiz, a tracker, a tool for a hobby. It counts for thirty percent of your score."
+ },
+ {
+  "who": "helper",
+  "text": "You get at least nine hours of class time to work on it."
+ },
+ {
+  "who": "helper",
+  "text": "And in the 2026-27 school year, it's due April thirtieth."
+ },
+ {
+  "who": "kid",
+  "text": "Thirty percent? That's a lot of points for one program!"
+ },
+ {
+  "who": "helper",
+  "text": "You upload three things to the AP Digital Portfolio."
+ },
+ {
+  "who": "helper",
+  "text": "First, your program code, saved as a PDF. All of it."
+ },
+ {
+  "who": "helper",
+  "text": "Second, a video of your program running. One minute or less, and no talking."
+ },
+ {
+  "who": "kid",
+  "text": "No talking? That's going to be hard for me."
+ },
+ {
+  "who": "helper",
+  "text": "I've noticed."
+ },
+ {
+  "who": "helper",
+  "text": "Third, the Personalized Project Reference. Four screenshots: your procedure, where you call it, your list being filled, and your list being used."
+ },
+ {
+  "who": "helper",
+  "text": "Your code must include six things. One, input. From a user, a device, or a file."
+ },
+ {
+  "who": "helper",
+  "text": "Two, a list that makes your program easier to write or change."
+ },
+ {
+  "who": "helper",
+  "text": "Three, a procedure you wrote yourself, with a name and at least one parameter."
+ },
+ {
+  "who": "helper",
+  "text": "Four, inside that procedure, an algorithm with sequencing, selection, and iteration. That's steps in order, an if, and a loop."
+ },
+ {
+  "who": "helper",
+  "text": "Five, a call to your procedure. And six, output based on the input."
+ },
+ {
+  "who": "kid",
+  "text": "Input, list, procedure, algorithm, call, output. Got it!"
+ },
+ {
+  "who": "helper",
+  "text": "You may work with a partner to plan and write the program code."
+ },
+ {
+  "who": "helper",
+  "text": "But the video and the project reference must be made by you alone."
+ },
+ {
+  "who": "helper",
+  "text": "You can use code from other places, even from an AI tool, but only if you understand it, and you credit it in a comment."
+ },
+ {
+  "who": "kid",
+  "text": "And if I don't credit it?"
+ },
+ {
+  "who": "helper",
+  "text": "Then it's plagiarism, and it scores zero. And your teacher can't fix your code once the official task starts."
+ },
+ {
+  "who": "helper",
+  "text": "The whole task is worth six points. One for the video."
+ },
+ {
+  "who": "helper",
+  "text": "One for meeting the program requirements."
+ },
+ {
+  "who": "helper",
+  "text": "And four for written responses about your own code, on exam day."
+ },
+ {
+  "who": "helper",
+  "text": "You get sixty minutes, and you can look at your project reference while you write."
+ },
+ {
+  "who": "kid",
+  "text": "So the screenshots are like a cheat sheet I'm allowed to use!"
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. So make them good."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. You build your own program, and it's thirty percent of your score."
+ },
+ {
+  "who": "helper",
+  "text": "You submit your code, a short video, and your project reference."
+ },
+ {
+  "who": "helper",
+  "text": "Your program needs input, a list, a procedure, an algorithm, a call, and output."
+ },
+ {
+  "who": "helper",
+  "text": "Credit any code you didn't write. And the video and reference are yours alone."
+ },
+ {
+  "who": "kid",
+  "text": "I'm going to build the best program ever! What should I make?"
+ },
+ {
+  "who": "helper",
+  "text": "Something you care about. We'll plan it next lesson."
+ }
+]

@@ -1,0 +1,343 @@
+{
+ "id": "6.3",
+ "title": "Build, Test and Record",
+ "unit": 6,
+ "course": "AP CSP Classroom Edition",
+ "unit_title": "Create Performance Task",
+ "color": "#5B3FB5",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I have my plan! Now I'm going to type all my code at once, really fast!"
+    ],
+    [
+     "helper",
+     "Please don't. Let's build it the smart way, in checkpoints."
+    ],
+    [
+     "kid",
+     "Checkpoints? Like in a video game?"
+    ],
+    [
+     "helper",
+     "Exactly. Save your progress, so you don't start over."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Build in checkpoints",
+    "items": [
+     [
+      "check",
+      "1. Plan"
+     ],
+     [
+      "user",
+      "2. Input stored in the list"
+     ],
+     [
+      "rules",
+      "3. Procedure with a parameter, IF and loop"
+     ],
+     [
+      "eye",
+      "4. Call it and show the output"
+     ],
+     [
+      "scale",
+      "5. Test with two different calls"
+     ],
+     [
+      "camera",
+      "6. Record the video and screenshots"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Build a little, test it, then add the next part. Checkpoint one, your plan.",
+     1
+    ],
+    [
+     "helper",
+     "Two, get the input stored in your list.",
+     2
+    ],
+    [
+     "helper",
+     "Three, write your procedure with its parameter, IF, and loop.",
+     3
+    ],
+    [
+     "helper",
+     "Four, call it and show the output.",
+     4
+    ],
+    [
+     "helper",
+     "Five, test it. And six, record your video and take your screenshots.",
+     6
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "columns",
+    "head": "Test with different arguments",
+    "cols": [
+     [
+      "Call",
+      "#3B5BDB"
+     ],
+     [
+      "Expected result",
+      "#2E9363"
+     ]
+    ],
+    "items": [
+     [
+      0,
+      "countGoalDays(minutes, 20)"
+     ],
+     [
+      1,
+      "3: days with 30, 45 and 20 minutes"
+     ],
+     [
+      0,
+      "countGoalDays(minutes, 60)"
+     ],
+     [
+      1,
+      "0: the IF is never true"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A test case is an input, plus the result you expect. Say the list is thirty, ten, forty-five, twenty, and five.",
+     1
+    ],
+    [
+     "helper",
+     "Call count goal days with a goal of twenty. You expect three: thirty, forty-five, and twenty.",
+     2
+    ],
+    [
+     "helper",
+     "Now call it with sixty. You expect zero, because the IF is never true.",
+     4
+    ],
+    [
+     "kid",
+     "Two calls, two different results. And different parts of the code run!"
+    ],
+    [
+     "helper",
+     "Exactly. Exam questions ask about calls just like these."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "check3",
+    "head": "The video",
+    "items": [
+     [
+      "SHOW IT WORKING",
+      "Input, the program running, and output",
+      "#3B5BDB"
+     ],
+     [
+      "SHORT AND SMALL",
+      "1 minute or less, 30 MB or less",
+      "#C2417A"
+     ],
+     [
+      "NO VOICE, NO NAME",
+      "Text captions are fine",
+      "#2E9363"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Your video shows input, the program working, and the output.",
+     1
+    ],
+    [
+     "helper",
+     "One minute or less, and thirty megabytes or less.",
+     2
+    ],
+    [
+     "helper",
+     "No voice, and nothing that shows who you are. Text captions are fine.",
+     3
+    ],
+    [
+     "kid",
+     "Can I add dramatic music?"
+    ],
+    [
+     "helper",
+     "No sound with talking. Let your program be the star."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Personalized Project Reference",
+    "items": [
+     [
+      "rules",
+      "1. Your whole procedure"
+     ],
+     [
+      "bell",
+      "2. Where the procedure is called"
+     ],
+     [
+      "book",
+      "3. Where data is stored in the list"
+     ],
+     [
+      "eye",
+      "4. Where the same list is used"
+     ],
+     [
+      "shield",
+      "No comments in the screenshots"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Now the four screenshots. One, your whole procedure.",
+     1
+    ],
+    [
+     "helper",
+     "Two, a place where you call it.",
+     2
+    ],
+    [
+     "helper",
+     "Three, where data gets stored in your list. Four, where that same list is used, like in a loop.",
+     4
+    ],
+    [
+     "helper",
+     "The screenshots must have no comments, and the text must be easy to read.",
+     5
+    ],
+    [
+     "kid",
+     "Got it. Big, clear, no comments."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "bullets",
+    "head": "Credit your sources",
+    "items": [
+     [
+      "speech",
+      "Add a comment that credits code you did not write"
+     ],
+     [
+      "star",
+      "Includes code from AI tools"
+     ],
+     [
+      "book",
+      "Credits go in the code PDF, not the screenshots"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Last, in your program code PDF, add comments that credit any code, pictures, or data you didn't make.",
+     1
+    ],
+    [
+     "helper",
+     "That includes code from AI tools.",
+     2
+    ],
+    [
+     "helper",
+     "Keep those comments out of your four screenshots.",
+     3
+    ],
+    [
+     "kid",
+     "Credit in the code, clean screenshots. Done!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "recap",
+    "head": "Recap",
+    "items": [
+     "Build in checkpoints, and test each one.",
+     "Test with two different arguments.",
+     "Video: 1 minute, 30 MB, no voice.",
+     "4 clean screenshots. Credit every source."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Build in checkpoints, and test each one.",
+     1
+    ],
+    [
+     "helper",
+     "Test your procedure with two different arguments.",
+     2
+    ],
+    [
+     "helper",
+     "Your video is one minute or less, with no voice.",
+     3
+    ],
+    [
+     "helper",
+     "Take four clean screenshots, and credit every source.",
+     4
+    ],
+    [
+     "kid",
+     "Built, tested, recorded! What's left?"
+    ],
+    [
+     "helper",
+     "The written responses. We'll practice those next."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": [],
+   "hold": 4.0
+  }
+ ]
+}
