@@ -1,0 +1,190 @@
+[
+ {
+  "n": 0,
+  "text": "Let's go. By the end of this video, you'll be able to do three things. One: state your program's purpose and function, and choose its input and output."
+ },
+ {
+  "n": 1,
+  "text": "Two: design a list that really manages complexity."
+ },
+ {
+  "n": 2,
+  "text": "And three: design a procedure with a parameter, selection, and iteration, the kind that earns the points."
+ },
+ {
+  "n": 3,
+  "text": "Here's the plan in one picture. First, why: the purpose. Who is this program for, and what problem does it solve?"
+ },
+ {
+  "n": 4,
+  "text": "Second, what: the function, plus the input and the output."
+ },
+ {
+  "n": 5,
+  "text": "Third, the data: a list that holds many values, so one loop can handle all of them."
+ },
+ {
+  "n": 6,
+  "text": "And fourth, the brain: one procedure, with a parameter, that does the important work."
+ },
+ {
+  "n": 7,
+  "text": "A few key words. The purpose is why a program exists: the problem it solves or the interest it serves. The function is what the program does when it runs."
+ },
+ {
+  "n": 8,
+  "text": "To manage complexity means to make a program easier to write, read, or change. A parameter is a variable in a procedure that receives a value when the procedure is called. And the argument is the value you actually pass in."
+ },
+ {
+  "n": 9,
+  "text": "Selection means choosing which code runs, with IF. And iteration means repeating code, with a loop."
+ },
+ {
+  "n": 10,
+  "text": "Start with purpose and function. They sound alike, but the exam keeps them apart. Purpose answers why. Function answers what."
+ },
+ {
+  "n": 11,
+  "text": "Our example is a Reading Log. Purpose: help a student build a daily reading habit. Function: you type the minutes you read on five days, and a goal, and it shows how many days met the goal."
+ },
+ {
+  "n": 12,
+  "text": "You might be thinking: my purpose is to pass AP CSP. Ha. True, but that's your purpose, not the program's. Pick a real user and a real problem."
+ },
+ {
+  "n": 13,
+  "text": "Next, input and output. Input is what goes in. For the Reading Log: five numbers of minutes, and a goal."
+ },
+ {
+  "n": 14,
+  "text": "Output is what comes out: the number of days that met the goal."
+ },
+ {
+  "n": 15,
+  "text": "And here's the key: the output has to depend on the input. Type different minutes, or a different goal, and you get a different answer. A program that shows the same message no matter what you type isn't using its input."
+ },
+ {
+  "n": 16,
+  "text": "Now the list. Your list has to make the program easier to write or change. So ask yourself: what would I have to do without it?"
+ },
+ {
+  "n": 17,
+  "text": "Without a list, the Reading Log needs day one, day two, day three, day four, day five, and a separate IF for each one."
+ },
+ {
+  "n": 18,
+  "text": "Now track thirty days. That's thirty variables and thirty IFs. Copy, paste, copy, paste. What a mess!"
+ },
+ {
+  "n": 19,
+  "text": "With the list minutes, one loop stores every value, and one FOR EACH loop checks them all. Five days or thirty, the code stays the same size. That's managing complexity."
+ },
+ {
+  "n": 20,
+  "text": "Now the brain of your program: one procedure that does an important job. Ours is count goal days, with two parameters: log, which gets the list, and goal."
+ },
+ {
+  "n": 21,
+  "text": "Inside, it has all three pieces. Sequencing: set count to zero, then loop, then return. Iteration: FOR EACH day in the log. Selection: IF the day meets the goal, add one."
+ },
+ {
+  "n": 22,
+  "text": "And the parameter matters. Call it with a goal of twenty, then with a goal of sixty, and you get different results. One procedure, any goal."
+ },
+ {
+  "n": 23,
+  "text": "Here's the trap. A procedure called show title that only displays Welcome. It has a name, it runs, it looks fine."
+ },
+ {
+  "n": 24,
+  "text": "But it has no parameter, no IF, and no loop. For the Create task, it earns nothing. It's like turning in a cover page and calling it an essay."
+ },
+ {
+  "n": 25,
+  "text": "Same with a parameter you never use. If removing it changes nothing, it's not doing its job."
+ },
+ {
+  "n": 26,
+  "text": "Let's picture it. This one is imagined. A student plans a workout tracker. Purpose: help students stay active. Input: minutes of exercise for each day of the week."
+ },
+ {
+  "n": 27,
+  "text": "The list: workouts, one value per day. The procedure: count active days, with a parameter called target, that counts the days at or above the target."
+ },
+ {
+  "n": 28,
+  "text": "Output: You were active four days this week! In one planning page, every requirement has a home. That's a plan that's ready to build."
+ },
+ {
+  "n": 29,
+  "text": "One more planning rule: keep the idea small. You have about nine hours. A small program that meets every requirement beats a giant one that isn't finished."
+ },
+ {
+  "n": 30,
+  "text": "Build it in small steps, and test each step. And use the Create Task Project Pack, with its planning sheet, so nothing gets forgotten."
+ },
+ {
+  "n": 31,
+  "text": "Now, exam-style questions. Which statement describes the purpose of a program, not its function? Pause and decide."
+ },
+ {
+  "n": 32,
+  "text": "The answer is B. Helping new players learn chess openings is why the program exists. That's the purpose."
+ },
+ {
+  "n": 33,
+  "text": "The traps: A, C, and D describe what the program does when it runs. That's the function."
+ },
+ {
+  "n": 34,
+  "text": "Exam tip: purpose is why, function is what."
+ },
+ {
+  "n": 35,
+  "text": "Next. The list minutes holds thirty, ten, forty-five, twenty, and five. What does count goal days of minutes and twenty return? Pause and decide."
+ },
+ {
+  "n": 36,
+  "text": "The answer is C, three. Thirty, forty-five, and twenty are each at least twenty."
+ },
+ {
+  "n": 37,
+  "text": "The traps: B forgets that twenty counts, because the condition is greater than or equal to. And D counts every day."
+ },
+ {
+  "n": 38,
+  "text": "Exam tip: trace the loop one item at a time, and watch for or equal to."
+ },
+ {
+  "n": 39,
+  "text": "Last one. A quiz program stores its questions in a list, and one loop asks each question. How does the list manage complexity? Pause and decide."
+ },
+ {
+  "n": 40,
+  "text": "The answer is A. Without the list, every question needs its own variable and its own code. With it, adding a question means adding one item."
+ },
+ {
+  "n": 41,
+  "text": "The traps: B, the list doesn't make the program run faster. C, it's not about saving memory. And D is just vague."
+ },
+ {
+  "n": 42,
+  "text": "Exam tip: explain what you'd need without the list, and what changes with it."
+ },
+ {
+  "n": 43,
+  "text": "Let's recap. Purpose is why. Function is what. Input goes in, and the output depends on it."
+ },
+ {
+  "n": 44,
+  "text": "Your list should replace lots of separate variables and repeated code. And your procedure needs a parameter that matters, plus steps, an IF, and a loop inside it."
+ },
+ {
+  "n": 45,
+  "text": "Keep it small, build in steps, and use the planning sheet."
+ },
+ {
+  "n": 46,
+  "text": "Next up: Lesson 6.3, Build, Test and Record. Subscribe, and I'll see you there."
+ }
+]

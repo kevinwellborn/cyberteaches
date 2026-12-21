@@ -1,0 +1,116 @@
+{"lesson": {"num": "6.3", "unit": 6, "title": "Build, Test and Record", "next": "Lesson 6.4 · Written Response Practice"},
+ "scenes": [
+ {"n": 1, "title": "Learning goals", "beats": [
+   {"text": "Let's go. By the end of this video, you'll be able to do three things. One: build your program in checkpoints."},
+   {"text": "Two: test your procedure with different arguments, and predict the results."},
+   {"text": "And three: make a video and a Personalized Project Reference that follow the rules."}],
+  "spec": {"kind": "goals", "items": [["BUILD", "BUILD", "your program in checkpoints"], ["TEST", "TEST", "your procedure with different arguments"], ["SUBMIT", "PREPARE", "a video and a Project Reference that follow the rules"]]}},
+ {"n": 2, "title": "One picture", "beats": [
+   {"text": "Here's this lesson in one picture. Build a little. Test it. Then add the next piece."},
+   {"text": "When the program works, test your procedure with two different calls, and check that each result is what you expected."},
+   {"text": "Then record: a short video, and four clean screenshots. And credit every source in your code."}],
+  "spec": {"heading": "Build, test, record", "els": [{"t": "row", "items": [
+     {"t": "card", "label": "1 · BUILD", "title": "In checkpoints", "body": "a little at a time, tested as you go", "color": "blue"},
+     {"t": "card", "at": 1, "label": "2 · TEST", "title": "Two different calls", "body": "predict each result, then check it", "color": "green"},
+     {"t": "card", "at": 2, "label": "3 · RECORD", "title": "Video + 4 screenshots", "body": "and credit every source", "color": "orange"}]}]}},
+ {"n": 3, "title": "Key words", "beats": [
+   {"text": "A few key words. A checkpoint is a small goal you finish and test before moving on. A test case is an input, plus the result you expect."},
+   {"text": "An argument is the value you pass in a call. And a bug is an error that makes a program behave in a way you didn't intend."},
+   {"text": "Debugging is finding and fixing those bugs. And the Personalized Project Reference is your four screenshots, with no comments."}],
+  "spec": {"heading": "Key words", "els": [{"t": "cards", "cols": 2, "items": [
+     {"title": "Checkpoint", "body": "a small goal you finish and test before moving on", "color": "yellow"},
+     {"title": "Test case", "body": "an input plus the result you expect", "color": "blue"},
+     {"title": "Argument", "body": "the value passed to a parameter in a call", "color": "orange", "at": 1},
+     {"title": "Bug", "body": "an error that makes a program behave in an unintended way", "color": "red", "at": 1},
+     {"title": "Debugging", "body": "finding and fixing errors", "color": "green", "at": 2},
+     {"title": "Personalized Project Reference", "body": "four screenshots of your code, with no comments", "color": "purple", "at": 2}]}]}},
+ {"n": 4, "title": "Checkpoints", "beats": [
+   {"text": "Don't write everything at once. Build in checkpoints. One: finish your planning sheet. Two: get the input stored in your list."},
+   {"text": "Three: write your procedure, with its parameter, its IF, and its loop. Four: call it and show the output."},
+   {"text": "Five: test it with two different calls. And six: record your video and take your screenshots."},
+   {"text": "Typing two hundred lines and pressing run for the first time is like baking a cake by throwing every ingredient in the oven at once. Something will come out. God knows what."}],
+  "spec": {"heading": "Build in checkpoints", "gags": [["Two hundred lines, then run it once?", "Something will come out. God knows what."]], "els": [{"t": "cards", "cols": 2, "items": [
+     {"title": "1 · Plan", "body": "the planning sheet is complete", "color": "blue"},
+     {"title": "2 · Input and list", "body": "input is stored in the list", "color": "yellow"},
+     {"title": "3 · Procedure", "body": "a parameter, an IF and a loop", "color": "green", "at": 1},
+     {"title": "4 · Call and output", "body": "the call shows the right output", "color": "orange", "at": 1},
+     {"title": "5 · Test", "body": "two different calls give the expected results", "color": "purple", "at": 2},
+     {"title": "6 · Record", "body": "video and 4 screenshots are ready", "color": "red", "at": 2}]}]}},
+ {"n": 5, "title": "Testing", "beats": [
+   {"text": "Now testing. A test case is an input with the result you expect, worked out before you run the program. Our list is thirty, ten, forty-five, twenty, and five."},
+   {"text": "Call count goal days with a goal of twenty. You expect three: thirty, forty-five, and twenty. The IF is true three times."},
+   {"text": "Now call it with sixty. You expect zero. No day reaches sixty, so the IF is never true."},
+   {"text": "Two calls, two different results, and different parts of the code run. Exam questions ask about exactly these kinds of calls."}],
+  "spec": {"heading": "Test with different arguments", "els": [{"t": "table", "headers": ["Call (minutes = [30, 10, 45, 20, 5])", "Expected", "Why"], "colw": [0.45, 0.15, 0.4], "size": 32, "rows": [["countGoalDays(minutes, 20)", "3", "30, 45 and 20 meet the goal"], ["countGoalDays(minutes, 60)", "0", "the IF is never true"]], "rows_at": [1, 2]},
+   {"t": "text", "at": 3, "text": "Different arguments → different results → different parts of the code run.", "color": "yellow", "size": 40}]}},
+ {"n": 6, "title": "When a test fails", "beats": [
+   {"text": "And when a test fails? Good. That's what tests are for. Say you expected three, and got two."},
+   {"text": "Trace it, one item at a time. Thirty, yes. Ten, no. Forty-five, yes. Twenty... no? Look at the IF. It says greater than, not greater than or equal to. There's your bug."},
+   {"text": "Fix it, run both tests again, and write down what happened. That story of a bug and a fix is great material for exam day."}],
+  "spec": {"heading": "When a test fails, trace it", "els": [{"t": "row", "items": [
+     {"t": "code", "w": 0.55, "color": "red", "size": 32, "lines": ["FOR EACH day IN log", "{  IF (day > goal)", "   {  count ← count + 1  }", "}"], "hl": {"1": [1]}},
+     {"t": "cards", "w": 0.45, "cols": 1, "items": [
+       {"title": "Expected 3, got 2", "body": "a test caught a bug", "color": "red"},
+       {"title": "Trace one item at a time", "body": "20 > 20 is false: the IF needs ≥", "color": "orange", "at": 1},
+       {"title": "Fix, retest, write it down", "body": "great material for exam day", "color": "green", "at": 2}]}]}]}},
+ {"n": 7, "title": "The video", "beats": [
+   {"text": "Now the video. It shows your program running: the input, the program working, and the output."},
+   {"text": "One minute or less, and thirty megabytes or less. And no voice, and nothing that shows who you are. Text captions are fine."},
+   {"text": "You might be thinking: no voice? But I was going to add a dramatic movie trailer voice! Ha. Save it for your next project. Let the program do the talking."}],
+  "spec": {"heading": "The video", "gags": [["A dramatic movie trailer voice?", "Save it. Let the program do the talking."]], "els": [{"t": "cards", "cols": 3, "items": [
+     {"title": "Show it working", "body": "input · the program running · output", "color": "blue"},
+     {"title": "Short and small", "body": "1 minute or less · 30 MB or less", "color": "orange", "at": 1},
+     {"title": "No voice, no name", "body": "nothing that shows who you are · text captions are OK", "color": "red", "at": 1}]}]}},
+ {"n": 8, "title": "Project Reference", "beats": [
+   {"text": "Next, your Personalized Project Reference: four screenshots of your code. One: your whole procedure, with its name, parameter, loop, and IF."},
+   {"text": "Two: a place where your procedure is called."},
+   {"text": "Three: where data is stored in your list. And four: where that same list is used, for example in a loop."},
+   {"text": "Two rules. No comments in the screenshots, and the text must be easy to read. Remove the comments from a copy of your code, then take the pictures."}],
+  "spec": {"heading": "Your four screenshots", "els": [{"t": "cards", "cols": 2, "items": [
+     {"label": "PROCEDURE", "title": "1 · The whole procedure", "body": "name, parameter, loop and IF", "color": "blue"},
+     {"label": "PROCEDURE", "title": "2 · A call to it", "body": "where your program calls the procedure", "color": "blue", "at": 1},
+     {"label": "LIST", "title": "3 · Data stored in the list", "body": "for example APPEND(minutes, INPUT())", "color": "green", "at": 2},
+     {"label": "LIST", "title": "4 · The same list used", "body": "for example FOR EACH day IN log", "color": "green", "at": 2}]},
+   {"t": "text", "at": 3, "text": "No comments in the screenshots, and the text must be easy to read.", "color": "yellow", "size": 40}]}},
+ {"n": 9, "title": "Credit", "beats": [
+   {"text": "Last step: credit your sources. In your program code PDF, add a comment that credits any code, pictures, or data you didn't make yourself. That includes code from AI tools."},
+   {"text": "Those credit comments go in the code PDF. Keep them out of your four screenshots."}],
+  "spec": {"heading": "Credit your sources", "els": [{"t": "cards", "cols": 1, "items": [
+     {"title": "A comment for anything you didn't make", "body": "code, pictures, data, and code from AI tools", "color": "yellow"},
+     {"title": "Credits go in the code PDF", "body": "keep them out of the four screenshots", "color": "blue", "at": 1}]}]}},
+ {"n": 10, "title": "Scenario", "beats": [
+   {"text": "Let's picture it. This one is imagined. A student finishes the program at eleven at night, the day before the deadline, and records the video on the first try."},
+   {"text": "The video is ninety seconds long, and it shows the student's name in the corner of the screen. Two problems, in one video."},
+   {"text": "The fix: finish one checkpoint early, trim the video to under one minute, and record it in a window that doesn't show your name. Then check the file size. Done."}],
+  "spec": {"tag": ["SCENARIO", "purple"], "heading": "Picture this (imagined)", "els": [{"t": "row", "items": [
+     {"t": "card", "title": "11 PM, the night before", "body": "the video is recorded on the first try", "color": "red"},
+     {"t": "card", "at": 1, "title": "Two problems", "body": "90 seconds long · the student's name on screen", "color": "orange"},
+     {"t": "card", "at": 2, "title": "The fix", "body": "finish early · under 1 minute · no name · check the size", "color": "green"}]}]}},
+ {"n": 11, "title": "Exam question 1", "beats": [
+   {"text": "Now, exam-style questions. The list scores holds eight, three, ten, and six. What does count above of scores and five return? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is C, three. Eight, ten, and six are each greater than five."},
+   {"text": "The traps: B counts only the values greater than or equal to eight. And D counts every item."},
+   {"text": "Exam tip: write the list on paper, and check the condition for each item."}],
+  "spec": {"kind": "question", "heading": "Exam question 1", "prompt": "scores is [8, 3, 10, 6]. What does countAbove(scores, 5) return?", "lines": ["PROCEDURE countAbove(list, n)", "{  total ← 0", "   FOR EACH x IN list", "   {  IF (x > n)", "      {  total ← total + 1  }", "   }", "   RETURN(total)  }"], "options": ["(A) 1", "(B) 2", "(C) 3", "(D) 4"], "answer": 2, "explain": ["The answer: C. 8, 10 and 6 are each greater than 5.", "The traps: (B) counts only the biggest values. (D) counts every item.", "Exam tip: check the condition for each item, on paper."]}},
+ {"n": 12, "title": "Exam question 2", "beats": [
+   {"text": "Next. Which pair of calls tests count above best, by making different parts of the code run? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is D. With n equal to zero, the IF is true for every item. With n equal to one hundred, it's never true. Both paths get tested."},
+   {"text": "The traps: A and C repeat the same kind of test. And B uses the same argument twice."},
+   {"text": "Exam tip: choose arguments that make the IF true in one test and false in the other."}],
+  "spec": {"kind": "question", "heading": "Exam question 2", "prompt": "scores is [8, 3, 10, 6]. Which pair of calls tests countAbove best?", "lines": [], "options": ["(A) countAbove(scores, 4) and countAbove(scores, 5)", "(B) countAbove(scores, 5) and countAbove(scores, 5)", "(C) countAbove(scores, 1) and countAbove(scores, 2)", "(D) countAbove(scores, 0) and countAbove(scores, 100)"], "answer": 3, "explain": ["The answer: D. n = 0 makes the IF true for every item; n = 100 makes it never true.", "The traps: (A) and (C) test the same path twice. (B) repeats one call.", "Exam tip: make the IF true in one test and false in the other."]}},
+ {"n": 13, "title": "Exam question 3", "beats": [
+   {"text": "Last one. Which of these follows the rules for the Personalized Project Reference? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is A. Clear screenshots of the procedure, a call, and the list, with the comments removed."},
+   {"text": "The traps: B, comments aren't allowed. C, it needs four separate parts, not one blurry screenshot. And D, there's no voice anywhere in the task."},
+   {"text": "Exam tip: four clean, readable screenshots. No comments, no names."}],
+  "spec": {"kind": "question", "heading": "Exam question 3", "prompt": "Which follows the rules for the Personalized Project Reference?", "lines": [], "options": ["(A) 4 clear screenshots: procedure, call, list stored, list used, no comments", "(B) The same screenshots with comments explaining each line", "(C) One small screenshot of the whole program", "(D) A recording of the student explaining the code"], "answer": 0, "explain": ["The answer: A. Four clear parts, comments removed.", "The traps: (B) comments are not allowed. (C) needs 4 readable parts. (D) no voice.", "Exam tip: clean, readable, no comments, no names."]}},
+ {"n": 14, "title": "Recap", "beats": [
+   {"text": "Let's recap. Build in checkpoints, and test each one before you move on."},
+   {"text": "Test your procedure with two different arguments, and predict the results first. When a test fails, trace it, fix it, and write it down."},
+   {"text": "Your video is one minute or less, with no voice. Your four screenshots have no comments. And you credit every source in your code."},
+   {"text": "Next up: Lesson 6.4, Written Response Practice. Subscribe, and I'll see you there."}],
+  "spec": {"kind": "recap", "items": [["CHECKPOINTS", "build a little, test it, add the next part"], ["TEST CASES", "input + expected result, worked out first"], ["DIFFERENT ARGUMENTS", "make the IF true in one test, false in another"], ["FAILED TEST", "trace it, fix it, write it down"], ["VIDEO", "1 minute or less · 30 MB · no voice, no name"], ["4 SCREENSHOTS + CREDIT", "no comments; credit sources in the code"]], "practice": "Practice: the Lesson 6.3 challenges on cyberteaches.com"}}
+ ]}

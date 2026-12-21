@@ -1,0 +1,194 @@
+[
+ {
+  "n": 0,
+  "text": "Let's go. By the end of this video, you'll be able to do three things. One: build your program in checkpoints."
+ },
+ {
+  "n": 1,
+  "text": "Two: test your procedure with different arguments, and predict the results."
+ },
+ {
+  "n": 2,
+  "text": "And three: make a video and a Personalized Project Reference that follow the rules."
+ },
+ {
+  "n": 3,
+  "text": "Here's this lesson in one picture. Build a little. Test it. Then add the next piece."
+ },
+ {
+  "n": 4,
+  "text": "When the program works, test your procedure with two different calls, and check that each result is what you expected."
+ },
+ {
+  "n": 5,
+  "text": "Then record: a short video, and four clean screenshots. And credit every source in your code."
+ },
+ {
+  "n": 6,
+  "text": "A few key words. A checkpoint is a small goal you finish and test before moving on. A test case is an input, plus the result you expect."
+ },
+ {
+  "n": 7,
+  "text": "An argument is the value you pass in a call. And a bug is an error that makes a program behave in a way you didn't intend."
+ },
+ {
+  "n": 8,
+  "text": "Debugging is finding and fixing those bugs. And the Personalized Project Reference is your four screenshots, with no comments."
+ },
+ {
+  "n": 9,
+  "text": "Don't write everything at once. Build in checkpoints. One: finish your planning sheet. Two: get the input stored in your list."
+ },
+ {
+  "n": 10,
+  "text": "Three: write your procedure, with its parameter, its IF, and its loop. Four: call it and show the output."
+ },
+ {
+  "n": 11,
+  "text": "Five: test it with two different calls. And six: record your video and take your screenshots."
+ },
+ {
+  "n": 12,
+  "text": "Typing two hundred lines and pressing run for the first time is like baking a cake by throwing every ingredient in the oven at once. Something will come out. God knows what."
+ },
+ {
+  "n": 13,
+  "text": "Now testing. A test case is an input with the result you expect, worked out before you run the program. Our list is thirty, ten, forty-five, twenty, and five."
+ },
+ {
+  "n": 14,
+  "text": "Call count goal days with a goal of twenty. You expect three: thirty, forty-five, and twenty. The IF is true three times."
+ },
+ {
+  "n": 15,
+  "text": "Now call it with sixty. You expect zero. No day reaches sixty, so the IF is never true."
+ },
+ {
+  "n": 16,
+  "text": "Two calls, two different results, and different parts of the code run. Exam questions ask about exactly these kinds of calls."
+ },
+ {
+  "n": 17,
+  "text": "And when a test fails? Good. That's what tests are for. Say you expected three, and got two."
+ },
+ {
+  "n": 18,
+  "text": "Trace it, one item at a time. Thirty, yes. Ten, no. Forty-five, yes. Twenty... no? Look at the IF. It says greater than, not greater than or equal to. There's your bug."
+ },
+ {
+  "n": 19,
+  "text": "Fix it, run both tests again, and write down what happened. That story of a bug and a fix is great material for exam day."
+ },
+ {
+  "n": 20,
+  "text": "Now the video. It shows your program running: the input, the program working, and the output."
+ },
+ {
+  "n": 21,
+  "text": "One minute or less, and thirty megabytes or less. And no voice, and nothing that shows who you are. Text captions are fine."
+ },
+ {
+  "n": 22,
+  "text": "You might be thinking: no voice? But I was going to add a dramatic movie trailer voice! Ha. Save it for your next project. Let the program do the talking."
+ },
+ {
+  "n": 23,
+  "text": "Next, your Personalized Project Reference: four screenshots of your code. One: your whole procedure, with its name, parameter, loop, and IF."
+ },
+ {
+  "n": 24,
+  "text": "Two: a place where your procedure is called."
+ },
+ {
+  "n": 25,
+  "text": "Three: where data is stored in your list. And four: where that same list is used, for example in a loop."
+ },
+ {
+  "n": 26,
+  "text": "Two rules. No comments in the screenshots, and the text must be easy to read. Remove the comments from a copy of your code, then take the pictures."
+ },
+ {
+  "n": 27,
+  "text": "Last step: credit your sources. In your program code PDF, add a comment that credits any code, pictures, or data you didn't make yourself. That includes code from AI tools."
+ },
+ {
+  "n": 28,
+  "text": "Those credit comments go in the code PDF. Keep them out of your four screenshots."
+ },
+ {
+  "n": 29,
+  "text": "Let's picture it. This one is imagined. A student finishes the program at eleven at night, the day before the deadline, and records the video on the first try."
+ },
+ {
+  "n": 30,
+  "text": "The video is ninety seconds long, and it shows the student's name in the corner of the screen. Two problems, in one video."
+ },
+ {
+  "n": 31,
+  "text": "The fix: finish one checkpoint early, trim the video to under one minute, and record it in a window that doesn't show your name. Then check the file size. Done."
+ },
+ {
+  "n": 32,
+  "text": "Now, exam-style questions. The list scores holds eight, three, ten, and six. What does count above of scores and five return? Pause and decide."
+ },
+ {
+  "n": 33,
+  "text": "The answer is C, three. Eight, ten, and six are each greater than five."
+ },
+ {
+  "n": 34,
+  "text": "The traps: B counts only the values greater than or equal to eight. And D counts every item."
+ },
+ {
+  "n": 35,
+  "text": "Exam tip: write the list on paper, and check the condition for each item."
+ },
+ {
+  "n": 36,
+  "text": "Next. Which pair of calls tests count above best, by making different parts of the code run? Pause and decide."
+ },
+ {
+  "n": 37,
+  "text": "The answer is D. With n equal to zero, the IF is true for every item. With n equal to one hundred, it's never true. Both paths get tested."
+ },
+ {
+  "n": 38,
+  "text": "The traps: A and C repeat the same kind of test. And B uses the same argument twice."
+ },
+ {
+  "n": 39,
+  "text": "Exam tip: choose arguments that make the IF true in one test and false in the other."
+ },
+ {
+  "n": 40,
+  "text": "Last one. Which of these follows the rules for the Personalized Project Reference? Pause and decide."
+ },
+ {
+  "n": 41,
+  "text": "The answer is A. Clear screenshots of the procedure, a call, and the list, with the comments removed."
+ },
+ {
+  "n": 42,
+  "text": "The traps: B, comments aren't allowed. C, it needs four separate parts, not one blurry screenshot. And D, there's no voice anywhere in the task."
+ },
+ {
+  "n": 43,
+  "text": "Exam tip: four clean, readable screenshots. No comments, no names."
+ },
+ {
+  "n": 44,
+  "text": "Let's recap. Build in checkpoints, and test each one before you move on."
+ },
+ {
+  "n": 45,
+  "text": "Test your procedure with two different arguments, and predict the results first. When a test fails, trace it, fix it, and write it down."
+ },
+ {
+  "n": 46,
+  "text": "Your video is one minute or less, with no voice. Your four screenshots have no comments. And you credit every source in your code."
+ },
+ {
+  "n": 47,
+  "text": "Next up: Lesson 6.4, Written Response Practice. Subscribe, and I'll see you there."
+ }
+]

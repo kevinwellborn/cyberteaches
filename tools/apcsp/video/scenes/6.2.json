@@ -1,0 +1,116 @@
+{"lesson": {"num": "6.2", "unit": 6, "title": "Planning Your Program", "next": "Lesson 6.3 · Build, Test and Record"},
+ "scenes": [
+ {"n": 1, "title": "Learning goals", "beats": [
+   {"text": "Let's go. By the end of this video, you'll be able to do three things. One: state your program's purpose and function, and choose its input and output."},
+   {"text": "Two: design a list that really manages complexity."},
+   {"text": "And three: design a procedure with a parameter, selection, and iteration, the kind that earns the points."}],
+  "spec": {"kind": "goals", "items": [["PLAN", "STATE", "purpose, function, input and output"], ["PLAN", "DESIGN", "a list that manages complexity"], ["PLAN", "DESIGN", "a procedure with a parameter, an IF and a loop"]]}},
+ {"n": 2, "title": "One picture", "beats": [
+   {"text": "Here's the plan in one picture. First, why: the purpose. Who is this program for, and what problem does it solve?"},
+   {"text": "Second, what: the function, plus the input and the output."},
+   {"text": "Third, the data: a list that holds many values, so one loop can handle all of them."},
+   {"text": "And fourth, the brain: one procedure, with a parameter, that does the important work."}],
+  "spec": {"heading": "A plan in one picture", "els": [{"t": "row", "items": [
+     {"t": "card", "label": "1 · WHY", "title": "Purpose", "body": "who is it for? what problem does it solve?", "color": "blue"},
+     {"t": "card", "at": 1, "label": "2 · WHAT", "title": "Function + input/output", "body": "what it does, what goes in, what comes out", "color": "green"},
+     {"t": "card", "at": 2, "label": "3 · DATA", "title": "A list", "body": "many values, one loop handles them all", "color": "orange"},
+     {"t": "card", "at": 3, "label": "4 · BRAIN", "title": "A procedure", "body": "a parameter, an IF and a loop", "color": "purple"}]}]}},
+ {"n": 3, "title": "Key words", "beats": [
+   {"text": "A few key words. The purpose is why a program exists: the problem it solves or the interest it serves. The function is what the program does when it runs."},
+   {"text": "To manage complexity means to make a program easier to write, read, or change. A parameter is a variable in a procedure that receives a value when the procedure is called. And the argument is the value you actually pass in."},
+   {"text": "Selection means choosing which code runs, with IF. And iteration means repeating code, with a loop."}],
+  "spec": {"heading": "Key words", "els": [{"t": "cards", "cols": 2, "items": [
+     {"title": "Purpose", "body": "why a program exists: the problem it solves or the interest it serves", "color": "yellow"},
+     {"title": "Function", "body": "what a program does when it runs", "color": "blue"},
+     {"title": "Manage complexity", "body": "make a program easier to write, read or change", "color": "orange", "at": 1},
+     {"title": "Parameter / argument", "body": "the variable in the procedure / the value passed in the call", "color": "green", "at": 1},
+     {"title": "Selection", "body": "choosing which code runs with IF", "color": "purple", "at": 2},
+     {"title": "Iteration", "body": "repeating code with a loop", "color": "red", "at": 2}]}]}},
+ {"n": 4, "title": "Purpose and function", "beats": [
+   {"text": "Start with purpose and function. They sound alike, but the exam keeps them apart. Purpose answers why. Function answers what."},
+   {"text": "Our example is a Reading Log. Purpose: help a student build a daily reading habit. Function: you type the minutes you read on five days, and a goal, and it shows how many days met the goal."},
+   {"text": "You might be thinking: my purpose is to pass AP CSP. Ha. True, but that's your purpose, not the program's. Pick a real user and a real problem."}],
+  "spec": {"heading": "Purpose = why · Function = what", "gags": [["\"My program's purpose: to pass AP CSP.\"", "That's YOUR purpose, not the program's."]], "els": [{"t": "row", "items": [
+     {"t": "card", "label": "PURPOSE (WHY)", "title": "Build a reading habit", "body": "help a student read a little every day", "color": "blue"},
+     {"t": "card", "at": 1, "label": "FUNCTION (WHAT)", "title": "Count goal days", "body": "enter minutes for 5 days and a goal; it shows how many days met the goal", "color": "green"}]}]}},
+ {"n": 5, "title": "Input and output", "beats": [
+   {"text": "Next, input and output. Input is what goes in. For the Reading Log: five numbers of minutes, and a goal."},
+   {"text": "Output is what comes out: the number of days that met the goal."},
+   {"text": "And here's the key: the output has to depend on the input. Type different minutes, or a different goal, and you get a different answer. A program that shows the same message no matter what you type isn't using its input."}],
+  "spec": {"heading": "Input and output", "els": [{"t": "cards", "cols": 1, "items": [
+     {"title": "Input", "body": "5 numbers of minutes, and a goal, typed by the user", "color": "blue"},
+     {"title": "Output", "body": "the number of days that met the goal", "color": "green", "at": 1},
+     {"title": "The output must depend on the input", "body": "different numbers in → a different answer out", "color": "yellow", "at": 2}]}]}},
+ {"n": 6, "title": "A list that manages complexity", "beats": [
+   {"text": "Now the list. Your list has to make the program easier to write or change. So ask yourself: what would I have to do without it?"},
+   {"text": "Without a list, the Reading Log needs day one, day two, day three, day four, day five, and a separate IF for each one."},
+   {"text": "Now track thirty days. That's thirty variables and thirty IFs. Copy, paste, copy, paste. What a mess!"},
+   {"text": "With the list minutes, one loop stores every value, and one FOR EACH loop checks them all. Five days or thirty, the code stays the same size. That's managing complexity."}],
+  "spec": {"heading": "A list that manages complexity", "gags": [["Thirty days without a list?", "Thirty variables, thirty IFs. What a mess!"]], "els": [{"t": "row", "items": [
+     {"t": "code", "w": 0.5, "color": "red", "size": 30, "lines": ["day1 ← INPUT()", "day2 ← INPUT()", "day3 ← INPUT()", "...", "IF (day1 ≥ goal) { count ← count + 1 }", "IF (day2 ≥ goal) { count ← count + 1 }", "..."]},
+     {"t": "code", "w": 0.5, "at": 3, "color": "green", "size": 30, "lines": ["minutes ← []", "REPEAT 5 TIMES", "{  APPEND(minutes, INPUT())  }", "FOR EACH day IN minutes", "{  IF (day ≥ goal)", "   {  count ← count + 1  }", "}"]}]},
+   {"t": "text", "at": 3, "text": "With the list: 5 days or 30, the code stays the same size.", "color": "yellow", "size": 40}]}},
+ {"n": 7, "title": "The procedure", "beats": [
+   {"text": "Now the brain of your program: one procedure that does an important job. Ours is count goal days, with two parameters: log, which gets the list, and goal."},
+   {"text": "Inside, it has all three pieces. Sequencing: set count to zero, then loop, then return. Iteration: FOR EACH day in the log. Selection: IF the day meets the goal, add one."},
+   {"text": "And the parameter matters. Call it with a goal of twenty, then with a goal of sixty, and you get different results. One procedure, any goal."}],
+  "spec": {"heading": "A procedure that does real work", "els": [{"t": "row", "items": [
+     {"t": "code", "w": 0.58, "color": "blue", "size": 32, "lines": ["PROCEDURE countGoalDays(log, goal)", "{  count ← 0", "   FOR EACH day IN log", "   {  IF (day ≥ goal)", "      {  count ← count + 1  }", "   }", "   RETURN(count)", "}"], "hl": {"0": [0], "1": [1, 2, 3, 6]}},
+     {"t": "cards", "w": 0.42, "cols": 1, "items": [
+       {"title": "Parameters", "body": "log gets the list · goal gets the target", "color": "blue"},
+       {"title": "Steps · loop · IF", "body": "sequencing, iteration and selection, all inside", "color": "green", "at": 1},
+       {"title": "The parameter matters", "body": "goal 20 and goal 60 give different results", "color": "orange", "at": 2}]}]}]}},
+ {"n": 8, "title": "Exam trap", "beats": [
+   {"text": "Here's the trap. A procedure called show title that only displays Welcome. It has a name, it runs, it looks fine."},
+   {"text": "But it has no parameter, no IF, and no loop. For the Create task, it earns nothing. It's like turning in a cover page and calling it an essay."},
+   {"text": "Same with a parameter you never use. If removing it changes nothing, it's not doing its job."}],
+  "spec": {"tag": ["EXAM TRAP", "red"], "heading": "Not every procedure counts", "gags": [["A procedure that only says Welcome?", "That's a cover page, not an essay."]], "els": [{"t": "row", "items": [
+     {"t": "code", "w": 0.5, "color": "red", "size": 32, "lines": ["PROCEDURE showTitle()", "{  DISPLAY(\"Welcome\")  }"]},
+     {"t": "cards", "w": 0.5, "cols": 1, "items": [
+       {"title": "No parameter, no IF, no loop", "body": "it does not meet the procedure requirement", "color": "red", "at": 1},
+       {"title": "Unused parameter", "body": "if removing it changes nothing, it isn't doing its job", "color": "orange", "at": 2}]}]}]}},
+ {"n": 9, "title": "Scenario", "beats": [
+   {"text": "Let's picture it. This one is imagined. A student plans a workout tracker. Purpose: help students stay active. Input: minutes of exercise for each day of the week."},
+   {"text": "The list: workouts, one value per day. The procedure: count active days, with a parameter called target, that counts the days at or above the target."},
+   {"text": "Output: You were active four days this week! In one planning page, every requirement has a home. That's a plan that's ready to build."}],
+  "spec": {"tag": ["SCENARIO", "purple"], "heading": "Picture this (imagined): a workout tracker", "els": [{"t": "cards", "cols": 2, "items": [
+     {"title": "Purpose", "body": "help students stay active", "color": "blue"},
+     {"title": "Input", "body": "minutes of exercise for each day", "color": "green"},
+     {"title": "List", "body": "workouts: one value per day", "color": "yellow", "at": 1},
+     {"title": "Procedure", "body": "countActiveDays(workouts, target): loop + IF", "color": "orange", "at": 1},
+     {"title": "Output", "body": "\"You were active 4 days this week!\"", "color": "purple", "at": 2},
+     {"title": "Every requirement has a home", "body": "ready to build", "color": "red", "at": 2}]}]}},
+ {"n": 10, "title": "Keep it small", "beats": [
+   {"text": "One more planning rule: keep the idea small. You have about nine hours. A small program that meets every requirement beats a giant one that isn't finished."},
+   {"text": "Build it in small steps, and test each step. And use the Create Task Project Pack, with its planning sheet, so nothing gets forgotten."}],
+  "spec": {"heading": "Keep the idea small", "els": [{"t": "cards", "cols": 1, "items": [
+     {"title": "Small and finished beats big and unfinished", "body": "only the requirements and your explanations are scored", "color": "green"},
+     {"title": "Build in small steps, test each one", "body": "use the planning sheet in the Create Task Project Pack", "color": "blue", "at": 1}]}]}},
+ {"n": 11, "title": "Exam question 1", "beats": [
+   {"text": "Now, exam-style questions. Which statement describes the purpose of a program, not its function? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is B. Helping new players learn chess openings is why the program exists. That's the purpose."},
+   {"text": "The traps: A, C, and D describe what the program does when it runs. That's the function."},
+   {"text": "Exam tip: purpose is why, function is what."}],
+  "spec": {"kind": "question", "heading": "Exam question 1", "prompt": "Which statement describes a program's PURPOSE, not its function?", "lines": [], "options": ["(A) It shows an opening name and asks for the next move", "(B) It helps new players learn chess openings", "(C) It adds 1 point for each correct move", "(D) It displays the score at the end"], "answer": 1, "explain": ["The answer: B. Helping players learn openings is WHY the program exists.", "The traps: (A), (C) and (D) describe WHAT it does: the function.", "Exam tip: purpose = why, function = what."]}},
+ {"n": 12, "title": "Exam question 2", "beats": [
+   {"text": "Next. The list minutes holds thirty, ten, forty-five, twenty, and five. What does count goal days of minutes and twenty return? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is C, three. Thirty, forty-five, and twenty are each at least twenty."},
+   {"text": "The traps: B forgets that twenty counts, because the condition is greater than or equal to. And D counts every day."},
+   {"text": "Exam tip: trace the loop one item at a time, and watch for or equal to."}],
+  "spec": {"kind": "question", "heading": "Exam question 2", "prompt": "minutes is [30, 10, 45, 20, 5]. What does countGoalDays(minutes, 20) return?", "lines": ["PROCEDURE countGoalDays(log, goal)", "{  count ← 0", "   FOR EACH day IN log", "   {  IF (day ≥ goal)", "      {  count ← count + 1  }", "   }", "   RETURN(count)  }"], "options": ["(A) 1", "(B) 2", "(C) 3", "(D) 5"], "answer": 2, "explain": ["The answer: C. 30, 45 and 20 are each at least 20.", "The traps: (B) forgets that 20 counts (≥). (D) counts every day.", "Exam tip: trace one item at a time, and watch ≥ versus >."]}},
+ {"n": 13, "title": "Exam question 3", "beats": [
+   {"text": "Last one. A quiz program stores its questions in a list, and one loop asks each question. How does the list manage complexity? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is A. Without the list, every question needs its own variable and its own code. With it, adding a question means adding one item."},
+   {"text": "The traps: B, the list doesn't make the program run faster. C, it's not about saving memory. And D is just vague."},
+   {"text": "Exam tip: explain what you'd need without the list, and what changes with it."}],
+  "spec": {"kind": "question", "heading": "Exam question 3", "prompt": "A quiz stores its questions in a list that one loop goes through. How does the list manage complexity?", "lines": [], "options": ["(A) Adding a question means adding one item, not new variables and code", "(B) The program runs faster", "(C) It uses less memory", "(D) It makes the program better"], "answer": 0, "explain": ["The answer: A. Without the list, each question needs its own variable and its own code.", "The traps: (B) and (C) are not about complexity. (D) is too vague to earn a point.", "Exam tip: say what you'd need WITHOUT the list."]}},
+ {"n": 14, "title": "Recap", "beats": [
+   {"text": "Let's recap. Purpose is why. Function is what. Input goes in, and the output depends on it."},
+   {"text": "Your list should replace lots of separate variables and repeated code. And your procedure needs a parameter that matters, plus steps, an IF, and a loop inside it."},
+   {"text": "Keep it small, build in steps, and use the planning sheet."},
+   {"text": "Next up: Lesson 6.3, Build, Test and Record. Subscribe, and I'll see you there."}],
+  "spec": {"kind": "recap", "items": [["PURPOSE", "why the program exists"], ["FUNCTION", "what it does when it runs"], ["INPUT → OUTPUT", "the output depends on the input"], ["A LIST THAT HELPS", "replaces many variables and repeated code"], ["A REAL PROCEDURE", "a parameter that matters + steps, IF, loop"], ["KEEP IT SMALL", "build in steps, test each one"]], "practice": "Practice: the Lesson 6.2 challenges on cyberteaches.com"}}
+ ]}

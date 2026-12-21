@@ -1,0 +1,170 @@
+[
+ {
+  "n": 0,
+  "text": "Let's go. By the end of this video, you'll be able to do three things. One: name the four kinds of written response questions."
+ },
+ {
+  "n": 1,
+  "text": "Two: use a simple recipe to answer any of them."
+ },
+ {
+  "n": 2,
+  "text": "And three: tell a strong answer from a weak one, so you know what earns the point."
+ },
+ {
+  "n": 3,
+  "text": "Here's exam day in one picture. You get sixty minutes, and your Personalized Project Reference: the four screenshots of your own code."
+ },
+ {
+  "n": 4,
+  "text": "You answer four kinds of questions, all about your program. Each one is worth one point."
+ },
+ {
+  "n": 5,
+  "text": "And you don't need fancy words. You need specific ones: the exact names from your own code."
+ },
+ {
+  "n": 6,
+  "text": "So what are the four kinds? Written Response one is about your program's design, function, and purpose. Who is it for, and what does it do?"
+ },
+ {
+  "n": 7,
+  "text": "Two a is about your algorithm: how your procedure works, step by step, including the IF and the loop."
+ },
+ {
+  "n": 8,
+  "text": "Two b is about errors and testing: what happens with a certain call, or how you found and fixed a bug."
+ },
+ {
+  "n": 9,
+  "text": "And two c is about abstraction: how your list and your procedure manage complexity."
+ },
+ {
+  "n": 10,
+  "text": "Here's a three-step recipe that works for every question. Step one: name the exact part of your code. Not my list. The list minutes. Not the variable. The parameter goal."
+ },
+ {
+  "n": 11,
+  "text": "Step two: say what it does in this program."
+ },
+ {
+  "n": 12,
+  "text": "Step three: explain why it matters, or what would change. And read the question twice, because it often has two parts."
+ },
+ {
+  "n": 13,
+  "text": "Let's compare two answers. The question: how does your list manage complexity?"
+ },
+ {
+  "n": 14,
+  "text": "Weak answer: the list makes my code shorter and better. Shorter how? Better how? That earns nothing. It could describe any program on Earth."
+ },
+ {
+  "n": 15,
+  "text": "Strong answer: the list minutes stores the minutes for every day. Without it, I would need a separate variable for each day, and a separate IF for each one. To track thirty days, I'd have to add twenty-five more variables and twenty-five more IFs. With the list, the same FOR EACH loop works for any number of days."
+ },
+ {
+  "n": 16,
+  "text": "See the recipe? It names the list, says what it stores, and explains what would change without it."
+ },
+ {
+  "n": 17,
+  "text": "For an algorithm question, walk through your procedure in order. Count goal days starts count at zero."
+ },
+ {
+  "n": 18,
+  "text": "Then it loops through each day in log. For each day, the IF checks whether it's greater than or equal to goal. If it is, count goes up by one."
+ },
+ {
+  "n": 19,
+  "text": "After the loop, it returns count. Name the sequencing, the selection, and the iteration, and say what each one does here. Don't just say it loops through stuff. Ha. Stuff isn't in your code."
+ },
+ {
+  "n": 20,
+  "text": "For errors and testing, describe two calls that cause different code to run, and the result of each."
+ },
+ {
+  "n": 21,
+  "text": "For example: count goal days of minutes and twenty returns three, because the IF is true three times. Count goal days of minutes and sixty returns zero, because the IF is never true."
+ },
+ {
+  "n": 22,
+  "text": "And if they ask about a bug, tell the story: what went wrong, how you found it, and how you fixed it. Like the day the IF said greater than, instead of greater than or equal to."
+ },
+ {
+  "n": 23,
+  "text": "Here's the trap. Students answer a different question than the one that was asked. The question asks about the parameter, and they explain the list. The question has two parts, and they answer one."
+ },
+ {
+  "n": 24,
+  "text": "So underline the key words in the question. Then check off each part when your answer covers it."
+ },
+ {
+  "n": 25,
+  "text": "And write in full sentences, using course words: parameter, argument, list, call, selection, iteration."
+ },
+ {
+  "n": 26,
+  "text": "Now, practice questions. Which answer best explains how the list in the Reading Log manages complexity? Pause and decide."
+ },
+ {
+  "n": 27,
+  "text": "The answer is C. It names the list, says what it stores, and explains what would be needed without it."
+ },
+ {
+  "n": 28,
+  "text": "The traps: A and B are too vague. And D describes the procedure's output, not the list."
+ },
+ {
+  "n": 29,
+  "text": "Exam tip: always say what you would need without the list."
+ },
+ {
+  "n": 30,
+  "text": "Next. A question asks: describe two calls to your procedure that cause different code segments to run. Which pair answers it? Pause and decide."
+ },
+ {
+  "n": 31,
+  "text": "The answer is B. With a goal of twenty, the IF is true for some days, and count goes up. With a goal of sixty, the IF is never true, so the line inside it never runs."
+ },
+ {
+  "n": 32,
+  "text": "The traps: A uses two goals that run the same way. C is one call. And D talks about input, not calls to the procedure."
+ },
+ {
+  "n": 33,
+  "text": "Exam tip: pick arguments that send the IF down different paths."
+ },
+ {
+  "n": 34,
+  "text": "Last one. What's the best first step when you read a written response question? Pause and decide."
+ },
+ {
+  "n": 35,
+  "text": "The answer is A. Read it twice, underline what it asks, and find the matching part of your Project Reference."
+ },
+ {
+  "n": 36,
+  "text": "The traps: B, writing everything you know wastes time and misses the question. C, a short answer can't cover every part. And D, the reference is there to help you."
+ },
+ {
+  "n": 37,
+  "text": "Exam tip: read twice, underline, then answer with the recipe."
+ },
+ {
+  "n": 38,
+  "text": "Let's recap. On exam day you get sixty minutes and your four screenshots, and four kinds of questions: design, algorithm, testing, and abstraction."
+ },
+ {
+  "n": 39,
+  "text": "Use the recipe: name the exact part of your code, say what it does, and explain why, or what would change. Be specific. Vague answers earn nothing."
+ },
+ {
+  "n": 40,
+  "text": "Read twice, underline, and answer every part, in full sentences with course words."
+ },
+ {
+  "n": 41,
+  "text": "That's Unit 6. Now go build a program you're proud of, and you'll be ready to explain every line of it. Subscribe, and I'll see you next time."
+ }
+]

@@ -1,0 +1,564 @@
+{
+ "lesson": {
+  "num": "6.4",
+  "unit": 6,
+  "title": "Written Response Practice",
+  "next": "Your Create task · Build a program you are proud of"
+ },
+ "scenes": [
+  {
+   "n": 1,
+   "title": "Learning goals",
+   "beats": [
+    {
+     "text": "Let's go. By the end of this video, you'll be able to do three things. One: name the four kinds of written response questions."
+    },
+    {
+     "text": "Two: use a simple recipe to answer any of them."
+    },
+    {
+     "text": "And three: tell a strong answer from a weak one, so you know what earns the point."
+    }
+   ],
+   "spec": {
+    "kind": "goals",
+    "items": [
+     [
+      "EXAM DAY",
+      "NAME",
+      "the four kinds of written response questions"
+     ],
+     [
+      "EXAM DAY",
+      "USE",
+      "a three-step recipe for every answer"
+     ],
+     [
+      "EXAM DAY",
+      "COMPARE",
+      "strong and weak answers"
+     ]
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "title": "One picture",
+   "beats": [
+    {
+     "text": "Here's exam day in one picture. You get sixty minutes, and your Personalized Project Reference: the four screenshots of your own code."
+    },
+    {
+     "text": "You answer four kinds of questions, all about your program. Each one is worth one point."
+    },
+    {
+     "text": "And you don't need fancy words. You need specific ones: the exact names from your own code."
+    }
+   ],
+   "spec": {
+    "heading": "Exam day in one picture",
+    "els": [
+     {
+      "t": "row",
+      "items": [
+       {
+        "t": "card",
+        "label": "TIME",
+        "title": "60 minutes",
+        "body": "with your Project Reference in front of you",
+        "color": "blue"
+       },
+       {
+        "t": "card",
+        "at": 1,
+        "label": "QUESTIONS",
+        "title": "4 kinds, 1 point each",
+        "body": "all about YOUR program",
+        "color": "green"
+       },
+       {
+        "t": "card",
+        "at": 2,
+        "label": "THE KEY",
+        "title": "Be specific",
+        "body": "use the exact names from your own code",
+        "color": "orange"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "title": "Four kinds",
+   "beats": [
+    {
+     "text": "So what are the four kinds? Written Response one is about your program's design, function, and purpose. Who is it for, and what does it do?"
+    },
+    {
+     "text": "Two a is about your algorithm: how your procedure works, step by step, including the IF and the loop."
+    },
+    {
+     "text": "Two b is about errors and testing: what happens with a certain call, or how you found and fixed a bug."
+    },
+    {
+     "text": "And two c is about abstraction: how your list and your procedure manage complexity."
+    }
+   ],
+   "spec": {
+    "heading": "Four kinds of questions",
+    "els": [
+     {
+      "t": "cards",
+      "cols": 2,
+      "items": [
+       {
+        "title": "Written Response 1",
+        "body": "program design, function and purpose",
+        "color": "blue"
+       },
+       {
+        "title": "Written Response 2(a)",
+        "body": "your algorithm: how the procedure works, step by step",
+        "color": "green",
+        "at": 1
+       },
+       {
+        "title": "Written Response 2(b)",
+        "body": "errors and testing: calls, results, bugs and fixes",
+        "color": "orange",
+        "at": 2
+       },
+       {
+        "title": "Written Response 2(c)",
+        "body": "abstraction: how your list and procedure manage complexity",
+        "color": "purple",
+        "at": 3
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "title": "The recipe",
+   "beats": [
+    {
+     "text": "Here's a three-step recipe that works for every question. Step one: name the exact part of your code. Not my list. The list minutes. Not the variable. The parameter goal."
+    },
+    {
+     "text": "Step two: say what it does in this program."
+    },
+    {
+     "text": "Step three: explain why it matters, or what would change. And read the question twice, because it often has two parts."
+    }
+   ],
+   "spec": {
+    "heading": "A recipe for every answer",
+    "els": [
+     {
+      "t": "cards",
+      "cols": 1,
+      "items": [
+       {
+        "title": "1 · Name it",
+        "body": "the exact part of your code: \"the list minutes\", \"the parameter goal\"",
+        "color": "blue"
+       },
+       {
+        "title": "2 · Say what it does",
+        "body": "in THIS program, not in general",
+        "color": "green",
+        "at": 1
+       },
+       {
+        "title": "3 · Explain why, or what would change",
+        "body": "and answer every part of the question",
+        "color": "orange",
+        "at": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "n": 5,
+   "title": "Strong vs weak",
+   "beats": [
+    {
+     "text": "Let's compare two answers. The question: how does your list manage complexity?"
+    },
+    {
+     "text": "Weak answer: the list makes my code shorter and better. Shorter how? Better how? That earns nothing. It could describe any program on Earth."
+    },
+    {
+     "text": "Strong answer: the list minutes stores the minutes for every day. Without it, I would need a separate variable for each day, and a separate IF for each one. To track thirty days, I'd have to add twenty-five more variables and twenty-five more IFs. With the list, the same FOR EACH loop works for any number of days."
+    },
+    {
+     "text": "See the recipe? It names the list, says what it stores, and explains what would change without it."
+    }
+   ],
+   "spec": {
+    "heading": "How does your list manage complexity?",
+    "els": [
+     {
+      "t": "card",
+      "label": "WEAK",
+      "title": "\"The list makes my code shorter and better.\"",
+      "body": "too vague: it could describe any program",
+      "color": "red"
+     },
+     {
+      "t": "card",
+      "at": 2,
+      "label": "STRONG",
+      "title": "\"The list minutes stores the minutes for every day.\"",
+      "body": "Without it I'd need day1, day2, ... and an IF for each. For 30 days: 25 more variables and 25 more IFs. With the list, one FOR EACH loop works for any number of days.",
+      "color": "green"
+     }
+    ]
+   }
+  },
+  {
+   "n": 6,
+   "title": "Algorithm answers",
+   "beats": [
+    {
+     "text": "For an algorithm question, walk through your procedure in order. Count goal days starts count at zero."
+    },
+    {
+     "text": "Then it loops through each day in log. For each day, the IF checks whether it's greater than or equal to goal. If it is, count goes up by one."
+    },
+    {
+     "text": "After the loop, it returns count. Name the sequencing, the selection, and the iteration, and say what each one does here. Don't just say it loops through stuff. Ha. Stuff isn't in your code."
+    }
+   ],
+   "spec": {
+    "heading": "Explaining your algorithm (2a)",
+    "gags": [
+     [
+      "\"It loops through stuff.\"",
+      "Stuff isn't in your code."
+     ]
+    ],
+    "els": [
+     {
+      "t": "row",
+      "items": [
+       {
+        "t": "code",
+        "w": 0.55,
+        "color": "blue",
+        "size": 32,
+        "lines": [
+         "PROCEDURE countGoalDays(log, goal)",
+         "{  count ← 0",
+         "   FOR EACH day IN log",
+         "   {  IF (day ≥ goal)",
+         "      {  count ← count + 1  }",
+         "   }",
+         "   RETURN(count)  }"
+        ],
+        "hl": {
+         "0": [
+          1
+         ],
+         "1": [
+          2,
+          3,
+          4
+         ],
+         "2": [
+          6
+         ]
+        }
+       },
+       {
+        "t": "cards",
+        "w": 0.45,
+        "cols": 1,
+        "items": [
+         {
+          "title": "Sequencing",
+          "body": "count starts at 0, then the loop, then RETURN",
+          "color": "blue"
+         },
+         {
+          "title": "Iteration + selection",
+          "body": "FOR EACH day; IF day ≥ goal, add 1",
+          "color": "green",
+          "at": 1
+         },
+         {
+          "title": "Result",
+          "body": "returns how many days met the goal",
+          "color": "orange",
+          "at": 2
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "n": 7,
+   "title": "Testing answers",
+   "beats": [
+    {
+     "text": "For errors and testing, describe two calls that cause different code to run, and the result of each."
+    },
+    {
+     "text": "For example: count goal days of minutes and twenty returns three, because the IF is true three times. Count goal days of minutes and sixty returns zero, because the IF is never true."
+    },
+    {
+     "text": "And if they ask about a bug, tell the story: what went wrong, how you found it, and how you fixed it. Like the day the IF said greater than, instead of greater than or equal to."
+    }
+   ],
+   "spec": {
+    "heading": "Explaining errors and testing (2b)",
+    "els": [
+     {
+      "t": "cards",
+      "cols": 1,
+      "items": [
+       {
+        "title": "Two calls, two paths",
+        "body": "countGoalDays(minutes, 20) → 3: the IF is true 3 times",
+        "color": "green"
+       },
+       {
+        "title": "",
+        "body": "countGoalDays(minutes, 60) → 0: the IF is never true",
+        "color": "green",
+        "at": 1
+       },
+       {
+        "title": "A bug story",
+        "body": "what went wrong · how you found it · how you fixed it (> changed to ≥)",
+        "color": "orange",
+        "at": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "n": 8,
+   "title": "Exam trap",
+   "beats": [
+    {
+     "text": "Here's the trap. Students answer a different question than the one that was asked. The question asks about the parameter, and they explain the list. The question has two parts, and they answer one."
+    },
+    {
+     "text": "So underline the key words in the question. Then check off each part when your answer covers it."
+    },
+    {
+     "text": "And write in full sentences, using course words: parameter, argument, list, call, selection, iteration."
+    }
+   ],
+   "spec": {
+    "tag": [
+     "EXAM TRAP",
+     "red"
+    ],
+    "heading": "Answer the question that was asked",
+    "els": [
+     {
+      "t": "cards",
+      "cols": 1,
+      "items": [
+       {
+        "title": "Wrong part, or half an answer",
+        "body": "asked about the parameter, explained the list · two parts, answered one",
+        "color": "red"
+       },
+       {
+        "title": "Underline, then check off",
+        "body": "underline the key words; check off each part as you answer it",
+        "color": "yellow",
+        "at": 1
+       },
+       {
+        "title": "Full sentences, course words",
+        "body": "parameter · argument · list · call · selection · iteration",
+        "color": "green",
+        "at": 2
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "n": 9,
+   "title": "Exam question 1",
+   "beats": [
+    {
+     "text": "Now, practice questions. Which answer best explains how the list in the Reading Log manages complexity? Pause and decide."
+    },
+    {
+     "countdown": 5
+    },
+    {
+     "text": "The answer is C. It names the list, says what it stores, and explains what would be needed without it."
+    },
+    {
+     "text": "The traps: A and B are too vague. And D describes the procedure's output, not the list."
+    },
+    {
+     "text": "Exam tip: always say what you would need without the list."
+    }
+   ],
+   "spec": {
+    "kind": "question",
+    "heading": "Practice question 1",
+    "prompt": "Which answer best explains how the list minutes manages complexity?",
+    "lines": [],
+    "options": [
+     "(A) The list makes the program better",
+     "(B) Lists are an important part of programming",
+     "(C) It stores every day's minutes, so one loop replaces a variable and an IF per day",
+     "(D) It displays how many days met the goal"
+    ],
+    "answer": 2,
+    "explain": [
+     "The answer: C. It names the list, what it stores, and what it replaces.",
+     "The traps: (A) and (B) are vague. (D) describes the output, not the list.",
+     "Exam tip: say what you'd need WITHOUT the list."
+    ]
+   }
+  },
+  {
+   "n": 10,
+   "title": "Exam question 2",
+   "beats": [
+    {
+     "text": "Next. A question asks: describe two calls to your procedure that cause different code segments to run. Which pair answers it? Pause and decide."
+    },
+    {
+     "countdown": 5
+    },
+    {
+     "text": "The answer is B. With a goal of twenty, the IF is true for some days, and count goes up. With a goal of sixty, the IF is never true, so the line inside it never runs."
+    },
+    {
+     "text": "The traps: A uses two goals that run the same way. C is one call. And D talks about input, not calls to the procedure."
+    },
+    {
+     "text": "Exam tip: pick arguments that send the IF down different paths."
+    }
+   ],
+   "spec": {
+    "kind": "question",
+    "heading": "Practice question 2",
+    "prompt": "minutes is [30, 10, 45, 20, 5]. Which two calls cause different code segments to run?",
+    "lines": [],
+    "options": [
+     "(A) countGoalDays(minutes, 20) and countGoalDays(minutes, 25)",
+     "(B) countGoalDays(minutes, 20) and countGoalDays(minutes, 60)",
+     "(C) countGoalDays(minutes, 20) only",
+     "(D) Typing 30 and then typing 10"
+    ],
+    "answer": 1,
+    "explain": [
+     "The answer: B. Goal 20: the IF is true for some days. Goal 60: the count line never runs.",
+     "The traps: (A) both run the same paths. (C) is one call. (D) is input, not calls.",
+     "Exam tip: make the IF go different ways."
+    ]
+   }
+  },
+  {
+   "n": 11,
+   "title": "Exam question 3",
+   "beats": [
+    {
+     "text": "Last one. What's the best first step when you read a written response question? Pause and decide."
+    },
+    {
+     "countdown": 5
+    },
+    {
+     "text": "The answer is A. Read it twice, underline what it asks, and find the matching part of your Project Reference."
+    },
+    {
+     "text": "The traps: B, writing everything you know wastes time and misses the question. C, a short answer can't cover every part. And D, the reference is there to help you."
+    },
+    {
+     "text": "Exam tip: read twice, underline, then answer with the recipe."
+    }
+   ],
+   "spec": {
+    "kind": "question",
+    "heading": "Practice question 3",
+    "prompt": "What is the best first step for a written response question?",
+    "lines": [],
+    "options": [
+     "(A) Read it twice, underline what it asks, find that part of your reference",
+     "(B) Write everything you know about your program",
+     "(C) Write one short sentence and move on",
+     "(D) Ignore the Project Reference"
+    ],
+    "answer": 0,
+    "explain": [
+     "The answer: A. Know exactly what is asked, then point to the code.",
+     "The traps: (B) misses the question. (C) misses parts. (D) the reference is there to help.",
+     "Exam tip: read twice, underline, use the recipe."
+    ]
+   }
+  },
+  {
+   "n": 12,
+   "title": "Recap",
+   "beats": [
+    {
+     "text": "Let's recap. On exam day you get sixty minutes and your four screenshots, and four kinds of questions: design, algorithm, testing, and abstraction."
+    },
+    {
+     "text": "Use the recipe: name the exact part of your code, say what it does, and explain why, or what would change. Be specific. Vague answers earn nothing."
+    },
+    {
+     "text": "Read twice, underline, and answer every part, in full sentences with course words."
+    },
+    {
+     "text": "That's Unit 6. Now go build a program you're proud of, and you'll be ready to explain every line of it. Subscribe, and I'll see you next time."
+    }
+   ],
+   "spec": {
+    "kind": "recap",
+    "items": [
+     [
+      "60 MINUTES",
+      "with your Project Reference"
+     ],
+     [
+      "4 KINDS OF QUESTIONS",
+      "design · algorithm · testing · abstraction"
+     ],
+     [
+      "THE RECIPE",
+      "name it · what it does · why"
+     ],
+     [
+      "BE SPECIFIC",
+      "exact names from your code"
+     ],
+     [
+      "READ TWICE",
+      "underline and answer every part"
+     ],
+     [
+      "COURSE WORDS",
+      "parameter · argument · list · call"
+     ]
+    ],
+    "practice": "Practice: the Lesson 6.4 challenges on cyberteaches.com"
+   }
+  }
+ ]
+}

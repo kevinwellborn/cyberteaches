@@ -1,0 +1,133 @@
+{"lesson": {"num": "6.1", "unit": 6, "title": "Understanding the Create Task", "next": "Lesson 6.2 · Planning Your Program"},
+ "scenes": [
+ {"n": 1, "title": "Learning goals", "beats": [
+   {"text": "Let's go. By the end of this video, you'll be able to do three things. One: describe what you build and what you submit for the Create performance task."},
+   {"text": "Two: list the six things your program must include."},
+   {"text": "And three: explain the rules for partners, outside code, and AI, and how the task is scored."}],
+  "spec": {"kind": "goals", "items": [["CREATE TASK", "DESCRIBE", "what you build and the three parts you submit"], ["CREATE TASK", "LIST", "the six things your program must include"], ["CREATE TASK", "EXPLAIN", "the rules for partners, outside code and AI, and the scoring"]]}},
+ {"n": 2, "title": "One picture", "beats": [
+   {"text": "Here's the whole task in one picture. Step one: plan a program you actually care about. A game, a quiz, a tracker, a tool for your hobby."},
+   {"text": "Step two: build it and test it in class. You get at least nine hours."},
+   {"text": "Step three: submit three things. Your code, a short video, and four screenshots called your Personalized Project Reference."},
+   {"text": "And step four, on exam day: answer written questions about your own code. So the better you understand your program, the better you score."}],
+  "spec": {"heading": "The Create task in one picture", "els": [{"t": "row", "items": [
+     {"t": "card", "label": "1 · PLAN", "title": "Your own idea", "body": "a game, a quiz, a tracker, a tool for a hobby", "color": "blue"},
+     {"t": "card", "at": 1, "label": "2 · BUILD", "title": "Build and test", "body": "at least 9 hours of class time", "color": "green"},
+     {"t": "card", "at": 2, "label": "3 · SUBMIT", "title": "Three parts", "body": "code PDF, a video, a Personalized Project Reference", "color": "orange"},
+     {"t": "card", "at": 3, "label": "4 · EXAM DAY", "title": "Write about it", "body": "written responses about YOUR code", "color": "purple"}]},
+   {"t": "text", "at": 3, "text": "The better you understand your own program, the better you score.", "color": "yellow", "size": 40}]}},
+ {"n": 3, "title": "Key words", "beats": [
+   {"text": "A few key words. The Create performance task is the project part of the AP exam: a program you design and build yourself. The Personalized Project Reference is four screenshots of your own code that you can look at on exam day."},
+   {"text": "The program requirements are the six things your code must include. A student-developed procedure is a procedure you wrote yourself, with a name and at least one parameter."},
+   {"text": "To acknowledge means to give credit, in a comment, for any code you didn't write. And plagiarism is presenting someone else's work as your own."}],
+  "spec": {"heading": "Key words", "els": [{"t": "cards", "cols": 2, "items": [
+     {"title": "Create performance task", "body": "the AP CSP project: a program you design and build yourself", "color": "yellow"},
+     {"title": "Personalized Project Reference", "body": "four screenshots of your own code that you may use on exam day", "color": "blue"},
+     {"title": "Program requirements", "body": "the six things your code must include", "color": "orange", "at": 1},
+     {"title": "Student-developed procedure", "body": "a procedure you wrote, with a name and at least one parameter", "color": "green", "at": 1},
+     {"title": "Acknowledge", "body": "give credit, in a comment, for code you did not write", "color": "purple", "at": 2},
+     {"title": "Plagiarism", "body": "presenting the work of others as your own", "color": "red", "at": 2}]}]}},
+ {"n": 4, "title": "What it is", "beats": [
+   {"text": "So what is it? The Create task is your chance to build a program of your own choice. And it counts. The Create task section is thirty percent of your AP score."},
+   {"text": "You get at least nine hours of class time to work on it. And in the twenty twenty-six, twenty-seven school year, everything is due April thirtieth."},
+   {"text": "You might be thinking: nine hours? I can build the next big video game in nine hours! Ha. Maybe. But the points don't come from size. They come from the requirements, and how well you explain your code."}],
+  "spec": {"heading": "Your program, your choice", "gags": [["Build the next big video game in nine hours?", "The points come from the requirements, not the size."]], "els": [{"t": "cards", "cols": 3, "items": [
+     {"title": "30% of your score", "body": "the Create task section of the AP exam", "color": "yellow"},
+     {"title": "9+ hours in class", "body": "time to plan, build and test", "color": "blue"},
+     {"title": "Due April 30", "body": "2026-27 school year, in the AP Digital Portfolio", "color": "green", "at": 1}]}]}},
+ {"n": 5, "title": "Three parts", "beats": [
+   {"text": "You upload three things to the AP Digital Portfolio. First, your program code, saved as a PDF. All of it, not just the good parts."},
+   {"text": "Second, a video of your program running. It shows input, the program working, and output. One minute or less, thirty megabytes or less, and no voice."},
+   {"text": "Third, your Personalized Project Reference. Four screenshots: your procedure, a place where you call it, where data goes into your list, and where that same list gets used."}],
+  "spec": {"heading": "Three things you submit", "els": [{"t": "cards", "cols": 1, "items": [
+     {"title": "1 · Program code", "body": "a PDF of ALL your code", "color": "blue"},
+     {"title": "2 · Video", "body": "input, the program working, and output · 1 minute or less · 30 MB or less · no voice", "color": "orange", "at": 1},
+     {"title": "3 · Personalized Project Reference", "body": "4 screenshots: your procedure · a call to it · data stored in your list · the same list being used", "color": "green", "at": 2}]}]}},
+ {"n": 6, "title": "Program requirements", "beats": [
+   {"text": "Now the program requirements. Your code must have six things. One: input. From a user, a device, a file, or online data."},
+   {"text": "Two: a list, or another collection, that makes your program easier to write or change. Three: a procedure you wrote, with a name and at least one parameter."},
+   {"text": "Four: inside that procedure, an algorithm with sequencing, selection, and iteration. That's steps in order, an IF, and a loop."},
+   {"text": "Five: a call to your procedure. And six: output, like text, a picture, a sound, or movement, that's based on the input."}],
+  "spec": {"heading": "Your program must have all six", "els": [{"t": "cards", "cols": 2, "items": [
+     {"title": "1 · Input", "body": "from a user, a device, a file or online data", "color": "blue"},
+     {"title": "2 · A list", "body": "or other collection that makes the program easier to write or change", "color": "yellow", "at": 1},
+     {"title": "3 · Your own procedure", "body": "a name and at least one parameter", "color": "green", "at": 1},
+     {"title": "4 · An algorithm inside it", "body": "sequencing (steps) · selection (IF) · iteration (a loop)", "color": "orange", "at": 2},
+     {"title": "5 · A call", "body": "your program calls your procedure", "color": "purple", "at": 3},
+     {"title": "6 · Output", "body": "text, picture, sound or movement, based on the input", "color": "red", "at": 3}]}]}},
+ {"n": 7, "title": "Example", "beats": [
+   {"text": "Here's an example. A Reading Log. Five times, the program asks how many minutes you read, and appends each number to the list minutes. That's input, and a list."},
+   {"text": "The procedure count goal days takes two parameters: log and goal. It loops through each day, and if that day meets the goal, it adds one to count. Steps, an IF, and a loop."},
+   {"text": "Then the program asks for a goal, calls count goal days, and displays the result. A call, and output. All six requirements, in about twenty lines."}],
+  "spec": {"heading": "Example: a Reading Log", "els": [{"t": "row", "items": [
+     {"t": "code", "w": 0.6, "color": "blue", "size": 29, "lines": ["minutes ← []", "REPEAT 5 TIMES", "{  APPEND(minutes, INPUT())  }", "PROCEDURE countGoalDays(log, goal)", "{  count ← 0", "   FOR EACH day IN log", "   {  IF (day ≥ goal)", "      {  count ← count + 1  }", "   }", "   RETURN(count)  }", "goal ← INPUT()", "DISPLAY(countGoalDays(minutes, goal))"], "hl": {"0": [0, 1, 2], "1": [3, 4, 5, 6, 7, 8, 9], "2": [10, 11]}},
+     {"t": "cards", "w": 0.4, "cols": 1, "items": [
+       {"title": "Input + list", "body": "5 numbers go into the list minutes", "color": "blue"},
+       {"title": "Procedure", "body": "parameters log and goal · steps, an IF, a loop", "color": "green", "at": 1},
+       {"title": "Call + output", "body": "displays how many days met the goal", "color": "orange", "at": 2}]}]}]}},
+ {"n": 8, "title": "Exam trap", "beats": [
+   {"text": "Here's the trap that costs students points. The selection and the iteration have to be inside your own procedure. An IF somewhere else in the program doesn't count for that requirement."},
+   {"text": "And the parameter has to matter. If you never use it, or it doesn't change what the procedure does, it's just decoration."},
+   {"text": "Same with the list. It has to actually make the program easier. A list with one item that you never loop through? That's not managing complexity. That's a list with commitment issues."}],
+  "spec": {"tag": ["EXAM TRAP", "red"], "heading": "Where the requirements must live", "gags": [["A list with one item you never use?", "That's a list with commitment issues."]], "els": [{"t": "cards", "cols": 1, "items": [
+     {"title": "IF and loop INSIDE your procedure", "body": "selection or iteration somewhere else in the program doesn't count for this requirement", "color": "red"},
+     {"title": "The parameter must matter", "body": "it has to change what the procedure does, not just sit there", "color": "orange", "at": 1},
+     {"title": "The list must help", "body": "it replaces many variables and repeated code, and it is actually used", "color": "yellow", "at": 2}]}]}},
+ {"n": 9, "title": "Rules", "beats": [
+   {"text": "Now the rules for working with others. You may work with a partner to plan and write the program code."},
+   {"text": "But your video and your Personalized Project Reference must be made by you alone. And so are the written responses on exam day."},
+   {"text": "You may use code from other places, including AI tools, but only if you understand it, and you credit it in a comment in your code. Code you didn't credit is plagiarism, and it scores zero."},
+   {"text": "One more: once the official task starts, your teacher can't help you write or fix your code. So ask your questions early."}],
+  "spec": {"heading": "Partners, outside code, and AI", "els": [{"t": "row", "items": [
+     {"t": "card", "label": "OK WITH A PARTNER", "title": "Program code", "body": "plan it and write it together", "color": "green"},
+     {"t": "card", "at": 1, "label": "ONLY BY YOU", "title": "Video · Project Reference · Written responses", "body": "every student makes their own", "color": "red"}]},
+   {"t": "card", "at": 2, "title": "Code from others or from AI", "body": "only if you understand it AND credit it in a comment. No credit = plagiarism = 0.", "color": "yellow"},
+   {"t": "text", "at": 3, "text": "Once the official task starts, your teacher cannot help write or fix your code.", "color": "yellow", "size": 38}]}},
+ {"n": 10, "title": "Scenario", "beats": [
+   {"text": "Let's picture it. This one is imagined. Two students start the Create task. The first one plans a giant space adventure with twenty levels, boss fights, and a soundtrack."},
+   {"text": "The second one builds a small quiz. Questions in a list, a procedure that checks answers and counts the score, and that's it."},
+   {"text": "Nine hours later? The space adventure has a really nice title screen, and nothing else. The quiz is finished, tested, and meets every requirement."},
+   {"text": "Guess which one earns the points. Small, finished, and tested beats big and unfinished, every time."}],
+  "spec": {"tag": ["SCENARIO", "purple"], "heading": "Picture this (imagined)", "gags": [["Nine hours later:", "a really nice title screen, and nothing else."]], "els": [{"t": "row", "items": [
+     {"t": "card", "title": "Student 1", "body": "a giant space adventure: 20 levels, boss fights, a soundtrack", "color": "red"},
+     {"t": "card", "at": 1, "title": "Student 2", "body": "a small quiz: questions in a list, a procedure that scores answers", "color": "green"},
+     {"t": "card", "at": 2, "title": "After 9 hours", "body": "the adventure has a title screen; the quiz meets every requirement", "color": "yellow"}]},
+   {"t": "text", "at": 3, "text": "Small, finished and tested beats big and unfinished.", "color": "yellow", "size": 42}]}},
+ {"n": 11, "title": "Scoring", "beats": [
+   {"text": "So how is it scored? The whole task is worth six points. One point for the video."},
+   {"text": "One point for meeting the program requirements."},
+   {"text": "And four points for the written responses. On exam day you get sixty minutes to answer questions about your own program, and you can look at your Personalized Project Reference while you write."},
+   {"text": "That's why the screenshots matter. They're the only code you get to see on exam day, so make them clear and easy to read."}],
+  "spec": {"heading": "Scoring: 6 points", "els": [{"t": "cards", "cols": 3, "items": [
+     {"title": "1 point", "body": "the video", "color": "blue"},
+     {"title": "1 point", "body": "the program requirements", "color": "green", "at": 1},
+     {"title": "4 points", "body": "written responses about YOUR code · 60 minutes", "color": "orange", "at": 2}]},
+   {"t": "text", "at": 3, "text": "Your Project Reference is the only code you see on exam day. Make it clear.", "color": "yellow", "size": 38}]}},
+ {"n": 12, "title": "Exam question 1", "beats": [
+   {"text": "Now, exam-style questions. A student's procedure, check score, has a parameter called points. Inside, it uses one IF, but no loop. The program has a loop somewhere else, in the main code. Does the procedure meet the algorithm requirement? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is C. No. The procedure's own algorithm needs sequencing, selection, and iteration. The loop in the main code doesn't count for this requirement."},
+   {"text": "The traps: A and B count code outside the procedure. And D brings in the parameter, which is a different requirement."},
+   {"text": "Exam tip: check the inside of your procedure for all three: steps, an IF, and a loop."}],
+  "spec": {"kind": "question", "heading": "Exam question 1", "prompt": "Does checkScore meet the algorithm requirement?", "lines": ["PROCEDURE checkScore(points)", "{  IF (points ≥ 90)", "   {  DISPLAY(\"Great!\")  }", "}", "", "REPEAT 3 TIMES", "{  checkScore(INPUT())  }"], "options": ["(A) Yes, the program has a loop", "(B) Yes, it has an IF", "(C) No, the procedure itself has no loop", "(D) No, the parameter is never used"], "answer": 2, "explain": ["The answer: C. The procedure's own algorithm needs sequencing, selection AND iteration.", "The traps: (A) and (B) count code outside the procedure. (D) is wrong: points is used in the IF.", "Exam tip: steps, an IF and a loop, all INSIDE your procedure."]}},
+ {"n": 13, "title": "Exam question 2", "beats": [
+   {"text": "Next. Jordan and Sam work together on one program. Which part can they make together? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is A, the program code. Partners may plan and write code together."},
+   {"text": "The traps: B, C, and D must each be made by every student alone: the video, the Personalized Project Reference, and the written responses."},
+   {"text": "Exam tip: together on the code. Alone on everything you submit or write about it."}],
+  "spec": {"kind": "question", "heading": "Exam question 2", "prompt": "Two partners build one program. Which part may they make TOGETHER?", "lines": [], "options": ["(A) The program code", "(B) The video", "(C) The Personalized Project Reference", "(D) The written responses"], "answer": 0, "explain": ["The answer: A. Partners may plan and write the program code together.", "The traps: (B), (C) and (D) are made by each student alone.", "Exam tip: together on the code, alone on everything else."]}},
+ {"n": 14, "title": "Exam question 3", "beats": [
+   {"text": "Last one. A student asks an AI tool to write a sorting procedure, understands how it works, and pastes it into the program. What must the student do? Pause and decide."},
+   {"countdown": 5},
+   {"text": "The answer is B. Credit the AI tool in a comment in the program code. Code you didn't write is allowed only if you understand it and acknowledge it."},
+   {"text": "The traps: A. Nothing is not enough. Without credit, it's plagiarism. C. You don't have to delete it. And D. The comment goes in the code PDF, not in the four screenshots, which must have no comments."},
+   {"text": "Exam tip: understand it, credit it, and keep your own procedure your own."}],
+  "spec": {"kind": "question", "heading": "Exam question 3", "prompt": "A student uses AI-written code that they understand. What must they do?", "lines": [], "options": ["(A) Nothing, AI code is free to use", "(B) Credit it in a comment in the program code", "(C) Delete it before submitting", "(D) Add the credit to the Project Reference screenshots"], "answer": 1, "explain": ["The answer: B. Outside code (including AI) is allowed if you understand it and credit it in a comment.", "The traps: (A) is plagiarism. (C) is not required. (D) the screenshots must have no comments.", "Exam tip: understand it, credit it."]}},
+ {"n": 15, "title": "Recap", "beats": [
+   {"text": "Let's recap. The Create task is your own program, and it's thirty percent of your score. You submit your code, a video of one minute or less, and a Personalized Project Reference."},
+   {"text": "Your program needs input, a list, your own procedure with a parameter, an algorithm with steps, an IF, and a loop inside it, a call, and output."},
+   {"text": "Partners can share the code, but the video, the screenshots, and the written responses are yours alone. Credit any code you didn't write. And keep it small, finished, and tested."},
+   {"text": "Next up: Lesson 6.2, Planning Your Program. Subscribe, and I'll see you there."}],
+  "spec": {"kind": "recap", "items": [["YOUR OWN PROGRAM", "30% of the AP score"], ["THREE PARTS", "code PDF · video · Project Reference"], ["SIX REQUIREMENTS", "input · list · procedure · algorithm · call · output"], ["INSIDE THE PROCEDURE", "steps, an IF and a loop"], ["PARTNERS", "code together; video, reference, written responses alone"], ["CREDIT", "outside and AI code, in a comment"]], "practice": "Practice: the Lesson 6.1 challenges on cyberteaches.com"}}
+ ]}

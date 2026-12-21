@@ -1,0 +1,218 @@
+[
+ {
+  "n": 0,
+  "text": "Let's go. By the end of this video, you'll be able to do three things. One: describe what you build and what you submit for the Create performance task."
+ },
+ {
+  "n": 1,
+  "text": "Two: list the six things your program must include."
+ },
+ {
+  "n": 2,
+  "text": "And three: explain the rules for partners, outside code, and AI, and how the task is scored."
+ },
+ {
+  "n": 3,
+  "text": "Here's the whole task in one picture. Step one: plan a program you actually care about. A game, a quiz, a tracker, a tool for your hobby."
+ },
+ {
+  "n": 4,
+  "text": "Step two: build it and test it in class. You get at least nine hours."
+ },
+ {
+  "n": 5,
+  "text": "Step three: submit three things. Your code, a short video, and four screenshots called your Personalized Project Reference."
+ },
+ {
+  "n": 6,
+  "text": "And step four, on exam day: answer written questions about your own code. So the better you understand your program, the better you score."
+ },
+ {
+  "n": 7,
+  "text": "A few key words. The Create performance task is the project part of the AP exam: a program you design and build yourself. The Personalized Project Reference is four screenshots of your own code that you can look at on exam day."
+ },
+ {
+  "n": 8,
+  "text": "The program requirements are the six things your code must include. A student-developed procedure is a procedure you wrote yourself, with a name and at least one parameter."
+ },
+ {
+  "n": 9,
+  "text": "To acknowledge means to give credit, in a comment, for any code you didn't write. And plagiarism is presenting someone else's work as your own."
+ },
+ {
+  "n": 10,
+  "text": "So what is it? The Create task is your chance to build a program of your own choice. And it counts. The Create task section is thirty percent of your AP score."
+ },
+ {
+  "n": 11,
+  "text": "You get at least nine hours of class time to work on it. And in the twenty twenty-six, twenty-seven school year, everything is due April thirtieth."
+ },
+ {
+  "n": 12,
+  "text": "You might be thinking: nine hours? I can build the next big video game in nine hours! Ha. Maybe. But the points don't come from size. They come from the requirements, and how well you explain your code."
+ },
+ {
+  "n": 13,
+  "text": "You upload three things to the AP Digital Portfolio. First, your program code, saved as a PDF. All of it, not just the good parts."
+ },
+ {
+  "n": 14,
+  "text": "Second, a video of your program running. It shows input, the program working, and output. One minute or less, thirty megabytes or less, and no voice."
+ },
+ {
+  "n": 15,
+  "text": "Third, your Personalized Project Reference. Four screenshots: your procedure, a place where you call it, where data goes into your list, and where that same list gets used."
+ },
+ {
+  "n": 16,
+  "text": "Now the program requirements. Your code must have six things. One: input. From a user, a device, a file, or online data."
+ },
+ {
+  "n": 17,
+  "text": "Two: a list, or another collection, that makes your program easier to write or change. Three: a procedure you wrote, with a name and at least one parameter."
+ },
+ {
+  "n": 18,
+  "text": "Four: inside that procedure, an algorithm with sequencing, selection, and iteration. That's steps in order, an IF, and a loop."
+ },
+ {
+  "n": 19,
+  "text": "Five: a call to your procedure. And six: output, like text, a picture, a sound, or movement, that's based on the input."
+ },
+ {
+  "n": 20,
+  "text": "Here's an example. A Reading Log. Five times, the program asks how many minutes you read, and appends each number to the list minutes. That's input, and a list."
+ },
+ {
+  "n": 21,
+  "text": "The procedure count goal days takes two parameters: log and goal. It loops through each day, and if that day meets the goal, it adds one to count. Steps, an IF, and a loop."
+ },
+ {
+  "n": 22,
+  "text": "Then the program asks for a goal, calls count goal days, and displays the result. A call, and output. All six requirements, in about twenty lines."
+ },
+ {
+  "n": 23,
+  "text": "Here's the trap that costs students points. The selection and the iteration have to be inside your own procedure. An IF somewhere else in the program doesn't count for that requirement."
+ },
+ {
+  "n": 24,
+  "text": "And the parameter has to matter. If you never use it, or it doesn't change what the procedure does, it's just decoration."
+ },
+ {
+  "n": 25,
+  "text": "Same with the list. It has to actually make the program easier. A list with one item that you never loop through? That's not managing complexity. That's a list with commitment issues."
+ },
+ {
+  "n": 26,
+  "text": "Now the rules for working with others. You may work with a partner to plan and write the program code."
+ },
+ {
+  "n": 27,
+  "text": "But your video and your Personalized Project Reference must be made by you alone. And so are the written responses on exam day."
+ },
+ {
+  "n": 28,
+  "text": "You may use code from other places, including AI tools, but only if you understand it, and you credit it in a comment in your code. Code you didn't credit is plagiarism, and it scores zero."
+ },
+ {
+  "n": 29,
+  "text": "One more: once the official task starts, your teacher can't help you write or fix your code. So ask your questions early."
+ },
+ {
+  "n": 30,
+  "text": "Let's picture it. This one is imagined. Two students start the Create task. The first one plans a giant space adventure with twenty levels, boss fights, and a soundtrack."
+ },
+ {
+  "n": 31,
+  "text": "The second one builds a small quiz. Questions in a list, a procedure that checks answers and counts the score, and that's it."
+ },
+ {
+  "n": 32,
+  "text": "Nine hours later? The space adventure has a really nice title screen, and nothing else. The quiz is finished, tested, and meets every requirement."
+ },
+ {
+  "n": 33,
+  "text": "Guess which one earns the points. Small, finished, and tested beats big and unfinished, every time."
+ },
+ {
+  "n": 34,
+  "text": "So how is it scored? The whole task is worth six points. One point for the video."
+ },
+ {
+  "n": 35,
+  "text": "One point for meeting the program requirements."
+ },
+ {
+  "n": 36,
+  "text": "And four points for the written responses. On exam day you get sixty minutes to answer questions about your own program, and you can look at your Personalized Project Reference while you write."
+ },
+ {
+  "n": 37,
+  "text": "That's why the screenshots matter. They're the only code you get to see on exam day, so make them clear and easy to read."
+ },
+ {
+  "n": 38,
+  "text": "Now, exam-style questions. A student's procedure, check score, has a parameter called points. Inside, it uses one IF, but no loop. The program has a loop somewhere else, in the main code. Does the procedure meet the algorithm requirement? Pause and decide."
+ },
+ {
+  "n": 39,
+  "text": "The answer is C. No. The procedure's own algorithm needs sequencing, selection, and iteration. The loop in the main code doesn't count for this requirement."
+ },
+ {
+  "n": 40,
+  "text": "The traps: A and B count code outside the procedure. And D brings in the parameter, which is a different requirement."
+ },
+ {
+  "n": 41,
+  "text": "Exam tip: check the inside of your procedure for all three: steps, an IF, and a loop."
+ },
+ {
+  "n": 42,
+  "text": "Next. Jordan and Sam work together on one program. Which part can they make together? Pause and decide."
+ },
+ {
+  "n": 43,
+  "text": "The answer is A, the program code. Partners may plan and write code together."
+ },
+ {
+  "n": 44,
+  "text": "The traps: B, C, and D must each be made by every student alone: the video, the Personalized Project Reference, and the written responses."
+ },
+ {
+  "n": 45,
+  "text": "Exam tip: together on the code. Alone on everything you submit or write about it."
+ },
+ {
+  "n": 46,
+  "text": "Last one. A student asks an AI tool to write a sorting procedure, understands how it works, and pastes it into the program. What must the student do? Pause and decide."
+ },
+ {
+  "n": 47,
+  "text": "The answer is B. Credit the AI tool in a comment in the program code. Code you didn't write is allowed only if you understand it and acknowledge it."
+ },
+ {
+  "n": 48,
+  "text": "The traps: A. Nothing is not enough. Without credit, it's plagiarism. C. You don't have to delete it. And D. The comment goes in the code PDF, not in the four screenshots, which must have no comments."
+ },
+ {
+  "n": 49,
+  "text": "Exam tip: understand it, credit it, and keep your own procedure your own."
+ },
+ {
+  "n": 50,
+  "text": "Let's recap. The Create task is your own program, and it's thirty percent of your score. You submit your code, a video of one minute or less, and a Personalized Project Reference."
+ },
+ {
+  "n": 51,
+  "text": "Your program needs input, a list, your own procedure with a parameter, an algorithm with steps, an IF, and a loop inside it, a call, and output."
+ },
+ {
+  "n": 52,
+  "text": "Partners can share the code, but the video, the screenshots, and the written responses are yours alone. Credit any code you didn't write. And keep it small, finished, and tested."
+ },
+ {
+  "n": 53,
+  "text": "Next up: Lesson 6.2, Planning Your Program. Subscribe, and I'll see you there."
+ }
+]
