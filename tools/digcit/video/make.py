@@ -318,6 +318,73 @@ def icon(d, name, x, y, r, col):
     elif name == 'play': d.polygon([(x - s * .5, y - s * .75), (x + s * .85, y), (x - s * .5, y + s * .75)], fill=white)
     else: d.text((x, y), name[:1].upper(), font=font('display', r), fill=white, anchor='mm')
 
+
+PIC_DIR = os.path.join(HERE, 'pics')
+_pic_cache = {}
+def pic(name, size):
+    if (name, size) not in _pic_cache:
+        im = Image.open(os.path.join(PIC_DIR, name + '.png')).convert('RGBA'); k = size / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS); _pic_cache[(name, size)] = im
+    return _pic_cache[(name, size)]
+
+def pic_card(im, d, box, it, col, on, now):
+    """One picture card: big 3D picture (+ small badge picture), short label, optional tag pill."""
+    x0, y0, x1, y1 = [int(v) for v in box]; w, h = x1 - x0, y1 - y0
+    if not on:
+        d.rounded_rectangle(box, 44, fill=rgb('#F3F6F9'), outline=rgb('#DCE3EA'), width=6)
+        d.text(((x0 + x1) // 2, (y0 + y1) // 2), '?', font=font('display', int(min(w, h) * .35)), fill=rgb('#C9D3DD'), anchor='mm'); return
+    c2 = it.get('color') or col
+    d.rounded_rectangle(box, 44, fill=mix(c2, 0.86) if now else mix(c2, 0.93), outline=rgb(c2) if now else mix(c2, .6), width=12 if now else 6)
+    lab_h = int(h * .22) if it.get('label') else 0
+    ps = int(min(w * .74, (h - lab_h) * .78)); imgs = it['img'] if isinstance(it['img'], list) else [it['img']]
+    main = pic(imgs[0], ps); cx, cy = (x0 + x1) // 2, y0 + (h - lab_h) // 2 + 8
+    sh = Image.new('RGBA', main.size, (0, 0, 0, 0)); sh.putalpha(main.getchannel('A').point(lambda a: a * .25))
+    im.alpha_composite(Image.merge('RGBA', (*[Image.new('L', main.size, 30)] * 3, sh.getchannel('A'))).filter(ImageFilter.GaussianBlur(10)), (cx - main.width // 2 + 10, cy - main.height // 2 + 18))
+    im.alpha_composite(main, (cx - main.width // 2, cy - main.height // 2))
+    if len(imgs) > 1:
+        b = pic(imgs[1], int(ps * .5)); bx, by = cx + main.width // 2 - b.width // 2 + 10, cy + main.height // 2 - b.height + 10
+        d.ellipse([bx - 14, by - 14, bx + b.width + 14, by + b.height + 14], fill=rgb('#FFFFFF'), outline=rgb(c2), width=6)
+        im.alpha_composite(b, (bx, by))
+    if it.get('label'):
+        f = font('display', int(min(80, lab_h * .62))); ls = wrap(d, it['label'], f, w - 50)
+        while len(ls) > 2 or max(d.textlength(l, font=f) for l in ls) > w - 40: f = font('display', f.size - 4); ls = wrap(d, it['label'], f, w - 50)
+        for k, ln in enumerate(ls): d.text((cx, y1 - lab_h // 2 - 10 + (k - (len(ls) - 1) / 2) * f.size * 1.05), ln, font=f, fill=rgb(INK), anchor='mm')
+    if it.get('tag'):
+        t, tc = it['tag']; tf = font('bold', 44); tw = d.textlength(t, font=tf) + 60
+        d.rounded_rectangle([x0 + 26, y0 + 26, x0 + 26 + tw, y0 + 100], 37, fill=rgb(tc)); d.text((x0 + 26 + tw / 2, y0 + 63), t, font=tf, fill=rgb('#FFFFFF'), anchor='mm')
+
+def pic_row(im, d, box, it, col, on, now):
+    """Picture on the left, short label on the right (used inside the two-panel board)."""
+    x0, y0, x1, y1 = [int(v) for v in box]; h = y1 - y0
+    if not on:
+        d.rounded_rectangle(box, 36, fill=rgb('#FFFFFF', 140), outline=rgb('#DCE3EA'), width=5); return
+    d.rounded_rectangle(box, 36, fill=rgb('#FFFFFF'), outline=rgb(col) if now else mix(col, .6), width=10 if now else 5)
+    imgs = it['img'] if isinstance(it['img'], list) else [it['img']]; ps = int(h * .82); m = pic(imgs[0], ps)
+    im.alpha_composite(m, (x0 + 30, y0 + (h - m.height) // 2))
+    if len(imgs) > 1: b = pic(imgs[1], int(ps * .45)); im.alpha_composite(b, (x0 + 30 + m.width - b.width // 2, y0 + h - b.height - 6))
+    tx = x0 + 60 + ps + 30; f = font('display', 70); ls = wrap(d, it['label'], f, x1 - tx - 30)
+    while len(ls) > 2: f = font('display', f.size - 4); ls = wrap(d, it['label'], f, x1 - tx - 30)
+    for k, ln in enumerate(ls): d.text((tx, y0 + h // 2 + (k - (len(ls) - 1) / 2) * f.size * 1.08), ln, font=f, fill=rgb(INK), anchor='lm')
+
+def pics_board(im, d, b, stage, col, w, h, top):
+    items = b['items']
+    if b.get('cols'):          # two panels side by side; item 'col' = 0 or 1
+        pw = (w - 120 - 40) // 2
+        for k, (title, c2) in enumerate(b['cols']):
+            px = 60 + k * (pw + 40)
+            d.rounded_rectangle([px, top, px + pw, h - 40], 44, fill=mix(c2, 0.92))
+            d.rounded_rectangle([px, top, px + pw, top + 110], 44, fill=rgb(c2)); d.rectangle([px, top + 70, px + pw, top + 110], fill=rgb(c2))
+            d.text((px + pw // 2, top + 56), title, font=font('display', 64), fill=rgb('#FFFFFF'), anchor='mm')
+            mine = [(i, it) for i, it in enumerate(items) if it.get('col', 0) == k]; n = len(mine); rh = (h - 60 - top - 130 - 20 * (n - 1)) / max(1, n)
+            for j, (i, it) in enumerate(mine):
+                y = top + 130 + j * (rh + 20); pic_row(im, d, [px + 20, y, px + pw - 20, y + rh], it, c2, i < stage, i == stage - 1)
+        return
+    n = len(items); rows = 1 if n <= 3 else 2; per = math.ceil(n / rows); gap = 34
+    rh = (h - top - 40 - gap * (rows - 1)) / rows
+    for i, it in enumerate(items):
+        r_, c_ = divmod(i, per); inrow = min(per, n - r_ * per); cw = (w - 120 - gap * (per - 1)) / per
+        x = (w - (inrow * cw + (inrow - 1) * gap)) / 2 + c_ * (cw + gap); y = top + r_ * (rh + gap)
+        pic_card(im, d, [x, y, x + cw, y + rh], it, col, i < stage, i == stage - 1)
+
 def board_img(b, stage, meta, cast):
     S = 2; w, h = BW * S, BH * S
     col = b.get('color') or UNIT_COLORS[meta['unit']]
@@ -403,6 +470,8 @@ def board_img(b, stage, meta, cast):
             sd.text((550, 150), b['verdict'][0], font=font('display', 150), fill=rgb('#C2412F'), anchor='mm')
             for k, ln in enumerate(wrap(sd, b['verdict'][1], font('bold', 52), 980)): sd.text((550, 290 + k * 60), ln, font=font('bold', 52), fill=rgb(INK), anchor='mm')
             st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, (int(h * .76) if b.get('comment') else int(h * .68)) - st.height // 2))
+    elif t == 'pics':
+        header(b['head']); pics_board(im, d, b, stage, col, w, h, 210)
     elif t == 'recap':
         header(b['head']); y = 250
         for i, text in enumerate(b['items'][:stage]):
@@ -542,6 +611,8 @@ def main():
     names = {'kid': cast['kid']['name'], 'helper': cast['helper']['name']}
     os.makedirs(a.out, exist_ok=True)
     flat = [(sc_i, ln[0], ln[1].format(**names), ln[2] if len(ln) > 2 else None) for sc_i, sc in enumerate(meta['scenes']) for ln in sc['lines']]
+    # a line with a 4th item "laugh" ends a joke: an audience laugh (sfx/laugh-N.wav, original, made by sfx/make_laugh.py) plays after it
+    laughs = {i for i, ln in enumerate(ln for sc in meta['scenes'] for ln in sc['lines']) if len(ln) > 3 and ln[3] == 'laugh'}
     if a.lines:
         os.makedirs(os.path.join(HERE, 'lines'), exist_ok=True)
         json.dump([{'who': w, 'text': t} for _, w, t, _ in flat], open(os.path.join(HERE, 'lines', a.lesson + '.json'), 'w'), indent=1)
@@ -558,7 +629,9 @@ def main():
         scene_at.append(t); t += 0.5
         while k < len(flat) and flat[k][0] == sc_i:
             _, who, text, show = flat[k]; dur = len(clips[k]) / SR
-            events.append(dict(who=who, text=text, show=show, start=t, end=t + dur, clip=clips[k], scene=sc_i)); t += dur + 0.38; k += 1
+            events.append(dict(who=who, text=text, show=show, start=t, end=t + dur, clip=clips[k], scene=sc_i, laugh=k in laughs)); t += dur + 0.38
+            if k in laughs: t += 1.5
+            k += 1
         t += sc.get('hold', 0.6)
     total = t + 0.5
     if a.seconds: total = min(total, a.seconds)
@@ -568,6 +641,10 @@ def main():
         if i < len(audio): audio[i:j] += x[:j - i]
     put(chime([523, 659, 784]), 0.2)
     for e in events: put(e['clip'], e['start'])
+    import soundfile as _sf
+    for n_, e in enumerate([e for e in events if e['laugh']]):
+        lf = os.path.join(HERE, 'sfx', f'laugh-{n_ % 3}.wav')
+        if os.path.exists(lf): put(_sf.read(lf, dtype='float32')[0] * 0.9, e['end'] + 0.08)
     put(chime([784, 659, 1047]), scene_at[-1] + 0.2)
     # mouth levels per frame from loudness
     def env(e):
@@ -640,7 +717,7 @@ def main():
                 fn = f'cap-{len(cfiles)}.png'; cap_img(who, txt).save(os.path.join(X, fn)); cfiles[(who, txt)] = fn
         json.dump(dict(id=meta['id'], title=meta['title'], unit=meta['unit'], fps=FPS, total=total, scene_at=scene_at,
                        board_size=[BW, BH], unit_color=UNIT_COLORS[meta['unit']], poster=course['poster'], course=COURSE_NAME,
-                       events=[dict(who=e['who'], text=e['text'], show=e['show'], scene=e['scene'], start=e['start'], end=e['end'], env=e['env']) for e in events],
+                       events=[dict(who=e['who'], text=e['text'], show=e['show'], scene=e['scene'], start=e['start'], end=e['end'], env=e['env'], laugh=e['laugh']) for e in events],
                        marks=[[t0, sc_i, st, bfiles[(sc_i, st)], meta['scenes'][sc_i]['board']['type']] for (t0, sc_i, st) in marks],
                        caps=[[s0, e2, cfiles[(who, txt)]] for (s0, e2, who, txt) in caps]), open(os.path.join(X, 'timeline.json'), 'w'))
         shutil.copy(base + '.srt', os.path.join(X, 'captions.srt'))

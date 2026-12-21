@@ -397,6 +397,8 @@ window.renderAt = function(t){
       if (speaking.text.includes('!') && t - speaking.start > .8) o.expr = 'happy';
       o.nod = Math.abs(Math.sin(t * 1.6)) * .06; o.look = w === 'kid' ? .45 : -.45;   // look at the speaker
     } else if (last && t - last.end < .35 && last.who === w && last.text.includes('!')) o.expr = 'happy';
+    const lg = E.find(e => e.laugh && t >= e.end && t < e.end + 1.7);     // after a joke: both laugh (bounce + happy face)
+    if (lg && !speaking){ const k = (t - lg.end) / 1.7; o.expr = 'happy'; o.mouth = (Math.floor(t * 9) % 2) ? 2 : 0; o.oy += Math.abs(Math.sin(t * 14)) * .07 * (1 - k); o.tilt = Math.sin(t * 9) * .05 * (1 - k); o.look = w === 'kid' ? .2 : -.2 }
     if (ending){ o.expr = 'happy'; o.wave = true; o.mouth = 0; o.look = 0 }
     if (w === 'helper') o.oy += Math.sin(t * 2.2) * .05;
     // entrance
