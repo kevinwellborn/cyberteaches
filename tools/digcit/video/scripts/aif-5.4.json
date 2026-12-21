@@ -1,0 +1,391 @@
+{
+ "id": "5.4",
+ "course": "aifound",
+ "title": "Capstone: Pitch Your AI Idea",
+ "unit": 5,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I have to pitch my AI idea to the class. I'm nervous."
+    ],
+    [
+     "helper",
+     "A recipe helps. Today we'll learn how to pitch an AI idea that's useful, fair, and safe."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "What is a pitch?",
+    "items": [
+     {
+      "img": [
+       "megaphone",
+       "light_bulb"
+      ],
+      "label": "A short, convincing talk",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "money_bag",
+       "office_worker"
+      ],
+      "label": "Inventors pitch investors",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "school",
+       "student"
+      ],
+      "label": "Students pitch principals",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A pitch is a short presentation that convinces people your idea is worth building.",
+     1
+    ],
+    [
+     "helper",
+     "Inventors pitch to investors,",
+     2
+    ],
+    [
+     "helper",
+     "students pitch to principals, and employees pitch to their teams.",
+     3
+    ],
+    [
+     "helper",
+     "A great AI pitch shows the idea is useful, doable, and responsible."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "The pitch recipe",
+    "items": [
+     {
+      "img": [
+       "worried_face",
+       "busts_in_silhouette"
+      ],
+      "label": "1. Problem + users",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "robot",
+      "label": "2. How the AI helps",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "bar_chart",
+      "label": "3. Data",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "warning",
+      "label": "4. Risks",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "shield",
+      "label": "5. Safeguards",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "chart_increasing",
+      "label": "6. Success",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Use six parts, about thirty seconds each. One: the problem, and who has it.",
+     1
+    ],
+    [
+     "helper",
+     "Two: how the AI helps. What it predicts or creates.",
+     2
+    ],
+    [
+     "helper",
+     "Three: the data it learns from.",
+     3
+    ],
+    [
+     "helper",
+     "Four: the risks. Mistakes, bias, privacy.",
+     4
+    ],
+    [
+     "helper",
+     "Five: safeguards. Human checks, labels, appeal.",
+     5
+    ],
+    [
+     "helper",
+     "Six: how you'll measure success.",
+     6
+    ],
+    [
+     "kid",
+     "That's every unit of this course in one pitch!"
+    ],
+    [
+     "helper",
+     "That's the idea."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Show you thought about everyone",
+    "items": [
+     {
+      "img": [
+       "robot",
+       "cross_mark"
+      ],
+      "label": "What if the AI is wrong?",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "busts_in_silhouette",
+       "balance_scale"
+      ],
+      "label": "Works for all users?",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "locked",
+       "bar_chart"
+      ],
+      "label": "Is the data private?",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "toolbox",
+       "thinking_face"
+      ],
+      "label": "Is AI the best tool?",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Judges are impressed when you think about the hard parts. What happens when the AI is wrong?",
+     1
+    ],
+    [
+     "helper",
+     "Does it work for all users?",
+     2
+    ],
+    [
+     "helper",
+     "What data do you need, and is it private?",
+     3
+    ],
+    [
+     "helper",
+     "Is AI even the best tool?",
+     4
+    ],
+    [
+     "helper",
+     "Being honest about risks makes your pitch stronger, not weaker."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Example pitch opener",
+    "user": "LineSmart pitch",
+    "text": "Every day, 200 students wait 15 minutes in the lunch line. LineSmart predicts busy times from past line counts, so the cafeteria can open a second line before the rush.",
+    "plain": true,
+    "verdict": [
+     "STRONG OPENER",
+     "A real problem, real users, and what the AI predicts."
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Here's a strong opener. Every day, two hundred students wait fifteen minutes in the lunch line."
+    ],
+    [
+     "helper",
+     "LineSmart predicts busy times from past line counts, so the cafeteria can open a second line before the rush.",
+     1
+    ],
+    [
+     "kid",
+     "A real problem, and a number that proves it."
+    ],
+    [
+     "helper",
+     "Numbers make people listen."
+    ],
+    [
+     "kid",
+     "Also, everyone cares about lunch."
+    ],
+    [
+     "helper",
+     "Universally.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Giving good feedback",
+    "items": [
+     {
+      "img": [
+       "thumbs_up",
+       "speech_balloon"
+      ],
+      "label": "I like...",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "thinking_face",
+       "speech_balloon"
+      ],
+      "label": "I wonder...",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "light_bulb",
+       "speech_balloon"
+      ],
+      "label": "What if...?",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "When classmates pitch, give feedback that's kind, specific, and helpful. Start with, I like.",
+     1
+    ],
+    [
+     "helper",
+     "I wonder.",
+     2
+    ],
+    [
+     "helper",
+     "And, what if.",
+     3
+    ],
+    [
+     "kid",
+     "Like: I like that you planned a human check. I wonder how you'll get enough photos. What if you test it at two schools?"
+    ],
+    [
+     "helper",
+     "Perfect feedback."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "megaphone",
+       "light_bulb"
+      ],
+      "label": "A pitch convinces people"
+     },
+     {
+      "img": [
+       "clipboard",
+       "check_mark_button"
+      ],
+      "label": "Problem, AI, data, risks, safeguards, success"
+     },
+     {
+      "img": [
+       "warning",
+       "shield"
+      ],
+      "label": "Honest about risks"
+     },
+     {
+      "img": [
+       "thumbs_up",
+       "light_bulb"
+      ],
+      "label": "I like, I wonder, what if"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. A pitch convinces people an idea is worth building.",
+     1
+    ],
+    [
+     "kid",
+     "A strong AI pitch covers the problem, how the AI helps, data, risks, safeguards, and success.",
+     2
+    ],
+    [
+     "helper",
+     "Being honest about risks makes it stronger.",
+     3
+    ],
+    [
+     "kid",
+     "And feedback is kind and specific. I like, I wonder, what if.",
+     4
+    ],
+    [
+     "helper",
+     "Congratulations on finishing AI Foundations, {kid}. Go pitch something great."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

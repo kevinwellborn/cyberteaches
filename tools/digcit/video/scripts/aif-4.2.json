@@ -1,0 +1,386 @@
+{
+ "id": "4.2",
+ "course": "aifound",
+ "title": "What You Share with AI",
+ "unit": 4,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I pasted my whole college application essay into a free chatbot to fix the grammar. Is that a problem?"
+    ],
+    [
+     "helper",
+     "Maybe. Today we'll learn what can happen to the things you type into AI."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Where do your words go?",
+    "items": [
+     {
+      "img": [
+       "keyboard",
+       "office_building"
+      ],
+      "label": "To the company's computers",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "file_cabinet",
+       "memo"
+      ],
+      "label": "Saved in your history",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "eyes",
+       "bust_in_silhouette"
+      ],
+      "label": "Reviewed by people",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "books",
+       "brain"
+      ],
+      "label": "Used to train new AI",
+      "color": "#3B5BDB"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "When you type into a chatbot or upload a photo, your words usually travel to the company's computers.",
+     1
+    ],
+    [
+     "helper",
+     "Depending on the app, your chats may be saved in your history,",
+     2
+    ],
+    [
+     "helper",
+     "reviewed by people who check the AI's quality,",
+     3
+    ],
+    [
+     "helper",
+     "or used to train future versions of the AI.",
+     4
+    ],
+    [
+     "helper",
+     "So treat an AI chat a bit like a post you can't fully delete."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Never share",
+    "items": [
+     {
+      "img": [
+       "house",
+       "bust_in_silhouette"
+      ],
+      "label": "Full name + address",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "key",
+       "locked"
+      ],
+      "label": "Passwords and codes",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "school",
+       "calendar"
+      ],
+      "label": "School + schedule",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "stethoscope",
+       "busts_in_silhouette"
+      ],
+      "label": "Private health or family details",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Keep this out of AI chats. Your full name with your home address,",
+     1
+    ],
+    [
+     "helper",
+     "passwords and codes, never, to anyone,",
+     2
+    ],
+    [
+     "helper",
+     "your school and schedule,",
+     3
+    ],
+    [
+     "helper",
+     "and private health or family details, or other people's secrets.",
+     4
+    ],
+    [
+     "kid",
+     "So for my essay, I should take out my name and personal details first."
+    ],
+    [
+     "helper",
+     "Smart. Or use your school's approved tool."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Settings and age rules",
+    "items": [
+     {
+      "img": [
+       "gear",
+       "file_cabinet"
+      ],
+      "label": "Turn off chat history",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "gear",
+       "books"
+      ],
+      "label": "Don't train on my chats",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "calendar",
+       "bust_in_silhouette"
+      ],
+      "label": "Age rules: 13+, 18+",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "school",
+       "shield"
+      ],
+      "label": "School-approved tools",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Many AI apps have privacy settings, like turning off chat history,",
+     1
+    ],
+    [
+     "helper",
+     "or saying, don't use my chats for training.",
+     2
+    ],
+    [
+     "helper",
+     "Many also have age rules in their terms, like thirteen and up, eighteen and up, or parent permission.",
+     3
+    ],
+    [
+     "helper",
+     "And your school may give you an approved AI tool with extra protections.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Photos and other people",
+    "items": [
+     {
+      "img": [
+       "camera",
+       "house"
+      ],
+      "label": "Photos show places and faces",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "busts_in_silhouette",
+       "prohibited"
+      ],
+      "label": "Friends' info is not yours",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "thinking_face",
+       "eyes"
+      ],
+      "label": "OK if a stranger read it?",
+      "color": "#3B5BDB"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Uploading a photo can share faces, locations, and details in the background.",
+     1
+    ],
+    [
+     "helper",
+     "And other people's information isn't yours to share. Don't paste a friend's messages, photos, or secrets into AI without permission.",
+     2
+    ],
+    [
+     "helper",
+     "Before you type, ask: would I be okay if a stranger read this?",
+     3
+    ],
+    [
+     "kid",
+     "That's a good test for basically everything online."
+    ],
+    [
+     "helper",
+     "It really is."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "Made-up AI app",
+    "text": "Paste your chat with your friend, plus her full name and school, and I'll tell you if she's mad at you!",
+    "plain": true,
+    "verdict": [
+     "DON'T SHARE",
+     "That is your friend's private info. Just talk to her."
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "This app says if I paste my friend's messages, her name, and her school, it'll tell me if she's mad at me."
+    ],
+    [
+     "helper",
+     "What do you think?"
+    ],
+    [
+     "kid",
+     "That's her private info, not mine. I should just talk to her.",
+     1
+    ],
+    [
+     "helper",
+     "Exactly. Some questions are better answered by a real conversation."
+    ],
+    [
+     "kid",
+     "Even if it's awkward?"
+    ],
+    [
+     "helper",
+     "Especially if it's awkward.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "file_cabinet",
+       "eyes"
+      ],
+      "label": "Chats may be saved or reviewed"
+     },
+     {
+      "img": [
+       "key",
+       "prohibited"
+      ],
+      "label": "Never share private info"
+     },
+     {
+      "img": "gear",
+      "label": "Use privacy settings"
+     },
+     {
+      "img": [
+       "thinking_face",
+       "eyes"
+      ],
+      "label": "OK if a stranger read it?"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. What you type or upload may be saved, reviewed, or used for training.",
+     1
+    ],
+    [
+     "kid",
+     "Never share passwords, my address, my schedule, or private details, or other people's info.",
+     2
+    ],
+    [
+     "helper",
+     "Use privacy settings and follow age rules.",
+     3
+    ],
+    [
+     "kid",
+     "And ask: would I be okay if a stranger read this?",
+     4
+    ],
+    [
+     "helper",
+     "Perfect. Go try the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

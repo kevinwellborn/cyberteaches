@@ -1,0 +1,366 @@
+{
+ "id": "3.4",
+ "course": "aifound",
+ "title": "AI Pictures, Voices and Deepfakes",
+ "unit": 3,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I saw a video of a famous singer saying something wild. Then someone said it was a deepfake."
+    ],
+    [
+     "helper",
+     "Today we'll learn how AI makes fake pictures, voices, and videos, and how to check before you believe or share."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Text in, picture out",
+    "items": [
+     {
+      "img": [
+       "keyboard",
+       "framed_picture"
+      ],
+      "label": "Text prompt to picture",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "microphone",
+       "speaker_high_volume"
+      ],
+      "label": "Copy a voice",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "video_camera",
+       "performing_arts"
+      ],
+      "label": "Change a video",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Some generative AI tools make images from a text prompt, like a cat astronaut in watercolor. They learned patterns of shapes, colors, and styles from huge numbers of pictures.",
+     1
+    ],
+    [
+     "helper",
+     "Other tools can copy a person's voice from a short recording,",
+     2
+    ],
+    [
+     "helper",
+     "or change a video to make someone appear to say or do something they never did.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "What is a deepfake?",
+    "items": [
+     {
+      "img": [
+       "telephone_receiver",
+       "money_bag"
+      ],
+      "label": "Trick people out of money",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "newspaper",
+       "cross_mark"
+      ],
+      "label": "Spread false news",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "student",
+       "broken_heart"
+      ],
+      "label": "Bully or embarrass someone",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A deepfake is a fake video, picture, or audio made with AI to look or sound like a real person. Some are jokes or movie effects. Others are used to trick people, like a fake voice call from your cousin asking for money,",
+     1
+    ],
+    [
+     "helper",
+     "spread false news, like a fake video of a leader,",
+     2
+    ],
+    [
+     "helper",
+     "or bully or embarrass someone, like a fake picture of a classmate.",
+     3
+    ],
+    [
+     "kid",
+     "That last one is really serious."
+    ],
+    [
+     "helper",
+     "It is. In many places it breaks school rules, or even the law."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Check the source, not just the pixels",
+    "items": [
+     {
+      "img": [
+       "magnifying_glass_tilted_left",
+       "bust_in_silhouette"
+      ],
+      "label": "Who posted it first?",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "newspaper",
+       "check_mark_button"
+      ],
+      "label": "Do trusted news show it?",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "angry_face",
+       "alarm_clock"
+      ],
+      "label": "Trying to rush or upset you?",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "telephone_receiver",
+       "check_mark_button"
+      ],
+      "label": "Call back a known number",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Older AI images had clues, like strange hands or melted text. New tools are much better, so clues aren't enough. Check the source and the story instead. Who posted it first?",
+     1
+    ],
+    [
+     "helper",
+     "Do trusted news sources show it? Big events get reported.",
+     2
+    ],
+    [
+     "helper",
+     "Is it trying to make you upset or rush you? That's a red flag.",
+     3
+    ],
+    [
+     "helper",
+     "And for a voice call asking for money, hang up and call back on a number you know.",
+     4
+    ],
+    [
+     "kid",
+     "Seeing is no longer believing."
+    ],
+    [
+     "helper",
+     "Exactly."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Use it responsibly",
+    "items": [
+     {
+      "img": [
+       "handshake",
+       "check_mark_button"
+      ],
+      "label": "Get consent",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "label",
+       "sparkles"
+      ],
+      "label": "Label AI-made media",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "stop_sign",
+       "repeat_button"
+      ],
+      "label": "Pause before sharing",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Making AI pictures can be creative and fun. Just follow three rules. Consent: never make fake images, voices, or videos of real people without their permission.",
+     1
+    ],
+    [
+     "helper",
+     "Label it. Say when something is AI-made.",
+     2
+    ],
+    [
+     "helper",
+     "And pause before sharing. If you're not sure it's real, don't spread it.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "Voice message (made up)",
+    "msgs": [
+     [
+      "Unknown number",
+      "Hi, it's me, your cousin! I lost my phone and I'm stuck. Send gift card codes right now, and don't tell anyone!",
+      "#C2412F"
+     ],
+     [
+      "Jay",
+      "I'm calling my cousin back on the number I already have.",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "I got this voice message. It really sounds like my cousin.",
+     1
+    ],
+    [
+     "helper",
+     "What are the red flags?"
+    ],
+    [
+     "kid",
+     "Rushing, secrets, and gift card codes. I'll call my cousin back on the number I already have.",
+     2
+    ],
+    [
+     "helper",
+     "Exactly right. A real cousin won't mind."
+    ],
+    [
+     "kid",
+     "A real cousin would ask for pizza, not gift cards."
+    ],
+    [
+     "helper",
+     "Fair point.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "framed_picture",
+       "microphone"
+      ],
+      "label": "AI makes pictures, voices, videos"
+     },
+     {
+      "img": [
+       "performing_arts",
+       "warning"
+      ],
+      "label": "Deepfakes trick and hurt"
+     },
+     {
+      "img": [
+       "magnifying_glass_tilted_left",
+       "newspaper"
+      ],
+      "label": "Check the source"
+     },
+     {
+      "img": [
+       "handshake",
+       "label"
+      ],
+      "label": "Consent, label, pause"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Generative AI can make images, clone voices, and change videos.",
+     1
+    ],
+    [
+     "kid",
+     "Deepfakes can trick people, spread false news, or bully.",
+     2
+    ],
+    [
+     "helper",
+     "Check who posted it, whether trusted news reports it, and call back on a known number.",
+     3
+    ],
+    [
+     "kid",
+     "And get consent, label AI media, and pause before sharing.",
+     4
+    ],
+    [
+     "helper",
+     "Great work. On to the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

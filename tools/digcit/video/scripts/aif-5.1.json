@@ -1,0 +1,458 @@
+{
+ "id": "5.1",
+ "course": "aifound",
+ "title": "AI on the Job",
+ "unit": 5,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, will AI take all the jobs before I even graduate?"
+    ],
+    [
+     "helper",
+     "Let's look at that carefully. Today we'll see how AI changes jobs, and which skills matter more than ever."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Jobs are made of tasks",
+    "items": [
+     {
+      "img": [
+       "health_worker",
+       "dog_face"
+      ],
+      "label": "Examine animals",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "busts_in_silhouette"
+      ],
+      "label": "Talk with owners",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "framed_picture",
+       "magnifying_glass_tilted_left"
+      ],
+      "label": "Read X-rays",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "memo",
+       "pencil"
+      ],
+      "label": "Write notes",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "package",
+       "shopping_cart"
+      ],
+      "label": "Order supplies",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Every job is a bundle of tasks. A veterinarian examines animals,",
+     1
+    ],
+    [
+     "helper",
+     "talks with owners,",
+     2
+    ],
+    [
+     "helper",
+     "reads X-rays,",
+     3
+    ],
+    [
+     "helper",
+     "writes notes,",
+     4
+    ],
+    [
+     "helper",
+     "and orders supplies.",
+     5
+    ],
+    [
+     "helper",
+     "AI might help with some of those tasks, like drafting notes or spotting something on an X-ray, while people still do the others."
+    ],
+    [
+     "kid",
+     "So the question isn't, will AI take this job? It's, which tasks will change?"
+    ],
+    [
+     "helper",
+     "Exactly."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Automate or assist?",
+    "items": [
+     {
+      "img": [
+       "package",
+       "robot"
+      ],
+      "label": "Automate: sort packages",
+      "color": "#3B5BDB",
+      "col": 0
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "robot"
+      ],
+      "label": "Automate: 'Where's my order?'",
+      "color": "#3B5BDB",
+      "col": 0
+     },
+     {
+      "img": [
+       "laptop",
+       "technologist"
+      ],
+      "label": "Assist: suggest code",
+      "color": "#7A4FD0",
+      "col": 1
+     },
+     {
+      "img": [
+       "framed_picture",
+       "health_worker"
+      ],
+      "label": "Assist: highlight X-ray spots",
+      "color": "#7A4FD0",
+      "col": 1
+     }
+    ],
+    "cols": [
+     [
+      "Automate",
+      "#3B5BDB"
+     ],
+     [
+      "Assist (augment)",
+      "#7A4FD0"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Automate means AI does a task mostly by itself, like sorting packages,",
+     1
+    ],
+    [
+     "helper",
+     "or answering simple where's my order questions.",
+     2
+    ],
+    [
+     "helper",
+     "Assist, also called augment, means AI helps a person do a task better or faster, like suggesting code to a programmer,",
+     3
+    ],
+    [
+     "helper",
+     "or highlighting a spot on an X-ray for a doctor to look at.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Human skills",
+    "items": [
+     {
+      "img": [
+       "handshake",
+       "red_heart"
+      ],
+      "label": "Empathy and teamwork",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "light_bulb",
+       "sparkles"
+      ],
+      "label": "Creativity",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "compass",
+       "balance_scale"
+      ],
+      "label": "Judgment and ethics",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "magnifying_glass_tilted_left",
+       "robot"
+      ],
+      "label": "Checking AI's work",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Some skills are hard for AI and valuable in almost every job. Empathy and teamwork,",
+     1
+    ],
+    [
+     "helper",
+     "creativity,",
+     2
+    ],
+    [
+     "helper",
+     "judgment and ethics,",
+     3
+    ],
+    [
+     "helper",
+     "and checking AI's work for mistakes.",
+     4
+    ],
+    [
+     "kid",
+     "That's a lot of what we've been practicing in this course."
+    ],
+    [
+     "helper",
+     "That's on purpose."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Careers with AI",
+    "items": [
+     {
+      "img": [
+       "technologist",
+       "brain"
+      ],
+      "label": "Build AI: ML engineer",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "bar_chart",
+       "scientist"
+      ],
+      "label": "Data scientist",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "label",
+       "memo"
+      ],
+      "label": "AI trainer, data labeler",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "health_worker",
+       "robot"
+      ],
+      "label": "Use AI: nurse",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "farmer",
+       "tractor"
+      ],
+      "label": "Use AI: farmer",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "joystick",
+       "artist"
+      ],
+      "label": "Use AI: game designer",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Some people build AI. Machine learning engineers,",
+     1
+    ],
+    [
+     "helper",
+     "data scientists,",
+     2
+    ],
+    [
+     "helper",
+     "and AI trainers who write examples and rate answers.",
+     3
+    ],
+    [
+     "helper",
+     "Many more use AI in their field. Nurses,",
+     4
+    ],
+    [
+     "helper",
+     "farmers,",
+     5
+    ],
+    [
+     "helper",
+     "game designers, lawyers, and mechanics.",
+     6
+    ],
+    [
+     "helper",
+     "Learning how AI works, like you're doing now, is a head start."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "Career chat",
+    "msgs": [
+     [
+      "Jay",
+      "I want to be a vet. Which tasks might AI change?",
+      "#D97E16"
+     ],
+     [
+      "Bit",
+      "AI might order supplies and help read X-rays. You would still comfort worried owners and make the final call.",
+      "#3CC59A"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "I want to be a vet someday. What changes?",
+     1
+    ],
+    [
+     "helper",
+     "AI might order supplies and help read X-rays. You'd still comfort worried owners, and make the final call.",
+     2
+    ],
+    [
+     "kid",
+     "So I still get to pet the dogs."
+    ],
+    [
+     "helper",
+     "Petting dogs is safely a human task.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "clipboard",
+       "puzzle_piece"
+      ],
+      "label": "Jobs are bundles of tasks"
+     },
+     {
+      "img": [
+       "robot",
+       "technologist"
+      ],
+      "label": "AI automates or assists"
+     },
+     {
+      "img": [
+       "handshake",
+       "light_bulb"
+      ],
+      "label": "Human skills matter more"
+     },
+     {
+      "img": [
+       "rocket",
+       "brain"
+      ],
+      "label": "Careers build or use AI"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Jobs are bundles of tasks.",
+     1
+    ],
+    [
+     "kid",
+     "AI may automate some tasks, and assist people with others.",
+     2
+    ],
+    [
+     "helper",
+     "Empathy, creativity, judgment, and checking AI's work matter more than ever.",
+     3
+    ],
+    [
+     "kid",
+     "And there are careers building AI and using it in almost every field.",
+     4
+    ],
+    [
+     "helper",
+     "Great. Let's do the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

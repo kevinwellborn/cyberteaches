@@ -1,0 +1,377 @@
+{
+ "id": "2.3",
+ "course": "aifound",
+ "title": "Bias In, Bias Out",
+ "unit": 2,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, my friend's photo app keeps tagging her as someone else, but it works fine for me. Why?"
+    ],
+    [
+     "helper",
+     "That might be AI bias. Today we'll learn where it comes from, and how to fix it."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "What is AI bias?",
+    "items": [
+     {
+      "img": [
+       "balance_scale",
+       "warning"
+      ],
+      "label": "Bias: leaning unfairly",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "busts_in_silhouette",
+       "cross_mark"
+      ],
+      "label": "Works better for some groups",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "books",
+       "brain"
+      ],
+      "label": "It copies patterns in its data",
+      "color": "#3B5BDB"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Bias means leaning unfairly toward or against something.",
+     1
+    ],
+    [
+     "helper",
+     "AI bias is when an AI system works better for some groups of people than others, or treats people unfairly.",
+     2
+    ],
+    [
+     "helper",
+     "AI isn't unfair on purpose. It copies the patterns in its data, and the data can be lopsided.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Where bias comes from",
+    "items": [
+     {
+      "img": [
+       "microphone",
+       "student"
+      ],
+      "label": "Missing data: few kids' voices",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "framed_picture",
+       "bar_chart"
+      ],
+      "label": "Unbalanced data",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "scroll",
+       "balance_scale"
+      ],
+      "label": "Unfair history",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "gear",
+       "busts_in_silhouette"
+      ],
+      "label": "Design choices",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Missing data. A voice assistant trained mostly on adult voices struggles with kids' voices.",
+     1
+    ],
+    [
+     "kid",
+     "That explains my phone!"
+    ],
+    [
+     "helper",
+     "Unbalanced data. A skin check app trained mostly on light skin works worse on dark skin.",
+     2
+    ],
+    [
+     "helper",
+     "Unfair history. If past hiring decisions were unfair, a model trained on them can repeat that unfairness.",
+     3
+    ],
+    [
+     "helper",
+     "And design choices. What the builders chose to measure, test, and care about.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Bias in, bias out",
+    "items": [
+     {
+      "img": [
+       "busts_in_silhouette",
+       "check_mark_button"
+      ],
+      "label": "Group A: 9,000 photos, 97%",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "bust_in_silhouette",
+       "warning"
+      ],
+      "label": "Group B: 1,000 photos, 78%",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "globe_showing_americas",
+       "high_voltage"
+      ],
+      "label": "Millions of decisions",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Look at this test. Group A had nine thousand training photos, and the AI was ninety seven percent accurate for them.",
+     1
+    ],
+    [
+     "helper",
+     "Group B had only one thousand photos, and got seventy eight percent.",
+     2
+    ],
+    [
+     "kid",
+     "So if the data leans one way, the results lean the same way."
+    ],
+    [
+     "helper",
+     "Bias in, bias out. And because AI makes millions of decisions, a small bias can affect a huge number of people.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Fixing bias",
+    "items": [
+     {
+      "img": [
+       "busts_in_silhouette",
+       "check_mark_button"
+      ],
+      "label": "Balanced data",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "bar_chart",
+       "magnifying_glass_tilted_left"
+      ],
+      "label": "Test every group",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "handshake",
+       "busts_in_silhouette"
+      ],
+      "label": "Diverse teams",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "megaphone",
+       "health_worker"
+      ],
+      "label": "Report it + human checks",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "How do we fix it? Collect more balanced data that includes everyone who will use the AI.",
+     1
+    ],
+    [
+     "helper",
+     "Test accuracy for each group, not just overall.",
+     2
+    ],
+    [
+     "helper",
+     "Include diverse people on the team that builds and tests it.",
+     3
+    ],
+    [
+     "helper",
+     "Let people report problems, and keep a human in the loop for big decisions.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "Hiring AI report (made up)",
+    "msgs": [
+     [
+      "Report",
+      "The AI was trained on 10 years of past hires.",
+      "#5A6874"
+     ],
+     [
+      "Report",
+      "Past hires were 90% from one group.",
+      "#5A6874"
+     ],
+     [
+      "Jay",
+      "Then it will probably favor that group. Bias in, bias out! Test each group and get balanced data.",
+      "#C2417A"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Here's a made-up company report. Their hiring AI learned from ten years of past hires.",
+     1
+    ],
+    [
+     "helper",
+     "But ninety percent of those past hires were from one group.",
+     2
+    ],
+    [
+     "kid",
+     "Then the AI will probably favor that group. Bias in, bias out. They should test each group and get balanced data.",
+     3
+    ],
+    [
+     "helper",
+     "You'd make a great AI auditor."
+    ],
+    [
+     "kid",
+     "Is that a real job?"
+    ],
+    [
+     "helper",
+     "It is, and it's growing.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "balance_scale",
+       "warning"
+      ],
+      "label": "AI bias: unfair for some groups"
+     },
+     {
+      "img": [
+       "framed_picture",
+       "bar_chart"
+      ],
+      "label": "From missing or lopsided data"
+     },
+     {
+      "img": [
+       "bar_chart",
+       "magnifying_glass_tilted_left"
+      ],
+      "label": "Test group by group"
+     },
+     {
+      "img": [
+       "handshake",
+       "check_mark_button"
+      ],
+      "label": "Fix: balance, test, diverse teams"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. AI bias is when AI works better for some groups, or treats people unfairly.",
+     1
+    ],
+    [
+     "kid",
+     "It comes from missing or lopsided data, unfair history, and design choices.",
+     2
+    ],
+    [
+     "helper",
+     "A good overall score can hide a group the AI fails, so test group by group.",
+     3
+    ],
+    [
+     "kid",
+     "And fix it with balanced data, testing, diverse teams, and human checks.",
+     4
+    ],
+    [
+     "helper",
+     "Excellent. Go try the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

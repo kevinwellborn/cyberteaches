@@ -1,0 +1,367 @@
+{
+ "id": "1.2",
+ "course": "aifound",
+ "title": "Rules or Learning?",
+ "unit": 1,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, how does my phone know it's me when I look at it? Did someone write a rule for my face?"
+    ],
+    [
+     "helper",
+     "Good question. Nobody could write rules for every face. Today we'll see the two ways computers make decisions: following rules, and learning from examples."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Two ways to make a computer smart",
+    "items": [
+     {
+      "img": "clipboard",
+      "label": "Write the rules",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "books",
+       "brain"
+      ],
+      "label": "Learn from examples",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Way number one: a person writes the rules. If the temperature is below zero, then show a snowflake. That's a rule-based program.",
+     1
+    ],
+    [
+     "helper",
+     "Way number two: a person shows the computer lots of examples with the right answers, and the computer finds the pattern itself. That's machine learning.",
+     2
+    ],
+    [
+     "kid",
+     "So machine learning is the AI way?"
+    ],
+    [
+     "helper",
+     "Yes! It's the most common kind of AI today."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "When rules work well",
+    "items": [
+     {
+      "img": "abacus",
+      "label": "Grade calculator",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": "bus",
+      "label": "Bus schedule",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": "video_game",
+      "label": "Touch lava, lose a life",
+      "color": "#3B5BDB"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Rules are great when the problem is clear and the same every time. Like a grade calculator.",
+     1
+    ],
+    [
+     "helper",
+     "Or a bus schedule.",
+     2
+    ],
+    [
+     "kid",
+     "Or a game where you lose a life when you touch lava.",
+     3
+    ],
+    [
+     "helper",
+     "Exactly. And rules are easy to check, because you can read them."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "When rules break",
+    "items": [
+     {
+      "img": [
+       "cat_face",
+       "red_question_mark"
+      ],
+      "label": "Pointy ears = cat?",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "dog_face",
+       "red_question_mark"
+      ],
+      "label": "Small = cat?",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "books",
+       "framed_picture"
+      ],
+      "label": "Thousands of labeled photos",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "brain",
+       "sparkles"
+      ],
+      "label": "The model learns",
+      "color": "#3B5BDB"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Now try writing rules to tell a cat from a dog. Pointy ears means cat?",
+     1
+    ],
+    [
+     "kid",
+     "Wait, some dogs have pointy ears too.",
+     2
+    ],
+    [
+     "helper",
+     "And some dogs are tiny. Real-world things are messy. Nobody can write every rule."
+    ],
+    [
+     "helper",
+     "So machine learning shows the computer thousands of photos, each labeled cat or dog.",
+     3
+    ],
+    [
+     "helper",
+     "The computer trains a model, the pattern it learned. Then it can guess about a new photo it has never seen.",
+     4
+    ],
+    [
+     "kid",
+     "So that's how my photo app finds every picture of my dog."
+    ],
+    [
+     "helper",
+     "Same idea. It learned from millions of labeled photos."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "The trade-off",
+    "items": [
+     {
+      "img": [
+       "clipboard",
+       "check_mark_button"
+      ],
+      "label": "Rules: easy to explain",
+      "color": "#3B5BDB",
+      "col": 0
+     },
+     {
+      "img": [
+       "clipboard",
+       "cross_mark"
+      ],
+      "label": "Rules: can't handle messy",
+      "color": "#3B5BDB",
+      "col": 0
+     },
+     {
+      "img": [
+       "brain",
+       "check_mark_button"
+      ],
+      "label": "Learning: handles messy",
+      "color": "#C2417A",
+      "col": 1
+     },
+     {
+      "img": [
+       "brain",
+       "warning"
+      ],
+      "label": "Learning: can be wrong",
+      "color": "#C2417A",
+      "col": 1
+     }
+    ],
+    "cols": [
+     [
+      "Rules",
+      "#3B5BDB"
+     ],
+     [
+      "Machine learning",
+      "#C2417A"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Rules are predictable and easy to explain.",
+     1
+    ],
+    [
+     "helper",
+     "But they can't handle messy problems.",
+     3
+    ],
+    [
+     "helper",
+     "Machine learning handles messy problems, like photos and voices.",
+     2
+    ],
+    [
+     "helper",
+     "But it can be wrong, and it's harder to see why it made a choice.",
+     4
+    ],
+    [
+     "helper",
+     "Many real apps use both. AI to recognize, and rules to decide what to do next."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "{kidlow}_plays",
+    "text": "Problem: turn on the porch light at 7 PM every night. Should I use machine learning?",
+    "plain": true,
+    "verdict": [
+     "USE RULES",
+     "One clear rule works: at 7 PM, turn on the light."
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "Okay, my turn. I want the porch light to turn on at seven every night. Machine learning?"
+    ],
+    [
+     "helper",
+     "Here's a tip. If the rules fit on one index card, use rules. If you need a million index cards, try machine learning."
+    ],
+    [
+     "kid",
+     "One card! At seven, turn on the light. Rules win!",
+     1
+    ],
+    [
+     "helper",
+     "Nice thinking!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": "clipboard",
+      "label": "Rules: a person writes the steps"
+     },
+     {
+      "img": [
+       "books",
+       "brain"
+      ],
+      "label": "Learning: finds patterns in examples"
+     },
+     {
+      "img": [
+       "fox",
+       "red_question_mark"
+      ],
+      "label": "Messy problems need learning"
+     },
+     {
+      "img": "puzzle_piece",
+      "label": "Many apps use both"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. A rule-based program follows steps a person wrote.",
+     1
+    ],
+    [
+     "kid",
+     "Machine learning trains a model from labeled examples.",
+     2
+    ],
+    [
+     "helper",
+     "Rules are easy to check, but messy problems like photos need machine learning.",
+     3
+    ],
+    [
+     "kid",
+     "And many apps use both!",
+     4
+    ],
+    [
+     "helper",
+     "Nice work, {kid}. Rule number one for the challenges: read every question."
+    ],
+    [
+     "kid",
+     "That one fits on an index card."
+    ],
+    [
+     "helper",
+     "Then it's definitely a rule.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

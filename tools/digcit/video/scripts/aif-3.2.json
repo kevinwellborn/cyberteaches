@@ -1,0 +1,359 @@
+{
+ "id": "3.2",
+ "course": "aifound",
+ "title": "Writing Good Prompts",
+ "unit": 3,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I asked a chatbot about volcanoes and got a giant wall of text. Useless."
+    ],
+    [
+     "helper",
+     "Then let's fix the question, not the chatbot. Today is all about writing good prompts."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "A prompt is an instruction",
+    "items": [
+     {
+      "img": [
+       "keyboard",
+       "speech_balloon"
+      ],
+      "label": "A prompt: what you type",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "dog_face",
+       "red_question_mark"
+      ],
+      "label": "'Tell me about dogs'",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "thinking_face",
+       "red_question_mark"
+      ],
+      "label": "Vague prompt, vague answer",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A prompt is what you type to tell an AI what you want.",
+     1
+    ],
+    [
+     "helper",
+     "If you type, tell me about dogs,",
+     2
+    ],
+    [
+     "helper",
+     "the chatbot has to guess. A history? A poem? How to train one? Vague prompts get vague answers.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Four parts of a strong prompt",
+    "items": [
+     {
+      "img": "bullseye",
+      "label": "Task: what to do",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "compass",
+      "label": "Context: who it's for",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "clipboard",
+       "bar_chart"
+      ],
+      "label": "Format: bullets, table",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "construction",
+      "label": "Limits: length, level",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Strong prompts usually have four parts. The task, what to do. List, explain, quiz me.",
+     1
+    ],
+    [
+     "helper",
+     "Context. Who it's for and why.",
+     2
+    ],
+    [
+     "helper",
+     "Format. Bullets, a table, three sentences.",
+     3
+    ],
+    [
+     "helper",
+     "And limits. Length, level, and what to avoid.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Weak vs. strong",
+    "items": [
+     {
+      "img": [
+       "volcano",
+       "cross_mark"
+      ],
+      "label": "Weak: 'volcanoes'",
+      "color": "#C2417A",
+      "col": 0
+     },
+     {
+      "img": [
+       "volcano",
+       "check_mark_button"
+      ],
+      "label": "7th grade, 3 bullets, 2 practice Qs",
+      "color": "#2E9363",
+      "col": 1
+     }
+    ],
+    "cols": [
+     [
+      "Weak",
+      "#C2417A"
+     ],
+     [
+      "Strong",
+      "#2E9363"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Weak prompt: volcanoes.",
+     1
+    ],
+    [
+     "helper",
+     "Strong prompt: I'm in seventh grade studying for a science quiz. Explain how volcanoes erupt in three short bullet points, using simple words. Then give me two practice questions.",
+     2
+    ],
+    [
+     "kid",
+     "Task, context, format, and limits. All four!"
+    ],
+    [
+     "helper",
+     "And the answer will actually help you study."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Revise, don't give up",
+    "items": [
+     {
+      "img": [
+       "speech_balloon",
+       "repeat_button"
+      ],
+      "label": "Prompting is a conversation",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "scissors",
+       "memo"
+      ],
+      "label": "'Make it shorter'",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "soccer_ball",
+       "memo"
+      ],
+      "label": "'Use a sports example'",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "locked",
+       "warning"
+      ],
+      "label": "Check facts, no private info",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Prompting is a conversation. If the answer isn't what you need, revise.",
+     1
+    ],
+    [
+     "helper",
+     "Make it shorter.",
+     2
+    ],
+    [
+     "helper",
+     "Use an example from sports.",
+     3
+    ],
+    [
+     "helper",
+     "And remember, a great prompt still doesn't make the answer true. Check facts, and never put private information in a prompt.",
+     4
+    ],
+    [
+     "kid",
+     "Same skills work for job applications and college essays, right? Being clear about what you want?"
+    ],
+    [
+     "helper",
+     "Exactly. Clear instructions are a life skill."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "{kidlow}_prompts",
+    "text": "Weak: \"help with history\". Better: \"I am in 8th grade. Quiz me with 5 questions on the causes of the American Revolution, one at a time.\"",
+    "plain": true,
+    "verdict": [
+     "STRONG PROMPT",
+     "Task + context + format + limits."
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "My turn. Weak prompt: help with history."
+    ],
+    [
+     "helper",
+     "How would you fix it?"
+    ],
+    [
+     "kid",
+     "I'm in eighth grade. Quiz me with five questions on the causes of the American Revolution, one at a time.",
+     1
+    ],
+    [
+     "helper",
+     "That's a strong prompt. You'd get an A in prompting."
+    ],
+    [
+     "kid",
+     "Is that a real class?"
+    ],
+    [
+     "helper",
+     "Some colleges have one now.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "keyboard",
+       "speech_balloon"
+      ],
+      "label": "A prompt is an instruction"
+     },
+     {
+      "img": [
+       "bullseye",
+       "compass"
+      ],
+      "label": "Task, context, format, limits"
+     },
+     {
+      "img": "repeat_button",
+      "label": "Revise, don't give up"
+     },
+     {
+      "img": [
+       "magnifying_glass_tilted_left",
+       "locked"
+      ],
+      "label": "Check facts, keep info private"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. A prompt is an instruction.",
+     1
+    ],
+    [
+     "kid",
+     "Strong prompts have a task, context, a format, and limits.",
+     2
+    ],
+    [
+     "helper",
+     "If the answer misses, revise.",
+     3
+    ],
+    [
+     "kid",
+     "And check facts and keep private info out.",
+     4
+    ],
+    [
+     "helper",
+     "Great. Let's try the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

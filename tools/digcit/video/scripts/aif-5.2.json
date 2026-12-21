@@ -1,0 +1,374 @@
+{
+ "id": "5.2",
+ "course": "aifound",
+ "title": "Design an AI Solution",
+ "unit": 5,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I want to build an AI app! I just don't know what it should do yet."
+    ],
+    [
+     "helper",
+     "Ha. That's backwards, and super common. Today we'll learn to start with a real problem, then decide if AI even fits."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Problem first, AI second",
+    "items": [
+     {
+      "img": [
+       "busts_in_silhouette",
+       "red_question_mark"
+      ],
+      "label": "Start with people + a problem",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "toolbox",
+       "thinking_face"
+      ],
+      "label": "Simplest tool that works?",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "clipboard",
+       "alarm_clock"
+      ],
+      "label": "Sometimes: a checklist or timer",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "robot",
+       "check_mark_button"
+      ],
+      "label": "Sometimes: AI",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Good designers don't start with, let's use AI! They start with a problem, and the people who have it.",
+     1
+    ],
+    [
+     "helper",
+     "Then they ask, what's the simplest tool that solves it?",
+     2
+    ],
+    [
+     "helper",
+     "Sometimes that's a checklist, a timer, or a simple rule.",
+     3
+    ],
+    [
+     "helper",
+     "And sometimes, it's AI.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "The design steps",
+    "items": [
+     {
+      "img": [
+       "ear",
+       "busts_in_silhouette"
+      ],
+      "label": "1. Understand users",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "bullseye",
+      "label": "2. Define the problem",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "light_bulb",
+       "sparkles"
+      ],
+      "label": "3. Brainstorm",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "test_tube",
+       "bar_chart"
+      ],
+      "label": "4. Plan and test",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Here's a design process. One: understand users. Talk to the people with the problem.",
+     1
+    ],
+    [
+     "helper",
+     "Two: define the problem in one clear sentence.",
+     2
+    ],
+    [
+     "helper",
+     "Three: brainstorm many ideas, AI and not AI.",
+     3
+    ],
+    [
+     "helper",
+     "Four: plan and test. Data, risks, and how to measure success.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Is AI the right tool?",
+    "items": [
+     {
+      "img": [
+       "recycling_symbol",
+       "check_mark_button"
+      ],
+      "label": "Sort recycling photos: yes",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "bell",
+       "cross_mark"
+      ],
+      "label": "Ring a bell at 3:00: no",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "school",
+       "warning"
+      ],
+      "label": "Decide suspensions: not alone",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "AI fits when the task has patterns that are hard to write as rules, and there's good data. Sorting recycling photos into bins? Yes. Visual patterns and lots of photos.",
+     1
+    ],
+    [
+     "helper",
+     "Ringing a bell at three o'clock? No. A simple timer works.",
+     2
+    ],
+    [
+     "helper",
+     "Deciding who gets suspended? Not alone. That's high-stakes, and needs people.",
+     3
+    ],
+    [
+     "kid",
+     "So AI is a tool, not the goal."
+    ],
+    [
+     "helper",
+     "Exactly."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Plan for data, risks and safeguards",
+    "items": [
+     {
+      "img": [
+       "books",
+       "locked"
+      ],
+      "label": "Data: fair, varied, private",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "warning",
+       "busts_in_silhouette"
+      ],
+      "label": "Risks: who could be hurt?",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "shield",
+       "judge"
+      ],
+      "label": "Safeguards: checks, appeal",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "chart_increasing",
+       "check_mark_button"
+      ],
+      "label": "Success: does it help?",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Every AI design should answer four questions. Data: what will it learn from, and is it fair, varied, and private?",
+     1
+    ],
+    [
+     "helper",
+     "Risks: what mistakes could it make, and who could be hurt?",
+     2
+    ],
+    [
+     "helper",
+     "Safeguards: human checks, clear labels, and a way to appeal.",
+     3
+    ],
+    [
+     "helper",
+     "And success: how will you measure if it actually helps?",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "{kidlow}_designs",
+    "text": "Problem: students at our school forget which bin to use, so recycling gets thrown away. Idea: a camera that recognizes trash and lights up the right bin.",
+    "plain": true,
+    "verdict": [
+     "GOOD AI FIT",
+     "Visual patterns + lots of photos. Plan for mistakes!"
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "Okay. I talked to students. They forget which bin to use, so recycling gets thrown away."
+    ],
+    [
+     "helper",
+     "Clear problem. Your idea?"
+    ],
+    [
+     "kid",
+     "A camera that recognizes the trash and lights up the right bin.",
+     1
+    ],
+    [
+     "helper",
+     "Good AI fit. What if it's wrong?"
+    ],
+    [
+     "kid",
+     "The bins have pictures too, and we track how much recycling we save."
+    ],
+    [
+     "helper",
+     "Now that's a real design. Way better than build an AI app.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "busts_in_silhouette",
+       "bullseye"
+      ],
+      "label": "Start with users + the problem"
+     },
+     {
+      "img": [
+       "light_bulb",
+       "toolbox"
+      ],
+      "label": "Brainstorm AI and non-AI ideas"
+     },
+     {
+      "img": [
+       "robot",
+       "check_mark_button"
+      ],
+      "label": "AI fits patterns + good data"
+     },
+     {
+      "img": [
+       "shield",
+       "chart_increasing"
+      ],
+      "label": "Plan data, risks, safeguards"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Start with users and a clear problem statement, not with AI.",
+     1
+    ],
+    [
+     "kid",
+     "Brainstorm AI and non-AI ideas.",
+     2
+    ],
+    [
+     "helper",
+     "AI fits pattern tasks with good data, not tasks a simple rule can do, or very harmful ones.",
+     3
+    ],
+    [
+     "kid",
+     "And plan the data, risks, safeguards, and how to measure success.",
+     4
+    ],
+    [
+     "helper",
+     "Great. On to the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

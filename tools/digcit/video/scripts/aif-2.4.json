@@ -1,0 +1,381 @@
+{
+ "id": "2.4",
+ "course": "aifound",
+ "title": "Feeds and Recommendations",
+ "unit": 2,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I opened a video app for five minutes, and somehow it's been an hour."
+    ],
+    [
+     "helper",
+     "That's not an accident. Today we'll see how your feed decides what to show you, and how to take back control."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Your feed is a prediction",
+    "items": [
+     {
+      "img": "eyes",
+      "label": "Watch time",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": "thumbs_up",
+      "label": "Likes",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": "next_track_button",
+      "label": "Skips",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": "magnifying_glass_tilted_left",
+      "label": "Searches",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": "repeat_button",
+      "label": "Shares",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": "busts_in_silhouette",
+      "label": "Similar users",
+      "color": "#3B5BDB"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Every recommended for you list comes from a recommendation system. It predicts what you'll click, watch, or buy."
+    ],
+    [
+     "helper",
+     "It learns from signals. How long you watch,",
+     1
+    ],
+    [
+     "helper",
+     "what you like,",
+     2
+    ],
+    [
+     "helper",
+     "what you skip,",
+     3
+    ],
+    [
+     "helper",
+     "what you search,",
+     4
+    ],
+    [
+     "helper",
+     "what you share,",
+     5
+    ],
+    [
+     "helper",
+     "and what people similar to you enjoyed.",
+     6
+    ],
+    [
+     "kid",
+     "Wait, even skipping is a signal?"
+    ],
+    [
+     "helper",
+     "Everything is a signal."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "What is it trying to do?",
+    "items": [
+     {
+      "img": [
+       "money_bag",
+       "television"
+      ],
+      "label": "More watching = more ads",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "angry_face",
+       "chart_increasing"
+      ],
+      "label": "Shocking posts get clicks",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Most apps earn money from ads. So many recommendation systems are built to keep you watching as long as possible. That's called optimizing for engagement.",
+     1
+    ],
+    [
+     "helper",
+     "But what keeps you watching isn't always what's best for you, true, or kind. Shocking or angry videos often get lots of clicks.",
+     2
+    ],
+    [
+     "kid",
+     "So the app's goal and my goal aren't always the same."
+    ],
+    [
+     "helper",
+     "That's a really important insight."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Filter bubbles",
+    "items": [
+     {
+      "img": "skateboard",
+      "label": "Watch a few skate videos",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "skateboard",
+       "repeat_button"
+      ],
+      "label": "Feed shows more skate",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "skateboard",
+       "bubbles"
+      ],
+      "label": "Now it's all skate",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Say you watch a few videos about skateboarding.",
+     1
+    ],
+    [
+     "helper",
+     "The feed shows you more, so you watch more, so it shows even more.",
+     2
+    ],
+    [
+     "helper",
+     "Over time, your feed becomes a filter bubble. You mostly see one kind of video, or one side of an issue, and you might not notice what's missing.",
+     3
+    ],
+    [
+     "kid",
+     "That happens with news and politics too, right?"
+    ],
+    [
+     "helper",
+     "Yes, and that's where it really matters."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Take back control",
+    "items": [
+     {
+      "img": [
+       "prohibited",
+       "thumbs_down"
+      ],
+      "label": "Not interested",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "magnifying_glass_tilted_left",
+       "sparkles"
+      ],
+      "label": "Search new topics",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "gear",
+       "next_track_button"
+      ],
+      "label": "Autoplay off, check settings",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "thinking_face",
+       "red_heart"
+      ],
+      "label": "Notice how you feel",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Use not interested and unfollow. They're signals too.",
+     1
+    ],
+    [
+     "helper",
+     "Search for new topics on purpose.",
+     2
+    ],
+    [
+     "helper",
+     "Turn off autoplay, and check the app's settings for history and personalization.",
+     3
+    ],
+    [
+     "helper",
+     "And notice how you feel. If a feed makes you angry or anxious, change what you feed it.",
+     4
+    ],
+    [
+     "kid",
+     "Every click is a vote."
+    ],
+    [
+     "helper",
+     "Exactly. So vote on purpose."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "Recommended for you",
+    "text": "Because you watched \"skate tricks\" 12 times: 47 more skate videos",
+    "plain": true,
+    "verdict": [
+     "FILTER BUBBLE",
+     "Search new topics and tap Not interested to pop it."
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "Okay, my feed is literally all skate videos now."
+    ],
+    [
+     "helper",
+     "So what can you do?"
+    ],
+    [
+     "kid",
+     "Tap not interested on a few, and search for something new, like coding or cooking.",
+     1
+    ],
+    [
+     "helper",
+     "Pop that bubble."
+    ],
+    [
+     "kid",
+     "Maybe a video about skateboarding robots?"
+    ],
+    [
+     "helper",
+     "That's still a skate video, {kid}.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": "crystal_ball",
+      "label": "Feeds predict what you'll click"
+     },
+     {
+      "img": [
+       "eyes",
+       "thumbs_up"
+      ],
+      "label": "Signals: watch time, likes, skips"
+     },
+     {
+      "img": [
+       "money_bag",
+       "television"
+      ],
+      "label": "Built for engagement"
+     },
+     {
+      "img": [
+       "bubbles",
+       "gear"
+      ],
+      "label": "Pop bubbles: settings + new searches"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Recommendation systems predict what you'll click.",
+     1
+    ],
+    [
+     "kid",
+     "They learn from signals like watch time, likes, and skips.",
+     2
+    ],
+    [
+     "helper",
+     "Many are built for engagement, to keep you watching for ads.",
+     3
+    ],
+    [
+     "kid",
+     "And I can pop filter bubbles with not interested, new searches, and settings.",
+     4
+    ],
+    [
+     "helper",
+     "Great job. Now the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

@@ -1,0 +1,396 @@
+{
+ "id": "3.1",
+ "course": "aifound",
+ "title": "How Chatbots Write",
+ "unit": 3,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I asked a chatbot to help with my essay outline, and it wrote a whole page in two seconds. How?"
+    ],
+    [
+     "helper",
+     "It's not magic. It's prediction. Today we'll see how a chatbot actually writes."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Generative AI makes new things",
+    "items": [
+     {
+      "img": [
+       "envelope",
+       "fishing_pole"
+      ],
+      "label": "Units 1-2: sort and predict",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "memo",
+       "sparkles"
+      ],
+      "label": "New text",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "framed_picture",
+       "sparkles"
+      ],
+      "label": "New pictures",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "musical_notes",
+       "sparkles"
+      ],
+      "label": "New music and voices",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Most AI we've seen so far sorted or predicted things. Spam or not spam, what video comes next.",
+     1
+    ],
+    [
+     "helper",
+     "Generative AI is different. It creates new things. Text,",
+     2
+    ],
+    [
+     "helper",
+     "pictures,",
+     3
+    ],
+    [
+     "helper",
+     "music, and voices.",
+     4
+    ],
+    [
+     "helper",
+     "A chatbot is generative AI that writes text and answers you in a conversation."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Predict the next word",
+    "items": [
+     {
+      "img": [
+       "books",
+       "globe_with_meridians"
+      ],
+      "label": "Trained on lots of text",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "keyboard",
+      "label": "You type a prompt",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "game_die",
+       "memo"
+      ],
+      "label": "Picks a likely next word",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": "speech_balloon",
+      "label": "An answer appears",
+      "color": "#7A4FD0"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Try this. Finish the sentence: peanut butter and..."
+    ],
+    [
+     "kid",
+     "Jelly!"
+    ],
+    [
+     "helper",
+     "You've seen that pattern a lot. A chatbot works a lot like that. It was trained on a huge amount of text, books, websites, and articles.",
+     1
+    ],
+    [
+     "helper",
+     "You type a prompt.",
+     2
+    ],
+    [
+     "helper",
+     "It picks a likely next word, then the next, then the next,",
+     3
+    ],
+    [
+     "helper",
+     "until the answer is done.",
+     4
+    ],
+    [
+     "kid",
+     "So it's like the next-word suggestions on my keyboard, but way bigger."
+    ],
+    [
+     "helper",
+     "That's a great way to put it."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Pieces called tokens",
+    "items": [
+     {
+      "img": "puzzle_piece",
+      "label": "Tokens: word pieces",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "puzzle_piece",
+       "puzzle_piece"
+      ],
+      "label": "un + believ + able",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "game_die",
+       "repeat_button"
+      ],
+      "label": "Same question, new answer",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Chatbots really work with tokens, small pieces of text.",
+     1
+    ],
+    [
+     "helper",
+     "A token can be a whole word, part of a word, like un, believ, able, or a punctuation mark.",
+     2
+    ],
+    [
+     "helper",
+     "There's some chance in which piece it picks, so the same question can get a slightly different answer each time.",
+     3
+    ],
+    [
+     "kid",
+     "That's why my friend got a different answer than me!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Sounding right is not being right",
+    "items": [
+     {
+      "img": [
+       "speech_balloon",
+       "cross_mark"
+      ],
+      "label": "Confident but wrong",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "calendar",
+       "warning"
+      ],
+      "label": "Can be out of date",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "balance_scale",
+       "warning"
+      ],
+      "label": "Can repeat unfair ideas",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A chatbot is great at writing words that sound right. But it doesn't look things up like a person checking a book, and it doesn't understand or have feelings."
+    ],
+    [
+     "helper",
+     "It can write smooth, confident sentences that are wrong,",
+     1
+    ],
+    [
+     "helper",
+     "be out of date if it learned from older text,",
+     2
+    ],
+    [
+     "helper",
+     "and repeat unfair ideas from its training text.",
+     3
+    ],
+    [
+     "kid",
+     "So it's a word predictor, not a know-it-all."
+    ],
+    [
+     "helper",
+     "Exactly. Smooth writing is not proof."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "StudyBuddy (a made-up chatbot)",
+    "msgs": [
+     [
+      "Jay",
+      "Who won the school science fair this year?",
+      "#D97E16"
+     ],
+     [
+      "StudyBuddy",
+      "The winner was Priya Shah with her solar backpack project!",
+      "#7A4FD0"
+     ],
+     [
+      "Jay",
+      "Wait, our fair was yesterday. How would you know?",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "I asked a chatbot who won our science fair.",
+     1
+    ],
+    [
+     "helper",
+     "And?"
+    ],
+    [
+     "kid",
+     "It said Priya Shah won with a solar backpack. But our fair was yesterday!",
+     2
+    ],
+    [
+     "helper",
+     "So the chatbot couldn't possibly know. It predicted words that sound like a real answer."
+    ],
+    [
+     "kid",
+     "Who even is Priya Shah?",
+     3
+    ],
+    [
+     "helper",
+     "Nobody. It made her up.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "memo",
+       "sparkles"
+      ],
+      "label": "Generative AI creates new things"
+     },
+     {
+      "img": [
+       "game_die",
+       "puzzle_piece"
+      ],
+      "label": "Predicts the next token"
+     },
+     {
+      "img": [
+       "repeat_button",
+       "speech_balloon"
+      ],
+      "label": "Answers can change"
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "warning"
+      ],
+      "label": "Smooth is not proof"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Generative AI creates new things.",
+     1
+    ],
+    [
+     "kid",
+     "A chatbot writes by predicting the next token, again and again.",
+     2
+    ],
+    [
+     "helper",
+     "That's why answers can change each time.",
+     3
+    ],
+    [
+     "kid",
+     "And why it can sound smooth but still be wrong, out of date, or unfair.",
+     4
+    ],
+    [
+     "helper",
+     "Nicely done. On to the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

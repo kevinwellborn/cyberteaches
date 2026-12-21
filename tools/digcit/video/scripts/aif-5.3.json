@@ -1,0 +1,377 @@
+{
+ "id": "5.3",
+ "course": "aifound",
+ "title": "Build a Simple AI Helper",
+ "unit": 5,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, how does the help bot on the library website understand my questions?"
+    ],
+    [
+     "helper",
+     "It's simpler than a big chatbot. Today we'll plan a helper bot of our own."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "How simple helper bots work",
+    "items": [
+     {
+      "img": [
+       "speech_balloon",
+       "red_question_mark"
+      ],
+      "label": "'When do you close?'",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "red_question_mark"
+      ],
+      "label": "'Open late tonight?'",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "bullseye",
+       "alarm_clock"
+      ],
+      "label": "Same intent: hours",
+      "color": "#7A4FD0"
+     },
+     {
+      "img": [
+       "memo",
+       "check_mark_button"
+      ],
+      "label": "Prepared answer",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Many helper bots don't write brand new answers. They figure out what the user wants, then give a prepared answer."
+    ],
+    [
+     "helper",
+     "When do you close?",
+     1
+    ],
+    [
+     "helper",
+     "Are you open late tonight?",
+     2
+    ],
+    [
+     "helper",
+     "Different words, but the same intent: hours. An intent is what the user wants.",
+     3
+    ],
+    [
+     "helper",
+     "Then the bot gives the prepared hours answer.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Train with example phrases",
+    "items": [
+     {
+      "img": [
+       "alarm_clock",
+       "memo"
+      ],
+      "label": "hours: 3+ phrasings",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "books",
+       "memo"
+      ],
+      "label": "find_book: 3+ phrasings",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "busts_in_silhouette",
+       "sparkles"
+      ],
+      "label": "Varied examples = better matching",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "To teach the bot, give each intent several example phrases, written different ways. For hours: when do you close, open on Saturday, what are your hours.",
+     1
+    ],
+    [
+     "helper",
+     "For find book: do you have dragon books, where's the science section.",
+     2
+    ],
+    [
+     "helper",
+     "The bot learns the pattern, so it can match new questions. More varied examples, better matching. That's training data again!",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Always have a fallback",
+    "items": [
+     {
+      "img": [
+       "robot",
+       "red_question_mark"
+      ],
+      "label": "Not confident?",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "bust_in_silhouette"
+      ],
+      "label": "'I'm not sure. Ask a librarian.'",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "prohibited"
+      ],
+      "label": "Never make something up",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "No bot understands everything. A fallback is what the bot says when it isn't confident.",
+     1
+    ],
+    [
+     "helper",
+     "A good fallback admits it doesn't know, and points to a person or another way to get help.",
+     2
+    ],
+    [
+     "helper",
+     "It should never make something up.",
+     3
+    ],
+    [
+     "kid",
+     "Unlike FactBot from Lesson 3.3."
+    ],
+    [
+     "helper",
+     "Unlike FactBot.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Test, then improve",
+    "items": [
+     {
+      "img": [
+       "busts_in_silhouette",
+       "memo"
+      ],
+      "label": "Test with other people's questions",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "bar_chart",
+       "check_mark_button"
+      ],
+      "label": "Track what it gets right",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "memo",
+       "repeat_button"
+      ],
+      "label": "Add phrases or intents",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "shield",
+       "bust_in_silhouette"
+      ],
+      "label": "Serious problems go to a person",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Test your bot with questions written by other people, using words you didn't think of.",
+     1
+    ],
+    [
+     "helper",
+     "Track which ones it gets right.",
+     2
+    ],
+    [
+     "helper",
+     "When it fails, add new example phrases, or a new intent.",
+     3
+    ],
+    [
+     "helper",
+     "And plan for safety. The bot shouldn't ask for personal information, and should send serious problems, like someone feeling unsafe, to a real person.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "LibraryBot test (made up)",
+    "msgs": [
+     [
+      "Tester",
+      "yo when u shutting down tonite",
+      "#5A6874"
+     ],
+     [
+      "LibraryBot",
+      "Sorry, I'm not sure. You can call the front desk or ask a librarian.",
+      "#0E7C86"
+     ],
+     [
+      "Jay",
+      "Add a new example phrase to \"hours\": casual words like \"shutting down\" and \"tonite\".",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "A classmate tested our bot.",
+     1
+    ],
+    [
+     "helper",
+     "Did it understand?"
+    ],
+    [
+     "kid",
+     "No, but the fallback worked.",
+     2
+    ],
+    [
+     "kid",
+     "So I'll add casual phrases like shutting down and tonite to the hours intent.",
+     3
+    ],
+    [
+     "helper",
+     "That's exactly how real bot builders improve their bots."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "bullseye",
+       "speech_balloon"
+      ],
+      "label": "Match questions to intents"
+     },
+     {
+      "img": [
+       "memo",
+       "sparkles"
+      ],
+      "label": "Varied example phrases"
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "bust_in_silhouette"
+      ],
+      "label": "A safe fallback"
+     },
+     {
+      "img": [
+       "busts_in_silhouette",
+       "repeat_button"
+      ],
+      "label": "Test with new questions"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Helper bots match a question to an intent, and give a prepared response.",
+     1
+    ],
+    [
+     "kid",
+     "Train each intent with varied example phrases.",
+     2
+    ],
+    [
+     "helper",
+     "Add a fallback that admits I'm not sure, and points to a person.",
+     3
+    ],
+    [
+     "kid",
+     "And test with new questions from other people, then fix the failures.",
+     4
+    ],
+    [
+     "helper",
+     "Great. Go build one in the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

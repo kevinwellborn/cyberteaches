@@ -1,0 +1,418 @@
+{
+ "id": "4.1",
+ "course": "aifound",
+ "title": "AI and Your Schoolwork",
+ "unit": 4,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, my friend says she'll just have a chatbot write her history essay. Is that okay?"
+    ],
+    [
+     "helper",
+     "Big question. Today we'll talk about using AI to help you learn, not to do the learning for you."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Helper or replacement?",
+    "items": [
+     {
+      "img": [
+       "memo",
+       "check_mark_button"
+      ],
+      "label": "Quiz me on my notes",
+      "color": "#2E9363",
+      "col": 0
+     },
+     {
+      "img": [
+       "light_bulb",
+       "check_mark_button"
+      ],
+      "label": "Explain it another way",
+      "color": "#2E9363",
+      "col": 0
+     },
+     {
+      "img": [
+       "writing_hand",
+       "cross_mark"
+      ],
+      "label": "Write my essay",
+      "color": "#C2417A",
+      "col": 1
+     },
+     {
+      "img": [
+       "hundred_points",
+       "cross_mark"
+      ],
+      "label": "Give me all the answers",
+      "color": "#C2417A",
+      "col": 1
+     }
+    ],
+    "cols": [
+     [
+      "Helps you learn",
+      "#2E9363"
+     ],
+     [
+      "Replaces your learning",
+      "#C2417A"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "AI can be a great study partner. It can quiz you on your notes,",
+     1
+    ],
+    [
+     "helper",
+     "or explain a hard idea another way.",
+     2
+    ],
+    [
+     "helper",
+     "But if it writes your essay,",
+     3
+    ],
+    [
+     "helper",
+     "or gives you all the answers, you don't learn. And turning it in as your own is dishonest.",
+     4
+    ],
+    [
+     "helper",
+     "Ask yourself: am I still doing the thinking?"
+    ],
+    [
+     "kid",
+     "And on test day, the chatbot isn't sitting next to me."
+    ],
+    [
+     "helper",
+     "Exactly."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Every class can have different rules",
+    "items": [
+     {
+      "img": [
+       "light_bulb",
+       "check_mark_button"
+      ],
+      "label": "Class A: brainstorm only",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "prohibited",
+       "robot"
+      ],
+      "label": "Class B: no AI",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "robot",
+       "memo"
+      ],
+      "label": "Class C: use it and reflect",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "person_raising_hand",
+       "red_question_mark"
+      ],
+      "label": "Not sure? Ask!",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Teachers set an AI policy for their class. One teacher might allow AI for brainstorming, but not for writing.",
+     1
+    ],
+    [
+     "helper",
+     "Another might say, no AI on this assignment.",
+     2
+    ],
+    [
+     "helper",
+     "A third might ask you to use it, and reflect on it.",
+     3
+    ],
+    [
+     "helper",
+     "The rule is simple. Follow the policy for that assignment, and ask if you're not sure.",
+     4
+    ],
+    [
+     "kid",
+     "Colleges and jobs have AI rules too, right?"
+    ],
+    [
+     "helper",
+     "More and more of them. Learning to follow them now is good practice."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Be open about AI use",
+    "items": [
+     {
+      "img": [
+       "memo",
+       "robot"
+      ],
+      "label": "AI use note",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "light_bulb",
+       "robot"
+      ],
+      "label": "Brainstormed 5 topics with AI",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "writing_hand",
+       "check_mark_button"
+      ],
+      "label": "Wrote the essay myself",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "books",
+       "check_mark_button"
+      ],
+      "label": "Checked facts in the library",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Academic honesty means the work you turn in shows what you really did. If you used AI in an allowed way, say how, with an AI use note.",
+     1
+    ],
+    [
+     "helper",
+     "For example: I used a chatbot to brainstorm five topic ideas.",
+     2
+    ],
+    [
+     "helper",
+     "I picked one, and wrote the essay myself.",
+     3
+    ],
+    [
+     "helper",
+     "I checked my facts in the library database.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "AI detectors are not perfect",
+    "items": [
+     {
+      "img": [
+       "magnifying_glass_tilted_left",
+       "robot"
+      ],
+      "label": "Detectors guess",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "student",
+       "warning"
+      ],
+      "label": "False positives accuse honest students",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "notebook",
+       "check_mark_button"
+      ],
+      "label": "Keep your drafts and notes",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Some schools use AI detectors that guess if writing was made by AI.",
+     1
+    ],
+    [
+     "helper",
+     "They can make false positives, remember Lesson 2.2, and accuse honest students.",
+     2
+    ],
+    [
+     "helper",
+     "That's why a fair teacher looks at more than one clue, like your drafts and notes. Keeping your drafts is a smart habit.",
+     3
+    ],
+    [
+     "kid",
+     "Use AI like a tutor, not a ghostwriter."
+    ],
+    [
+     "helper",
+     "Love it."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "Study group",
+    "msgs": [
+     [
+      "Maya",
+      "Just have the chatbot write it. Nobody will know.",
+      "#3B5BDB"
+     ],
+     [
+      "Jay",
+      "Our policy says brainstorm only. I'll use it for ideas, write it myself, and add an AI use note.",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "My friend says nobody will know if the chatbot writes it.",
+     1
+    ],
+    [
+     "helper",
+     "What does your class policy say?"
+    ],
+    [
+     "kid",
+     "Brainstorm only. So I'll use it for ideas, write it myself, and add an AI use note.",
+     2
+    ],
+    [
+     "helper",
+     "That's academic honesty. And you'll actually remember the history."
+    ],
+    [
+     "kid",
+     "Unfortunately, yes."
+    ],
+    [
+     "helper",
+     "That's the point of school, {kid}.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "memo",
+       "check_mark_button"
+      ],
+      "label": "Use AI to learn, not to replace"
+     },
+     {
+      "img": [
+       "clipboard",
+       "person_raising_hand"
+      ],
+      "label": "Follow each assignment's policy"
+     },
+     {
+      "img": [
+       "memo",
+       "robot"
+      ],
+      "label": "Disclose how you used AI"
+     },
+     {
+      "img": [
+       "notebook",
+       "magnifying_glass_tilted_left"
+      ],
+      "label": "Detectors can be wrong"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. AI can help you learn, or replace your learning.",
+     1
+    ],
+    [
+     "kid",
+     "Follow each assignment's AI policy, and ask when unsure.",
+     2
+    ],
+    [
+     "helper",
+     "Be honest. Disclose how you used AI.",
+     3
+    ],
+    [
+     "kid",
+     "And keep my drafts, because detectors can be wrong.",
+     4
+    ],
+    [
+     "helper",
+     "Great job. Time for the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

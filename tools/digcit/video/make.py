@@ -29,6 +29,7 @@ def use_course(key):
     global COURSE_NAME; c = COURSES[key or 'digcit']; COURSE_NAME = c['name']
     UNIT_COLORS.clear(); UNIT_COLORS.update(c['colors']); UNIT_TITLES.clear(); UNIT_TITLES.update(c['titles']); return c
 COURSE_NAME = 'Digital Citizenship'
+FAST = False   # faster pace (shorter gaps): scripts with "pace": "fast" (AI Foundations 1.2+, Kevin 2026-12-21)
 INK, NAVY, GOLD = '#14212B', '#111A33', '#E9B21B'
 
 CASTS = {
@@ -607,7 +608,7 @@ def main():
     ap.add_argument('--skip-missing', action='store_true', help='leave out lines whose ElevenLabs clip is missing (e.g. jokes not recorded yet)')
     ap.add_argument('--export3d', default='', help='write timeline, boards, captions and audio to this folder for the 3D renderer (3d/render.js)')
     a = ap.parse_args()
-    meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]; course = use_course(meta.get('course'))
+    meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]; course = use_course(meta.get('course')); global FAST; FAST = meta.get('pace') == 'fast'
     names = {'kid': cast['kid']['name'], 'helper': cast['helper']['name']}
     os.makedirs(a.out, exist_ok=True)
     flat = [(sc_i, ln[0], ln[1].format(**names), ln[2] if len(ln) > 2 else None) for sc_i, sc in enumerate(meta['scenes']) for ln in sc['lines']]
@@ -626,13 +627,13 @@ def main():
     # timeline
     t = 1.2; events = []; scene_at = []; k = 0
     for sc_i, sc in enumerate(meta['scenes']):
-        scene_at.append(t); t += 0.5
+        scene_at.append(t); t += 0.35 if FAST else 0.5
         while k < len(flat) and flat[k][0] == sc_i:
             _, who, text, show = flat[k]; dur = len(clips[k]) / SR
-            events.append(dict(who=who, text=text, show=show, start=t, end=t + dur, clip=clips[k], scene=sc_i, laugh=k in laughs)); t += dur + 0.38
+            events.append(dict(who=who, text=text, show=show, start=t, end=t + dur, clip=clips[k], scene=sc_i, laugh=k in laughs)); t += dur + (0.24 if FAST else 0.38)
             if k in laughs: t += 0.55
             k += 1
-        t += sc.get('hold', 0.6)
+        t += sc.get('hold', 0.4 if FAST else 0.6)
     total = t + 0.5
     if a.seconds: total = min(total, a.seconds)
     audio = np.zeros(int(total * SR) + SR, dtype='float32')

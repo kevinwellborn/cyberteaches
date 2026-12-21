@@ -1,0 +1,393 @@
+{
+ "id": "3.3",
+ "course": "aifound",
+ "title": "Made-Up Answers and Fact-Checking",
+ "unit": 3,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, a chatbot gave me three sources for my report. I clicked one, and the page didn't exist."
+    ],
+    [
+     "helper",
+     "That's called an AI hallucination. Today we'll learn why it happens, and how to check before you trust."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "When AI makes things up",
+    "items": [
+     {
+      "img": [
+       "calendar",
+       "cross_mark"
+      ],
+      "label": "A fake date",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "closed_book",
+       "cross_mark"
+      ],
+      "label": "A book that doesn't exist",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "speech_balloon",
+       "cross_mark"
+      ],
+      "label": "A made-up quote",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "link",
+       "cross_mark"
+      ],
+      "label": "A link that goes nowhere",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Because chatbots predict likely words, they sometimes write things that sound real but are false. A fake date,",
+     1
+    ],
+    [
+     "helper",
+     "a book that doesn't exist,",
+     2
+    ],
+    [
+     "helper",
+     "a made-up quote,",
+     3
+    ],
+    [
+     "helper",
+     "or a link that goes nowhere.",
+     4
+    ],
+    [
+     "helper",
+     "It's not lying on purpose. It predicted words that fit the pattern of a good answer."
+    ],
+    [
+     "kid",
+     "So it's like a student who didn't read the book but writes the essay anyway."
+    ],
+    [
+     "helper",
+     "Pretty much.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "What to check",
+    "items": [
+     {
+      "img": [
+       "calendar",
+       "bar_chart"
+      ],
+      "label": "Dates and numbers",
+      "color": "#D97E16"
+     },
+     {
+      "img": "speech_balloon",
+      "label": "Quotes",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "books",
+       "link"
+      ],
+      "label": "Sources and links",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "stethoscope",
+       "money_bag"
+      ],
+      "label": "Health, money, safety",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Be extra careful with dates and numbers,",
+     1
+    ],
+    [
+     "helper",
+     "quotes,",
+     2
+    ],
+    [
+     "helper",
+     "sources and links,",
+     3
+    ],
+    [
+     "helper",
+     "and anything about health, money, or safety, where a mistake can hurt.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "How to check: go to the source",
+    "items": [
+     {
+      "img": [
+       "books",
+       "check_mark_button"
+      ],
+      "label": "Textbook or library database",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "classical_building",
+       "check_mark_button"
+      ],
+      "label": "Official sites",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "newspaper",
+       "handshake"
+      ],
+      "label": "Two trusted sources agree",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "red_question_mark",
+       "prohibited"
+      ],
+      "label": "Can't find it? Don't use it",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "To verify a fact, look it up somewhere reliable. A textbook, an encyclopedia, or a library database.",
+     1
+    ],
+    [
+     "helper",
+     "An official site, like a government agency, a museum, or a science group.",
+     2
+    ],
+    [
+     "helper",
+     "Even better, two or more trusted sources that agree.",
+     3
+    ],
+    [
+     "helper",
+     "If you can't find it anywhere trustworthy, treat it as unverified, and don't use it.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Make AI show its work",
+    "items": [
+     {
+      "img": [
+       "link",
+       "red_question_mark"
+      ],
+      "label": "AI sources can be fake too",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "link",
+       "magnifying_glass_tilted_left"
+      ],
+      "label": "Open every link yourself",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "notebook",
+       "check_mark_button"
+      ],
+      "label": "Treat it like a classmate's notes",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "You can ask a chatbot for sources, but the sources can be made up too!",
+     1
+    ],
+    [
+     "helper",
+     "Always open the link or find the book yourself, and check that it really says what the AI claims.",
+     2
+    ],
+    [
+     "helper",
+     "Treat AI like a classmate's notes. Helpful, but check before you hand it in.",
+     3
+    ],
+    [
+     "kid",
+     "Teachers can tell when the sources are fake, huh?"
+    ],
+    [
+     "helper",
+     "Very quickly."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "FactBot (a made-up chatbot)",
+    "msgs": [
+     [
+      "Jay",
+      "What book did Maria Santos write about bees?",
+      "#D97E16"
+     ],
+     [
+      "FactBot",
+      "Maria Santos wrote \"The Secret Life of Hive Cities\" in 2009. It won the National Bee Book Award.",
+      "#7A4FD0"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "I asked FactBot about a book on bees.",
+     1
+    ],
+    [
+     "helper",
+     "It sounds very confident. What would you check?",
+     2
+    ],
+    [
+     "kid",
+     "The book title, the year, and that award. I'd search the library catalog first."
+    ],
+    [
+     "helper",
+     "And if you can't find them?"
+    ],
+    [
+     "kid",
+     "Then it's unverified. I don't use it."
+    ],
+    [
+     "helper",
+     "Perfect. That answer was completely made up."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "speech_balloon",
+       "cross_mark"
+      ],
+      "label": "AI can hallucinate"
+     },
+     {
+      "img": [
+       "calendar",
+       "speech_balloon"
+      ],
+      "label": "Check dates, quotes, sources"
+     },
+     {
+      "img": [
+       "books",
+       "classical_building"
+      ],
+      "label": "Use reliable sources"
+     },
+     {
+      "img": [
+       "link",
+       "magnifying_glass_tilted_left"
+      ],
+      "label": "Open AI's sources yourself"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Chatbots can hallucinate false facts, quotes, books, and links.",
+     1
+    ],
+    [
+     "kid",
+     "Check dates, numbers, quotes, and sources, especially for health, money, and safety.",
+     2
+    ],
+    [
+     "helper",
+     "Verify with reliable sources, ideally two that agree.",
+     3
+    ],
+    [
+     "kid",
+     "And open AI's sources myself.",
+     4
+    ],
+    [
+     "helper",
+     "Great. Now go check the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

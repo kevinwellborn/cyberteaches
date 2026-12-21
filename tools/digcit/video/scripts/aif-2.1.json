@@ -1,0 +1,362 @@
+{
+ "id": "2.1",
+ "course": "aifound",
+ "title": "Training and Testing",
+ "unit": 2,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, a new app says its AI is ninety nine percent accurate. That's amazing, right?"
+    ],
+    [
+     "helper",
+     "Maybe. The real question is: ninety nine percent on what? Today we'll learn how builders test if a model really learned."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Don't test with the answer key",
+    "items": [
+     {
+      "img": [
+       "memo",
+       "eyes"
+      ],
+      "label": "Saw the test questions",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "hundred_points",
+       "red_question_mark"
+      ],
+      "label": "Perfect score: learned?",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "books",
+       "brain"
+      ],
+      "label": "Training set: about 80%",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "locked",
+       "memo"
+      ],
+      "label": "Test set: about 20%, hidden",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Imagine your teacher hands out the exact test questions to study, then gives you that same test.",
+     1
+    ],
+    [
+     "helper",
+     "A perfect score wouldn't prove you learned anything. You might have just memorized.",
+     2
+    ],
+    [
+     "kid",
+     "AI has the same problem?"
+    ],
+    [
+     "helper",
+     "Yes. So builders split their data. The training set is what the model learns from, often about eighty percent.",
+     3
+    ],
+    [
+     "helper",
+     "The test set is kept hidden until the end, to check the model on things it has never seen.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Accuracy",
+    "items": [
+     {
+      "img": [
+       "framed_picture",
+       "check_mark_button"
+      ],
+      "label": "45 of 50 right",
+      "color": "#2E9363"
+     },
+     {
+      "img": "bar_chart",
+      "label": "45 ÷ 50 = 90%",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "framed_picture",
+       "warning"
+      ],
+      "label": "10 of 10: tiny test!",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Accuracy is how often the model is right on the test set. Correct predictions divided by total predictions."
+    ],
+    [
+     "helper",
+     "If a model gets forty five of fifty test photos right,",
+     1
+    ],
+    [
+     "helper",
+     "that's forty five divided by fifty, ninety percent.",
+     2
+    ],
+    [
+     "kid",
+     "And ten out of ten is a hundred percent!",
+     3
+    ],
+    [
+     "helper",
+     "True, but with only ten test photos, be careful. A tiny test doesn't prove much."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Memorizing is not learning",
+    "items": [
+     {
+      "img": [
+       "cat_face",
+       "red_heart"
+      ],
+      "label": "Cat on a red blanket",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "dog_face",
+       "red_heart"
+      ],
+      "label": "Dog on red blanket: 'cat'",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "bar_chart",
+       "warning"
+      ],
+      "label": "Great training, bad test",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Sometimes a model scores almost a hundred percent on its training data but does badly on the test set. It memorized details instead of the real pattern. That's called overfitting."
+    ],
+    [
+     "helper",
+     "Say a model trains on a few photos of your cat on a red blanket.",
+     1
+    ],
+    [
+     "helper",
+     "It might learn red blanket equals cat. Show it a dog on a red blanket, and it says cat.",
+     2
+    ],
+    [
+     "kid",
+     "That's like memorizing the practice test and bombing the real one.",
+     3
+    ],
+    [
+     "helper",
+     "Exactly. A big gap between training score and test score is the warning sign."
+    ],
+    [
+     "kid",
+     "Not that I've ever done that."
+    ],
+    [
+     "helper",
+     "Of course not.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "A fair test",
+    "items": [
+     {
+      "img": [
+       "locked",
+       "check_mark_button"
+      ],
+      "label": "Never used for training",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "busts_in_silhouette",
+       "chart_increasing"
+      ],
+      "label": "Big enough to mean something",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "globe_showing_americas",
+       "busts_in_silhouette"
+      ],
+      "label": "Looks like the real world",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A good test set is never used for training,",
+     1
+    ],
+    [
+     "helper",
+     "is big enough to mean something,",
+     2
+    ],
+    [
+     "helper",
+     "and looks like the real world, with the same variety of people, places, and situations.",
+     3
+    ],
+    [
+     "kid",
+     "So that ninety nine percent app should tell us how it was tested."
+    ],
+    [
+     "helper",
+     "Now you're thinking like an AI builder."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "FaceFilter Pro",
+    "text": "Our AI is 100% accurate! (We tested it on the same 20 photos we trained it on.)",
+    "plain": true,
+    "verdict": [
+     "NOT A FAIR TEST",
+     "It was tested on its own training photos, and only 20."
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "Check out this ad. A hundred percent accurate!"
+    ],
+    [
+     "helper",
+     "Read the small print."
+    ],
+    [
+     "kid",
+     "Tested on the same twenty photos it trained on. That's not a fair test at all!",
+     1
+    ],
+    [
+     "helper",
+     "Right. That's the answer key problem again."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "books",
+       "locked"
+      ],
+      "label": "Split: training set + test set"
+     },
+     {
+      "img": "bar_chart",
+      "label": "Accuracy = correct ÷ total"
+     },
+     {
+      "img": [
+       "memo",
+       "warning"
+      ],
+      "label": "Overfitting = memorizing"
+     },
+     {
+      "img": "globe_showing_americas",
+      "label": "Fair test: hidden, big, real"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. Split your data into a training set to learn, and a hidden test set to check.",
+     1
+    ],
+    [
+     "kid",
+     "Accuracy is correct divided by total, on the test set.",
+     2
+    ],
+    [
+     "helper",
+     "A model that aces training but fails the test is overfitting.",
+     3
+    ],
+    [
+     "kid",
+     "And a fair test set is never trained on, big enough, and like the real world.",
+     4
+    ],
+    [
+     "helper",
+     "Perfect. Time for the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

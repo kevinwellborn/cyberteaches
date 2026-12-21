@@ -1,0 +1,385 @@
+{
+ "id": "4.4",
+ "course": "aifound",
+ "title": "Fairness and Rules for AI",
+ "unit": 4,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, my cousin applied for a job, and an AI rejected her in five minutes. No reason. Is that allowed?"
+    ],
+    [
+     "helper",
+     "That's exactly the kind of question people are asking about AI right now. Let's talk about fairness and rules."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "AI in big decisions",
+    "items": [
+     {
+      "img": [
+       "office_worker",
+       "clipboard"
+      ],
+      "label": "Job interviews",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "bank",
+       "money_bag"
+      ],
+      "label": "Loans",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "school",
+       "student"
+      ],
+      "label": "Extra help at school",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "hospital",
+       "stethoscope"
+      ],
+      "label": "Medical tests",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "AI is being used to help make important decisions. Who gets a job interview,",
+     1
+    ],
+    [
+     "helper",
+     "who gets a loan,",
+     2
+    ],
+    [
+     "helper",
+     "which students need extra help,",
+     3
+    ],
+    [
+     "helper",
+     "even what medical tests to run.",
+     4
+    ],
+    [
+     "helper",
+     "When AI is wrong or unfair here, real people get hurt. So who's responsible? And what can you do if it's wrong?"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Four ideas for fair AI",
+    "items": [
+     {
+      "img": [
+       "judge",
+       "eyes"
+      ],
+      "label": "Human oversight",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "window",
+       "label"
+      ],
+      "label": "Transparency",
+      "color": "#0E7C86"
+     },
+     {
+      "img": "balance_scale",
+      "label": "Fairness",
+      "color": "#0E7C86"
+     },
+     {
+      "img": [
+       "megaphone",
+       "bust_in_silhouette"
+      ],
+      "label": "Appeal",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Many groups that write AI guidelines agree on four ideas. Human oversight: a person checks big decisions.",
+     1
+    ],
+    [
+     "helper",
+     "Transparency: people know when AI is used, and why.",
+     2
+    ],
+    [
+     "helper",
+     "Fairness: it's tested so it works for everyone.",
+     3
+    ],
+    [
+     "helper",
+     "And appeal: a way to ask a real person to review the decision.",
+     4
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Responsibility stays with people",
+    "items": [
+     {
+      "img": [
+       "desktop_computer",
+       "cross_mark"
+      ],
+      "label": "'The computer did it'",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "office_building",
+       "balance_scale"
+      ],
+      "label": "Organizations are accountable",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "teacher",
+       "check_mark_button"
+      ],
+      "label": "Teacher reviews AI flags",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "The computer did it is not an excuse.",
+     1
+    ],
+    [
+     "helper",
+     "The people and organizations that choose to use an AI tool are accountable for how it's used.",
+     2
+    ],
+    [
+     "helper",
+     "That's why a teacher should review an AI flag before acting, and a company should check its hiring AI for bias.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Rules are being written now",
+    "items": [
+     {
+      "img": [
+       "label",
+       "sparkles"
+      ],
+      "label": "Label AI-made content",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "locked",
+       "shield"
+      ],
+      "label": "Protect privacy",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "bar_chart",
+       "balance_scale"
+      ],
+      "label": "Test for bias",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "judge",
+       "check_mark_button"
+      ],
+      "label": "Humans in charge",
+      "color": "#3B5BDB"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Governments, schools, and companies around the world are writing new AI rules and laws. Many ask for labeling AI-made content,",
+     1
+    ],
+    [
+     "helper",
+     "protecting privacy,",
+     2
+    ],
+    [
+     "helper",
+     "testing for bias,",
+     3
+    ],
+    [
+     "helper",
+     "and keeping humans in charge of high-stakes decisions.",
+     4
+    ],
+    [
+     "kid",
+     "And we'll vote on these rules someday."
+    ],
+    [
+     "helper",
+     "You'll help shape them, as voters, workers, and creators."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "Email from HireFast AI (made up)",
+    "msgs": [
+     [
+      "HireFast AI",
+      "Our AI system has rejected your application. No reason is available. This decision is final.",
+      "#C2412F"
+     ],
+     [
+      "Jay",
+      "Missing: a reason (transparency), a person who checked (oversight), and a way to appeal.",
+      "#D97E16"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "This is like my cousin's email.",
+     1
+    ],
+    [
+     "helper",
+     "Which fair AI ideas are missing?"
+    ],
+    [
+     "kid",
+     "No reason, so no transparency. No person checked it. And no way to appeal.",
+     2
+    ],
+    [
+     "helper",
+     "Three for three. You'd make a great AI policy writer."
+    ],
+    [
+     "kid",
+     "Do they get free snacks?"
+    ],
+    [
+     "helper",
+     "Depends on the job.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "office_worker",
+       "bank"
+      ],
+      "label": "AI helps make big decisions"
+     },
+     {
+      "img": [
+       "judge",
+       "window"
+      ],
+      "label": "Oversight + transparency"
+     },
+     {
+      "img": [
+       "balance_scale",
+       "megaphone"
+      ],
+      "label": "Fairness + appeal"
+     },
+     {
+      "img": [
+       "office_building",
+       "check_mark_button"
+      ],
+      "label": "People stay accountable"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. AI now helps with high-stakes decisions like jobs, loans, and school help.",
+     1
+    ],
+    [
+     "kid",
+     "Fair AI needs human oversight and transparency,",
+     2
+    ],
+    [
+     "kid",
+     "plus testing for fairness, and a way to appeal.",
+     3
+    ],
+    [
+     "helper",
+     "And people stay accountable, not the computer.",
+     4
+    ],
+    [
+     "helper",
+     "Great work. Now the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

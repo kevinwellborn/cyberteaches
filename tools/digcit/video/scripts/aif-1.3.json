@@ -1,0 +1,391 @@
+{
+ "id": "1.3",
+ "course": "aifound",
+ "title": "Data Is the Teacher",
+ "unit": 1,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, why does the voice assistant on my phone understand my dad but not me?"
+    ],
+    [
+     "helper",
+     "It probably comes down to the data it learned from. Today we'll see how data teaches an AI, and why good data matters so much."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Data is the teacher",
+    "items": [
+     {
+      "img": [
+       "camera",
+       "framed_picture"
+      ],
+      "label": "Photos",
+      "color": "#0E7C86"
+     },
+     {
+      "img": "musical_note",
+      "label": "Sounds",
+      "color": "#0E7C86"
+     },
+     {
+      "img": "memo",
+      "label": "Words",
+      "color": "#0E7C86"
+     },
+     {
+      "img": "bar_chart",
+      "label": "Numbers",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "A machine learning model only knows what its training data taught it."
+    ],
+    [
+     "helper",
+     "Data is information. Photos,",
+     1
+    ],
+    [
+     "helper",
+     "sounds,",
+     2
+    ],
+    [
+     "helper",
+     "words,",
+     3
+    ],
+    [
+     "helper",
+     "and numbers.",
+     4
+    ],
+    [
+     "helper",
+     "A big collection of examples used for training is called a dataset."
+    ],
+    [
+     "kid",
+     "So good data makes a good model?"
+    ],
+    [
+     "helper",
+     "Right. And bad data makes a bad model, no matter how smart the computer is. People say: garbage in, garbage out."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Labels must be right",
+    "items": [
+     {
+      "img": [
+       "dog_face",
+       "check_mark_button"
+      ],
+      "label": "Dog: labeled dog",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "cat_face",
+       "check_mark_button"
+      ],
+      "label": "Cat: labeled cat",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "dog_face",
+       "cross_mark"
+      ],
+      "label": "Dog: labeled CAT",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Every training example has a label, the right answer. This dog photo is labeled dog.",
+     1
+    ],
+    [
+     "helper",
+     "This cat photo is labeled cat.",
+     2
+    ],
+    [
+     "helper",
+     "But if someone labels a dog photo as cat by mistake, the model learns the wrong lesson.",
+     3
+    ],
+    [
+     "kid",
+     "And lots of wrong labels make a confused model."
+    ],
+    [
+     "helper",
+     "Exactly. Labels must be accurate."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Variety matters",
+    "items": [
+     {
+      "img": [
+       "dog",
+       "sun"
+      ],
+      "label": "Only yellow dogs on grass",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "dog_face",
+       "red_question_mark"
+      ],
+      "label": "Misses a black poodle",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "dog",
+       "busts_in_silhouette"
+      ],
+      "label": "Many breeds, colors, places",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Imagine a dog finder trained only on golden dogs on green grass.",
+     1
+    ],
+    [
+     "helper",
+     "It might decide that dog means something yellow on grass. Then it would miss a black poodle on a couch!",
+     2
+    ],
+    [
+     "helper",
+     "Good training data is varied. Many breeds, colors, sizes, places, and angles. For people, many skin tones, ages, voices, and accents.",
+     3
+    ],
+    [
+     "kid",
+     "So ask: does my data look like the real world?"
+    ],
+    [
+     "helper",
+     "That's the big question."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Enough data, and the right kind",
+    "items": [
+     {
+      "img": [
+       "framed_picture",
+       "cross_mark"
+      ],
+      "label": "3 photos: not enough",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "framed_picture",
+       "warning"
+      ],
+      "label": "1,000 blurry, wrong photos",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "framed_picture",
+       "check_mark_button"
+      ],
+      "label": "200 clear, correct, varied",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "locked",
+       "check_mark_button"
+      ],
+      "label": "Collected with permission",
+      "color": "#0E7C86"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Models usually need many examples. Three photos are not enough to learn what a dog is.",
+     1
+    ],
+    [
+     "helper",
+     "But more isn't always better. A thousand blurry, wrong, or copied photos",
+     2
+    ],
+    [
+     "helper",
+     "teach less than two hundred clear, correct, varied ones.",
+     3
+    ],
+    [
+     "helper",
+     "And data must be collected fairly, with permission, and without private information.",
+     4
+    ],
+    [
+     "kid",
+     "So an app can't just grab everyone's selfies to train on?"
+    ],
+    [
+     "helper",
+     "It shouldn't. People should know and agree. That's a big debate in AI right now."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "chat",
+    "head": "Try it!",
+    "group": "Team Robot Builders",
+    "msgs": [
+     [
+      "Ava",
+      "Our fruit finder only has photos of red apples.",
+      "#D97E16"
+     ],
+     [
+      "Sam",
+      "It thinks green apples are limes!",
+      "#3B5BDB"
+     ],
+     [
+      "Jay",
+      "We need more varied photos: green apples, yellow apples, different lights!",
+      "#C2417A"
+     ]
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "My team is building a fruit finder. Look what happened.",
+     1
+    ],
+    [
+     "helper",
+     "Uh oh. What's the problem?",
+     2
+    ],
+    [
+     "kid",
+     "Our data only had red apples! We need more varied photos.",
+     3
+    ],
+    [
+     "helper",
+     "Great fix. Otherwise your app would be a red apple finder."
+    ],
+    [
+     "kid",
+     "Which is a very small market."
+    ],
+    [
+     "helper",
+     "Very small.",
+     null,
+     "laugh"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": [
+       "books",
+       "brain"
+      ],
+      "label": "A model learns from its data"
+     },
+     {
+      "img": "label",
+      "label": "Labels must be accurate"
+     },
+     {
+      "img": "busts_in_silhouette",
+      "label": "Data must be varied"
+     },
+     {
+      "img": "wastebasket",
+      "label": "Garbage in, garbage out"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. A model only knows what its training data taught it.",
+     1
+    ],
+    [
+     "kid",
+     "Labels must be right.",
+     2
+    ],
+    [
+     "helper",
+     "The data must be varied, like the real world, with enough clear examples collected with permission.",
+     3
+    ],
+    [
+     "kid",
+     "And garbage in, garbage out!",
+     4
+    ],
+    [
+     "helper",
+     "You got it! Now try the challenges."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

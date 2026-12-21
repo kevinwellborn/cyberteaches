@@ -1,0 +1,366 @@
+{
+ "id": "1.4",
+ "course": "aifound",
+ "title": "Patterns and Predictions",
+ "unit": 1,
+ "pace": "fast",
+ "scenes": [
+  {
+   "board": {
+    "type": "title"
+   },
+   "lines": [
+    [
+     "kid",
+     "{helper}, I predict I'll get an A on today's quiz."
+    ],
+    [
+     "helper",
+     "How sure are you?"
+    ],
+    [
+     "kid",
+     "About fifty percent."
+    ],
+    [
+     "helper",
+     "That's a coin flip. Maybe study a little more.",
+     null,
+     "laugh"
+    ],
+    [
+     "helper",
+     "Today we'll learn how AI makes predictions, and how sure it really is."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Every answer is a prediction",
+    "items": [
+     {
+      "img": [
+       "dog_face",
+       "check_mark_button"
+      ],
+      "label": "Dog: 97% sure",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "fox",
+       "warning"
+      ],
+      "label": "Dog?: 58% sure",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "cat_face",
+       "check_mark_button"
+      ],
+      "label": "Cat: 93% sure",
+      "color": "#2E9363"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "When a model looks at something new, it doesn't know the answer. It makes a prediction, its best guess from the patterns it learned."
+    ],
+    [
+     "helper",
+     "Many AI tools also give a confidence score. How sure the model is, often shown as a percent."
+    ],
+    [
+     "helper",
+     "This one says dog, ninety seven percent sure. Very confident.",
+     1
+    ],
+    [
+     "helper",
+     "This one says dog, but only fifty eight percent. Barely more than a coin flip.",
+     2
+    ],
+    [
+     "helper",
+     "And cat, ninety three percent.",
+     3
+    ],
+    [
+     "kid",
+     "Wait, that second one is a fox!"
+    ],
+    [
+     "helper",
+     "Good eye!"
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Sure is not the same as right",
+    "items": [
+     {
+      "img": [
+       "bar_chart",
+       "check_mark_button"
+      ],
+      "label": "High score: seen many like it",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "fox",
+       "cross_mark"
+      ],
+      "label": "Very sure, still wrong",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "thinking_face",
+       "magnifying_glass_tilted_left"
+      ],
+      "label": "Low score: slow down, check",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "High confidence usually means the model has seen many similar examples.",
+     1
+    ],
+    [
+     "helper",
+     "But a model can be very confident and still wrong, especially with something unusual, like a fox that looks like a dog.",
+     2
+    ],
+    [
+     "helper",
+     "Low confidence is a signal to slow down and check.",
+     3
+    ],
+    [
+     "kid",
+     "So a confidence score is like a friend saying, I'm pretty sure."
+    ],
+    [
+     "helper",
+     "Exactly. Useful, but not proof."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Patterns from the past",
+    "items": [
+     {
+      "img": [
+       "oncoming_automobile",
+       "calendar"
+      ],
+      "label": "Traffic from past Mondays",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "headphone",
+       "busts_in_silhouette"
+      ],
+      "label": "Songs from past listens",
+      "color": "#3B5BDB"
+     },
+     {
+      "img": [
+       "construction",
+       "warning"
+      ],
+      "label": "New road: old pattern fails",
+      "color": "#D97E16"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Predictions come from patterns in past data. A maps app predicts traffic from what happened on past Mondays at eight.",
+     1
+    ],
+    [
+     "helper",
+     "A music app predicts what you'll like from what you and similar people played before.",
+     2
+    ],
+    [
+     "helper",
+     "But when the world changes, like a new road, old patterns can lead to wrong predictions until the model is updated.",
+     3
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Keep a human in the loop",
+    "items": [
+     {
+      "img": "musical_notes",
+      "label": "Song pick: low stakes",
+      "color": "#2E9363"
+     },
+     {
+      "img": [
+       "e-mail",
+       "inbox_tray"
+      ],
+      "label": "Spam filter: check sometimes",
+      "color": "#D97E16"
+     },
+     {
+      "img": [
+       "hospital",
+       "health_worker"
+      ],
+      "label": "Medical scan: a doctor checks",
+      "color": "#C2417A"
+     },
+     {
+      "img": [
+       "graduation_cap",
+       "teacher"
+      ],
+      "label": "Grades: a teacher checks",
+      "color": "#C2417A"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "For small things, like a song pick, a wrong guess is no big deal.",
+     1
+    ],
+    [
+     "helper",
+     "For a spam filter, check your junk folder sometimes.",
+     2
+    ],
+    [
+     "helper",
+     "But for big things like health,",
+     3
+    ],
+    [
+     "helper",
+     "or grades, a person should check the AI's prediction before acting.",
+     4
+    ],
+    [
+     "helper",
+     "That's called keeping a human in the loop. Some colleges and companies use AI to sort applications, and people argue a human should always check."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "post",
+    "head": "Try it!",
+    "user": "BirdSpotter app",
+    "text": "This bird is a bald eagle. Confidence: 54%",
+    "plain": true,
+    "verdict": [
+     "CHECK IT",
+     "54% is barely more than a coin flip. Look it up!"
+    ]
+   },
+   "lines": [
+    [
+     "kid",
+     "My bird app says this is a bald eagle, fifty four percent sure. Should I tell everyone?"
+    ],
+    [
+     "helper",
+     "What do you think?"
+    ],
+    [
+     "kid",
+     "Fifty four percent is almost a coin flip. I should check a bird guide first!",
+     1
+    ],
+    [
+     "helper",
+     "Smart move."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "pics",
+    "head": "Recap",
+    "items": [
+     {
+      "img": "crystal_ball",
+      "label": "AI answers are predictions"
+     },
+     {
+      "img": "bar_chart",
+      "label": "Confidence: how sure it is"
+     },
+     {
+      "img": [
+       "fox",
+       "warning"
+      ],
+      "label": "Sure is not the same as right"
+     },
+     {
+      "img": [
+       "health_worker",
+       "check_mark_button"
+      ],
+      "label": "Big stakes: a human checks"
+     }
+    ]
+   },
+   "lines": [
+    [
+     "helper",
+     "Let's recap. AI answers are predictions, best guesses from patterns in past data.",
+     1
+    ],
+    [
+     "kid",
+     "A confidence score shows how sure the model is.",
+     2
+    ],
+    [
+     "helper",
+     "But sure is not the same as right.",
+     3
+    ],
+    [
+     "kid",
+     "And when the stakes are high, keep a human in the loop!",
+     4
+    ],
+    [
+     "helper",
+     "I predict you'll do great on the challenges. But check your own answers."
+    ]
+   ]
+  },
+  {
+   "board": {
+    "type": "end"
+   },
+   "lines": []
+  }
+ ]
+}

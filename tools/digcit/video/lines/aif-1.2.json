@@ -1,0 +1,134 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, how does my phone know it's me when I look at it? Did someone write a rule for my face?"
+ },
+ {
+  "who": "helper",
+  "text": "Good question. Nobody could write rules for every face. Today we'll see the two ways computers make decisions: following rules, and learning from examples."
+ },
+ {
+  "who": "helper",
+  "text": "Way number one: a person writes the rules. If the temperature is below zero, then show a snowflake. That's a rule-based program."
+ },
+ {
+  "who": "helper",
+  "text": "Way number two: a person shows the computer lots of examples with the right answers, and the computer finds the pattern itself. That's machine learning."
+ },
+ {
+  "who": "kid",
+  "text": "So machine learning is the AI way?"
+ },
+ {
+  "who": "helper",
+  "text": "Yes! It's the most common kind of AI today."
+ },
+ {
+  "who": "helper",
+  "text": "Rules are great when the problem is clear and the same every time. Like a grade calculator."
+ },
+ {
+  "who": "helper",
+  "text": "Or a bus schedule."
+ },
+ {
+  "who": "kid",
+  "text": "Or a game where you lose a life when you touch lava."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. And rules are easy to check, because you can read them."
+ },
+ {
+  "who": "helper",
+  "text": "Now try writing rules to tell a cat from a dog. Pointy ears means cat?"
+ },
+ {
+  "who": "kid",
+  "text": "Wait, some dogs have pointy ears too."
+ },
+ {
+  "who": "helper",
+  "text": "And some dogs are tiny. Real-world things are messy. Nobody can write every rule."
+ },
+ {
+  "who": "helper",
+  "text": "So machine learning shows the computer thousands of photos, each labeled cat or dog."
+ },
+ {
+  "who": "helper",
+  "text": "The computer trains a model, the pattern it learned. Then it can guess about a new photo it has never seen."
+ },
+ {
+  "who": "kid",
+  "text": "So that's how my photo app finds every picture of my dog."
+ },
+ {
+  "who": "helper",
+  "text": "Same idea. It learned from millions of labeled photos."
+ },
+ {
+  "who": "helper",
+  "text": "Rules are predictable and easy to explain."
+ },
+ {
+  "who": "helper",
+  "text": "But they can't handle messy problems."
+ },
+ {
+  "who": "helper",
+  "text": "Machine learning handles messy problems, like photos and voices."
+ },
+ {
+  "who": "helper",
+  "text": "But it can be wrong, and it's harder to see why it made a choice."
+ },
+ {
+  "who": "helper",
+  "text": "Many real apps use both. AI to recognize, and rules to decide what to do next."
+ },
+ {
+  "who": "kid",
+  "text": "Okay, my turn. I want the porch light to turn on at seven every night. Machine learning?"
+ },
+ {
+  "who": "helper",
+  "text": "Here's a tip. If the rules fit on one index card, use rules. If you need a million index cards, try machine learning."
+ },
+ {
+  "who": "kid",
+  "text": "One card! At seven, turn on the light. Rules win!"
+ },
+ {
+  "who": "helper",
+  "text": "Nice thinking!"
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. A rule-based program follows steps a person wrote."
+ },
+ {
+  "who": "kid",
+  "text": "Machine learning trains a model from labeled examples."
+ },
+ {
+  "who": "helper",
+  "text": "Rules are easy to check, but messy problems like photos need machine learning."
+ },
+ {
+  "who": "kid",
+  "text": "And many apps use both!"
+ },
+ {
+  "who": "helper",
+  "text": "Nice work, Jay. Rule number one for the challenges: read every question."
+ },
+ {
+  "who": "kid",
+  "text": "That one fits on an index card."
+ },
+ {
+  "who": "helper",
+  "text": "Then it's definitely a rule."
+ }
+]
