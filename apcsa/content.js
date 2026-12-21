@@ -195,7 +195,7 @@ window.AP_BOOK = {
   author: 'Kevin Wellborn',
   tagline: 'A study guide for all 4 AP CSA units, written to go with these free lessons.',
   description: '53 topic-by-topic lessons with visual notes and Java code walkthroughs, 675 practice questions with explained answers, a full-length practice exam (42 multiple-choice + 4 free-response questions), and a Java quick reference. Watch the matching video lessons on the CyberTeaches YouTube channel.',
-  buyUrl: 'https://www.amazon.com/dp/B0HSFF7QNJ',
+  buyUrl: 'https://www.amazon.com/dp/B0HSFF7QNJ?tag=kevinwellborn-20',
   cover: 'book-cover.jpg',
   chapters: {}
 };
