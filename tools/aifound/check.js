@@ -3,7 +3,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '../..'), DIR = path.join(ROOT, 'academy/aifound');
 require(path.join(DIR, 'units.js'));
-fs.readdirSync(path.join(DIR, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(DIR, 'lessons', f)));
+require('../lessons-split.js').load('aifound');   // the FULL lessons with the teacher kit (tools/aifound/keys/lessons, git-ignored; restore: node tools/lessons-split.js aifound unlock)
 const AIF = globalThis.AIF, VERBOSE = process.argv.includes('-v'); let bad = 0;
 const err = (L, m) => { bad++; console.log(L + ': ' + m) };
 for (const L of AIF.LESSONS) {

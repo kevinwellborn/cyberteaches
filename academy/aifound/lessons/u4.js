@@ -63,44 +63,12 @@ AIF.lesson({
       a: ['Use AI for everything', 'Use AI like a tutor, follow the policy, and be honest about it', 'Never learn anything', 'Hide AI use'], c: 1,
       why: 'A tutor helps you learn. Following the policy and being open keeps your work honest.' }
   ],
-  teacher: {
-    overview: 'Students distinguish AI uses that support learning (quizzing, explaining, feedback, brainstorming) from uses that replace it (writing, solving), practice following assignment-level AI policies, write AI use disclosures, and learn why AI detectors can produce false positives and why keeping drafts matters.',
-    objectives: ['Sort AI uses into supporting or replacing learning.', 'Apply a given AI policy to a scenario.', 'Write an honest AI use note.', 'Explain why AI detectors can be unfair and how drafts show your process.'],
-    skills: [['Ethics', 'academic honesty with AI'], ['AI literacy', 'use AI as a learning tool'], ['Self-management', 'follow policies and ask questions']],
-    csta: ['2-IC-23', '3A-IC-29', '2-IC-20'], cte: ['8.0', '5.0', '2.0'],
-    wida: ['sort AI use cards with a partner saying "This helps me learn because ___" or "This replaces my learning because ___"', 'ask the teacher a policy question using "Am I allowed to use AI to ___?"', 'write an AI use note using a frame: "I used AI to ___. I did ___ myself."'],
-    warmup: { title: 'The robot gym buddy', scene: { note: 'You want to get stronger.\nA robot offers to lift the weights FOR you every day.\nWill you get stronger? What is a better way the robot could help?' },
-      prompt: 'Discuss with a partner.', reveal: 'If the robot lifts for you, you don\'t get stronger. If it counts reps and coaches you, it helps. AI and schoolwork work the same way.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Tutor, not ghostwriter', cards: [['Quiz me', '✅ Practice'], ['Explain again', '✅ Understand'], ['Write it for me', '❌ No learning'], ['Give answers only', '❌ No practice']], note: 'Ask: "Am I still doing the thinking?"' },
-      { kicker: 'Rules', title: 'Class AI policies', cards: [['No AI', 'This one is all you'], ['Some AI', 'Brainstorm or feedback only'], ['AI encouraged', 'Use it and reflect'], ['Unsure?', 'Ask first']], note: 'Share your own class AI policy here.' },
-      { kicker: 'Honesty', title: 'Disclose AI use', html: '<p>"I used AI to ___. I did ___ myself. I checked facts in ___."</p><p>Being open builds trust.</p>', note: 'Write one class example together.' },
-      { kicker: 'Fairness', title: 'Detectors make mistakes', cards: [['False positives', 'Honest work flagged'], ['Keep drafts', 'Shows your process'], ['Talk it out', 'Explain your ideas'], ['More than one clue', 'Fair decisions']], note: 'Link back to Lesson 2.2 on false positives.' }
-    ],
-    guided: { title: 'Allowed under "feedback only"?', items: [['"Is my thesis clear? Don\'t rewrite it."', 'Yes'], ['"Rewrite my paragraph to sound better."', 'No: AI is writing'], ['"What is one thing I could improve?"', 'Yes'], ['"Write my conclusion."', 'No']] },
-    misconceptions: ['"If AI is a tool, using it is always fine." It depends on the assignment\'s policy and whether you are still learning.', '"Changing a few words makes AI writing mine." It is still mostly AI\'s work.', '"AI detectors are always right." They can falsely flag honest work.'],
-    career: 'In many jobs, people use AI and are expected to disclose it, check its work and take responsibility for the result. Honest AI use is a workplace skill.',
-    exit: { scene: { note: 'Policy: "AI may be used to brainstorm, not to write."' },
-      qs: ['Give one allowed use and one not-allowed use for this policy.', 'Write a one-sentence AI use note.', 'Why should you keep your drafts?'], a: 'Allowed: get topic ideas; not allowed: AI writes paragraphs · "I used a chatbot to brainstorm topics; I wrote everything myself." · drafts show your process if a detector or anyone questions your work.' },
-    classwork: {
-      A: { title: 'Learn or replace?', skill: 'Ethics', instr: 'Decide if each AI use helps you learn or replaces your learning.', cols: ['AI use', 'Learn or replace?', 'Why'],
-        rows: [['Ask AI to quiz you on spelling words', 'Learn', 'You still have to remember and spell them'], ['Ask AI to write your history paragraph', 'Replace', 'AI did the thinking and writing'], ['Ask AI to explain a science word in simpler terms', 'Learn', 'It helps you understand'],
-          ['Ask AI to solve your math worksheet', 'Replace', 'You skip the practice'], ['Ask AI what one thing you could improve in your story', 'Learn', 'You still revise it yourself']] },
-      B: { title: 'Apply the policy', skill: 'Self-management', scene: { note: 'Ms. Grant\'s policy for the science report:\n• AI may help you find topic ideas.\n• AI may NOT write any sentences.\n• Add an AI use note if you used it.' },
-        qs: [['Dev asked AI for topic ideas, then had it write his introduction. What was OK and what was not?', 3, 'Topic ideas were OK. Having AI write the introduction broke the policy, because AI may not write any sentences.'], ['Write the AI use note Dev should add if he only used AI for ideas.', 2, 'Example: "I used a chatbot to get topic ideas. I chose my topic and wrote every sentence myself."']] },
-      C: { title: 'Good study prompts', skill: 'AI literacy', instr: 'Write a prompt that uses AI as a tutor for each situation.',
-        items: [['You don\'t understand a math step', 'Example: "Explain this step in a different way and give me a similar problem to try myself."'], ['You have a vocab test tomorrow', 'Example: "Quiz me on these 10 words one at a time and tell me if I am right."'], ['You finished a story draft', 'Example: "Give me 2 suggestions to improve my story, but don\'t rewrite it."']] },
-      D: [
-        { q: 'Which AI use helps you learn?', a: ['AI writes your essay', 'AI quizzes you', 'AI solves your worksheet', 'AI writes your poem'], c: 1 },
-        { q: 'If you are unsure whether AI is allowed, you should…', a: ['use it secretly', 'ask your teacher', 'copy a friend', 'guess'], c: 1 },
-        { q: 'Plagiarism means…', a: ['turning in others\' work as your own', 'studying hard', 'asking questions', 'writing drafts'], c: 0 },
-        { q: 'AI detectors…', a: ['are always right', 'can make mistakes and flag honest work', 'never exist', 'write essays'], c: 1 }
-      ],
-      reflect: ['When could AI help you learn something hard this week? When should you NOT use it?', 'Answers vary. Look for a tutor-style use and a situation where AI would replace their thinking or break a policy.'],
-      E: { pics: [['🧑‍🏫📋 The rules about when AI may be used:', ['AI policy', 'token', 'deepfake'], 0], ['📝 An early version of your work:', ['draft', 'password', 'filter'], 0]],
-        bank: ['academic honesty', 'AI policy', 'plagiarism', 'draft'], frames: [['Being truthful about help I used is ___.', 'academic honesty'], ['My teacher\'s ___ says when AI is allowed.', 'AI policy'], ['Turning in AI work as mine is ___.', 'plagiarism'], ['I keep my ___ to show my process.', 'draft']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which AI use helps you learn?","a":["AI writes your essay","AI quizzes you","AI solves your worksheet","AI writes your poem"],"c":1},
+    {"q":"If you are unsure whether AI is allowed, you should…","a":["use it secretly","ask your teacher","copy a friend","guess"],"c":1},
+    {"q":"Plagiarism means…","a":["turning in others' work as your own","studying hard","asking questions","writing drafts"],"c":0},
+    {"q":"AI detectors…","a":["are always right","can make mistakes and flag honest work","never exist","write essays"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '4.2', title: 'What You Share with AI', tagline: 'What you type into AI may be saved, seen or used for training',
@@ -164,44 +132,12 @@ AIF.lesson({
       a: ['Only talk to a chatbot', 'Talk to a trusted adult, like a parent, school counselor or teacher; a chatbot is not a replacement for real help', 'Keep it to herself forever', 'Post it publicly'], c: 1,
       why: 'AI can\'t replace caring people. A trusted adult or counselor can really help, and keeps private things safer.' }
   ],
-  teacher: {
-    overview: 'Students learn what can happen to information shared with AI tools (saved, human-reviewed, used for training), decide what is safe to share, practice rewriting prompts to remove personal details, use privacy settings, understand age rules in terms of service, and consider photos and other people\'s information. They also learn that a chatbot is not a substitute for a trusted adult.',
-    objectives: ['Explain what can happen to data shared with AI tools.', 'Sort information into OK to share and keep private.', 'Use privacy settings and follow age rules.', 'Protect other people\'s information and know when to talk to a trusted adult.'],
-    skills: [['Privacy', 'protect personal information'], ['AI literacy', 'understand how AI apps use data'], ['Self-management', 'make safe choices online']],
-    csta: ['2-IC-23', '3A-IC-29', '2-NI-05'], cte: ['8.0', '5.0', '6.0'],
-    wida: ['sort information cards as OK to share or keep private with a partner using "I would / would not share ___ because ___"', 'rewrite a risky prompt aloud to remove personal details', 'write one privacy rule using the word bank'],
-    warmup: { title: 'The postcard test', scene: { note: 'Imagine writing your message on a postcard.\nThe mail carrier, sorters and maybe others could read it.\nWhat would you NOT write on a postcard?' },
-      prompt: 'List three things with a partner.', reveal: 'An AI chat can be like a postcard: it travels to a company and may be saved or read. Today we decide what is safe to share.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Where your words go', cards: [['Saved', 'Chat history'], ['Reviewed', 'People check quality'], ['Trained on', 'Future AI versions'], ['Hard to delete', 'Think first']], note: 'Note that each app is different; check its privacy page.' },
-      { kicker: 'Never share', title: 'Keep these private', cards: [['Passwords', 'Never'], ['Address + full name', 'Where you live'], ['School + schedule', 'Where you are'], ['Private health/family', 'And others\' secrets']], note: 'Practice rewriting a prompt without personal details.' },
-      { kicker: 'Tools', title: 'Settings and age rules', cards: [['History', 'Turn off if possible'], ['Training use', 'Opt out if possible'], ['Location', 'Off unless needed'], ['Age rules', 'Follow them; use approved tools']], note: 'Show the made-up settings screen.' },
-      { kicker: 'Care', title: 'People, not just data', html: '<p>Don\'t share friends\' messages or photos without permission.</p><p>For big feelings, talk to a trusted adult or counselor. AI is not a replacement.</p>', note: 'Share your school counselor\'s name and how to reach them.' }
-    ],
-    guided: { title: 'Share or keep private?', items: [['"Help me study for a quiz on cells."', 'Share'], ['"My mom\'s credit card number is..."', 'Keep private'], ['"Write a joke about pizza."', 'Share'], ['"I\'m home alone every day until 6."', 'Keep private']] },
-    misconceptions: ['"Chats with AI are private like a diary." They may be saved, reviewed or used for training.', '"Deleting the app deletes my data." Data may still be stored by the company.', '"Age rules don\'t matter." They exist to protect young users.'],
-    career: 'Privacy engineers and data protection officers design how apps store and protect user data. Product designers create clear privacy settings.',
-    exit: { scene: { note: 'Prompt: "I\'m Max Reed from Oakview Middle. I walk home on Birch Lane at 3:15. Write me a story about a superhero."' },
-      qs: ['What personal information should be removed?', 'Rewrite the prompt safely.', 'Name one privacy setting you could turn off.'], a: 'Full name, school, route and time · "Write me a story about a superhero who saves a town." · chat history, using chats for training, or location.' },
-    classwork: {
-      A: { title: 'Share or keep private?', skill: 'Privacy', instr: 'Decide and explain each one.', cols: ['What someone typed', 'Share or private?', 'Why'],
-        rows: [['"Explain the causes of World War I."', 'Share', 'It is a learning question with no personal info'], ['"My locker combo is 12-30-8."', 'Private', 'It is a secret code'], ['"I live at 7 Lake St. Write me a poem."', 'Private', 'Home address is personal info'],
-          ['"Give me tips to stay calm before a test."', 'Share', 'General question, no personal details'], ['"Here are my friend\'s texts: ..."', 'Private', 'It is someone else\'s private information']] },
-      B: { title: 'Fix the settings', skill: 'AI literacy', scene: { settings: { title: 'Made-up AI app · Privacy', rows: [['Save chat history', true], ['Use my chats to improve the AI', true], ['Share my location', true], ['Show my profile publicly', true]] } },
-        qs: [['Which settings would you change and why?', 3, 'Turn off using chats for training (so people and future AI don\'t use them), location (so the app doesn\'t know where I am), public profile (so strangers can\'t see me), and maybe chat history.'], ['The app says 13+ only. What should an 11-year-old do?', 2, 'Not use it, and use a school- or parent-approved tool instead.']] },
-      C: { title: 'Rewrite safely', skill: 'Self-management', instr: 'Rewrite each prompt so it keeps no personal information.',
-        items: [['"I\'m Lily Chen at Hill Middle and I need a speech for Friday."', '"I need a short speech for a class presentation on Friday."'], ['"My password is soccer99, make a stronger one like it."', '"What makes a password strong? Give me tips."'], ['"My brother Sam has asthma, what should our family do?"', '"What are general tips for helping someone with asthma? (Ask a doctor for specific advice.)"']] },
-      D: [
-        { q: 'What can happen to AI chats?', a: ['Saved, reviewed or used for training', 'Always erased instantly', 'Printed and mailed', 'Nothing ever'], c: 0 },
-        { q: 'Which is safe to type?', a: ['Your password', 'Your home address', '"Quiz me on fractions"', 'Your friend\'s secret'], c: 2 },
-        { q: 'An app is 13+ and you are 11. You should…', a: ['lie about your age', 'use an approved tool instead', 'borrow an account', 'skip the rule'], c: 1 },
-        { q: 'Before typing, ask yourself…', a: ['"Would I be OK if a stranger read this?"', '"Is it long enough?"', '"Is it funny?"', '"Is my battery full?"'], c: 0 }
-      ],
-      reflect: ['What is one AI privacy habit you will start using? Why?', 'Answers vary. Look for a specific habit: checking settings, removing personal details, following age rules.'],
-      E: { pics: [['🔒 Your right to control who sees your information:', ['privacy', 'prompt', 'pattern'], 0], ['⬆️📷 To send a photo to an app:', ['upload', 'delete', 'verify'], 0]],
-        bank: ['personal information', 'privacy', 'privacy settings', 'upload'], frames: [['My address is ___.', 'personal information'], ['I turn off training use in ___.', 'privacy settings'], ['I think before I ___ a photo.', 'upload'], ['___ means I control who sees my information.', 'privacy']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What can happen to AI chats?","a":["Saved, reviewed or used for training","Always erased instantly","Printed and mailed","Nothing ever"],"c":0},
+    {"q":"Which is safe to type?","a":["Your password","Your home address","\"Quiz me on fractions\"","Your friend's secret"],"c":2},
+    {"q":"An app is 13+ and you are 11. You should…","a":["lie about your age","use an approved tool instead","borrow an account","skip the rule"],"c":1},
+    {"q":"Before typing, ask yourself…","a":["\"Would I be OK if a stranger read this?\"","\"Is it long enough?\"","\"Is it funny?\"","\"Is my battery full?\""],"c":0}
+  ] } }
 });
 AIF.lesson({
   id: '4.3', title: 'AI Scams and Security', tagline: 'Scammers use AI too, so slow down and verify',
@@ -267,44 +203,12 @@ AIF.lesson({
       a: ['Trust messages with perfect grammar', 'Slow down, verify on your own, and never share passwords or codes', 'Click links quickly before they expire', 'Only trust messages that use your name'], c: 1,
       why: 'Scams rely on rushing you. Slowing down and verifying yourself beats even very convincing AI messages.' }
   ],
-  teacher: {
-    overview: 'Students learn how scammers use AI to write polished, personalized phishing, create fake AI apps and clone voices, and how AI helpers can be manipulated by hidden instructions (prompt injection). They focus on durable red flags (urgency, secrecy, too good to be true, requests for codes or money) and safety habits: stop, verify independently, never share codes, strong unique passwords, two-step verification and reporting.',
-    objectives: ['Explain how AI makes scams harder to spot.', 'Identify red flags in messages and ads.', 'Explain prompt injection in simple terms.', 'Apply safety habits to protect accounts and devices.'],
-    skills: [['Cybersecurity', 'recognize and respond to phishing'], ['AI literacy', 'understand AI misuse and prompt injection'], ['Safety', 'protect accounts']],
-    csta: ['2-NI-05', '3A-IC-24', '2-IC-23'], cte: ['6.0', '5.0', '8.0'],
-    wida: ['highlight red flags in a sample message with a partner and say "The red flag is ___"', 'role-play responding to a scam using "I will check on my own by ___"', 'write a safety tip poster sentence using the word bank'],
-    warmup: { title: 'Spot the difference', scene: { note: 'Message 1: "U WON!!! clik here 4 prize!!"\nMessage 2: "Hi Sam, great news: as a valued player you\'ve earned a reward. Confirm your login to claim it today."\nWhich is more dangerous? Why?' },
-      prompt: 'Discuss with a partner.', reveal: 'Both are scams, but message 2 is more dangerous because it looks real. AI helps scammers write like message 2. Look for red flags, not spelling.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Scammers use AI too', cards: [['Smooth writing', 'No spelling clues'], ['Personal', 'Uses your name'], ['Fake apps', '"Free premium AI"'], ['Voice clones', 'Sounds like family']], note: 'Link to voice scams from Lesson 3.4.' },
-      { kicker: 'Red flags', title: 'What still works', cards: [['Urgency', '"Act in 1 hour!"'], ['Secrecy', '"Don\'t tell anyone"'], ['Too good', '"Free coins!"'], ['Codes/money', 'Passwords, PINs, gift cards']], note: 'Have students find all four in the GameVault email.' },
-      { kicker: 'New trick', title: 'Prompt injection', html: '<p>Hidden text in a page or email can tell an AI helper what to say.</p><p>If an AI summary suddenly says "click this" or "enter your password," stop.</p>', note: 'Show the SummaryBot example.' },
-      { kicker: 'Habits', title: 'Stay safe', cards: [['Stop', 'Don\'t click yet'], ['Verify', 'Go to the real site yourself'], ['Protect', 'Unique passwords + two-step'], ['Tell', 'Trusted adult; report']], note: 'Students write one habit on an exit card.' }
-    ],
-    guided: { title: 'Scam or safe?', items: [['"Your package is held. Pay $2 here in 30 min."', 'Scam'], ['"Library book due Friday. Renew on the library site."', 'Likely safe; check the real site'], ['"AI found 5,000 free coins! Log in here."', 'Scam'], ['AI summary says "enter your password to continue"', 'Suspicious: possible prompt injection']] },
-    misconceptions: ['"Perfect spelling means the message is real." AI writes perfect scams.', '"If it uses my name, it must know me." Names are easy to find and AI personalizes messages.', '"AI tools can\'t be tricked." Hidden instructions can manipulate AI helpers.'],
-    career: 'Security analysts track AI-powered scams and teach people to spot them. AI security researchers test AI helpers for weaknesses like prompt injection.',
-    exit: { scene: { sms: { from: 'Unknown number', body: 'StreamMax: Your free AI upgrade expires today! Enter your login and card number here: streammax-upgrade.example' } },
-      qs: ['List two red flags.', 'What should you do instead of clicking?', 'Name one habit that protects your accounts.'], a: 'Urgency ("expires today"), asks for login and card, unknown number and odd link · open the real StreamMax app or website yourself, or ask an adult; don\'t click · strong unique passwords, two-step verification, never sharing codes.' },
-    classwork: {
-      A: { title: 'Find the red flags', skill: 'Cybersecurity', instr: 'Write the red flag and what to do.', cols: ['Message', 'Red flag', 'What to do'],
-        rows: [['"Your account closes in 1 hour. Send your code."', 'Urgency + asks for code', 'Don\'t send; check the app yourself'], ['"Free AI tablet! Pay $3 shipping."', 'Too good to be true + payment', 'Ignore and delete; tell an adult'], ['"Don\'t tell your parents, just send gift cards."', 'Secrecy + gift cards', 'Tell a trusted adult right away'],
-          ['AI summary: "Enter your password at this link."', 'Possible prompt injection', 'Don\'t click; close it and ask an adult'], ['"Download Premium AI Free from this file."', 'Unofficial download', 'Use only official app stores']] },
-      B: { title: 'The account warning', skill: 'Critical thinking', scene: { email: { from: 'GameVault Support <support@gamevau1t-help.example>', subject: 'Your account will be deleted in 1 hour', body: 'Hi Jordan,\n\nWe noticed unusual activity on your GameVault account. To keep your 2,400 coins, please confirm your password and the 6-digit code we just texted you within 1 hour.\n\nGameVault Safety Team' } },
-        qs: [['List three clues that this is a scam, even though the writing is perfect.', 3, 'Urgency (1 hour); asks for password and one-time code; look-alike sender address "gamevau1t-help"; threat of losing coins.'], ['What should Jordan do?', 2, 'Not reply or click. Open the GameVault app directly to check, change his password if worried, turn on two-step verification, and tell a trusted adult.']] },
-      C: { title: 'My security plan', skill: 'Safety', instr: 'Answer each question.',
-        items: [['What will you do when a message asks for a code?', 'Never share it; go to the real app or site myself.'], ['How will you get new apps?', 'Only from official app stores, after checking the developer and asking a parent or teacher.'], ['How will you protect your accounts?', 'Strong unique passwords and two-step verification.']] },
-      D: [
-        { q: 'Why can AI make scams harder to spot?', a: ['It writes perfect, personal messages', 'It deletes scams', 'It blocks all email', 'It only writes in code'], c: 0 },
-        { q: 'Which is a red flag?', a: ['"Act within 10 minutes!"', 'A message from your mom about dinner', 'A school website reminder', 'A library due date'], c: 0 },
-        { q: 'Prompt injection is…', a: ['hidden instructions that trick an AI helper', 'a shot at the doctor', 'a strong password', 'a type of keyboard'], c: 0 },
-        { q: 'Two-step verification…', a: ['adds a second check to protect your account', 'shares your password', 'makes passwords shorter', 'turns off apps'], c: 0 }
-      ],
-      reflect: ['Think of a time you or someone you know got a suspicious message. What red flags were there? What would you do now?', 'Answers vary. Look for named red flags and an independent verification step.'],
-      E: { pics: [['🎣📧 A fake message that tries to steal information:', ['phishing', 'privacy', 'format'], 0], ['⏰❗ Pressure to act right now:', ['urgency', 'consent', 'accuracy'], 0]],
-        bank: ['phishing', 'scam', 'urgency', 'two-step verification'], frames: [['A fake message that fishes for my password is ___.', 'phishing'], ['"Act in 5 minutes!" shows ___.', 'urgency'], ['___ adds a code after my password.', 'two-step verification'], ['A trick to steal money is a ___.', 'scam']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Why can AI make scams harder to spot?","a":["It writes perfect, personal messages","It deletes scams","It blocks all email","It only writes in code"],"c":0},
+    {"q":"Which is a red flag?","a":["\"Act within 10 minutes!\"","A message from your mom about dinner","A school website reminder","A library due date"],"c":0},
+    {"q":"Prompt injection is…","a":["hidden instructions that trick an AI helper","a shot at the doctor","a strong password","a type of keyboard"],"c":0},
+    {"q":"Two-step verification…","a":["adds a second check to protect your account","shares your password","makes passwords shorter","turns off apps"],"c":0}
+  ] } }
 });
 AIF.lesson({
   id: '4.4', title: 'Fairness and Rules for AI', tagline: 'Who is responsible when AI makes a big decision?',
@@ -367,43 +271,11 @@ AIF.lesson({
       a: ['Nothing, it\'s only for adults', 'Learn about AI, share ideas with school leaders, and later vote, work and create responsibly', 'Ignore AI', 'Only play games'], c: 1,
       why: 'Students are future voters, workers and builders. Learning and speaking up helps shape fair rules.' }
   ],
-  teacher: {
-    overview: 'Students explore AI in high-stakes decisions and learn four widely shared principles for fair AI: human oversight, transparency, fairness testing and appeal. They analyze scenarios (hiring, school flags, a town plan), discuss accountability ("the computer did it" is not an excuse), and draft their own fair-use rules for AI in a community.',
-    objectives: ['Distinguish low-stakes and high-stakes AI decisions.', 'Explain human oversight, transparency, fairness and appeal.', 'Identify who is accountable for AI decisions.', 'Propose fair rules for an AI use in a community.'],
-    skills: [['Ethics', 'evaluate fairness and accountability'], ['Civic reasoning', 'propose rules for a community'], ['Communication', 'argue for a position with reasons']],
-    csta: ['3A-IC-24', '3A-IC-25', '3A-IC-30'], cte: ['8.0', '5.0', '10.0'],
-    wida: ['sort decision cards as low- or high-stakes with a partner using "This is high-stakes because ___"', 'debate a scenario using "I think it is fair / unfair because ___"', 'write one AI rule for the school using the word bank'],
-    warmup: { title: 'The robot referee', scene: { note: 'Your school replaces game referees with an AI.\nIt calls a foul on your team that you think is wrong.\nWhat would you want to be able to do?' },
-      prompt: 'Discuss with a partner, then share.', reveal: 'You\'d want to know why, and to ask a person to review it. Those are the same ideas we use for fair AI: transparency and appeal.' },
-    teach: [
-      { kicker: 'Big idea', title: 'AI in big decisions', cards: [['Jobs', 'Who gets an interview'], ['Money', 'Who gets a loan'], ['School', 'Who gets flagged or helped'], ['Health', 'Which tests to run']], note: 'Ask: what could go wrong in each?' },
-      { kicker: 'Principles', title: 'Four ideas for fair AI', cards: [['Human oversight', 'A person checks'], ['Transparency', 'People know AI is used'], ['Fairness', 'Tested for all groups'], ['Appeal', 'Ask for a human review']], note: 'Write these four words on the board for the rest of the unit.' },
-      { kicker: 'Accountability', title: 'People are responsible', html: '<p>"The computer did it" is not an excuse.</p><p>Whoever chooses to use AI is accountable for how it is used.</p>', note: 'Use the HireFast email as a case study.' },
-      { kicker: 'Rules', title: 'Rules are being written now', cards: [['Labels', 'Mark AI-made content'], ['Privacy', 'Protect people\'s data'], ['Bias tests', 'Check fairness'], ['Humans in charge', 'For high-stakes decisions']], note: 'Students draft one class AI rule.' }
-    ],
-    guided: { title: 'Which principle is missing?', items: [['"The AI decided. No appeals."', 'Appeal'], ['"We didn\'t tell parents we used AI."', 'Transparency'], ['"No one checks the AI\'s grades."', 'Human oversight'], ['"We only tested it on one group."', 'Fairness']] },
-    misconceptions: ['"AI decisions are automatically fair because computers don\'t have feelings." AI can be biased from its data.', '"If the AI decides, nobody is responsible." People who use AI are accountable.', '"AI rules are only for experts." Everyone affected by AI has a voice.'],
-    career: 'AI policy analysts, ethicists, lawyers and auditors check AI systems for fairness and help write rules. Many companies now have responsible AI teams.',
-    exit: { scene: { note: 'A store uses AI to decide which customers get discounts.\nCustomers are not told. Nobody checks the results.' },
-      qs: ['Which fair-AI principles are missing?', 'Who is accountable if the AI is unfair?', 'Write one rule that would make this fairer.'], a: 'Transparency and human oversight (and maybe fairness testing and appeal) · the store that chose to use the AI · e.g., tell customers AI is used, have staff review results, test for fairness, let customers ask for a review.' },
-    classwork: {
-      A: { title: 'Rate the AI decision', skill: 'Ethics', instr: 'Decide if each decision is high-stakes, and name one rule it needs.', cols: ['AI decision', 'High-stakes?', 'Rule it needs'],
-        rows: [['Suggesting the next video', 'No', 'Let users reset recommendations'], ['Choosing who gets a scholarship', 'Yes', 'Human review + appeal'], ['Flagging students who might need tutoring', 'Yes', 'Teacher reviews; families informed'],
-          ['Picking a phone wallpaper', 'No', 'None needed'], ['Deciding who can rent an apartment', 'Yes', 'Fairness testing + transparency + appeal']] },
-      B: { title: 'The rejection email', skill: 'Civic reasoning', scene: { email: { from: 'HireFast AI', to: 'Applicant', subject: 'Application result', body: 'Our AI system has rejected your application.\nNo reason is available.\nThis decision is final.' } },
-        qs: [['Which fair-AI principles does this email break? Explain.', 3, 'Transparency (no reason given), appeal (decision is final), and likely human oversight (no person reviewed it). It may also not be tested for fairness.'], ['Rewrite the email so it follows fair-AI principles.', 2, 'Example: "Our team used an AI tool to help review applications, and a person reviewed the result. Here is the main reason: ___. If you think there is a mistake, you can request a human review here."']] },
-      C: { title: 'Write a school AI rule', skill: 'Communication', instr: 'Write a rule for each situation.',
-        items: [['AI helps grade quizzes', 'Example: A teacher checks AI grades, and students can ask for a review.'], ['AI suggests which students need extra help', 'Example: Teachers make the final choice, and families are told AI was used.'], ['Students make AI images for projects', 'Example: Label AI images and never make images of real people without consent.']] },
-      D: [
-        { q: 'Which decision is high-stakes?', a: ['Picking a song', 'Who gets a loan', 'Choosing a sticker', 'Suggesting a game'], c: 1 },
-        { q: 'Human oversight means…', a: ['a person checks AI decisions', 'AI works alone', 'nobody looks', 'AI is hidden'], c: 0 },
-        { q: 'Who is accountable for an AI tool\'s decisions?', a: ['The AI', 'The people or organization using it', 'No one', 'The internet'], c: 1 },
-        { q: 'Appeal means…', a: ['asking for a decision to be reviewed', 'a fruit peel', 'deleting an app', 'a type of AI'], c: 0 }
-      ],
-      reflect: ['Should AI ever make a high-stakes decision with no human checking? Explain your opinion with a reason.', 'Answers vary. Look for a clear opinion with a reason linked to oversight, fairness, transparency or appeal.'],
-      E: { pics: [['🧑‍⚖️🤖 A person checks what the AI decides:', ['human oversight', 'deepfake', 'token'], 0], ['📣🔁 Asking for a decision to be reviewed:', ['appeal', 'upload', 'predict'], 0]],
-        bank: ['human oversight', 'transparency', 'accountable', 'appeal'], frames: [['A teacher checking AI grades is ___.', 'human oversight'], ['Telling people AI is used shows ___.', 'transparency'], ['The company is ___ for its AI.', 'accountable'], ['I can ___ if I think the decision is wrong.', 'appeal']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which decision is high-stakes?","a":["Picking a song","Who gets a loan","Choosing a sticker","Suggesting a game"],"c":1},
+    {"q":"Human oversight means…","a":["a person checks AI decisions","AI works alone","nobody looks","AI is hidden"],"c":0},
+    {"q":"Who is accountable for an AI tool's decisions?","a":["The AI","The people or organization using it","No one","The internet"],"c":1},
+    {"q":"Appeal means…","a":["asking for a decision to be reviewed","a fruit peel","deleting an app","a type of AI"],"c":0}
+  ] } }
 });
 })(typeof window !== "undefined" ? window.AIF : globalThis.AIF);

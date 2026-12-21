@@ -68,44 +68,12 @@ CSPC.lesson({
       no: { 2: '9 + 6 = 15, which is 1111. That still fits in 4 bits.' },
       why: '4 bits store 0 to 15. 12 + 5 = 17, which needs 5 bits, so it overflows. The other sums are 15 or less.' }
   ],
-  teacher: {
-    overview: 'Students learn that all data in a computer is stored as bits, and that the meaning of the bits depends on how a program interprets them. They practice binary place value, convert between binary and decimal, find how many values n bits can represent, and explain overflow and roundoff errors. They finish with how analog data such as sound is sampled to become digital, and the tradeoff between quality and file size.',
-    objectives: ['Explain that bits can represent numbers, characters, colors and more depending on interpretation.', 'Convert numbers between binary and decimal.', 'Calculate how many values can be represented with n bits (2^n) and how many bits are needed for a set of values.',
-      'Explain overflow and roundoff errors and give an example of each.', 'Describe how sampling turns analog data into digital data, and the quality versus size tradeoff.'],
-    skills: [['Data representation', 'convert between binary and decimal and explain what bits represent'], ['Code analysis', 'predict when a fixed number of bits causes an error'], ['Computing innovations', 'explain how sound and images become digital data']],
-    csta: ['3A-DA-09', '3A-CS-01'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['explain a binary conversion step by step to a partner using "first, then, so"', 'use the frame "With ___ bits you can store ___ values"', 'label a place value chart with key words (bit, byte, place value)'],
-    warmup: { title: 'Light switch code', scene: { note: 'You have 3 light switches. Each one is ON or OFF.\nHow many different patterns can you make?\nCould you use the patterns to send a secret number to a friend?' },
-      prompt: 'List as many switch patterns as you can. How many did you find?', reveal: '3 switches make 8 patterns (2 × 2 × 2). Computers use the same idea: each bit is a switch, and n bits give 2^n patterns.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Bits can mean anything', html: '<p>A <b>bit</b> is a 0 or 1. A <b>byte</b> is 8 bits.</p><p>The same bits can be a number, a letter, or a color. The program decides. That is <b>abstraction</b>.</p>', note: 'Show 01000001 and ask: what is this? Then reveal 65, the letter A, and a dark red color component.' },
-      { kicker: 'Place value', title: 'Binary to decimal', cards: [['Places', '128 64 32 16 8 4 2 1'], ['Binary to decimal', 'Add the places that have a 1'], ['Decimal to binary', 'Biggest place that fits, subtract, repeat'], ['Example', '101101 = 32 + 8 + 4 + 1 = 45']], note: 'Do three conversions together on the board, then have pairs race on two more.' },
-      { kicker: 'Limits', title: 'How many values?', cards: [['n bits', '2^n different values'], ['8 bits', '256 values: 0 to 255'], ['Overflow', 'The result needs more bits than you have'], ['Roundoff', 'Real numbers stored as close approximations']], note: 'AP questions often ask how many bits are needed, or what happens when one more bit is added (the number of values doubles).' },
-      { kicker: 'Analog to digital', title: 'Sampling', cards: [['Analog', 'Smooth and continuous, like sound waves'], ['Sample', 'Measure the value at regular times'], ['More samples, more bits', 'Closer to the original'], ['Tradeoff', 'Better quality = bigger file']], note: 'Draw a wave and mark sample points. Connect them with straight lines to show why the digital copy is an approximation.' }
-    ],
-    guided: { title: 'Convert together', items: [['0101', '5'], ['1100', '12'], ['decimal 9', '1001'], ['decimal 30 (5 bits)', '11110']] },
-    misconceptions: ['"Adding 1 bit adds 1 value." Each bit doubles the number of values.', '"Bits always mean a number." The same bits can be a number, a letter or a color depending on the program.', '"Digital copies are perfect." Sampled analog data is always an approximation of the original.'],
-    career: 'Audio engineers choose sampling rates and bit depths for music and podcasts, and embedded systems engineers pick how many bits sensors and counters use so they never overflow.',
-    exit: { scene: { note: 'A counter uses 3 bits.\nIt shows 111.' },
-      qs: ['What decimal number is 111?', 'What happens if the counter adds 1?', 'How many values could the counter store with 4 bits?'], a: '7 · overflow: 8 needs 4 bits, so the stored value is wrong (often 000) · 16' },
-    classwork: {
-      A: { title: 'Binary and decimal', skill: 'Data representation', instr: 'Fill in the missing column. Show the place values you used.', cols: ['Binary', 'Decimal', 'Place values used'],
-        rows: [['0110', '6', '4 + 2'], ['1001', '9', '8 + 1'], ['10000', '16', '16'], ['11010', '26', '16 + 8 + 2'], ['111111', '63', '32 + 16 + 8 + 4 + 2 + 1']] },
-      B: { title: 'Enough bits?', skill: 'Data representation', scene: { note: 'A club gives each member a member number stored in binary.\nThis year the club has 100 members. Next year it may have 300.' },
-        qs: [['What is the fewest bits needed for 100 members? Explain.', 2, '7 bits, because 6 bits give only 64 values and 7 bits give 128 values.'], ['Will that be enough next year? If not, how many bits are needed and what could go wrong if the club does not change?', 3, 'No. 300 members need 9 bits (8 bits give 256, 9 bits give 512). If the club keeps 7 bits, new numbers would overflow and members could get wrong or repeated numbers.']] },
-      C: { title: 'Name the error', skill: 'Code analysis', instr: 'Write overflow, roundoff, or no error, and explain why.',
-        items: [['A 4-bit counter at 15 adds 1.', 'Overflow: 16 needs 5 bits.'], ['A program stores 1/3 and later displays 0.3333333.', 'Roundoff: 1/3 cannot be stored exactly.'], ['An 8-bit score goes from 100 to 101.', 'No error: 101 fits in 8 bits (0 to 255).']] },
-      D: [
-        { q: 'What is the decimal value of binary 1110?', a: ['7', '12', '14', '1110'], c: 2 },
-        { q: 'A system uses 5 bits to store values. How many different values can it represent?', a: ['5', '10', '25', '32'], c: 3 },
-        { q: 'Which of the following best explains why a song recorded digitally is not an exact copy of the live sound?', a: ['Computers cannot store sound', 'The sound is sampled at separate moments and each sample uses a limited number of bits', 'Digital files are always compressed', 'Speakers change the sound'], c: 1 },
-        { q: 'A program uses 3 bits to count from 0. What happens after it reaches 7 and adds 1?', a: ['It shows 8', 'An overflow error occurs', 'A roundoff error occurs', 'It adds a bit automatically'], c: 1 }
-      ],
-      reflect: ['Where else do you see a small number of choices combined to make many patterns (for example, a lock with dials)?', 'Answers vary. Look for the idea that each extra choice multiplies the number of patterns.'],
-      E: { pics: [['💡⚫ One 0 or 1 is called a…', ['bit', 'byte', 'file'], 0], ['🔢 8 bits together make a…', ['byte', 'bit', 'list'], 0]],
-        bank: ['bits', 'double', 'overflow', 'sampling'], frames: [['Computers store all data as ___.', 'bits'], ['Each extra bit will ___ the number of values.', 'double'], ['A number that is too big for its bits causes ___.', 'overflow'], ['Turning sound into bits uses ___.', 'sampling']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is the decimal value of binary 1110?","a":["7","12","14","1110"],"c":2},
+    {"q":"A system uses 5 bits to store values. How many different values can it represent?","a":["5","10","25","32"],"c":3},
+    {"q":"Which of the following best explains why a song recorded digitally is not an exact copy of the live sound?","a":["Computers cannot store sound","The sound is sampled at separate moments and each sample uses a limited number of bits","Digital files are always compressed","Speakers change the sound"],"c":1},
+    {"q":"A program uses 3 bits to count from 0. What happens after it reaches 7 and adds 1?","a":["It shows 8","An overflow error occurs","A roundoff error occurs","It adds a bit automatically"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '2.2', title: 'Data Compression', tagline: 'Lossless and lossy compression, and the tradeoffs between them',
@@ -167,43 +135,12 @@ CSPC.lesson({
       a: ['Lossy compression, because it gives the smallest files', 'Lossless compression, because it reduces size while allowing the exact originals to be rebuilt', 'Delete half of the images', 'Store only the file names'], c: 1,
       why: 'The requirement to rebuild the full original quality rules out lossy compression. Lossless saves space and still restores every image exactly.' }
   ],
-  teacher: {
-    overview: 'Students learn why data is compressed and how compression uses patterns and repetition to save bits. They encode and decode with run-length encoding, compare lossless and lossy compression, and practice the AP skill of choosing a compression method based on the situation: exact data versus the smallest size.',
-    objectives: ['Explain why compression is used (storage and transmission).', 'Encode and decode data with run-length encoding.', 'Compare lossless and lossy compression.', 'Choose an appropriate compression type for a scenario and justify the tradeoff.', 'Explain why the amount of compression depends on the data.'],
-    skills: [['Data representation', 'encode and decode data with a simple compression method'], ['Computational solution design', 'choose lossless or lossy compression for a purpose'], ['Computing innovations', 'explain how compression makes streaming and sharing possible']],
-    csta: ['3A-DA-09', '3A-DA-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['compare lossless and lossy with a partner using "both ... but ..."', 'use the frame "I would choose ___ because ___"', 'match pictures (photo, document, song) to the right compression type'],
-    warmup: { title: 'Shorter message', scene: { note: 'Text this to a friend using as few characters as possible:\n"YESSSSSSSSSS!!!!!!!! See you at 3 3 3 3 3."' },
-      prompt: 'Write the shortest version that your friend could still understand exactly.', reveal: 'Shortcuts like "YES x10" work because the message repeats. Compression finds repeated patterns and stores them in fewer bits.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Compression', html: '<p><b>Compression</b> uses fewer bits for the same data by finding <b>patterns</b>.</p><p>Smaller files mean less storage and <b>faster sending</b>.</p>', note: 'Ask: why does a 2-hour movie stream on a phone at all? Compression.' },
-      { kicker: 'Lossless', title: 'Run-length encoding', cards: [['Idea', 'Replace runs with a count'], ['Encode', 'AAAABBB → 4A3B'], ['Decode', '2X3Y → XXYYY'], ['Result', 'Exact original every time']], note: 'Have students encode a row of pixel colors from a simple drawing.' },
-      { kicker: 'Lossy', title: 'Throw away details', cards: [['Idea', 'Remove details people barely notice'], ['Result', 'Much smaller files'], ['Cost', 'Original cannot be fully restored'], ['Examples', 'Photos, music, streaming video']], note: 'Show the same photo at high and low quality side by side.' },
-      { kicker: 'Choose', title: 'Which one?', cards: [['Lossless', 'Text, code, records, medical images'], ['Lossy', 'Streaming, sharing, phone storage'], ['Ask', 'Must it be exact? Then lossless'], ['Ask', 'Is size or speed most important? Then lossy']], note: 'AP questions describe a situation. The key words are "exact original" (lossless) or "smallest size, some loss ok" (lossy).' }
-    ],
-    guided: { title: 'Encode or decode', items: [['RRRRGGB', '4R2G1B'], ['5A1B2A', 'AAAAABAA'], ['A legal contract', 'Lossless'], ['Videos for a slow phone connection', 'Lossy']] },
-    misconceptions: ['"Lossy means low quality." Lossy can look almost perfect; it just cannot be undone exactly.', '"Compression always makes files smaller." Data with no patterns may not shrink, and run-length encoding can even make it longer.', '"You can get the original back from a lossy file by saving at high quality." The removed details are gone for good.'],
-    career: 'Video streaming engineers and game developers tune compression so movies and games look good while loading fast on slow connections.',
-    exit: { scene: { note: 'Encode: WWWWBBWWWW' },
-      qs: ['Write the run-length encoding.', 'Is run-length encoding lossless or lossy?', 'Name one file that should use lossless compression.'], a: '4W2B4W · lossless · any file that must be exact, for example a document, code or bank records' },
-    classwork: {
-      A: { title: 'Encode and decode', skill: 'Data representation', instr: 'Fill in the missing column using run-length encoding.', cols: ['Original', 'Encoded'],
-        rows: [['AAABBBBCC', '3A4B2C'], ['XXXXXXXX', '8X'], ['MMNNNNNNO', '2M6N1O'], ['GGGGRR', '4G2R'], ['ABBBBBBBBB', '1A9B']] },
-      B: { title: 'Choose for the client', skill: 'Computational solution design', scene: { note: 'A school website will host:\n1) a gallery of 500 sports photos for parents to view on phones\n2) the official PDF report cards for every student' },
-        qs: [['Which compression would you use for the photo gallery? Explain the tradeoff.', 2, 'Lossy, because the photos load faster on phones and take less space, and losing a little detail is fine for viewing.'], ['Which compression would you use for the report cards? Explain.', 2, 'Lossless, because every grade and word must be exact; no information can be lost.']] },
-      C: { title: 'True or false? Fix it', skill: 'Data representation', instr: 'Write true or false. If false, rewrite it so it is true.',
-        items: [['Lossy compression can always be undone exactly.', 'False. Lossy removes data, so the exact original cannot be restored.'], ['Data with many repeated patterns usually compresses well.', 'True.'], ['Lossless compression always gives the smallest possible file.', 'False. Lossy usually gives smaller files; lossless keeps all the data.']] },
-      D: [
-        { q: 'Which of the following is an advantage of lossless compression over lossy compression?', a: ['It always makes smaller files', 'It allows the original data to be restored exactly', 'It works only on images', 'It removes details that people cannot see'], c: 1 },
-        { q: 'Which data is most likely to be reduced a lot by run-length encoding?', a: ['A random password', 'An image that is mostly one solid color', 'A list of different names', 'A text with no repeated letters in a row'], c: 1 },
-        { q: 'A music service wants songs to download quickly and does not need the exact original audio. Which is most appropriate?', a: ['Lossless compression', 'Lossy compression', 'No compression', 'Encryption'], c: 1 },
-        { q: 'What is the run-length encoding of BBBBBAA?', a: ['5B2A', 'B5A2', '7BA', 'BA'], c: 0 }
-      ],
-      reflect: ['Have you ever noticed a blurry video or a blocky photo online? Why do you think the app chose lossy compression?', 'Answers vary. Look for the tradeoff: smaller files that load faster, at the cost of some quality.'],
-      E: { pics: [['📄✅ A document that must be exact should use…', ['lossless', 'lossy', 'no file'], 0], ['🎬📱 Streaming video on a phone usually uses…', ['lossy', 'lossless', 'binary only'], 0]],
-        bank: ['smaller', 'lossless', 'lossy', 'patterns'], frames: [['Compression makes files ___.', 'smaller'], ['___ compression keeps every bit of the original.', 'lossless'], ['___ compression throws away some details.', 'lossy'], ['Compression works by finding ___ in data.', 'patterns']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following is an advantage of lossless compression over lossy compression?","a":["It always makes smaller files","It allows the original data to be restored exactly","It works only on images","It removes details that people cannot see"],"c":1},
+    {"q":"Which data is most likely to be reduced a lot by run-length encoding?","a":["A random password","An image that is mostly one solid color","A list of different names","A text with no repeated letters in a row"],"c":1},
+    {"q":"A music service wants songs to download quickly and does not need the exact original audio. Which is most appropriate?","a":["Lossless compression","Lossy compression","No compression","Encryption"],"c":1},
+    {"q":"What is the run-length encoding of BBBBBAA?","a":["5B2A","B5A2","7BA","BA"],"c":0}
+  ] } }
 });
 CSPC.lesson({
   id: '2.3', title: 'Extracting Information from Data', tagline: 'Patterns, metadata, cleaning data, bias and correlation',
@@ -266,43 +203,12 @@ CSPC.lesson({
       a: ['Delete the whole data set and start over', 'Clean the data: deal with missing readings and convert all temperatures to the same unit', 'Assume the missing readings are zero', 'Report the trend immediately'], c: 1,
       why: 'Data cleaning makes the data complete and consistent. Mixing Fahrenheit and Celsius or treating missing values as zero would produce wrong trends.' }
   ],
-  teacher: {
-    overview: 'Students learn how data becomes information when people (with help from programs) find patterns and trends. They distinguish data from metadata, practice cleaning messy data, and examine the limits of data: biased samples, correlation without causation, and the scalability challenges of very large data sets. The lesson sets up the AP skill of judging what a data set can and cannot tell us.',
-    objectives: ['Distinguish data from metadata and explain how metadata is used.', 'Identify data that needs cleaning and describe how to clean it.', 'Find a pattern or trend in a small data set.', 'Explain why correlation does not prove causation.', 'Describe how bias in data collection affects conclusions, and why large data sets raise scalability challenges.'],
-    skills: [['Data analysis', 'find patterns and draw careful conclusions from data'], ['Responsible computing', 'recognize bias and privacy risks in data'], ['Data representation', 'explain what metadata is and how it is used']],
-    csta: ['3A-DA-11', '3A-DA-12', '3A-IC-29'], cte: ['5.0', '10.0', '8.0'],
-    wida: ['describe a trend in a table using "as ___ goes up, ___ goes up"', 'sort photo details into data and metadata with picture cards', 'explain correlation versus causation using the frame "___ and ___ go together, but ___ might be the real cause"'],
-    warmup: { title: 'What does it tell us?', scene: { table: [['Lunch line', 'Minutes waited'], ['Pizza', '14'], ['Salad', '3'], ['Tacos', '11'], ['Sandwich', '5']] },
-      prompt: 'Write two facts you can learn from this table, and one question it cannot answer.', reveal: 'The table shows pizza and tacos have the longest waits (information). It cannot tell us why, or whether students like pizza best. Data has limits.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Data to information', html: '<p><b>Data</b> = raw facts. <b>Information</b> = what we learn from them.</p><p>Programs help find <b>patterns and trends</b> in huge data sets.</p>', note: 'Use the warm-up table to name one piece of data and one piece of information.' },
-      { kicker: 'Data about data', title: 'Metadata', cards: [['Photo data', 'The pixels'], ['Photo metadata', 'Date, location, camera, size'], ['Uses', 'Organize, search, sort'], ['Risk', 'Can reveal private details like location']], note: 'Have students check the details of a photo on a phone (with location off) to see real metadata.' },
-      { kicker: 'Messy data', title: 'Cleaning', cards: [['Different formats', '"SD" and "San Diego" become one value'], ['Missing values', 'Remove or ask again'], ['Duplicates', 'Remove repeats'], ['Goal', 'Uniform data with the same meaning']], note: 'Show a short messy list and clean it together.' },
-      { kicker: 'Be careful', title: 'Limits of data', cards: [['Bias', 'An unfair sample gives unfair conclusions; more biased data does not help'], ['Correlation', 'Going together is not the same as causing'], ['Scalability', 'Huge data may need more computers'], ['Ask', 'Who is missing from this data?']], note: 'AP questions often give a correlation and ask which conclusion is supported. The safe answer avoids claiming a cause.' }
-    ],
-    guided: { title: 'Data, metadata or needs cleaning?', items: [['The words in an essay', 'Data'], ['The essay\'s author and word count', 'Metadata'], ['Ages entered as "15", "fifteen", "15 yrs"', 'Needs cleaning'], ['A song\'s length', 'Metadata']] },
-    misconceptions: ['"More data always means better conclusions." More data from a biased sample is still biased.', '"If two things go up together, one causes the other." Correlation does not prove causation.', '"Changing metadata changes the file\'s content." Metadata describes the data; it is not the data itself.'],
-    career: 'Data analysts and data scientists clean and explore data for schools, hospitals, sports teams and businesses, and they must explain clearly what the data does and does not show.',
-    exit: { scene: { note: 'Students who eat breakfast have higher test scores.' },
-      qs: ['Does this prove breakfast causes higher scores? Why or why not?', 'Name one piece of metadata for a test score file.', 'Give one example of data that needs cleaning.'], a: 'No, correlation is not causation; another factor such as sleep or support at home could explain both · for example the date, the teacher or the file size · for example mixed formats, blanks or duplicates' },
-    classwork: {
-      A: { title: 'Data or metadata?', skill: 'Data representation', instr: 'Write data or metadata for each item, and explain.', cols: ['Item', 'Data or metadata?', 'Why'],
-        rows: [['The text of a text message', 'Data', 'It is the message itself'], ['The time the message was sent', 'Metadata', 'It describes the message'], ['The sender\'s phone number', 'Metadata', 'It describes who sent it'], ['The frames of a video', 'Data', 'They are the video itself'], ['The video\'s length', 'Metadata', 'It describes the video']] },
-      B: { title: 'Read the data', skill: 'Data analysis', scene: { table: [['Month', 'Hot chocolate sold', 'Flu cases at school'], ['Sep', '20', '2'], ['Nov', '75', '9'], ['Jan', '140', '18'], ['Mar', '60', '7']] },
-        qs: [['Describe the pattern in this data.', 2, 'Hot chocolate sales and flu cases rise and fall together: both are highest in January and lowest in September.'], ['Does hot chocolate cause the flu? Explain using the words correlation and causation.', 3, 'No. The two are correlated, but that does not prove causation. Cold weather is a likely cause of both: people buy more hot drinks and the flu spreads more in winter.']] },
-      C: { title: 'Spot the problem', skill: 'Responsible computing', instr: 'Name the problem with each data plan and how to fix it.',
-        items: [['To learn what all students want for lunch, survey only the basketball team.', 'Biased sample; survey students from all grades and groups.'], ['A list of states includes "CA", "Calif." and "California".', 'Needs cleaning; change all to one format.'], ['A class posts photos online with location tags on.', 'Metadata can reveal private locations; turn off location tags.']] },
-      D: [
-        { q: 'Which of the following is an example of metadata?', a: ['The words in a book', 'The date a document was last changed', 'The notes in a song', 'The pixels of an image'], c: 1 },
-        { q: 'A study finds that people who own more books earn more money. Which statement is best supported?', a: ['Buying books will raise your income', 'Owning books and income are correlated', 'High income causes people to buy books', 'Books and income have no relationship'], c: 1 },
-        { q: 'Why do data scientists clean data before analyzing it?', a: ['To make the file larger', 'To make the data complete and consistent so results are accurate', 'To add bias', 'To compress it'], c: 1 },
-        { q: 'Which problem is most likely when a data set is collected from only one group of people?', a: ['Overflow', 'Bias', 'Lossless compression', 'Roundoff'], c: 1 }
-      ],
-      reflect: ['What is one claim you have seen online that confused correlation with causation?', 'Answers vary. Look for a correct explanation of a possible third factor.'],
-      E: { pics: [['📷📅 The date a photo was taken is…', ['metadata', 'pixels', 'a bit'], 0], ['🧹📊 Fixing messy data is called data…', ['cleaning', 'compression', 'binary'], 0]],
-        bank: ['metadata', 'pattern', 'clean', 'causation'], frames: [['Data about data is called ___.', 'metadata'], ['We look for a ___ in the data.', 'pattern'], ['We ___ the data before we use it.', 'clean'], ['Correlation is not ___.', 'causation']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following is an example of metadata?","a":["The words in a book","The date a document was last changed","The notes in a song","The pixels of an image"],"c":1},
+    {"q":"A study finds that people who own more books earn more money. Which statement is best supported?","a":["Buying books will raise your income","Owning books and income are correlated","High income causes people to buy books","Books and income have no relationship"],"c":1},
+    {"q":"Why do data scientists clean data before analyzing it?","a":["To make the file larger","To make the data complete and consistent so results are accurate","To add bias","To compress it"],"c":1},
+    {"q":"Which problem is most likely when a data set is collected from only one group of people?","a":["Overflow","Bias","Lossless compression","Roundoff"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '2.4', title: 'Using Programs with Data', tagline: 'Filter, sort, combine, transform and visualize data',
@@ -370,42 +276,11 @@ CSPC.lesson({
       a: ['Which station is the most common starting point?', 'What time of day has the most trips?', 'How long is the average trip?', 'How old are the riders?'], c: 3,
       why: 'The data includes stations, times and lengths, but nothing about the riders\' ages, so that question cannot be answered from this data.' }
   ],
-  teacher: {
-    overview: 'Students use programs to turn data into answers. They practice the common processing steps (filter, sort, transform, combine and visualize), trace short AP-style pseudocode that filters and transforms lists, choose a chart that fits the question, and learn that data analysis is iterative. They also practice the AP skill of deciding which questions a given data set can and cannot answer.',
-    objectives: ['Identify filtering, sorting, transforming and combining in a data task.', 'Trace pseudocode that filters or transforms a list.', 'Choose an appropriate visualization for a question.', 'Plan the steps to answer a question with data.', 'Decide whether a data set contains the information needed to answer a question.'],
-    skills: [['Data analysis', 'process data with programs to answer questions'], ['Code analysis', 'trace programs that filter and transform lists'], ['Computational solution design', 'plan the steps to answer a question with data']],
-    csta: ['3A-DA-11', '3A-DA-12', '3A-AP-14'], cte: ['5.0', '4.0', '10.0'],
-    wida: ['describe each data step with an action verb (filter, sort, transform) and an example', 'use the frame "I chose a ___ chart because ___"', 'explain a code trace to a partner, one line at a time'],
-    warmup: { title: 'Find it fast', scene: { note: 'A store has a list of 50,000 sales.\nThe manager asks:\n"Which sales were over $100 last weekend?"' },
-      prompt: 'Write the steps you would take to answer the manager. Could you do it by hand?', reveal: 'You would filter by date and by amount, then maybe sort by price. By hand it would take days; a program can do it in seconds.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Programs process data', cards: [['Filter', 'Keep rows that match'], ['Sort', 'Put in order'], ['Transform', 'Change every value'], ['Combine', 'Join data sources']], note: 'Act it out: students holding cards with numbers. Filter = only even numbers stay standing. Sort = line up. Transform = everyone doubles their number.' },
-      { kicker: 'In code', title: 'Filter a list', html: '<p>Loop through the list, check a condition, and <b>APPEND</b> the values you keep to a new list.</p><p>To <b>transform</b>, append a changed value, like <code>p * 2</code>.</p>', note: 'Trace the hot-days program from the Learn page on the board with a short list.' },
-      { kicker: 'Show it', title: 'Pick the right chart', cards: [['Line graph', 'Change over time'], ['Bar chart', 'Compare groups'], ['Map', 'Where things happen'], ['Outliers', 'Charts make strange values stand out']], note: 'Show one data set drawn three ways and ask which one answers the question best.' },
-      { kicker: 'Keep going', title: 'Iterative and human', cards: [['Iterative', 'Answers lead to new questions'], ['Programs', 'Fast with huge data'], ['People', 'Choose questions, judge fairness'], ['Check', 'Can this data answer the question?']], note: 'AP questions often ask which question cannot be answered with the given data. Look for information that is not in the columns.' }
-    ],
-    guided: { title: 'Name the step', items: [['Keep only Saturday games', 'Filter'], ['Change all heights from inches to centimeters', 'Transform'], ['Rank players by points', 'Sort'], ['Match player IDs to team rosters', 'Combine']] },
-    misconceptions: ['"Filtering changes the values." Filtering only keeps or removes rows; transforming changes values.', '"The chart type does not matter." The wrong chart can hide the pattern you are looking for.', '"A program can answer any question about the data." It can only use the information that was collected.'],
-    career: 'Business analysts, sports statisticians and public health workers filter, chart and combine data every day to make decisions.',
-    exit: { scene: { code: 'nums ← [3, 9, 4, 12]\nout ← []\nFOR EACH n IN nums\n{\n   IF (n > 4)\n   {\n      APPEND(out, n)\n   }\n}\nDISPLAY(out)' },
-      qs: ['What does the program display?', 'Is this filtering or transforming?', 'Which chart would show test scores over a semester?'], a: '[9, 12] · filtering · a line graph' },
-    classwork: {
-      A: { title: 'Which step?', skill: 'Data analysis', instr: 'Name the step (filter, sort, transform, combine or visualize) and explain.', cols: ['Task', 'Step', 'Why'],
-        rows: [['Show only movies rated PG', 'Filter', 'Keeps rows that match a condition'], ['Change all times from minutes to hours', 'Transform', 'Changes every value'], ['List teams from most wins to fewest', 'Sort', 'Puts rows in order'], ['Draw a bar chart of votes per candidate', 'Visualize', 'Shows the data as a chart'], ['Join a class list with a library checkout list by student ID', 'Combine', 'Joins two data sources']] },
-      B: { title: 'Trace the program', skill: 'Code analysis', scene: { code: 'temps ← [72, 95, 88, 101, 90]\nhot ← []\nFOR EACH t IN temps\n{\n   IF (t ≥ 90)\n   {\n      APPEND(hot, t)\n   }\n}\nDISPLAY(hot)' },
-        qs: [['What does the program display?', 1, '[95, 101, 90]'], ['Change the program so it displays every temperature converted to Celsius instead. Write the new line inside the loop.', 2, 'Remove the IF and use APPEND(hot, (t - 32) * 5 / 9), so every value is transformed.']] },
-      C: { title: 'Can this data answer it?', skill: 'Data analysis', instr: 'The data has: book title, author, checkout date, return date. Write yes or no and explain.',
-        items: [['Which book was checked out most often?', 'Yes: count checkouts per title.'], ['How long do students usually keep a book?', 'Yes: subtract checkout date from return date.'], ['Did students enjoy the book?', 'No: there is no rating or opinion data.']] },
-      D: [
-        { q: 'A program keeps only the songs longer than 3 minutes from a playlist. What is this called?', a: ['Sorting', 'Filtering', 'Compressing', 'Combining'], c: 1 },
-        { q: 'Which visualization best shows how a city\'s population changed from 1950 to 2020?', a: ['A line graph', 'A list of names', 'A single number', 'A photo of the city'], c: 0 },
-        { q: 'A program multiplies every price in a list by 1.1 to add tax. What kind of processing is this?', a: ['Filtering', 'Transforming', 'Sorting', 'Cleaning'], c: 1 },
-        { q: 'A data set lists each student\'s ID, grade and lunch choice. Which question can it answer?', a: ['Which lunch is most popular in each grade', 'How tall each student is', 'Why students choose their lunch', 'What students eat at home'], c: 0 }
-      ],
-      reflect: ['What question about your school would you like to answer with data? What data would you need?', 'Answers vary. Look for a clear question and matching data that could realistically be collected.'],
-      E: { pics: [['🔍 Keeping only the rows you need is…', ['filtering', 'sorting', 'binary'], 0], ['📈 A line graph is best for change over…', ['time', 'color', 'names'], 0]],
-        bank: ['filter', 'sort', 'chart', 'question'], frames: [['I ___ the data to keep only grade 9.', 'filter'], ['I ___ the scores from high to low.', 'sort'], ['A ___ helps people see patterns.', 'chart'], ['Each answer can lead to a new ___.', 'question']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A program keeps only the songs longer than 3 minutes from a playlist. What is this called?","a":["Sorting","Filtering","Compressing","Combining"],"c":1},
+    {"q":"Which visualization best shows how a city's population changed from 1950 to 2020?","a":["A line graph","A list of names","A single number","A photo of the city"],"c":0},
+    {"q":"A program multiplies every price in a list by 1.1 to add tax. What kind of processing is this?","a":["Filtering","Transforming","Sorting","Cleaning"],"c":1},
+    {"q":"A data set lists each student's ID, grade and lunch choice. Which question can it answer?","a":["Which lunch is most popular in each grade","How tall each student is","Why students choose their lunch","What students eat at home"],"c":0}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSPC : globalThis.CSPC);

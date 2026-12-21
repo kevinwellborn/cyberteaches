@@ -62,42 +62,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: Which of the following best explains how data is sent between two devices on the Internet?', a: ['The data travels as one piece along a single fixed wire between the devices', 'The data is broken into packets that may take different paths and arrive out of order, and is reassembled by the receiver', 'The data is stored on the World Wide Web until the receiver asks for it', 'The data is copied to every device on the Internet'], c: 1,
       why: 'Packet switching sends pieces independently along available paths. The receiving device reorders and reassembles them.' }
   ],
-  teacher: {
-    overview: 'Students build a working model of the Internet: a network of networks where data is split into packets, routed along different paths and reassembled. They learn what protocols are and the jobs of IP, TCP, UDP and HTTP, define bandwidth, and separate the Internet (the network) from the World Wide Web (a system that uses it).',
-    objectives: ['Define computing device, computer network and the Internet.', 'Explain how packets and routing move data.', 'Describe the jobs of IP, TCP, UDP and HTTP.', 'Define bandwidth.', 'Distinguish the Internet from the World Wide Web.'],
-    skills: [['Computing innovations', 'explain how the Internet works'], ['Abstraction in program development', 'describe the layers of protocols as abstractions'], ['Responsible computing', 'explain why open standards matter']],
-    csta: ['3A-NI-04', '3B-NI-03', '3A-CS-01'], cte: ['10.0', '4.0', '2.0'],
-    wida: ['sequence the journey of a packet with "first, next, then, finally"', 'match protocol names to their jobs with cards', 'use the frame "The Internet is ___, but the Web is ___"'],
-    warmup: { title: 'Pass the note', scene: { note: 'You must send a long message across the room.\nRule: each person can pass only one small slip of paper at a time,\nand slips may be passed along any row.' },
-      prompt: 'What would you write on each slip so your friend can rebuild the message?', reveal: 'Who it is for, who sent it, and a number like "2 of 5". Packets carry the same metadata so the receiver can put the message back together.' },
-    teach: [
-      { kicker: 'Big idea', title: 'A network of networks', html: '<p>The <b>Internet</b> connects millions of networks with <b>open protocols</b>.</p><p>It is <b>scalable</b>: new devices can always join.</p>', note: 'Draw home, school and phone networks, then connect them.' },
-      { kicker: 'How data moves', title: 'Packets and routing', cards: [['Packets', 'Small pieces with metadata'], ['Routers', 'Pass packets along a path'], ['Many paths', 'Packets can go different ways'], ['Reassemble', 'Receiver puts them in order']], note: 'Run the pass-the-note activity as a packet simulation. "Lose" one slip to motivate TCP.' },
-      { kicker: 'Rules', title: 'Protocols', cards: [['IP', 'Addresses and routing'], ['TCP', 'Reliable, ordered delivery'], ['UDP', 'Fast, no checking'], ['HTTP', 'Web pages']], note: 'AP questions describe a job and ask for the protocol.' },
-      { kicker: 'Careful', title: 'Internet ≠ Web', cards: [['Internet', 'The network itself'], ['Web', 'Linked pages using HTTP'], ['Also on the Internet', 'Email, calls, games'], ['Bandwidth', 'Max data per second']], note: 'This distinction is a classic AP question.' }
-    ],
-    guided: { title: 'Which is it?', items: [['The rules for requesting a web page', 'HTTP'], ['A number such as 172.16.4.9', 'An IP address'], ['The device that forwards packets', 'A router'], ['Maximum bits per second of a connection', 'Bandwidth']] },
-    misconceptions: ['"The Internet and the Web are the same." The Web is one service that uses the Internet.', '"A message travels as one piece on one path." It is split into packets that can take different paths.', '"Open protocols mean no privacy." Open means the rules are public so anyone can build compatible devices.'],
-    career: 'Network engineers design and maintain the routers and links that carry packets, and web developers use HTTP every day to connect apps to servers.',
-    exit: { scene: { note: 'A video is sent as 200 packets. Packet 57 never arrives.' }, qs: ['Which protocol notices and asks for packet 57 again?', 'Why might the packets arrive out of order?', 'Is a video call part of the World Wide Web?'], a: 'TCP · they can take different paths · No, it uses the Internet but not the Web' },
-    classwork: {
-      A: { title: 'Match the term', skill: 'Computing innovations', instr: 'Write the term for each description: packet, router, protocol, IP address, bandwidth.', cols: ['Description', 'Term'],
-        rows: [['A small piece of data with delivery information', 'Packet'], ['A device that forwards packets toward their destination', 'Router'], ['Agreed rules for communication', 'Protocol'], ['A unique number for a device on the Internet', 'IP address'], ['The most data a connection can send per second', 'Bandwidth']] },
-      B: { title: 'Follow the packets', skill: 'Computing innovations', scene: { note: 'Maya sends a 3-packet message to Leo.\nPacket 1 goes through routers A, C, D.\nPacket 2 goes through routers A, B, D.\nPacket 3 is lost when router C is unplugged.' },
-        qs: [['Why can packets 1 and 2 take different paths?', 2, 'Each packet is routed on its own, and routers choose an available path at that moment.'], ['What happens about packet 3, and which protocol handles it?', 3, 'TCP notices that packet 3 is missing and asks for it again. It is re-sent and can take another path, such as A, B, D.']] },
-      C: { title: 'Internet or Web?', skill: 'Computing innovations', instr: 'Write Internet, Web, or both, and explain.',
-        items: [['The cables under the ocean', 'Internet: physical parts of the network.'], ['A page of search results with links', 'Web (which runs on the Internet).'], ['A multiplayer game sending moves', 'Internet, not the Web.']] },
-      D: [
-        { q: 'Which best describes the Internet?', a: ['A single large computer', 'A network of networks that uses open protocols', 'A collection of web pages', 'A company that provides email'], c: 1 },
-        { q: 'Which protocol is responsible for reliable, ordered delivery of packets?', a: ['IP', 'HTTP', 'TCP', 'UDP'], c: 2 },
-        { q: 'Which statement about packets is true?', a: ['All packets of a message must follow the same path', 'Packets may arrive out of order and are reassembled by the receiver', 'Packets contain no information about their destination', 'A message is always sent as one packet'], c: 1 },
-        { q: 'What is the relationship between the Internet and the World Wide Web?', a: ['They are two names for the same thing', 'The Web is a system of linked pages that is accessed using the Internet', 'The Internet is part of the Web', 'They are not related'], c: 1 }
-      ],
-      reflect: ['List three things you do online. Which ones use the Web, and which use the Internet in another way?', 'Answers vary. Browsing sites is the Web; many apps, games, calls and email use the Internet without the Web.'],
-      E: { pics: [['📦 Data is sent in small pieces called…', ['packets', 'lists', 'loops'], 0], ['📜 Rules for communication are a…', ['protocol', 'pixel', 'procedure'], 0]],
-        bank: ['packets', 'routers', 'protocol', 'address'], frames: [['Data is broken into ___.', 'packets'], ['___ send packets along a path.', 'routers'], ['A ___ is a set of rules.', 'protocol'], ['Every device has an IP ___.', 'address']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which best describes the Internet?","a":["A single large computer","A network of networks that uses open protocols","A collection of web pages","A company that provides email"],"c":1},
+    {"q":"Which protocol is responsible for reliable, ordered delivery of packets?","a":["IP","HTTP","TCP","UDP"],"c":2},
+    {"q":"Which statement about packets is true?","a":["All packets of a message must follow the same path","Packets may arrive out of order and are reassembled by the receiver","Packets contain no information about their destination","A message is always sent as one packet"],"c":1},
+    {"q":"What is the relationship between the Internet and the World Wide Web?","a":["They are two names for the same thing","The Web is a system of linked pages that is accessed using the Internet","The Internet is part of the Web","They are not related"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '4.2', title: 'Fault Tolerance', tagline: 'How the Internet keeps working when parts of it fail',
@@ -151,41 +121,12 @@ CSPC.lesson({
     { t: 'mc', scene: { note: 'A ———— B ———— C\n|        |        |\nD ———— E ———— F' }, q: 'AP-style: What is the minimum number of connections that must be removed before device A can no longer communicate with device F?', a: ['1', '2', '3', '4'], c: 1,
       why: 'A has only two connections (A-B and A-D). Removing both isolates A. Removing any single connection still leaves a path, so the minimum is 2.' }
   ],
-  teacher: {
-    overview: 'Students learn why the Internet keeps working when parts fail. They define fault tolerance and redundancy, trace alternate paths in network diagrams, count how many connections must fail to disconnect two devices, identify single points of failure, and weigh the cost of redundancy against reliability.',
-    objectives: ['Define fault tolerance and redundancy.', 'Find alternate paths between devices in a diagram.', 'Determine the minimum number of failures that disconnects two devices.', 'Identify single points of failure.', 'Explain the cost and benefits of redundancy.'],
-    skills: [['Computing innovations', 'explain how the Internet is fault tolerant'], ['Data analysis', 'reason about paths in a network diagram'], ['Computational solution design', 'recommend a design that removes single points of failure']],
-    csta: ['3A-NI-04', '3B-NI-03'], cte: ['10.0', '5.0', '4.0'],
-    wida: ['trace a path with a finger and say it: "A to C to D"', 'use the frame "If ___ fails, data can still travel through ___"', 'label a diagram with "redundant path" and "single point of failure"'],
-    warmup: { title: 'Road closed', scene: { note: 'The road you take to school is closed for repairs.\nHow do you still get to school?\nWhat if your town had only one road?' },
-      prompt: 'Describe your backup route. What is the problem with a one-road town?', reveal: 'You take another road: that is redundancy. A one-road town has a single point of failure. The Internet has many "roads" so data can go around problems.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Fault tolerance', html: '<p>A <b>fault tolerant</b> system keeps working when some parts fail.</p><p>The Internet does this with <b>redundancy</b>: extra paths.</p>', note: 'Connect to packets from the last lesson: each packet can take a different path.' },
-      { kicker: 'Diagrams', title: 'Count the paths', cards: [['Find a path', 'Trace from sender to receiver'], ['Remove a link', 'Is there still a path?'], ['Minimum failures', 'Fewest cuts that disconnect'], ['Tip', 'Check the device with the fewest links']], note: 'Draw the square network and have students find both paths, then the 2-by-3 grid.' },
-      { kicker: 'Design', title: 'Single points of failure', cards: [['What', 'One part that stops everything'], ['Fix', 'Add a backup: redundancy'], ['Cost', 'More equipment, more money'], ['Benefit', 'Reliability and scaling']], note: 'AP questions: "minimum number of connections that must be broken" and "which is a benefit of redundancy".' }
-    ],
-    guided: { title: 'Still connected?', items: [['Square A-B-D-C: cut A-B. A to D?', 'Yes, A-C-D'], ['Square: cut A-B and A-C. A to D?', 'No'], ['Line A-B-C-D: cut B-C. A to D?', 'No'], ['Square: minimum cuts to isolate A', '2']] },
-    misconceptions: ['"Fault tolerant means nothing ever fails." It means the system survives failures.', '"More cables always mean faster Internet." The main benefit of redundancy is reliability.', '"Redundancy is wasteful." The extra cost buys the ability to keep working.'],
-    career: 'Network architects and cloud engineers design systems with backup links, servers and data centers so that banks, hospitals and streaming services stay online.',
-    exit: { scene: { note: 'X ———— Y\n|        |\nW ———— Z' }, qs: ['Give two paths from X to Z.', 'How many links must fail to cut X off from Z?', 'What is the cost of redundancy?'], a: 'X-Y-Z and X-W-Z · 2 · more equipment and money' },
-    classwork: {
-      A: { title: 'Paths in a network', skill: 'Data analysis', instr: 'Network: A-B, B-C, A-D, D-E, E-C, B-E (each pair is one link). Answer each question.', cols: ['Question', 'Answer'],
-        rows: [['One path from A to C', 'A-B-C'], ['A second path from A to C that avoids B', 'A-D-E-C'], ['If link A-B fails, can A reach B?', 'Yes: A-D-E-B'], ['How many links does A have?', '2'], ['Minimum links that must fail to isolate A', '2 (A-B and A-D)']] },
-      B: { title: 'Fix the design', skill: 'Computational solution design', scene: { note: 'A small school has 30 classroom computers.\nAll of them connect to ONE switch.\nThe switch connects to ONE router, which has ONE link to the Internet.' },
-        qs: [['Name two single points of failure in this design.', 2, 'Any two of: the switch, the router, the single Internet link.'], ['Suggest two changes that add redundancy, and name the tradeoff.', 3, 'For example a second switch or router and a second Internet link from another provider. The tradeoff is higher cost for more reliability.']] },
-      C: { title: 'True or false? Fix it', skill: 'Computing innovations', instr: 'Write true or false. If false, rewrite it.',
-        items: [['Redundancy means having only the parts you need.', 'False. Redundancy means having extra parts as a backup.'], ['With redundant paths, data can be rerouted when a link fails.', 'True.'], ['A fault tolerant system stops completely when one part fails.', 'False. It keeps working when some parts fail.']] },
-      D: [
-        { q: 'Which best describes redundancy in a network?', a: ['Using the fewest possible connections', 'Including extra paths or components so the network works when some fail', 'Sending every packet twice', 'Blocking unused devices'], c: 1 },
-        { q: 'Why is the Internet considered fault tolerant?', a: ['It has no failures', 'There are usually multiple paths between devices, so data can be rerouted', 'It is owned by one company', 'It uses only one protocol'], c: 1 },
-        { q: 'Devices P and Q are joined by exactly two separate paths that share no connections. What is the minimum number of connections that must fail to disconnect them?', a: ['1', '2', '3', '0'], c: 1 },
-        { q: 'What is a tradeoff of adding redundancy?', a: ['Lower reliability', 'Higher cost for equipment', 'Fewer possible paths', 'Slower protocols'], c: 1 }
-      ],
-      reflect: ['Where in your life do you keep a backup in case something fails?', 'Answers vary: a spare key, a second alarm, a saved copy of homework. These are redundancy.'],
-      E: { pics: [['🛣️🛣️ Having an extra path is called…', ['redundancy', 'overflow', 'sampling'], 0], ['💥 One part whose failure stops everything is a single point of…', ['failure', 'data', 'sale'], 0]],
-        bank: ['working', 'extra', 'rerouted', 'cost'], frames: [['A fault tolerant system keeps ___.', 'working'], ['Redundancy means ___ parts.', 'extra'], ['Data is ___ when a path fails.', 'rerouted'], ['Redundancy has a higher ___.', 'cost']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which best describes redundancy in a network?","a":["Using the fewest possible connections","Including extra paths or components so the network works when some fail","Sending every packet twice","Blocking unused devices"],"c":1},
+    {"q":"Why is the Internet considered fault tolerant?","a":["It has no failures","There are usually multiple paths between devices, so data can be rerouted","It is owned by one company","It uses only one protocol"],"c":1},
+    {"q":"Devices P and Q are joined by exactly two separate paths that share no connections. What is the minimum number of connections that must fail to disconnect them?","a":["1","2","3","0"],"c":1},
+    {"q":"What is a tradeoff of adding redundancy?","a":["Lower reliability","Higher cost for equipment","Fewer possible paths","Slower protocols"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '4.3', title: 'Parallel and Distributed Computing', tagline: 'Sequential, parallel and distributed computing, and how to measure speedup',
@@ -244,40 +185,11 @@ CSPC.lesson({
     { t: 'mc', scene: { table: [['Task', 'Time'], ['P', '70 seconds'], ['Q', '40 seconds'], ['R', '30 seconds']] }, q: 'AP-style: The tasks can run in any order and do not depend on each other. Using two processors in parallel, what is the minimum time needed to complete all three tasks?', a: ['40 seconds', '70 seconds', '100 seconds', '140 seconds'], c: 1,
       why: 'Give P (70) to one processor and Q + R (40 + 30 = 70) to the other. Both finish in 70 seconds. P alone already needs 70, so nothing shorter is possible.' }
   ],
-  teacher: {
-    overview: 'Students compare sequential, parallel and distributed computing. They compute sequential time as a sum and parallel time as the longest processor plus any sequential part, calculate speedup, and see why the sequential portion limits the benefit of more processors. They also explain how distributed computing solves problems that are too big for one machine.',
-    objectives: ['Define sequential, parallel and distributed computing.', 'Calculate the time of a sequential solution.', 'Calculate the time of a parallel solution for a given assignment of tasks.', 'Calculate speedup.', 'Explain why the sequential part limits speedup and how distributed computing helps with large problems.'],
-    skills: [['Code analysis', 'compare the efficiency of sequential and parallel solutions'], ['Computational solution design', 'assign tasks to processors to reduce time'], ['Computing innovations', 'explain how distributed computing enables large-scale solutions']],
-    csta: ['3A-CS-02', '3B-AP-11', '3A-NI-04'], cte: ['10.0', '5.0', '4.0'],
-    wida: ['compare with "at the same time" and "one after another"', 'explain a calculation: "the parallel time is ___ because the longest processor takes ___"', 'use the frame "The speedup is ___ ÷ ___ = ___"'],
-    warmup: { title: 'Clean the classroom', scene: { note: 'Jobs: wipe desks (6 min), sweep (3 min), take out trash (3 min).\nA) One student does everything.\nB) Two students share the jobs.' },
-      prompt: 'How long does each plan take? What is the best way to share the jobs?', reveal: 'A takes 12 minutes. B takes 6 minutes if one student wipes desks and the other sweeps and takes out the trash. That is sequential versus parallel, with a speedup of 2.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Three models', cards: [['Sequential', 'One step at a time'], ['Parallel', 'Several processors at once'], ['Distributed', 'Many networked devices'], ['Why', 'Finish sooner, solve bigger problems']], note: 'Use the cooking examples from the first challenge.' },
-      { kicker: 'Calculate', title: 'Time and speedup', cards: [['Sequential time', 'Add all tasks'], ['Parallel time', 'Longest processor + sequential part'], ['Speedup', 'Sequential ÷ parallel'], ['Balance', 'Share tasks evenly']], note: 'Work the X, Y, Z example both ways (balanced and unbalanced).' },
-      { kicker: 'Limits', title: 'Not unlimited', html: '<p>The <b>sequential part</b> cannot be split.</p><p>More processors help <b>less and less</b>.</p><p>Distributed computing handles problems too big for one computer.</p>', note: 'Use the 20 s + 80 s example and extend to 8 and 80 processors.' }
-    ],
-    guided: { title: 'Calculate', items: [['Tasks 20, 20, 40 sequentially', '80 s'], ['Same tasks, 2 processors, best split', '40 s'], ['Speedup for that split', '2'], ['Setup 10 s + 60 s parallel work on 3 processors', '30 s']] },
-    misconceptions: ['"Parallel time is the sum divided by the number of processors." It is the time of the longest processor, plus any sequential part.', '"More processors always means proportionally faster." The sequential part limits the gain.', '"Parallel and distributed are the same." Parallel is several processors, often in one computer; distributed is many separate networked devices.'],
-    career: 'Cloud engineers and data scientists split giant jobs across thousands of machines to run searches, train AI and process video.',
-    exit: { scene: { table: [['Task', 'Time'], ['J', '40 seconds'], ['K', '40 seconds'], ['L', '80 seconds']] }, qs: ['Sequential time?', 'Best time with two processors?', 'Speedup?'], a: '160 seconds · 80 seconds (L alone, J + K together) · 2' },
-    classwork: {
-      A: { title: 'Time it', skill: 'Code analysis', instr: 'Tasks: A = 30 s, B = 50 s, C = 20 s, D = 40 s. Fill in the table.', cols: ['Plan', 'Time'],
-        rows: [['One processor, sequential', '140 s'], ['Processor 1: A, B. Processor 2: C, D', '80 s'], ['Processor 1: B, C. Processor 2: A, D', '70 s'], ['Speedup of the 70-second plan', '140 ÷ 70 = 2'], ['Four processors, one task each', '50 s']] },
-      B: { title: 'The limit', skill: 'Code analysis', scene: { note: 'A video program:\nStep 1 (sequential): load the video, 30 s\nStep 2 (can be split evenly): process the frames, 240 s of work' },
-        qs: [['Find the total time with 1, 2 and 4 processors.', 3, '1: 270 s. 2: 30 + 120 = 150 s. 4: 30 + 60 = 90 s.'], ['Could 1,000 processors finish in 10 seconds? Explain.', 2, 'No. The sequential step always takes 30 seconds, so the total can never be less than 30 seconds.']] },
-      C: { title: 'Which model?', skill: 'Computing innovations', instr: 'Write sequential, parallel or distributed, and explain.',
-        items: [['A weather center uses 5,000 connected computers to forecast storms.', 'Distributed: many networked devices on one problem.'], ['A phone with 8 cores applies a filter to a photo quickly.', 'Parallel: several processors in one device at the same time.'], ['A simple calculator adds numbers one step at a time.', 'Sequential: one step after another.']] },
-      D: [
-        { q: 'Which describes parallel computing?', a: ['One task at a time, in order', 'A program split into parts that run at the same time on several processors', 'Saving files online', 'A network with one path'], c: 1 },
-        { q: 'Tasks take 10, 20 and 30 seconds. What is the sequential time?', a: ['20 seconds', '30 seconds', '60 seconds', '6,000 seconds'], c: 2 },
-        { q: 'A sequential solution takes 80 seconds and a parallel one takes 20 seconds. What is the speedup?', a: ['4', '60', '100', '0.25'], c: 0 },
-        { q: 'Why does adding more processors eventually stop making a program much faster?', a: ['Processors get tired', 'Part of the program must run sequentially', 'Programs cannot use more than two processors', 'Networks are illegal'], c: 1 }
-      ],
-      reflect: ['Describe a group project. Which parts could be done at the same time, and which had to be done in order?', 'Answers vary. Look for parallel parts (research by different people) and a sequential part (combining and presenting).'],
-      E: { pics: [['👩‍🍳👨‍🍳 Several processors working at the same time is…', ['parallel', 'sequential', 'lossy'], 0], ['🌍💻 Many networked computers on one problem is…', ['distributed', 'sorted', 'binary'], 0]],
-        bank: ['sequential', 'parallel', 'speedup', 'sum'], frames: [['___ computing does one step at a time.', 'sequential'], ['___ computing uses several processors at once.', 'parallel'], ['___ is sequential time divided by parallel time.', 'speedup'], ['Sequential time is the ___ of all task times.', 'sum']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which describes parallel computing?","a":["One task at a time, in order","A program split into parts that run at the same time on several processors","Saving files online","A network with one path"],"c":1},
+    {"q":"Tasks take 10, 20 and 30 seconds. What is the sequential time?","a":["20 seconds","30 seconds","60 seconds","6,000 seconds"],"c":2},
+    {"q":"A sequential solution takes 80 seconds and a parallel one takes 20 seconds. What is the speedup?","a":["4","60","100","0.25"],"c":0},
+    {"q":"Why does adding more processors eventually stop making a program much faster?","a":["Processors get tired","Part of the program must run sequentially","Programs cannot use more than two processors","Networks are illegal"],"c":1}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSPC : globalThis.CSPC);

@@ -65,44 +65,12 @@ DCT.lesson({
       a: ['An opinion, so ignore it', 'A fact claim, so check the school\'s website or messages before believing it', 'An ad, so buy something', 'A fact, so share it with everyone'], c: 1,
       why: 'It can be checked, so it is a fact claim. It could be true or false. Check the school\'s own website or messages.' }
   ],
-  teacher: {
-    overview: 'Students learn to tell facts (can be checked), opinions (what someone thinks) and ads (paid messages that want something) apart. They use opinion clue words, find ad labels like Sponsored and #ad, recognize clickbait, and practice four questions to ask about any message: who made it, what kind is it, what do they want and who benefits.',
-    objectives: ['Tell facts, opinions and ads apart.', 'Use clue words to spot opinions.', 'Find labels that show sponsored or paid content.', 'Recognize clickbait and explain why it exists.'],
-    skills: [['Fact vs opinion', 'tell checkable facts from opinions'], ['Spot ads', 'find sponsored content and ad labels'], ['Ask questions', 'ask who made it, what they want and who benefits']],
-    csta: ['2-IC-20', '2-IC-21'], cte: ['2.0', '5.0', '8.0'],
-    wida: ['sort sentence strips into fact, opinion and ad with a partner, reading each aloud', 'underline opinion clue words and say "This is an opinion because ___"', 'write one fact and one opinion about the same topic using the frames'],
-    warmup: { title: 'Two sentences', scene: { note: 'A. "Our town has 3 libraries."\nB. "Our town\'s libraries are the best in the state."' },
-      prompt: 'Which sentence could you prove? How would you check it?', reveal: 'A can be checked (a town website or map). B is an opinion: "best" is what someone thinks.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Fact, opinion or ad?', cards: [['Fact', 'Can be checked and proven'], ['Opinion', 'What someone thinks or feels'], ['Ad', 'Paid, wants you to do something'], ['Mixed', 'Many posts have all three']], note: 'Show a made-up product post and have students label each sentence.' },
-      { kicker: 'Clues', title: 'Opinion words', html: '<p><b>best · worst · should · amazing · terrible · I think · everyone loves</b></p><p>Ask: "Could I check this in a trusted source?"</p>', note: 'Remind students that opinions can still be useful, like reviews.' },
-      { kicker: 'Labels', title: 'Ads in disguise', cards: [['Sponsored', 'Someone paid'], ['#ad', 'Paid post by a creator'], ['Paid partnership', 'Brand deal'], ['Promoted', 'Paid to show more']], note: 'Connect to CSTA 2-IC-20: free apps are often paid for by ads.' },
-      { kicker: 'Tricks', title: 'Clickbait', html: '<p>"You WON\'T BELIEVE…" "Doctors HATE this…"</p><p>Clicks = ad money. The story often doesn\'t match the headline.</p>', note: 'Have students rewrite a clickbait headline into an honest one.' }
-    ],
-    guided: { title: 'Fact, opinion or ad?', items: [['"The game costs $20."', 'Fact'], ['"This game is way too easy."', 'Opinion'], ['"Download now and get 500 free coins! Sponsored"', 'Ad'], ['"The game came out in March."', 'Fact']] },
-    misconceptions: ['"If it\'s online, it\'s a fact." Anyone can post anything; facts must be checkable.', '"Opinions are wrong." Opinions aren\'t right or wrong, they just can\'t be proven.', '"I can always tell an ad." Many ads look like normal posts; look for labels.'],
-    career: 'Journalists and fact-checkers separate facts from opinions every day. Advertising and marketing workers create ads, and there are rules that paid posts must be labeled.',
-    exit: { scene: { post: { user: '@TrailKicks', ad: 'Paid partnership', pic: '👟 (new running shoes)', text: 'These shoes weigh only 7 ounces. Honestly the most comfortable shoes I\'ve ever worn! Use code RUN20 to save.', likes: 905 } },
-      qs: ['Find one fact in this post.', 'Find one opinion.', 'How do you know it is an ad?'], a: '"These shoes weigh only 7 ounces" · "the most comfortable shoes I\'ve ever worn" · it says Paid partnership and has a discount code.' },
-    classwork: {
-      A: { title: 'Fact, opinion or ad?', skill: 'Fact vs opinion', instr: 'Label each message and write your clue.', cols: ['Message', 'Fact / Opinion / Ad', 'Clue'],
-        rows: [['The city pool opens June 1', 'Fact', 'It can be checked on the city website'], ['The city pool is the most fun place in summer', 'Opinion', '"most fun" shows a feeling'], ['Get 2 pool passes for $10! Sponsored', 'Ad', 'Labeled Sponsored, wants you to buy'],
-          ['Dogs are better than cats', 'Opinion', '"better" is a judgment'], ['A year has 12 months', 'Fact', 'It can be proven with a calendar']] },
-      B: { title: 'Read the post', skill: 'Spot ads', scene: { post: { user: '@GlowSkinCo', ad: 'Sponsored', pic: '✨🧴 (a bottle of face cream)', text: 'Dermatologists are SHOCKED! Clear skin in 1 day GUARANTEED. Everyone is buying it, get yours before it\'s gone!', likes: '3.1K' } },
-        qs: [['List three clues that this is an ad, not a news story.', 3, 'The Sponsored label, it tells you to buy ("get yours"), and the pressure ("before it\'s gone"). The "shocked" claim has no named source.'], ['Find one claim you would need to check, and explain how you could check it.', 2, '"Clear skin in 1 day guaranteed": look for information from a trusted health source or ask a doctor, not the company selling it.']] },
-      C: { title: 'Fix the clickbait', skill: 'Ask questions', instr: 'Rewrite each clickbait headline so it is honest and clear.',
-        items: [['"You WON\'T BELIEVE what this school did!!!"', 'For example: "Middle school students plant 200 trees in local park"'], ['"This ONE trick will change your grades FOREVER"', 'For example: "Study tips: short daily review helps students remember more"'], ['"Gamers are FURIOUS about this update 😱"', 'For example: "New game update changes how players earn coins"']] },
-      D: [
-        { q: 'Which sentence is a fact?', a: ['Blue is the best color', 'A week has seven days', 'Tacos are delicious', 'Winter is boring'], c: 1 },
-        { q: 'Which label shows a post is an ad?', a: ['Posted 3 hours ago', 'Sponsored', 'Shared by a friend', 'Comments: 12'], c: 1 },
-        { q: 'Clickbait is…', a: ['a type of fishing game', 'a headline made to trick you into clicking', 'a fact-checked news story', 'a private message'], c: 1 },
-        { q: 'Which word is a clue that a sentence is an opinion?', a: ['measured', 'worst', 'in 2025', 'located'], c: 1 }
-      ],
-      reflect: ['Think of an ad you saw online this week that looked like a regular post or video. How did you know it was an ad? What did it want you to do?', 'Answers vary. Look for a specific clue (label, discount code, buy link) and the goal (buy, download, follow).'],
-      E: { pics: [['✅📏 Something you can check and prove is a…', ['fact', 'opinion', 'rumor'], 0], ['💭❤️ What someone thinks or feels is an…', ['opinion', 'fact', 'password'], 0]],
-        bank: ['fact', 'opinion', 'sponsored', 'clickbait'], frames: [['"The best pizza in town" is an ___.', 'opinion'], ['"The store opens at 9" is a ___.', 'fact'], ['A post a company paid for is ___.', 'sponsored'], ['"You WON\'T BELIEVE this!" is ___.', 'clickbait']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which sentence is a fact?","a":["Blue is the best color","A week has seven days","Tacos are delicious","Winter is boring"],"c":1},
+    {"q":"Which label shows a post is an ad?","a":["Posted 3 hours ago","Sponsored","Shared by a friend","Comments: 12"],"c":1},
+    {"q":"Clickbait is…","a":["a type of fishing game","a headline made to trick you into clicking","a fact-checked news story","a private message"],"c":1},
+    {"q":"Which word is a clue that a sentence is an opinion?","a":["measured","worst","in 2025","located"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '4.2', title: 'Check the Source', tagline: 'Who made it, lateral reading, checking with more than one source, and stopping before you share',
@@ -173,44 +141,12 @@ DCT.lesson({
       a: ['How many colors does it use?', 'Is it trying to inform, sell, entertain or make me angry?', 'How fast does it load?', 'Does it have a dark mode?'], c: 1,
       why: 'Knowing why something was made helps you judge whether it might be one-sided or misleading.' }
   ],
-  teacher: {
-    overview: 'Students learn to evaluate sources by asking who made the information, why, when and with what evidence. They practice lateral reading, the method professional fact-checkers use, by opening new tabs to see what other reliable sources say. They learn the difference between misinformation and disinformation and practice a stop-and-check routine before sharing.',
-    objectives: ['Judge a source by author, purpose, date and evidence.', 'Use lateral reading to check a claim with other sources.', 'Tell misinformation and disinformation apart.', 'Decide whether to share a post after checking it.'],
-    skills: [['Evaluate sources', 'check author, purpose, date and evidence'], ['Lateral reading', 'compare what several reliable sources say'], ['Share responsibly', 'stop and check before sharing']],
-    csta: ['2-IC-21', '2-IC-20'], cte: ['5.0', '2.0', '8.0'],
-    wida: ['use a checklist with picture icons (who, why, when, evidence) to evaluate a page with a partner', 'explain orally whether a source is reliable using "I think ___ because ___"', 'write a short share or don\'t share decision using the sentence frames'],
-    warmup: { title: 'Would you believe it?', scene: { note: 'A post says:\n"New law: summer vacation cancelled for all students starting next year!"\nNo link. No date. Posted by @totally_real_news_1' },
-      prompt: 'Would you believe or share this? What would you want to know first?', reveal: 'Don\'t share yet. You\'d want to know who posted it, when, and whether reliable sources (like the school district or news outlets) report it.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Who made this?', cards: [['Author', 'Who wrote it? Are they an expert?'], ['Purpose', 'Inform, sell, entertain or anger?'], ['Date', 'When was it published?'], ['Evidence', 'Data, links, sources?']], note: 'Model the four questions on the made-up "homework brain damage" page.' },
-      { kicker: 'Method', title: 'Read laterally', html: '<p>Don\'t stay on the page. <b>Open new tabs</b> and search:</p><p>What do other reliable sources say about this site and this claim?</p>', note: 'If devices are available, model a real search on a safe, teacher-chosen claim.' },
-      { kicker: 'Clues', title: 'Web addresses', cards: [['.gov', 'US government'], ['.edu', 'Colleges'], ['.com .org', 'Anyone can use'], ['Look-alikes', 'Extra words or numbers']], note: 'Stress that a web address is a hint, not proof.' },
-      { kicker: 'Sharing', title: 'Mis vs dis', cards: [['Misinformation', 'False, shared by mistake'], ['Disinformation', 'False, shared on purpose'], ['Both', 'Spread when we don\'t check'], ['Routine', 'Stop, check, compare, decide']], note: 'Ask: how could you correct a friend kindly if they shared misinformation?' }
-    ],
-    guided: { title: 'Reliable or be careful?', items: [['A national weather service page', 'Usually reliable'], ['"miracle-cure-facts.info"', 'Be careful'], ['An anonymous screenshot with no date', 'Be careful'], ['An encyclopedia article with references', 'Usually reliable']] },
-    misconceptions: ['"If it looks professional, it\'s true." Anyone can make a polished site; read laterally.', '".org always means trustworthy." Anyone can buy a .org address.', '"Sharing is harmless if I\'m not sure." Unchecked shares spread misinformation.'],
-    career: 'Fact-checkers, librarians and research analysts check sources for a living. Librarians teach lateral reading and help people find reliable information.',
-    exit: { scene: { browser: { url: 'best-health-tips-now.co/water', lock: true, html: '<b>Drinking 10 Gallons of Water a Day Makes You Taller!</b><br><small>Posted by Admin</small><br>Buy our SuperWater bottles today!' } },
-      qs: ['Name two warning signs on this page.', 'What would you search for to read laterally?', 'Would you share it? Why or why not?'], a: 'No real author, a strange claim, selling a product, a look-alike address · for example "drinking water makes you taller" or "best-health-tips-now.co reviews" · no, because the claim is not backed by reliable sources and the page is selling something.' },
-    classwork: {
-      A: { title: 'Source checklist', skill: 'Evaluate sources', instr: 'Check each source and decide if it is usually reliable or be careful.', cols: ['Source', 'Reliable / Be careful', 'Why'],
-        rows: [['A state park website about hiking trails', 'Reliable', 'Official government source'], ['A video called "THE MOON IS FAKE?!"', 'Be careful', 'Shocking title, no evidence'], ['A news story found in three major outlets', 'Reliable', 'Several sources agree'],
-          ['An account with no name posting "secret facts"', 'Be careful', 'No author or evidence'], ['A store page saying its own product is the best', 'Be careful', 'Its purpose is to sell']] },
-      B: { title: 'Read laterally', skill: 'Lateral reading', scene: { post: { user: '@viral_facts_daily', text: 'Sharks were discovered living in a lake in our state! 🦈 Share to warn everyone!', likes: '22K' } },
-        qs: [['What two things would you search to read laterally about this post?', 2, 'For example: "sharks in a lake in [our state]" and "viral_facts_daily reliable" or the state wildlife department website.'], ['If no reliable sources report it, what should you do? Explain.', 3, 'Don\'t share it, because it is probably misinformation. You could kindly tell a friend who shared it that you couldn\'t find it in any reliable source.']] },
-      C: { title: 'Mis or dis?', skill: 'Share responsibly', instr: 'Write misinformation or disinformation, and explain.',
-        items: [['A grandparent shares an old storm photo, thinking it is from today.', 'Misinformation: it is false but shared by mistake.'], ['A fake account makes a false story about a celebrity to get clicks and money.', 'Disinformation: it was made false on purpose.'], ['A student repeats a rumor they believed was true.', 'Misinformation: they didn\'t mean to spread something false.']] },
-      D: [
-        { q: 'What is lateral reading?', a: ['Reading only headlines', 'Checking what other sources say by opening new tabs', 'Reading backwards', 'Reading the comments only'], c: 1 },
-        { q: 'Disinformation is…', a: ['false information shared on purpose to trick', 'true information', 'a mistake anyone can make', 'an encyclopedia'], c: 0 },
-        { q: 'Which is a warning sign on a web page?', a: ['A named expert author', 'A recent date', 'No author and pressure to "share now"', 'Links to sources'], c: 2 },
-        { q: 'What should you do if you can\'t find a claim in any reliable source?', a: ['Share it anyway', 'Don\'t share it yet', 'Post it twice', 'Change the headline'], c: 1 }
-      ],
-      reflect: ['Have you or someone you know ever shared something that turned out to be false? What happened, and what would you do differently now?', 'Answers vary. Look for a specific example and a step from the routine (check the source, read laterally, wait).'],
-      E: { pics: [['🔎🗂️ Opening new tabs to check a claim is…', ['lateral reading', 'clickbait', 'muting'], 0], ['📰✅ A source you can trust is…', ['reliable', 'sponsored', 'fake'], 0]],
-        bank: ['source', 'reliable', 'evidence', 'misinformation'], frames: [['Where information comes from is its ___.', 'source'], ['Data and links that show something is true are ___.', 'evidence'], ['False information shared by mistake is ___.', 'misinformation'], ['A source I can trust is ___.', 'reliable']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is lateral reading?","a":["Reading only headlines","Checking what other sources say by opening new tabs","Reading backwards","Reading the comments only"],"c":1},
+    {"q":"Disinformation is…","a":["false information shared on purpose to trick","true information","a mistake anyone can make","an encyclopedia"],"c":0},
+    {"q":"Which is a warning sign on a web page?","a":["A named expert author","A recent date","No author and pressure to \"share now\"","Links to sources"],"c":2},
+    {"q":"What should you do if you can't find a claim in any reliable source?","a":["Share it anyway","Don't share it yet","Post it twice","Change the headline"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '4.3', title: 'Edited Photos and AI Fakes', tagline: 'Photo editing, filters, deepfakes and AI-made images, and how to check them',
@@ -284,44 +220,12 @@ DCT.lesson({
       a: ['Share it and say "real!!"', 'Don\'t share it as real; wait for reliable sources or share it only with a note that it may be fake', 'Comment that it is definitely fake', 'Download it and edit it more'], c: 1,
       why: 'If you can\'t tell, don\'t spread it as real. Reliable sources often report on viral fakes within a day or two.' }
   ],
-  teacher: {
-    overview: 'Students learn how photos and videos can be filtered, edited, cropped or made entirely by AI, and how deepfakes can be used to lie, scam or bully. They look for common clues of fake media while understanding those clues are not always reliable, and they practice stronger checks: lateral reading, reverse image search and looking for AI labels.',
-    objectives: ['Describe ways photos and videos can be edited or generated by AI.', 'Explain what a deepfake is and how it can cause harm.', 'Find clues that an image may be AI-made or edited.', 'Use lateral reading and reverse image search to check an image.'],
-    skills: [['Spot edits', 'notice filters, cropping and edits that change the story'], ['AI media', 'explain deepfakes and find clues of AI images'], ['Verify images', 'check images with lateral reading and reverse image search']],
-    csta: ['2-IC-20', '2-IC-21'], cte: ['5.0', '8.0', '2.0'],
-    wida: ['describe a picture aloud to a partner using "I notice ___. This might be fake because ___"', 'match vocabulary words to picture examples (filter, crop, deepfake)', 'write the steps for checking an image using sequence words (first, next, then)'],
-    warmup: { title: 'Real or not?', scene: { note: 'Picture 1: a cat wearing a tiny astronaut helmet on the Moon\nPicture 2: a cat sleeping on a laptop\nPicture 3: a famous singer at a school talent show (shared by one anonymous account)' },
-      prompt: 'Which picture would you check before believing it? Why?', reveal: 'Picture 1 is clearly fake (fun if labeled). Picture 3 needs checking: it is surprising and has only one anonymous source. Picture 2 is ordinary.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Ways media changes', cards: [['Filters', 'Colors, smoothing, effects'], ['Editing', 'Add or remove things'], ['Cropping', 'Hide part of the scene'], ['AI', 'Make brand-new images and voices']], note: 'Show that some edits are fine (brightness) and some trick people.' },
-      { kicker: 'Harm', title: 'Deepfakes', html: '<p>AI can make real people seem to say or do things they never did.</p><p>Used for <b>lies</b>, <b>scams</b> and <b>bullying</b>.</p>', note: 'Discuss the voice scam example. Stress: never make fake images of real classmates.' },
-      { kicker: 'Clues', title: 'Look closely', cards: [['Hands', 'Extra or odd fingers'], ['Text', 'Scrambled signs'], ['Light', 'Shadows that don\'t match'], ['Source', 'No source, one account']], note: 'Emphasize that clues fade as AI improves; checking the source matters most.' },
-      { kicker: 'Verify', title: 'How to check', cards: [['Pause', 'Don\'t share yet'], ['Search', 'Read laterally'], ['Reverse', 'Image search for the original'], ['Labels', '"AI-generated", "Made with AI"']], note: 'If devices are available, demonstrate a reverse image search on a teacher-chosen image.' }
-    ],
-    guided: { title: 'Fine or could trick?', items: [['Brightening a dark photo', 'Usually fine'], ['A fake video of a principal cancelling school', 'Could trick people'], ['Labeled AI art of a space dragon', 'Usually fine'], ['Adding a celebrity into a party photo and calling it real', 'Could trick people']] },
-    misconceptions: ['"Videos can\'t be faked." AI can create realistic fake videos and voices.', '"I can always spot AI." Clues disappear as tools improve; check sources instead.', '"Making a fake of a friend is just a joke." It can be cyberbullying and can break laws.'],
-    career: 'Digital forensics experts and newsroom verification teams check whether photos and videos are real. AI safety researchers build tools that label and detect AI-generated media.',
-    exit: { scene: { post: { user: '@breaking_clips', pic: '🎤 (video of a famous athlete saying "School is a waste of time")', text: 'Can\'t believe he said this 😳', likes: '41K' } },
-      qs: ['Why might this video be a deepfake?', 'Name two ways to check it.', 'What should you do if you can\'t tell?'], a: 'It is surprising, from an unknown account, and AI can fake voices and faces · read laterally for news reports, reverse image search, look for an AI label, check the athlete\'s official account · don\'t share it as real.' },
-    classwork: {
-      A: { title: 'Fine or tricky?', skill: 'Spot edits', instr: 'Decide if each edit is usually fine or could trick people, and explain.', cols: ['Edit', 'Fine / Could trick', 'Why'],
-        rows: [['Adding a sunset filter to a vacation photo', 'Fine', 'It is a style, not a lie about what happened'], ['Erasing litter from a photo for a "clean park" news story', 'Could trick', 'It hides the real situation'], ['A labeled AI picture of a robot dog', 'Fine', 'It is labeled, so nobody is tricked'],
-          ['A fake voice message of a coach cancelling a game', 'Could trick', 'People believe it\'s really the coach'], ['Cropping a photo to show only your face', 'Fine', 'It doesn\'t change the facts']] },
-      B: { title: 'Investigate the image', skill: 'Verify images', scene: { post: { user: '@viral_now_pics', pic: '🐻🛒 (a bear pushing a shopping cart in a grocery store)', text: 'Seen at the store this morning! 🐻', likes: '120K' } },
-        qs: [['List three things you would check before believing this picture.', 3, 'Look for AI clues (hands, text on signs, shadows), do a reverse image search, search for news reports about a bear in a store, look for an AI label.'], ['If a reverse image search shows it was first posted with the label "AI art", what should you do?', 2, 'Don\'t share it as real. If friends are sharing it, kindly let them know it was made with AI.']] },
-      C: { title: 'What should they do?', skill: 'AI media', instr: 'Write the best choice and why.',
-        items: [['Mia gets a voice message from "her mom" asking for a gift card code right away.', 'Call her mom on her known number first. It could be an AI voice scam.'], ['Ty wants to make a funny AI picture of a classmate.', 'Don\'t. Fake images of real people can hurt them and are a form of cyberbullying.'], ['Zoe sees a shocking video of a politician but can\'t find it on any news site.', 'Don\'t share it as real. It may be a deepfake; wait for reliable sources.']] },
-      D: [
-        { q: 'A deepfake is…', a: ['a type of filter', 'a fake video, image or voice made with AI', 'a real news photo', 'a safe password'], c: 1 },
-        { q: 'Which is a clue an image may be AI-made?', a: ['A blue sky', 'Scrambled letters on signs', 'A person smiling', 'Trees in the background'], c: 1 },
-        { q: 'A reverse image search helps you…', a: ['make the picture brighter', 'find where a picture came from', 'add stickers', 'delete a picture'], c: 1 },
-        { q: 'If you can\'t tell whether a video is real, you should…', a: ['share it as real', 'not share it as real', 'make a copy', 'add a filter'], c: 1 }
-      ],
-      reflect: ['AI tools can make amazing art, but also fakes. What is one rule you think everyone should follow when making or sharing AI images?', 'Answers vary. Look for a clear rule such as "Always label AI images" or "Never make fake images of real people without permission."'],
-      E: { pics: [['🤖🖼️ A picture made by an AI tool is…', ['AI-generated', 'a screenshot', 'a fact'], 0], ['🎨📷 An effect that changes how a photo looks is a…', ['filter', 'password', 'source'], 0]],
-        bank: ['deepfake', 'filter', 'edit', 'reverse image search'], frames: [['A fake AI video of a real person is a ___.', 'deepfake'], ['To find where a picture came from, I use a ___.', 'reverse image search'], ['To change a photo is to ___ it.', 'edit'], ['A sunset effect on my photo is a ___.', 'filter']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A deepfake is…","a":["a type of filter","a fake video, image or voice made with AI","a real news photo","a safe password"],"c":1},
+    {"q":"Which is a clue an image may be AI-made?","a":["A blue sky","Scrambled letters on signs","A person smiling","Trees in the background"],"c":1},
+    {"q":"A reverse image search helps you…","a":["make the picture brighter","find where a picture came from","add stickers","delete a picture"],"c":1},
+    {"q":"If you can't tell whether a video is real, you should…","a":["share it as real","not share it as real","make a copy","add a filter"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '4.4', title: 'Influencers, Ads and Algorithms', tagline: 'How free apps make money, influencer deals, recommendation algorithms and filter bubbles',
@@ -388,43 +292,11 @@ DCT.lesson({
       a: ['It must be healthy because they said so', 'They are being paid, so check health facts from reliable sources and decide for yourself', 'Buy two to be safe', 'Unfollow everyone'], c: 1,
       why: 'Paid promotion can be honest or not. Use reliable, unpaid sources to check claims, especially about health.' }
   ],
-  teacher: {
-    overview: 'Students explore how free apps make money through ads, data and in-app purchases, recognize influencer marketing and disclosure labels, and learn how recommendation algorithms decide what appears in their feeds. They weigh benefits and drawbacks of algorithms, identify filter bubbles, and practice strategies to see a wider range of content.',
-    objectives: ['Explain three ways free apps make money.', 'Recognize paid influencer posts, labeled or not.', 'Describe how recommendation algorithms choose content.', 'Identify filter bubbles and ways to break out of them.'],
-    skills: [['Business models', 'explain how free apps earn money from attention and data'], ['Influencer marketing', 'spot paid promotion and disclosure labels'], ['Algorithms', 'describe how feeds are chosen and break out of filter bubbles']],
-    csta: ['2-IC-20', '2-IC-21'], cte: ['8.0', '5.0', '2.0'],
-    wida: ['sort app activity cards into "teaches the algorithm" and "does not" with a partner', 'explain orally how a feed is chosen using "The algorithm showed me ___ because ___"', 'write two strategies to break out of a filter bubble using the frames'],
-    warmup: { title: 'Free?', scene: { note: 'Popular app downloads: FREE\nIt has 500 employees.\nServers, offices and developers cost money every day.' },
-      prompt: 'If the app is free, how do you think it pays its workers and bills?', reveal: 'Ads, data used for targeted ads, in-app purchases and subscriptions. Your attention and data help pay for "free" apps.' },
-    teach: [
-      { kicker: 'Big idea', title: 'How free apps make money', cards: [['Ads', 'Paid by companies'], ['Data', 'Used to target ads'], ['Purchases', 'Skins, coins, boosts'], ['Attention', 'More time = more money']], note: 'Connect to Lesson 1.3: design features that keep you watching.' },
-      { kicker: 'Influencers', title: 'Paid to promote', cards: [['#ad', 'Paid post label'], ['Codes', 'Personal discount codes'], ['Free stuff', '"Thanks for sending me…"'], ['Rules', 'Paid posts should be labeled']], note: 'Ask: does knowing it\'s paid change how much you trust it?' },
-      { kicker: 'Algorithms', title: 'Who picks your feed?', html: '<p>Watch · like · share · search · how long you look</p><p>→ the algorithm picks what you see <b>next</b>, usually to keep you on the app.</p>', note: 'Connect to CSTA 2-IC-20: algorithms have benefits and tradeoffs.' },
-      { kicker: 'Bubbles', title: 'Filter bubbles', cards: [['Same', 'Mostly one kind of content'], ['Feels like', '"Everyone thinks this"'], ['Break out', 'Follow different sources'], ['Tools', 'Search, "Not interested"']], note: 'Have pairs compare two made-up feeds and describe each bubble.' }
-    ],
-    guided: { title: 'Ad, algorithm or bubble?', items: [['Seeing ads for shoes you searched for', 'Targeted ad'], ['Your feed is all cat videos after you watched three', 'Algorithm / filter bubble'], ['An influencer\'s discount code', 'Influencer ad'], ['"Not interested" button', 'Way to change the algorithm']] },
-    misconceptions: ['"Free apps are free." You pay with your attention and data.', '"My feed shows what\'s popular." It shows what the algorithm predicts you\'ll watch.', '"Influencers only post things they love." Many posts are paid, even if not labeled.'],
-    career: 'Data scientists and machine learning engineers build recommendation algorithms. Marketing managers run influencer campaigns, and policy experts write rules about ads and data for kids.',
-    exit: { scene: { table: [['Ruby\'s last 5 videos', 'Topic'], ['Video 1', 'Slime recipes'], ['Video 2', 'Slime recipes'], ['Video 3', 'Slime ASMR'], ['Video 4', 'Slime haul (#ad)'], ['Video 5', 'Slime recipes']] },
-      qs: ['What has the algorithm learned about Ruby?', 'Which video is an ad?', 'Name one way Ruby could see more variety.'], a: 'She likes slime, so it keeps showing slime · Video 4, the #ad haul · for example search for a new topic, follow different creators, or tap "Not interested".' },
-    classwork: {
-      A: { title: 'How do they make money?', skill: 'Business models', instr: 'For each example, write how the app or creator makes money.', cols: ['Example', 'How they make money', 'Clue'],
-        rows: [['A free game sells new character skins', 'In-app purchases', 'You pay for items inside the game'], ['A video app shows a 15-second ad before videos', 'Ads', 'Companies pay to show the ad'], ['An app shows you ads for the bike you searched', 'Targeted ads using data', 'It used your search'],
-          ['An influencer posts with code ZOE20', 'Paid by the brand', 'Personal discount code'], ['A music app charges for no-ads listening', 'Subscription', 'Monthly payment for extra features']] },
-      B: { title: 'Read the feed', skill: 'Algorithms', scene: { table: [['Post', 'Topic'], ['1', 'Basketball highlights'], ['2', 'Basketball shoes ad (Sponsored)'], ['3', 'Basketball highlights'], ['4', 'Basketball player interview'], ['5', 'Basketball highlights']] },
-        qs: [['What do you think this person watched before? How did the algorithm learn it?', 2, 'Basketball videos. The algorithm learned from what they watched, liked, searched and how long they looked.'], ['Explain one benefit and one drawback of this feed, and one way to add variety.', 3, 'Benefit: they see a lot of what they enjoy. Drawback: a filter bubble, and they may scroll longer than planned. Add variety by searching for new topics or following different creators.']] },
-      C: { title: 'Smart viewer', skill: 'Influencer marketing', instr: 'Write what a smart viewer should think or do.',
-        items: [['A favorite creator says a snack is "the healthiest ever" with #ad.', 'They are paid, so check health facts in reliable sources before believing it.'], ['Ads for a game you looked at follow you to every app.', 'They are targeted ads using your data. You can change ad settings or ignore them.'], ['Your feed makes it seem like everyone agrees on one idea.', 'It may be a filter bubble. Look for other reliable sources and views.']] },
-      D: [
-        { q: 'How do many free apps make money?', a: ['They don\'t', 'Ads, data and in-app purchases', 'Only donations', 'Selling phones'], c: 1 },
-        { q: 'A recommendation algorithm…', a: ['picks what you see next based on your activity', 'is a type of virus', 'deletes old videos', 'writes your posts'], c: 0 },
-        { q: 'A filter bubble is when…', a: ['your phone gets wet', 'your feed shows mostly one kind of content or view', 'you use a photo filter', 'an app crashes'], c: 1 },
-        { q: 'Which is a clue an influencer post is paid?', a: ['A personal discount code', 'A cute pet', 'A sunny photo', 'Lots of comments'], c: 0 }
-      ],
-      reflect: ['Look at (or think about) your own feed. What has the algorithm learned about you? Is there anything you\'d like to see more or less of?', 'Answers vary. Look for specific topics and a plan (search, follow, "Not interested").'],
-      E: { pics: [['⭐📱 A person with many followers who promotes things is an…', ['influencer', 'algorithm', 'password'], 0], ['⚙️📋 Steps a computer follows to pick your feed are an…', ['algorithm', 'emoji', 'filter'], 0]],
-        bank: ['influencer', 'algorithm', 'filter bubble', 'data'], frames: [['When my feed shows only one kind of content, I am in a ___.', 'filter bubble'], ['The ___ picks which video I see next.', 'algorithm'], ['Apps collect ___ about what I watch and like.', 'data'], ['A creator paid to promote shoes is an ___.', 'influencer']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"How do many free apps make money?","a":["They don't","Ads, data and in-app purchases","Only donations","Selling phones"],"c":1},
+    {"q":"A recommendation algorithm…","a":["picks what you see next based on your activity","is a type of virus","deletes old videos","writes your posts"],"c":0},
+    {"q":"A filter bubble is when…","a":["your phone gets wet","your feed shows mostly one kind of content or view","you use a photo filter","an app crashes"],"c":1},
+    {"q":"Which is a clue an influencer post is paid?","a":["A personal discount code","A cute pet","A sunny photo","Lots of comments"],"c":0}
+  ] } }
 });
 })(typeof window !== "undefined" ? window.DCT : globalThis.DCT);

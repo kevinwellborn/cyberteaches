@@ -68,44 +68,12 @@ DCT.lesson({
       a: ['Text back all the information quickly', 'Don\'t reply, and check with a parent or call the school office using a number you already know', 'Reply with only your address', 'Forward it to all your friends'], c: 1,
       why: 'A school would not ask for this by text from an unknown number. Check with a trusted adult or contact the school another way.' }
   ],
-  teacher: {
-    overview: 'Students learn what counts as personal information and sort it into three levels: never share online, ask a trusted adult first, and usually OK. They see how small details add up like puzzle pieces, check photos for private details in the background and in hidden location data, and weigh the tradeoffs between making information public and keeping it private.',
-    objectives: ['Define personal information and give examples.', 'Sort information into never share, ask a trusted adult and usually OK.', 'Find private details in a photo and explain how to remove them.', 'Describe the tradeoffs of making information public or keeping it private.'],
-    skills: [['Privacy', 'decide which personal information is safe to share'], ['Public vs private', 'weigh the tradeoffs of sharing information publicly'], ['Online safety', 'recognize requests for personal information that may be tricks']],
-    csta: ['2-IC-23', '2-NI-05'], cte: ['8.0', '2.0', '5.0'],
-    wida: ['sort information cards with a partner and explain using "I should never share ___ because ___"', 'describe orally what private details a photo shows', 'write two sentences about a tradeoff using the sentence frames'],
-    warmup: { title: 'Puzzle pieces', scene: { note: 'A stranger learns these 3 things from different posts:\n1. First name: Sam\n2. Plays for the Northside Hawks\n3. "Practice every Tuesday at 4!"\nWhat can they figure out?' },
-      prompt: 'Write what a stranger could figure out by putting these three details together.', reveal: 'They could know Sam\'s name, which team field Sam goes to, and exactly when. Small pieces add up.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Personal information', html: '<p><b>Personal information</b> can <b>identify</b> you, <b>find</b> you or let someone <b>pretend to be</b> you.</p><p>Some details are more risky than others.</p>', note: 'Ask students to name something that could do each one: identify, find, pretend.' },
-      { kicker: 'Three levels', title: 'Never, ask, OK', cards: [['Never share', 'Passwords, codes, address, phone, where you are now'], ['Ask an adult', 'Full name, birthday, school, photos of you'], ['Usually OK', 'Hobbies, favorites, things you made'], ['Trusted adult', 'Parent, guardian, teacher, counselor']], note: 'Point out that the "ask" level depends on the situation, like a contest that needs your name.' },
-      { kicker: 'Photos', title: 'Check the background', cards: [['Signs', 'Street signs and house numbers'], ['Logos', 'School names on shirts or buildings'], ['Mail', 'Packages and letters with addresses'], ['Hidden data', 'Location saved inside the photo file']], note: 'Show how to crop a photo, and where the camera location setting is.' },
-      { kicker: 'Tradeoffs', title: 'Public or private?', cards: [['Public', 'More people can see and help'], ['But', 'You can\'t control who saves or shares it'], ['Private', 'Safer, but fewer people see it'], ['Ask', 'Who needs to see this? What could go wrong?']], note: 'Connect to CSTA 2-IC-23: there is no single right answer, only tradeoffs to weigh.' }
-    ],
-    guided: { title: 'Never, ask or OK?', items: [['Your favorite book', 'Usually OK'], ['Your school name', 'Ask a trusted adult first'], ['A login code from a text', 'Never share'], ['"Home alone till 6!"', 'Never share']] },
-    misconceptions: ['"My first name alone can\'t hurt me." On its own maybe not, but it adds up with other details.', '"Only my posts share information." Photos can show addresses in the background and save your location in the file.', '"Private is always better." Sometimes sharing publicly helps, like a fundraiser. It is a tradeoff to think through.'],
-    career: 'Privacy officers and data protection specialists help companies and schools decide what personal information to collect and how to keep it safe. Many laws protect children\'s personal information online.',
-    exit: { scene: { post: { user: '@max_plays', text: 'Home alone till 7 tonight, anyone want to game? 🎮', likes: 3 } },
-      qs: ['What private information does this post share?', 'Which level is "home alone": never, ask or OK?', 'Rewrite the post so it is safe.'], a: 'That Max is home alone and until when · never share · for example "Anyone want to game tonight? 🎮" with no mention of being home alone.' },
-    classwork: {
-      A: { title: 'Never, ask or OK?', skill: 'Privacy', instr: 'Write the level for each piece of information and explain why.', cols: ['Information', 'Never / Ask / OK', 'Why'],
-        rows: [['My password', 'Never', 'Someone could get into my account'], ['My favorite movie', 'OK', 'It doesn\'t identify or locate me'], ['My school name', 'Ask', 'It tells people where I am on school days'],
-          ['A login code sent to my phone', 'Never', 'It lets someone get past 2-step login'], ['A photo of me with my friends', 'Ask', 'It shows my face and may show where I am']] },
-      B: { title: 'Puzzle pieces', skill: 'Public vs private', scene: { post: { user: '@nora.k2013', pic: '🏊 (photo at Westgate Pool with a team cap)', text: 'Swim meet every Saturday at 9! Mom drops me off and picks me up at noon.', likes: 22 } },
-        qs: [['List three details in this post that a stranger could put together. What could they figure out?', 3, 'Her name (Nora) and birth year (2013) from the username, the pool name, and the schedule (Saturday 9 to noon) with when an adult is not there. Together they show who she is, where she will be and when.'], ['Rewrite the post so Nora can still share her love of swimming safely.', 2, 'For example: username with no name or year, no pool name, no schedule: "I love swim meets! Just got a new personal best 🏊"']] },
-      C: { title: 'What should they do?', skill: 'Online safety', instr: 'Write what the student should do and why.',
-        items: [['A game asks for your home address to "send you a free prize."', 'Don\'t give it. Ask a trusted adult, because real prizes from games rarely need your address and it could be a trick.'], ['A friend wants to post a photo with your house in the background.', 'Ask them to crop it or take a different photo so your house number and street don\'t show.'], ['A website for a science contest needs your full name and school.', 'Ask a trusted adult to check the website and help you decide.']] },
-      D: [
-        { q: 'Which of the following should you never share online?', a: ['Your favorite sport', 'A login code sent to your phone', 'A drawing you made', 'The name of your favorite book'], c: 1 },
-        { q: 'Why should you check the background of a photo before posting it?', a: ['To make it brighter', 'It might show private details like an address or street sign', 'To add more likes', 'Backgrounds are always fake'], c: 1 },
-        { q: 'What is a tradeoff of making a post public?', a: ['Nobody can see it', 'More people can see it, but you can\'t control who saves or shares it', 'It deletes itself', 'Only family can see it'], c: 1 },
-        { q: 'Who is an example of a trusted adult?', a: ['A stranger in a game chat', 'A school counselor', 'Someone who just followed you', 'An unknown caller'], c: 1 }
-      ],
-      reflect: ['Think of one post you or someone you know shared. Would you change anything about it now? Why or why not?', 'Answers vary. Look for a specific detail (photo background, location, schedule) and a reason.'],
-      E: { pics: [['🏠📮 Your home address is…', ['personal information', 'a hobby', 'a game'], 0], ['👩‍🏫 A teacher or counselor who helps you is a…', ['trusted adult', 'stranger', 'password'], 0]],
-        bank: ['private', 'public', 'location', 'password'], frames: [['A post anyone can see is ___.', 'public'], ['Something I share only with people I trust is ___.', 'private'], ['The place where a photo was taken is its ___.', 'location'], ['I never share my ___ with friends.', 'password']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following should you never share online?","a":["Your favorite sport","A login code sent to your phone","A drawing you made","The name of your favorite book"],"c":1},
+    {"q":"Why should you check the background of a photo before posting it?","a":["To make it brighter","It might show private details like an address or street sign","To add more likes","Backgrounds are always fake"],"c":1},
+    {"q":"What is a tradeoff of making a post public?","a":["Nobody can see it","More people can see it, but you can't control who saves or shares it","It deletes itself","Only family can see it"],"c":1},
+    {"q":"Who is an example of a trusted adult?","a":["A stranger in a game chat","A school counselor","Someone who just followed you","An unknown caller"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '2.2', title: 'Strong Passwords and 2-Step Login', tagline: 'Passphrases, one password per account, password managers and login codes',
@@ -172,44 +140,12 @@ DCT.lesson({
       items: [['Your parent or guardian', 0], ['Your best friend', 1], ['Someone who says they work for the app', 1], ['A password manager app your parent set up', 0], ['A teammate in an online game', 1]],
       why: 'Only you and a parent or guardian (or a password manager you trust) should know your passwords.' }
   ],
-  teacher: {
-    overview: 'Students learn why passwords matter, how attackers guess them, and how to make strong ones: long passphrases of random words, a different password for every account, a password manager, and sharing only with a parent or guardian. They learn how 2-step login protects an account even when a password is stolen, and that a login code must never be shared.',
-    objectives: ['Explain why weak and reused passwords are risky.', 'Create a strong passphrase.', 'Describe how a password manager helps.', 'Explain how 2-step login works and why login codes must never be shared.'],
-    skills: [['Security', 'create and protect strong, unique passwords'], ['Authentication', 'explain how 2-step login protects an account'], ['Online safety', 'recognize requests for passwords and codes as attacks']],
-    csta: ['2-NI-05', '2-IC-20'], cte: ['8.0', '4.0', '5.0'],
-    wida: ['compare two passwords with a partner using "___ is stronger because ___"', 'explain orally how 2-step login works', 'write the steps for making a passphrase'],
-    warmup: { title: 'Guess the password', scene: { note: 'Jada posts a lot about her cat, Biscuit,\nand her birthday is in 2013.\nWhat do you think her password might be?' },
-      prompt: 'Write three guesses. Then think: how many guesses could a computer make in one second?', reveal: 'Biscuit2013 is a likely guess. A computer can try millions of guesses per second, starting with names and dates.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Passwords are keys', html: '<p>A <b>password</b> is the key to your account.</p><p>Attackers use computers that guess <b>millions</b> of passwords, starting with common ones, names and birthdays.</p>', note: 'Ask: what could someone do with your game account if they got in?' },
-      { kicker: 'Make it strong', title: 'Passphrases', cards: [['Long', 'Length matters most'], ['Random words', 'purple-tiger-pancake-rocket7'], ['Not about you', 'No names, pets or birthdays'], ['Memorable', 'Picture a silly scene']], note: 'Have each student invent a passphrase on paper, then throw the paper away. Never use a class example as a real password.' },
-      { kicker: 'Unique', title: 'One account, one password', cards: [['Leaks happen', 'Websites get hacked'], ['Reuse spreads it', 'One stolen password opens many accounts'], ['Password manager', 'Remembers every password'], ['Keep it private', 'Only a parent or guardian knows']], note: 'Explain that leaked password lists are tried on many sites. That is why reuse is so risky.' },
-      { kicker: 'Second lock', title: '2-step login', cards: [['Step 1', 'Your password'], ['Step 2', 'A code on your phone or app'], ['Stolen password?', 'Still not enough to get in'], ['Never share codes', 'Real staff never ask for them']], note: 'If possible, show a 2-step login screen on a school account.' }
-    ],
-    guided: { title: 'Strong or weak?', items: [['Tiger2012', 'Weak: name-like word and a year'], ['marble-cactus-violin-river', 'Strong: long, random words'], ['iloveyou', 'Weak: very common'], ['Same password for email and games', 'Weak habit: reuse']] },
-    misconceptions: ['"Symbols make any password strong." Length matters more. A short password with symbols can still be guessed fast.', '"My best friend can know my password." Friends can share it by accident or after an argument.', '"2-step login codes are fine to give to support staff." Real staff never ask for them.'],
-    career: 'Security engineers design login systems with passwords, 2-step login and passkeys. Penetration testers are hired to test how easily accounts can be broken into, so companies can fix weaknesses.',
-    exit: { scene: { note: 'Ravi uses "Ravi2013!" for his email, his game and his school account.' },
-      qs: ['Name two problems with Ravi\'s password.', 'Write a strong passphrase example.', 'Why should Ravi turn on 2-step login?'], a: 'It uses his name and birth year (easy to guess), and he reuses it on every account · any long passphrase of random words · so a stolen password alone can\'t get into his account.' },
-    classwork: {
-      A: { title: 'Rate the password', skill: 'Security', instr: 'Write whether each password is strong or weak, and explain why.', cols: ['Password', 'Strong or weak?', 'Why'],
-        rows: [['qwerty', 'Weak', 'It is one of the most common passwords'], ['lemon-falcon-desk-orbit', 'Strong', 'It is long and made of random words'], ['Luna2014', 'Weak', 'A pet name and a year are easy to guess'],
-          ['soccer', 'Weak', 'It is a short, common word'], ['cloud-pepper-ladder-whale9', 'Strong', 'It is long, random and has a number']] },
-      B: { title: 'The stolen password', skill: 'Authentication', scene: { email: { from: 'PhotoPop <alerts@photopop.example>', subject: 'Security alert', body: 'PhotoPop was hacked last week. Your password may have been stolen. Please change it.' } },
-        qs: [['Kim used the same password for PhotoPop, her email and her game. Explain what could happen next and what she should do.', 3, 'Attackers may try the stolen password on her email and game and get in. She should change the password on every account that used it, give each a different strong passphrase, and turn on 2-step login.'], ['How would 2-step login have helped Kim?', 2, 'Even with her stolen password, attackers would also need the code sent to her phone, so they could not log in.']] },
-      C: { title: 'What should they do?', skill: 'Online safety', instr: 'Write what the student should do and why.',
-        items: [['A message from "support" asks for the 6-digit code that was just texted to you.', 'Don\'t share it. Real staff never ask for codes. Report the message and tell a trusted adult.'], ['Your friend wants your password to finish a level for you.', 'Say no kindly. Passwords stay private, even from friends.'], ['You have trouble remembering many passwords.', 'Ask a parent about a password manager, or use long passphrases you can picture.']] },
-      D: [
-        { q: 'Which password is the strongest?', a: ['Max2013', '123456', 'violet-canoe-sneeze-harbor', 'password1'], c: 2 },
-        { q: 'Why is reusing the same password risky?', a: ['It makes logging in slower', 'If one site is hacked, attackers can get into your other accounts', 'Websites don\'t allow it', 'It uses more battery'], c: 1 },
-        { q: 'What does 2-step login add?', a: ['A second password that is the same as the first', 'A second check, like a code sent to your phone', 'A faster login', 'A new username'], c: 1 },
-        { q: 'Who should know your passwords?', a: ['Your best friend', 'A parent or guardian', 'Anyone who asks nicely', 'Your gaming teammates'], c: 1 }
-      ],
-      reflect: ['Which password habit will you change this week? Explain how it will protect you.', 'Answers vary. Look for a specific habit (stop reusing, make a passphrase, turn on 2-step login) and a reason.'],
-      E: { pics: [['🔑💻 The secret that unlocks your account is a…', ['password', 'username', 'photo'], 0], ['📱🔢 A code sent to your phone is part of…', ['2-step login', 'autoplay', 'a rumor'], 0]],
-        bank: ['passphrase', 'reuse', 'code', 'manager'], frames: [['A long password made of random words is a ___.', 'passphrase'], ['I don\'t ___ the same password on two accounts.', 'reuse'], ['I never share my login ___.', 'code'], ['A password ___ remembers my passwords.', 'manager']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which password is the strongest?","a":["Max2013","123456","violet-canoe-sneeze-harbor","password1"],"c":2},
+    {"q":"Why is reusing the same password risky?","a":["It makes logging in slower","If one site is hacked, attackers can get into your other accounts","Websites don't allow it","It uses more battery"],"c":1},
+    {"q":"What does 2-step login add?","a":["A second password that is the same as the first","A second check, like a code sent to your phone","A faster login","A new username"],"c":1},
+    {"q":"Who should know your passwords?","a":["Your best friend","A parent or guardian","Anyone who asks nicely","Your gaming teammates"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '2.3', title: 'Scams and Phishing', tagline: 'Red flags in messages, look-alike links, and what to do when something looks fishy',
@@ -277,44 +213,12 @@ DCT.lesson({
       a: ['Tap the link in the message', 'Call the phone number in the message', 'Open the real app or type the website you already know, and check your account there', 'Reply and ask if it is real'], c: 2,
       why: 'Links and numbers in a fake message lead to the scammer. Going to the real app or site yourself avoids the trap.' }
   ],
-  teacher: {
-    overview: 'Students learn how phishing and scams work and practice spotting red flags: pressure and deadlines, offers that are too good to be true, requests for passwords, codes or card numbers, strange senders, look-alike links and odd mistakes. They learn to check links safely and a four-step response: stop, check another way, report and tell a trusted adult (and change the password if they already clicked).',
-    objectives: ['Define phishing and scam.', 'Identify red flags in emails, texts and chat messages.', 'Tell real web addresses from look-alikes.', 'Respond to a suspicious message with stop, check, report and tell.'],
-    skills: [['Security', 'recognize social engineering tricks in messages'], ['Critical thinking', 'use evidence to decide whether a message is real'], ['Online safety', 'respond to scams in a safe order']],
-    csta: ['2-NI-05', '2-IC-20'], cte: ['8.0', '5.0', '2.0'],
-    wida: ['point out red flags with a partner using "One red flag is ___"', 'explain orally why a link is fake', 'write the four response steps in order'],
-    warmup: { title: 'Gone fishing', scene: { note: 'Why do you think scam messages\nare called "phishing"?\nWhat is the bait? What is the fish?' },
-      prompt: 'Write your idea. What does the scammer want to catch?', reveal: 'The fake message is the bait. The "fish" is your password, a code, money or personal information.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Phishing', html: '<p><b>Phishing</b> is a fake message that tries to trick you into giving away secrets or clicking a bad link.</p><p>It can come by email, text, game chat or social media.</p>', note: 'Point out that adults fall for phishing too. It is designed to be convincing.' },
-      { kicker: 'Spot it', title: 'Red flags', cards: [['Hurry', '"Act now or lose your account!"'], ['Too good', 'Free phones, free coins, contests you never entered'], ['Secrets', 'Asks for a password, code or card number'], ['Look-alikes', 'gamevau1t.com, odd senders, "Dear user"']], note: 'Have students find each red flag in the example email on the Learn page.' },
-      { kicker: 'Links', title: 'Check before you click', cards: [['Read it', 'Look at the real address'], ['Swaps', '1 for l, 0 for o, extra letters'], ['Extra words', 'secure-login, free-coins, prize'], ['Safest', 'Open the real app yourself']], note: 'Write gamevault.com on the board and invent look-alikes as a class.' },
-      { kicker: 'Respond', title: 'Stop, check, report, tell', cards: [['Stop', 'Don\'t click, reply or download'], ['Check', 'Another way: real app, in person'], ['Report', 'Mark as phishing or use the report button'], ['Tell', 'A trusted adult. Clicked? Change your password.']], note: 'Stress that telling an adult after a mistake is smart, not embarrassing.' }
-    ],
-    guided: { title: 'Real or fake?', items: [['gamevault.com/help', 'Real address'], ['gamevault-free-coins.net', 'Fake: different name and ending'], ['"Your account will be deleted in 1 hour!"', 'Red flag: hurry'], ['A homework reminder inside the class app', 'Probably real']] },
-    misconceptions: ['"Messages from friends are always safe." Friends\' accounts can be taken over and used to send scam links.', '"Only emails can be phishing." Texts, game chats and social media messages can be phishing too.', '"If I clicked, it\'s too late, so I shouldn\'t tell anyone." Telling an adult and changing passwords quickly can stop the damage.'],
-    career: 'Security awareness trainers teach employees to spot phishing, and security operations center (SOC) analysts investigate phishing emails reported by staff every day.',
-    exit: { scene: { sms: { from: 'Unknown', body: 'FINAL WARNING: your SnapPix account is locked. Verify now: snappix-verify-login.example' } },
-      qs: ['Name two red flags.', 'What is the safest way to check if your account is really locked?', 'What should you do if you already clicked?'], a: 'Hurry ("FINAL WARNING"), unknown sender, look-alike link with extra words · open the real SnapPix app yourself · change the password right away and tell a trusted adult.' },
-    classwork: {
-      A: { title: 'Real or look-alike?', skill: 'Critical thinking', instr: 'The real site is snackly.com. Write whether each address is real or a look-alike, and how you know.', cols: ['Address', 'Real or look-alike?', 'How I know'],
-        rows: [['snackly.com/rewards', 'Real', 'It is exactly snackly.com with a page after the slash'], ['snack1y.com', 'Look-alike', 'The l is swapped for the number 1'], ['snackly-rewards-login.net', 'Look-alike', 'Extra words and a different ending'],
-          ['snackly.com', 'Real', 'Exactly the real address'], ['snacklly.com', 'Look-alike', 'It has an extra l']] },
-      B: { title: 'Investigate the email', skill: 'Security', scene: { email: { from: 'GameVault Team <team@gamevault-bonus.example>', subject: 'Free 5,000 coins for loyal players!!', body: 'Hi player!\nTo thank you, we are giving 5,000 coins. Just log in with your username and password at gamevault-bonus.example in the next 24 hours.\nDon\'t tell your friends, this is only for you!' } },
-        qs: [['List four red flags in this email and explain each one.', 3, 'Look-alike sender and link (gamevault-bonus.example, not gamevault.com); too good to be true (free coins); hurry (24 hours); asks you to log in with your password through their link; asks you to keep it secret.'], ['What should the player do? List the steps in order.', 2, 'Stop and don\'t click; check by opening the real GameVault app; report the email as phishing; tell a trusted adult.']] },
-      C: { title: 'What should they do?', skill: 'Online safety', instr: 'Write what the student should do and why.',
-        items: [['A friend\'s account sends you "LOL is this you?" with a strange link.', 'Don\'t click. Ask the friend another way, because their account may have been taken over.'], ['A text says your package can\'t be delivered and asks for a $2 fee.', 'Don\'t pay or click. Ask a parent if a package is expected; it is a common scam.'], ['You already typed your password into a fake site.', 'Change the password right away on every account that used it and tell a trusted adult.']] },
-      D: [
-        { q: 'Which is a red flag of phishing?', a: ['A message from your teacher in the class app', '"Your account will be deleted in 1 hour! Log in here."', 'A game update inside the game', 'A birthday message from your grandma'], c: 1 },
-        { q: 'The real site is gamevault.com. Which address is a look-alike?', a: ['gamevault.com/help', 'gamevault.com', 'gamevau1t.com', 'gamevault.com/account'], c: 2 },
-        { q: 'What is the safest way to check a message about your account?', a: ['Click the link in the message', 'Reply to the message', 'Open the real app yourself and check there', 'Call the number in the message'], c: 2 },
-        { q: 'You clicked a phishing link and typed your password. What should you do first?', a: ['Nothing', 'Change your password and tell a trusted adult', 'Click the link again', 'Post about it'], c: 1 }
-      ],
-      reflect: ['Have you or someone you know ever gotten a message that seemed like a scam? What made it seem fishy?', 'Answers vary. Look for at least one named red flag.'],
-      E: { pics: [['🎣📧 A fake message that tries to steal your password is…', ['phishing', 'a passphrase', 'a profile'], 0], ['🚩 A warning sign is a…', ['red flag', 'green light', 'screenshot'], 0]],
-        bank: ['urgent', 'link', 'report', 'scam'], frames: [['A message that says "act now!" is trying to seem ___.', 'urgent'], ['I check the address before I tap a ___.', 'link'], ['I use the button to ___ the message.', 'report'], ['A trick to take my money is a ___.', 'scam']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is a red flag of phishing?","a":["A message from your teacher in the class app","\"Your account will be deleted in 1 hour! Log in here.\"","A game update inside the game","A birthday message from your grandma"],"c":1},
+    {"q":"The real site is gamevault.com. Which address is a look-alike?","a":["gamevault.com/help","gamevault.com","gamevau1t.com","gamevault.com/account"],"c":2},
+    {"q":"What is the safest way to check a message about your account?","a":["Click the link in the message","Reply to the message","Open the real app yourself and check there","Call the number in the message"],"c":2},
+    {"q":"You clicked a phishing link and typed your password. What should you do first?","a":["Nothing","Change your password and tell a trusted adult","Click the link again","Post about it"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '2.4', title: 'Strangers and Online Gaming', tagline: 'Online friends, warning signs, game scams and when to get help',
@@ -386,44 +290,12 @@ DCT.lesson({
       a: ['She is in trouble for using the game', 'She did the right thing. It is not her fault, and her dad can help', 'She should have kept it a secret', 'She should stop telling adults things'], c: 1,
       why: 'Telling a trusted adult is the brave, smart choice. The person sending creepy messages is the one doing wrong.' }
   ],
-  teacher: {
-    overview: 'Students learn that people they only know online are strangers, however friendly, and practice recognizing warning signs: requests for personal information or photos, secrets, gifts, moving to private chats, making them uncomfortable and asking to meet. They learn common game scams (free currency generators, "you go first" trades, fake moderators), the safety tools in games (block, mute, report, chat settings, purchase PINs) and that telling a trusted adult is always the right move.',
-    objectives: ['Explain why someone known only online is still a stranger.', 'Identify warning signs in online chats.', 'Recognize common game scams and in-game purchase risks.', 'Use block, mute, report and settings, and tell a trusted adult.'],
-    skills: [['Online safety', 'recognize warning signs and respond safely'], ['Security', 'avoid account and trading scams in games'], ['Help-seeking', 'know when and how to tell a trusted adult']],
-    csta: ['2-NI-05', '2-IC-23'], cte: ['8.0', '2.0', '5.0'],
-    wida: ['sort chat messages with a partner using "This is a warning sign because ___"', 'role-play telling a trusted adult', 'write the four steps for handling an uncomfortable chat'],
-    warmup: { title: 'Who is behind the avatar?', scene: { note: 'In a game, you meet "PrincessPixel12".\nHer avatar is a smiling girl.\nWho could really be playing?' },
-      prompt: 'List three different people who could be behind that account.', reveal: 'It could be a 12-year-old girl, an older teen, an adult, or anyone else. You can\'t know from the avatar or the name.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Online friends are still strangers', html: '<p>Someone you only know online is a <b>stranger</b>, even after weeks of chatting.</p><p>People can <b>pretend</b> to be anyone. Have fun, but keep private things private.</p>', note: 'Keep the tone calm. Most players are fine; we are learning to notice the few who are not.' },
-      { kicker: 'Notice', title: 'Warning signs', cards: [['Personal info', 'Asks your age, school, photos or location'], ['Secrets', '"Don\'t tell your parents"'], ['Gifts', 'Free game money or skins out of nowhere'], ['Move or meet', 'Private app, or meeting in person']], note: 'Ask: why would someone ask you to keep a secret from your parents?' },
-      { kicker: 'Game scams', title: 'Don\'t get tricked', cards: [['Generators', '"Free gems" sites that want your password'], ['Bad trades', '"You go first, I promise"'], ['Fake mods', '"Log in here or you\'ll be banned"'], ['Real money', 'Ask before in-game purchases']], note: 'Many students have heard of these. Invite short stories without names.' },
-      { kicker: 'Act', title: 'Block, mute, report, tell', cards: [['Block', 'They can\'t contact you'], ['Mute', 'Turn off their chat'], ['Report', 'Tell the game'], ['Tell', 'A trusted adult. It\'s never your fault.']], note: 'Share how students can reach the school counselor. Remind them they will not be in trouble for asking for help.' }
-    ],
-    guided: { title: 'OK or warning sign?', items: [['"gg, want a rematch?"', 'OK: normal game chat'], ['"How old are you? Where do you live?"', 'Warning sign: personal information'], ['"I\'ll give you 1,000 coins if you add me on another app"', 'Warning sign: gift and private app'], ['"Don\'t tell anyone we talk"', 'Warning sign: secret']] },
-    misconceptions: ['"After lots of chats, they\'re not a stranger anymore." You still can\'t know who they really are.', '"If I tell an adult, I\'ll lose my game." Most adults care more about your safety; telling is always the right call.', '"Free currency generators work if they look official." They are scams that steal accounts.'],
-    career: 'Trust and safety specialists and online child safety investigators work with game companies to find and stop people who misuse games and chats.',
-    exit: { scene: { chat: [['CoolGamer', 'you seem mature for your age. want to chat on a private app? i can send you a gift card']] } ,
-      qs: ['Name two warning signs in this message.', 'What should you do first?', 'Who could you tell?'], a: 'Flattery about being mature, moving to a private app, offering a gift card · stop replying, then block and report · a parent, guardian, teacher, school counselor or another trusted adult.' },
-    classwork: {
-      A: { title: 'Normal or warning sign?', skill: 'Online safety', instr: 'Decide if each message is normal game chat or a warning sign. Explain why.', cols: ['Message', 'Normal or warning sign?', 'Why'],
-        rows: [['"Nice combo! Want to team up?"', 'Normal', 'It is about the game'], ['"Send me a selfie"', 'Warning sign', 'Asks for a photo of you'], ['"I\'ll give you free skins, just don\'t tell your parents"', 'Warning sign', 'Gift plus a secret'],
-          ['"Watch out for the boss on level 4"', 'Normal', 'Game help'], ['"Let\'s meet at the park, I live near you"', 'Warning sign', 'Asks to meet in person']] },
-      B: { title: 'The trade', skill: 'Security', scene: { chat: [['Mod_Team_Official', 'Your account is flagged for cheating! Log in at gamevault-moderator.example within 10 min or you will be BANNED.'], ['You', 'what?? i didn\'t cheat', 1], ['Mod_Team_Official', 'hurry!! also send the code we texted u']] },
-        qs: [['Is this really a moderator? List three clues and explain each.', 3, 'Not real: look-alike link (gamevault-moderator.example), hurry (10 minutes), threat of a ban, and asking for the login code. Real moderators don\'t message players asking for codes or logins through links.'], ['What should the player do?', 2, 'Don\'t click or send the code; block and report the account in the game; tell a trusted adult; check the account by opening the real game.']] },
-      C: { title: 'What should they do?', skill: 'Help-seeking', instr: 'Write what the student should do and why.',
-        items: [['A player offers free game money if you add them on a private chat app.', 'Say no, stop replying, block and report, and tell a trusted adult. Gifts plus private chats are warning signs.'], ['You want to buy a new skin with real money.', 'Ask a parent or guardian first, and only buy inside the real game store.'], ['A player you met online asks to video call you alone.', 'Don\'t do it. Tell a trusted adult right away.']] },
-      D: [
-        { q: 'Someone you have chatted with online for a month is…', a: ['your best friend you know well', 'still a stranger, because you can\'t know who they really are', 'safe to share your address with', 'always the age they say'], c: 1 },
-        { q: 'Which message is a warning sign?', a: ['"gg, nice game"', '"Let\'s keep our chats secret from your parents"', '"Want to team up?"', '"The key is behind the blue door"'], c: 1 },
-        { q: 'What is the safest way to trade an item in a game?', a: ['Give your item first', 'Use the game\'s official trade screen', 'Trade on another app', 'Share your password'], c: 1 },
-        { q: 'A player makes you uncomfortable. What should you do?', a: ['Keep chatting to be polite', 'Stop replying, block, report and tell a trusted adult', 'Give them what they ask for', 'Keep it a secret'], c: 1 }
-      ],
-      reflect: ['Who are two trusted adults you could tell if something online made you uncomfortable?', 'Answers vary. Look for two specific trusted adults (parent, guardian, teacher, counselor, coach, relative).'],
-      E: { pics: [['🚫👤 Stopping someone from contacting you is to…', ['block', 'follow', 'trade'], 0], ['🤫 "Don\'t tell your parents" is a…', ['warning sign', 'good tip', 'password'], 0]],
-        bank: ['stranger', 'report', 'mute', 'secret'], frames: [['Someone I only know online is a ___.', 'stranger'], ['I ___ their voice chat so I can\'t hear them.', 'mute'], ['I ___ the player to the game.', 'report'], ['A safe friend won\'t ask me to keep a ___ from my parents.', 'secret']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Someone you have chatted with online for a month is…","a":["your best friend you know well","still a stranger, because you can't know who they really are","safe to share your address with","always the age they say"],"c":1},
+    {"q":"Which message is a warning sign?","a":["\"gg, nice game\"","\"Let's keep our chats secret from your parents\"","\"Want to team up?\"","\"The key is behind the blue door\""],"c":1},
+    {"q":"What is the safest way to trade an item in a game?","a":["Give your item first","Use the game's official trade screen","Trade on another app","Share your password"],"c":1},
+    {"q":"A player makes you uncomfortable. What should you do?","a":["Keep chatting to be polite","Stop replying, block, report and tell a trusted adult","Give them what they ask for","Keep it a secret"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '2.5', title: 'Privacy Settings and App Permissions', tagline: 'Location, camera, microphone and contacts: what apps really need',
@@ -492,43 +364,11 @@ DCT.lesson({
       a: ['Allow every permission it asks for', 'Ask a parent or guardian and look at what permissions it wants', 'Download it from any website', 'Give it your password'], c: 1,
       why: 'A trusted adult can help check the app, and looking at the permissions tells you what data it wants.' }
   ],
-  teacher: {
-    overview: 'Students learn what app permissions are (location, camera, microphone, contacts, photos, notifications) and practice deciding whether each request matches what an app does. They compare location choices (always, only while using, never) and precise vs general location, learn why free apps may collect extra data, and plan a privacy check-up of a device with a parent or guardian.',
-    objectives: ['Define app permission and privacy settings.', 'Decide whether a permission matches what an app does.', 'Choose safer location and privacy settings.', 'Explain why free apps may collect data and how to review permissions.'],
-    skills: [['Privacy', 'control what information apps can collect'], ['Technology and society', 'explain how free apps can earn money from data'], ['Self-management', 'review and change device settings']],
-    csta: ['2-IC-23', '2-IC-20'], cte: ['8.0', '4.0', '5.0'],
-    wida: ['explain with a partner whether an app needs a permission using "This app needs ___ because ___"', 'describe orally the three location choices', 'write a privacy check-up plan in three steps'],
-    warmup: { title: 'Keys to your house', scene: { note: 'You hire someone to water your plants.\nWould you give them the key to:\nthe garden? the kitchen? your bedroom? your diary?' },
-      prompt: 'Write which keys you would give and why.', reveal: 'Only the garden key: that is all they need. Apps are the same. Give only the permissions they need.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Permissions', html: '<p>A <b>permission</b> lets an app use part of your device: <b>location</b>, <b>camera</b>, <b>microphone</b>, <b>contacts</b>, <b>photos</b>.</p><p>Only give the keys an app really needs.</p>', note: 'Ask students to name a permission request they have seen.' },
-      { kicker: 'Decide', title: 'Does it match?', cards: [['Map app', 'Location: yes'], ['Video call', 'Camera and microphone: yes'], ['Flashlight', 'Contacts or location: no'], ['Not sure?', 'Choose Don\'t allow; most apps still work']], note: 'Practice with apps students use (without collecting personal data).' },
-      { kicker: 'Location', title: 'Choose carefully', cards: [['Always', 'Sees where you are all the time'], ['While using', 'Only when the app is open'], ['Never', 'No location at all'], ['General', 'Turn off precise location']], note: 'Show where these choices are on a phone, if you have one to project.' },
-      { kicker: 'Data', title: 'Free apps and you', cards: [['Ads', 'Many free apps earn money from ads'], ['Data', 'More data means better-targeted ads'], ['Contacts', 'Your contacts are other people\'s data'], ['Check-up', 'Review permissions every few months']], note: 'Connect to Lesson 1.2: permissions create a passive footprint.' }
-    ],
-    guided: { title: 'Allow or don\'t allow?', items: [['A weather app wants location while using it', 'Allow: it needs your area'], ['A calculator wants the microphone', 'Don\'t allow: no reason'], ['A video chat app wants the camera', 'Allow: it needs the camera'], ['A puzzle game wants your contacts', 'Don\'t allow: no reason']] },
-    misconceptions: ['"If I say no, the app won\'t work." Most apps still work without permissions they don\'t need.', '"Permissions are forever." You can change them any time in settings.', '"Free apps are free." Many are paid for with your data and attention.'],
-    career: 'Mobile app developers decide which permissions their apps request, and privacy engineers review apps to make sure they collect only what they need.',
-    exit: { scene: { settings: { title: '"Word Wiz" (spelling game) wants:', rows: [['Microphone', false, 'To hear you spell words out loud'], ['Location', false, 'Always'], ['Contacts', false]] } },
-      qs: ['Which permission might make sense for Word Wiz, and why?', 'Which should you not allow?', 'What location choice is usually best when an app needs it?'], a: 'The microphone, if you want to spell out loud · location always and contacts · only while using the app (with precise location off).' },
-    classwork: {
-      A: { title: 'Does it need it?', skill: 'Privacy', instr: 'Decide if each app needs the permission. Explain why.', cols: ['App and permission', 'Needs it? (yes / no)', 'Why'],
-        rows: [['Map app: location', 'Yes', 'It shows where you are and gives directions'], ['Flashlight app: contacts', 'No', 'A flashlight doesn\'t use people\'s phone numbers'], ['Video call app: microphone', 'Yes', 'People need to hear you'],
-          ['Sudoku game: location always', 'No', 'Puzzles don\'t depend on where you are'], ['Photo editor: photos', 'Yes', 'It needs your photos to edit them']] },
-      B: { title: 'The privacy check-up', skill: 'Self-management', scene: { settings: { title: 'Jordan\'s phone: location access', rows: [['MapGo', true, 'While using'], ['Snap Stickers', true, 'Always'], ['Bubble Pop Fun', true, 'Always'], ['WeatherNow', true, 'While using'], ['Old Quiz App (not used in 6 months)', true, 'Always']] } },
-        qs: [['Which apps should Jordan change, and what should he change them to? Explain.', 3, 'Snap Stickers and Bubble Pop Fun don\'t need location: set to Never. The old quiz app should be deleted or set to Never. MapGo and WeatherNow can stay "While using" (with precise location off for weather).'], ['Why is "Always" location risky?', 2, 'The app can track where Jordan goes all day and night, even when it is closed, which creates a detailed record of his life that could be shared or leaked.']] },
-      C: { title: 'What should they do?', skill: 'Technology and society', instr: 'Write what the student should do and why.',
-        items: [['A free game asks to read your contacts "to invite friends."', 'Choose Don\'t allow. Contacts are other people\'s information, and the game works without it.'], ['You find an app you haven\'t used in a year that still has location "always."', 'Delete the app or set its location to Never.'], ['A weather app asks for precise location.', 'Allow location only while using the app and turn off precise location; your general area is enough for weather.']] },
-      D: [
-        { q: 'Which app permission makes the most sense?', a: ['A calculator using the microphone', 'A map app using your location', 'A flashlight app reading your contacts', 'A puzzle game using the camera'], c: 1 },
-        { q: 'Which location choice is usually best when an app needs your location?', a: ['Always', 'Only while using the app', 'Share with everyone', 'Precise location always'], c: 1 },
-        { q: 'Why might a free app collect data about you?', a: ['To make your phone faster', 'To show you targeted ads and make money', 'Because the law says it must', 'To fix your homework'], c: 1 },
-        { q: 'Can you change an app\'s permissions after you allowed them?', a: ['No, never', 'Yes, in the device settings', 'Only by deleting your account', 'Only on your birthday'], c: 1 }
-      ],
-      reflect: ['With a parent or guardian, check one device you use. Which permission surprised you most, and what did you change?', 'Answers vary. Look for a specific app, permission and change.'],
-      E: { pics: [['🎤 The part of a phone that hears sound is the…', ['microphone', 'camera', 'screen'], 0], ['📍🗺️ The place where you are is your…', ['location', 'password', 'avatar'], 0]],
-        bank: ['permission', 'allow', 'contacts', 'settings'], frames: [['The app asked for ___ to use my camera.', 'permission'], ['I only ___ what the app needs.', 'allow'], ['My list of phone numbers is my ___.', 'contacts'], ['I change permissions in my ___.', 'settings']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which app permission makes the most sense?","a":["A calculator using the microphone","A map app using your location","A flashlight app reading your contacts","A puzzle game using the camera"],"c":1},
+    {"q":"Which location choice is usually best when an app needs your location?","a":["Always","Only while using the app","Share with everyone","Precise location always"],"c":1},
+    {"q":"Why might a free app collect data about you?","a":["To make your phone faster","To show you targeted ads and make money","Because the law says it must","To fix your homework"],"c":1},
+    {"q":"Can you change an app's permissions after you allowed them?","a":["No, never","Yes, in the device settings","Only by deleting your account","Only on your birthday"],"c":1}
+  ] } }
 });
 })(typeof window !== "undefined" ? window.DCT : globalThis.DCT);

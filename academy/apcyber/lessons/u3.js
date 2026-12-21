@@ -51,7 +51,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which control would best protect passwords from being read by an attacker sniffing the network?', a: ['Use encrypted protocols such as HTTPS and SSH', 'Use a longer network cable', 'Turn off DNS', 'Use Telnet instead of SSH'], c: 0,
       why: 'Encryption makes captured packets unreadable. Telnet, FTP and HTTP send data in plain text.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Which port does SSH use by default?","a":["22","25","53","443"],"c":0},
     {"q":"A flood of traffic from thousands of hacked devices is called a…","a":["DDoS attack","Port scan","Evil twin","Phishing attack"],"c":0},
     {"q":"ARP spoofing lets an attacker…","a":["Pretend to be the router on a local network","Guess passwords faster","Break into a locked room","Delete DNS servers"],"c":0},
@@ -107,7 +107,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which is the best example of a managerial control for a network?', a: ['A policy requiring approval for all network changes', 'WPA3 encryption on access points', 'A locked network closet', 'An intrusion prevention system'], c: 0,
       why: 'A policy is a managerial control. Encryption and IPS are technical, and a lock is physical.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Which Wi-Fi security standard is the strongest?","a":["WPA3","WPA2","WEP","Open"],"c":0},
     {"q":"An acceptable use policy is an example of a…","a":["Managerial control","Technical control","Physical control","Network attack"],"c":0},
     {"q":"What does enterprise Wi-Fi give each user?","a":["Their own login","A faster connection","No encryption","A free router"],"c":0},
@@ -163,7 +163,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which best describes the purpose of network segmentation?', a: ['To limit how far an attacker can move after getting into one part of the network', 'To make the network faster for gaming', 'To encrypt every email', 'To replace firewalls'], c: 0,
       why: 'Segmentation contains an attack inside one zone. Firewalls are still needed to control traffic between zones.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Moving from one hacked device to other devices is called…","a":["Lateral movement","Port scanning","Phishing","Encryption"],"c":0},
     {"q":"Where should a public web server go?","a":["DMZ","Staff network","Server zone with student records","Guest Wi-Fi"],"c":0},
     {"q":"Which creates separate networks on the same physical switch?","a":["VLAN","WPA3","DNS","SSH"],"c":0},
@@ -221,7 +221,7 @@ CY.lesson({
       q: 'AP-style: A guest device tries to reach an internet website on port 80. What happens, and why?', a: ['Denied by rule 3, because only port 443 is allowed', 'Allowed by rule 2', 'Denied by rule 1', 'Allowed because it is going to the internet'], c: 0,
       why: 'Rule 1 does not match (not internal), rule 2 does not match (port 80, not 443), so rule 3 denies it.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Most firewalls check rules…","a":["Top to bottom, first match wins","Bottom to top","In random order","Only the last rule"],"c":0},
     {"q":"If no rule matches and the list ends with deny all, the packet is…","a":["Blocked","Allowed","Sent back to the user","Saved for later"],"c":0},
     {"q":"Which port is used by Remote Desktop?","a":["3389","443","53","22"],"c":0},
@@ -279,7 +279,7 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: A security team wants to catch attacks that have never been seen before. Which approach is most useful?', a: ['Anomaly-based detection', 'Signature-based detection only', 'Turning off logging', 'Removing the firewall'], c: 0,
       why: 'New attacks have no signature yet, but their unusual behavior can still be noticed.' }
   ],
-  teacher: { classwork: { D: [   // teacher kit removed (tools/apcyber/lessons.js); only the review questions stay
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
     {"q":"Which tool can block an attack as it happens?","a":["IPS","IDS","A log file","A DMZ"],"c":0},
     {"q":"An alert fires, but nothing bad happened. This is a…","a":["False positive","False negative","True negative","Botnet"],"c":0},
     {"q":"Regular check-ins to the same outside server every few minutes suggest…","a":["Malware beaconing","A firewall update","Normal web browsing","A printer jam"],"c":0},

@@ -49,42 +49,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: A programmer replaces five copies of the same 10 lines with calls to one method named updateScore. Which is the best description of this change?', a: ['Data abstraction, because data is grouped', 'Procedural abstraction, because repeated steps now have one name', 'It makes the code harder to change', 'It changes what the program outputs'], c: 1,
       why: 'Naming repeated steps as a method is procedural abstraction. It also makes the code easier to fix in one place.' }
   ],
-  teacher: {
-    overview: 'Students learn data abstraction and procedural abstraction and plan classes before coding. They pick attributes and behaviors from a problem description and read simple class diagrams with + and - access markers.',
-    objectives: ['Define abstraction with examples.', 'Tell data abstraction from procedural abstraction.', 'Choose attributes and behaviors for a class.', 'Read a class diagram.'],
-    skills: [['Design Code', 'plan a class from a description'], ['Analyze Code', 'read a class diagram'], ['Document Code', 'describe a class with attributes and behaviors']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['sort noun and verb cards', 'use "The attributes of a ___ are ___"', 'draw and label a class diagram'],
-    warmup: { title: 'Remote control', scene: { note: 'A TV remote has buttons: power, volume up, volume down, channel.\nWhat do you need to know to use it?\nWhat happens inside that you do not need to know?' },
-      prompt: 'List two things on each side.', reveal: 'You need to know what each button does. You do not need to know about infrared signals or circuits. That split is abstraction.' },
-    teach: [
-      { kicker: 'Idea', title: 'Abstraction', cards: [['Keep', 'What matters'], ['Hide', 'How it works'], ['Example', 'Driving a car'], ['Code', 'Math.sqrt(x)']], note: 'Brainstorm everyday abstractions.' },
-      { kicker: 'Two kinds', title: 'Data vs procedural', cards: [['Data', 'Group values into an object'], ['Procedural', 'Name steps as a method'], ['Data example', 'Student object'], ['Procedural example', 'computeGPA()']], note: 'Students classify four examples.' },
-      { kicker: 'Design', title: 'Attributes and behaviors', html: '<p>Underline the <b>nouns</b> (attributes) and circle the <b>verbs</b> (behaviors) in a problem description.</p>', note: 'Model with a library book description.' },
-      { kicker: 'Plan', title: 'Class diagrams', cards: [['Top', 'Class name'], ['Middle', 'Variables'], ['Bottom', 'Methods'], ['- / +', 'private / public']], note: 'Draw the Pet diagram together.' }
-    ],
-    guided: { title: 'Attribute or behavior?', items: [['Phone: batteryLevel', 'Attribute'], ['Phone: makeCall', 'Behavior'], ['Player: score', 'Attribute'], ['Player: jump', 'Behavior']] },
-    misconceptions: ['"Abstraction means vague code." It means hiding details behind a clear name.', '"Every noun becomes a class." Some become attributes.', '"Methods are attributes." Methods are behaviors.'],
-    career: 'Software architects plan systems as classes before anyone writes code. Good abstractions let large teams work in parallel.',
-    exit: { qs: ['Give one example of procedural abstraction.', 'List two attributes and one behavior of a Dog class.', 'What does - mean in a class diagram?'], a: 'Calling a method like Math.abs · name, age; bark · private' },
-    classwork: {
-      A: { title: 'Design the class', skill: 'Design Code', instr: 'Give two attributes and two behaviors.', cols: ['Class', 'Attributes / behaviors'],
-        rows: [['Student', 'name, gpa / enroll, getGpa'], ['Clock', 'hour, minute / tick, setTime'], ['Playlist', 'name, songCount / addSong, shuffle'], ['Robot', 'x, y / moveForward, turn'], ['Ticket', 'price, seat / getPrice, cancel']] },
-      B: { title: 'Read the diagram', skill: 'Analyze Code', scene: { paper: 'Account\n---------------\n- owner : String\n- balance : double\n---------------\n+ deposit(amt : double) : void\n+ getBalance() : double' },
-        qs: [['Name the attributes and their types.', 2, 'owner (String), balance (double).'], ['Which method returns a value, and what type?', 1, 'getBalance returns a double.']] },
-      C: { title: 'Name the abstraction', skill: 'Document Code', instr: 'Write data or procedural.',
-        items: [['A Point object holds x and y', 'Data'], ['A method named sortNames()', 'Procedural'], ['A Recipe object with ingredients and steps', 'Data']] },
-      D: [
-        { q: 'Abstraction means…', a: ['hiding details', 'adding details', 'deleting code', 'using loops'], c: 0 },
-        { q: 'A method name like calculateTax() is…', a: ['data abstraction', 'procedural abstraction', 'a variable', 'an object'], c: 1 },
-        { q: 'Attributes become…', a: ['methods', 'instance variables', 'loops', 'comments'], c: 1 },
-        { q: 'In a class diagram, + means…', a: ['private', 'public', 'static', 'add'], c: 1 }
-      ],
-      reflect: ['Pick an app you use. What is one abstraction it gives you?', 'Answers vary: a "Send" button hides how the message travels.'],
-      E: { pics: [['🙈 Hiding details is…', ['abstraction', 'iteration', 'casting'], 0], ['🧾 Data an object has is an…', ['attribute', 'behavior', 'loop'], 0]],
-        bank: ['abstraction', 'attribute', 'behavior', 'method'], frames: [['Hiding details is ___.', 'abstraction'], ['color is an ___ of a car.', 'attribute'], ['honk is a ___ of a car.', 'behavior'], ['A behavior is written as a ___.', 'method']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Abstraction means…","a":["hiding details","adding details","deleting code","using loops"],"c":0},
+    {"q":"A method name like calculateTax() is…","a":["data abstraction","procedural abstraction","a variable","an object"],"c":1},
+    {"q":"Attributes become…","a":["methods","instance variables","loops","comments"],"c":1},
+    {"q":"In a class diagram, + means…","a":["private","public","static","add"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -135,42 +105,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: A school app shows each student\'s grades. Which design choice best protects student privacy?', a: ['Show all grades on a public page so parents can find them', 'Require each student to sign in and show only their own grades', 'Email every student\'s grades to the whole class', 'Store grades in a file anyone can download'], c: 1,
       why: 'Sign-in and showing only a student\'s own data limits who can see personal information.' }
   ],
-  teacher: {
-    overview: 'Students look at the impact of software on people and society: privacy and data collection, intellectual property and licensing, reliability and testing, fairness, and unintended consequences. They apply these ideas to realistic app scenarios.',
-    objectives: ['Identify privacy risks in a program.', 'Explain intellectual property and open-source licenses.', 'Describe ways to improve reliability.', 'Recognize unintended consequences and fairness issues.'],
-    skills: [['Design Code', 'design with users\' privacy and safety in mind'], ['Analyze Code', 'evaluate the impact of a program'], ['Document Code', 'credit borrowed code']],
-    csta: ['3A-IC-24', '3A-IC-26', '3B-IC-28'], cte: ['10.0', '5.0', '8.0'],
-    wida: ['match scenario cards to issues', 'use "One risk of this program is ___"', 'discuss in pairs before writing'],
-    warmup: { title: 'Free app', scene: { note: 'A flashlight app asks for permission to read your contacts and location.\nWhy might a flashlight app want this?' },
-      prompt: 'Would you allow it? Explain.', reveal: 'A flashlight does not need contacts or location. The data may be sold. Apps should collect only what they need.' },
-    teach: [
-      { kicker: 'Why', title: 'Code affects people', cards: [['Banks', 'Money'], ['Hospitals', 'Health'], ['Cars', 'Safety'], ['Schools', 'Grades']], note: 'Ask for a time software let students down.' },
-      { kicker: 'Issues', title: 'Four big areas', cards: [['Privacy', 'Personal data'], ['IP', 'Who owns it'], ['Reliability', 'Works every time'], ['Fairness', 'Serves everyone']], note: 'Sort scenario cards.' },
-      { kicker: 'Ownership', title: 'Licenses and credit', html: '<p>Code is copyrighted. Open-source licenses allow reuse <b>with conditions</b>. Always give credit.</p>', note: 'Show a real MIT license.' },
-      { kicker: 'Effects', title: 'Unintended consequences', cards: [['Design', 'Keep people scrolling'], ['Effect', 'False news spreads'], ['Design', 'Fast face unlock'], ['Effect', 'Works worse for some faces']], note: 'Discuss how testing could catch these.' }
-    ],
-    guided: { title: 'Name the issue', items: [['Selling user emails', 'Privacy'], ['Copying a game\'s art', 'Intellectual property'], ['App crashes on leap day', 'Reliability'], ['Loan app denies one group more often', 'Fairness']] },
-    misconceptions: ['"Code online is free to copy." It is copyrighted unless a license says otherwise.', '"If it compiles, it is fine." It can still harm users.', '"Unintended effects are not the programmer\'s problem." Designers should anticipate and fix them.'],
-    career: 'Privacy engineers, security analysts and AI ethics researchers focus on how software affects people. Many companies now review features for privacy before release.',
-    exit: { qs: ['Name one privacy risk in apps.', 'What should you do before using code you found online?', 'Give one way to make a program more reliable.'], a: 'Collecting more data than needed · Check the license and give credit · Test with many kinds of input' },
-    classwork: {
-      A: { title: 'Name the issue', skill: 'Analyze Code', instr: 'Name the issue and suggest a fix.', cols: ['Situation', 'Issue / fix'],
-        rows: [['A quiz app saves passwords in plain text', 'Privacy / encrypt them'], ['A team uses a photo from a website', 'IP / get permission or use a licensed image'], ['A calculator crashes on division by 0', 'Reliability / check input'], ['A hiring program favors one group', 'Fairness / test with balanced data'], ['An app tracks location all day', 'Privacy / only when needed']] },
-      B: { title: 'Design review', skill: 'Design Code', scene: { note: 'A cafeteria app lets students pre-order lunch.\nIt asks for: name, student ID, birthday, home address, allergies.' },
-        qs: [['Which fields does the app need? Which does it not need?', 2, 'Needs name, ID, allergies. Does not need birthday or home address.'], ['Name one reliability test the team should run.', 1, 'Answers vary: order when the menu is empty; enter a very long name.']] },
-      C: { title: 'Credit it', skill: 'Document Code', instr: 'Write what you should do.',
-        items: [['You use a sorting method from an MIT-licensed project', 'Keep the license and credit the author'], ['A friend shares their lab code', 'Do not submit it as your own; ask your teacher'], ['You use an icon from a free icon site', 'Check its license and credit if required']] },
-      D: [
-        { q: 'Collecting more personal data than needed is a…', a: ['privacy risk', 'syntax error', 'loop', 'license'], c: 0 },
-        { q: 'Open-source code can be reused…', a: ['with no rules', 'under its license conditions', 'never', 'only by its author'], c: 1 },
-        { q: 'Testing many kinds of input improves…', a: ['reliability', 'copyright', 'privacy', 'speed of typing'], c: 0 },
-        { q: 'An effect the designers did not plan is…', a: ['an unintended consequence', 'abstraction', 'a constructor', 'a license'], c: 0 }
-      ],
-      reflect: ['Describe an app you use. What data does it collect, and is all of it needed?', 'Answers vary.'],
-      E: { pics: [['🔒 Control of your personal data is…', ['privacy', 'speed', 'syntax'], 0], ['📜 Rules for reusing open-source code are in a…', ['license', 'loop', 'variable'], 0]],
-        bank: ['privacy', 'license', 'reliable', 'credit'], frames: [['Collect only needed data to protect ___.', 'privacy'], ['Read the ___ before reusing code.', 'license'], ['Testing makes code more ___.', 'reliable'], ['Always give ___ to the original author.', 'credit']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Collecting more personal data than needed is a…","a":["privacy risk","syntax error","loop","license"],"c":0},
+    {"q":"Open-source code can be reused…","a":["with no rules","under its license conditions","never","only by its author"],"c":1},
+    {"q":"Testing many kinds of input improves…","a":["reliability","copyright","privacy","speed of typing"],"c":0},
+    {"q":"An effect the designers did not plan is…","a":["an unintended consequence","abstraction","a constructor","a license"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -221,42 +161,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public class Light\n{\n    private boolean on;\n    public void flip() { on = !on; }\n    public boolean isOn() { return on; }\n}' }, q: 'AP-style: Which statement in another class compiles, given Light x = new Light();?', a: ['x.on = true;', 'boolean b = x.on;', 'x.flip();', 'Light.isOn();'], c: 2,
       why: 'flip is public. on is private, and isOn must be called on an object, not the class.' }
   ],
-  teacher: {
-    overview: 'Students identify the instance variables, constructors and methods in a class, learn the AP convention of private data and public constructors and methods, and explain encapsulation and why each object has its own copy of instance variables.',
-    objectives: ['Identify the parts of a class.', 'Explain public and private access.', 'Explain encapsulation.', 'Recognize that each object has its own instance variables.'],
-    skills: [['Analyze Code', 'identify class parts and access'], ['Design Code', 'choose access for each member'], ['Develop Code', 'write a class header and fields']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['color-code the three parts of a class', 'use "___ is private, so ___"', 'label a class poster'],
-    warmup: { title: 'The vending machine', scene: { note: 'A vending machine has buttons on the outside and money and snacks locked inside.\nWhy is the inside locked?' },
-      prompt: 'How do you get a snack?', reveal: 'The inside is private to protect it; you use the public buttons. Classes work the same way: private data, public methods.' },
-    teach: [
-      { kicker: 'Parts', title: 'Inside a class', cards: [['Instance variables', 'The data'], ['Constructors', 'Set up objects'], ['Methods', 'The behaviors'], ['Class', 'The blueprint']], note: 'Color the Pet class.' },
-      { kicker: 'Access', title: 'public vs private', cards: [['private', 'This class only'], ['public', 'Any class'], ['Data', 'private'], ['Methods', 'Usually public']], note: 'Show the p.name compile error.' },
-      { kicker: 'Idea', title: 'Encapsulation', html: '<p>Hide the data. Give controlled access with methods that can <b>check</b> values.</p>', note: 'Connect to the vending machine.' },
-      { kicker: 'Objects', title: 'Own copies', cards: [['new Pet("Max")', 'Its own name'], ['new Pet("Luna")', 'Its own name'], ['Change one', 'Other unchanged'], ['Same class', 'Different data']], note: 'Draw two object boxes.' }
-    ],
-    guided: { title: 'Name the part and access', items: [['private int x;', 'Instance variable, private'], ['public Dot(int x)', 'Constructor, public'], ['public int getX()', 'Method, public'], ['private boolean valid(int v)', 'Helper method, private']] },
-    misconceptions: ['"All Pets share one name variable." Each object has its own.', '"private means nobody can use it." Code inside the class can.', '"public variables are fine." They break encapsulation.'],
-    career: 'Every Java app, from Android apps to bank systems, is built from classes. Encapsulation keeps big programs safe to change.',
-    exit: { qs: ['Name the three parts of a class.', 'Which access do instance variables get?', 'Define encapsulation.'], a: 'Instance variables, constructors, methods · private · Private data reached only through methods' },
-    classwork: {
-      A: { title: 'Label the class', skill: 'Analyze Code', instr: 'Name the part and its access.', cols: ['Line', 'Part / access'],
-        rows: [['private String title;', 'Instance variable / private'], ['public Book(String t)', 'Constructor / public'], ['public String getTitle()', 'Method / public'], ['private int pages;', 'Instance variable / private'], ['private boolean isLong()', 'Method / private']] },
-      B: { title: 'Find the problem', skill: 'Analyze Code', scene: { code: 'public class Bank\n{\n    public double balance;\n    public void deposit(double d) { if (d > 0) balance += d; }\n}\n\n// elsewhere:\nBank b = new Bank();\nb.balance = -500;' },
-        qs: [['What went wrong?', 1, 'balance is public, so other code set it to -500, skipping deposit\'s check.'], ['How do you fix it?', 1, 'Make balance private.']] },
-      C: { title: 'Write the class start', skill: 'Develop Code', instr: 'Write the class header and private instance variables.',
-        items: [['Song with title and seconds', 'public class Song { private String title; private int seconds; }'], ['Point with x and y', 'public class Point { private int x; private int y; }'], ['Player with name, score and isActive', 'public class Player { private String name; private int score; private boolean isActive; }']] },
-      D: [
-        { q: 'Instance variables are usually…', a: ['private', 'public', 'static', 'missing'], c: 0 },
-        { q: 'A constructor sets up…', a: ['a loop', 'a new object', 'a String', 'a comment'], c: 1 },
-        { q: 'private means usable…', a: ['anywhere', 'only inside the class', 'only in main', 'never'], c: 1 },
-        { q: 'Two objects of the same class have…', a: ['shared data', 'their own instance variables', 'no data', 'the same name always'], c: 1 }
-      ],
-      reflect: ['Describe something in real life with private parts and public controls.', 'Answers vary: a car has a public steering wheel and a private engine.'],
-      E: { pics: [['🔐 Usable only inside the class is…', ['private', 'public', 'return'], 0], ['📐 A blueprint for objects is a…', ['class', 'loop', 'String'], 0]],
-        bank: ['private', 'public', 'class', 'encapsulation'], frames: [['Instance variables are ___.', 'private'], ['Methods others call are ___.', 'public'], ['A ___ is a blueprint.', 'class'], ['Hiding data behind methods is ___.', 'encapsulation']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Instance variables are usually…","a":["private","public","static","missing"],"c":0},
+    {"q":"A constructor sets up…","a":["a loop","a new object","a String","a comment"],"c":1},
+    {"q":"private means usable…","a":["anywhere","only inside the class","only in main","never"],"c":1},
+    {"q":"Two objects of the same class have…","a":["shared data","their own instance variables","no data","the same name always"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -308,42 +218,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public class Score\n{\n    private String player;\n    private int points;\n    public Score(String p)\n    {\n        player = p;\n    }\n    public int getPoints() { return points; }\n}\n\nScore s = new Score("Ana");\nSystem.out.println(s.getPoints());' }, q: 'AP-style: What is printed?', a: ['0', 'null', 'Ana', 'Nothing; compile error'], c: 0,
       why: 'points was never set, so it has the int default value 0.' }
   ],
-  teacher: {
-    overview: 'Students write constructors that use parameters to set instance variables, overload constructors with different parameter lists, and predict default values for variables a constructor does not set. They tell parameters from arguments.',
-    objectives: ['Write a constructor with parameters.', 'Overload constructors.', 'Predict default values.', 'Distinguish parameters from arguments.'],
-    skills: [['Develop Code', 'write constructors'], ['Analyze Code', 'predict which constructor runs and object state'], ['Design Code', 'choose starting values']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['match arguments to parameters with arrows', 'use "The constructor sets ___ to ___"', 'fill a default value table'],
-    warmup: { title: 'Order a pizza', scene: { note: 'You order a pizza.\nOrder 1: "A large pepperoni."\nOrder 2: "Just a pizza."\nWhat does the shop make for order 2?' },
-      prompt: 'What starting choices does the shop use?', reveal: 'The shop uses defaults (maybe medium cheese). Constructors work the same: given values, or default starting values.' },
-    teach: [
-      { kicker: 'Rules', title: 'Constructor basics', cards: [['Name', 'Same as class'], ['Return type', 'None'], ['Runs', 'With new'], ['Job', 'Set instance variables']], note: 'Write Dog together.' },
-      { kicker: 'Values', title: 'Parameters and arguments', cards: [['Parameter', 'In the header'], ['Argument', 'In the call'], ['Order', 'Must match'], ['Types', 'Must match']], note: 'Draw arrows from arguments to parameters.' },
-      { kicker: 'Options', title: 'Overloading', html: '<p>Several constructors, different parameter lists. Java picks the one that matches. Write any constructor and Java stops adding the no-argument one.</p>', note: 'Show the compile error.' },
-      { kicker: 'Defaults', title: 'Unset variables', cards: [['int', '0'], ['double', '0.0'], ['boolean', 'false'], ['objects', 'null']], note: 'Predict the state of a half-set object.' }
-    ],
-    guided: { title: 'Which constructor and what state?', items: [['new Dog()', 'Dog(): name "Unknown", age 0'], ['new Dog("Bo")', 'Dog(String): name "Bo", age 0'], ['new Dog("Bo", 2)', 'Dog(String, int): name "Bo", age 2'], ['new Dog(2)', 'Compile error: no Dog(int)']] },
-    misconceptions: ['"Constructors return void." They have no return type at all.', '"Java always gives a no-argument constructor." Only if you write none.', '"n = name assigns the parameter to the field." It is backwards.'],
-    career: 'Game developers use constructors to spawn characters with starting health and position. Apps build user profiles the same way.',
-    exit: { qs: ['Write a constructor header for class Lamp with a boolean parameter.', 'What is the default value of an unset String?', 'Define overloading.'], a: 'public Lamp(boolean on) · null · Several constructors with different parameter lists' },
-    classwork: {
-      A: { title: 'Predict the state', skill: 'Analyze Code', instr: 'Give each instance variable\'s value after the code runs.', cols: ['Code', 'State'],
-        rows: [['Dog(): name = "Unknown"; age left unset', 'name "Unknown", age 0'], ['Cup(int o): ounces = o; with new Cup(8); full unset', 'ounces 8, full false'], ['Item(): no assignments; price is double, label is String', 'price 0.0, label null'], ['Player(String n): name = n; with new Player("Kai")', 'name "Kai", score 0'], ['Light(boolean b): on = b; with new Light(true)', 'on true']] },
-      B: { title: 'Write two constructors', skill: 'Develop Code', scene: { code: 'public class Song\n{\n    private String title;\n    private int seconds;\n    // constructors go here\n}' },
-        qs: [['Write a constructor that takes a title and seconds.', 3, 'public Song(String t, int s) { title = t; seconds = s; }'], ['Write a no-argument constructor that sets title to "Untitled" and seconds to 0.', 2, 'public Song() { title = "Untitled"; seconds = 0; }']] },
-      C: { title: 'Fix it', skill: 'Develop Code', instr: 'Correct each constructor.',
-        items: [['public void Box(int s) { size = s; }', 'Remove void: public Box(int s)'], ['public Box(int s) { s = size; }', 'size = s;'], ['public box(int s) { size = s; } in class Box', 'Name must match: Box']] },
-      D: [
-        { q: 'A constructor has…', a: ['a return type of void', 'no return type', 'a return type of int', 'the return type Object'], c: 1 },
-        { q: 'The default value of a boolean is…', a: ['true', 'false', 'null', '0'], c: 1 },
-        { q: 'Values passed to new Dog("Bo") are…', a: ['parameters', 'arguments', 'fields', 'returns'], c: 1 },
-        { q: 'Several constructors with different parameters is…', a: ['overloading', 'encapsulation', 'iteration', 'casting'], c: 0 }
-      ],
-      reflect: ['When would a no-argument constructor be useful? Give an example.', 'Answers vary: a new game Player starting with 0 points.'],
-      E: { pics: [['🏗️ Code that sets up a new object is a…', ['constructor', 'loop', 'getter'], 0], ['∅ The default for a String is…', ['null', '0', 'false'], 0]],
-        bank: ['constructor', 'new', 'null', 'overloading'], frames: [['A ___ sets starting values.', 'constructor'], ['The keyword ___ calls the constructor.', 'new'], ['An unset String is ___.', 'null'], ['Two constructors with different parameters is ___.', 'overloading']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A constructor has…","a":["a return type of void","no return type","a return type of int","the return type Object"],"c":1},
+    {"q":"The default value of a boolean is…","a":["true","false","null","0"],"c":1},
+    {"q":"Values passed to new Dog(\"Bo\") are…","a":["parameters","arguments","fields","returns"],"c":1},
+    {"q":"Several constructors with different parameters is…","a":["overloading","encapsulation","iteration","casting"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -395,42 +275,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public class Thermostat\n{\n    private int temp;\n    public Thermostat(int t) { temp = t; }\n    public void raise(int amt)\n    {\n        if (temp + amt <= 80) { temp += amt; }\n    }\n    public int getTemp() { return temp; }\n}\n\nThermostat th = new Thermostat(74);\nth.raise(4);\nth.raise(4);\nSystem.out.println(th.getTemp());' }, q: 'AP-style: What is printed?', a: ['74', '78', '82', '80'], c: 1,
       why: '74 + 4 = 78 is allowed. 78 + 4 = 82 is over 80, so the second raise does nothing.' }
   ],
-  teacher: {
-    overview: 'Students write void and non-void methods, accessors and mutators (with validation), and a toString method. They match return types to return statements and trace method calls that change an object\'s state.',
-    objectives: ['Write void and non-void methods.', 'Write accessors and mutators.', 'Write a toString method.', 'Trace calls that change object state.'],
-    skills: [['Develop Code', 'write methods for a class'], ['Analyze Code', 'trace method calls'], ['Design Code', 'add validation in mutators']],
-    csta: ['3A-AP-17', '3A-AP-18'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['sort getter and setter cards', 'use "___ returns ___"', 'act out an object receiving method calls'],
-    warmup: { title: 'Ask or tell', scene: { note: 'You can ASK a friend "What time is it?"\nor TELL a friend "Set your alarm for 7."\nWhich one gives you information back? Which one changes something?' },
-      prompt: 'Match each to a kind of method.', reveal: 'Asking returns information (an accessor). Telling changes something (a mutator, often void).' },
-    teach: [
-      { kicker: 'Headers', title: 'void vs non-void', cards: [['void', 'Returns nothing'], ['int, String…', 'Must return that type'], ['return', 'Ends the method'], ['Missing return', 'Compile error']], note: 'Show both errors.' },
-      { kicker: 'Patterns', title: 'Getters and setters', cards: [['Accessor', 'return field;'], ['Mutator', 'field = value;'], ['Validation', 'if (value is OK)'], ['Naming', 'getX, setX, isX']], note: 'Write getBalance and setBalance.' },
-      { kicker: 'Print', title: 'toString', html: '<p>Return a String. <b>println(obj)</b> calls it. Without one, Java prints something like Dog@1b6d3586.</p>', note: 'Run with and without toString.' },
-      { kicker: 'Trace', title: 'State changes', cards: [['Start', 'Constructor values'], ['Each call', 'Update a table'], ['Rejected', 'No change'], ['End', 'Read with getter']], note: 'Trace the Thermostat.' }
-    ],
-    guided: { title: 'Write the method', items: [['Getter for String title', 'public String getTitle() { return title; }'], ['Setter for int level', 'public void setLevel(int l) { level = l; }'], ['isEmpty for int count', 'public boolean isEmpty() { return count == 0; }'], ['toString for name', 'public String toString() { return name; }']] },
-    misconceptions: ['"void methods can return a value." They cannot.', '"A setter must accept any value." It can reject bad ones.', '"println(obj) prints its fields automatically." It calls toString.'],
-    career: 'APIs that apps use are lists of methods with clear headers. Validation in mutators prevents bugs like negative bank balances.',
-    exit: { qs: ['Write a getter for int speed.', 'What does a void method return?', 'What calls toString automatically?'], a: 'public int getSpeed() { return speed; } · Nothing · System.out.println(obj)' },
-    classwork: {
-      A: { title: 'Trace the object', skill: 'Analyze Code', instr: 'Counter starts at 0. tick adds 1, reset sets 0, add(n) adds n if n > 0.', cols: ['Calls', 'Final count'],
-        rows: [['tick(); tick();', '2'], ['add(5); tick();', '6'], ['add(-2); tick();', '1'], ['tick(); reset(); tick();', '1'], ['add(3); add(3); reset();', '0']] },
-      B: { title: 'Write the class methods', skill: 'Develop Code', scene: { code: 'public class Wallet\n{\n    private double cash;\n    public Wallet(double c) { cash = c; }\n}' },
-        qs: [['Write getCash().', 1, 'public double getCash() { return cash; }'], ['Write spend(double amt) that subtracts only if there is enough cash, and returns true if it did.', 4, 'public boolean spend(double amt) { if (amt <= cash) { cash -= amt; return true; } return false; }']] },
-      C: { title: 'Fix the method', skill: 'Develop Code', instr: 'Correct each method.',
-        items: [['public void getX() { return x; }', 'public int getX() { return x; }'], ['public int getY() { y; }', 'public int getY() { return y; }'], ['public String toString() { System.out.println(name); }', 'public String toString() { return name; }']] },
-      D: [
-        { q: 'A method that returns nothing is…', a: ['void', 'int', 'static', 'null'], c: 0 },
-        { q: 'An accessor…', a: ['changes a field', 'returns a field\'s value', 'creates an object', 'deletes an object'], c: 1 },
-        { q: 'println(obj) calls…', a: ['getName', 'toString', 'main', 'the constructor'], c: 1 },
-        { q: 'A non-void method must…', a: ['print', 'return a value', 'have no parameters', 'be private'], c: 1 }
-      ],
-      reflect: ['Why might a setter check a value before changing it? Give an example.', 'Answers vary: setAge should reject negative ages.'],
-      E: { pics: [['📤 A getter is an…', ['accessor', 'mutator', 'loop'], 0], ['✏️ A setter is a…', ['mutator', 'constructor', 'class'], 0]],
-        bank: ['void', 'return', 'accessor', 'toString'], frames: [['A ___ method returns nothing.', 'void'], ['A non-void method must ___ a value.', 'return'], ['getAge is an ___.', 'accessor'], ['println calls ___.', 'toString']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A method that returns nothing is…","a":["void","int","static","null"],"c":0},
+    {"q":"An accessor…","a":["changes a field","returns a field's value","creates an object","deletes an object"],"c":1},
+    {"q":"println(obj) calls…","a":["getName","toString","main","the constructor"],"c":1},
+    {"q":"A non-void method must…","a":["print","return a value","have no parameters","be private"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -482,42 +332,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static void swap(Pet a, Pet b)\n{\n    Pet temp = a;\n    a = b;\n    b = temp;\n}\n\nPet x = new Pet("X", 1);\nPet y = new Pet("Y", 2);\nswap(x, y);\nSystem.out.println(x.getName() + y.getName());' }, q: 'AP-style: What is printed?', a: ['XY', 'YX', 'XX', 'YY'], c: 0,
       why: 'swap only swaps its own parameter copies. x and y in the caller are unchanged.' }
   ],
-  teacher: {
-    overview: 'Students learn that Java passes every argument by value. Primitive copies are independent, while reference copies point to the same object, so methods can change objects through them. Students recognize aliasing, predict the effect of reassigning a parameter, and see why a swap method on references fails.',
-    objectives: ['Explain pass by value for primitives and references.', 'Recognize aliases.', 'Predict when a method changes an object.', 'Explain why reassigning a parameter does not affect the caller.'],
-    skills: [['Analyze Code', 'trace references and aliasing'], ['Develop Code', 'write methods that use object parameters'], ['Design Code', 'avoid unwanted changes to parameters']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['draw arrows from variables to object boxes', 'use "___ and ___ are aliases"', 'act out with a house and two address cards'],
-    warmup: { title: 'Two keys, one house', scene: { note: 'You give your neighbor a copy of your house key.\nThey paint your front door blue.\nWhat color is your door?\nNow they throw their key away. Do you lose your house?' },
-      prompt: 'Explain using the words "key" and "house".', reveal: 'Your door is blue: one house, two keys. Losing their key does not touch your house. References work the same way.' },
-    teach: [
-      { kicker: 'Primitives', title: 'Copies of values', cards: [['int x = 5', 'Box holds 5'], ['f(x)', 'Copy 5 into n'], ['n++', 'Only n changes'], ['x', 'Still 5']], note: 'Trace addTen.' },
-      { kicker: 'Objects', title: 'Copies of references', cards: [['Pet p', 'Holds an arrow'], ['f(p)', 'Copy the arrow'], ['p.haveBirthday()', 'Real object changes'], ['p = new …', 'Only the copy moves']], note: 'Draw boxes and arrows.' },
-      { kicker: 'Aliases', title: 'b = a', html: '<p>Copies the <b>arrow</b>, not the object. Now a change through b shows up through a.</p>', note: 'Use the two-keys warm-up.' },
-      { kicker: 'Trap', title: 'Why swap fails', cards: [['swap(a, b)', 'Gets copies'], ['Swaps copies', 'Inside only'], ['Caller', 'Unchanged'], ['Lesson', 'Reassigning params does nothing outside']], note: 'Trace with arrows.' }
-    ],
-    guided: { title: 'Changed or not?', items: [['f(int n) { n = 0; }', 'Not changed'], ['f(Pet p) { p.setAge(0); }', 'Changed'], ['f(Pet p) { p = null; }', 'Not changed'], ['Pet b = a; b.setAge(9);', 'a\'s age is 9']] },
-    misconceptions: ['"b = a copies the object." It copies the reference.', '"Setting a parameter to a new object changes the caller\'s variable." It does not.', '"Java passes objects by reference." Java passes references by value.'],
-    career: 'Bugs from unexpected aliasing are common in real apps, such as two screens editing the same shared data. Developers draw reference diagrams to debug them.',
-    exit: { qs: ['What does an object variable store?', 'If b = a and b changes the object, what does a see?', 'Why does swap(x, y) not swap the caller\'s variables?'], a: 'A reference · The same change · It swaps only its own copies' },
-    classwork: {
-      A: { title: 'Predict the output', skill: 'Analyze Code', instr: 'Counter starts at 0; tick adds 1.', cols: ['Code', 'Output'],
-        rows: [['Counter a = new Counter(); Counter b = a; b.tick(); print(a.getCount());', '1'], ['Counter a = new Counter(); Counter b = new Counter(); b.tick(); print(a.getCount());', '0'], ['int x = 3; inc(x); print(x); // inc does n++', '3'], ['Counter c = new Counter(); tickIt(c); print(c.getCount()); // tickIt calls tick', '1'], ['Counter c = new Counter(); fresh(c); print(c.getCount()); // fresh does c = new Counter(); c.tick();', '0']] },
-      B: { title: 'Draw the references', skill: 'Analyze Code', scene: { code: 'Pet a = new Pet("A", 1);\nPet b = new Pet("B", 2);\nPet c = a;\na = b;' },
-        qs: [['Draw boxes and arrows after each line.', 3, 'After the last line: a and b point to Pet B; c points to Pet A.'], ['What does c.getName() return?', 1, '"A"']] },
-      C: { title: 'Fix the design', skill: 'Design Code', instr: 'Explain the problem and the fix.',
-        items: [['A method meant to print a Pet also calls setAge(0) on it', 'It changes the caller\'s object; remove setAge'], ['A method tries to reset a caller\'s Pet with p = new Pet(...)', 'Return the new Pet instead and assign it in the caller'], ['Two variables share one Wallet by accident (w2 = w1)', 'Create a new Wallet for w2']] },
-      D: [
-        { q: 'An object variable stores…', a: ['the object', 'a reference', 'an int', 'the class'], c: 1 },
-        { q: 'After Pet b = a; how many objects are there?', a: ['0', '1', '2', 'it depends'], c: 1 },
-        { q: 'Changing an int parameter changes the caller\'s variable…', a: ['always', 'never', 'sometimes', 'only if public'], c: 1 },
-        { q: 'Two variables pointing to one object are…', a: ['aliases', 'clones', 'constructors', 'primitives'], c: 0 }
-      ],
-      reflect: ['Describe a real-life situation like two keys for one house.', 'Answers vary: two people sharing a Google Doc link edit the same document.'],
-      E: { pics: [['🔑 Two names for one object are…', ['aliases', 'loops', 'classes'], 0], ['📦 int and double are…', ['primitive types', 'objects', 'methods'], 0]],
-        bank: ['reference', 'alias', 'copy', 'primitive'], frames: [['An object variable holds a ___.', 'reference'], ['b = a makes an ___.', 'alias'], ['Java passes a ___ of each argument.', 'copy'], ['int is a ___ type.', 'primitive']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"An object variable stores…","a":["the object","a reference","an int","the class"],"c":1},
+    {"q":"After Pet b = a; how many objects are there?","a":["0","1","2","it depends"],"c":1},
+    {"q":"Changing an int parameter changes the caller's variable…","a":["always","never","sometimes","only if public"],"c":1},
+    {"q":"Two variables pointing to one object are…","a":["aliases","clones","constructors","primitives"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -569,42 +389,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public class Player\n{\n    private static int highScore = 0;\n    private int score;\n    public void addPoints(int p)\n    {\n        score += p;\n        if (score > highScore) { highScore = score; }\n    }\n    public static int getHigh() { return highScore; }\n}\n\nPlayer a = new Player();\nPlayer b = new Player();\na.addPoints(40);\nb.addPoints(25);\nb.addPoints(30);\nSystem.out.println(Player.getHigh());' }, q: 'AP-style: What is printed?', a: ['40', '55', '95', '30'], c: 1,
       why: 'a reaches 40, then b reaches 25 and 55. The shared highScore ends at 55.' }
   ],
-  teacher: {
-    overview: 'Students write and use static variables and static methods. They explain that static members belong to the class and are shared, that static methods are called on the class name and cannot use instance members directly, and when to use static for counters, constants and utility methods.',
-    objectives: ['Declare and use static variables.', 'Write and call static methods.', 'Explain what static methods cannot access.', 'Decide whether a member should be static or instance.'],
-    skills: [['Develop Code', 'write static members'], ['Analyze Code', 'trace shared static values'], ['Design Code', 'choose static or instance']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['sort static and instance cards', 'use "All objects share ___"', 'act out with one shared whiteboard and personal notebooks'],
-    warmup: { title: 'Class whiteboard', scene: { note: 'Every student has their own notebook.\nThe class has one whiteboard.\nIf one student writes on the whiteboard, who sees it?\nIf one student writes in their notebook, who sees it?' },
-      prompt: 'Which is shared and which is personal?', reveal: 'Everyone sees the whiteboard: it is like a static variable. Notebooks are personal: like instance variables.' },
-    teach: [
-      { kicker: 'Shared', title: 'static variables', cards: [['One copy', 'For the class'], ['Counts', 'Objects made'], ['Constants', 'static final'], ['Notebook vs board', 'Instance vs static']], note: 'Trace the Student counter.' },
-      { kicker: 'Methods', title: 'static methods', cards: [['Called on', 'The class'], ['Examples', 'Math.abs, main'], ['Can use', 'Static members'], ['Cannot use', 'Instance members']], note: 'Show the compile error.' },
-      { kicker: 'Choose', title: 'Static or instance?', html: '<p>Ask: does this belong to <b>each object</b> or to the <b>whole class</b>?</p>', note: 'Sort a list for a Car class.' },
-      { kicker: 'Patterns', title: 'Common uses', cards: [['Counter', 'count++ in constructor'], ['ID numbers', 'nextId'], ['Constants', 'MAX_SIZE'], ['Utility', 'toInches(feet)']], note: 'Students write a Ticket ID example.' }
-    ],
-    guided: { title: 'Static or instance?', items: [['Number of accounts opened', 'static'], ['An account\'s balance', 'instance'], ['Interest rate for all accounts', 'static'], ['getBalance()', 'instance']] },
-    misconceptions: ['"Each object has its own static variable." There is one shared copy.', '"Static methods can use any variable." Not instance variables.', '"static means it cannot change." That is final.'],
-    career: 'Utility classes like Math are full of static methods. Apps use static counters for IDs, such as order numbers in a store.',
-    exit: { qs: ['How many copies of a static variable exist?', 'How do you call static method max in class Util?', 'Why can a static method not use an instance variable?'], a: 'One · Util.max(...) · There is no object' },
-    classwork: {
-      A: { title: 'Trace the shared value', skill: 'Analyze Code', instr: 'Ticket uses nextId starting at 1 (see challenge).', cols: ['Code', 'Result'],
-        rows: [['new Ticket(); new Ticket(); then nextId', '3'], ['Ticket a = new Ticket(); a.getId()', '1'], ['3 Tickets made; third.getId()', '3'], ['Student count after 4 new Students', '4'], ['Student count before any are made', '0']] },
-      B: { title: 'Add a counter', skill: 'Develop Code', scene: { code: 'public class Robot\n{\n    private String name;\n    public Robot(String n) { name = n; }\n}' },
-        qs: [['Add a static variable that counts Robots made, and update it.', 2, 'private static int made = 0; and made++; in the constructor.'], ['Write a static method that returns the count.', 2, 'public static int getMade() { return made; }']] },
-      C: { title: 'Static or instance?', skill: 'Design Code', instr: 'For a Song class, decide and explain.',
-        items: [['title', 'Instance: each song has its own'], ['totalSongs', 'Static: one count for the class'], ['secondsToMinutes(int s)', 'Static: does not need a song object']] },
-      D: [
-        { q: 'A static variable has…', a: ['one copy per object', 'one shared copy', 'no copies', 'two copies'], c: 1 },
-        { q: 'Math.abs is a…', a: ['static method', 'instance method', 'constructor', 'variable'], c: 0 },
-        { q: 'A static method can use…', a: ['instance variables', 'static variables', 'this', 'any object field'], c: 1 },
-        { q: 'A constant is declared with…', a: ['static final', 'void', 'private only', 'new'], c: 0 }
-      ],
-      reflect: ['Name something shared by everyone in your school and something each student has their own of.', 'Answers vary: the bell schedule is shared; each student\'s schedule is their own.'],
-      E: { pics: [['🧑‍🏫 One shared value for the class is…', ['static', 'private', 'void'], 0], ['🔒 A value that cannot change is a…', ['constant', 'loop', 'alias'], 0]],
-        bank: ['static', 'shared', 'class', 'constant'], frames: [['A ___ variable belongs to the class.', 'static'], ['All objects use one ___ copy.', 'shared'], ['Call static methods on the ___ name.', 'class'], ['static final makes a ___.', 'constant']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A static variable has…","a":["one copy per object","one shared copy","no copies","two copies"],"c":1},
+    {"q":"Math.abs is a…","a":["static method","instance method","constructor","variable"],"c":0},
+    {"q":"A static method can use…","a":["instance variables","static variables","this","any object field"],"c":1},
+    {"q":"A constant is declared with…","a":["static final","void","private only","new"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -656,42 +446,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public class Acct\n{\n    private int bal = 100;\n    public int change(int amt)\n    {\n        int bal = amt * 2;\n        return bal;\n    }\n    public int getBal() { return bal; }\n}\n\nAcct a = new Acct();\nint r = a.change(30);\nSystem.out.println(r + " " + a.getBal());' }, q: 'AP-style: What is printed?', a: ['60 60', '60 100', '130 100', '100 60'], c: 1,
       why: 'change uses a local bal (60) and never touches the instance bal, which stays 100.' }
   ],
-  teacher: {
-    overview: 'Students find the scope of instance variables, parameters, method-level locals and block locals, explain why access modifiers apply only to class members, and predict which variable is used when a local or parameter shadows an instance variable.',
-    objectives: ['Identify the scope of each kind of variable.', 'Find out-of-scope errors.', 'Predict results when a local shadows an instance variable.', 'Fix shadowing bugs.'],
-    skills: [['Analyze Code', 'determine scope and shadowing'], ['Develop Code', 'declare variables in the right place'], ['Design Code', 'choose clear parameter names']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['draw boxes around each block', 'use "The scope of ___ is ___"', 'highlight each variable and its block in one color'],
-    warmup: { title: 'Two Alexes', scene: { note: 'Your school has a teacher named Alex.\nYour group project has a student named Alex.\nIn your group, someone says "Ask Alex."\nWhich Alex do they mean?' },
-      prompt: 'Explain why.', reveal: 'The closest one: the student in your group. Java does the same: a local name hides the class-wide one.' },
-    teach: [
-      { kicker: 'Locals', title: 'Block scope', cards: [['Declared', 'Inside { }'], ['Lives until', 'The closing brace'], ['Parameters', 'Local to the method'], ['for header', 'Local to the loop']], note: 'Box each block in the total method.' },
-      { kicker: 'Class', title: 'Instance scope', cards: [['Instance variable', 'Whole class'], ['private', 'Not other classes'], ['Locals', 'No public/private'], ['Error', 'private int x in a method']], note: 'Show the compile error.' },
-      { kicker: 'Trap', title: 'Shadowing', html: '<p>Same name inside a method? The <b>local</b> wins. score = score sets the parameter to itself.</p>', note: 'Use the two-Alexes warm-up.' },
-      { kicker: 'Fix', title: 'Avoid shadowing', cards: [['Rename', 'newScore'], ['Or use', 'this.score'], ['Check', 'Trace a setter'], ['Habit', 'Clear names']], note: 'Preview this for 3.9.' }
-    ],
-    guided: { title: 'In scope?', items: [['Instance variable in any method', 'Yes'], ['Loop variable after the loop', 'No'], ['Parameter in another method', 'No'], ['Local declared above, same block', 'Yes']] },
-    misconceptions: ['"A variable declared in a loop is still there after." It is gone.', '"score = score sets the field." Both mean the parameter.', '"Locals can be private." Only class members get access modifiers.'],
-    career: 'Clear scope keeps large codebases safe: a variable that lives only where needed cannot be changed by mistake elsewhere.',
-    exit: { qs: ['What is the scope of a parameter?', 'Why does score = score not set the instance variable?', 'Can a local variable be private?'], a: 'Its method · The parameter shadows the instance variable · No' },
-    classwork: {
-      A: { title: 'Name the scope', skill: 'Analyze Code', instr: 'Give the scope of each variable.', cols: ['Variable', 'Scope'],
-        rows: [['private int count; in class Tally', 'Whole class'], ['int n in add(int n)', 'The add method'], ['int i in for (int i = 0; ...)', 'That loop'], ['int temp declared inside an if', 'That if block'], ['double avg declared at top of report()', 'The report method']] },
-      B: { title: 'Trace the shadow', skill: 'Analyze Code', scene: { code: 'public class Pt\n{\n    private int x = 1;\n    public void move(int x)\n    {\n        x = x + 5;\n        System.out.println(x);\n    }\n    public int getX() { return x; }\n}\n\nPt p = new Pt();\np.move(10);\nSystem.out.println(p.getX());' },
-        qs: [['What does move print?', 1, '15'], ['What does getX return afterwards, and why?', 2, '1, because move changed only its parameter x.']] },
-      C: { title: 'Fix the code', skill: 'Develop Code', instr: 'Fix each scope problem.',
-        items: [['for (int i = 0; i < 5; i++) {} print(i);', 'Declare int i before the loop'], ['public void setName(String name) { name = name; }', 'Rename the parameter: name = newName;'], ['private int t = 0; inside a method', 'Remove private: int t = 0;']] },
-      D: [
-        { q: 'A local variable lives until…', a: ['the program ends', 'the end of its block', 'the class ends', 'forever'], c: 1 },
-        { q: 'An instance variable can be used in…', a: ['one method', 'all methods of its class', 'only constructors', 'other classes if private'], c: 1 },
-        { q: 'A local with the same name as a field…', a: ['shadows it', 'is an error always', 'merges with it', 'is ignored'], c: 0 },
-        { q: 'Which can be private?', a: ['a local variable', 'a parameter', 'an instance variable', 'a loop variable'], c: 2 }
-      ],
-      reflect: ['Why might programmers keep a variable\'s scope as small as possible?', 'Answers vary: fewer places can change it by mistake.'],
-      E: { pics: [['📍 Where a variable can be used is its…', ['scope', 'type', 'value'], 0], ['🧱 Code between { } is a…', ['block', 'class', 'String'], 0]],
-        bank: ['scope', 'local', 'block', 'shadows'], frames: [['Where a variable works is its ___.', 'scope'], ['A variable in a method is ___.', 'local'], ['A local ends at the end of its ___.', 'block'], ['A same-name local ___ the field.', 'shadows']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A local variable lives until…","a":["the program ends","the end of its block","the class ends","forever"],"c":1},
+    {"q":"An instance variable can be used in…","a":["one method","all methods of its class","only constructors","other classes if private"],"c":1},
+    {"q":"A local with the same name as a field…","a":["shadows it","is an error always","merges with it","is ignored"],"c":0},
+    {"q":"Which can be private?","a":["a local variable","a parameter","an instance variable","a loop variable"],"c":2}
+  ] } }
 });
 
 CSAC.lesson({
@@ -743,41 +503,11 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public class Wallet\n{\n    private double cash;\n    public Wallet(double cash) { this.cash = cash; }\n    public void give(Wallet other, double amt)\n    {\n        this.cash -= amt;\n        other.cash += amt;\n    }\n    public double getCash() { return cash; }\n}\n\nWallet a = new Wallet(20);\nWallet b = new Wallet(5);\nb.give(a, 3);\nSystem.out.println(a.getCash() + " " + b.getCash());' }, q: 'AP-style: What is printed?', a: ['17.0 8.0', '23.0 2.0', '20.0 5.0', '2.0 23.0'], c: 1,
       why: 'give runs on b (this), so b loses 3 (5 → 2) and a gains 3 (20 → 23).' }
   ],
-  teacher: {
-    overview: 'Students use this to refer to the current object: writing this.field in constructors and setters whose parameters share field names, reading methods that compare this with another object, and passing this as an argument. They learn that static methods have no this.',
-    objectives: ['Explain what this refers to.', 'Use this to fix shadowing.', 'Trace methods that use this and another object.', 'Pass this as an argument.'],
-    skills: [['Develop Code', 'write constructors and setters with this'], ['Analyze Code', 'trace which object this refers to'], ['Design Code', 'pass the current object to collaborators']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['point to yourself when saying "this"', 'use "this.___ refers to ___"', 'label this and other in a diagram'],
-    warmup: { title: 'Name tags', scene: { note: 'Everyone in class is named Sam today.\nThe teacher says: "Sam, put YOUR name on YOUR paper."\nHow does each Sam know which paper is theirs?' },
-      prompt: 'What word helps?', reveal: '"Your" means the person being spoken to. In Java, this means the object the method is running on.' },
-    teach: [
-      { kicker: 'Meaning', title: 'this = current object', cards: [['a.getName()', 'this is a'], ['b.getName()', 'this is b'], ['this.name', 'Field of current object'], ['Static', 'No this']], note: 'Call one method on two objects.' },
-      { kicker: 'Fix', title: 'Shadowing', html: '<p><b>this.score = score;</b> Left side: the field. Right side: the parameter.</p>', note: 'Fix the x = x bug from 3.8.' },
-      { kicker: 'Compare', title: 'this and other', cards: [['a.sameAge(b)', 'this = a, other = b'], ['this.age', 'a\'s age'], ['other.age', 'b\'s age'], ['Private OK', 'Same class']], note: 'Trace Wallet.give.' },
-      { kicker: 'Pass', title: 'Passing this', cards: [['t.add(this)', 'Give the team me'], ['Use', 'Register with a collaborator'], ['Not allowed', 'this = …'], ['Not in', 'static methods']], note: 'Students write a join method.' }
-    ],
-    guided: { title: 'What is this?', items: [['rex.bark() inside bark', 'rex'], ['a.sameAge(b)', 'this is a'], ['b.give(a, 3)', 'this is b'], ['Inside a static method', 'No this; compile error']] },
-    misconceptions: ['"this means the class." It means the current object.', '"this works in static methods." There is no object there.', '"this is required everywhere." Only when needed, like shadowing.'],
-    career: 'this appears in nearly every professional Java class, especially constructors. Frameworks pass this to register objects for events like button clicks.',
-    exit: { qs: ['What does this refer to?', 'Fix: public void setX(int x) { x = x; }', 'Can a static method use this?'], a: 'The current object · this.x = x; · No' },
-    classwork: {
-      A: { title: 'Who is this?', skill: 'Analyze Code', instr: 'Name the object this refers to.', cols: ['Call', 'this is…'],
-        rows: [['max.getAge()', 'max'], ['a.sameAge(b)', 'a'], ['b.give(a, 2)', 'b'], ['p.join(t), inside join', 'p'], ['new Pet("Bo") inside the constructor', 'the new Pet']] },
-      B: { title: 'Trace the transfer', skill: 'Analyze Code', scene: { code: 'Wallet x = new Wallet(10);\nWallet y = new Wallet(10);\nx.give(y, 4);\ny.give(x, 1);' },
-        qs: [['What is each wallet\'s cash after both calls?', 2, 'x: 10 - 4 + 1 = 7; y: 10 + 4 - 1 = 13.'], ['In y.give(x, 1), what are this and other?', 1, 'this is y; other is x.']] },
-      C: { title: 'Rewrite with this', skill: 'Develop Code', instr: 'Rewrite using parameter names that match the fields.',
-        items: [['public Pt(int a, int b) { x = a; y = b; }', 'public Pt(int x, int y) { this.x = x; this.y = y; }'], ['public void setName(String n) { name = n; }', 'public void setName(String name) { this.name = name; }'], ['public Item(double p) { price = p; }', 'public Item(double price) { this.price = price; }']] },
-      D: [
-        { q: 'this refers to…', a: ['the class', 'the current object', 'main', 'a parameter'], c: 1 },
-        { q: 'In this.age = age, the right side is…', a: ['the field', 'the parameter', 'a constant', 'this'], c: 1 },
-        { q: 'this can be used in…', a: ['static methods', 'instance methods and constructors', 'only main', 'no methods'], c: 1 },
-        { q: 't.add(this) passes…', a: ['the team', 'the current object', 'null', 'a copy of the class'], c: 1 }
-      ],
-      reflect: ['Explain this to a friend using an everyday example.', 'Answers vary: "this" is like saying "me" — it depends on who is talking.'],
-      E: { pics: [['👉 The current object is…', ['this', 'static', 'null'], 0], ['🙈 A parameter hiding a field is…', ['shadowing', 'looping', 'casting'], 0]],
-        bank: ['this', 'current', 'parameter', 'static'], frames: [['___ refers to the current object.', 'this'], ['this is the ___ object.', 'current'], ['In this.x = x, the right x is the ___.', 'parameter'], ['A ___ method has no this.', 'static']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"this refers to…","a":["the class","the current object","main","a parameter"],"c":1},
+    {"q":"In this.age = age, the right side is…","a":["the field","the parameter","a constant","this"],"c":1},
+    {"q":"this can be used in…","a":["static methods","instance methods and constructors","only main","no methods"],"c":1},
+    {"q":"t.add(this) passes…","a":["the team","the current object","null","a copy of the class"],"c":1}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSAC : globalThis.CSAC);

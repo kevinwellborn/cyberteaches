@@ -5,7 +5,8 @@
 // Scenes: email, sms, chat ([name, text, me?]), browser, table, paper, note, post ({user, text, pic, likes, comments, ad}),
 // settings ({title, rows}), bot ({name, prompt, reply} or {name, turns: [['you'|'ai', text]]}), cards ([[emoji, label, note?]]).
 // q/a/items text is raw HTML: write angle brackets only inside scenes or spot lines (those are escaped).
-// teacher = the lesson plan, slides and classwork built by tools/teacher-resources/aifound-build.js.
+// teacher = removed here. The full lessons (with the teacher kit) are in tools/aifound/keys/lessons (git-ignored,
+// encrypted copy tools/aifound/lessons-src.enc.json). Edit those, then run node tools/lessons-split.js aifound.
 (function(AIF){
 AIF.lesson({
   id: '1.1', title: 'AI in Your Day', tagline: 'What AI is, where it hides in your apps, and what it is not',
@@ -80,44 +81,12 @@ AIF.lesson({
       a: ['People build AI and decide how it is used', 'AI can make mistakes', 'AI always knows the right answer', 'AI is inside many apps people use every day', 'AI has feelings, just like people', 'Only robots use AI'],
       c: [0, 1, 3], why: 'People build and train AI, it can be wrong, and it is in many everyday apps. It has no feelings, and most AI runs inside apps, not robots.' }
   ],
-  teacher: {
-    overview: 'Students learn what artificial intelligence is in plain words: a computer system that does jobs that usually need human thinking. They find AI hiding in everyday apps, sort AI jobs into recognize, predict and create, tell AI tools apart from regular programs, and learn the course habit: AI is a tool, not a person, so check its answers. No coding is needed.',
-    objectives: ['Define artificial intelligence and give everyday examples.', 'Classify tools as AI or regular programs and explain why.', 'Sort AI jobs into recognize, predict and create.', 'Explain that AI gives best guesses that can be wrong, and is not a person.'],
-    skills: [['AI literacy', 'explain what AI is and find it in everyday tools'], ['Critical thinking', 'tell a real AI feature from a regular program or a marketing claim'], ['Communication', 'describe an AI tool using recognize, predict or create']],
-    csta: ['3B-AP-08', '2-IC-20', '3A-IC-24'], cte: ['4.0', '2.0', '5.0'],
-    wida: ['sort picture cards of everyday tools with a partner using "I think ___ uses AI because ___"', 'explain orally the difference between a regular program and an AI tool using the sentence frames', 'write two sentences about an AI tool they use, naming whether it recognizes, predicts or creates'],
-    warmup: { title: 'AI before breakfast', scene: { note: 'List every app or tool you used\nbetween waking up and getting to school.\nCircle the ones you think use AI.' },
-      prompt: 'Make your list, circle your guesses, then compare with a partner. Did you circle the same ones?', reveal: 'Face unlock, music and video picks, maps, spam filters, autocorrect and voice assistants all use AI. Most of us use AI many times before school without noticing.' },
-    teach: [
-      { kicker: 'Big idea', title: 'What is AI?', html: '<p><b>Artificial intelligence (AI)</b> is a computer system that does a job that usually needs human thinking.</p><p>Artificial = made by people. Intelligence = the ability to learn and solve problems.</p>', note: 'Ask: what jobs need human thinking? (Seeing, listening, reading, guessing what happens next, making things.)' },
-      { kicker: 'Three jobs', title: 'Recognize, predict, create', cards: [['Recognize', 'Tell what is in a photo, a sound or a sentence'], ['Predict', 'Make a smart guess: traffic, the next word, a song you\'d like'], ['Create', 'Make something new: text, pictures, voices'], ['Everywhere', 'Face unlock, maps, spam filters, chatbots']], note: 'Have students give one example of each job from their own phones or school tools.' },
-      { kicker: 'Compare', title: 'AI or a regular program?', cards: [['Regular program', 'Exact steps a person wrote'], ['Same answer', 'A calculator always says 12 + 30 = 42'], ['AI tool', 'Learned patterns from many examples'], ['Best guess', 'Usually right, sometimes wrong']], note: 'Show the made-up "AI Toaster" ad from challenge 8 and ask: is it really AI? Some products use the word for marketing.' },
-      { kicker: 'Course habit', title: 'AI is a tool, not a person', cards: [['No feelings', 'It talks like a person but does not feel'], ['No understanding', 'It does not know if its answer is true'], ['People decide', 'People build it, train it and choose how to use it'], ['Check it', 'Always check answers that matter']], note: 'Post "AI is a tool. Check it." on the wall. We will come back to it all course.' }
-    ],
-    guided: { title: 'AI or not?', items: [['A spam filter moves a fake prize email to junk', 'AI: it recognizes what spam looks like'], ['A stopwatch app counts seconds', 'Not AI: exact steps every time'], ['A video app suggests what to watch next', 'AI: it predicts what you will like'], ['A "smart" lamp that turns on at 7:00 every night', 'Not AI: a fixed schedule (a regular program)']] },
-    misconceptions: ['"AI means robots." Most AI is software inside apps, with no body at all.', '"AI is always right because computers don\'t make mistakes." AI gives best guesses from patterns, and it can be wrong.', '"AI thinks and feels like a person." It can sound like a person, but it has no feelings and does not understand like we do.', '"If a product says AI, it uses AI." Some companies use the word for marketing.'],
-    career: 'AI product managers decide what an AI feature in an app should do and who it helps. Machine learning engineers build and train AI models. Both start by asking: which job should the AI do, recognize, predict or create?',
-    exit: { scene: { cards: [['🎮', 'Game that picks a harder level when you keep winning'], ['⏰', 'Alarm that rings at 7:00'], ['📝', 'App that writes a story from your idea']] },
-      qs: ['Which of the three tools use AI? For each one, say if it recognizes, predicts or creates.', 'Which one is a regular program? How do you know?', 'Finish the sentence: AI can be wrong, so I should ___.'], a: 'The game (predicts how hard to make it) and the story app (creates) · the alarm: it follows exact steps at a set time · check its answers (especially when they matter).' },
-    classwork: {
-      A: { title: 'AI or regular program?', skill: 'AI literacy', instr: 'Write whether each tool uses AI or is a regular program. If it uses AI, write the job: recognize, predict or create.', cols: ['Tool', 'AI or regular program?', 'Job (if AI) and why'],
-        rows: [['A phone that unlocks with your face', 'AI', 'Recognize: it tells if the face is yours'], ['A calculator', 'Regular program', 'It follows exact math steps every time'], ['A maps app that estimates when you will arrive', 'AI', 'Predict: it guesses using today\'s traffic'],
-          ['A chatbot that writes a thank-you note', 'AI', 'Create: it makes new writing'], ['A timer that beeps after 10 minutes', 'Regular program', 'It counts down the same way every time']] },
-      B: { title: 'Is it really AI?', skill: 'Critical thinking', scene: { post: { user: '@SuperSmartGear', ad: 'Sponsored', pic: '🪥', text: 'Meet the AI Toothbrush! It buzzes for exactly 2 minutes, then turns off. Powered by AI! ✨', likes: 87 } },
-        qs: [['Does this made-up toothbrush really use AI? Explain using what you know about regular programs and AI tools.', 3, 'No. Buzzing for exactly 2 minutes is a fixed timer: exact steps that are the same every time. It does not recognize, predict or create anything, so it is a regular program. The word "AI" is being used to sound exciting.'], ['Describe a feature that WOULD make a toothbrush use AI.', 2, 'For example: a camera or sensor that recognizes which teeth you missed and tells you to brush there, or that predicts when you need a new brush head from how you brush.']] },
-      C: { title: 'Recognize, predict or create?', skill: 'Communication', instr: 'Write the AI job (recognize, predict or create) and explain in one sentence.',
-        items: [['A music app plays "songs you might like."', 'Predict: it guesses what you will like from songs you played before.'], ['A school app reads your handwriting and turns it into typed text.', 'Recognize: it tells which letters you wrote.'], ['An app makes a new picture of a dragon from the words "dragon in a library."', 'Create: it makes a new picture that did not exist before.']] },
-      D: [
-        { q: 'Which tool is most likely using AI?', a: ['A flashlight app', 'A photo app that finds all pictures of your dog', 'A calculator', 'A stopwatch'], c: 1 },
-        { q: 'What does an AI tool give you?', a: ['An answer that is always exactly right', 'A best guess based on patterns it learned', 'Only numbers', 'Nothing until a person types the answer in'], c: 1 },
-        { q: 'A weather app says it will probably rain tomorrow. What AI job is this?', a: ['Recognize', 'Predict', 'Create', 'It is not AI'], c: 1 },
-        { q: 'Which statement about chatbots is true?', a: ['They have feelings like people', 'They are programs that make replies and can be wrong', 'They always tell the truth', 'They are people typing fast'], c: 1 }
-      ],
-      reflect: ['Write about one AI tool you use. What job does it do (recognize, predict or create)? Is it ever wrong?', 'Answers vary. Look for a real tool (for example, autocorrect or a video app), the right job (predict), and an example of a mistake (a wrong word, a video they did not like).'],
-      E: { pics: [['🤖💭 A computer system that does jobs that need human thinking is…', ['artificial intelligence', 'a battery', 'a keyboard'], 0], ['📸🐶 Telling what is in a photo is called…', ['recognize', 'print', 'delete'], 0]],
-        bank: ['predict', 'program', 'chatbot', 'pattern'], frames: [['A maps app guesses when you will arrive. It can ___ the time.', 'predict'], ['A calculator follows exact steps. It is a regular ___.', 'program'], ['A program that answers me in a chat is a ___.', 'chatbot'], ['AI learns a ___ from many examples.', 'pattern']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which tool is most likely using AI?","a":["A flashlight app","A photo app that finds all pictures of your dog","A calculator","A stopwatch"],"c":1},
+    {"q":"What does an AI tool give you?","a":["An answer that is always exactly right","A best guess based on patterns it learned","Only numbers","Nothing until a person types the answer in"],"c":1},
+    {"q":"A weather app says it will probably rain tomorrow. What AI job is this?","a":["Recognize","Predict","Create","It is not AI"],"c":1},
+    {"q":"Which statement about chatbots is true?","a":["They have feelings like people","They are programs that make replies and can be wrong","They always tell the truth","They are people typing fast"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '1.2', title: 'Rules or Learning?', tagline: 'Programs follow rules people write; AI learns rules from examples',
@@ -184,44 +153,12 @@ AIF.lesson({
       a: ['Apps must choose only one approach', 'Many apps use both: AI to recognize, then rules to decide what to do', 'Rules are always wrong', 'Machine learning does not need rules ever'], c: 1,
       why: 'Real apps mix both. The model recognizes spam (messy), and a simple rule moves it (clear).' }
   ],
-  teacher: {
-    overview: 'Students compare the two ways to make computers decide: rule-based programs that people write step by step, and machine learning models trained on labeled examples. They feel why rules break on messy problems (cats versus dogs), learn the words train, model, example and label, and practice choosing the right approach for a problem, including when AI is not needed.',
-    objectives: ['Explain how a rule-based program and a machine learning model each make decisions.', 'Describe the steps to build a model: collect, label, train, test, use.', 'Choose rules or machine learning for a problem and justify the choice.', 'Explain that a model is limited by the labels it was trained on.'],
-    skills: [['AI literacy', 'explain how machine learning differs from rule-based programming'], ['Problem solving', 'pick the right approach for a problem'], ['Communication', 'justify a choice with "because"']],
-    csta: ['3B-AP-08', '2-DA-09', '3A-DA-12'], cte: ['4.0', '5.0', '2.0'],
-    wida: ['write and test a cat-versus-dog rule with a partner and explain why it fails using "This rule breaks when ___"', 'sort tools into rules or machine learning using the sentence frames', 'describe orally the five steps to build a model in order'],
-    warmup: { title: 'Write the rule', scene: { note: 'Write ONE rule a computer could use\nto tell a cat from a dog in a photo.\nStart with: IF ___ THEN ___.' },
-      prompt: 'Write your rule, then trade with a partner. Can your partner think of an animal that breaks it?', reveal: 'Every rule breaks somewhere: tiny dogs, cats with round ears, a dog in a sweater. When rules cannot cover real life, we teach computers with examples instead. That is machine learning.' },
-    teach: [
-      { kicker: 'Two ways', title: 'Write rules or learn from examples', cards: [['Rule-based', 'A person writes every IF ... THEN step'], ['Machine learning', 'The computer finds the pattern in labeled examples'], ['Rules fit', 'Clear problems: grades, schedules, game rules'], ['Learning fits', 'Messy problems: photos, voices, handwriting']], note: 'Use the warm-up rules as examples of rules breaking.' },
-      { kicker: 'New words', title: 'Example, label, train, model', cards: [['Example', 'One piece of data, like one photo'], ['Label', 'The right answer: "cat"'], ['Train', 'Show many labeled examples'], ['Model', 'The learned pattern that makes guesses']], note: 'Act it out: hold up drawings labeled cat or dog, then a new one without a label. The class is the model.' },
-      { kicker: 'Steps', title: 'Building a model', cards: [['1. Collect', 'Gather lots of examples'], ['2. Label', 'Add the right answers'], ['3. Train and test', 'Learn, then check on new examples'], ['4. Use', 'Put it in an app']], note: 'Stress testing on NEW examples. We dig into this in Unit 2.' },
-      { kicker: 'Trade-off', title: 'Which one should we use?', cards: [['Rules', 'Predictable and easy to explain'], ['Machine learning', 'Handles mess but can be wrong'], ['Both', 'Many apps: AI recognizes, rules act'], ['Don\'t overuse AI', 'One clear rule? Use the rule']], note: 'Ask for a school problem where AI would be overkill (late bell, lunch prices).' }
-    ],
-    guided: { title: 'Rules or machine learning?', items: [['A vending machine gives a snack when you pay $2', 'Rules: one clear step'], ['An app tells which plant is in your photo', 'Machine learning: messy photos'], ['A thermostat turns on heat below 68°F', 'Rules: one clear number'], ['An app turns your voice into text', 'Machine learning: every voice sounds different']] },
-    misconceptions: ['"Machine learning means the computer teaches itself with no help." People collect and label the examples and decide what to train it on.', '"AI is always the better choice." For clear problems, rules are simpler, cheaper and easier to trust.', '"A trained model knows everything." It can only pick from what it learned.'],
-    career: 'Data labelers and annotators prepare the labeled examples that models learn from. Software engineers decide when to use plain rules and when a machine learning model is worth it.',
-    exit: { scene: { cards: [['🧮', 'Tip calculator'], ['🌿', 'Plant identifier app'], ['🚦', 'Crosswalk light timer']] },
-      qs: ['Which tool needs machine learning? Why?', 'Name the four words: one photo is an ___, its right answer is a ___, teaching is ___, the learned pattern is a ___.', 'Give one reason to use rules instead of AI.'], a: 'The plant identifier: photos of plants are messy and varied · example, label, train(ing), model · rules are predictable, easy to explain and fine for clear problems.' },
-    classwork: {
-      A: { title: 'Rules or machine learning?', skill: 'Problem solving', instr: 'Decide which approach fits each problem and explain why.', cols: ['Problem', 'Rules or machine learning?', 'Why'],
-        rows: [['Charging $3 for every movie ticket', 'Rules', 'One clear rule that never changes'], ['Finding faces in a school photo', 'Machine learning', 'Faces look different in every photo'], ['Turning on the lights at 6:00 PM', 'Rules', 'A fixed time: simple and exact'],
-          ['Guessing if an email is a scam', 'Machine learning', 'Scam emails are messy and keep changing'], ['Giving 10 points for every correct answer', 'Rules', 'A clear scoring rule anyone can check']] },
-      B: { title: 'Why the rule broke', skill: 'AI literacy', scene: { code: 'IF the fruit is red\n  DISPLAY "apple"\nELSE\n  DISPLAY "banana"' },
-        qs: [['Name two fruits that would break this rule, and explain what goes wrong.', 2, 'For example: a strawberry (red, so it says "apple") and a green apple (not red, so it says "banana"). The rule only looks at color, and real fruit is more varied.'], ['Describe how you would build a machine learning model to sort fruit instead. Use the words example, label and train.', 3, 'Collect many photos of different fruits (examples), label each one with its fruit name (labels), train a model on them, then test it on new photos before using it.']] },
-      C: { title: 'Build-a-model steps', skill: 'Communication', instr: 'Explain what happens at each step for a model that recognizes dog breeds.',
-        items: [['Collect', 'Gather thousands of dog photos of many breeds, angles and lighting.'], ['Label', 'Write the breed name on each photo.'], ['Test', 'Show the trained model new dog photos it has never seen and check how often it is right.']] },
-      D: [
-        { q: 'Which problem is best for a rule-based program?', a: ['Recognizing voices', 'Charging $5 per hour for parking', 'Finding cats in photos', 'Reading messy handwriting'], c: 1 },
-        { q: 'What is a label?', a: ['A brand name on a computer', 'The right answer attached to a training example', 'A type of rule', 'A model\'s mistake'], c: 1 },
-        { q: 'A model trained only on cats and dogs sees a rabbit. What will it do?', a: ['Say "rabbit"', 'Guess cat or dog', 'Turn off', 'Ask for more data automatically'], c: 1 },
-        { q: 'Which is TRUE about machine learning?', a: ['It never makes mistakes', 'It learns patterns from examples', 'It needs no data', 'It is always easier to explain than rules'], c: 1 }
-      ],
-      reflect: ['Think of a problem at your school. Would you solve it with rules or machine learning? Explain why.', 'Answers vary. Look for a clear match: a fixed, clear problem with rules, or a messy problem with many examples with machine learning, plus a reason.'],
-      E: { pics: [['🏷️🐱 The right answer "cat" on a photo is a…', ['label', 'model', 'rule'], 0], ['📚➡️🧠 Teaching an AI with many examples is called…', ['training', 'printing', 'deleting'], 0]],
-        bank: ['model', 'rules', 'example', 'train'], frames: [['The pattern an AI learned is called a ___.', 'model'], ['A calculator follows ___ a person wrote.', 'rules'], ['One labeled photo is one ___.', 'example'], ['We show many examples to ___ the AI.', 'train']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which problem is best for a rule-based program?","a":["Recognizing voices","Charging $5 per hour for parking","Finding cats in photos","Reading messy handwriting"],"c":1},
+    {"q":"What is a label?","a":["A brand name on a computer","The right answer attached to a training example","A type of rule","A model's mistake"],"c":1},
+    {"q":"A model trained only on cats and dogs sees a rabbit. What will it do?","a":["Say \"rabbit\"","Guess cat or dog","Turn off","Ask for more data automatically"],"c":1},
+    {"q":"Which is TRUE about machine learning?","a":["It never makes mistakes","It learns patterns from examples","It needs no data","It is always easier to explain than rules"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '1.3', title: 'Data Is the Teacher', tagline: 'Examples, labels and why more varied data makes better AI',
@@ -287,44 +224,12 @@ AIF.lesson({
       a: ['It is being lazy', 'It makes best guesses from patterns, and new examples can be unusual or tricky', 'Good data always makes AI perfect', 'Someone changed its answers'], c: 1,
       why: 'Even with great data, a model gives a best guess. Unusual photos, bad lighting or new situations can still fool it.' }
   ],
-  teacher: {
-    overview: 'Students learn that data is the teacher of every machine learning model. They check labels for mistakes, see how one-sided data creates shortcuts (golden dogs on grass), discuss why voice and face data must include many kinds of people, and learn the habits of a good dataset: accurate, varied, big enough and collected with permission. "Garbage in, garbage out" becomes a class phrase.',
-    objectives: ['Explain that a model only knows what its training data taught it.', 'Find wrong labels and explain how they hurt a model.', 'Explain why training data must be varied and like the real world.', 'Describe how to collect a good dataset fairly.'],
-    skills: [['Data literacy', 'judge whether a dataset is accurate, varied and fair'], ['AI literacy', 'connect data problems to model mistakes'], ['Ethics', 'explain why data must be collected with permission']],
-    csta: ['2-DA-08', '2-IC-21', '3A-IC-25'], cte: ['4.0', '8.0', '5.0'],
-    wida: ['check a labeled picture set with a partner and say "This label is wrong because ___"', 'explain orally what "garbage in, garbage out" means with an example', 'write two sentences describing a varied dataset using the word bank'],
-    warmup: { title: 'Teach a robot "shoe"', scene: { note: 'You can show a robot only 5 photos\nto teach it what a SHOE is.\nWhich 5 photos would you pick? Why?' },
-      prompt: 'List your five photos, then compare with a partner. Did you both pick only sneakers?', reveal: 'If all five are sneakers, the robot may not know a boot or a sandal is a shoe. Variety teaches what really makes a shoe a shoe.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Data is the teacher', cards: [['Data', 'Photos, sounds, words, numbers'], ['Dataset', 'A collection of examples'], ['Training data', 'What the model learns from'], ['Garbage in, garbage out', 'Bad data = bad model']], note: 'Write "garbage in, garbage out" on the board and leave it there all unit.' },
-      { kicker: 'Labels', title: 'The right answers must be right', cards: [['Accurate', 'Every label matches its example'], ['Wrong labels', 'Teach wrong lessons'], ['Rushed labeling', 'Causes many mistakes'], ['Check', 'Have a second person review']], note: 'Show the fruit table from the Learn page and ask students to find the mistake.' },
-      { kicker: 'Variety', title: 'Data should look like the real world', cards: [['Shortcuts', 'Golden dogs on grass → "yellow on grass = dog"'], ['Many kinds', 'Breeds, colors, places, lighting'], ['People', 'Ages, skin tones, voices, accents'], ['Real world', 'Where will the AI be used?']], note: 'Connect to face unlock and voice assistants that work worse for some groups.' },
-      { kicker: 'Fair collection', title: 'Enough data, collected fairly', cards: [['Enough', 'Many clear examples'], ['Quality', '200 good beats 1,000 bad'], ['Permission', 'Ask before using people\'s data'], ['Privacy', 'Leave out private details']], note: 'Ask: would you want your photos used to train an AI without being asked?' }
-    ],
-    guided: { title: 'Good data or not?', items: [['Photos of dogs, all labeled by a careful team, many breeds', 'Good: accurate and varied'], ['A voice dataset of only adult men', 'Problem: not varied, will fail for kids and women'], ['Pictures taken from private accounts', 'Problem: no permission'], ['The same 20 photos copied 500 times', 'Problem: looks big, but no new information']] },
-    misconceptions: ['"More data always means a better model." Quality, accuracy and variety matter as much as size.', '"The computer can tell when a label is wrong." It trusts its labels and learns from mistakes.', '"Data is neutral." Data reflects who collected it and what was left out.'],
-    career: 'Data scientists and data engineers spend much of their time collecting, cleaning and checking datasets. Trust and safety teams check that data was collected fairly and legally.',
-    exit: { scene: { table: [['Photo', 'Label'], ['🐸 frog', 'frog'], ['🐢 turtle', 'frog'], ['🐸 frog', 'frog']] },
-      qs: ['Which label is wrong, and what could it teach the model?', 'Why should a voice dataset include many accents?', 'Finish: garbage in, ___.'], a: 'The turtle labeled "frog": the model may think turtles are frogs · so the assistant understands everyone, not just one group · garbage out.' },
-    classwork: {
-      A: { title: 'Rate the dataset', skill: 'Data literacy', instr: 'Decide if each dataset is good or has a problem, and name the problem.', cols: ['Dataset', 'Good or problem?', 'Why'],
-        rows: [['1,000 bird songs, labeled by bird experts, from many places', 'Good', 'Accurate labels and varied places'], ['Faces of only one age group', 'Problem', 'Not varied: may fail for other ages'], ['Photos labeled by guessing quickly', 'Problem', 'Labels may be wrong'],
-          ['Handwriting from students in 20 schools', 'Good', 'Many different writers'], ['Videos copied from people\'s accounts without asking', 'Problem', 'Collected without permission']] },
-      B: { title: 'The snow shortcut', skill: 'AI literacy', scene: { bot: { name: 'AnimalSpotter', prompt: '(photo of a husky dog in the snow)', reply: 'This is a wolf! 🐺' } },
-        qs: [['AnimalSpotter learned from photos where almost every wolf was in snow and almost every dog was indoors. Explain why it called the husky a wolf.', 3, 'It learned a shortcut: snow in the background meant "wolf." The husky was in snow, so the model guessed wolf. It focused on the background instead of the animal.'], ['How would you fix the training data?', 2, 'Add many photos of dogs in snow and wolves in other places (grass, forests), so snow no longer predicts the label, and check all the labels.']] },
-      C: { title: 'Plan a fair dataset', skill: 'Ethics', instr: 'You are building a model that recognizes sign language letters. Answer each question.',
-        items: [['Who should be in the videos?', 'Many people: different ages, skin tones, hand sizes, left- and right-handed signers.'], ['How should you get the videos?', 'Ask permission, explain how they will be used, and let people say no.'], ['How will you check the labels?', 'Have a fluent signer review the labels and fix mistakes.']] },
-      D: [
-        { q: 'What does a model learn from?', a: ['Its training data', 'The internet by itself', 'Its own feelings', 'Nothing'], c: 0 },
-        { q: 'Why is varied data important?', a: ['It looks nicer', 'So the model works for the many kinds of things and people in the real world', 'It makes files smaller', 'It is not important'], c: 1 },
-        { q: 'What happens if many labels are wrong?', a: ['The model fixes them', 'The model learns wrong patterns', 'Nothing', 'The model gets faster'], c: 1 },
-        { q: 'Which is the fairest way to collect photos of people for training?', a: ['Copy them from social media', 'Ask permission first', 'Take them secretly', 'Buy them from strangers online'], c: 1 }
-      ],
-      reflect: ['Would you let a company use your voice or photos to train an AI? What would you want to know first?', 'Answers vary. Look for questions about permission, how the data is used, who sees it, whether it can be deleted, and whether it is kept private.'],
-      E: { pics: [['🗑️➡️💻➡️🗑️ Bad data in means bad results out:', ['garbage in, garbage out', 'save often', 'log out'], 0], ['🐶🐩🐕‍🦺🐕 Many kinds of dogs make the data…', ['varied', 'smaller', 'private'], 0]],
-        bank: ['dataset', 'accurate', 'varied', 'permission'], frames: [['A collection of examples is a ___.', 'dataset'], ['Labels with no mistakes are ___.', 'accurate'], ['Data with many different kinds is ___.', 'varied'], ['Before using someone\'s photo, ask for ___.', 'permission']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What does a model learn from?","a":["Its training data","The internet by itself","Its own feelings","Nothing"],"c":0},
+    {"q":"Why is varied data important?","a":["It looks nicer","So the model works for the many kinds of things and people in the real world","It makes files smaller","It is not important"],"c":1},
+    {"q":"What happens if many labels are wrong?","a":["The model fixes them","The model learns wrong patterns","Nothing","The model gets faster"],"c":1},
+    {"q":"Which is the fairest way to collect photos of people for training?","a":["Copy them from social media","Ask permission first","Take them secretly","Buy them from strangers online"],"c":1}
+  ] } }
 });
 AIF.lesson({
   id: '1.4', title: 'Patterns and Predictions', tagline: 'AI makes guesses with a confidence score, not certain answers',
@@ -390,43 +295,11 @@ AIF.lesson({
       a: ['Look at the confidence score if there is one', 'Check with your own eyes or another source when it matters', 'Remember it is a best guess from past patterns', 'Always do whatever the AI says', 'Ask a person when the stakes are high'],
       c: [0, 1, 2, 4], why: 'Smart AI users read the confidence, check important answers, remember predictions come from past data and ask a person for high-stakes calls.' }
   ],
-  teacher: {
-    overview: 'Students learn that every AI answer is a prediction: a best guess with a confidence level. They read confidence scores, see that a model can be sure and still wrong (muffin or chihuahua?), connect predictions to past patterns that can go out of date, and sort decisions by stakes to decide when to keep a human in the loop. This finishes Unit 1 and prepares students for training and testing in Unit 2.',
-    objectives: ['Explain that AI outputs are predictions based on learned patterns.', 'Read and compare confidence scores and probabilities.', 'Explain why a confident prediction can still be wrong.', 'Decide when a human should check an AI decision based on the stakes.'],
-    skills: [['Data literacy', 'read confidence scores and probabilities'], ['Critical thinking', 'judge when to trust or check an AI prediction'], ['Ethics', 'connect stakes to human oversight']],
-    csta: ['3B-AP-08', '3A-IC-24', '2-IC-20'], cte: ['5.0', '4.0', '8.0'],
-    wida: ['order prediction cards by confidence with a partner using "more sure / less sure"', 'explain orally whether a decision is high or low stakes using "This is high stakes because ___"', 'write a sentence about when a human should check AI using the sentence frames'],
-    warmup: { title: 'How sure are you?', scene: { note: 'Guess: will it rain tomorrow?\nWrite your answer AND how sure you are\nfrom 0% to 100%.' },
-      prompt: 'Share your guess and your percent. What made you more or less sure?', reveal: 'You just made a prediction with a confidence score, like an AI model. Being sure does not make you right, and that is true for AI too.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Every answer is a prediction', cards: [['Prediction', 'A best guess from patterns'], ['Confidence', 'How sure the model is'], ['Probability', '0% never … 100% certain'], ['Not proof', 'A guess, even when it sounds sure']], note: 'Show the table with the fox labeled "dog · 58%".' },
-      { kicker: 'Careful', title: 'Sure is not the same as right', cards: [['Very sure, right', 'Common, familiar examples'], ['Very sure, wrong', 'Tricky or unusual examples'], ['Low confidence', 'A signal to check'], ['Muffin or dog?', 'Patterns can fool models']], note: 'Search "chihuahua or muffin" image grids ahead of time if your school allows it, or draw some.' },
-      { kicker: 'Past patterns', title: 'When the world changes', cards: [['Learns from the past', 'Last Monday\'s traffic'], ['World changes', 'New road, new trend'], ['Old pattern', 'Wrong prediction'], ['Update', 'Retrain with new data']], note: 'Ask for an example of a prediction that went wrong because something changed.' },
-      { kicker: 'Stakes', title: 'Keep a human in the loop', cards: [['Low stakes', 'Songs, filters, emojis'], ['High stakes', 'Health, safety, money, grades'], ['Human check', 'A person reviews before acting'], ['Your job', 'Check AI when it matters']], note: 'Have students rank 6 AI uses from lowest to highest stakes.' }
-    ],
-    guided: { title: 'Trust it or check it?', items: [['Video app: "you\'ll like this" · 80%', 'Trust it: low stakes'], ['Plant app: "safe to eat" · 85%', 'Check it: health and safety'], ['Spam filter: "spam" · 99%', 'Mostly trust, peek at the junk folder now and then'], ['AI grader: "plagiarized" · 64%', 'Check it: a teacher must review']] },
-    misconceptions: ['"A high confidence score means the AI is correct." It means the AI is sure, which is not the same thing.', '"AI predictions are facts." They are best guesses from past patterns.', '"If an AI makes the decision, nobody is responsible." People choose to use AI and are responsible for the result.'],
-    career: 'Radiologists use AI that flags spots on X-rays, but the doctor makes the call. Data analysts read confidence scores and decide when a model is reliable enough to use.',
-    exit: { scene: { table: [['Prediction', 'Confidence'], ['"safe mushroom"', '82%'], ['"song you\'ll like"', '64%']] },
-      qs: ['Which prediction needs a human check more? Why?', 'What does a confidence score tell you?', 'Give one reason a confident model can be wrong.'], a: 'The mushroom: it is about health and safety (high stakes), even at 82% · how sure the model is about its prediction · the example is unusual or tricky, or the world changed since training.' },
-    classwork: {
-      A: { title: 'Read the confidence', skill: 'Data literacy', instr: 'For each prediction, write how sure the model is and what you would do.', cols: ['Prediction', 'Very sure or not sure?', 'What I would do'],
-        rows: [['"stop sign" · 99%', 'Very sure', 'Trust it, but stay alert'], ['"cat" · 51%', 'Not sure', 'Look myself: it is almost a coin flip'], ['"spam" · 96%', 'Very sure', 'Let it go to junk, check the folder sometimes'],
-          ['"broken bone" · 70%', 'Not sure enough', 'A doctor must check: high stakes'], ['"your friend Ana" · 93%', 'Very sure', 'Probably right, but check before tagging her']] },
-      B: { title: 'The cheating alarm', skill: 'Ethics', scene: { email: { from: 'EssayCheck AI', to: 'Teacher', subject: 'Possible copying detected', body: 'Student essay #14: 61% likely copied.\nRecommended action: give a zero.' } },
-        qs: [['Should the teacher follow the recommendation and give a zero? Explain using confidence and stakes.', 3, 'No. 61% is not very sure, and a cheating accusation is high stakes because it affects the student\'s grade and reputation. The AI\'s prediction is only a best guess.'], ['What should the teacher do instead?', 2, 'Keep a human in the loop: read the essay, compare it to sources, talk with the student, and decide themselves.']] },
-      C: { title: 'Rank the stakes', skill: 'Critical thinking', instr: 'Explain if each AI use is low or high stakes, and if a human should check.',
-        items: [['An AI suggests what to name your pet', 'Low stakes: no human check needed.'], ['An AI decides which patients see a doctor first', 'High stakes: doctors and nurses must check, because health and fairness are at risk.'], ['An AI picks which photo to show first in your album', 'Low stakes: no harm if it is wrong.']] },
-      D: [
-        { q: 'What is a prediction?', a: ['A fact', 'A best guess based on patterns', 'A rule', 'A label'], c: 1 },
-        { q: 'A model says "dog · 53%." What does this mean?', a: ['It is very sure', 'It is not very sure', 'It is broken', 'The dog is 53% grown'], c: 1 },
-        { q: 'Which decision most needs a human in the loop?', a: ['Picking a song', 'Choosing a filter', 'Deciding a medical treatment', 'Suggesting an emoji'], c: 2 },
-        { q: 'Why can a prediction go wrong when the world changes?', a: ['AI gets tired', 'It learned from past patterns that no longer fit', 'Computers forget', 'It never goes wrong'], c: 1 }
-      ],
-      reflect: ['Describe a time an app predicted something wrong for you. Was it low or high stakes?', 'Answers vary. Look for a real prediction (autocorrect, a recommendation, a map), a sensible stakes judgment and a reason.'],
-      E: { pics: [['🤔💯 How sure a model is, as a percent:', ['confidence score', 'password', 'label'], 0], ['👩‍⚕️✅🤖 A person checks the AI before it matters:', ['human in the loop', 'garbage out', 'autoplay'], 0]],
-        bank: ['prediction', 'stakes', 'probability', 'pattern'], frames: [['A best guess from an AI is a ___.', 'prediction'], ['Health and money decisions are high ___.', 'stakes'], ['"70% chance of rain" is a ___.', 'probability'], ['Models learn a ___ from past data.', 'pattern']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is a prediction?","a":["A fact","A best guess based on patterns","A rule","A label"],"c":1},
+    {"q":"A model says \"dog · 53%.\" What does this mean?","a":["It is very sure","It is not very sure","It is broken","The dog is 53% grown"],"c":1},
+    {"q":"Which decision most needs a human in the loop?","a":["Picking a song","Choosing a filter","Deciding a medical treatment","Suggesting an emoji"],"c":2},
+    {"q":"Why can a prediction go wrong when the world changes?","a":["AI gets tired","It learned from past patterns that no longer fit","Computers forget","It never goes wrong"],"c":1}
+  ] } }
 });
 })(typeof window !== "undefined" ? window.AIF : globalThis.AIF);

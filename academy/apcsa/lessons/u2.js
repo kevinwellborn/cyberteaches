@@ -50,42 +50,12 @@ CSAC.lesson({
     { t: 'mc', scene: { paper: '1. Set count to 0.\n2. For each student in the class:\n3.    If the student is present, add 1 to count.\n4. Report count.' }, q: 'AP-style: Which best describes this algorithm?', a: ['It uses sequencing only', 'It uses selection inside repetition', 'It uses repetition inside selection', 'It never finishes'], c: 1,
       why: 'Step 2 repeats for each student, and inside it step 3 makes a decision.' }
   ],
-  teacher: {
-    overview: 'Students meet the three building blocks of algorithms: sequencing, selection and repetition. They spot each one in everyday and computing algorithms, order the steps of a simple algorithm, judge whether an algorithm is precise and finishes, and preview the Java keywords for each block (if, while, for).',
-    objectives: ['Identify sequencing, selection and repetition in an algorithm.', 'Order the steps of a simple algorithm.', 'Explain what makes an algorithm precise and finite.', 'Match Java keywords to selection and repetition.'],
-    skills: [['Design Code', 'describe algorithms in plain steps'], ['Analyze Code', 'identify selection and repetition'], ['Document Code and Computing Systems', 'explain algorithm qualities']],
-    csta: ['3A-AP-13', '3A-AP-15'], cte: ['5.0', '10.0', '2.0'],
-    wida: ['sort picture cards of daily routines into sequencing, selection and repetition', 'use "Step ___ is ___ because ___"', 'draw a flowchart of a morning routine with one decision and one loop'],
-    warmup: { title: 'Morning routine', scene: { note: 'Write your morning routine in 5 to 8 steps.\nCircle any step that depends on a decision.\nBox any step that repeats.' },
-      prompt: 'Share one circled step and one boxed step with a partner.', reveal: 'Circled steps are selection ("if it is cold, wear a jacket"). Boxed steps are repetition ("brush for 2 minutes"). The rest is sequencing. Every program is built from these three.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Three building blocks', cards: [['Sequencing', 'In order'], ['Selection', 'Decide'], ['Repetition', 'Repeat'], ['Together', 'Any algorithm']], note: 'Connect to the morning routine warm-up.' },
-      { kicker: 'Quality', title: 'A good algorithm', cards: [['Precise', 'No guessing'], ['Ordered', 'Right sequence'], ['Finite', 'Always finishes'], ['General', 'Works for every valid input']], note: 'Show an algorithm that never finishes and ask why.' },
-      { kicker: 'Example', title: 'Find the largest', html: '<p>Start with the first as the largest. For each other number (<b>repeat</b>), if it is bigger (<b>select</b>), remember it.</p>', note: 'Act it out with students holding number cards.' },
-      { kicker: 'Preview', title: 'Java keywords', cards: [['if / else', 'Selection'], ['while', 'Repetition'], ['for', 'Repetition'], ['Unit 2', 'All three in Java']], note: 'Tell students they will write each one by the end of the unit.' }
-    ],
-    guided: { title: 'Name the building block', items: [['If it rains, take an umbrella', 'Selection'], ['Do 20 push-ups', 'Repetition'], ['Unlock the door, open it, walk in', 'Sequencing'], ['Keep trying until the password is right', 'Repetition']] },
-    misconceptions: ['"An algorithm has to be code." It can be plain words or a flowchart.', '"There is only one right algorithm." Many algorithms can solve a problem.', '"Repeat forever is fine." A good algorithm finishes.'],
-    career: 'Software engineers plan algorithms before coding, whether it is a route-finding app choosing turns or a game deciding what an enemy does next.',
-    exit: { scene: { paper: '1. Set total to 0.\n2. For each item in the cart:\n3.    If the item is on sale, add half its price to total.\n4.    Otherwise, add its full price.\n5. Report total.' }, qs: ['Which step starts repetition?', 'Which steps use selection?', 'Which step is just sequencing?'], a: 'Step 2 · Steps 3 and 4 · Step 1 or step 5' },
-    classwork: {
-      A: { title: 'Name the block', skill: 'Analyze Code', instr: 'Write sequencing, selection or repetition.', cols: ['Step', 'Building block'],
-        rows: [['If the score is over 90, print "A"', 'Selection'], ['Read all 30 names in the roster', 'Repetition'], ['Turn on the oven, then put in the pizza', 'Sequencing'], ['Keep asking for a password until it is correct', 'Repetition'], ['If it is the weekend, sleep in', 'Selection']] },
-      B: { title: 'Write an algorithm', skill: 'Design Code', scene: { note: 'Problem: count how many students in a class got a score of 70 or higher.' },
-        qs: [['Write the algorithm in 4 to 6 numbered steps.', 4, 'Set count to 0. For each student: if their score is 70 or higher, add 1 to count. Report count.'], ['Label one step as repetition and one as selection.', 1, 'For each student = repetition; if score ≥ 70 = selection.']] },
-      C: { title: 'Fix the algorithm', skill: 'Design Code', instr: 'Explain what is wrong and fix it.',
-        items: [['Keep subtracting 1 from 10 until you reach 20.', 'It never finishes; change it to "until you reach 0" or count up to 20'], ['Bake the cake. Mix the batter. Preheat the oven.', 'Wrong order: preheat, mix, then bake'], ['Add some salt.', 'Not precise: say how much, for example 1 teaspoon']] },
-      D: [
-        { q: 'Which describes repetition?', a: ['Steps run in order', 'A decision picks a path', 'Steps run again and again', 'The program stops'], c: 2 },
-        { q: '"If the door is locked, use the key" is…', a: ['sequencing', 'selection', 'repetition', 'casting'], c: 1 },
-        { q: 'Which Java keyword is used for repetition?', a: ['if', 'else', 'while', 'return'], c: 2 },
-        { q: 'Which is a quality of every good algorithm?', a: ['It is written in Java', 'It always finishes', 'It has at least 10 steps', 'It uses no selection'], c: 1 }
-      ],
-      reflect: ['Describe a game you play using selection and repetition.', 'Answers vary: in a board game, repeat turns until someone wins; if you land on a ladder, climb it.'],
-      E: { pics: [['🔀 Choosing a path with "if" is…', ['selection', 'repetition', 'sequencing'], 0], ['🔁 Doing the same step again and again is…', ['repetition', 'selection', 'casting'], 0]],
-        bank: ['sequencing', 'selection', 'repetition', 'finish'], frames: [['Steps in order are ___.', 'sequencing'], ['A decision is ___.', 'selection'], ['A loop is ___.', 'repetition'], ['A good algorithm must ___.', 'finish']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which describes repetition?","a":["Steps run in order","A decision picks a path","Steps run again and again","The program stops"],"c":2},
+    {"q":"\"If the door is locked, use the key\" is…","a":["sequencing","selection","repetition","casting"],"c":1},
+    {"q":"Which Java keyword is used for repetition?","a":["if","else","while","return"],"c":2},
+    {"q":"Which is a quality of every good algorithm?","a":["It is written in Java","It always finishes","It has at least 10 steps","It uses no selection"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -136,42 +106,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int a = 6;\nint b = 3;\nboolean c = a % b == 0;\nboolean d = a / b != 2;' }, q: 'AP-style: What are the values of c and d?', a: ['c is true, d is true', 'c is true, d is false', 'c is false, d is true', 'c is false, d is false'], c: 1,
       why: '6 % 3 = 0, so c is true. 6 / 3 = 2, so 2 != 2 is false.' }
   ],
-  teacher: {
-    overview: 'Students evaluate Boolean expressions with the six relational operators, separate = (assignment) from == (comparison), apply arithmetic-before-comparison, and use % in conditions such as even tests. They also learn that == on objects compares references (aliases), while equals compares String contents.',
-    objectives: ['Evaluate expressions with ==, !=, <, >, <= and >=.', 'Tell assignment (=) from comparison (==).', 'Write Boolean expressions for real conditions.', 'Explain the difference between == and equals for objects.'],
-    skills: [['Analyze Code', 'evaluate Boolean expressions'], ['Develop Code', 'write conditions with relational operators'], ['Document Code and Computing Systems', 'explain == versus equals']],
-    csta: ['3A-AP-13', '3A-AP-15'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['hold up true or false cards as expressions are read aloud', 'read operators aloud: "is less than or equal to"', 'use "___ is true because ___"'],
-    warmup: { title: 'Age checks', scene: { note: 'A movie is rated PG-13.\nAva is 12, Ben is 13, Cy is 15.\nWho can see it without a parent?\nWrite the rule as "age ___ 13".' },
-      prompt: 'Write the rule with a symbol.', reveal: 'Ben and Cy. The rule is age >= 13. Each check gives true or false: that is a Boolean expression.' },
-    teach: [
-      { kicker: 'Operators', title: 'Six relational operators', cards: [['== / !=', 'equal / not equal'], ['< / >', 'less / greater'], ['<= / >=', 'or equal to'], ['Result', 'true or false']], note: 'Practice reading each operator aloud.' },
-      { kicker: 'AP trap', title: '= vs ==', html: '<p><b>=</b> stores. <b>==</b> compares.</p><p>boolean b = (x == 5);</p>', note: 'Show the compiler error for boolean b = x = 5.' },
-      { kicker: 'Order', title: 'Arithmetic first', cards: [['x + 2 > 6', '(x + 2) > 6'], ['n % 2 == 0', 'Even test'], ['a / b == 2', 'Int division first'], ['Store it', 'boolean ok = …']], note: 'Evaluate three expressions step by step.' },
-      { kicker: 'Objects', title: '== vs equals', cards: [['==', 'Same object?'], ['equals', 'Same contents?'], ['Aliases', '== is true'], ['Strings', 'Always use equals']], note: 'Draw two String objects with the same text.' }
-    ],
-    guided: { title: 'True or false? (x is 10)', items: [['x >= 10', 'true'], ['x % 3 == 0', 'false'], ['x / 4 == 2', 'true'], ['x != 10', 'false']] },
-    misconceptions: ['"= and == are the same." = assigns; == compares.', '"== checks if two Strings have the same text." Use equals.', '"=> and =< work in Java." The operators are >= and <=.'],
-    career: 'Every login check, age gate, low-battery warning and game rule in an app comes down to a Boolean expression.',
-    exit: { scene: { code: 'int n = 12;' }, qs: ['What is n % 5 == 2?', 'Write an expression that is true when n is more than 100.', 'Which should compare two Strings: == or equals?'], a: 'true · n > 100 · equals' },
-    classwork: {
-      A: { title: 'Evaluate it', skill: 'Analyze Code', instr: 'a is 8 and b is 3. Write true or false.', cols: ['Expression', 'Value'],
-        rows: [['a > b', 'true'], ['a == b + 5', 'true'], ['a / b == 3', 'false'], ['a % b != 2', 'false'], ['b * 3 >= a', 'true']] },
-      B: { title: 'Fix the comparisons', skill: 'Develop Code', scene: { code: 'int age = 16;\nboolean canDrive = age = 16;\nString name = "Lee";\nboolean match = name == "Lee";' },
-        qs: [['Explain the problem on line 2 and on line 4.', 2, 'Line 2 uses = (assignment) instead of comparison; it does not compile. Line 4 uses == on Strings, which compares references, not contents.'], ['Rewrite lines 2 and 4 correctly. (Use: drivers must be 16 or older.)', 2, 'boolean canDrive = age >= 16; and boolean match = name.equals("Lee");']] },
-      C: { title: 'Write the condition', skill: 'Develop Code', instr: 'Write a Boolean expression.',
-        items: [['int score is a passing score (70 or more)', 'score >= 70'], ['int n is odd', 'n % 2 != 0 (or n % 2 == 1)'], ['String answer is "yes"', 'answer.equals("yes")']] },
-      D: [
-        { q: 'If x is 5, what is x != 5?', a: ['true', 'false', '0', '5'], c: 1 },
-        { q: 'Which operator compares two ints for equality?', a: ['=', '==', 'equals', '==='], c: 1 },
-        { q: 'What is 10 / 3 == 3?', a: ['true', 'false', '3.33', 'It does not compile'], c: 0 },
-        { q: 'For Strings a and b with the same characters but created separately, a == b is…', a: ['always true', 'false', 'a syntax error', 'the same as a.equals(b)'], c: 1 }
-      ],
-      reflect: ['Name three yes-or-no checks an app on your phone makes.', 'Answers vary: is the password right, is the battery low, is there a new message.'],
-      E: { pics: [['⚖️ == means…', ['is equal to', 'store this value', 'add'], 0], ['🚫 != means…', ['is not equal to', 'is greater than', 'not a number'], 0]],
-        bank: ['Boolean', 'true', 'compares', 'equals'], frames: [['A ___ expression is true or false.', 'Boolean'], ['5 > 3 is ___.', 'true'], ['== ___ two values.', 'compares'], ['Compare Strings with ___.', 'equals']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"If x is 5, what is x != 5?","a":["true","false","0","5"],"c":1},
+    {"q":"Which operator compares two ints for equality?","a":["=","==","equals","==="],"c":1},
+    {"q":"What is 10 / 3 == 3?","a":["true","false","3.33","It does not compile"],"c":0},
+    {"q":"For Strings a and b with the same characters but created separately, a == b is…","a":["always true","false","a syntax error","the same as a.equals(b)"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -222,42 +162,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int x = 12;\nint y = 0;\nif (x % 4 == 0)\n{\n    y = x / 4;\n}\nelse\n{\n    y = x * 4;\n}\ny++;' }, q: 'AP-style: What is the value of y after this code runs?', a: ['3', '4', '48', '49'], c: 1,
       why: '12 % 4 == 0 is true, so y = 3. Then y++ makes it 4.' }
   ],
-  teacher: {
-    overview: 'Students write and trace one-way selection (if) and two-way selection (if-else). They predict output for true and false conditions, see that exactly one branch of an if-else runs, learn that without braces only the next statement belongs to the if, and avoid using = in a condition.',
-    objectives: ['Trace code with an if statement for true and false conditions.', 'Write if-else statements for two-way decisions.', 'Explain why braces matter.', 'Find and fix common if statement bugs.'],
-    skills: [['Analyze Code', 'trace if and if-else statements'], ['Develop Code', 'write selection statements'], ['Design Code', 'choose one-way or two-way selection']],
-    csta: ['3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['act out an if-else: students stand on the "true" or "false" side', 'use "If ___, then ___. Otherwise, ___."', 'draw a flowchart diamond for one if-else'],
-    warmup: { title: 'Recess rule', scene: { note: 'If it is raining, recess is in the gym.\nOtherwise, recess is outside.\nToday it is sunny. Where is recess?\nCan recess be in BOTH places?' },
-      prompt: 'Answer both questions.', reveal: 'Outside, and never both. That is an if-else: exactly one branch runs. Without the "otherwise," it would be a plain if.' },
-    teach: [
-      { kicker: 'One way', title: 'if', html: '<p>Condition <b>true</b> → run the block.</p><p>Condition <b>false</b> → skip it.</p>', note: 'Trace with score 95 and score 70.' },
-      { kicker: 'Two ways', title: 'if-else', cards: [['true', 'if block runs'], ['false', 'else block runs'], ['Always', 'Exactly one runs'], ['else', 'Is optional']], note: 'Connect to the recess warm-up.' },
-      { kicker: 'AP trap', title: 'Braces', html: '<p>No braces → only the <b>next statement</b> is in the if.</p><p>Indentation does not count.</p>', note: 'Run the "always prints" example.' },
-      { kicker: 'Bugs', title: 'Common mistakes', cards: [['if (x = 5)', 'Use =='], ['if (s == "hi")', 'Use equals'], ['if x > 5', 'Needs ( )'], ['if (…);', 'A stray ; ends the if']], note: 'Students fix one example of each.' }
-    ],
-    guided: { title: 'What prints? (n is 7)', items: [['if (n > 5) print "A"', 'A'], ['if (n > 10) print "B" else print "C"', 'C'], ['if (n % 2 == 0) print "even" else print "odd"', 'odd'], ['if (n == 7) print "seven"', 'seven']] },
-    misconceptions: ['"Indentation puts a statement in the if." Only braces (or the single next statement) do.', '"Both branches of an if-else can run." Exactly one runs.', '"if (x = 5) compares." It assigns and does not compile for an int.'],
-    career: 'Every app decision, from showing a "low battery" warning to granting a discount, is an if statement somewhere in the code.',
-    exit: { scene: { code: 'int g = 82;\nif (g >= 90)\n{\n    System.out.println("A");\n}\nelse\n{\n    System.out.println("Not an A");\n}' }, qs: ['What is printed?', 'What is printed if g is 90?', 'What is printed if g is 89.9 (as a double)?'], a: 'Not an A · A · Not an A' },
-    classwork: {
-      A: { title: 'Trace it', skill: 'Analyze Code', instr: 'Code: if (x > 10) { x = x - 10; } else { x = x + 10; }  Write the final x.', cols: ['Starting x', 'Final x'],
-        rows: [['15', '5'], ['10', '20'], ['3', '13'], ['11', '1'], ['-2', '8']] },
-      B: { title: 'Fix the code', skill: 'Develop Code', scene: { code: 'int lives = 0;\nif (lives = 0)\n    System.out.println("Game over");\n    System.out.println("Restarting...");' },
-        qs: [['Find two problems in this code.', 2, 'lives = 0 is assignment, not comparison (does not compile). "Restarting..." is not inside the if because there are no braces.'], ['Rewrite it so both messages print only when lives is 0.', 3, 'if (lives == 0) { System.out.println("Game over"); System.out.println("Restarting..."); }']] },
-      C: { title: 'Write the if', skill: 'Design Code', instr: 'Write an if or if-else statement.',
-        items: [['Print "Freezing" if double temp is below 32', 'if (temp < 32) { System.out.println("Freezing"); }'], ['Print "Pass" if score is 70 or more, otherwise "Retake"', 'if (score >= 70) { System.out.println("Pass"); } else { System.out.println("Retake"); }'], ['Add 5 to bonus if boolean isMember is true', 'if (isMember) { bonus += 5; }']] },
-      D: [
-        { q: 'When does the block of an if statement run?', a: ['Always', 'When the condition is true', 'When the condition is false', 'Never'], c: 1 },
-        { q: 'In an if-else, when does the else block run?', a: ['When the condition is true', 'When the condition is false', 'Always', 'After the if block'], c: 1 },
-        { q: 'int x = 2; if (x > 3) x = 10; x++; What is x?', a: ['2', '3', '10', '11'], c: 1 },
-        { q: 'Which is a correct if statement?', a: ['if x > 3 { }', 'if (x = 3) { }', 'if (x > 3) { }', 'if (x > 3) then { }'], c: 2 }
-      ],
-      reflect: ['Write an if-else rule that your family or school uses.', 'Answers vary: if homework is done, you can play games; otherwise, finish homework first.'],
-      E: { pics: [['🚦 "If the light is green, go" is an…', ['if statement', 'loop', 'import'], 0], ['↔️ An if-else always runs…', ['exactly one block', 'both blocks', 'no blocks'], 0]],
-        bank: ['if', 'else', 'true', 'braces'], frames: [['An ___ statement makes a decision.', 'if'], ['The ___ block runs when the condition is false.', 'else'], ['The if block runs when the condition is ___.', 'true'], ['Use ___ to group statements.', 'braces']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"When does the block of an if statement run?","a":["Always","When the condition is true","When the condition is false","Never"],"c":1},
+    {"q":"In an if-else, when does the else block run?","a":["When the condition is true","When the condition is false","Always","After the if block"],"c":1},
+    {"q":"int x = 2; if (x > 3) x = 10; x++; What is x?","a":["2","3","10","11"],"c":1},
+    {"q":"Which is a correct if statement?","a":["if x > 3 { }","if (x = 3) { }","if (x > 3) { }","if (x > 3) then { }"],"c":2}
+  ] } }
 });
 
 CSAC.lesson({
@@ -309,42 +219,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int x = 15;\nint r = 0;\nif (x % 3 == 0)\n{\n    if (x % 5 == 0) { r = 1; }\n    else { r = 2; }\n}\nelse if (x % 5 == 0) { r = 3; }\nelse { r = 4; }' }, q: 'AP-style: What is the value of r?', a: ['1', '2', '3', '4'], c: 0,
       why: '15 % 3 == 0 is true, and inside it 15 % 5 == 0 is also true, so r = 1.' }
   ],
-  teacher: {
-    overview: 'Students trace and write multiway selection with if / else if / else and see that only the first true branch runs, so condition order matters. They trace nested if statements, compare a chain of else if with separate ifs (where several can run), and fix the bug of a missing else.',
-    objectives: ['Trace an if / else if / else chain.', 'Order conditions so a multiway selection is correct.', 'Trace nested if statements.', 'Explain the difference between separate ifs and an else-if chain.'],
-    skills: [['Analyze Code', 'trace multiway and nested selection'], ['Design Code', 'order conditions correctly'], ['Develop Code', 'write else-if chains']],
-    csta: ['3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['walk through a "decision path" taped on the floor, stopping at the first true sign', 'use "Java checks ___ first, and it is ___"', 'draw a flowchart of a grading chain'],
-    warmup: { title: 'Shipping cost', scene: { note: 'A store charges:\n- free shipping for orders of $50 or more\n- $5 for orders of $20 or more\n- $8 for everything else\nWhat do orders of $60, $25 and $10 pay?' },
-      prompt: 'Write the shipping cost for each order.', reveal: '$0, $5, $8. Check the biggest rule first and stop at the first match. That is an if / else if / else chain.' },
-    teach: [
-      { kicker: 'Syntax', title: 'else if chains', html: '<p>Check top to bottom. Run the <b>first true</b> block. Skip the rest.</p><p>else = none were true.</p>', note: 'Trace the grade example with 95, 85 and 50.' },
-      { kicker: 'AP trap', title: 'Order matters', cards: [['>= 90 first', 'Correct'], ['>= 70 first', '95 gets a C'], ['Rule', 'Most specific first'], ['else', 'Always last']], note: 'Show the wrong-order version and its output.' },
-      { kicker: 'Nesting', title: 'An if inside an if', html: '<p>The inner if is checked <b>only</b> when the outer condition is true.</p>', note: 'Use the movie ticket example.' },
-      { kicker: 'Compare', title: 'Separate ifs vs else if', cards: [['else if chain', 'At most one runs'], ['Separate ifs', 'Each is checked'], ['Bug', 'Missing else on the 2nd if'], ['Fix', 'Use else if']], note: 'Run both versions of the x = 7 example.' }
-    ],
-    guided: { title: 'Which grade? (A ≥ 90, B ≥ 80, C ≥ 70, else F)', items: [['92', 'A'], ['80', 'B'], ['79', 'C'], ['40', 'F']] },
-    misconceptions: ['"Every true condition in an else-if chain runs." Only the first true one does.', '"Order does not matter." It does: put specific conditions first.', '"Separate ifs work like else if." Separate ifs can each run.'],
-    career: 'Tax software, shipping calculators and game difficulty levels all use multiway selection to pick one rule out of many.',
-    exit: { scene: { code: 'int p = 30;\nif (p > 50) { System.out.println("high"); }\nelse if (p > 20) { System.out.println("medium"); }\nelse { System.out.println("low"); }' }, qs: ['What is printed?', 'What is printed if p is 20?', 'What is printed if p is 51?'], a: 'medium · low · high' },
-    classwork: {
-      A: { title: 'Trace the chain', skill: 'Analyze Code', instr: 'Code: if (n < 0) r = "neg"; else if (n == 0) r = "zero"; else if (n < 10) r = "small"; else r = "big";', cols: ['n', 'r'],
-        rows: [['-5', 'neg'], ['0', 'zero'], ['7', 'small'], ['10', 'big'], ['99', 'big']] },
-      B: { title: 'Fix the order', skill: 'Design Code', scene: { code: 'if (speed > 0) { label = "moving"; }\nelse if (speed > 60) { label = "fast"; }\nelse { label = "stopped"; }' },
-        qs: [['What label does a speed of 75 get? Why is that wrong?', 2, '"moving", because speed > 0 is checked first and is true, so "fast" is never reached.'], ['Rewrite the chain so speeds over 60 get "fast".', 3, 'if (speed > 60) { label = "fast"; } else if (speed > 0) { label = "moving"; } else { label = "stopped"; }']] },
-      C: { title: 'Write the chain', skill: 'Develop Code', instr: 'Write an if / else if / else statement.',
-        items: [['Battery: 80 or more prints "Full", 20 or more prints "OK", otherwise "Low"', 'if (b >= 80) {…"Full"} else if (b >= 20) {…"OK"} else {…"Low"}'], ['Print "Positive", "Negative" or "Zero" for int n', 'if (n > 0) {…} else if (n < 0) {…} else {…"Zero"}'], ['Inside if (loggedIn), print "Admin" if isAdmin is true, otherwise "User"', 'if (loggedIn) { if (isAdmin) {…"Admin"} else {…"User"} }']] },
-      D: [
-        { q: 'In an if / else if / else chain, which block runs?', a: ['Every true block', 'The first true block, or else', 'The last true block', 'All blocks'], c: 1 },
-        { q: 'x is 12. if (x > 10) A; else if (x > 5) B; else C; Which runs?', a: ['A', 'B', 'A and B', 'C'], c: 0 },
-        { q: 'When is a nested (inner) if checked?', a: ['Always', 'Only when the outer condition is true', 'Only when the outer condition is false', 'Before the outer if'], c: 1 },
-        { q: 'x is 12. if (x > 10) A; if (x > 5) B; Which run?', a: ['A only', 'B only', 'A and B', 'Neither'], c: 2 }
-      ],
-      reflect: ['Describe a rule with three or more choices from a game or sport.', 'Answers vary: in a video game, more than 1000 points is gold, more than 500 is silver, otherwise bronze.'],
-      E: { pics: [['🪜 if / else if / else picks…', ['one path out of many', 'every path', 'no path'], 0], ['📦 An if inside another if is…', ['nested', 'void', 'static'], 0]],
-        bank: ['else if', 'first', 'nested', 'order'], frames: [['Use ___ for more than two choices.', 'else if'], ['Only the ___ true block runs.', 'first'], ['An if inside an if is ___.', 'nested'], ['The ___ of conditions matters.', 'order']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"In an if / else if / else chain, which block runs?","a":["Every true block","The first true block, or else","The last true block","All blocks"],"c":1},
+    {"q":"x is 12. if (x > 10) A; else if (x > 5) B; else C; Which runs?","a":["A","B","A and B","C"],"c":0},
+    {"q":"When is a nested (inner) if checked?","a":["Always","Only when the outer condition is true","Only when the outer condition is false","Before the outer if"],"c":1},
+    {"q":"x is 12. if (x > 10) A; if (x > 5) B; Which run?","a":["A only","B only","A and B","Neither"],"c":2}
+  ] } }
 });
 
 CSAC.lesson({
@@ -397,42 +277,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'String s = null;\nif (s != null && s.length() > 3)\n{\n    System.out.println("long");\n}\nelse\n{\n    System.out.println("short or missing");\n}' }, q: 'AP-style: What is printed?', a: ['long', 'short or missing', 'Nothing; a NullPointerException is thrown', 'null'], c: 1,
       why: 's != null is false, so && skips s.length() (no exception), and the else runs.' }
   ],
-  teacher: {
-    overview: 'Students combine conditions with &&, || and !, use truth tables, and apply the order of operations (! then && then ||). They write range checks with &&, avoid the chained-comparison mistake, and use short-circuit evaluation to guard against division by zero and NullPointerException.',
-    objectives: ['Evaluate expressions with &&, || and !.', 'Complete a truth table.', 'Write compound conditions, including range checks.', 'Explain and use short-circuit evaluation.'],
-    skills: [['Analyze Code', 'evaluate compound Boolean expressions'], ['Develop Code', 'write compound conditions'], ['Design Code', 'order conditions to use short-circuiting safely']],
-    csta: ['3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['complete a truth table with true/false cards in groups', 'use "___ && ___ is true only when both are true"', 'describe a real rule with "and" and "or"'],
-    warmup: { title: 'Club rules', scene: { note: 'Rule A: You can join if you are in grade 9 AND have a signed form.\nRule B: You get a free shirt if you are a captain OR you joined first.\nMia is in grade 9 with no form. She joined first.\nCan she join? Does she get a shirt?' },
-      prompt: 'Answer both questions and explain.', reveal: 'She cannot join: AND needs both. She gets a shirt: OR needs just one. Java writes these as && and ||.' },
-    teach: [
-      { kicker: 'Operators', title: '&&, ||, !', cards: [['&&', 'Both true'], ['||', 'At least one true'], ['!', 'Flip it'], ['Order', '! then && then ||']], note: 'Fill in the truth table together.' },
-      { kicker: 'Pattern', title: 'Range checks', html: '<p>x between 1 and 10: <b>x >= 1 && x <= 10</b></p><p>Not allowed: 1 <= x <= 10</p>', note: 'Ask what happens if || is used instead (always true).' },
-      { kicker: 'AP skill', title: 'Short-circuit', cards: [['false && …', 'Right side skipped'], ['true || …', 'Right side skipped'], ['Guard', 'count != 0 && total / count'], ['Guard', 's != null && s.length()']], note: 'Swap the order and show the exception.' },
-      { kicker: 'Read it', title: 'Translate rules', cards: [['teen', 'age >= 13 && age <= 19'], ['weekend', 'day == 6 || day == 7'], ['not passing', '!(score >= 70)'], ['either', 'a || b']], note: 'Pairs translate three school rules into Java.' }
-    ],
-    guided: { title: 'True or false? (a = true, b = false, c = true)', items: [['a && c', 'true'], ['b || !c', 'false'], ['!(a && b)', 'true'], ['a && b || c', 'true']] },
-    misconceptions: ['"1 <= x <= 10 works in Java." Use x >= 1 && x <= 10.', '"|| means exactly one." It is true when one or both are true.', '"Both sides are always evaluated." Short-circuiting can skip the right side.'],
-    career: 'Search filters ("in stock AND under $20"), security rules ("admin OR owner") and games ("has key AND at the door") all run on compound Boolean logic.',
-    exit: { scene: { code: 'int x = 8;' }, qs: ['What is x > 5 && x < 8?', 'What is x < 0 || x % 2 == 0?', 'Write a condition that is true when x is from 1 to 100.'], a: 'false · true · x >= 1 && x <= 100' },
-    classwork: {
-      A: { title: 'Truth table', skill: 'Analyze Code', instr: 'Fill in each column.', cols: ['a, b', 'a && b', 'a || b', '!a && b'],
-        rows: [['true, true', 'true', 'true', 'false'], ['true, false', 'false', 'true', 'false'], ['false, true', 'false', 'true', 'true'], ['false, false', 'false', 'false', 'false']] },
-      B: { title: 'Fix the condition', skill: 'Develop Code', scene: { code: '// Should be true for ages 5 to 12, inclusive\nif (5 <= age <= 12)\n...\n// Should avoid dividing by zero\nif (sum / n > 10 && n != 0)' },
-        qs: [['Explain what is wrong with each condition.', 2, 'Java does not allow chained comparisons. The second divides before checking n != 0, so it can throw an ArithmeticException.'], ['Rewrite both conditions correctly.', 2, 'if (age >= 5 && age <= 12) and if (n != 0 && sum / n > 10)']] },
-      C: { title: 'Write the condition', skill: 'Design Code', instr: 'Write a compound Boolean expression.',
-        items: [['int temp is below 32 or above 100', 'temp < 32 || temp > 100'], ['int score is from 80 to 89', 'score >= 80 && score <= 89'], ['boolean done is false and int tries is less than 3', '!done && tries < 3']] },
-      D: [
-        { q: 'When is a && b true?', a: ['When a is true', 'When both are true', 'When at least one is true', 'When both are false'], c: 1 },
-        { q: 'What is false || true?', a: ['true', 'false', 'It does not compile', 'null'], c: 0 },
-        { q: 'Which checks that x is between 1 and 5, inclusive?', a: ['1 <= x <= 5', 'x >= 1 || x <= 5', 'x >= 1 && x <= 5', 'x > 1 && x < 5'], c: 2 },
-        { q: 'In a && b, when is b NOT evaluated?', a: ['When a is true', 'When a is false', 'Always', 'Never'], c: 1 }
-      ],
-      reflect: ['Write a rule from your life that uses AND and one that uses OR.', 'Answers vary: I can go out if homework is done AND chores are done; I wear a coat if it is cold OR raining.'],
-      E: { pics: [['🤝 && means both sides must be…', ['true', 'false', 'numbers'], 0], ['🔄 ! means…', ['not (flip it)', 'and', 'equal'], 0]],
-        bank: ['and', 'or', 'not', 'skipped'], frames: [['&& means ___.', 'and'], ['|| means ___.', 'or'], ['! means ___.', 'not'], ['With short-circuiting, the right side can be ___.', 'skipped']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"When is a && b true?","a":["When a is true","When both are true","When at least one is true","When both are false"],"c":1},
+    {"q":"What is false || true?","a":["true","false","It does not compile","null"],"c":0},
+    {"q":"Which checks that x is between 1 and 5, inclusive?","a":["1 <= x <= 5","x >= 1 || x <= 5","x >= 1 && x <= 5","x > 1 && x < 5"],"c":2},
+    {"q":"In a && b, when is b NOT evaluated?","a":["When a is true","When a is false","Always","Never"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -481,42 +331,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'if (!(score < 60 || absences > 10))\n{\n    System.out.println("Eligible");\n}' }, q: 'AP-style: Which condition could replace the one shown without changing what the code does?', a: ['score >= 60 || absences <= 10', 'score >= 60 && absences <= 10', 'score > 60 && absences < 10', 'score < 60 && absences > 10'], c: 1,
       why: 'De Morgan: !(A || B) = !A && !B. !(score < 60) is score >= 60, and !(absences > 10) is absences <= 10.' }
   ],
-  teacher: {
-    overview: 'Students decide whether Boolean expressions are equivalent, using truth tables as proof. They negate relational operators correctly (> becomes <=, == becomes !=) and apply De Morgan\'s laws to rewrite !(a && b) and !(a || b), including real conditions such as "not a teenager."',
-    objectives: ['Negate relational expressions correctly.', 'Apply De Morgan\'s laws.', 'Use a truth table to test equivalence.', 'Rewrite a condition in an equivalent, clearer form.'],
-    skills: [['Analyze Code', 'decide whether expressions are equivalent'], ['Develop Code', 'rewrite conditions with De Morgan\'s laws'], ['Design Code', 'choose the clearest equivalent condition']],
-    csta: ['3A-AP-15', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['match expression cards to equivalent cards', 'use "The opposite of ___ is ___"', 'say De Morgan\'s law as "flip each part and switch the operator"'],
-    warmup: { title: 'Not both', scene: { note: 'A sign says: "You may NOT bring food AND drinks."\nAnother says: "You may not bring food, OR you may not bring drinks."\nDo the signs mean the same thing?' },
-      prompt: 'Decide and explain with an example.', reveal: 'Yes. "Not (food and drinks)" means you cannot have both, which is "no food or no drinks." That is De Morgan\'s law: !(a && b) = !a || !b.' },
-    teach: [
-      { kicker: 'Negation', title: 'Opposites', cards: [['!(x > 5)', 'x <= 5'], ['!(x < 5)', 'x >= 5'], ['!(x == 5)', 'x != 5'], ['Trap', 'Do not forget = in <=, >=']], note: 'Test with x = 5 to show why the opposite of > is <=.' },
-      { kicker: 'Rule', title: 'De Morgan\'s laws', html: '<p><b>!(a && b)</b> = !a || !b</p><p><b>!(a || b)</b> = !a && !b</p>', note: 'Connect to the food-and-drinks warm-up.' },
-      { kicker: 'Proof', title: 'Truth tables', cards: [['Every row', 'Must match'], ['One row differs', 'Not equivalent'], ['2 variables', '4 rows'], ['3 variables', '8 rows']], note: 'Prove one De Morgan law with a table.' },
-      { kicker: 'Practice', title: 'Real conditions', cards: [['Not a teen', 'age < 13 || age > 19'], ['Not raining or cold', '!rain && !cold'], ['Not both positive', 'x <= 0 || y <= 0'], ['Eligible', 'score >= 60 && absences <= 10']], note: 'Pairs rewrite three conditions.' }
-    ],
-    guided: { title: 'Write the equivalent', items: [['!(x <= 7)', 'x > 7'], ['!(a || b)', '!a && !b'], ['!(x != 0)', 'x == 0'], ['!(x > 1 && y < 2)', 'x <= 1 || y >= 2']] },
-    misconceptions: ['"The opposite of > is <." It is <=.', '"!(a && b) is !a && !b." The operator switches: !a || !b.', '"One test value proves equivalence." It must hold for every value.'],
-    career: 'Developers simplify logic to make code easier to read and test. Circuit designers use De Morgan\'s laws to build chips from fewer parts.',
-    exit: { qs: ['Write an equivalent of !(n >= 10).', 'Apply De Morgan to !(x > 0 || y > 0).', 'How do you prove two expressions are equivalent?'], a: 'n < 10 · x <= 0 && y <= 0 · A truth table where every row matches' },
-    classwork: {
-      A: { title: 'Negate it', skill: 'Develop Code', instr: 'Write an equivalent expression without !.', cols: ['Expression', 'Equivalent'],
-        rows: [['!(x > 3)', 'x <= 3'], ['!(y == 0)', 'y != 0'], ['!(a && b)', '!a || !b'], ['!(p < 1 || q > 9)', 'p >= 1 && q <= 9'], ['!(s >= 50)', 's < 50']] },
-      B: { title: 'Prove it with a table', skill: 'Analyze Code', scene: { note: 'Are !(a || b) and !a || !b equivalent?' },
-        qs: [['Make a truth table with columns a, b, !(a || b) and !a || !b.', 4, 'Rows (a, b): TT → F, F; TF → F, T; FT → F, T; FF → T, T.'], ['Are they equivalent? Explain.', 1, 'No. They differ when exactly one of a and b is true. The correct equivalent is !a && !b.']] },
-      C: { title: 'Rewrite the condition', skill: 'Design Code', instr: 'Use De Morgan\'s laws to remove the outer !.',
-        items: [['!(temp < 60 || temp > 90)', 'temp >= 60 && temp <= 90'], ['!(hasKey && doorOpen)', '!hasKey || !doorOpen'], ['!(name.equals("") || age < 0)', '!name.equals("") && age >= 0']] },
-      D: [
-        { q: 'Which is equivalent to !(x < 8)?', a: ['x > 8', 'x >= 8', 'x <= 8', 'x != 8'], c: 1 },
-        { q: '!(a && b) is equivalent to…', a: ['!a && !b', '!a || !b', 'a || b', 'a && !b'], c: 1 },
-        { q: '!(a || b) is equivalent to…', a: ['!a && !b', '!a || !b', 'a && b', '!a || b'], c: 0 },
-        { q: 'Two expressions are equivalent when…', a: ['they have the same operators', 'they give the same result for every input', 'they both compile', 'they are the same length'], c: 1 }
-      ],
-      reflect: ['Write a rule from school or home in two equivalent ways.', 'Answers vary: "not (phone and laptop) at dinner" = "no phone or no laptop at dinner".'],
-      E: { pics: [['🔁 Same result for every input means…', ['equivalent', 'opposite', 'random'], 0], ['↕️ The opposite of > is…', ['<=', '<', '=='], 0]],
-        bank: ['equivalent', 'opposite', 'switch', 'table'], frames: [['x > 5 and 5 < x are ___.', 'equivalent'], ['!= is the ___ of ==.', 'opposite'], ['De Morgan: flip each part and ___ the operator.', 'switch'], ['A truth ___ proves equivalence.', 'table']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is equivalent to !(x < 8)?","a":["x > 8","x >= 8","x <= 8","x != 8"],"c":1},
+    {"q":"!(a && b) is equivalent to…","a":["!a && !b","!a || !b","a || b","a && !b"],"c":1},
+    {"q":"!(a || b) is equivalent to…","a":["!a && !b","!a || !b","a && b","!a || b"],"c":0},
+    {"q":"Two expressions are equivalent when…","a":["they have the same operators","they give the same result for every input","they both compile","they are the same length"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -568,42 +388,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int num = 1;\nint count = 0;\nwhile (num < 50)\n{\n    num *= 3;\n    count++;\n}' }, q: 'AP-style: What are the values of num and count after the loop?', a: ['num is 27, count is 3', 'num is 81, count is 4', 'num is 81, count is 3', 'num is 243, count is 5'], c: 1,
       why: 'num goes 3, 9, 27, 81. After 81 the test 81 < 50 is false. That is 4 passes.' }
   ],
-  teacher: {
-    overview: 'Students write and trace while loops. They name the three parts of a loop (initialize, test, update), count iterations, and recognize infinite loops, loops that never run and off-by-one errors.',
-    objectives: ['Trace a while loop and predict its output.', 'Identify the initialize, test and update parts.', 'Count how many times a loop body runs.', 'Spot infinite loops and off-by-one errors.'],
-    skills: [['Analyze Code', 'trace loops and count iterations'], ['Develop Code', 'write while loops with a correct condition'], ['Design Code', 'choose a stopping condition']],
-    csta: ['3A-AP-15', '3A-AP-21'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['trace with a table of variable values', 'use "The loop stops when ___"', 'act out a loop with a counter card'],
-    warmup: { title: 'Keep going until…', scene: { note: 'Shampoo bottle: "Lather. Rinse. Repeat."\nWhat is wrong with these instructions?' },
-      prompt: 'Rewrite them so they always finish.', reveal: 'They never say when to stop. A fix: "Repeat while your hair is still dirty." A loop needs a condition that eventually becomes false.' },
-    teach: [
-      { kicker: 'Syntax', title: 'while (condition)', cards: [['Check first', 'Then run the body'], ['True', 'Run again'], ['False', 'Skip past the loop'], ['Braces', 'Hold the body']], note: 'Trace the 1, 2, 3 example on the board.' },
-      { kicker: 'Pattern', title: 'Initialize, test, update', cards: [['Initialize', 'int i = 1;'], ['Test', 'i <= 3'], ['Update', 'i++;'], ['Missing update', 'Infinite loop']], note: 'Color-code the three parts.' },
-      { kicker: 'Trace', title: 'Use a table', html: '<p>Make a column for each variable and one row per pass. Write the condition result each time.</p>', note: 'Trace the halving loop together.' },
-      { kicker: 'Bugs', title: 'Common loop errors', cards: [['Infinite', 'Condition never false'], ['Zero passes', 'False at start'], ['Off by one', '< vs <='], ['Wrong direction', 'i-- instead of i++']], note: 'Students fix one example of each.' }
-    ],
-    guided: { title: 'How many passes?', items: [['int i = 0; while (i < 5) i++;', '5'], ['int i = 1; while (i <= 5) i++;', '5'], ['int i = 10; while (i > 0) i -= 2;', '5'], ['int i = 7; while (i < 7) i++;', '0']] },
-    misconceptions: ['"The loop checks the condition only once." It checks before every pass.', '"A while loop always runs at least once." It runs zero times if the condition starts false.', '"The loop stops as soon as the condition becomes false in the middle of the body." It finishes the pass, then checks.'],
-    career: 'Game engines run a main while loop many times a second. Servers loop while they wait for requests. An infinite loop bug can freeze an app.',
-    exit: { qs: ['Name the three parts of a loop.', 'How many times does while (x < 3) run if x starts at 3?', 'Why is while (n > 0) { n++; } infinite when n starts at 1?'], a: 'Initialize, test, update · 0 times · n moves away from 0, so n > 0 stays true' },
-    classwork: {
-      A: { title: 'Trace the loop', skill: 'Analyze Code', instr: 'Write what each loop prints.', cols: ['Loop', 'Output'],
-        rows: [['int i = 1; while (i <= 3) { print(i); i++; }', '1 2 3'], ['int i = 3; while (i > 0) { print(i); i--; }', '3 2 1'], ['int i = 0; while (i < 10) { print(i); i += 4; }', '0 4 8'], ['int i = 5; while (i < 5) { print(i); i++; }', 'nothing'], ['int i = 1; while (i < 20) { print(i); i *= 2; }', '1 2 4 8 16']] },
-      B: { title: 'Count the digits', skill: 'Develop Code', scene: { code: 'int n = 4071;\nint digits = 0;\nwhile (n > 0)\n{\n    n = n / 10;\n    digits++;\n}' },
-        qs: [['Trace n and digits for each pass.', 4, 'n: 407, 40, 4, 0; digits: 1, 2, 3, 4.'], ['What does the loop compute?', 1, 'The number of digits in n (4).']] },
-      C: { title: 'Fix the loop', skill: 'Design Code', instr: 'Each loop has a bug. Write the fix.',
-        items: [['int i = 1; while (i <= 10) { print(i); }', 'Add i++; inside the body'], ['int i = 0; while (i < 10) { print(i); i--; }', 'Change i-- to i++'], ['Prints 1 to 4, should print 1 to 5: while (i < 5)', 'Change to i <= 5']] },
-      D: [
-        { q: 'A while loop checks its condition…', a: ['once', 'before every pass', 'only at the end', 'never'], c: 1 },
-        { q: 'int x = 8; while (x < 8) x++; runs how many times?', a: ['0', '1', '8', 'forever'], c: 0 },
-        { q: 'A loop with no update to its variable is often…', a: ['faster', 'infinite', 'skipped', 'a compile error'], c: 1 },
-        { q: 'int i = 0; while (i < 3) i++; What is i after?', a: ['2', '3', '4', '0'], c: 1 }
-      ],
-      reflect: ['Describe something in daily life that repeats while a condition is true.', 'Answers vary: "While the kettle is not boiling, keep waiting."'],
-      E: { pics: [['🔁 One pass through a loop is one…', ['iteration', 'variable', 'class'], 0], ['♾️ A loop that never stops is…', ['infinite', 'empty', 'nested'], 0]],
-        bank: ['condition', 'update', 'infinite', 'zero'], frames: [['The loop runs while the ___ is true.', 'condition'], ['Without an ___, the loop may never stop.', 'update'], ['A loop that never stops is ___.', 'infinite'], ['If the condition starts false, the loop runs ___ times.', 'zero']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A while loop checks its condition…","a":["once","before every pass","only at the end","never"],"c":1},
+    {"q":"int x = 8; while (x < 8) x++; runs how many times?","a":["0","1","8","forever"],"c":0},
+    {"q":"A loop with no update to its variable is often…","a":["faster","infinite","skipped","a compile error"],"c":1},
+    {"q":"int i = 0; while (i < 3) i++; What is i after?","a":["2","3","4","0"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -655,42 +445,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int count = 0;\nfor (int x = 1; x <= 20; x++)\n{\n    if (x % 3 == 0)\n    {\n        count++;\n    }\n}\nSystem.out.println(count);' }, q: 'AP-style: What is printed?', a: ['3', '6', '7', '20'], c: 1,
       why: 'The multiples of 3 from 1 to 20 are 3, 6, 9, 12, 15, 18: that is 6.' }
   ],
-  teacher: {
-    overview: 'Students write and trace for loops, count iterations from the header, and convert between for and while loops. They learn that a variable declared in the header is out of scope after the loop.',
-    objectives: ['Identify the initialization, condition and update in a for header.', 'Count iterations with < and <=.', 'Trace for loops with different steps.', 'Rewrite a for loop as an equivalent while loop.'],
-    skills: [['Analyze Code', 'trace and count iterations'], ['Develop Code', 'write for loops that run a set number of times'], ['Design Code', 'choose between for and while']],
-    csta: ['3A-AP-15', '3A-AP-21'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['label the three parts of a header with colors', 'use "The loop starts at ___ and stops when ___"', 'count passes with fingers or tally marks'],
-    warmup: { title: 'Laps', scene: { note: 'A coach says: "Run 4 laps."\nAnother says: "Run until I blow the whistle."\nWhich one tells you how many times to repeat?' },
-      prompt: 'Decide which is a for loop and which is a while loop.', reveal: '"Run 4 laps" is count-controlled, a for loop. "Until the whistle" depends on an event, a while loop.' },
-    teach: [
-      { kicker: 'Syntax', title: 'for (init; condition; update)', cards: [['Init', 'Runs once'], ['Condition', 'Before each pass'], ['Update', 'After each pass'], ['Semicolons', 'Separate the parts']], note: 'Trace 0 1 2 3 4 step by step.' },
-      { kicker: 'Count', title: 'How many passes?', cards: [['i = a; i < b', 'b − a'], ['i = a; i <= b', 'b − a + 1'], ['Step of 2', 'About half'], ['Counting down', 'Same rules, reversed']], note: 'Practice with four headers.' },
-      { kicker: 'Compare', title: 'for vs while', html: '<p>Move the init above the loop and the update to the end of the body to turn a for loop into a while loop.</p>', note: 'Show both side by side.' },
-      { kicker: 'Scope', title: 'Where i lives', cards: [['Declared in header', 'Only inside the loop'], ['Need it after?', 'Declare before the loop'], ['Error', 'cannot find symbol'], ['Reuse', 'Next loop can declare i again']], note: 'Show the compile error.' }
-    ],
-    guided: { title: 'Predict the output', items: [['for (int i = 0; i < 3; i++) print(i);', '0 1 2'], ['for (int i = 2; i <= 6; i += 2) print(i);', '2 4 6'], ['for (int i = 3; i > 0; i--) print(i);', '3 2 1'], ['for (int i = 1; i < 100; i *= 10) print(i);', '1 10']] },
-    misconceptions: ['"The update runs before the first pass." It runs after each pass.', '"i < 5 starting at 0 runs 4 times." It runs 5 times (0 to 4).', '"I can use i after the loop." Not if it was declared in the header.'],
-    career: 'Data analysts loop over every row of a dataset. Graphics code loops over every pixel of an image, millions of times.',
-    exit: { qs: ['How many times does for (int i = 0; i < 7; i++) run?', 'Write a for loop that prints 10, 20, 30.', 'When does the update run?'], a: '7 · for (int i = 10; i <= 30; i += 10) print(i); · After each pass' },
-    classwork: {
-      A: { title: 'Read the header', skill: 'Analyze Code', instr: 'List the values of i and count the passes.', cols: ['Header', 'Values of i / passes'],
-        rows: [['for (int i = 0; i < 6; i++)', '0–5 / 6'], ['for (int i = 1; i <= 4; i++)', '1–4 / 4'], ['for (int i = 0; i < 10; i += 3)', '0, 3, 6, 9 / 4'], ['for (int i = 8; i > 0; i /= 2)', '8, 4, 2, 1 / 4'], ['for (int i = 5; i < 5; i++)', 'none / 0']] },
-      B: { title: 'Convert it', skill: 'Develop Code', scene: { code: 'for (int n = 2; n <= 10; n += 2)\n{\n    System.out.println(n);\n}' },
-        qs: [['Rewrite this as an equivalent while loop.', 5, 'int n = 2; while (n <= 10) { System.out.println(n); n += 2; }'], ['What does it print?', 1, '2 4 6 8 10']] },
-      C: { title: 'Write the loop', skill: 'Design Code', instr: 'Write a for loop for each task.',
-        items: [['Print 1 to 100', 'for (int i = 1; i <= 100; i++) print(i);'], ['Print 20, 15, 10, 5, 0', 'for (int i = 20; i >= 0; i -= 5) print(i);'], ['Add up 1 to 50 into sum', 'for (int i = 1; i <= 50; i++) sum += i;']] },
-      D: [
-        { q: 'In a for header, the initialization runs…', a: ['once', 'every pass', 'never', 'after the loop'], c: 0 },
-        { q: 'for (int i = 0; i < 9; i++) runs how many times?', a: ['8', '9', '10', '0'], c: 1 },
-        { q: 'for (int i = 1; i <= 9; i += 2) prints…', a: ['1 3 5 7 9', '1 3 5 7', '2 4 6 8', '1 2 3 4 5'], c: 0 },
-        { q: 'A variable declared in a for header can be used…', a: ['anywhere in the class', 'only inside the loop', 'only after the loop', 'only in the condition'], c: 1 }
-      ],
-      reflect: ['When would you choose a for loop over a while loop? Give an example.', 'Answers vary: a for loop when the count is known, like printing 10 tickets.'],
-      E: { pics: [['🔢 i++ in a for header is the…', ['update', 'condition', 'output'], 0], ['1️⃣ The initialization runs…', ['once', 'twice', 'every pass'], 0]],
-        bank: ['once', 'condition', 'update', 'scope'], frames: [['The initialization runs ___.', 'once'], ['The ___ is checked before each pass.', 'condition'], ['The ___ runs after each pass.', 'update'], ['A header variable has loop ___.', 'scope']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"In a for header, the initialization runs…","a":["once","every pass","never","after the loop"],"c":0},
+    {"q":"for (int i = 0; i < 9; i++) runs how many times?","a":["8","9","10","0"],"c":1},
+    {"q":"for (int i = 1; i <= 9; i += 2) prints…","a":["1 3 5 7 9","1 3 5 7","2 4 6 8","1 2 3 4 5"],"c":0},
+    {"q":"A variable declared in a for header can be used…","a":["anywhere in the class","only inside the loop","only after the loop","only in the condition"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -742,42 +502,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int n = 28;\nint total = 0;\nfor (int d = 1; d < n; d++)\n{\n    if (n % d == 0)\n    {\n        total += d;\n    }\n}\nSystem.out.println(total == n);' }, q: 'AP-style: What is printed?', a: ['true', 'false', '28', '56'], c: 0,
       why: 'The divisors of 28 below 28 are 1, 2, 4, 7 and 14, which add to 28. So total == n is true.' }
   ],
-  teacher: {
-    overview: 'Students learn the standard loop algorithms the AP exam expects: sum and average, counting with a condition, finding a minimum or maximum, testing divisibility with %, and splitting an int into digits with % 10 and / 10.',
-    objectives: ['Write a sum and an average with a loop.', 'Count values that meet a condition.', 'Find a minimum or maximum.', 'Use % to test divisibility and extract digits.'],
-    skills: [['Develop Code', 'write standard algorithms'], ['Analyze Code', 'trace accumulators and counters'], ['Design Code', 'choose a correct starting value']],
-    csta: ['3A-AP-15', '3B-AP-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['use "The ___ starts at ___"', 'trace with a two-column table', 'match algorithm names to code'],
-    warmup: { title: 'Piggy bank', scene: { note: 'Each day you add coins to a piggy bank:\nMon 3, Tue 5, Wed 0, Thu 4.\nHow much is in the bank? On how many days did you add coins?' },
-      prompt: 'Explain how you kept track.', reveal: 'Total 12; 3 days. You kept a running total (an accumulator) and a tally of days with coins (a counter).' },
-    teach: [
-      { kicker: 'Pattern', title: 'Sum and average', cards: [['Start', 'sum = 0'], ['Loop', 'sum += value'], ['After', 'avg = (double) sum / n'], ['Product', 'Start at 1']], note: 'Show the int division trap.' },
-      { kicker: 'Pattern', title: 'Count matches', cards: [['Start', 'count = 0'], ['Test', 'if (condition)'], ['Match', 'count++'], ['Divisible', 'n % d == 0']], note: 'Count multiples of 3 under 20.' },
-      { kicker: 'Pattern', title: 'Min and max', html: '<p>Start with the first value, or one every value beats. Update the best when a new value beats it.</p>', note: 'Discuss why 0 fails as a starting max for negative numbers.' },
-      { kicker: 'Digits', title: '% 10 and / 10', cards: [['n % 10', 'Last digit'], ['n / 10', 'Drop last digit'], ['Loop', 'while (n > 0)'], ['Uses', 'Digit sums, reversing']], note: 'Trace 4817 together.' }
-    ],
-    guided: { title: 'Trace it', items: [['Sum of 1 to 5', '15'], ['Count of evens from 1 to 9', '4'], ['Largest digit in 3962', '9'], ['Digit sum of 405', '9']] },
-    misconceptions: ['"Put sum = 0 inside the loop." It resets every pass.', '"Starting max at 0 always works." It fails if all values are negative.', '"sum / count gives a decimal." Not with two ints.'],
-    career: 'Fitness apps total your steps and find your best day. Stores count sales that meet a goal. These patterns are in almost every program.',
-    exit: { qs: ['Where does sum = 0 go?', 'Write a condition that is true when n is a multiple of 4.', 'What is 739 % 10 and 739 / 10?'], a: 'Before the loop · n % 4 == 0 · 9 and 73' },
-    classwork: {
-      A: { title: 'Name the algorithm', skill: 'Analyze Code', instr: 'Name the algorithm and give the result.', cols: ['Code idea', 'Algorithm / result'],
-        rows: [['Add 3, 6, 9', 'Sum / 18'], ['Count values > 10 in 4, 12, 15, 8', 'Count / 2'], ['Largest of 7, 2, 9, 4', 'Maximum / 9'], ['Is 45 divisible by 9?', 'Divisibility / yes'], ['Digit sum of 2024', 'Digits / 8']] },
-      B: { title: 'Reverse the digits', skill: 'Develop Code', scene: { code: 'int n = 123;\nint rev = 0;\nwhile (n > 0)\n{\n    rev = rev * 10 + n % 10;\n    n /= 10;\n}' },
-        qs: [['Trace n and rev for each pass.', 3, 'n: 12, 1, 0; rev: 3, 32, 321.'], ['What does the loop do?', 1, 'It reverses the digits of n.']] },
-      C: { title: 'Write the algorithm', skill: 'Design Code', instr: 'Write a loop for each task.',
-        items: [['Sum of 1 to 100', 'int sum = 0; for (int i = 1; i <= 100; i++) sum += i;'], ['Count multiples of 6 from 1 to 60', 'int c = 0; for (int i = 1; i <= 60; i++) if (i % 6 == 0) c++;'], ['Smallest digit of n', 'int min = 9; while (n > 0) { if (n % 10 < min) min = n % 10; n /= 10; }']] },
-      D: [
-        { q: 'An accumulator for a sum should start at…', a: ['0', '1', 'the last value', '-1'], c: 0 },
-        { q: 'n % 3 == 0 means n is…', a: ['less than 3', 'divisible by 3', 'equal to 3', 'odd'], c: 1 },
-        { q: '582 % 10 is…', a: ['58', '2', '5', '8'], c: 1 },
-        { q: 'A product accumulator should start at…', a: ['0', '1', '10', '-1'], c: 1 }
-      ],
-      reflect: ['Which pattern (sum, count, min, max) would a sports stats app use most? Why?', 'Answers vary: sum for total points, max for the best game.'],
-      E: { pics: [['➕ A running total is an…', ['accumulator', 'index', 'object'], 0], ['✅ n % d == 0 means n is…', ['divisible', 'negative', 'equal'], 0]],
-        bank: ['accumulator', 'counter', 'divisible', 'maximum'], frames: [['A sum is kept in an ___.', 'accumulator'], ['A ___ adds 1 for each match.', 'counter'], ['If n % 5 == 0, n is ___ by 5.', 'divisible'], ['The largest value is the ___.', 'maximum']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"An accumulator for a sum should start at…","a":["0","1","the last value","-1"],"c":0},
+    {"q":"n % 3 == 0 means n is…","a":["less than 3","divisible by 3","equal to 3","odd"],"c":1},
+    {"q":"582 % 10 is…","a":["58","2","5","8"],"c":1},
+    {"q":"A product accumulator should start at…","a":["0","1","10","-1"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -829,42 +559,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static String mystery(String s)\n{\n    String result = "";\n    for (int i = 0; i < s.length(); i++)\n    {\n        String ch = s.substring(i, i + 1);\n        if ("aeiou".indexOf(ch) == -1)\n        {\n            result += ch;\n        }\n    }\n    return result;\n}' }, q: 'AP-style: What does mystery("education") return?', a: ['euaio', 'dctn', 'edctn', 'education'], c: 1,
       why: 'It keeps only letters that are not vowels: d, c, t, n.' }
   ],
-  teacher: {
-    overview: 'Students traverse Strings with loops, using length and substring to look at one character or a fixed-size piece at a time. They count characters, find a first match, reverse a String, and build a new String with concatenation while staying inside the index bounds.',
-    objectives: ['Traverse a String with a for loop.', 'Count characters or substrings that match.', 'Find the first match or report -1.', 'Build a new String, such as a reversed copy.'],
-    skills: [['Develop Code', 'write String traversal algorithms'], ['Analyze Code', 'trace String loops'], ['Design Code', 'choose loop bounds that stay in range']],
-    csta: ['3A-AP-15', '3B-AP-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['write each letter in a box with its index under it', 'use "substring(i, i + 1) gives ___"', 'trace a String with letter cards'],
-    warmup: { title: 'Letter by letter', scene: { note: 'Write your first name in boxes, one letter per box.\nNumber the boxes starting at 0.\nWhat number is on the last box?' },
-      prompt: 'Compare the last number with the number of letters.', reveal: 'The last box is always one less than the number of letters. That is why loops stop at i < length().' },
-    teach: [
-      { kicker: 'Traverse', title: 'One character at a time', cards: [['Start', 'i = 0'], ['Stop', 'i < s.length()'], ['Get letter', 's.substring(i, i + 1)'], ['Compare', '.equals("x")']], note: 'Trace "java" with index boxes.' },
-      { kicker: 'Patterns', title: 'Count, find, build', cards: [['Count', 'count++ on a match'], ['Find', 'stop at first match'], ['Build', 'result += letter'], ['Reverse', 'loop backwards']], note: 'Write all four together.' },
-      { kicker: 'Bounds', title: 'Stay in range', html: '<p>For pieces of length n, the last start index is <b>length() − n</b>. Going past it throws StringIndexOutOfBoundsException.</p>', note: 'Crash the program on purpose, then fix it.' },
-      { kicker: 'Practice', title: 'Classic tasks', cards: [['Palindrome', 'Equal to its reverse'], ['Remove vowels', 'Keep non-vowels'], ['Double letters', 'Compare i and i + 1'], ['Count words', 'Count spaces + 1']], note: 'Pairs pick one to code.' }
-    ],
-    guided: { title: 'Trace the String loop', items: [['Count "s" in "mississippi"', '4'], ['Reverse "loop"', 'pool'], ['First index of "e" in "reset"', '1'], ['Number of 2-letter pieces in "code"', '3']] },
-    misconceptions: ['"The last index is length()." It is length() - 1.', '"== compares String text." Use equals.', '"substring(i, i + 2) is safe up to the end." It needs i <= length() - 2.'],
-    career: 'Search engines, spell checkers and text messages all scan Strings character by character. Cybersecurity tools scan text for passwords and malware signatures.',
-    exit: { qs: ['Write a loop header that visits every character of s.', 'What does the reverse loop produce for "cat"?', 'Why use equals instead of ==?'], a: 'for (int i = 0; i < s.length(); i++) · tac · == compares references, not text' },
-    classwork: {
-      A: { title: 'Trace the String', skill: 'Analyze Code', instr: 'Give the result of each task.', cols: ['Task', 'Result'],
-        rows: [['Count "o" in "photo"', '2'], ['Reverse "drawer"', 'reward'], ['First index of "n" in "banana"', '2'], ['Remove vowels from "string"', 'strng'], ['Is "level" a palindrome?', 'yes']] },
-      B: { title: 'Count a substring', skill: 'Develop Code', scene: { code: 'String s = "abababa";\nint count = 0;\nfor (int i = 0; i <= s.length() - 3; i++)\n{\n    if (s.substring(i, i + 3).equals("aba"))\n    {\n        count++;\n    }\n}' },
-        qs: [['List every 3-letter piece the loop checks.', 3, 'aba, bab, aba, bab, aba'], ['What is count after the loop?', 1, '3 (overlapping matches count).']] },
-      C: { title: 'Write the method', skill: 'Design Code', instr: 'Write the loop for each task.',
-        items: [['Count spaces in s', 'for (...) if (s.substring(i, i + 1).equals(" ")) count++;'], ['Build a copy of s with each letter doubled ("hi" → "hhii")', 'for (...) { String c = s.substring(i, i + 1); r += c + c; }'], ['Return true if s is a palindrome', 'Build the reverse, then return s.equals(rev);']] },
-      D: [
-        { q: 'The last index of "planet" is…', a: ['5', '6', '7', '0'], c: 0 },
-        { q: 'substring(i, i + 1) returns…', a: ['one character as a String', 'the rest of the String', 'an int', 'a char'], c: 0 },
-        { q: 'To compare Strings, use…', a: ['==', 'equals', '=', 'compare'], c: 1 },
-        { q: 'Looping to i <= s.length() causes…', a: ['nothing', 'an off-by-one crash', 'a faster loop', 'a reversed String'], c: 1 }
-      ],
-      reflect: ['Describe an app that needs to scan text letter by letter, and what it looks for.', 'Answers vary: a password checker looks for digits and symbols.'],
-      E: { pics: [['🔤 Visiting each letter in order is to…', ['traverse', 'compile', 'delete'], 0], ['0️⃣ The first index is…', ['0', '1', '-1'], 0]],
-        bank: ['index', 'traverse', 'equals', 'substring'], frames: [['A letter\'s position is its ___.', 'index'], ['We ___ a String with a loop.', 'traverse'], ['Compare Strings with ___.', 'equals'], ['Part of a String is a ___.', 'substring']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"The last index of \"planet\" is…","a":["5","6","7","0"],"c":0},
+    {"q":"substring(i, i + 1) returns…","a":["one character as a String","the rest of the String","an int","a char"],"c":0},
+    {"q":"To compare Strings, use…","a":["==","equals","=","compare"],"c":1},
+    {"q":"Looping to i <= s.length() causes…","a":["nothing","an off-by-one crash","a faster loop","a reversed String"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -916,42 +616,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int count = 0;\nfor (int a = 0; a < 5; a++)\n{\n    for (int b = a; b < 5; b++)\n    {\n        count++;\n    }\n}' }, q: 'AP-style: What is the value of count after the code runs?', a: ['10', '15', '20', '25'], c: 1,
       why: 'The inner loop runs 5, 4, 3, 2, 1 times: 5 + 4 + 3 + 2 + 1 = 15.' }
   ],
-  teacher: {
-    overview: 'Students trace nested loops, count inner-body executions for fixed and dependent inner loops, print grids and triangle patterns, and compare every pair of items in a String.',
-    objectives: ['Explain that the inner loop restarts for each outer pass.', 'Count inner-body runs as m × n or as a sum.', 'Write nested loops to print grids and triangles.', 'Use nested loops to compare pairs.'],
-    skills: [['Analyze Code', 'trace nested loops and count runs'], ['Develop Code', 'print patterns with nested loops'], ['Design Code', 'decide which loop controls rows and columns']],
-    csta: ['3A-AP-15', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['draw a grid and label rows and columns', 'use "For each ___, the inner loop ___"', 'act it out: one student per row, others clap per column'],
-    warmup: { title: 'Clock hands', scene: { note: 'On a clock, how many times does the minute hand go all the way around while the hour hand goes from 1 to 4?\nHow many minutes pass?' },
-      prompt: 'Explain how the two hands work together.', reveal: '3 full turns, 180 minutes. For each hour step, the minute hand does a full cycle of 60. That is nested iteration: 3 × 60.' },
-    teach: [
-      { kicker: 'Idea', title: 'Inner restarts every time', cards: [['Outer pass 1', 'Inner runs fully'], ['Outer pass 2', 'Inner runs fully again'], ['Outer', 'Rows'], ['Inner', 'Columns']], note: 'Trace the 11 12 13 / 21 22 23 example.' },
-      { kicker: 'Count', title: 'How many runs?', cards: [['Fixed × fixed', 'm × n'], ['j ≤ i', '1 + 2 + … + n'], ['j from i', 'n + … + 1'], ['Check', 'Trace small cases']], note: 'Make a table of i and inner count.' },
-      { kicker: 'Patterns', title: 'Grids and triangles', html: '<p>Inner loop prints one row. <b>println</b> goes after the inner loop, inside the outer loop. Make the inner bound depend on the outer variable for triangles.</p>', note: 'Students predict the shape before running.' },
-      { kicker: 'Pairs', title: 'Compare every pair', cards: [['Outer i', '0 to end'], ['Inner j', 'i + 1 to end'], ['No repeats', 'j starts after i'], ['Uses', 'Duplicates, matching']], note: 'Find a repeated letter in a word.' }
-    ],
-    guided: { title: 'Count the runs', items: [['Outer 4, inner 3', '12'], ['Outer 10, inner 10', '100'], ['i = 1..3, j = 1..i', '6'], ['i = 0..3, j = i..3', '10']] },
-    misconceptions: ['"The inner loop runs once in total." It runs fully every outer pass.', '"println goes inside the inner loop." That prints one item per line.', '"The total is outer + inner." It is outer × inner.'],
-    career: 'Image editors loop over rows and columns of pixels. Seating apps loop over rows and seats. Game boards like chess use nested loops.',
-    exit: { qs: ['Outer runs 6 times, inner runs 4 times. How many inner runs?', 'Where does println go to print a grid?', 'Which loop controls the rows?'], a: '24 · After the inner loop, inside the outer loop · The outer loop' },
-    classwork: {
-      A: { title: 'Count it', skill: 'Analyze Code', instr: 'How many times does the inner body run?', cols: ['Loops', 'Inner runs'],
-        rows: [['i < 2, j < 7', '14'], ['i < 5, j < 5', '25'], ['i = 1..5, j = 1..i', '15'], ['i = 0..4, j = i..4', '15'], ['i < 3, j < 0', '0']] },
-      B: { title: 'Predict the pattern', skill: 'Analyze Code', scene: { code: 'for (int i = 1; i <= 3; i++)\n{\n    for (int j = 1; j <= 3; j++)\n    {\n        System.out.print(i * j + " ");\n    }\n    System.out.println();\n}' },
-        qs: [['Write the output.', 3, '1 2 3 / 2 4 6 / 3 6 9'], ['What does the output show?', 1, 'A 3 × 3 multiplication table.']] },
-      C: { title: 'Write the pattern', skill: 'Design Code', instr: 'Write nested loops for each shape.',
-        items: [['4 rows of 5 #', 'for (r < 4) { for (c < 5) print("#"); println(); }'], ['Triangle: 1, 2, 3, 4 stars', 'for (i = 1..4) { for (j = 1..i) print("*"); println(); }'], ['Upside-down triangle: 4, 3, 2, 1', 'for (i = 4; i >= 1; i--) { for (j = 1..i) print("*"); println(); }']] },
-      D: [
-        { q: 'The inner loop restarts…', a: ['once', 'every outer pass', 'never', 'at the end'], c: 1 },
-        { q: 'Outer 3 times, inner 3 times: inner runs…', a: ['6', '9', '3', '27'], c: 1 },
-        { q: 'For a grid, println goes…', a: ['inside the inner loop', 'after the inner loop, inside the outer', 'before both loops', 'after both loops'], c: 1 },
-        { q: 'for (i = 1..3) for (j = 1..i) runs the inner body…', a: ['3 times', '6 times', '9 times', '1 time'], c: 1 }
-      ],
-      reflect: ['Name something with rows and columns in real life and how nested loops could visit it.', 'Answers vary: a classroom seating chart, outer loop for rows, inner for seats.'],
-      E: { pics: [['🔁 A loop inside a loop is…', ['nested', 'infinite', 'empty'], 0], ['➡️ A horizontal line in a grid is a…', ['row', 'column', 'loop'], 0]],
-        bank: ['nested', 'outer', 'inner', 'times'], frames: [['A loop inside a loop is ___.', 'nested'], ['The ___ loop usually controls rows.', 'outer'], ['The ___ loop restarts every pass.', 'inner'], ['Fixed loops give outer ___ inner runs.', 'times']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"The inner loop restarts…","a":["once","every outer pass","never","at the end"],"c":1},
+    {"q":"Outer 3 times, inner 3 times: inner runs…","a":["6","9","3","27"],"c":1},
+    {"q":"For a grid, println goes…","a":["inside the inner loop","after the inner loop, inside the outer","before both loops","after both loops"],"c":1},
+    {"q":"for (i = 1..3) for (j = 1..i) runs the inner body…","a":["3 times","6 times","9 times","1 time"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1002,41 +672,11 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'for (int k = 0; k < 10; k++)\n{\n    for (int m = 0; m < k; m++)\n    {\n        System.out.print("*");\n    }\n}' }, q: 'AP-style: How many times is "*" printed?', a: ['45', '55', '100', '10'], c: 0,
       why: 'The inner loop runs 0, 1, 2, …, 9 times: 0 + 1 + … + 9 = 45.' }
   ],
-  teacher: {
-    overview: 'Students count how many times a statement executes in single loops, loops with larger steps, doubling loops and nested loops, then use those counts to compare algorithms that produce the same result. No Big-O notation is needed for the exam.',
-    objectives: ['Count statement executions for a given loop.', 'Count executions in nested loops, including dependent inner loops.', 'Predict how a count changes when n doubles.', 'Compare two algorithms by execution count.'],
-    skills: [['Analyze Code', 'count statement executions'], ['Design Code', 'choose a more efficient algorithm'], ['Develop Code', 'stop a loop early to save work']],
-    csta: ['3B-AP-11', '3A-AP-15'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['count with tally marks', 'use "It runs ___ times because ___"', 'compare two algorithms on a bar chart'],
-    warmup: { title: 'Find the name', scene: { note: 'You need to find "Zara" in a list of 1,000 names.\nPlan A: check every name, one by one.\nPlan B: the list is in A-Z order, so open to the middle and keep halving.\nAbout how many checks does each plan need in the worst case?' },
-      prompt: 'Estimate and explain.', reveal: 'Plan A: up to 1,000 checks. Plan B: about 10 (1,000 → 500 → 250 → …). Same answer, very different work.' },
-    teach: [
-      { kicker: 'Idea', title: 'Count the runs', cards: [['Single loop to n', 'n'], ['Step of k', 'about n / k'], ['Doubling', 'very few'], ['Nested n × n', 'n²']], note: 'Fill in a table for n = 10.' },
-      { kicker: 'Nested', title: 'Multiply or add', cards: [['Fixed inner', 'Multiply'], ['Inner to i', '0 + 1 + … + (n − 1)'], ['Inner from i', 'n + … + 1'], ['Check', 'Trace n = 3']], note: 'Show 1 + 2 + … + n as a triangle of dots.' },
-      { kicker: 'Growth', title: 'When n doubles', html: '<p>Single loop: count doubles. Nested loops: count quadruples. Doubling loop: count goes up by about 1.</p>', note: 'Graph the three on the board.' },
-      { kicker: 'Compare', title: 'Same answer, less work', cards: [['Sum by loop', 'n steps'], ['Sum by formula', '1 step'], ['Search all', 'n checks'], ['Stop early', 'Fewer checks']], note: 'Discuss when stopping early helps.' }
-    ],
-    guided: { title: 'How many runs? (n = 8)', items: [['for (i < n)', '8'], ['for (i < n; i += 2)', '4'], ['for (i = 1; i < n; i *= 2)', '3'], ['for (i < n) for (j < n)', '64']] },
-    misconceptions: ['"Nested loops run n + n times." They run n × n times.', '"Doubling n doubles every algorithm\'s work." Nested loops quadruple.', '"Fastest code is the shortest code." Count runs, not lines.'],
-    career: 'Engineers at large web companies measure run time because a slow algorithm costs real money in servers. Efficient code makes apps feel instant.',
-    exit: { qs: ['How many runs: for (int i = 0; i < 30; i += 3)?', 'Nested loops each to 7: how many runs?', 'Why compare execution counts?'], a: '10 · 49 · To find which algorithm does less work for the same result' },
-    classwork: {
-      A: { title: 'Count the runs', skill: 'Analyze Code', instr: 'How many times does the body run?', cols: ['Loop', 'Runs'],
-        rows: [['for (i = 0; i < 25; i++)', '25'], ['for (i = 0; i < 25; i += 5)', '5'], ['for (i = 1; i < 50; i *= 3)', '4'], ['for (i < 4) for (j < 9)', '36'], ['for (i = 0; i < 6; i++) for (j = 0; j < i; j++)', '15']] },
-      B: { title: 'Compare two methods', skill: 'Design Code', scene: { code: '// Method A\nint sum = 0;\nfor (int i = 1; i <= n; i++) sum += i;\n\n// Method B\nint sum = n * (n + 1) / 2;' },
-        qs: [['How many additions does A do for n = 1,000? How many calculations does B do?', 2, 'A: 1,000 additions. B: 1 calculation.'], ['Which is more efficient and why?', 1, 'B, because its work does not grow with n.']] },
-      C: { title: 'What happens when n doubles?', skill: 'Analyze Code', instr: 'n goes from 50 to 100. Give the old and new counts.',
-        items: [['for (i < n)', '50 → 100 (doubles)'], ['for (i < n) for (j < n)', '2,500 → 10,000 (×4)'], ['for (i = 1; i < n; i *= 2)', '6 → 7 (+1)']] },
-      D: [
-        { q: 'for (int i = 0; i < 40; i += 8) runs…', a: ['5 times', '8 times', '40 times', '4 times'], c: 0 },
-        { q: 'Nested loops each to 9 run the body…', a: ['18 times', '81 times', '9 times', '90 times'], c: 1 },
-        { q: 'If n doubles, nested n × n loops run…', a: ['the same', 'twice as much', 'four times as much', 'half as much'], c: 2 },
-        { q: 'for (int i = 1; i < 32; i *= 2) runs…', a: ['5 times', '16 times', '32 times', '6 times'], c: 0 }
-      ],
-      reflect: ['Describe a time you found a faster way to do a repeated task. How many steps did you save?', 'Answers vary: sorting papers by first letter instead of checking each pile.'],
-      E: { pics: [['⏱️ Fewer steps for the same result is more…', ['efficient', 'nested', 'random'], 0], ['🔢 How much data an algorithm handles is its…', ['input size', 'index', 'scope'], 0]],
-        bank: ['efficient', 'count', 'multiply', 'quadruples'], frames: [['Fewer steps means more ___.', 'efficient'], ['We ___ how many times a statement runs.', 'count'], ['For nested fixed loops, ___ the counts.', 'multiply'], ['For n × n loops, doubling n ___ the work.', 'quadruples']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"for (int i = 0; i < 40; i += 8) runs…","a":["5 times","8 times","40 times","4 times"],"c":0},
+    {"q":"Nested loops each to 9 run the body…","a":["18 times","81 times","9 times","90 times"],"c":1},
+    {"q":"If n doubles, nested n × n loops run…","a":["the same","twice as much","four times as much","half as much"],"c":2},
+    {"q":"for (int i = 1; i < 32; i *= 2) runs…","a":["5 times","16 times","32 times","6 times"],"c":0}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSAC : globalThis.CSAC);

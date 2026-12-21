@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
 const { addTag } = require('../video-backup/tag'); // backup videos on slides + lesson plans
 const ROOT = path.join(__dirname, '../..'), APC = path.join(ROOT, 'academy/aifound'), OUT = path.join(ROOT, 'academy/resources/aifound'), KEYS = path.join(ROOT, 'tools/aifound/keys');
 require(path.join(APC, 'units.js'));
-fs.readdirSync(path.join(APC, 'lessons')).filter(f => /^u\d\.js$/.test(f)).sort().forEach(f => require(path.join(APC, 'lessons', f)));
+require('../lessons-split.js').load('aifound');   // the FULL lessons with the teacher kit (tools/aifound/keys/lessons, git-ignored; restore: node tools/lessons-split.js aifound unlock)
 const AIF = globalThis.AIF;
 // Printed Part D: move each right answer to a varied letter (A-D) so the key is not mostly "B". Same result every build.
 AIF.LESSONS.forEach((L, k) => (L.teacher && L.teacher.classwork.D || []).forEach((d, i) => {

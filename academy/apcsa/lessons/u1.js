@@ -1,7 +1,8 @@
 // AP CSA Classroom Edition · Unit 1: Using Objects and Methods. All writing is original CyberTeaches content.
 // Challenge types: mc (c = right index, no = {index: feedback}), multi (c = right indexes), sort (bins + items [text, bin]),
 // order (items in the right order), spot (lines + c = clue lines), type (ans = accepted answers, 're:' = regex).
-// teacher = the lesson plan, slides and classwork built by tools/teacher-resources/apcsa-build.js.
+// teacher = removed here. The full lessons (with the teacher kit) are in tools/apcsa/keys/lessons (git-ignored,
+// encrypted copy tools/apcsa/lessons-src.enc.json). Edit those, then run node tools/lessons-split.js apcsa.
 (function(CSAC){
 CSAC.lesson({
   id: '1.1', title: 'Algorithms, Programming and Compilers', tagline: 'From a step-by-step plan to Java code the computer can run',
@@ -62,42 +63,12 @@ CSAC.lesson({
       q: 'AP-style: Which best describes what happens when this code segment is run?', a: ['It prints 0', 'It prints 30', 'A compile-time error occurs', 'An ArithmeticException occurs while it runs'], c: 3,
       why: 'The code follows the rules, so it compiles. Dividing an int by zero while it runs throws an ArithmeticException.' }
   ],
-  teacher: {
-    overview: 'Students meet algorithms and Java programs. They see how source code is compiled into bytecode and run by the JVM, read the parts of a first Java program (class, main method, statements, semicolons), and practice telling syntax errors, logic errors and exceptions apart.',
-    objectives: ['Describe an algorithm and write one in plain steps.', 'Name the parts of a simple Java program.', 'Explain what the compiler and the JVM do.', 'Classify errors as syntax errors, logic errors or exceptions.'],
-    skills: [['Design Code', 'describe an algorithm in plain steps'], ['Analyze Code', 'identify and classify errors'], ['Document Code and Computing Systems', 'explain how Java code is compiled and run']],
-    csta: ['3A-AP-13', '3A-CS-03'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['say the three error types with a sentence frame: "This is a ___ error because ___"', 'label the parts of a Java program on a printed code sample', 'write an everyday algorithm with first, next, then and finally'],
-    warmup: { title: 'Peanut butter robot', scene: { note: 'Write the steps for making a peanut butter sandwich\nfor a robot that does exactly what you say, and nothing more.' },
-      prompt: 'Write 5 or more steps. Trade with a partner. Find one step a robot could get wrong.', reveal: 'Robots (and computers) follow steps exactly. A good algorithm is precise and in the right order. That is what programs are.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Algorithm → program', html: '<p>An <b>algorithm</b> is a step-by-step plan.</p><p>A <b>program</b> is that plan written in a language like <b>Java</b>.</p>', note: 'Connect to the warm-up: their sandwich steps are an algorithm.' },
-      { kicker: 'Anatomy', title: 'A first Java program', cards: [['class', 'Every program is inside one'], ['main', 'Where the program starts'], ['{ }', 'Group code together'], [';', 'Ends every statement']], note: 'Project Hello.java and have students point to each part.' },
-      { kicker: 'Under the hood', title: 'Compile, then run', cards: [['Source code', 'The .java file you write'], ['Compiler', 'Checks rules, makes bytecode'], ['Bytecode', 'The .class file'], ['JVM', 'Runs the bytecode']], note: 'If your IDE has a compile button, show a real compiler error message.' },
-      { kicker: 'AP skill', title: 'Three kinds of errors', cards: [['Syntax', 'Breaks the rules; found when compiling'], ['Logic', 'Runs, wrong answer'], ['Exception', 'Crashes while running'], ['Testing', 'How we find the last two']], note: 'Show one example of each and have students vote on the type.' }
-    ],
-    guided: { title: 'Name that error', items: [['System.out.println("Hi")', 'Syntax error: no semicolon'], ['area = length + width;', 'Logic error: should multiply'], ['int r = 7 / 0;', 'Exception: division by zero'], ['Public class Test', 'Syntax error: public must be lowercase']] },
-    misconceptions: ['"If it compiles, it works." Compiling only checks the rules; logic errors and exceptions are still possible.', '"The computer understands what I mean." It follows exactly what is written, case and punctuation included.', '"An exception and a syntax error are the same." Syntax errors stop compiling; exceptions happen while running.'],
-    career: 'Software developers spend much of their time testing and debugging. Knowing the kind of error is the first step to fixing it fast.',
-    exit: { scene: { code: 'public class Exit\n{\n    public static void main(String[] args)\n    {\n        System.out.println("Done")\n    }\n}' }, qs: ['What kind of error does this program have?', 'Which line is wrong, and how do you fix it?', 'Give an example of a logic error.'], a: 'Syntax error · Line 5: add a semicolon after the closing parenthesis · Answers vary, for example adding when you should multiply' },
-    classwork: {
-      A: { title: 'Name the error', skill: 'Analyze Code', instr: 'Write syntax, logic or exception, and the reason.', cols: ['Problem', 'Error type', 'Reason'],
-        rows: [['System.out.println("Hello")', 'Syntax', 'Missing semicolon'], ['int half = 9 / 0;', 'Exception', 'Division by zero while running'], ['Prints the area as length + width', 'Logic', 'Should multiply, not add'], ['string name = "Ana";', 'Syntax', 'String needs a capital S'], ['A grade program gives everyone an A', 'Logic', 'Runs but the result is wrong']] },
-      B: { title: 'Fix the program', skill: 'Develop Code', scene: { code: 'public class Welcome\n{\n    public static void main(String[] args)\n    {\n        System.out.println("Welcome to AP CSA")\n        system.out.println("Let\'s code!");\n    }\n}' },
-        qs: [['This program has two syntax errors. Name each one and its line.', 2, 'Line 5 is missing a semicolon. Line 6 has system with a lowercase s.'], ['Rewrite lines 5 and 6 correctly.', 2, 'System.out.println("Welcome to AP CSA"); and System.out.println("Let\'s code!");']] },
-      C: { title: 'Everyday algorithms', skill: 'Design Code', instr: 'Write the algorithm in 3 to 5 precise steps.',
-        items: [['Find the tallest student in a line', 'Answers vary: remember the first student, compare each next student, keep the taller one, report the one you kept'], ['Brush your teeth', 'Answers vary: steps in a clear, precise order'], ['Decide whether a number is even', 'Divide by 2; if the remainder is 0 it is even, otherwise it is odd']] },
-      D: [
-        { q: 'Which tool translates Java source code into bytecode?', a: ['The JVM', 'The compiler', 'The main method', 'The operating system'], c: 1 },
-        { q: 'A program runs but prints the wrong total. What kind of error is this?', a: ['Syntax error', 'Logic error', 'Compile-time error', 'No error'], c: 1 },
-        { q: 'Which statement is true about exceptions?', a: ['The compiler always finds them', 'They happen while the program runs', 'They are caused only by missing semicolons', 'They make the program faster'], c: 1 },
-        { q: 'Where does every Java program begin running?', a: ['The main method', 'The first comment', 'The class name', 'A println statement'], c: 0 }
-      ],
-      reflect: ['Think of a time you followed directions that were not precise enough. What went wrong?', 'Answers vary: a recipe, game rules or directions with a missing or unclear step.'],
-      E: { pics: [['📝 A step-by-step plan for solving a problem is an…', ['algorithm', 'exception', 'object'], 0], ['🛠️ The tool that checks Java rules and makes bytecode is the…', ['compiler', 'keyboard', 'browser'], 0]],
-        bank: ['algorithm', 'compiler', 'semicolon', 'exception'], frames: [['An ___ is a step-by-step plan.', 'algorithm'], ['The ___ checks the code for syntax errors.', 'compiler'], ['Every Java statement ends with a ___.', 'semicolon'], ['An ___ crashes a program while it runs.', 'exception']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which tool translates Java source code into bytecode?","a":["The JVM","The compiler","The main method","The operating system"],"c":1},
+    {"q":"A program runs but prints the wrong total. What kind of error is this?","a":["Syntax error","Logic error","Compile-time error","No error"],"c":1},
+    {"q":"Which statement is true about exceptions?","a":["The compiler always finds them","They happen while the program runs","They are caused only by missing semicolons","They make the program faster"],"c":1},
+    {"q":"Where does every Java program begin running?","a":["The main method","The first comment","The class name","A println statement"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -158,42 +129,12 @@ CSAC.lesson({
       a: ['int price; int quantity; int onSale;', 'double price; int quantity; boolean onSale;', 'double price; double quantity; String onSale;', 'String price; int quantity; boolean onSale;'], c: 1,
       why: 'A price has decimals (double), a quantity is a whole number (int), and on sale is yes or no (boolean).' }
   ],
-  teacher: {
-    overview: 'Students learn that Java variables are typed. They choose between int, double and boolean (the AP primitive types) and String (a reference type), declare and initialize variables, follow naming rules and camelCase style, and use final for constants.',
-    objectives: ['Declare and initialize variables of type int, double, boolean and String.', 'Choose the most appropriate type for a value.', 'Explain the difference between primitive and reference types.', 'Apply Java naming rules and use final for constants.'],
-    skills: [['Develop Code', 'declare variables of the right type'], ['Analyze Code', 'find type mismatches that do not compile'], ['Design Code', 'choose types that match the data']],
-    csta: ['3A-AP-13', '3A-AP-17'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['sort picture cards of values into int, double, boolean and String bins and say why', 'use the frame "I would store ___ in a ___ because ___"', 'match each type to an everyday example'],
-    warmup: { title: 'Fill out the form', scene: { note: 'A sign-up form asks for:\n- your name\n- your age\n- your height in meters\n- whether you want the newsletter\nWhat kind of answer goes in each box?' },
-      prompt: 'For each box, write "words", "whole number", "decimal" or "yes/no".', reveal: 'Name = words (String), age = whole number (int), height = decimal (double), newsletter = yes/no (boolean). Java makes you pick the type of every box.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Typed variables', html: '<p>A variable is a named box that holds <b>one value</b>.</p><p>In Java the box has a <b>type</b>, and only that type fits.</p>', note: 'Use labeled boxes or cups to show "int" refusing a 9.5.' },
-      { kicker: 'AP types', title: 'Four types to know', cards: [['int', 'Whole numbers'], ['double', 'Decimals'], ['boolean', 'true or false'], ['String', 'Text in "quotes"']], note: 'Ask why "42" in quotes is a String, not an int.' },
-      { kicker: 'Memory', title: 'Primitive vs reference', html: '<p><b>Primitive</b>: the value is in the box.</p><p><b>Reference</b>: the box holds an <b>address</b> pointing to an object.</p>', note: 'Draw a memory diagram: int x = 5 next to String s = "hi" with an arrow.' },
-      { kicker: 'Style', title: 'Names and constants', cards: [['camelCase', 'livesLeft'], ['No digit first', '2nd is illegal'], ['No keywords', 'int, class, double'], ['final', 'A constant: MAX_SIZE']], note: 'Have students fix five badly named variables.' }
-    ],
-    guided: { title: 'Pick the type', items: [['Number of pets', 'int'], ['Temperature like 98.6', 'double'], ['Is it raining?', 'boolean'], ['Your favorite song title', 'String']] },
-    misconceptions: ['"A number in quotes is a number." "42" is a String; 42 is an int.', '"An int can hold 9.5." Decimals need a double.', '"= means equals." A single = stores a value; == compares.'],
-    career: 'Choosing the right data type matters in every app: banks use exact amounts, games track whole-number scores, and sensors report decimals.',
-    exit: { scene: { code: 'int a = 4;\ndouble b = 2.5;\nboolean c = a > 10;\nString d = "4";' }, qs: ['Which variables are primitive types?', 'What value is stored in c?', 'Why is d not an int?'], a: 'a, b and c · false · It is in double quotes, so it is a String' },
-    classwork: {
-      A: { title: 'Choose the type', skill: 'Design Code', instr: 'Write the best type and a good camelCase name.', cols: ['Value to store', 'Type', 'Variable name'],
-        rows: [['How many laps a runner finished', 'int', 'lapsDone'], ['The price of a movie ticket', 'double', 'ticketPrice'], ['Whether the game is paused', 'boolean', 'isPaused'], ['A user\'s email address', 'String', 'email'], ['The average quiz score', 'double', 'averageScore']] },
-      B: { title: 'Fix the declarations', skill: 'Analyze Code', scene: { code: 'int 1stPlace = 10;\ndouble height = 1.75\nboolean ready = "yes";\nint count = 3.0;' },
-        qs: [['Each line has an error. Explain each one.', 3, 'A name cannot start with a digit; missing semicolon; a boolean must be true or false, not a String; 3.0 is a double and cannot be stored in an int.'], ['Rewrite all four lines correctly.', 3, 'int firstPlace = 10; double height = 1.75; boolean ready = true; int count = 3;']] },
-      C: { title: 'Primitive or reference?', skill: 'Document Code and Computing Systems', instr: 'Write primitive or reference, and explain what the variable stores.',
-        items: [['int lives = 3;', 'Primitive: stores the value 3 directly'], ['String team = "Eagles";', 'Reference: stores the address of a String object'], ['boolean done = false;', 'Primitive: stores the value false directly']] },
-      D: [
-        { q: 'Which type is best for storing a distance like 12.6 miles?', a: ['int', 'double', 'boolean', 'char'], c: 1 },
-        { q: 'Which declaration does NOT compile?', a: ['double d = 5;', 'int n = 5;', 'boolean b = true;', 'int m = 5.5;'], c: 3 },
-        { q: 'Which is a reference type?', a: ['int', 'double', 'boolean', 'String'], c: 3 },
-        { q: 'What does the keyword final do in final int SIZE = 8;?', a: ['Makes SIZE the last variable', 'Prevents SIZE from being changed', 'Makes SIZE a double', 'Prints SIZE'], c: 1 }
-      ],
-      reflect: ['Name a real app and three values it must store. What type would each be?', 'Answers vary: a music app stores a song title (String), play count (int) and rating (double).'],
-      E: { pics: [['🔢 A whole number like 25 is stored in an…', ['int', 'boolean', 'String'], 0], ['✅ A value that is only true or false is a…', ['boolean', 'double', 'String'], 0]],
-        bank: ['variable', 'double', 'String', 'final'], frames: [['A ___ stores one value.', 'variable'], ['The number 4.5 is stored in a ___.', 'double'], ['Text in quotes is a ___.', 'String'], ['The keyword ___ makes a constant.', 'final']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which type is best for storing a distance like 12.6 miles?","a":["int","double","boolean","char"],"c":1},
+    {"q":"Which declaration does NOT compile?","a":["double d = 5;","int n = 5;","boolean b = true;","int m = 5.5;"],"c":3},
+    {"q":"Which is a reference type?","a":["int","double","boolean","String"],"c":3},
+    {"q":"What does the keyword final do in final int SIZE = 8;?","a":["Makes SIZE the last variable","Prevents SIZE from being changed","Makes SIZE a double","Prints SIZE"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -247,42 +188,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int a = 11;\nint b = 4;\nSystem.out.println(a / b + a % b);' }, q: 'AP-style: What is printed?', a: ['2', '5', '6', '2.75'], c: 1,
       why: 'a / b = 2 (int division) and a % b = 3, so 2 + 3 = 5.' }
   ],
-  teacher: {
-    overview: 'Students predict output from print and println and evaluate arithmetic expressions with Java precedence. The focus is on the two biggest AP traps: integer division (int / int drops the decimal) and String concatenation evaluated left to right. They also use % for remainders, even checks and digits.',
-    objectives: ['Tell the difference between print and println.', 'Evaluate expressions using operator precedence and left-to-right order.', 'Compute integer division and remainder results.', 'Predict output when + mixes Strings and numbers.'],
-    skills: [['Analyze Code', 'determine the output of expressions and print statements'], ['Develop Code', 'write expressions with %, / and parentheses'], ['Design Code', 'use % to test for even numbers and digits']],
-    csta: ['3A-AP-13', '3B-AP-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['read an expression aloud step by step: "first ___, then ___"', 'act out remainders by sharing counters into groups', 'explain integer division with "the decimal part is dropped"'],
-    warmup: { title: 'Pizza share', scene: { note: '17 slices of pizza are shared by 5 friends.\nEveryone gets the same number of whole slices.\nHow many does each friend get? How many are left?' },
-      prompt: 'Write both numbers.', reveal: 'Each friend gets 3 and 2 are left. In Java, 17 / 5 is 3 and 17 % 5 is 2.' },
-    teach: [
-      { kicker: 'Output', title: 'print vs println', cards: [['println', 'Prints, then new line'], ['print', 'Prints, stays on the line'], ['"text"', 'Quotes are not printed'], ['Empty println()', 'Just a new line']], note: 'Have students predict the output of four statements before running them.' },
-      { kicker: 'Order', title: 'Precedence', html: '<p>( ) first, then * / %, then + -.</p><p>Same level: <b>left to right</b>.</p>', note: 'Evaluate 10 - 4 - 3 and 8 / 2 * 2 together to show left to right.' },
-      { kicker: 'AP trap', title: 'Integer division', cards: [['7 / 2', '3'], ['7.0 / 2', '3.5'], ['7 % 2', '1'], ['n % 2 == 0', 'n is even']], note: 'Link to the pizza warm-up.' },
-      { kicker: 'AP trap', title: 'Strings and +', html: '<p>Once a String appears, + <b>joins</b>.</p><p>"Sum: " + 2 + 3 → "Sum: 23"</p>', note: 'Ask how to make it print Sum: 5 (parentheses).' }
-    ],
-    guided: { title: 'What is the value?', items: [['20 / 6', '3'], ['20 % 6', '2'], ['3 + 2 * 5', '13'], ['"x" + 1 + 2', '"x12"']] },
-    misconceptions: ['"7 / 2 is 3.5 in Java." With two ints it is 3.', '"+ always adds." With a String it joins text.', '"% means percent." It means remainder.'],
-    career: 'Integer division and remainders run everywhere: splitting a bill, converting seconds to minutes and seconds, and laying out items in rows on a screen.',
-    exit: { scene: { code: 'System.out.println(23 / 4);\nSystem.out.println(23 % 4);\nSystem.out.println("A" + 2 + 3);' }, qs: ['What is printed on line 1?', 'What is printed on line 2?', 'What is printed on line 3?'], a: '5 · 3 · A23' },
-    classwork: {
-      A: { title: 'Evaluate it', skill: 'Analyze Code', instr: 'Write the value Java computes.', cols: ['Expression', 'Value'],
-        rows: [['14 / 4', '3'], ['14 % 4', '2'], ['14.0 / 4', '3.5'], ['5 + 3 * 2', '11'], ['(5 + 3) * 2', '16'], ['"Score " + 5 + 5', 'Score 55']] },
-      B: { title: 'Seconds to minutes', skill: 'Develop Code', scene: { code: 'int totalSeconds = 200;\nint minutes = totalSeconds / 60;\nint seconds = totalSeconds % 60;\nSystem.out.println(minutes + " min " + seconds + " sec");' },
-        qs: [['What does this code print?', 2, '3 min 20 sec'], ['Change totalSeconds to 125. What is printed now? Show your work.', 2, '125 / 60 = 2 and 125 % 60 = 5, so 2 min 5 sec']] },
-      C: { title: 'Use % to solve it', skill: 'Design Code', instr: 'Write an expression using % or /.',
-        items: [['True when int n is odd', 'n % 2 == 1 (or n % 2 != 0)'], ['The tens digit of a two-digit int n', 'n / 10'], ['How many full dozens are in int eggs', 'eggs / 12']] },
-      D: [
-        { q: 'What is the value of 25 / 7?', a: ['3', '3.57', '4', '4.0'], c: 0 },
-        { q: 'What is the value of 25 % 7?', a: ['3', '4', '0', '7'], c: 1 },
-        { q: 'What is printed by System.out.println("A" + 1 + 2);?', a: ['A3', 'A12', '3A', 'A 1 2'], c: 1 },
-        { q: 'Which statement prints text and does NOT move to a new line?', a: ['System.out.println("Hi");', 'System.out.print("Hi");', 'System.out.newline("Hi");', 'System.print("Hi");'], c: 1 }
-      ],
-      reflect: ['Where in daily life do you use a remainder without thinking about it?', 'Answers vary: sharing snacks, minutes left over after full hours, what day of the week it will be.'],
-      E: { pics: [['🍕 17 slices for 5 friends: 2 slices left over is the…', ['remainder', 'product', 'variable'], 0], ['➕ Joining "Hi" + " there" into one String is called…', ['concatenation', 'division', 'casting'], 0]],
-        bank: ['remainder', 'println', 'decimal', 'join'], frames: [['% gives the ___.', 'remainder'], ['___ moves to a new line after printing.', 'println'], ['int division drops the ___ part.', 'decimal'], ['With a String, + will ___ text.', 'join']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is the value of 25 / 7?","a":["3","3.57","4","4.0"],"c":0},
+    {"q":"What is the value of 25 % 7?","a":["3","4","0","7"],"c":1},
+    {"q":"What is printed by System.out.println(\"A\" + 1 + 2);?","a":["A3","A12","3A","A 1 2"],"c":1},
+    {"q":"Which statement prints text and does NOT move to a new line?","a":["System.out.println(\"Hi\");","System.out.print(\"Hi\");","System.out.newline(\"Hi\");","System.print(\"Hi\");"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -340,42 +251,12 @@ CSAC.lesson({
       a: ['x is 10, y is 15', 'x is 20, y is 25', 'x is 20, y is 20', 'x is 25, y is 20'], c: 1,
       why: 'x = y makes x 20. Then y = x + 5 makes y 25.' }
   ],
-  teacher: {
-    overview: 'Students learn that = is assignment, not equality: Java evaluates the right side and replaces the stored value. They trace code with trace tables, see that assigning one int to another copies the value, fix the classic broken swap with a temporary variable, and use Scanner to read keyboard input in their own practice programs.',
-    objectives: ['Explain how an assignment statement is evaluated.', 'Trace a code segment and state the final values of its variables.', 'Swap two values using a temporary variable.', 'Read an int, double or String from the keyboard with Scanner.'],
-    skills: [['Analyze Code', 'determine the result of code segments by tracing'], ['Develop Code', 'write assignment statements and read input'], ['Design Code', 'use a temporary variable to keep a value']],
-    csta: ['3A-AP-13', '3A-AP-16'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['read an assignment aloud as "___ gets ___"', 'explain a trace table to a partner using "after this line, ___ is ___"', 'act out a swap with three cups and say each step'],
-    warmup: { title: 'Scoreboard', scene: { note: 'A scoreboard shows HOME 12.\nThe home team scores 3 points.\nWhat does the scoreboard show now? What happened to the 12?' },
-      prompt: 'Write the new number and explain what happened to the old one.', reveal: 'It shows 15. The old value is replaced. A variable works like a scoreboard: one value at a time, and a new value erases the old one.' },
-    teach: [
-      { kicker: 'Big idea', title: '= stores a value', html: '<p><b>Right side first</b>, then store on the left.</p><p>The old value is <b>replaced</b>.</p>', note: 'Stress that = is not "equals". Act it out with two students holding number cards.' },
-      { kicker: 'AP skill', title: 'Trace tables', html: '<p>One row per line. One column per variable.</p><p>Write the values <b>after</b> each line runs.</p>', note: 'Trace the Learn page example together, then have pairs trace the swap bug.' },
-      { kicker: 'Classic', title: 'Swap with temp', cards: [['temp = a', 'Save a'], ['a = b', 'Overwrite a'], ['b = temp', 'Use the saved value'], ['Why', 'Without temp a value is lost']], note: 'Use three cups and two colored tokens to show why the third cup is needed.' },
-      { kicker: 'Practice tool', title: 'Scanner input', cards: [['import', 'java.util.Scanner'], ['Create', 'new Scanner(System.in)'], ['Numbers', 'nextInt(), nextDouble()'], ['Text', 'next(), nextLine()']], note: 'Scanner is not on the AP exam. Use it to make practice programs interactive.' }
-    ],
-    guided: { title: 'What is the value?', items: [['n = 6; n = n - 2;', 'n is 4'], ['a = 1; b = a; a = 9;', 'b is 1'], ['x = 2; x = x * x; x = x * x;', 'x is 16'], ['s = 3; s = s + s * 2;', 's is 9']] },
-    misconceptions: ['"= means equals." It stores the value on the right in the variable on the left.', '"b = a links the two variables." For primitives it copies the value once.', '"A variable remembers its old values." It holds only the most recent value.'],
-    career: 'Every program updates values: a game updates a score, a bank updates a balance, and a fitness app updates your step count, all with assignment.',
-    exit: { scene: { code: 'int a = 3;\nint b = a + 4;\na = b;\nSystem.out.println(a);' }, qs: ['What is printed?', 'What is the value of b at the end?', 'Write one statement that adds 1 to a.'], a: '7 · 7 · a = a + 1;' },
-    classwork: {
-      A: { title: 'Trace table', skill: 'Analyze Code', instr: 'Fill in the value of each variable after each line runs.', cols: ['Line', 'm', 'n'],
-        rows: [['int m = 4;', '4', '(none)'], ['int n = m + 1;', '4', '5'], ['m = n * 2;', '10', '5'], ['n = m - n;', '10', '5'], ['m = m + n;', '15', '5']] },
-      B: { title: 'Fix the swap', skill: 'Develop Code', scene: { code: '// Should swap the values of left and right\nint left = 7;\nint right = 2;\nleft = right;\nright = left;' },
-        qs: [['What are left and right after this code runs? Why is that wrong?', 2, 'Both are 2. The 7 was overwritten before it was saved, so it is lost.'], ['Rewrite the last two lines (you may add lines) so the values are swapped.', 3, 'int temp = left; left = right; right = temp;']] },
-      C: { title: 'Read the input', skill: 'Develop Code', instr: 'Write the Scanner statement that reads the value. Assume Scanner input = new Scanner(System.in); is already written.',
-        items: [['A student\'s age as an int', 'int age = input.nextInt();'], ['A price as a double', 'double price = input.nextDouble();'], ['A full sentence', 'String line = input.nextLine();']] },
-      D: [
-        { q: 'What is printed? int x = 6; x = x - 2; System.out.println(x);', a: ['6', '4', '2', '-2'], c: 1 },
-        { q: 'After int a = 9; int b = a; a = 1; run in order, what is the value of b?', a: ['1', '9', '10', '0'], c: 1 },
-        { q: 'Which best describes the statement count = count + 1;?', a: ['It checks whether count equals count + 1', 'It increases the value stored in count by 1', 'It creates a second variable', 'It causes an error'], c: 1 },
-        { q: 'Why is a temporary variable used when swapping two values?', a: ['To make the program faster', 'To save one value before it is overwritten', 'To change the data type', 'It is not needed'], c: 1 }
-      ],
-      reflect: ['Where in real life is one value replaced by a newer one, like a variable?', 'Answers vary: a scoreboard, a thermostat setting, a phone battery percentage.'],
-      E: { pics: [['⬅️ In Java, the = sign means…', ['store this value', 'is equal to', 'go back'], 0], ['⌨️ The class that reads what a user types is…', ['Scanner', 'String', 'Math'], 0]],
-        bank: ['assignment', 'replaces', 'trace', 'Scanner'], frames: [['x = 5; is an ___ statement.', 'assignment'], ['A new assignment ___ the old value.', 'replaces'], ['To ___ code, follow it line by line.', 'trace'], ['___ reads input from the keyboard.', 'Scanner']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is printed? int x = 6; x = x - 2; System.out.println(x);","a":["6","4","2","-2"],"c":1},
+    {"q":"After int a = 9; int b = a; a = 1; run in order, what is the value of b?","a":["1","9","10","0"],"c":1},
+    {"q":"Which best describes the statement count = count + 1;?","a":["It checks whether count equals count + 1","It increases the value stored in count by 1","It creates a second variable","It causes an error"],"c":1},
+    {"q":"Why is a temporary variable used when swapping two values?","a":["To make the program faster","To save one value before it is overwritten","To change the data type","It is not needed"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -433,42 +314,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'double d = 7.8;\nint n = (int) d + 3;\nSystem.out.println(n);' }, q: 'AP-style: What is printed?', a: ['10', '10.8', '11', '11.8'], c: 0,
       why: 'The cast applies to d only: (int) 7.8 is 7, then 7 + 3 = 10.' }
   ],
-  teacher: {
-    overview: 'Students convert between int and double. They learn that int to double widening is automatic, that (int) truncates toward zero, how parentheses change what a cast applies to, and how to round with (int) (x + 0.5). They also see the limits of int (Integer.MAX_VALUE and MIN_VALUE), integer overflow, and round-off error in doubles.',
-    objectives: ['Use (int) and (double) casts and predict their results.', 'Explain why (double) (a / b) and (double) a / b differ.', 'Round a double to the nearest int.', 'Describe the range of int and what integer overflow does.'],
-    skills: [['Analyze Code', 'evaluate expressions with casts'], ['Develop Code', 'write a correct average and rounding expression'], ['Document Code and Computing Systems', 'explain the limits of int and double']],
-    csta: ['3A-AP-13', '3A-DA-09'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['use the frame "(int) ___ is ___ because the decimal part is ___"', 'compare truncate and round with a number line', 'explain overflow with a car odometer picture'],
-    warmup: { title: 'Odometer', scene: { note: 'An old car odometer shows 999999 miles.\nThe car drives one more mile.\nWhat does the odometer show now?' },
-      prompt: 'Write the number and explain why.', reveal: 'It rolls over to 000000. An int does the same past Integer.MAX_VALUE: it wraps around to the most negative value. That is integer overflow.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Changing types', cards: [['int → double', 'Automatic (widening)'], ['double → int', 'Needs (int)'], ['(int) 3.99', '3: truncates'], ['(double) 7', '7.0']], note: 'Ask why Java makes you ask for double to int.' },
-      { kicker: 'AP trap', title: 'Where the cast goes', html: '<p>(double) 7 / 2 → <b>3.5</b></p><p>(double) (7 / 2) → <b>3.0</b></p>', note: 'A cast applies to the value right after it. Parentheses change the order.' },
-      { kicker: 'Skill', title: 'Rounding', html: '<p>Positive x: <b>(int) (x + 0.5)</b></p><p>Negative x: <b>(int) (x - 0.5)</b></p>', note: 'Test 2.4, 2.5 and 2.9 together.' },
-      { kicker: 'Limits', title: 'int range and overflow', cards: [['MAX_VALUE', '2,147,483,647'], ['MIN_VALUE', '-2,147,483,648'], ['Overflow', 'Wraps around, no error'], ['double', 'About 15 digits, round-off']], note: 'Connect to the odometer warm-up.' }
-    ],
-    guided: { title: 'What is the value?', items: [['(int) 6.8', '6'], ['(double) 5 / 2', '2.5'], ['(int) (6.5 + 0.5)', '7'], ['(double) (5 / 2)', '2.0']] },
-    misconceptions: ['"(int) rounds." It truncates: (int) 3.9 is 3.', '"Storing int division in a double gives decimals." The division already happened as int division.', '"Java warns you about overflow." It wraps around silently.'],
-    career: 'Overflow and rounding bugs have crashed rockets and broken video games. Engineers who handle money, sensors and big counts choose types and casts carefully.',
-    exit: { scene: { code: 'int a = 9;\nint b = 4;\ndouble r1 = a / b;\ndouble r2 = (double) a / b;' }, qs: ['What is stored in r1?', 'What is stored in r2?', 'Write an expression that rounds the positive double x to the nearest int.'], a: '2.0 · 2.25 · (int) (x + 0.5)' },
-    classwork: {
-      A: { title: 'Cast it', skill: 'Analyze Code', instr: 'Write the value of each expression.', cols: ['Expression', 'Value'],
-        rows: [['(int) 5.99', '5'], ['(double) 4', '4.0'], ['(double) 11 / 2', '5.5'], ['(double) (11 / 2)', '5.0'], ['(int) (3.6 + 0.5)', '4'], ['(int) -2.8', '-2']] },
-      B: { title: 'Fix the average', skill: 'Develop Code', scene: { code: 'int total = 250;\nint tests = 3;\ndouble average = total / tests;\nSystem.out.println(average);' },
-        qs: [['What does this print, and why is it wrong?', 2, 'It prints 83.0. total / tests is int division (83) before it is stored, so the .33 is lost.'], ['Rewrite line 3 so average is about 83.33.', 2, 'double average = (double) total / tests;']] },
-      C: { title: 'Explain the limits', skill: 'Document Code and Computing Systems', instr: 'Answer in one or two sentences.',
-        items: [['What is printed by System.out.println(Integer.MAX_VALUE + 1);?', '-2147483648 (Integer.MIN_VALUE), because of integer overflow'], ['Why does Java need a cast for double to int but not for int to double?', 'double to int can lose the decimal part, so Java makes you ask; int to double loses nothing'], ['How do you round the positive double price to the nearest int?', '(int) (price + 0.5)']] },
-      D: [
-        { q: 'What is the value of (int) 7.9?', a: ['7', '8', '7.9', '8.0'], c: 0 },
-        { q: 'What is the value of (double) 7 / 2?', a: ['3', '3.0', '3.5', '4.0'], c: 2 },
-        { q: 'What happens when 1 is added to an int holding Integer.MAX_VALUE?', a: ['A compile error', 'It becomes Integer.MIN_VALUE', 'It stays the same', 'It becomes a double'], c: 1 },
-        { q: 'Which expression rounds the positive double x to the nearest int?', a: ['(int) x', '(int) (x + 0.5)', '(int) x + 0.5', 'x + 0.5'], c: 1 }
-      ],
-      reflect: ['Where could rounding the wrong way cause a problem in the real world?', 'Answers vary: money in a bank account, medicine doses, a game score, grades.'],
-      E: { pics: [['✂️ Cutting off the decimal part of 3.9 to get 3 is called…', ['truncating', 'rounding', 'adding'], 0], ['🚗 An odometer rolling from 999999 to 000000 is like…', ['overflow', 'a cast', 'a String'], 0]],
-        bank: ['cast', 'truncates', 'round', 'overflow'], frames: [['(int) is a ___.', 'cast'], ['(int) 4.8 ___ to 4.', 'truncates'], ['Add 0.5 to ___ to the nearest int.', 'round'], ['Going past Integer.MAX_VALUE is ___.', 'overflow']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is the value of (int) 7.9?","a":["7","8","7.9","8.0"],"c":0},
+    {"q":"What is the value of (double) 7 / 2?","a":["3","3.0","3.5","4.0"],"c":2},
+    {"q":"What happens when 1 is added to an int holding Integer.MAX_VALUE?","a":["A compile error","It becomes Integer.MIN_VALUE","It stays the same","It becomes a double"],"c":1},
+    {"q":"Which expression rounds the positive double x to the nearest int?","a":["(int) x","(int) (x + 0.5)","(int) x + 0.5","x + 0.5"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -520,42 +371,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int a = 10;\nint b = 3;\na -= b;\nb *= a;\na %= b;' }, q: 'AP-style: What are the values of a and b after this code segment runs?', a: ['a is 7, b is 21', 'a is 7, b is 3', 'a is 0, b is 21', 'a is 1, b is 21'], c: 0,
       why: 'a = 10 - 3 = 7. b = 3 * 7 = 21. a = 7 % 21 = 7, because 21 goes into 7 zero times with 7 left over.' }
   ],
-  teacher: {
-    overview: 'Students learn the compound assignment operators (+=, -=, *=, /=, %=) and increment and decrement (++ and --). They rewrite long assignments as shortcuts, trace code that uses them, see that /= on an int still does integer division, and meet counters and accumulators, two patterns they will use in every loop in Unit 2.',
-    objectives: ['Rewrite assignment statements using compound operators.', 'Trace code that uses +=, -=, *=, /=, %=, ++ and --.', 'Apply integer division and String joining with compound operators.', 'Describe a counter and an accumulator.'],
-    skills: [['Analyze Code', 'trace code with compound operators'], ['Develop Code', 'write updates with shortcuts'], ['Design Code', 'choose a counter or an accumulator']],
-    csta: ['3A-AP-13', '3A-AP-16'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['read x += 5 aloud as "x gets x plus 5"', 'match shortcut cards to long-form cards with a partner', 'explain counter and accumulator with a sports example'],
-    warmup: { title: 'Step counter', scene: { note: 'A step counter shows 4,000 steps.\nYou walk 250 more steps, then 250 more.\nWhat does it show? What math did it do each time?' },
-      prompt: 'Write the final number and the rule the counter follows.', reveal: '4,500. Each time it takes the current value and adds the new steps. In Java that is steps += 250;' },
-    teach: [
-      { kicker: 'Shortcut', title: 'Compound operators', cards: [['x += 5', 'x = x + 5'], ['x -= 2', 'x = x - 2'], ['x *= 3', 'x = x * 3'], ['x /= 4', 'x = x / 4 (int division!)']], note: 'Have students write the long form of each shortcut on mini whiteboards.' },
-      { kicker: 'By one', title: '++ and --', html: '<p><b>x++;</b> adds 1. <b>x--;</b> subtracts 1.</p><p>On the AP exam they appear only as statements on their own line.</p>', note: 'Count off around the room: each student says the value after count++.' },
-      { kicker: 'Patterns', title: 'Counter vs accumulator', cards: [['Counter', 'How many? count++'], ['Accumulator', 'How much? total += value'], ['Start', 'Usually at 0'], ['Used in', 'Every loop in Unit 2']], note: 'Ask which one a basketball scoreboard is (accumulator) and which counts fouls (counter).' },
-      { kicker: 'AP trap', title: 'Watch the order', html: '<p><b>x -= 5</b> subtracts 5.</p><p><b>x =- 5</b> stores -5.</p>', note: 'Both compile, so this bug is easy to miss.' }
-    ],
-    guided: { title: 'What is the value?', items: [['x = 4; x += 6;', '10'], ['y = 20; y /= 3;', '6'], ['z = 7; z %= 3;', '1'], ['n = 2; n++; n *= 5;', '15']] },
-    misconceptions: ['"=+ and += are the same." =+ assigns a positive number; += adds.', '"/= gives decimals." With an int it is integer division.', '"x + 1; changes x." Only an assignment like x++ or x += 1 changes x.'],
-    career: 'Fitness trackers, shopping carts and game scoreboards all keep running totals and counts with operators like += and ++.',
-    exit: { scene: { code: 'int p = 6;\np += 4;\np /= 3;\np++;' }, qs: ['What is p after line 2?', 'What is p after line 3?', 'What is p at the end?'], a: '10 · 3 · 4' },
-    classwork: {
-      A: { title: 'Long form and shortcut', skill: 'Develop Code', instr: 'Write the shortcut for each statement.', cols: ['Long form', 'Shortcut'],
-        rows: [['points = points + 25;', 'points += 25;'], ['lives = lives - 1;', 'lives--; (or lives -= 1;)'], ['size = size * 2;', 'size *= 2;'], ['seconds = seconds % 60;', 'seconds %= 60;'], ['name = name + "!";', 'name += "!";']] },
-      B: { title: 'Trace the updates', skill: 'Analyze Code', scene: { code: 'int a = 5;\nint b = 2;\na *= b;\nb += a;\na -= 3;\nb /= a;' },
-        qs: [['Make a trace table for a and b.', 3, 'a: 5, 10, 10, 7, 7. b: 2, 2, 12, 12, 1.'], ['What are a and b at the end?', 1, 'a is 7 and b is 1 (12 / 7 is 1 with int division).']] },
-      C: { title: 'Counter or accumulator?', skill: 'Design Code', instr: 'Write counter or accumulator, and the Java update statement.',
-        items: [['Number of students who turned in homework', 'Counter: turnedIn++;'], ['Total money raised at a bake sale, adding each sale', 'Accumulator: total += sale;'], ['Number of times a button was clicked', 'Counter: clicks++;']] },
-      D: [
-        { q: 'Which statement is the same as x = x * 4;?', a: ['x =* 4;', 'x *= 4;', 'x * 4;', 'x++4;'], c: 1 },
-        { q: 'If int x = 17; then x %= 5; runs, what is x?', a: ['2', '3', '3.4', '12'], c: 0 },
-        { q: 'If int y = 11; then y /= 2; runs, what is y?', a: ['5', '5.5', '6', '22'], c: 0 },
-        { q: 'What is the value of k after int k = 4; k--; k--; k++; runs?', a: ['2', '3', '4', '5'], c: 1 }
-      ],
-      reflect: ['Name one thing in your life that works like a counter and one that works like an accumulator.', 'Answers vary: counter = days in a streak; accumulator = money saved, total minutes practiced.'],
-      E: { pics: [['➕ x += 3 means…', ['add 3 to x', 'x is 3', 'compare x to 3'], 0], ['🔢 count++ means…', ['add 1 to count', 'count is positive', 'double count'], 0]],
-        bank: ['increment', 'decrement', 'counter', 'total'], frames: [['x++ is an ___.', 'increment'], ['x-- is a ___.', 'decrement'], ['A ___ counts how many times something happens.', 'counter'], ['An accumulator keeps a running ___.', 'total']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which statement is the same as x = x * 4;?","a":["x =* 4;","x *= 4;","x * 4;","x++4;"],"c":1},
+    {"q":"If int x = 17; then x %= 5; runs, what is x?","a":["2","3","3.4","12"],"c":0},
+    {"q":"If int y = 11; then y /= 2; runs, what is y?","a":["5","5.5","6","22"],"c":0},
+    {"q":"What is the value of k after int k = 4; k--; k--; k++; runs?","a":["2","3","4","5"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -609,42 +430,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: Which best describes the relationship between a class and its API?', a: ['The API is the code inside every method', 'The API tells how to use the class without showing how it is written', 'The API is a list of the class\'s errors', 'Every class has the same API'], c: 1,
       why: 'The API is the public description: names, parameters and return types. The implementation stays hidden.' }
   ],
-  teacher: {
-    overview: 'Students learn that Java programs reuse a large library of classes. They meet the terms API, library, package and import, use abstraction to explain why they can call a method without seeing its code, separate attributes (data) from behaviors (methods) for everyday objects, and learn that java.lang classes need no import while java.util classes do.',
-    objectives: ['Explain what a library and an API are.', 'Describe abstraction using a library method as an example.', 'Identify attributes and behaviors of a class.', 'Know when an import statement is needed.'],
-    skills: [['Design Code', 'identify attributes and behaviors for a class'], ['Document Code and Computing Systems', 'explain libraries, APIs and abstraction'], ['Develop Code', 'add the right import statement']],
-    csta: ['3B-AP-16', '3A-AP-17'], cte: ['10.0', '4.0', '2.0'],
-    wida: ['sort picture cards of an object\'s parts into "has" (attributes) and "does" (behaviors)', 'use the frame "A ___ has ___ and can ___"', 'explain abstraction with a TV remote example'],
-    warmup: { title: 'TV remote', scene: { note: 'You use a TV remote every day.\nDo you know what happens inside the remote when you press a button?\nWhy can you still use it?' },
-      prompt: 'Write two buttons and what they do, and one sentence on why you do not need to know how it works.', reveal: 'The buttons are the remote\'s "API". You know what each does, not how. That is abstraction, and it is how we use Java library classes.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Libraries and APIs', cards: [['Library', 'Ready-made classes'], ['API', 'How to use them'], ['Reuse', 'Saves time, fewer bugs'], ['Quick Reference', 'The exam\'s API list']], note: 'Show the online Java documentation page for String, then the AP Quick Reference.' },
-      { kicker: 'Big idea', title: 'Abstraction', html: '<p>Know <b>what</b> it does, not <b>how</b>.</p><p>Math.sqrt(25) → 5.0</p>', note: 'Connect to the remote warm-up.' },
-      { kicker: 'Design', title: 'Attributes and behaviors', cards: [['Attribute', 'Data an object has'], ['Behavior', 'What it can do (method)'], ['Example', 'Dog: name, age'], ['Example', 'Dog: bark(), sit()']], note: 'Pairs list 3 attributes and 3 behaviors for a phone.' },
-      { kicker: 'Rule', title: 'When to import', cards: [['java.lang', 'String, Math, Integer: automatic'], ['java.util', 'ArrayList, Scanner: import'], ['Where', 'Top of the file'], ['Form', 'import java.util.ArrayList;']], note: 'Show the compiler error when an import is missing.' }
-    ],
-    guided: { title: 'Attribute or behavior?', items: [['Phone: batteryLevel', 'Attribute'], ['Phone: takePhoto', 'Behavior'], ['Book: pageCount', 'Attribute'], ['Book: turnPage', 'Behavior']] },
-    misconceptions: ['"You must understand a method\'s code to use it." Abstraction means you only need its API.', '"Every class needs an import." java.lang classes are automatic.', '"Attributes and behaviors are the same thing." Attributes are data; behaviors are methods.'],
-    career: 'Professional developers rely on libraries and APIs every day, from payment APIs in shopping apps to map APIs in delivery apps.',
-    exit: { scene: { note: 'A class Pet has: name, feed(), age, play(), species.' }, qs: ['List the attributes.', 'List the behaviors.', 'Does a program using String need an import?'], a: 'name, age, species · feed(), play() · No, String is in java.lang' },
-    classwork: {
-      A: { title: 'Design a class', skill: 'Design Code', instr: 'List two attributes and two behaviors for each class.', cols: ['Class', 'Attributes', 'Behaviors'],
-        rows: [['Backpack', 'color, itemCount', 'addItem, removeItem'], ['Thermostat', 'currentTemp, targetTemp', 'raiseTemp, lowerTemp'], ['VideoGameCharacter', 'health, level', 'jump, attack'], ['LibraryBook', 'title, dueDate', 'checkOut, returnBook']] },
-      B: { title: 'Fix the file', skill: 'Develop Code', scene: { code: 'public class Shop\n{\n    public static void main(String[] args)\n    {\n        ArrayList<String> cart = new ArrayList<String>();\n        Scanner input = new Scanner(System.in);\n        System.out.println(Math.abs(-5));\n    }\n}' },
-        qs: [['Which classes need an import? Which do not?', 2, 'ArrayList and Scanner need imports (java.util). Math and String do not (java.lang).'], ['Write the import statements that go at the top.', 2, 'import java.util.ArrayList; import java.util.Scanner;']] },
-      C: { title: 'Explain it', skill: 'Document Code and Computing Systems', instr: 'Answer in one sentence.',
-        items: [['What is an API?', 'A description of what a class offers: its constructors and methods and how to use them'], ['Give an example of abstraction in Java.', 'Calling Math.sqrt without knowing how square roots are computed'], ['Why reuse library classes?', 'They are already written and tested, which saves time and avoids bugs']] },
-      D: [
-        { q: 'Which class needs an import statement?', a: ['String', 'Math', 'ArrayList', 'Integer'], c: 2 },
-        { q: 'Which is an attribute of a BankAccount class?', a: ['deposit', 'withdraw', 'balance', 'transfer'], c: 2 },
-        { q: 'Using a method by knowing only what it does, not how it works, is…', a: ['abstraction', 'overflow', 'casting', 'concatenation'], c: 0 },
-        { q: 'A group of related classes such as java.util is a…', a: ['method', 'package', 'variable', 'constructor'], c: 1 }
-      ],
-      reflect: ['What is something you use every day without knowing how it works inside?', 'Answers vary: a phone, a car, a microwave, a website.'],
-      E: { pics: [['📚 A collection of ready-made classes is a…', ['library', 'loop', 'variable'], 0], ['🎮 jump() and attack() are a character\'s…', ['behaviors', 'attributes', 'packages'], 0]],
-        bank: ['API', 'attribute', 'behavior', 'import'], frames: [['An ___ tells how to use a class.', 'API'], ['Color is an ___ of a car.', 'attribute'], ['Brake is a ___ of a car.', 'behavior'], ['ArrayList needs an ___ statement.', 'import']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which class needs an import statement?","a":["String","Math","ArrayList","Integer"],"c":2},
+    {"q":"Which is an attribute of a BankAccount class?","a":["deposit","withdraw","balance","transfer"],"c":2},
+    {"q":"Using a method by knowing only what it does, not how it works, is…","a":["abstraction","overflow","casting","concatenation"],"c":0},
+    {"q":"A group of related classes such as java.util is a…","a":["method","package","variable","constructor"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -697,42 +488,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: A method\'s documentation says "Precondition: num is positive." A student\'s free-response answer adds an if statement that checks whether num is positive. Which is true?', a: ['The check is required for full credit', 'The check is not needed because the precondition can be assumed', 'The code will not compile', 'Preconditions are checked by the compiler'], c: 1,
       why: 'You may assume preconditions are true. Checking them is not required.' }
   ],
-  teacher: {
-    overview: 'Students learn the three kinds of Java comments (//, /* */ and Javadoc /** */), that the compiler ignores them, and what makes a comment helpful. They read preconditions and postconditions in method documentation and learn the AP rule that preconditions can be assumed true.',
-    objectives: ['Write single-line, block and Javadoc comments.', 'Predict output when some lines are commented out.', 'Explain preconditions and postconditions.', 'Decide who is responsible for a precondition.'],
-    skills: [['Document Code and Computing Systems', 'write comments and read preconditions and postconditions'], ['Analyze Code', 'predict output with commented-out lines'], ['Develop Code', 'write a Javadoc comment for a method']],
-    csta: ['3A-AP-23', '3A-AP-16'], cte: ['2.0', '10.0', '9.0'],
-    wida: ['label each comment in a code sample as single-line, block or Javadoc', 'use the frames "Before the call, ___ must be true" and "After the call, ___ is true"', 'rewrite an unhelpful comment with a partner'],
-    warmup: { title: 'Recipe notes', scene: { note: 'A recipe card says:\n"Before you start: preheat the oven to 350°F."\n"When done: the cake springs back when touched."\nWhy are these notes useful?' },
-      prompt: 'Write what the "before" note and the "after" note tell the cook.', reveal: 'The before note is a precondition (must be true first). The after note is a postcondition (what is true when done). Java methods document both in comments.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Comments are for people', html: '<p>The compiler <b>ignores</b> comments.</p><p>Explain <b>why</b>, not just what.</p>', note: 'Show a short method with no comments, then the same with good ones.' },
-      { kicker: 'Syntax', title: 'Three kinds', cards: [['//', 'One line'], ['/* */', 'A block, many lines'], ['/** */', 'Javadoc for methods'], ['@param', 'Describes a parameter']], note: 'Have students comment out a line and see the output change.' },
-      { kicker: 'Contracts', title: 'Pre and post', cards: [['Precondition', 'True before the call'], ['Who checks?', 'The caller'], ['Postcondition', 'True after the call'], ['AP rule', 'Assume preconditions hold']], note: 'Connect to the recipe warm-up.' },
-      { kicker: 'Style', title: 'Helpful comments', cards: [['Bad', '// add 1'], ['Good', '// count this visitor'], ['Bad', '// loop'], ['Good', '// find the cheapest item']], note: 'Students improve three weak comments.' }
-    ],
-    guided: { title: 'What is printed?', items: [['int x = 3; // x = 9;  print x', '3'], ['/* int y = 1; */ int y = 2;  print y', '2'], ['int z = 1; z += 4; // z++;  print z', '5'], ['/** count */ int c = 0; c++;  print c', '1']] },
-    misconceptions: ['"Comments change how code runs." The compiler ignores them.', '"A method must check its preconditions." The caller is responsible; the method may assume them.', '"More comments are always better." Comments should explain, not repeat the code.'],
-    career: 'On real software teams, code is read far more often than it is written. Clear comments and documentation are a big part of a developer\'s job.',
-    exit: { scene: { code: 'int t = 6;\n// t = t * 2;\n/* t = t - 1; */\nt = t + 4;' }, qs: ['What is t at the end?', 'Which kind of comment is on line 3?', 'What is a precondition?'], a: '10 · A block comment · Something that must be true before a method is called' },
-    classwork: {
-      A: { title: 'Name the comment', skill: 'Document Code and Computing Systems', instr: 'Write single-line, block, Javadoc or not a comment.', cols: ['Line', 'Kind'],
-        rows: [['// update the score', 'Single-line'], ['/** Returns the sum of a and b. */', 'Javadoc'], ['/* skip this for now */', 'Block'], ['int total = 0;', 'Not a comment'], ['* @param a the first number', 'Part of a Javadoc comment']] },
-      B: { title: 'Read the contract', skill: 'Document Code and Computing Systems', scene: { code: '/**\n * Precondition:  word is not empty\n * Postcondition: returns the first letter of word\n */\npublic static String firstLetter(String word)' },
-        qs: [['What must be true before calling firstLetter?', 1, 'word must not be empty.'], ['What is firstLetter("Java")? Is calling firstLetter("") allowed? Explain.', 2, '"J". No: "" breaks the precondition, so the result is not guaranteed.']] },
-      C: { title: 'Write the documentation', skill: 'Develop Code', instr: 'Write a Javadoc comment with a description, a precondition and a postcondition.',
-        items: [['public static double average(int total, int count)', 'Returns the average; precondition: count > 0; postcondition: returns total divided by count as a double'], ['public static int square(int n)', 'Returns n squared; precondition: none needed (or n is small enough to avoid overflow); postcondition: returns n * n'], ['public static boolean isEven(int n)', 'Precondition: none; postcondition: returns true if n is even, false otherwise']] },
-      D: [
-        { q: 'Which symbol starts a single-line comment?', a: ['/*', '//', '/**', '#'], c: 1 },
-        { q: 'What is printed? int v = 2; /* v = 8; */ v++; System.out.println(v);', a: ['2', '3', '8', '9'], c: 1 },
-        { q: 'Who must make sure a precondition is true?', a: ['The method', 'The caller', 'The compiler', 'The JVM'], c: 1 },
-        { q: 'Which comment documents a method so it can become a help page?', a: ['// ...', '/* ... */', '/** ... */', '-- ...'], c: 2 }
-      ],
-      reflect: ['Think of a time someone else\'s instructions confused you. What note would have helped?', 'Answers vary: a missing step, an unexplained abbreviation, no "before you start" warning.'],
-      E: { pics: [['💬 A note in code that the computer ignores is a…', ['comment', 'variable', 'loop'], 0], ['✅ What must be true before calling a method is a…', ['precondition', 'postcondition', 'parameter'], 0]],
-        bank: ['comment', 'ignores', 'precondition', 'postcondition'], frames: [['// starts a ___.', 'comment'], ['The compiler ___ comments.', 'ignores'], ['A ___ is true before a call.', 'precondition'], ['A ___ is true after a call.', 'postcondition']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which symbol starts a single-line comment?","a":["/*","//","/**","#"],"c":1},
+    {"q":"What is printed? int v = 2; /* v = 8; */ v++; System.out.println(v);","a":["2","3","8","9"],"c":1},
+    {"q":"Who must make sure a precondition is true?","a":["The method","The caller","The compiler","The JVM"],"c":1},
+    {"q":"Which comment documents a method so it can become a help page?","a":["// ...","/* ... */","/** ... */","-- ..."],"c":2}
+  ] } }
 });
 
 CSAC.lesson({
@@ -786,42 +547,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static int f(int a, double b)\npublic static int f(double a, int b)\npublic static int f(int a)' }, q: 'AP-style: Which call matches f(double a, int b)?', a: ['f(3, 2.0)', 'f(3.0, 2)', 'f(3)', 'f(3.0)'], c: 1,
       why: 'The arguments must be a double then an int: f(3.0, 2).' }
   ],
-  teacher: {
-    overview: 'Students learn to read method headers: return type, name and parameter list, and that the signature is the name plus parameter types. They match arguments to parameters by number, order and type, contrast void methods with methods that return a value, and recognize overloaded methods. Procedural abstraction frames why methods exist.',
-    objectives: ['Identify the return type, name and parameters in a method header.', 'Tell parameters from arguments.', 'Decide whether a call matches a method\'s parameters.', 'Explain void and recognize overloaded methods.'],
-    skills: [['Analyze Code', 'decide whether method calls match headers'], ['Document Code and Computing Systems', 'describe a method from its header'], ['Design Code', 'break a task into methods']],
-    csta: ['3A-AP-17', '3A-AP-18'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['label the parts of a header with color: return type, name, parameters', 'use "The method ___ takes ___ and returns ___"', 'match argument cards to parameter cards'],
-    warmup: { title: 'Vending machine', scene: { note: 'A vending machine takes:\n- a slot number (like B4)\n- money\nIt gives back a snack.\nWhat are its "inputs" and its "output"?' },
-      prompt: 'List the inputs and the output. What happens if you give it the wrong kind of input?', reveal: 'Inputs are parameters, the snack is the return value. Wrong inputs (a button instead of a coin) do not work, just like arguments that do not match parameters.' },
-    teach: [
-      { kicker: 'Anatomy', title: 'Method header', cards: [['public static', 'How it can be used'], ['double', 'Return type'], ['average', 'Name'], ['(int total, int count)', 'Parameters']], note: 'Color-code a header on the board.' },
-      { kicker: 'Calls', title: 'Parameters vs arguments', html: '<p><b>Parameters</b>: names in the header.</p><p><b>Arguments</b>: values in the call. Match <b>number, order, type</b>.</p>', note: 'Use the vending machine warm-up.' },
-      { kicker: 'Returns', title: 'void vs a value', cards: [['void', 'Does something, returns nothing'], ['int, double…', 'Returns a value'], ['Use it', 'Store it or use it in an expression'], ['Error', 'int x = voidMethod();']], note: 'Show a void print method and a method that returns a sum.' },
-      { kicker: 'Same name', title: 'Overloading', cards: [['max(int, int)', 'One version'], ['max(double, double)', 'Another version'], ['Rule', 'Different parameter lists'], ['Signature', 'Name + parameter types']], note: 'Ask why two methods with the same name and parameter types would confuse Java.' }
-    ],
-    guided: { title: 'Does it match? public static int sum(int a, int b)', items: [['sum(2, 3)', 'Yes'], ['sum(2)', 'No: too few arguments'], ['sum(2.5, 3)', 'No: 2.5 is a double'], ['int s = sum(1, 1);', 'Yes, s is 2']] },
-    misconceptions: ['"Parameters and arguments are the same." Parameters are in the header; arguments are in the call.', '"The return type is part of the signature." The signature is the name and parameter types.', '"A void method does nothing." It does work but returns no value.'],
-    career: 'Developers design method headers like contracts so teammates can call each other\'s code without reading every line.',
-    exit: { scene: { code: 'public static boolean isPassing(double score, double cutoff)' }, qs: ['What is the return type?', 'Name the parameters.', 'Write a correct call.'], a: 'boolean · score and cutoff · Answers vary, for example isPassing(82.5, 70.0)' },
-    classwork: {
-      A: { title: 'Read the header', skill: 'Document Code and Computing Systems', instr: 'Fill in the return type, name and number of parameters.', cols: ['Header', 'Return type', 'Name', 'Parameters'],
-        rows: [['public static int square(int n)', 'int', 'square', '1'], ['public static void printLine()', 'void', 'printLine', '0'], ['public static double tip(double bill, int percent)', 'double', 'tip', '2'], ['public static String repeat(String s, int times)', 'String', 'repeat', '2']] },
-      B: { title: 'Good call or bad call?', skill: 'Analyze Code', scene: { code: 'public static double tip(double bill, int percent)' },
-        qs: [['Which calls compile: tip(40.0, 15), tip(15, 40.0), tip(40.0), tip(40, 20)? Explain each.', 3, 'tip(40.0, 15) yes. tip(15, 40.0) no: 40.0 cannot go into an int. tip(40.0) no: too few arguments. tip(40, 20) yes: the int 40 widens to a double.'], ['Write a statement that stores the tip for a $60 bill at 20% in a variable.', 1, 'double t = tip(60.0, 20);']] },
-      C: { title: 'Design the headers', skill: 'Design Code', instr: 'Write a method header for each task.',
-        items: [['Returns the larger of two ints', 'public static int larger(int a, int b)'], ['Prints a welcome message with a name', 'public static void welcome(String name)'], ['Returns whether a number is negative', 'public static boolean isNegative(int n)']] },
-      D: [
-        { q: 'In public static int count(String s, int n), what is the return type?', a: ['String', 'int', 'count', 'void'], c: 1 },
-        { q: 'The values passed into a method call are called…', a: ['parameters', 'arguments', 'return types', 'signatures'], c: 1 },
-        { q: 'Which method header shows a method that returns nothing?', a: ['public static int go()', 'public static void go()', 'public static double go()', 'public static String go()'], c: 1 },
-        { q: 'Two methods named draw with different parameter lists are…', a: ['overloaded', 'illegal', 'void', 'static'], c: 0 }
-      ],
-      reflect: ['What is a daily task you could break into smaller "methods"? Name three.', 'Answers vary: getting ready = brushTeeth(), getDressed(), packBag().'],
-      E: { pics: [['🎁 What a method gives back is its…', ['return value', 'parameter', 'comment'], 0], ['📥 A value you pass into a method is an…', ['argument', 'output', 'import'], 0]],
-        bank: ['parameter', 'argument', 'void', 'overloaded'], frames: [['A ___ is a variable in the header.', 'parameter'], ['An ___ is a value in the call.', 'argument'], ['A ___ method returns nothing.', 'void'], ['Same name, different parameters means ___.', 'overloaded']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"In public static int count(String s, int n), what is the return type?","a":["String","int","count","void"],"c":1},
+    {"q":"The values passed into a method call are called…","a":["parameters","arguments","return types","signatures"],"c":1},
+    {"q":"Which method header shows a method that returns nothing?","a":["public static int go()","public static void go()","public static double go()","public static String go()"],"c":1},
+    {"q":"Two methods named draw with different parameter lists are…","a":["overloaded","illegal","void","static"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -871,42 +602,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static double half(int n)\n{\n    return n / 2.0;\n}\n...\ndouble d = half(5) + half(4);' }, q: 'AP-style: What is the value of d?', a: ['4.0', '4.5', '5.0', '4'], c: 1,
       why: 'half(5) = 2.5 and half(4) = 2.0, so d = 4.5.' }
   ],
-  teacher: {
-    overview: 'Students call static (class) methods with ClassName.method() and by name inside the same class. They trace flow of control into a method and back, use return values inside expressions (including nested calls), and see that parameters receive copies of argument values, so changing a parameter does not change the caller\'s variable.',
-    objectives: ['Call a static method from the same class and from another class.', 'Trace flow of control through method calls.', 'Use a method\'s return value in an expression.', 'Explain that primitive arguments are copied into parameters.'],
-    skills: [['Analyze Code', 'trace method calls and returned values'], ['Develop Code', 'write calls to static methods'], ['Document Code and Computing Systems', 'describe flow of control']],
-    csta: ['3A-AP-18', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['act out a method call: a student "jumps" to the method station and returns with a value card', 'use "The method returns ___, which is used for ___"', 'number the order lines run in a code sample'],
-    warmup: { title: 'Ask a friend', scene: { note: 'You are doing homework and need 7 × 8.\nYou ask a friend, they tell you 56, and you keep working.\nWhat did you give your friend? What did they give back?' },
-      prompt: 'Draw arrows showing what goes to your friend and what comes back.', reveal: 'You passed an argument (7 and 8), your friend did the work, and returned 56. Then you continued where you left off. That is a method call.' },
-    teach: [
-      { kicker: 'Syntax', title: 'Calling class methods', cards: [['Other class', 'Math.sqrt(16)'], ['Same class', 'withTax(10.0)'], ['static', 'Belongs to the class'], ['No object', 'needed']], note: 'Show Math, Integer and a method you wrote.' },
-      { kicker: 'Trace', title: 'Flow of control', html: '<p>Call → <b>jump</b> into the method → run it → <b>return</b> to just after the call.</p>', note: 'Number the lines as they run in the start/hi/end example.' },
-      { kicker: 'Values', title: 'Using return values', cards: [['Store it', 'int x = f(3);'], ['Use it', 'f(3) + 1'], ['Nest it', 'f(f(2))'], ['Ignore it', 'Value is lost']], note: 'Trace f(f(2)) inside-out.' },
-      { kicker: 'AP trap', title: 'Copies, not links', html: '<p>A parameter gets a <b>copy</b> of the argument\'s value.</p><p>Changing the parameter does not change the caller\'s int.</p>', note: 'Trace the g(n) challenge with two columns: caller and method.' }
-    ],
-    guided: { title: 'What is the value? int sq(int n) returns n * n', items: [['sq(3)', '9'], ['sq(2) + sq(3)', '13'], ['sq(sq(2))', '16'], ['Math.abs(-6)', '6']] },
-    misconceptions: ['"Parameters are matched by name." They are matched by position.', '"Changing a parameter changes the argument variable." For primitives the parameter is a copy.', '"A returned value is saved automatically." It must be stored or used.'],
-    career: 'Calling functions and reading what they return is how every app talks to its parts, from a weather app asking for today\'s forecast to a game asking for a random number.',
-    exit: { scene: { code: 'public static int add5(int n)\n{\n    return n + 5;\n}\n...\nint a = 2;\nint b = add5(a) * 2;' }, qs: ['What does add5(a) return?', 'What is b?', 'What is a after the code runs?'], a: '7 · 14 · 2' },
-    classwork: {
-      A: { title: 'Evaluate the calls', skill: 'Analyze Code', instr: 'triple(int n) returns n * 3 and plus1(int n) returns n + 1. Write each value.', cols: ['Expression', 'Value'],
-        rows: [['triple(4)', '12'], ['plus1(triple(2))', '7'], ['triple(plus1(2))', '9'], ['triple(1) + plus1(1)', '5'], ['plus1(plus1(plus1(0)))', '3']] },
-      B: { title: 'Trace the flow', skill: 'Document Code and Computing Systems', scene: { code: 'public static void a()\n{\n    System.out.println("A");\n    b();\n}\npublic static void b()\n{\n    System.out.println("B");\n}\npublic static void main(String[] args)\n{\n    a();\n    System.out.println("C");\n    b();\n}' },
-        qs: [['Write the output in order.', 2, 'A, B, C, B'], ['Explain why B is printed twice.', 2, 'a() calls b() once, and main calls b() again at the end.']] },
-      C: { title: 'Write the call', skill: 'Develop Code', instr: 'Write one statement for each task.',
-        items: [['Store the larger of 7 and 12 using Math.max', 'int big = Math.max(7, 12);'], ['Print the result of a static method area(5, 3) in class Geo, called from another class', 'System.out.println(Geo.area(5, 3));'], ['Turn the String "99" into an int with Integer.parseInt', 'int n = Integer.parseInt("99");']] },
-      D: [
-        { q: 'How is a static method of class Tools named hello() called from another class?', a: ['hello()', 'Tools.hello()', 'Tools hello()', 'new hello()'], c: 1 },
-        { q: 'If int f(int x) returns x - 1, what is f(f(5))?', a: ['3', '4', '5', '6'], c: 0 },
-        { q: 'What happens right after a method finishes?', a: ['The program ends', 'Control returns to just after the call', 'The method runs again', 'main starts over'], c: 1 },
-        { q: 'n is 3. After calling a method that sets its int parameter to 99, what is n?', a: ['3', '99', '0', 'An error'], c: 0 }
-      ],
-      reflect: ['When do you "call" someone for help and then continue what you were doing?', 'Answers vary: asking a teacher a question, looking up a word, calling a parent for a ride.'],
-      E: { pics: [['📞 Running a method by its name is a…', ['call', 'comment', 'cast'], 0], ['↩️ The keyword that sends a value back is…', ['return', 'static', 'void'], 0]],
-        bank: ['static', 'call', 'return', 'copy'], frames: [['A class method is marked ___.', 'static'], ['Math.sqrt(9) is a method ___.', 'call'], ['___ sends a value back.', 'return'], ['A parameter gets a ___ of the value.', 'copy']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"How is a static method of class Tools named hello() called from another class?","a":["hello()","Tools.hello()","Tools hello()","new hello()"],"c":1},
+    {"q":"If int f(int x) returns x - 1, what is f(f(5))?","a":["3","4","5","6"],"c":0},
+    {"q":"What happens right after a method finishes?","a":["The program ends","Control returns to just after the call","The method runs again","main starts over"],"c":1},
+    {"q":"n is 3. After calling a method that sets its int parameter to 99, what is n?","a":["3","99","0","An error"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -959,42 +660,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: Which expression could produce any of the values -5, -4, …, 5 (all 11 ints) and no others?', a: ['(int) (Math.random() * 11) - 5', '(int) (Math.random() * 10) - 5', '(int) (Math.random() * 11) + 5', '(int) (Math.random() * 5) - 5'], c: 0,
       why: 'There are 11 values starting at -5: (int) (Math.random() * 11) gives 0 to 10, and subtracting 5 gives -5 to 5.' }
   ],
-  teacher: {
-    overview: 'Students use the static methods of the Math class on the AP Java Quick Reference: abs, pow, sqrt and random. They notice which return doubles, and they practice the most tested pattern: building a random int in a range with (int) (Math.random() * (max - min + 1)) + min.',
-    objectives: ['Evaluate expressions with Math.abs, Math.pow and Math.sqrt.', 'State the range of Math.random().', 'Write an expression for a random int from min to max.', 'Find the smallest and largest values of a random expression.'],
-    skills: [['Develop Code', 'write random-number expressions'], ['Analyze Code', 'find the range of a random expression'], ['Design Code', 'use Math methods to solve a formula']],
-    csta: ['3B-AP-16', '3A-AP-13'], cte: ['10.0', '5.0', '4.0'],
-    wida: ['read Math methods aloud: "the square root of ___ is ___"', 'roll a real die and connect it to the random formula', 'use "The smallest value is ___ and the largest is ___"'],
-    warmup: { title: 'Pick a number', scene: { note: 'A spinner has 10 equal slices numbered 0 to 9.\nYou add 1 to whatever it lands on.\nWhat is the smallest and largest possible result?' },
-      prompt: 'Write the smallest and the largest result and how many results there are.', reveal: '1 to 10, ten results. That is exactly (int) (Math.random() * 10) + 1.' },
-    teach: [
-      { kicker: 'Toolbox', title: 'Math methods', cards: [['Math.abs(x)', 'Distance from 0'], ['Math.pow(b, e)', 'b to the e, a double'], ['Math.sqrt(x)', 'Square root, a double'], ['Math.random()', '0.0 ≤ r < 1.0']], note: 'Point out these are all on the Quick Reference.' },
-      { kicker: 'Step by step', title: 'Building a die roll', html: '<p>Math.random() → 0.0 to 0.999…</p><p>* 6 → 0.0 to 5.999… · (int) → 0 to 5 · + 1 → <b>1 to 6</b></p>', note: 'Write each step\'s range on the board.' },
-      { kicker: 'Formula', title: 'Random int min to max', html: '<p><b>(int) (Math.random() * (max - min + 1)) + min</b></p>', note: 'Try 5 to 10, then -3 to 3.' },
-      { kicker: 'AP trap', title: 'Where the cast goes', cards: [['(int) Math.random() * 6', 'Always 0, then 0 * 6'], ['(int) (Math.random() * 6)', '0 to 5'], ['Math.pow returns', 'double'], ['int x = Math.sqrt(9);', 'Does not compile']], note: 'Have pairs explain why the first is always 0.' }
-    ],
-    guided: { title: 'What is the value or range?', items: [['Math.abs(-2.5)', '2.5'], ['Math.pow(10, 2)', '100.0'], ['(int) (Math.random() * 4)', '0 to 3'], ['(int) (Math.random() * 3) + 7', '7 to 9']] },
-    misconceptions: ['"Math.random() can return 1.0." It is always less than 1.0.', '"Math.sqrt(16) is the int 4." It returns the double 4.0.', '"(int) Math.random() * 6 gives 0 to 5." The cast goes first, making it always 0.'],
-    career: 'Game designers use random numbers for dice, loot drops and enemy moves; scientists use them to simulate weather, traffic and disease spread.',
-    exit: { scene: { code: 'int r = (int) (Math.random() * 8) + 2;' }, qs: ['What is the smallest value of r?', 'What is the largest value of r?', 'Write an expression for a random int from 1 to 100.'], a: '2 · 9 · (int) (Math.random() * 100) + 1' },
-    classwork: {
-      A: { title: 'Evaluate it', skill: 'Analyze Code', instr: 'Write the value, or the range of possible values.', cols: ['Expression', 'Value or range'],
-        rows: [['Math.abs(-15)', '15'], ['Math.pow(2, 5)', '32.0'], ['Math.sqrt(81)', '9.0'], ['(int) (Math.random() * 5)', '0 to 4'], ['(int) (Math.random() * 12) + 1', '1 to 12']] },
-      B: { title: 'Fix the random roll', skill: 'Develop Code', scene: { code: '// Should simulate a 20-sided die: 1 to 20\nint roll = (int) Math.random() * 20 + 1;' },
-        qs: [['What value does roll always get? Why?', 2, 'Always 1. (int) Math.random() is always 0, so 0 * 20 + 1 = 1.'], ['Rewrite the line so roll is 1 to 20.', 1, 'int roll = (int) (Math.random() * 20) + 1;']] },
-      C: { title: 'Write the expression', skill: 'Develop Code', instr: 'Write a Java expression for each.',
-        items: [['A random int from 0 to 99', '(int) (Math.random() * 100)'], ['A random int from 50 to 60', '(int) (Math.random() * 11) + 50'], ['The distance between ints a and b (always positive)', 'Math.abs(a - b)']] },
-      D: [
-        { q: 'What is the value of Math.sqrt(36)?', a: ['6', '6.0', '18.0', '1296.0'], c: 1 },
-        { q: 'What is the largest value of (int) (Math.random() * 5) + 1?', a: ['4', '5', '6', '1'], c: 1 },
-        { q: 'Which expression gives a random int from 0 to 9?', a: ['(int) (Math.random() * 9)', '(int) (Math.random() * 10)', '(int) Math.random() * 10', 'Math.random() * 10'], c: 1 },
-        { q: 'What type does Math.pow return?', a: ['int', 'double', 'boolean', 'String'], c: 1 }
-      ],
-      reflect: ['Name a game or app that uses random numbers. What range would it need?', 'Answers vary: a card game (1 to 52), a dice game (1 to 6), a music shuffle (0 to songs - 1).'],
-      E: { pics: [['🎲 A die roll from 1 to 6 is a…', ['random number', 'square root', 'String'], 0], ['📏 The distance of -8 from zero is its…', ['absolute value', 'exponent', 'remainder'], 0]],
-        bank: ['random', 'double', 'abs', 'range'], frames: [['Math.___() gives a number from 0.0 up to 1.0.', 'random'], ['Math.sqrt returns a ___.', 'double'], ['Math.___(-3) is 3.', 'abs'], ['1 to 6 is the ___ of a die.', 'range']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is the value of Math.sqrt(36)?","a":["6","6.0","18.0","1296.0"],"c":1},
+    {"q":"What is the largest value of (int) (Math.random() * 5) + 1?","a":["4","5","6","1"],"c":1},
+    {"q":"Which expression gives a random int from 0 to 9?","a":["(int) (Math.random() * 9)","(int) (Math.random() * 10)","(int) Math.random() * 10","Math.random() * 10"],"c":1},
+    {"q":"What type does Math.pow return?","a":["int","double","boolean","String"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1047,42 +718,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: A program has a class Book. Variables b1 and b2 refer to two different Book objects with different titles. Which statement is true?', a: ['b1 and b2 are the same object', 'b1 and b2 have the same attributes, possibly with different values', 'Book is an instance of b1', 'Only one Book object can exist'], c: 1,
       why: 'Objects of the same class share attribute types and behaviors but have their own state.' }
   ],
-  teacher: {
-    overview: 'Students learn the core idea of object-oriented programming: a class is a blueprint and an object is an instance built from it. They describe objects by state (attribute values) and behaviors (methods), see that many objects can come from one class, and learn that class-type variables hold references, with null meaning no object.',
-    objectives: ['Explain the difference between a class and an object.', 'Describe an object\'s state and behaviors.', 'Explain that one class can create many objects with different state.', 'Tell primitive variables from reference variables and explain null.'],
-    skills: [['Design Code', 'describe a class by its attributes and behaviors'], ['Document Code and Computing Systems', 'explain classes, objects and references'], ['Analyze Code', 'identify primitive and reference variables']],
-    csta: ['3A-AP-17', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['sort picture cards into "class" and "object" piles', 'use "___ is a class, and ___ is one object of it"', 'draw a blueprint and two houses, labeling class and objects'],
-    warmup: { title: 'Cookie cutter', scene: { note: 'You have one star-shaped cookie cutter.\nYou make 12 cookies. Some get sprinkles, some get icing.\nWhat do all the cookies have in common? What is different?' },
-      prompt: 'Write one thing that is the same for every cookie and one thing that can differ.', reveal: 'The cutter is the class: every cookie has the same shape. Each cookie is an object with its own state (sprinkles or icing).' },
-    teach: [
-      { kicker: 'Big idea', title: 'Class vs object', cards: [['Class', 'Blueprint'], ['Object', 'One thing built from it'], ['Instance', 'Another word for object'], ['Many', 'One class, many objects']], note: 'Use the cookie cutter warm-up.' },
-      { kicker: 'Describe it', title: 'State and behavior', html: '<p><b>State</b>: current attribute values (rex is 3).</p><p><b>Behavior</b>: methods it can run (rex.bark()).</p>', note: 'Pairs describe two objects of class Phone with different state.' },
-      { kicker: 'Memory', title: 'References', html: '<p>A class-type variable holds an <b>arrow</b> to an object.</p><p><b>null</b> = no arrow, no object.</p>', note: 'Draw int x = 5 next to String s = "hi" with an arrow.' },
-      { kicker: 'Examples', title: 'Classes you know', cards: [['String', '"hello", "AP"'], ['Scanner', 'reads input'], ['ArrayList', 'coming in Unit 4'], ['Your own', 'Unit 3']], note: 'Preview: in Unit 3 students will write their own classes.' }
-    ],
-    guided: { title: 'Class or object?', items: [['Movie', 'Class'], ['the movie you watched last night', 'Object'], ['"Java"', 'Object (a String)'], ['Phone', 'Class']] },
-    misconceptions: ['"A class and an object are the same." A class is the blueprint; objects are built from it.', '"All objects of a class have the same values." They share kinds of data, not values.', '"null is the same as an empty String." "" is an object; null is no object.'],
-    career: 'Object-oriented design is how large apps are organized: a ride-sharing app has Driver, Rider and Trip classes, with thousands of objects at once.',
-    exit: { scene: { note: 'A class Pizza has attributes size and toppings.' }, qs: ['Describe two different Pizza objects.', 'What is the state of one of them?', 'What does String s = null; mean?'], a: 'Answers vary, for example a large pepperoni pizza and a small veggie pizza · for example size large, toppings pepperoni · s refers to no object' },
-    classwork: {
-      A: { title: 'Class and objects', skill: 'Design Code', instr: 'For each class, describe two objects with different state.', cols: ['Class', 'Object 1', 'Object 2'],
-        rows: [['Car', 'blue sedan, 30,000 miles', 'red truck, 80,000 miles'], ['Student', 'Ana, grade 10', 'Leo, grade 12'], ['Song', '"Sunrise", 3:20', '"Drift", 4:05'], ['Pet', 'cat named Milo, age 2', 'dog named Rex, age 5']] },
-      B: { title: 'Values and references', skill: 'Document Code and Computing Systems', scene: { code: 'int count = 4;\nString team = "Hawks";\nString coach = null;' },
-        qs: [['Which variable holds a value directly? Which hold references?', 2, 'count holds the value 4. team and coach are reference variables.'], ['What is the difference between team and coach?', 2, 'team refers to a String object "Hawks". coach refers to no object (null).']] },
-      C: { title: 'Explain it', skill: 'Document Code and Computing Systems', instr: 'Answer in one sentence.',
-        items: [['How is a class like a blueprint?', 'It describes what objects will have and do, and many objects can be built from it'], ['What is an object\'s state?', 'The current values of its attributes'], ['Can two objects of the same class have different state? Give an example.', 'Yes: two Dog objects can have different names and ages']] },
-      D: [
-        { q: 'An object is a(n) ___ of a class.', a: ['instance', 'method', 'package', 'comment'], c: 0 },
-        { q: 'Which is an object, not a class?', a: ['String', 'Car', '"Tuesday"', 'Student'], c: 2 },
-        { q: 'What does a variable of a class type store?', a: ['A copy of every attribute', 'A reference to an object', 'Only numbers', 'A method'], c: 1 },
-        { q: 'What does null mean?', a: ['Zero', 'An empty String', 'No object', 'False'], c: 2 }
-      ],
-      reflect: ['Pick a class in your life (like Shoe). Describe two objects of it.', 'Answers vary: my running shoes (size 9, blue) and my dress shoes (size 9, black).'],
-      E: { pics: [['🏠 A blueprint for many houses is like a…', ['class', 'object', 'loop'], 0], ['🍪 One cookie made from a cookie cutter is an…', ['object', 'class', 'import'], 0]],
-        bank: ['class', 'object', 'state', 'null'], frames: [['A ___ is a blueprint.', 'class'], ['An ___ is built from a class.', 'object'], ['An object\'s attribute values are its ___.', 'state'], ['___ means no object.', 'null']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"An object is a(n) ___ of a class.","a":["instance","method","package","comment"],"c":0},
+    {"q":"Which is an object, not a class?","a":["String","Car","\"Tuesday\"","Student"],"c":2},
+    {"q":"What does a variable of a class type store?","a":["A copy of every attribute","A reference to an object","Only numbers","A method"],"c":1},
+    {"q":"What does null mean?","a":["Zero","An empty String","No object","False"],"c":2}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1133,42 +774,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: The class Account has the constructor Account(String owner, double balance). Which statement creates an Account for "Kim" with a $50 balance and stores it in acct?', a: ['Account acct = Account("Kim", 50.0);', 'Account acct = new Account(50.0, "Kim");', 'Account acct = new Account("Kim", 50.0);', 'new Account acct = ("Kim", 50.0);'], c: 2,
       why: 'Use new, the class name and arguments in the constructor\'s order: a String, then a double.' }
   ],
-  teacher: {
-    overview: 'Students create objects with new and a constructor. They read constructor signatures, decide which overloaded constructor a call matches, and trace aliasing: assigning one reference variable to another copies the reference, so both point to one object. They contrast this with copying primitive values.',
-    objectives: ['Create an object using new and a constructor.', 'Match constructor calls to constructor signatures.', 'Count how many objects a code segment creates.', 'Trace changes made through an alias.'],
-    skills: [['Develop Code', 'write statements that create objects'], ['Analyze Code', 'trace aliasing and count objects'], ['Document Code and Computing Systems', 'explain what a constructor does']],
-    csta: ['3B-AP-14', '3A-AP-17'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['label each part of a creation statement: type, name, new, constructor, arguments', 'act out aliasing: two students point at one ball', 'use "___ and ___ are aliases, so ___"'],
-    warmup: { title: 'Two keys, one locker', scene: { note: 'You give your friend a copy of your locker key.\nYour friend opens the locker and takes out a book.\nIs the book still in YOUR locker?' },
-      prompt: 'Answer and explain.', reveal: 'No. You copied the key, not the locker. Both keys open the same locker. In Java, q = p copies the reference (the key), so both variables reach one object.' },
-    teach: [
-      { kicker: 'Syntax', title: 'Creating an object', html: '<p><b>Dog rex = new Dog("Rex", 3);</b></p><p>type · name · new · constructor(arguments)</p>', note: 'Color-code each part.' },
-      { kicker: 'Constructors', title: 'Picking a constructor', cards: [['Same name', 'as the class'], ['Overloaded', 'Several parameter lists'], ['Match', 'Number, order, type'], ['No-arg', 'Point() → (0, 0)']], note: 'Show the Timer example and have students vote on which constructor each call uses.' },
-      { kicker: 'AP trap', title: 'Aliases', html: '<p><b>q = p;</b> copies the <b>arrow</b>, not the object.</p><p>Change through q → p sees it.</p>', note: 'Draw both variables pointing to one box.' },
-      { kicker: 'Compare', title: 'Primitives vs objects', cards: [['int b = a;', 'Copies the value'], ['Point q = p;', 'Copies the reference'], ['new', 'Each new = one object'], ['Count objects', 'Count the news']], note: 'Have pairs count objects in three code snippets.' }
-    ],
-    guided: { title: 'How many objects?', items: [['A a = new A(); A b = new A();', '2'], ['A a = new A(); A b = a;', '1'], ['A a = new A(); A b = a; b = new A();', '2'], ['A a = null;', '0']] },
-    misconceptions: ['"q = p makes a copy of the object." It copies the reference; both point to one object.', '"Constructors are called like methods without new." Use new to create the object.', '"Any arguments work." They must match a constructor\'s parameters.'],
-    career: 'Apps create objects constantly: every new message, order or player in a game is an object made with a constructor.',
-    exit: { scene: { code: 'Counter a = new Counter(5);\nCounter b = a;\nb.add(1);   // adds 1 to the count' }, qs: ['How many Counter objects exist?', 'What is a\'s count after line 3?', 'Write a line that makes a separate Counter starting at 5.'], a: '1 · 6 · Counter c = new Counter(5);' },
-    classwork: {
-      A: { title: 'Does it compile?', skill: 'Analyze Code', instr: 'Constructors: Pizza() and Pizza(String size) and Pizza(String size, int toppings). Write yes or no and why.', cols: ['Statement', 'Compiles?', 'Why'],
-        rows: [['Pizza p = new Pizza();', 'Yes', 'Matches Pizza()'], ['Pizza p = new Pizza("large");', 'Yes', 'Matches Pizza(String)'], ['Pizza p = new Pizza(3, "large");', 'No', 'Wrong order of types'], ['Pizza p = new Pizza("small", 2);', 'Yes', 'Matches Pizza(String, int)'], ['Pizza p = Pizza("small");', 'No', 'Missing new']] },
-      B: { title: 'Trace the aliases', skill: 'Analyze Code', scene: { code: 'Box x = new Box(10);   // a box holding 10\nBox y = x;\nBox z = new Box(10);\ny.setValue(25);' },
-        qs: [['How many Box objects are there?', 1, 'Two: one made for x (shared with y) and one for z.'], ['What value does each of x, y and z hold at the end? Explain.', 3, 'x and y hold 25 because they are aliases of one box. z still holds 10 because it is a separate object.']] },
-      C: { title: 'Write the statement', skill: 'Develop Code', instr: 'Write one statement for each.',
-        items: [['Create a Student named "Ava" in grade 11 with constructor Student(String name, int grade)', 'Student s = new Student("Ava", 11);'], ['Create a Point at (0, 0) with the no-argument constructor', 'Point p = new Point();'], ['Make a second variable that refers to the same Student as s', 'Student t = s;']] },
-      D: [
-        { q: 'Which statement creates a new object?', a: ['Car c;', 'Car c = null;', 'Car c = new Car();', 'Car c = d;'], c: 2 },
-        { q: 'A constructor always has the same name as…', a: ['its first parameter', 'its class', 'the main method', 'its package'], c: 1 },
-        { q: 'After Point a = new Point(); Point b = a; how many Point objects exist?', a: ['0', '1', '2', '3'], c: 1 },
-        { q: 'Two variables that refer to the same object are…', a: ['constructors', 'aliases', 'parameters', 'primitives'], c: 1 }
-      ],
-      reflect: ['Think of something shared, like a group document. How is it like two variables referring to one object?', 'Answers vary: a shared Google Doc; anyone\'s edits are seen by everyone, like changes through an alias.'],
-      E: { pics: [['🆕 The keyword that makes a new object is…', ['new', 'void', 'static'], 0], ['🔑 Two keys to one locker are like two…', ['aliases', 'classes', 'loops'], 0]],
-        bank: ['new', 'constructor', 'alias', 'reference'], frames: [['Use ___ to create an object.', 'new'], ['A ___ sets up a new object.', 'constructor'], ['An ___ points to the same object.', 'alias'], ['q = p copies the ___.', 'reference']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which statement creates a new object?","a":["Car c;","Car c = null;","Car c = new Car();","Car c = d;"],"c":2},
+    {"q":"A constructor always has the same name as…","a":["its first parameter","its class","the main method","its package"],"c":1},
+    {"q":"After Point a = new Point(); Point b = a; how many Point objects exist?","a":["0","1","2","3"],"c":1},
+    {"q":"Two variables that refer to the same object are…","a":["constructors","aliases","parameters","primitives"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1219,42 +830,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: '// Light: void toggle() switches on/off; boolean isOn()\nLight a = new Light();   // starts off\nLight b = a;\nb.toggle();\nSystem.out.println(a.isOn());' }, q: 'AP-style: What is printed?', a: ['true', 'false', 'null', 'Nothing; a NullPointerException is thrown'], c: 0,
       why: 'a and b are aliases. Toggling through b turns the one shared light on, so a.isOn() is true.' }
   ],
-  teacher: {
-    overview: 'Students call instance methods on objects with the dot operator. They separate void methods (which change state or print) from non-void methods (which return values to store or use), see that each object answers from its own state, recognize accessor and mutator naming, and learn that calling a method through a null reference throws a NullPointerException.',
-    objectives: ['Call instance methods using objectName.method(arguments).', 'Use the return value of a non-void method.', 'Tell accessors from mutators.', 'Explain when a NullPointerException occurs.'],
-    skills: [['Develop Code', 'call instance methods correctly'], ['Analyze Code', 'trace state changes through method calls'], ['Document Code and Computing Systems', 'explain NullPointerException']],
-    csta: ['3B-AP-14', '3B-AP-16'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['use "I ask ___ to ___" when reading obj.method()', 'sort method cards into "asks a question" and "makes a change"', 'explain null with "there is no ___ to ask"'],
-    warmup: { title: 'Ask the right object', scene: { note: 'Two phones are on the table: yours (80% battery) and your friend\'s (15%).\nYou ask YOUR phone, "What is your battery level?"\nWhat answer do you get? What if there is no phone at all?' },
-      prompt: 'Write the answer and what happens with no phone.', reveal: '80%: each object answers from its own state. With no phone, there is nothing to ask. That is a NullPointerException.' },
-    teach: [
-      { kicker: 'Syntax', title: 'objectName.method()', cards: [['word.length()', 'Instance method'], ['Math.sqrt(9)', 'Static method'], ['Needs', 'An object'], ['Uses', 'That object\'s state']], note: 'Contrast with 1.10 class methods.' },
-      { kicker: 'Two kinds', title: 'void vs non-void', cards: [['void', 'Does something'], ['non-void', 'Returns a value'], ['Accessor', 'getAge(), isOn()'], ['Mutator', 'setAge(4), toggle()']], note: 'Have students predict the type of five method names.' },
-      { kicker: 'Trace', title: 'State changes', html: '<p>Each mutator call changes the object.</p><p>Each accessor call reports the current state.</p>', note: 'Trace the Counter example on the board.' },
-      { kicker: 'Run-time error', title: 'NullPointerException', html: '<p>s = null; s.length() → <b>crash</b></p><p>Printing null is fine; calling a method on it is not.</p>', note: 'Connect to the no-phone warm-up.' }
-    ],
-    guided: { title: 'What happens?', items: [['"Hello".length()', '5'], ['String t = null; t.length()', 'NullPointerException'], ['int x = rex.bark(); (bark is void)', 'Does not compile'], ['String u = ""; u.length()', '0']] },
-    misconceptions: ['"A null String has length 0." null is no object; "" has length 0.', '"All methods return something." void methods return nothing.', '"Calling a method on one object changes all objects of the class." Only that object (and its aliases) change.'],
-    career: 'NullPointerException is one of the most common bugs in real Java apps. Developers check for null and design code so references are never missing.',
-    exit: { scene: { code: 'String a = "AP";\nString b = null;\nint x = a.length();\nint y = b.length();' }, qs: ['What is x?', 'What happens on line 4?', 'Is length() void or non-void?'], a: '2 · NullPointerException · non-void (it returns an int)' },
-    classwork: {
-      A: { title: 'Predict the result', skill: 'Analyze Code', instr: 'Write the value, "does not compile" or "NullPointerException".', cols: ['Code', 'Result'],
-        rows: [['"robot".length()', '5'], ['"".length()', '0'], ['String s = null; s.length()', 'NullPointerException'], ['int n = d.bark(); (bark is void)', 'Does not compile'], ['"AP CSA".length()', '6']] },
-      B: { title: 'Trace the object', skill: 'Analyze Code', scene: { code: '// BankAccount: void deposit(double amt), void withdraw(double amt), double getBalance()\nBankAccount acct = new BankAccount(100.0);\nacct.deposit(50.0);\nacct.withdraw(30.0);\nacct.getBalance();\nSystem.out.println(acct.getBalance());' },
-        qs: [['What is printed? Show the balance after each line.', 2, '100.0 → 150.0 → 120.0. It prints 120.0.'], ['Line 5 calls getBalance() but nothing is printed from it. Why?', 2, 'The returned value is not stored or used, so it is thrown away.']] },
-      C: { title: 'Accessor or mutator?', skill: 'Document Code and Computing Systems', instr: 'Write accessor or mutator, and what it probably does.',
-        items: [['getTitle()', 'Accessor: returns the title'], ['setVolume(int v)', 'Mutator: changes the volume'], ['isEmpty()', 'Accessor: returns true or false']] },
-      D: [
-        { q: 'Which is a call to an instance method?', a: ['Math.max(2, 3)', 'name.length()', 'Integer.parseInt("1")', 'Math.random()'], c: 1 },
-        { q: 'What happens when a method is called on a null reference?', a: ['It returns 0', 'It returns null', 'A NullPointerException is thrown', 'Nothing'], c: 2 },
-        { q: 'A method that changes an object\'s state is a(n)…', a: ['accessor', 'mutator', 'constructor', 'import'], c: 1 },
-        { q: 'What is "Hi there".length()?', a: ['7', '8', '2', '9'], c: 1 }
-      ],
-      reflect: ['Describe one object you use every day with an accessor and a mutator.', 'Answers vary: a thermostat has getTemperature() and setTemperature(70).'],
-      E: { pics: [['🔦 light.toggle() is a method that ___ the object.', ['changes', 'deletes', 'copies'], 0], ['💥 Calling a method on null causes a…', ['NullPointerException', 'syntax error', 'comment'], 0]],
-        bank: ['dot', 'accessor', 'mutator', 'null'], frames: [['Use a ___ to call a method: word.length().', 'dot'], ['getAge() is an ___.', 'accessor'], ['setAge(5) is a ___.', 'mutator'], ['A method cannot be called on ___.', 'null']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is a call to an instance method?","a":["Math.max(2, 3)","name.length()","Integer.parseInt(\"1\")","Math.random()"],"c":1},
+    {"q":"What happens when a method is called on a null reference?","a":["It returns 0","It returns null","A NullPointerException is thrown","Nothing"],"c":2},
+    {"q":"A method that changes an object's state is a(n)…","a":["accessor","mutator","constructor","import"],"c":1},
+    {"q":"What is \"Hi there\".length()?","a":["7","8","2","9"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1309,41 +890,11 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'String word = "CHARGE";\nString result = word.substring(word.length() - 3) + word.substring(0, 2);' }, q: 'AP-style: What is the value of result?', a: ['RGECH', 'GECH', 'ARGECH', 'RGEC'], c: 0,
       why: 'length() is 6, so substring(3) is "RGE". substring(0, 2) is "CH". Joined: "RGECH".' }
   ],
-  teacher: {
-    overview: 'Students use the String methods from the AP Java Quick Reference: length, substring (one and two arguments), indexOf, equals and compareTo. They master zero-based indexes and the "up to but not including" rule for substring, compare Strings with equals rather than ==, and see that Strings are immutable, so results must be assigned.',
-    objectives: ['Find characters and substrings using zero-based indexes.', 'Predict the results of substring, indexOf and length.', 'Compare Strings using equals and compareTo.', 'Explain immutability and StringIndexOutOfBoundsException.'],
-    skills: [['Analyze Code', 'predict the results of String method calls'], ['Develop Code', 'write String expressions with substring and indexOf'], ['Design Code', 'combine String methods to extract information']],
-    csta: ['3A-AP-13', '3B-AP-16'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['write each letter of a word on a card with its index underneath', 'use "substring(___, ___) gives ___"', 'compare dictionary order with "comes before" and "comes after"'],
-    warmup: { title: 'Seat numbers', scene: { note: 'Five friends sit in seats numbered starting at 0:\nseat 0 Ava, seat 1 Ben, seat 2 Cy, seat 3 Dee, seat 4 Eli.\nWho sits in seats 1, 2 and 3? Who is in the last seat?' },
-      prompt: 'Write the names in seats 1 to 3 and the number of the last seat.', reveal: 'Ben, Cy, Dee; the last seat is 4, even though there are 5 people. String indexes work the same way: substring(1, 4) gets seats 1, 2 and 3.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Indexes start at 0', html: '<p>"CODER": C=0 … R=4</p><p>Last index = <b>length() - 1</b></p>', note: 'Use letter cards with index labels.' },
-      { kicker: 'Quick Reference', title: 'substring', cards: [['substring(a, b)', 'a up to, not including, b'], ['substring(a)', 'a to the end'], ['Length', 'b - a characters'], ['One char', 'substring(i, i + 1)']], note: 'Practice with "COMPUTER" on the board.' },
-      { kicker: 'Quick Reference', title: 'Search and compare', cards: [['indexOf(str)', 'First index, or -1'], ['equals(other)', 'Same characters?'], ['compareTo(other)', '< 0, 0 or > 0'], ['Never ==', 'for String contents']], note: 'Show "apple".compareTo("bear") is negative.' },
-      { kicker: 'Rule', title: 'Immutable', html: '<p>String methods return a <b>new</b> String.</p><p>w.substring(1); changes nothing. <b>w = w.substring(1);</b> keeps it.</p>', note: 'Ask why the first line compiles but does nothing useful.' }
-    ],
-    guided: { title: 'What is the value? s = "PYTHON"', items: [['s.length()', '6'], ['s.substring(2, 4)', '"TH"'], ['s.indexOf("ON")', '4'], ['s.substring(0, 1) + s.substring(5)', '"PN"']] },
-    misconceptions: ['"substring(1, 3) includes index 3." The end index is not included.', '"== compares String contents." Use equals.', '"s.substring(1); changes s." Strings are immutable; assign the result.'],
-    career: 'Processing text is everywhere: search engines, spell checkers, usernames and chat apps all slice, search and compare Strings.',
-    exit: { scene: { code: 'String s = "SANDWICH";' }, qs: ['What is s.substring(4)?', 'What is s.indexOf("D")?', 'Write an expression for the first 3 letters.'], a: '"WICH" · 3 · s.substring(0, 3)' },
-    classwork: {
-      A: { title: 'String detective', skill: 'Analyze Code', instr: 's is "BASKETBALL". Write each value.', cols: ['Expression', 'Value'],
-        rows: [['s.length()', '10'], ['s.substring(0, 6)', 'BASKET'], ['s.substring(6)', 'BALL'], ['s.indexOf("BALL")', '6'], ['s.indexOf("Z")', '-1'], ['s.substring(2, 3)', 'S']] },
-      B: { title: 'Fix the code', skill: 'Develop Code', scene: { code: 'String word = "sunflower";\nword.substring(3);\nif (word == "flower")\n{\n    System.out.println("match");\n}' },
-        qs: [['Explain the two problems in this code.', 2, 'The substring result is not saved because Strings are immutable. Strings must be compared with equals, not ==.'], ['Rewrite lines 2 and 3 correctly.', 2, 'word = word.substring(3); and if (word.equals("flower"))']] },
-      C: { title: 'Build the expression', skill: 'Design Code', instr: 'Write a Java expression using String methods.',
-        items: [['The last character of a String s', 's.substring(s.length() - 1)'], ['Everything before the first comma in s', 's.substring(0, s.indexOf(","))'], ['True if s and t have the same characters', 's.equals(t)']] },
-      D: [
-        { q: 'What is "TEACHER".substring(2, 5)?', a: ['ACH', 'ACHE', 'EAC', 'CHE'], c: 0 },
-        { q: 'What is "TEACHER".indexOf("E")?', a: ['0', '1', '5', '-1'], c: 1 },
-        { q: 'Which correctly compares the contents of Strings a and b?', a: ['a == b', 'a.equals(b)', 'a = b', 'a.length() == b.length()'], c: 1 },
-        { q: 'What does "zebra".compareTo("ant") return?', a: ['A negative number', '0', 'A positive number', 'true'], c: 2 }
-      ],
-      reflect: ['Where does an app you use cut or search text? Give an example.', 'Answers vary: showing only a first name, hiding part of a phone number, searching contacts.'],
-      E: { pics: [['0️⃣ The first character of a String is at index…', ['0', '1', '-1'], 0], ['🔍 indexOf returns this when the text is not found:', ['-1', '0', 'null'], 0]],
-        bank: ['index', 'substring', 'equals', 'immutable'], frames: [['Each character has an ___.', 'index'], ['A part of a String is a ___.', 'substring'], ['Compare Strings with ___.', 'equals'], ['Strings cannot change: they are ___.', 'immutable']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is \"TEACHER\".substring(2, 5)?","a":["ACH","ACHE","EAC","CHE"],"c":0},
+    {"q":"What is \"TEACHER\".indexOf(\"E\")?","a":["0","1","5","-1"],"c":1},
+    {"q":"Which correctly compares the contents of Strings a and b?","a":["a == b","a.equals(b)","a = b","a.length() == b.length()"],"c":1},
+    {"q":"What does \"zebra\".compareTo(\"ant\") return?","a":["A negative number","0","A positive number","true"],"c":2}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSAC : globalThis.CSAC);

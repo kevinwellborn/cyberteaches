@@ -63,41 +63,12 @@ CSPC.lesson({
     { t: 'mc', q: 'How many points is the Create task worth in total, and how many of them come from the written responses?', a: ['6 points, 4 from written responses', '10 points, 5 from written responses', '4 points, 1 from written responses', '6 points, 1 from written responses'], c: 0,
       why: 'There are 6 points: the video, the program requirements, and four written response points.' }
   ],
-  teacher: {
-    overview: 'Students learn what the Create performance task is before they start it: the three components, the six program requirements, the video and Personalized Project Reference rules, what collaboration and AI use are allowed, and the six scoring points. Teach this lesson before the official administration begins. The rules here are for the 2026-27 school year; from 2027-28 the College Board replaces this task with a redesigned AI Create Project, so check the current student handouts each year.',
-    objectives: ['Name the three components of the Create task.', 'List the six program requirements.', 'State the video and Personalized Project Reference rules.', 'Explain what may be done with a partner and what must be individual.', 'Explain how to acknowledge code from other sources.'],
-    skills: [['Computational solution design', 'identify what a program must include'], ['Responsible computing', 'acknowledge the work of others'], ['Collaboration', 'describe what partners may do together']],
-    csta: ['3A-AP-16', '3A-AP-20', '3A-AP-22'], cte: ['5.0', '8.0', '10.0'],
-    wida: ['match each component to a picture: code, video, screenshots', 'use the frame "My program must have ___"', 'sort rule cards into "allowed" and "not allowed"'],
-    warmup: { title: 'If you could build anything', scene: { note: 'You have 9 hours to build one small program.\nIt can be a game, a quiz, a tracker or a tool.\nWho would use it? What would it do?' },
-      prompt: 'Write one idea and who it is for.', reveal: 'This is exactly the Create task: you choose the idea. Today we learn the rules so your idea can earn every point.' },
-    teach: [
-      { kicker: 'Big picture', title: 'Three things to submit', cards: [['Program code', 'PDF of all code'], ['Video', '1 minute, no voice'], ['Project Reference', '4 code screenshots'], ['Exam day', 'Write about your code']], note: 'Show the AP Digital Portfolio page if students already have accounts.' },
-      { kicker: 'Requirements', title: 'Six things in the code', html: '<p>Input · List · Procedure with a parameter · Algorithm with sequencing, selection, iteration · Call · Output</p>', note: 'Have students say the six aloud. They will use this list as a checklist in the next lessons.' },
-      { kicker: 'Rules', title: 'Alone or together?', cards: [['Partner OK', 'Planning and program code'], ['Alone', 'Video and Project Reference'], ['Credit', 'Comment any code that is not yours'], ['Teacher', 'Cannot help with code']], note: 'Be clear that practice projects before the official task CAN get teacher feedback.' }
-    ],
-    guided: { title: 'Allowed or not?', items: [['Partner helps debug my code', 'Allowed'], ['Partner records my video', 'Not allowed'], ['AI code with a credit comment that I can explain', 'Allowed'], ['Voice narration in the video', 'Not allowed']] },
-    misconceptions: ['"A bigger program scores higher." Only the requirements and your explanations are scored.', '"The teacher will check my code before I submit." Not during the official task.', '"AI can write it for me." You must understand, credit and be able to explain every line.'],
-    career: 'Software developers work from a list of requirements, give credit for open-source code they reuse, and explain their design to others, just as this task asks.',
-    exit: { scene: { note: 'A friend says: "I will add my name to the video, talk over it, and let my partner make my screenshots."' }, qs: ['Name two rules the friend would break.', 'Name the six program requirements.'], a: 'Identifying information, voice narration, and a partner making the Project Reference · input, list, procedure with parameter, algorithm with sequencing/selection/iteration, call, output' },
-    classwork: {
-      A: { title: 'The three components', skill: 'Computational solution design', instr: 'Complete the table.', cols: ['Component', 'What it shows', 'One rule'],
-        rows: [['Program code', 'All of the code', 'PDF; credit code that is not mine in comments'], ['Video', 'Input, the program working, output', '1 minute or less, 30 MB or less, no voice, no name'], ['Personalized Project Reference', 'My procedure, its call, my list filled, my list used', 'No comments in the screenshots; made alone']] },
-      B: { title: 'Does it meet the requirements?', skill: 'Computational solution design', scene: { note: 'Maya plans a "Mood Music" program.\nThe user types a mood. The program shows one song.\nShe stores each song in its own variable: song1, song2, song3, song4.\nAll of her code is in one long block with IF statements. She has no procedure.' },
-        qs: [['Which program requirements does Maya meet?', 2, 'Input (the typed mood), output (the song) and selection (IF).'], ['Which requirements are missing, and how could she fix them?', 3, 'A list (store the songs in one list), a procedure with a parameter, and iteration. For example pickSongs(mood) could loop through the list and select the songs that match.']] },
-      C: { title: 'True or false? Fix it', skill: 'Responsible computing', instr: 'Write true or false. If false, rewrite it.',
-        items: [['My partner and I can make one video together.', 'False. Each student records the video alone.'], ['Code from an AI tool must be credited in a comment.', 'True.'], ['The video may be 3 minutes long.', 'False. It may be at most 1 minute.'], ['A built-in procedure counts as my student-developed procedure.', 'False. I must define the procedure myself.']] },
-      D: [
-        { q: 'Which is required in the student-developed procedure?', a: ['At least 20 lines', 'A parameter', 'A sound', 'A second list'], c: 1 },
-        { q: 'Which may be completed with a partner?', a: ['The video', 'The Personalized Project Reference', 'The program code', 'The written responses'], c: 2 },
-        { q: 'What may you use while writing your exam-day responses?', a: ['Your full program code', 'Your Personalized Project Reference', 'Your video', 'The Internet'], c: 1 },
-        { q: 'What happens to work that uses the code of others without credit?', a: ['It earns extra points', 'It is treated as plagiarism and scores 0', 'Nothing', 'It is scored by the teacher'], c: 1 }
-      ],
-      reflect: ['What kind of program would you enjoy building, and who would use it?', 'Answers vary. Look for a specific user and a clear thing the program does.'],
-      E: { pics: [['🎬 The part that shows the program running is the…', ['video', 'list', 'comment'], 0], ['🤝 Working with a partner is called…', ['collaboration', 'iteration', 'selection'], 0]],
-        bank: ['list', 'parameter', 'credit', 'alone'], frames: [['My program must store data in a ___.', 'list'], ['My procedure needs at least one ___.', 'parameter'], ['I give ___ for code that is not mine.', 'credit'], ['I make my video ___.', 'alone']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is required in the student-developed procedure?","a":["At least 20 lines","A parameter","A sound","A second list"],"c":1},
+    {"q":"Which may be completed with a partner?","a":["The video","The Personalized Project Reference","The program code","The written responses"],"c":2},
+    {"q":"What may you use while writing your exam-day responses?","a":["Your full program code","Your Personalized Project Reference","Your video","The Internet"],"c":1},
+    {"q":"What happens to work that uses the code of others without credit?","a":["It earns extra points","It is treated as plagiarism and scores 0","Nothing","It is scored by the teacher"],"c":1}
+  ] } }
 });
 
 CSPC.lesson({
@@ -156,41 +127,12 @@ CSPC.lesson({
     { t: 'mc', q: 'You have 9 hours. Which plan is wisest?', a: ['A huge game with 20 levels', 'A small program that meets every requirement, built and tested in steps', 'Start coding with no plan', 'Wait until the last hour'], c: 1,
       why: 'Only the requirements and your explanations are scored. A small, finished, tested program earns the points.' }
   ],
-  teacher: {
-    overview: 'Students plan a Create task program using the example Reading Log program. They separate purpose from function, choose input and output, design a list that manages complexity, and design a procedure with a parameter, selection and iteration. The classwork is a planning sheet that students can reuse for a practice project. During the official task, students must complete their plan without teacher feedback on the idea or code.',
-    objectives: ['Tell the difference between purpose and function.', 'Identify program input and output.', 'Explain how a list manages complexity.', 'Design a procedure with a parameter, selection and iteration.', 'Complete a program planning sheet.'],
-    skills: [['Computational solution design', 'plan a program that meets requirements'], ['Abstraction in program development', 'design a list and a procedure'], ['Algorithms and program development', 'plan selection and iteration']],
-    csta: ['3A-AP-13', '3A-AP-14', '3A-AP-16', '3A-AP-17'], cte: ['5.0', '10.0', '4.0'],
-    wida: ['say the purpose with the frame "My program helps ___ to ___"', 'label a code picture with "list", "parameter", "IF" and "loop"', 'draw the input and output of a program as two boxes with an arrow'],
-    warmup: { title: 'Five variables or one list?', scene: { code: 'day1 ← INPUT()\nday2 ← INPUT()\nday3 ← INPUT()\nday4 ← INPUT()\nday5 ← INPUT()' },
-      prompt: 'What would you have to change to track 30 days?', reveal: 'You would need 30 variables and 30 lines. With a list and a loop you change one number. That is "managing complexity".' },
-    teach: [
-      { kicker: 'Start here', title: 'Purpose and function', cards: [['Purpose', 'Why? The problem or interest'], ['Function', 'What the program does'], ['Input', 'What goes in'], ['Output', 'What comes out']], note: 'Students mix up purpose and function on the exam more than anything else. Practice with three familiar apps.' },
-      { kicker: 'Data', title: 'A list that helps', html: '<p>Ask: <b>what would I do without the list?</b></p><p>If the answer is "many variables and repeated code", the list manages complexity.</p>', note: 'Show the Reading Log list. Ask what changes for 30 days.' },
-      { kicker: 'Algorithm', title: 'One strong procedure', cards: [['Parameter', 'Changes what it does'], ['Sequencing', 'Steps in order'], ['Selection', 'IF'], ['Iteration', 'Loop']], note: 'Walk through countGoalDays line by line and label each part.' }
-    ],
-    guided: { title: 'Plan it together: Pet Feeder', items: [['Purpose', 'Help an owner remember feedings'], ['Input / output', 'Feeding times in; times still to come out'], ['List', 'feedTimes'], ['Procedure', 'countAfter(times, now): loop + IF']] },
-    misconceptions: ['"Purpose and function are the same." Purpose is why; function is what it does.', '"Any list is fine." It must be used in a way that makes the program easier to write or change.', '"The parameter can be ignored." It must affect what the procedure does.'],
-    career: 'Product designers and developers write a short plan (who it is for, what goes in, what comes out) before any code, so the team builds the right thing.',
-    exit: { scene: { note: 'Idea: "Homework Tracker"' }, qs: ['Write a purpose.', 'Name a list it could use.', 'Name a procedure with a parameter.'], a: 'For example: help students finish homework on time · a list of tasks or due days · countDue(tasks, day)' },
-    classwork: {
-      A: { title: 'My program planning sheet', skill: 'Computational solution design', instr: 'Plan your own program (or the practice idea your teacher gives you). One box per row.', cols: ['Question', 'My plan'],
-        rows: [['Program name and who will use it', 'Answers vary. Sample: Reading Log, for students.'], ['Purpose (why?)', 'Sample: help a student build a daily reading habit.'], ['Function (what does it do?)', 'Sample: takes minutes for 5 days and a goal, shows the days that met the goal.'], ['Input and output', 'Sample: input = minutes and a goal; output = number of goal days.'], ['My list: name and what it stores', 'Sample: minutes, the minutes read each day.'], ['My procedure: name, parameter(s), what it does', 'Sample: countGoalDays(log, goal) counts the days at or above the goal.']] },
-      B: { title: 'Improve the plan', skill: 'Abstraction in program development', scene: { note: 'Leo plans "Tip Helper".\nInput: the bill amount.\nOutput: the bill plus a 15% tip.\nNo list. One procedure: addTip() with no parameter.' },
-        qs: [['What is missing from Leo\'s plan?', 2, 'A list, a parameter, selection and iteration.'], ['Change the plan so it meets every requirement.', 3, 'For example store several bills in a list and write totalWithTip(bills, percent) that loops through the list, adds the tip only to bills above 0 (IF), and returns the total.']] },
-      C: { title: 'Purpose or function?', skill: 'Computational solution design', instr: 'Write P for purpose or F for function.',
-        items: [['Help runners improve their pace.', 'P'], ['The user enters lap times and the program shows the fastest lap.', 'F'], ['Make it easier to split a bill fairly.', 'P'], ['Displays each person\'s share after the total is typed.', 'F']] },
-      D: [
-        { q: 'Which best describes the purpose of a program?', a: ['The code in its procedure', 'The problem it solves or the interest it serves', 'The values in its list', 'Its output'], c: 1 },
-        { q: 'A list manages complexity when it…', a: ['is never changed', 'replaces many separate variables and repeated code', 'has exactly one item', 'is displayed'], c: 1 },
-        { q: 'In countGoalDays(minutes, 20), what is 20?', a: ['A parameter', 'An argument', 'A list', 'A procedure'], c: 1 },
-        { q: 'Which must be inside the student-developed procedure?', a: ['Input', 'A video', 'Selection and iteration', 'A second procedure'], c: 2 }
-      ],
-      reflect: ['Which part of your plan are you least sure about, and what will you try first?', 'Answers vary. Look for a specific part (list, procedure, input) and a first step.'],
-      E: { pics: [['❓ WHY a program exists is its…', ['purpose', 'output', 'loop'], 0], ['📋 Many values under one name is a…', ['list', 'call', 'video'], 0]],
-        bank: ['purpose', 'function', 'parameter', 'loop'], frames: [['The ___ is why the program exists.', 'purpose'], ['The ___ is what the program does.', 'function'], ['A ___ receives a value in a call.', 'parameter'], ['Iteration uses a ___.', 'loop']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which best describes the purpose of a program?","a":["The code in its procedure","The problem it solves or the interest it serves","The values in its list","Its output"],"c":1},
+    {"q":"A list manages complexity when it…","a":["is never changed","replaces many separate variables and repeated code","has exactly one item","is displayed"],"c":1},
+    {"q":"In countGoalDays(minutes, 20), what is 20?","a":["A parameter","An argument","A list","A procedure"],"c":1},
+    {"q":"Which must be inside the student-developed procedure?","a":["Input","A video","Selection and iteration","A second procedure"],"c":2}
+  ] } }
 });
 
 CSPC.lesson({
@@ -248,41 +190,12 @@ CSPC.lesson({
     { t: 'mc', q: 'Your program is done 2 days early. What is the best use of the time?', a: ['Add a big new feature without testing', 'Check every requirement, re-test, re-watch the video and check that the screenshots are clear', 'Delete the comments that give credit', 'Ask a friend to make your screenshots'], c: 1,
       why: 'Use the checklist. Late untested changes can break a working program, credit comments must stay, and the screenshots are individual work.' }
   ],
-  teacher: {
-    overview: 'Students learn how to carry out the build: six checkpoints across the 9 or more class hours, test cases with two different arguments, the video rules and the four Personalized Project Reference screenshots. Use this lesson with a practice project, where you may give full feedback. During the official administration you may only clarify requirements and solve technical problems. The Create Task Project Pack (linked on the resources page) has a printable checkpoint log and checklists.',
-    objectives: ['Build a program in tested checkpoints.', 'Write test cases with expected results.', 'Choose two calls that run different parts of a procedure.', 'Plan a video that follows the rules.', 'Choose the four code segments for the Personalized Project Reference.'],
-    skills: [['Code analysis', 'predict results and identify errors'], ['Algorithms and program development', 'build and test in steps'], ['Responsible computing', 'credit sources correctly']],
-    csta: ['3A-AP-16', '3A-AP-21', '3A-AP-23', '3A-AP-20'], cte: ['5.0', '10.0', '2.0'],
-    wida: ['use the frame "When I call ___ with ___, I expect ___"', 'point to and name the four code segments on a printed program', 'make a caption card for a video: "Input", "Output"'],
-    warmup: { title: 'Does it work?', scene: { code: PROC + '\n\nDISPLAY(countGoalDays([20, 30], 20))' },
-      prompt: 'What should be displayed? How would you know if the program had an error?', reveal: '2. You know the expected result before you run it. If the program shows something else, there is an error. That is a test case.' },
-    teach: [
-      { kicker: 'Process', title: 'Six checkpoints', cards: [['1-2', 'Plan, then input and list'], ['3-4', 'Procedure, then call and output'], ['5', 'Test two calls'], ['6', 'Video and screenshots']], note: 'Suggested hours: plan 1, input and list 2, procedure 2, call and output 1, test 1, record 2.' },
-      { kicker: 'Testing', title: 'Two calls, different results', html: '<p>Pick arguments so that the IF is <b>true</b> in one call and <b>false</b> in the other.</p><p>Write the expected result <b>before</b> you run it.</p>', note: 'This maps directly to the exam-day question about errors and testing.' },
-      { kicker: 'Submit', title: 'Video and Project Reference', cards: [['Video', 'Input, working, output'], ['Limits', '1 minute, 30 MB, no voice, no name'], ['Screenshots', 'Procedure, call, list stored, list used'], ['No comments', 'In the 4 screenshots']], note: 'Practice with the screen recorder and capture tool students will really use.' }
-    ],
-    guided: { title: 'Expected result?', items: [['[5, 50], goal 10', '1'], ['[5, 50], goal 5', '2'], ['[5, 50], goal 51', '0'], ['[], goal 10', '0: the loop never runs']] },
-    misconceptions: ['"If it runs, it works." A program can run and still give wrong results.', '"Comments make my screenshots better." Comments are not allowed in the Project Reference.', '"The video should explain my code." It only shows the program running.'],
-    career: 'Quality assurance testers and developers write test cases with expected results before releasing software, and record short demos to show features to clients.',
-    exit: { scene: { code: PROC }, qs: ['Write two calls that give different results for the list [10, 20, 30].', 'Name the four screenshots.'], a: 'For example countGoalDays(list, 15) returns 2 and countGoalDays(list, 40) returns 0 · procedure, call, list stored, list used' },
-    classwork: {
-      A: { title: 'Test cases for countGoalDays', skill: 'Code analysis', instr: 'The list is [30, 10, 45, 20, 5]. Write the expected result of each call.', cols: ['Call', 'Expected result', 'Is the IF ever true?'],
-        rows: [['countGoalDays(list, 20)', '3', 'Yes, 3 times'], ['countGoalDays(list, 45)', '1', 'Yes, once'], ['countGoalDays(list, 50)', '0', 'No'], ['countGoalDays(list, 0)', '5', 'Yes, every time']] },
-      B: { title: 'Check the submission', skill: 'Responsible computing', scene: { note: 'Sam\'s video is 1 minute 40 seconds. Sam explains the code by voice.\nSam\'s 4 screenshots include the comment "// my teacher helped with this loop".\nSam\'s partner took 2 of the screenshots.' },
-        qs: [['List the problems with the video.', 2, 'It is longer than 1 minute and it has voice narration.'], ['List the problems with the Personalized Project Reference and how to fix them.', 3, 'It contains a comment and a partner made part of it. Sam must take all four screenshots alone, from code with the comments removed. (Teacher help with code is also not allowed during the official task.)']] },
-      C: { title: 'My checkpoint log', skill: 'Algorithms and program development', instr: 'For each checkpoint, write how you will know it is done.',
-        items: [['Input and list', 'Sample: I display the list and see the values I typed.'], ['Procedure', 'Sample: it has a parameter, a loop and an IF, and returns or shows a result.'], ['Test', 'Sample: two calls with different arguments give the results I expected.'], ['Record', 'Sample: the video is under 1 minute with no voice; 4 clear screenshots with no comments.']] },
-      D: [
-        { q: 'Which two calls best show that a procedure works in different cases?', a: ['The same call twice', 'Two calls whose arguments make different code run', 'Two calls with no arguments', 'A call and a comment'], c: 1 },
-        { q: 'Which is allowed in the video?', a: ['Voice narration', 'Your name', 'Text captions', 'A length of 2 minutes'], c: 2 },
-        { q: 'Which screenshot shows the list being used?', a: ['Where the list is created', 'A loop that reads each item of the list', 'The title of the program', 'The procedure name'], c: 1 },
-        { q: 'Where do you credit code from another source?', a: ['In the video', 'In the Project Reference', 'In comments in the program code', 'Nowhere'], c: 2 }
-      ],
-      reflect: ['What is one error you found by testing, and how did you fix it?', 'Answers vary. Look for the test input, what went wrong and the change made.'],
-      E: { pics: [['🧪 An input with the result you expect is a test…', ['case', 'video', 'list'], 0], ['📸 A picture of your screen is a screen…', ['capture', 'loop', 'call'], 0]],
-        bank: ['test', 'expected', 'comments', 'minute'], frames: [['I ___ after each small change.', 'test'], ['I write the ___ result before I run the code.', 'expected'], ['My screenshots have no ___.', 'comments'], ['My video is 1 ___ or less.', 'minute']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which two calls best show that a procedure works in different cases?","a":["The same call twice","Two calls whose arguments make different code run","Two calls with no arguments","A call and a comment"],"c":1},
+    {"q":"Which is allowed in the video?","a":["Voice narration","Your name","Text captions","A length of 2 minutes"],"c":2},
+    {"q":"Which screenshot shows the list being used?","a":["Where the list is created","A loop that reads each item of the list","The title of the program","The procedure name"],"c":1},
+    {"q":"Where do you credit code from another source?","a":["In the video","In the Project Reference","In comments in the program code","Nowhere"],"c":2}
+  ] } }
 });
 
 CSPC.lesson({
@@ -340,40 +253,11 @@ CSPC.lesson({
     { t: 'mc', q: 'Another student wants to use countGoalDays to count test scores of at least 70. What must they know?', a: ['Every line inside the procedure', 'Only its name, what the two parameters mean, and what it returns', 'The name of the variable count', 'Nothing can be reused'], c: 1,
       why: 'That is procedural abstraction: you can use a procedure by knowing what it does, without knowing how it does it.' }
   ],
-  teacher: {
-    overview: 'Students practice the four exam-day written response prompt types with a sample Personalized Project Reference for the Reading Log program: program design, function and purpose; algorithm development; errors and testing; and data and procedural abstraction. All practice questions here are original and are written in the style of the published prompt categories. Students then write answers about their own practice project. The unit review has two more written questions with AI feedback.',
-    objectives: ['Name the four kinds of written response questions.', 'Describe program purpose and function precisely.', 'Explain an algorithm and predict the effect of a change.', 'Describe test calls, expected results and an error.', 'Explain how a list and a procedure manage complexity.'],
-    skills: [['Code analysis', 'explain how an algorithm works and predict changes'], ['Abstraction in program development', 'explain data and procedural abstraction'], ['Computational solution design', 'describe purpose and function in writing']],
-    csta: ['3A-AP-23', '3A-AP-17', '3B-AP-11', '3B-AP-14'], cte: ['2.0', '5.0', '10.0'],
-    wida: ['answer with the frame "Without the list ___, I would need ___"', 'underline the exact code words (minutes, goal) in a model answer', 'tell a partner the answer aloud before writing it'],
-    warmup: { title: 'Which answer earns the point?', scene: { note: 'Question: How does your list manage complexity?\n\nA: "Lists are good and make code shorter."\nB: "The list minutes holds every day. Without it I would need\n    day1 to day5 and five IF statements."' },
-      prompt: 'Choose A or B and say why.', reveal: 'B. It names the list, says what it stores, and says what the program would need without it.' },
-    teach: [
-      { kicker: 'Exam day', title: 'Four questions, 60 minutes', cards: [['1', 'Design, function, purpose'], ['2(a)', 'Algorithm'], ['2(b)', 'Errors and testing'], ['2(c)', 'List and procedure']], note: 'Students see only their Personalized Project Reference. They cannot open their program.' },
-      { kicker: 'Method', title: 'Name it, say what it does, explain', html: '<p><b>Name</b> the exact code part.</p><p><b>Say</b> what it does here.</p><p><b>Explain</b> why, or what would change.</p>', note: 'Model one answer aloud with the Reading Log before students write.' },
-      { kicker: 'Quality', title: 'Specific beats vague', cards: [['Vague', '"It makes the code better"'], ['Specific', '"The list minutes replaces day1 to day5"'], ['Vague', '"I tested it"'], ['Specific', '"Goal 40 should return 0"']], note: 'Have partners score each other with the scoring checklist in the Project Pack.' }
-    ],
-    guided: { title: 'Fix the vague answer', items: [['"It helps with reading."', 'Name the input and output'], ['"The loop loops."', 'Say what it does to each list item'], ['"I tested it a lot."', 'Give two calls and expected results'], ['"The procedure is useful."', 'Say what code it replaces']] },
-    misconceptions: ['"Longer answers score higher." Specific answers score; extra words do not.', '"I can describe a program I wish I had built." Answers must match the code in your Project Reference.', '"Purpose and function can be one vague sentence." State each clearly.'],
-    career: 'Engineers explain their code in design reviews and documentation. Clear, specific writing about how code works is a daily job skill.',
-    exit: { scene: { code: PROC }, qs: ['Describe one call and its expected result.', 'Explain how the parameter goal manages complexity.'], a: 'For example countGoalDays([30, 10], 20) returns 1 because only 30 is at least 20 · one procedure works for any goal, so the loop is not rewritten for each goal' },
-    classwork: {
-      A: { title: 'Read the Project Reference', skill: 'Code analysis', instr: 'Use the countGoalDays procedure and the Reading Log code segments from the lesson. Complete the table.', cols: ['Find this', 'Answer'],
-        rows: [['The procedure name and its parameters', 'countGoalDays, with parameters log and goal'], ['The line with selection', 'IF (day ≥ goal)'], ['The line with iteration', 'FOR EACH day IN log'], ['Where data is stored in the list', 'APPEND(minutes, INPUT())'], ['What the procedure returns', 'count, the number of days at or above the goal']] },
-      B: { title: 'Practice written responses', skill: 'Abstraction in program development', scene: { code: PROC },
-        qs: [['Practice 2(b): Describe two calls to countGoalDays with different arguments. For each, give the expected result and explain why.', 3, 'Sample: countGoalDays([30, 10, 45], 20) returns 2 because 30 and 45 are at least 20, so the IF is true twice. countGoalDays([30, 10, 45], 50) returns 0 because no value is at least 50, so the IF is never true.'], ['Practice 2(c): Explain how the list minutes manages complexity in the Reading Log. Say what the program would need without it.', 3, 'Sample: minutes stores the minutes for every day under one name. Without it the program would need a separate variable for each day and a separate IF for each one, and adding days would mean adding variables and code. With the list, one FOR EACH loop handles any number of days.']] },
-      C: { title: 'Make it specific', skill: 'Computational solution design', instr: 'Rewrite each vague sentence about the Reading Log so it is specific.',
-        items: [['"The program is about reading."', 'Sample: The user enters minutes read on five days and a goal, and the program displays the number of days that met the goal.'], ['"The loop goes through stuff."', 'Sample: FOR EACH day IN log looks at each number of minutes in the list, one at a time.'], ['"The procedure is helpful."', 'Sample: countGoalDays can be called with any list and any goal, so the counting code is written only once.']] },
-      D: [
-        { q: 'Which written response asks about errors and testing?', a: ['Written Response 1', '2(a)', '2(b)', '2(c)'], c: 2 },
-        { q: 'Which sentence states a purpose?', a: ['It displays a number.', 'It helps a student build a reading habit.', 'It has a FOR EACH loop.', 'It uses APPEND.'], c: 1 },
-        { q: 'The list is [10, 20]. What does countGoalDays(list, 20) return?', a: ['0', '1', '2', '20'], c: 1 },
-        { q: 'Using a procedure by knowing what it does, not how, is…', a: ['iteration', 'procedural abstraction', 'a logic error', 'input'], c: 1 }
-      ],
-      reflect: ['Which of the four question types is hardest for you, and how will you practice it?', 'Answers vary. Look for a named type and a concrete practice step.'],
-      E: { pics: [['✍️ A short written answer about your program is a written…', ['response', 'video', 'loop'], 0], ['🎯 An answer that names exact code parts is…', ['specific', 'vague', 'blurry'], 0]],
-        bank: ['purpose', 'expected', 'list', 'specific'], frames: [['The ___ is why the program exists.', 'purpose'], ['A test has an input and an ___ result.', 'expected'], ['A ___ stores many values under one name.', 'list'], ['Strong answers are ___.', 'specific']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which written response asks about errors and testing?","a":["Written Response 1","2(a)","2(b)","2(c)"],"c":2},
+    {"q":"Which sentence states a purpose?","a":["It displays a number.","It helps a student build a reading habit.","It has a FOR EACH loop.","It uses APPEND."],"c":1},
+    {"q":"The list is [10, 20]. What does countGoalDays(list, 20) return?","a":["0","1","2","20"],"c":1},
+    {"q":"Using a procedure by knowing what it does, not how, is…","a":["iteration","procedural abstraction","a logic error","input"],"c":1}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSPC : globalThis.CSPC);

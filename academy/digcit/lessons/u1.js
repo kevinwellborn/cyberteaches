@@ -5,7 +5,8 @@
 // Scenes: email, sms, chat ([name, text, me?]), browser, table, paper, note, post ({user, text, pic, likes, comments, ad}),
 // settings ({title, rows: [[label, on, note]]}). q/a/items text is raw HTML: write angle brackets only inside scenes or spot
 // lines (those are escaped).
-// teacher = the lesson plan, slides and classwork built by tools/teacher-resources/digcit-build.js.
+// teacher = removed here. The full lessons (with the teacher kit) are in tools/digcit/keys/lessons (git-ignored,
+// encrypted copy tools/digcit/lessons-src.enc.json). Edit those, then run node tools/lessons-split.js digcit.
 (function(DCT){
 DCT.lesson({
   id: '1.1', title: 'What Is a Digital Citizen?', tagline: 'Rights and responsibilities online, and the Safe, Kind, True check',
@@ -81,44 +82,12 @@ DCT.lesson({
       a: ['Only on social media', 'Only on school computers', 'Everywhere online: games, chats, video sites, school apps and more', 'Only when a teacher is watching'], c: 2,
       why: 'Digital citizenship applies in every online space, whether or not anyone is watching.' }
   ],
-  teacher: {
-    overview: 'Students learn that everyone online is a digital citizen with rights and responsibilities, just like in a town or a school. They connect online actions to real people, see how fast posts spread, and learn a simple routine to use all year: the Safe, Kind, True check before they post, comment or share. This lesson sets the class norms for the rest of the course.',
-    objectives: ['Define digital citizen and give examples of the online communities students belong to.', 'Tell apart rights and responsibilities online.', 'Explain why online words have real effects on real people.', 'Use the Safe, Kind, True check to decide whether to post or share something.'],
-    skills: [['Responsible use', 'decide whether an online action is safe, kind and true'], ['Online communities', 'name the rights and responsibilities of members of an online community'], ['Communication', 'reply respectfully in a group chat']],
-    csta: ['2-IC-20', '2-IC-23'], cte: ['8.0', '2.0', '9.0'],
-    wida: ['discuss rights and responsibilities with a partner using the sentence frames', 'explain orally why a post should or should not be shared', 'write one class rule for being a good digital citizen using "A good digital citizen ___."'],
-    warmup: { title: 'Where are you online?', scene: { note: 'List three places you go online.\nIt can be a game, an app, a website or a school tool.\nWho else is there?' },
-      prompt: 'Write your three places and share them with a partner. Are those places communities?', reveal: 'Every online place with other people is a community. That makes each of us a digital citizen.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Digital citizens', html: '<p>A <b>digital citizen</b> is anyone who uses technology and the internet.</p><p>Good digital citizens are <b>safe</b>, <b>kind</b> and <b>smart</b> online.</p>', note: 'Ask: is a 6th grader who only plays one online game a digital citizen? (Yes.)' },
-      { kicker: 'Rights and responsibilities', title: 'What we get and what we give', cards: [['Right: privacy', 'Keep your personal information to yourself'], ['Right: respect', 'Be treated well online'], ['Responsibility: kindness', 'Treat others with respect'], ['Responsibility: honesty', 'Check facts and give credit']], note: 'Have students give one more right and one more responsibility from their own lives.' },
-      { kicker: 'Real people', title: 'Online is real life', cards: [['Real people', 'There is a person behind every username'], ['Fast', 'A message can reach the whole school in seconds'], ['Lasting', 'Screenshots and shares can last for years'], ['Same rules', 'Treat people online the way you would in person']], note: 'Share a short (made-up) example of a joke that spread farther than the sender expected.' },
-      { kicker: 'Routine', title: 'The Safe, Kind, True check', cards: [['Safe?', 'No private information like an address or password'], ['Kind?', 'The people in it would be OK seeing it'], ['True?', 'You know it is true, not a rumor'], ['Not sure?', 'Then don\'t post it yet']], note: 'Post this check on the classroom wall. We will use it in every lesson.' }
-    ],
-    guided: { title: 'Safe, Kind, True?', items: [['A photo of your new puppy', 'OK to post: safe, kind and true'], ['"Lunch is canceled tomorrow!" (you heard it from someone)', 'Not yet: not sure it is true'], ['A video of a friend tripping, without asking', 'Not yet: not kind'], ['A picture of your house with the number showing', 'Not yet: not safe']] },
-    misconceptions: ['"Digital citizenship is only about social media." It is about every online space, including games, video sites and school apps.', '"If I delete it, it\'s gone." Others may have already shared or saved it.', '"It\'s only a joke, so it\'s fine." A joke can still hurt a real person, especially when many people see it.'],
-    career: 'Community managers, content moderators and trust and safety teams at game and app companies help keep online communities safe and respectful. Their whole job is digital citizenship.',
-    exit: { scene: { post: { user: '@mila_draws', text: 'Can\'t believe Sam got detention 😂 everybody share this!', likes: 12 } },
-      qs: ['Which part of the Safe, Kind, True check does this post fail?', 'Name one right you have online.', 'Name one responsibility you have online.'], a: 'Kind (and maybe True: it may be a rumor) · privacy, respect, learning, asking for help · be respectful, protect information, check facts, follow rules, give credit.' },
-    classwork: {
-      A: { title: 'Right or responsibility?', skill: 'Online communities', instr: 'Write whether each one is a right or a responsibility, then give an example from your own online life.', cols: ['Statement', 'Right or responsibility?', 'My example'],
-        rows: [['Being treated with respect', 'Right', 'Other players don\'t call me names in a game'], ['Checking facts before sharing', 'Responsibility', 'I look for a trusted source before I forward a story'], ['Keeping my address private', 'Right', 'I don\'t have to put where I live in my profile'],
-          ['Giving credit for someone else\'s drawing', 'Responsibility', 'I write the artist\'s name when I use their picture'], ['Following my school\'s device rules', 'Responsibility', 'I only use my school laptop for school work']] },
-      B: { title: 'Use the Safe, Kind, True check', skill: 'Responsible use', scene: { post: { user: '@team_rocket_fan', text: 'Our bus driver is the WORST. She drives bus 14 down Maple Road every morning at 7:10. Everyone go tell her!!', likes: 5 } },
-        qs: [['Check this post with Safe, Kind and True. Which parts fail? Explain each one.', 3, 'Safe: it shares a route, bus number and time, which tells strangers where students will be. Kind: it attacks a real person and asks others to bother her. True: "the WORST" is an opinion, and there is no proof of anything she did.'], ['Rewrite the post so it passes the check, or explain what the student should do instead.', 2, 'For example: don\'t post it. If there is a real problem, tell a parent or the school office. A kind post could be "Thanks to all the bus drivers who get us to school on time!"']] },
-      C: { title: 'What should they do?', skill: 'Communication', instr: 'Write what a good digital citizen would do and why.',
-        items: [['A friend sends you a funny but mean picture of a classmate and says "send it to everyone."', 'Don\'t send it. Tell the friend it\'s not cool, because it could hurt the classmate and spread fast.'], ['You see that a classmate left their account open on a shared tablet.', 'Sign them out without looking and let them know, because respecting privacy is a responsibility.'], ['Someone in a game chat asks which school you go to.', 'Don\'t tell them. Keep personal information private, and tell an adult if they keep asking.']] },
-      D: [
-        { q: 'Which of the following is a responsibility of a digital citizen?', a: ['Getting the most followers', 'Checking that information is true before sharing it', 'Answering every message right away', 'Playing online games every day'], c: 1 },
-        { q: 'Which question is part of the Safe, Kind, True check?', a: ['Is it funny?', 'Will it go viral?', 'Is it kind to the people in it?', 'Is it the newest app?'], c: 2 },
-        { q: 'Who is a digital citizen?', a: ['Only people with a social media account', 'Anyone who uses technology and the internet', 'Only adults', 'Only people who build apps'], c: 1 },
-        { q: 'A message you sent to one friend could be seen by many people. Why?', a: ['Messages delete themselves after one day', 'Others can screenshot, forward or share it', 'Only teachers can read messages', 'Apps never save messages'], c: 1 }
-      ],
-      reflect: ['Write one rule our class should follow online this year, and explain why it matters.', 'Answers vary. Look for a clear rule (for example, "Ask before you post someone\'s photo") with a reason tied to safety, kindness or truth.'],
-      E: { pics: [['🌐👥 Anyone who uses the internet is a…', ['digital citizen', 'robot', 'password'], 0], ['🤝 Treating people the way they want to be treated is…', ['respect', 'a rumor', 'a screenshot'], 0]],
-        bank: ['rumor', 'privacy', 'kind', 'responsibility'], frames: [['A story with no proof that people pass around is a ___.', 'rumor'], ['Keeping my address to myself protects my ___.', 'privacy'], ['Before I post, I ask: is it safe, ___ and true?', 'kind'], ['Checking facts before I share is my ___.', 'responsibility']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following is a responsibility of a digital citizen?","a":["Getting the most followers","Checking that information is true before sharing it","Answering every message right away","Playing online games every day"],"c":1},
+    {"q":"Which question is part of the Safe, Kind, True check?","a":["Is it funny?","Will it go viral?","Is it kind to the people in it?","Is it the newest app?"],"c":2},
+    {"q":"Who is a digital citizen?","a":["Only people with a social media account","Anyone who uses technology and the internet","Only adults","Only people who build apps"],"c":1},
+    {"q":"A message you sent to one friend could be seen by many people. Why?","a":["Messages delete themselves after one day","Others can screenshot, forward or share it","Only teachers can read messages","Apps never save messages"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '1.2', title: 'My Digital Footprint', tagline: 'The trail you leave online, who can see it, and how to make it positive',
@@ -190,44 +159,12 @@ DCT.lesson({
       no: { 0: 'Getting back at Alex adds to both of your footprints and can start a fight.' },
       why: 'Your footprint includes what others post about you. Ask privately and politely first. If Alex won\'t remove it, ask a trusted adult for help or report it in the app.' }
   ],
-  teacher: {
-    overview: 'Students learn that every action online adds to a digital footprint, made of active data they share on purpose and passive data that apps collect in the background. They see why posts can last and spread even after being deleted, who might look at a footprint in the future, and how to build a positive footprint that shows their skills and character.',
-    objectives: ['Define digital footprint and give examples.', 'Classify examples as active or passive footprints.', 'Explain why online information can be permanent and how it affects reputation.', 'Choose actions that build a positive footprint and clean up a negative one.'],
-    skills: [['Privacy', 'tell apart data you share on purpose and data collected about you'], ['Responsible use', 'predict how a post could affect your reputation later'], ['Self-management', 'review and clean up your own online presence']],
-    csta: ['2-IC-23', '2-IC-20'], cte: ['8.0', '2.0', '4.0'],
-    wida: ['sort footprint examples with a partner and explain using "This is active/passive because ___"', 'describe orally who might see a post in the future', 'write two sentences describing a positive post using the sentence frames'],
-    warmup: { title: 'What did you leave?', scene: { note: 'Think about yesterday.\nWhat did you do online?\nWhat information might an app have saved about you?' },
-      prompt: 'List everything you did online yesterday. Circle anything you shared on purpose.', reveal: 'The circled items are your active footprint. Everything else (searches, clicks, location) may still have been saved: that is your passive footprint.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Your digital footprint', html: '<p>A <b>digital footprint</b> is the trail of <b>data</b> you leave online: posts, likes, photos, searches, locations.</p><p>Like footprints in sand, it shows where you have been.</p>', note: 'Ask: can you go online without leaving a footprint? (Almost never.)' },
-      { kicker: 'Two kinds', title: 'Active and passive', cards: [['Active', 'Shared on purpose: posts, comments, photos, profiles'], ['Passive', 'Collected in the background: clicks, location, watch time'], ['Who uses it', 'Apps use passive data for ads and recommendations'], ['Both count', 'Both are part of your footprint']], note: 'Quick check: a like = active; a map app saving your route = passive.' },
-      { kicker: 'It lasts', title: 'Permanent and public', cards: [['Screenshots', 'Someone can save it before you delete it'], ['Shares', 'Posts spread beyond your friends'], ['Archives', 'Some sites keep copies of old pages'], ['Reputation', 'Coaches, colleges and bosses may look']], note: 'Ask: who might search for your name in five years?' },
-      { kicker: 'Take charge', title: 'Build a positive footprint', cards: [['Share what you make', 'Projects, art, things you learned'], ['Use the check', 'Safe, Kind, True before you post'], ['Respect others', 'Ask before posting someone\'s photo'], ['Clean up', 'Review old posts and remove what you don\'t want']], note: 'Students will plan one positive post in Part C of the classwork.' }
-    ],
-    guided: { title: 'Active or passive?', items: [['Uploading a dance video', 'Active'], ['A shopping site remembering what you looked at', 'Passive'], ['Writing a review of a game', 'Active'], ['Your phone saving where you took a photo', 'Passive']] },
-    misconceptions: ['"If I delete it, it\'s gone forever." Screenshots, shares and saved copies can keep it alive.', '"Only my friends can see my posts." Friends can share them, and settings can change.', '"I don\'t post, so I have no footprint." Passive data like searches and location is still collected.'],
-    career: 'Social media managers and online reputation specialists help people and companies build a positive online presence. Privacy engineers design apps that collect less data about their users.',
-    exit: { scene: { note: 'You search for a video game, watch two trailers,\nand then comment "can\'t wait!!" on one of them.' },
-      qs: ['Which part is an active footprint?', 'Which parts are passive footprints?', 'Name one way to build a positive footprint.'], a: 'The comment · the search and which trailers you watched (and for how long) · share something you made, help others, use the Safe, Kind, True check, ask before posting photos of others.' },
-    classwork: {
-      A: { title: 'Active or passive?', skill: 'Privacy', instr: 'Write whether each item is an active or passive footprint, and explain how you know.', cols: ['Online action', 'Active or passive?', 'How I know'],
-        rows: [['Posting a photo of your pet', 'Active', 'I chose to upload it'], ['A website saving which pages you clicked', 'Passive', 'The site recorded it in the background'], ['Commenting on a friend\'s video', 'Active', 'I typed the comment on purpose'],
-          ['A game recording how many hours you played', 'Passive', 'The game tracked it while I played'], ['Filling out your profile with a bio', 'Active', 'I typed the bio myself']] },
-      B: { title: 'Read the footprint', skill: 'Responsible use', scene: { post: { user: '@jett_skates', text: 'Took my dad\'s phone and posted from his account lol 😂 he has no idea\nAlso: skate park at 4 every day, come find me!', likes: 21, comments: [['@lia', 'dude 😂'], ['@marcos12', 'which skate park?']] } },
-        qs: [['List two problems with this post. Explain how each could hurt Jett\'s footprint or safety.', 3, 'Using his dad\'s account without asking is dishonest and hurts his reputation (and his dad\'s). Sharing where he will be every day at 4 tells strangers where to find him, which is not safe.'], ['How could Jett rewrite this post so it builds a positive footprint?', 2, 'For example: post from his own account, share a skate trick he learned or a photo of the ramp, and leave out where and when he will be there.']] },
-      C: { title: 'Plan a positive post', skill: 'Self-management', instr: 'Answer each question about your own positive post. You don\'t have to post it.',
-        items: [['What is something you made, learned or did to help someone that you are proud of?', 'Answers vary: a project, art, a sport, volunteering, helping family.'], ['Who might see this post in the future, and what would it show them about you?', 'Answers vary: a coach, teacher, college or boss would see skills, effort or kindness.'], ['Does your post pass the Safe, Kind, True check? Explain.', 'Answers vary: no private details, nobody is embarrassed, everything is true.']] },
-      D: [
-        { q: 'Which of the following is an example of a passive digital footprint?', a: ['A photo you post', 'A comment you write', 'An app recording your location in the background', 'A profile bio you type'], c: 2 },
-        { q: 'Why can a deleted post still cause problems?', a: ['Deleted posts come back after a week', 'Someone may have saved a screenshot or shared it', 'Deleting is against the rules', 'Only adults can delete posts'], c: 1 },
-        { q: 'Which post would most likely build a positive digital footprint?', a: ['A video of a science project you built', 'A joke about a classmate\'s clothes', 'A photo of a quiz answer key', 'A post saying you skipped class'], c: 0 },
-        { q: 'What is your reputation?', a: ['Your password', 'What other people think of you based on what they see and hear', 'The number of apps on your phone', 'Your username'], c: 1 }
-      ],
-      reflect: ['If someone searched your name or username today, what do you hope they would find? What could you do to make that true?', 'Answers vary. Look for a specific goal (for example, "my art") and an action (share projects, remove old posts, use the check).'],
-      E: { pics: [['👣💻 The trail of information you leave online is your…', ['digital footprint', 'password', 'avatar'], 0], ['📸📱 A saved picture of a phone screen is a…', ['screenshot', 'rumor', 'setting'], 0]],
-        bank: ['active', 'passive', 'reputation', 'permanent'], frames: [['A post I share on purpose is an ___ footprint.', 'active'], ['My location saved in the background is a ___ footprint.', 'passive'], ['What people think about me is my ___.', 'reputation'], ['Something that lasts a very long time is ___.', 'permanent']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which of the following is an example of a passive digital footprint?","a":["A photo you post","A comment you write","An app recording your location in the background","A profile bio you type"],"c":2},
+    {"q":"Why can a deleted post still cause problems?","a":["Deleted posts come back after a week","Someone may have saved a screenshot or shared it","Deleting is against the rules","Only adults can delete posts"],"c":1},
+    {"q":"Which post would most likely build a positive digital footprint?","a":["A video of a science project you built","A joke about a classmate's clothes","A photo of a quiz answer key","A post saying you skipped class"],"c":0},
+    {"q":"What is your reputation?","a":["Your password","What other people think of you based on what they see and hear","The number of apps on your phone","Your username"],"c":1}
+  ] } }
 });
 DCT.lesson({
   id: '1.3', title: 'Screen Time and Balance', tagline: 'Healthy habits, apps designed to keep you watching, and a balanced day',
@@ -302,44 +239,12 @@ DCT.lesson({
       a: ['"You\'re right, it\'s all your fault."', '"Apps are designed to be hard to stop. Turning off autoplay and using a timer can help."', '"Delete every app forever."', '"Scroll faster so you finish sooner."'], c: 1,
       why: 'Many apps are built by teams to keep people watching. Knowing that, Owen can use settings and timers to take back control.' }
   ],
-  teacher: {
-    overview: 'Students look at their own screen use and learn that not all screen time is equal: creating, learning and connecting are different from passive scrolling. They identify the attention design features apps use (autoplay, endless scroll, streaks, notifications, surprise rewards), recognize signs that screen time is out of balance, and make a personal plan using device settings, timers and screen-free times.',
-    objectives: ['Classify screen time as creating, learning, connecting or scrolling.', 'Identify design features that keep users on an app and explain why companies use them.', 'Recognize signs that screen time is out of balance.', 'Make a plan that uses settings, timers and routines to keep a balanced day.'],
-    skills: [['Technology and society', 'explain how app design affects the way people spend their time'], ['Wellness', 'recognize healthy and unhealthy technology habits'], ['Self-management', 'use device settings to control notifications and screen time']],
-    csta: ['2-IC-20', '2-IC-21'], cte: ['8.0', '4.0', '5.0'],
-    wida: ['describe your own screen time to a partner using "I use screens for ___"', 'explain orally how one design trick works', 'write a balance plan with three "To keep balance, I will ___" sentences'],
-    warmup: { title: 'My screen day', scene: { note: 'Yesterday, about how much time did you spend:\n• creating or learning on a screen?\n• connecting with people?\n• scrolling or watching without choosing?' },
-      prompt: 'Make a quick guess for each one. Which one was the biggest?', reveal: 'Many people are surprised by how much time goes to scrolling. Today we learn why, and what we can do about it.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Not all screen time is the same', cards: [['Creating', 'Making videos, art, code, stories'], ['Learning', 'Homework, research, new skills'], ['Connecting', 'Calls and games with people you know'], ['Scrolling', 'Watching whatever comes next']], note: 'Ask: which kind of screen time makes you feel best afterwards?' },
-      { kicker: 'Design', title: 'Apps built to keep you', cards: [['Autoplay', 'The next video starts by itself'], ['Endless scroll', 'The feed never ends'], ['Streaks', 'Fear of losing a count'], ['Notifications', 'Buzzes and red dots pull you back']], note: 'Free apps earn money from ads and time spent. That is why these features exist.' },
-      { kicker: 'Warning signs', title: 'Out of balance?', cards: [['Sleep', 'Staying up late, tired at school'], ['Skipping', 'Homework and chores left undone'], ['Feelings', 'Grumpy, anxious or left out after scrolling'], ['Body', 'Tired eyes, headaches, not moving']], note: 'Keep this non-judgmental. Everyone struggles with this, including adults.' },
-      { kicker: 'Take control', title: 'Tools for balance', cards: [['Settings', 'Turn off autoplay and extra notifications'], ['Bedtime', 'Charge the phone outside the bedroom'], ['Timers', 'Use a time reminder or screen time limits'], ['20-20-20', 'Every 20 minutes, look 20 feet away for 20 seconds']], note: 'If students have devices, show where the screen time and notification settings are.' }
-    ],
-    guided: { title: 'Trick or tool?', items: [['Autoplay', 'Trick: keeps you watching'], ['Do not disturb at bedtime', 'Tool: puts you in control'], ['A streak counter', 'Trick: fear of losing it'], ['A one-hour time reminder', 'Tool: helps you stop']] },
-    misconceptions: ['"All screen time is bad." Creating, learning and connecting can be great uses of screens. Balance is the goal.', '"If I can\'t stop, I just have bad willpower." Apps are designed by experts to be hard to put down.', '"Phones in bed help me fall asleep." Screen light and notifications usually make sleep worse.'],
-    career: 'User experience (UX) designers decide how apps look and behave. Ethical designers build features like time reminders that respect people\'s time and health.',
-    exit: { scene: { settings: { title: 'Settings', rows: [['Autoplay', true], ['Notifications at night', true], ['Screen time reminder', false]] } },
-      qs: ['Which setting would you change first, and why?', 'Name one design trick that keeps people on an app.', 'Name one sign that screen time is out of balance.'], a: 'Any change with a reason, for example turn off autoplay so videos don\'t keep starting · autoplay, endless scroll, streaks, notifications, surprise rewards · tired from staying up late, skipped homework, bad feelings, tired eyes or headaches.' },
-    classwork: {
-      A: { title: 'Trick or tool?', skill: 'Technology and society', instr: 'Decide if each feature is a trick to keep you on an app or a tool that helps you stay in control. Explain why.', cols: ['Feature', 'Trick or tool?', 'Why'],
-        rows: [['The next episode starts in 5 seconds', 'Trick', 'Autoplay keeps you watching without choosing'], ['A reminder after 1 hour of use', 'Tool', 'It helps you notice the time and decide'], ['A red dot showing 9 new messages', 'Trick', 'It pulls you back to check the app'],
-          ['Do not disturb from 9 pm to 7 am', 'Tool', 'It stops buzzes so you can sleep'], ['A daily prize for opening the app', 'Trick', 'Rewards make you come back every day']] },
-      B: { title: 'Fix the settings', skill: 'Self-management', scene: { settings: { title: 'Settings · Ana\'s phone', rows: [['Autoplay videos', true], ['Game notifications', true, 'Every 10 minutes'], ['Screen time limit', false], ['Phone charges', true, 'Next to her bed']] } },
-        qs: [['Ana is always tired at school and forgets her homework. Name two changes she should make and explain how each one helps.', 3, 'For example: turn off autoplay so videos don\'t keep playing; turn off or limit game notifications so they don\'t interrupt homework; turn on a screen time limit; charge the phone outside her bedroom so she sleeps better.'], ['Which change do you think would help her most? Why?', 2, 'Answers vary with a reason. Charging the phone outside the bedroom often helps most because it protects sleep.']] },
-      C: { title: 'My balance plan', skill: 'Wellness', instr: 'Write your own plan. Be specific.',
-        items: [['One setting I will change on a device I use:', 'Answers vary, for example turn off autoplay or notifications.'], ['One screen-free time in my day:', 'Answers vary, for example dinner or the hour before bed.'], ['One screen activity I want to do more of (creating, learning or connecting):', 'Answers vary, for example coding, drawing apps, calling a relative.']] },
-      D: [
-        { q: 'Which feature is designed mainly to keep people using an app longer?', a: ['A daily time limit', 'Autoplay', 'Do not disturb mode', 'A sleep reminder'], c: 1 },
-        { q: 'Which is a sign that screen time may be out of balance?', a: ['Video calling a grandparent', 'Using a timer', 'Staying up late on a phone and feeling tired at school', 'Researching for a project'], c: 2 },
-        { q: 'What does the 20-20-20 rule help with?', a: ['Resting your eyes', 'Getting more followers', 'Charging your battery', 'Typing faster'], c: 0 },
-        { q: 'Which screen activity is an example of creating?', a: ['Scrolling a feed', 'Watching autoplay videos', 'Making a stop-motion video', 'Checking notifications'], c: 2 }
-      ],
-      reflect: ['Which design trick pulls you in the most? What will you try this week to take back control?', 'Answers vary. Look for a named feature (autoplay, streaks, notifications, endless scroll) and a specific action.'],
-      E: { pics: [['🔔📱 A buzz or red dot from an app is a…', ['notification', 'footprint', 'rumor'], 0], ['⚖️ A healthy mix of activities in your day is…', ['balance', 'autoplay', 'a streak'], 0]],
-        bank: ['autoplay', 'streak', 'habit', 'sleep'], frames: [['The next video starts by itself because of ___.', 'autoplay'], ['A count of days in a row that you lose if you skip is a ___.', 'streak'], ['Something I do without thinking is a ___.', 'habit'], ['I charge my phone outside my room so I can ___.', 'sleep']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which feature is designed mainly to keep people using an app longer?","a":["A daily time limit","Autoplay","Do not disturb mode","A sleep reminder"],"c":1},
+    {"q":"Which is a sign that screen time may be out of balance?","a":["Video calling a grandparent","Using a timer","Staying up late on a phone and feeling tired at school","Researching for a project"],"c":2},
+    {"q":"What does the 20-20-20 rule help with?","a":["Resting your eyes","Getting more followers","Charging your battery","Typing faster"],"c":0},
+    {"q":"Which screen activity is an example of creating?","a":["Scrolling a feed","Watching autoplay videos","Making a stop-motion video","Checking notifications"],"c":2}
+  ] } }
 });
 DCT.lesson({
   id: '1.4', title: 'My Online Identity', tagline: 'Usernames, avatars and profiles that show who you are without giving away private details',
@@ -408,43 +313,11 @@ DCT.lesson({
       a: ['Keep everything as it is', 'Posts: friends only, messages: friends only, location: off', 'Turn location on for everyone', 'Let anyone message, but hide posts'], c: 1,
       why: 'Friends-only posts and messages keep strangers out, and turning off location stops the app from showing where you are.' }
   ],
-  teacher: {
-    overview: 'Students design a safe online identity. They learn what makes a username and avatar safe, decide which profile details are fine to share (interests, creations) and which must stay private (full name, school, address, birthday, schedule, passwords), and use privacy settings. They also learn that people online can pretend to be someone else, how to spot warning signs, and what to do about fake accounts.',
-    objectives: ['Create a username and avatar that do not reveal personal information.', 'Sort profile details into "OK to show" and "keep private."', 'Choose privacy settings that limit who can see and contact them.', 'Recognize warning signs that someone online is not who they say, and respond by blocking, reporting and telling a trusted adult.'],
-    skills: [['Privacy', 'decide which personal information to share and which to protect'], ['Online safety', 'recognize warning signs from strangers and respond safely'], ['Identity', 'present yourself online in a way that matches your values']],
-    csta: ['2-IC-23', '2-NI-05'], cte: ['8.0', '2.0', '5.0'],
-    wida: ['explain to a partner why a username is safe or not safe using "A safe username does not include ___"', 'describe orally what to do if someone pretends to be you', 'write a safe profile bio of 1 to 2 sentences'],
-    warmup: { title: 'Username detective', scene: { note: 'Here is a username: EmmaJ_2014_Houston\nWhat can you learn about this person from it?' },
-      prompt: 'Write everything a stranger could guess from this username.', reveal: 'Her first name, last initial, likely birth year (so her age) and her city. That is a lot of private information in one name!' },
-    teach: [
-      { kicker: 'Big idea', title: 'Your online identity', html: '<p>Your <b>online identity</b> is your username, avatar, bio and posts.</p><p>You choose what to share. Show your <b>interests</b>, not your <b>private details</b>.</p>', note: 'Ask: how is your online identity like your outfit? (You choose how you present yourself.)' },
-      { kicker: 'Names and pictures', title: 'Safe usernames and avatars', cards: [['No real name', 'Skip your full name and last name'], ['No numbers that tell', 'Skip birth year, age and street numbers'], ['No places', 'Skip your school and town'], ['Avatar', 'A character instead of your real photo']], note: 'Have students invent a safe username in 30 seconds and share it with a partner.' },
-      { kicker: 'Profiles', title: 'Show or hide?', cards: [['Show', 'Hobbies, favorites, things you made'], ['Hide', 'Full name, address, phone, school'], ['Hide', 'Birthday, passwords, daily schedule'], ['Settings', 'Private or friends only when you can']], note: 'Point out that a daily schedule ("at the park every day at 4") is private information too.' },
-      { kicker: 'Be careful', title: 'People can pretend', cards: [['Fake ages', 'A "13-year-old" could be an adult'], ['Warning signs', 'Asks for private info or to keep secrets'], ['Fake accounts', 'Someone uses another person\'s name or photo'], ['What to do', 'Stop, block, report, tell a trusted adult']], note: 'Keep this calm and practical. Most people online are fine, but students should know the warning signs.' }
-    ],
-    guided: { title: 'Safe or not safe?', items: [['Username: MoonlitMarker', 'Safe: no private details'], ['Username: TylerBrooks_Grade7', 'Not safe: full name and grade'], ['Bio: "I build Lego cities and love space"', 'Safe: interests only'], ['Bio: "Walk home on Elm St every day at 3:15"', 'Not safe: location and schedule']] },
-    misconceptions: ['"A private account means nothing can be seen." Friends can still screenshot or share, and some details (like your username and picture) may still be public.', '"I can tell if someone online is lying." People who pretend are often very good at it, which is why we watch for warning signs instead.', '"A fake account of me isn\'t a big deal." It can hurt your reputation. Report it and get help from an adult.'],
-    career: 'Identity and access management specialists in cybersecurity protect people\'s accounts and stop impostors. Trust and safety teams at apps remove fake accounts every day.',
-    exit: { scene: { note: 'Username idea: Marcus_Lakeview_2013' },
-      qs: ['What private information does this username show?', 'Write a safer username for Marcus.', 'Name one warning sign that someone online may not be who they say.'], a: 'His first name, probably his school or town (Lakeview) and his birth year · any username with no name, place or birth year, for example LakeSkater or BlueComet55 · asks for private details, asks to keep secrets from parents, wants to meet, offers gifts, pressures you.' },
-    classwork: {
-      A: { title: 'Show or keep private?', skill: 'Privacy', instr: 'Decide if each detail is OK to show in a public profile or should be kept private. Explain why.', cols: ['Profile detail', 'Show or keep private?', 'Why'],
-        rows: [['"I love drawing dragons"', 'Show', 'It is an interest and doesn\'t help anyone find me'], ['My school\'s name', 'Keep private', 'It tells strangers where I am every day'], ['A photo of my clay project', 'Show', 'It shows what I made, with no private details'],
-          ['My birthday with the year', 'Keep private', 'It shows my age and can be used to guess passwords or answers to security questions'], ['"Home alone every day after 3"', 'Keep private', 'It tells strangers my schedule and when I am alone']] },
-      B: { title: 'Fix the profile', skill: 'Identity', scene: { post: { user: 'SofiaRamirez_2013', pic: '📷 (real photo in a school sweatshirt)', text: 'Bio: Hi! I\'m Sofia, 7th grade at Hillcrest Middle. I live by the big library on Main St. I love soccer and making slime!', likes: 6 } },
-        qs: [['List four pieces of personal information in Sofia\'s profile that she should remove.', 3, 'Her full name (in the username), her birth year (2013), her school (Hillcrest Middle, also on the sweatshirt), her grade, and where she lives (by the library on Main St). The real photo also shows her face.'], ['Rewrite Sofia\'s username and bio so they are safe but still show who she is.', 2, 'For example: username SlimeStriker; bio "I love soccer and making slime!" with an avatar instead of the real photo.']] },
-      C: { title: 'What should they do?', skill: 'Online safety', instr: 'Write what the student should do and why.',
-        items: [['A new game friend says they are 12 and asks Ty for a photo of himself in his school uniform.', 'Say no, stop replying, block and tell a trusted adult. A school uniform shows his school, and the person may not be who they say.'], ['Jess finds an account using her name and photo that is posting mean comments.', 'Take screenshots for proof, report the fake account to the app, and tell a trusted adult.'], ['Dev wants a username that shows he loves basketball.', 'Use something like HoopsHero or DunkMaster88, with no name, age, school or town.']] },
-      D: [
-        { q: 'Which username is the safest?', a: ['EmmaWilson2012', 'Emma_CedarMiddle', 'CosmicCupcake', 'Emma_age13'], c: 2 },
-        { q: 'Which detail is OK to share in a public profile?', a: ['Your home address', 'Your favorite book', 'Your phone number', 'Your school name'], c: 1 },
-        { q: 'Someone you met in a game asks you to keep your chats a secret from your parents. What should you do?', a: ['Keep the secret', 'Give them your phone number instead', 'Stop replying, block them and tell a trusted adult', 'Ask them for their address'], c: 2 },
-        { q: 'What is an avatar?', a: ['A kind of virus', 'A character or picture that stands for you online', 'A password', 'A type of fake account'], c: 1 }
-      ],
-      reflect: ['Design your own safe online identity: write a username and a one-sentence bio, and explain why both are safe.', 'Answers vary. The username and bio should show interests only, with no full name, age, school, town or schedule.'],
-      E: { pics: [['🐼🎮 A cartoon character that stands for you in a game is an…', ['avatar', 'address', 'alarm'], 0], ['🏠📍 Your home address is…', ['personal information', 'a hobby', 'a username'], 0]],
-        bank: ['username', 'private', 'profile', 'report'], frames: [['The name I use on a game is my ___.', 'username'], ['My school name should stay ___.', 'private'], ['The page about me on an app is my ___.', 'profile'], ['If someone makes a fake account of me, I ___ it.', 'report']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which username is the safest?","a":["EmmaWilson2012","Emma_CedarMiddle","CosmicCupcake","Emma_age13"],"c":2},
+    {"q":"Which detail is OK to share in a public profile?","a":["Your home address","Your favorite book","Your phone number","Your school name"],"c":1},
+    {"q":"Someone you met in a game asks you to keep your chats a secret from your parents. What should you do?","a":["Keep the secret","Give them your phone number instead","Stop replying, block them and tell a trusted adult","Ask them for their address"],"c":2},
+    {"q":"What is an avatar?","a":["A kind of virus","A character or picture that stands for you online","A password","A type of fake account"],"c":1}
+  ] } }
 });
 })(typeof window !== "undefined" ? window.DCT : globalThis.DCT);

@@ -61,42 +61,12 @@ CSPC.lesson({
       a: ['x is 10, y is 15', 'x is 20, y is 25', 'x is 20, y is 20', 'x is 25, y is 20'], c: 1,
       why: 'x ← y makes x 20. Then y ← x + 5 makes y 25.' }
   ],
-  teacher: {
-    overview: 'Students learn that a variable is a named storage location holding one value at a time, and that assignment evaluates the right side and replaces what was stored. They practice the most tested AP skill in this unit: tracing code segments line by line with a trace table, including copying values between variables and swapping with a temporary variable.',
-    objectives: ['Explain what a variable is and choose meaningful names.', 'Identify number, string and Boolean values.', 'Read assignment statements with ← correctly.', 'Trace a code segment and state the final values of its variables.', 'Swap two values using a temporary variable.'],
-    skills: [['Code analysis', 'determine the result of code segments by tracing'], ['Algorithms and program development', 'represent a value with a variable'], ['Abstraction in program development', 'use meaningful names to manage complexity']],
-    csta: ['3A-AP-13', '3A-AP-16'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['read an assignment aloud as "___ gets ___"', 'explain a trace table to a partner using "after this line, ___ is ___"', 'label variables, values and data types on a code sample'],
-    warmup: { title: 'Scoreboard', scene: { note: 'A scoreboard shows HOME 12.\nThe home team scores 3 points.\nWhat does the scoreboard show now? What happened to the 12?' },
-      prompt: 'Write the new number and explain what happened to the old one.', reveal: 'It shows 15. The old value is replaced. A variable works like a scoreboard: one value at a time, and a new value erases the old one.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Variables', html: '<p>A <b>variable</b> is a named box that holds <b>one value</b>.</p><p>Values have types: <b>number</b>, <b>string</b>, <b>Boolean</b>, <b>list</b>.</p>', note: 'Ask for good and bad names for a variable that stores a temperature.' },
-      { kicker: 'The arrow', title: 'Assignment', cards: [['score ← 10', 'score gets 10'], ['Right side first', 'Evaluate, then store'], ['Replace', 'The old value is gone'], ['b ← a', 'Copies the value; not linked']], note: 'Stress that ← is not "equals". Act it out with two students holding number cards.' },
-      { kicker: 'AP skill', title: 'Trace tables', html: '<p>One row per line. One column per variable.</p><p>Write the values <b>after</b> each line runs.</p>', note: 'Trace the Learn page example together, then have pairs trace the swap bug.' },
-      { kicker: 'Classic', title: 'Swap with temp', cards: [['temp ← a', 'Save a'], ['a ← b', 'Overwrite a'], ['b ← temp', 'Use the saved value'], ['Why', 'Without temp a value is lost']], note: 'Use three cups and two colored tokens to show why the third cup is needed.' }
-    ],
-    guided: { title: 'What is the value?', items: [['n ← 6, then n ← n - 2', 'n is 4'], ['a ← 1, b ← a, a ← 9', 'b is 1'], ['x ← 2, x ← x * x, x ← x * x', 'x is 16'], ['name ← "Ada", name ← "Lin"', 'name is "Lin"']] },
-    misconceptions: ['"← means equals." It means store the value on the right in the variable on the left.', '"b ← a links the two variables." It copies the value once.', '"A variable remembers its old values." It holds only the most recent value.'],
-    career: 'Every programmer, from game developers to data scientists, uses variables to keep track of scores, prices, names and sensor readings.',
-    exit: { scene: { code: 'a ← 3\nb ← a + 4\na ← b\nDISPLAY(a)' }, qs: ['What is displayed?', 'What is the value of b at the end?', 'Write one line that adds 1 to a.'], a: '7 · 7 · a ← a + 1' },
-    classwork: {
-      A: { title: 'Trace table', skill: 'Code analysis', instr: 'Fill in the value of each variable after each line runs.', cols: ['Line', 'm', 'n'],
-        rows: [['m ← 4', '4', '(none)'], ['n ← m + 1', '4', '5'], ['m ← n * 2', '10', '5'], ['n ← m - n', '10', '5'], ['m ← m + n', '15', '5']] },
-      B: { title: 'Fix the swap', skill: 'Code analysis', scene: { code: '// Should swap the values of left and right\nleft ← 7\nright ← 2\nleft ← right\nright ← left' },
-        qs: [['What are left and right after this code runs? Why is that wrong?', 2, 'Both are 2. The 7 was overwritten before it was saved, so it is lost.'], ['Rewrite the last two lines (you may add lines) so the values are swapped.', 3, 'temp ← left, left ← right, right ← temp']] },
-      C: { title: 'What type?', skill: 'Algorithms and program development', instr: 'Write number, string or Boolean, and suggest a good variable name.',
-        items: [['The price of a movie ticket', 'Number, for example ticketPrice'], ['Whether a door is locked', 'Boolean, for example isLocked'], ['A student\'s last name', 'String, for example lastName']] },
-      D: [
-        { q: 'What is displayed? x ← 6, x ← x - 2, DISPLAY(x)', a: ['6', '4', '2', '-2'], c: 1 },
-        { q: 'After a ← 9, b ← a, a ← 1 run in order, what is the value of b?', a: ['1', '9', '10', '0'], c: 1 },
-        { q: 'Which best describes the statement count ← count + 1?', a: ['It checks whether count equals count + 1', 'It increases the value stored in count by 1', 'It creates a second variable', 'It causes an error'], c: 1 },
-        { q: 'Why is a temporary variable used when swapping two values?', a: ['To make the program faster', 'To save one value before it is overwritten', 'To change the data type', 'It is not needed'], c: 1 }
-      ],
-      reflect: ['Where in real life is one value replaced by a newer one, like a variable?', 'Answers vary: a scoreboard, a thermostat setting, a phone battery percentage.'],
-      E: { pics: [['📦 A named box that holds a value is a…', ['variable', 'loop', 'list'], 0], ['⬅️ In AP pseudocode, the arrow ← means…', ['store this value', 'is less than', 'go back'], 0]],
-        bank: ['variable', 'value', 'replaces', 'trace'], frames: [['A ___ has a name and holds data.', 'variable'], ['The number 7 is a ___.', 'value'], ['A new assignment ___ the old value.', 'replaces'], ['To ___ code, follow it line by line.', 'trace']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is displayed? x ← 6, x ← x - 2, DISPLAY(x)","a":["6","4","2","-2"],"c":1},
+    {"q":"After a ← 9, b ← a, a ← 1 run in order, what is the value of b?","a":["1","9","10","0"],"c":1},
+    {"q":"Which best describes the statement count ← count + 1?","a":["It checks whether count equals count + 1","It increases the value stored in count by 1","It creates a second variable","It causes an error"],"c":1},
+    {"q":"Why is a temporary variable used when swapping two values?","a":["To make the program faster","To save one value before it is overwritten","To change the data type","It is not needed"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.2', title: 'Data Abstraction', tagline: 'Lists, elements and indexes, and why lists make programs simpler',
@@ -153,41 +123,12 @@ CSPC.lesson({
       a: ['Add five more variables named student31 to student35', 'Store all names in one list and use indexes', 'Delete five students', 'Store all the names in one long string with no spaces'], c: 1,
       why: 'A single list works for 30, 35 or any number of students and lets the program process them with a loop.' }
   ],
-  teacher: {
-    overview: 'Students meet lists as their first data abstraction: many values under one name, each reached by an index. They read and assign elements using AP pseudocode (indexes start at 1), recognize out-of-bounds errors, and explain how lists manage complexity compared with many separate variables.',
-    objectives: ['Create a list and identify its elements and indexes.', 'Read and assign elements using index notation.', 'Recognize an index that is out of range.', 'Explain how a list manages complexity in a program.'],
-    skills: [['Abstraction in program development', 'explain how a list manages complexity'], ['Code analysis', 'trace code that reads and changes list elements'], ['Algorithms and program development', 'represent a collection of data with a list']],
-    csta: ['3A-AP-14', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['point to and name the element at an index: "the element at index ___ is ___"', 'compare a list with separate variables using "better because"', 'label index numbers above a list drawn on paper'],
-    warmup: { title: 'The class roster', scene: { note: 'Your teacher has 32 students.\nShould the gradebook program have 32 different variables?\nWhat if a new student joins?' },
-      prompt: 'Describe a better way to store all the names.', reveal: 'One list called roster. Each student is an element with an index. Adding a student does not need a new variable name.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Lists', html: '<p>A <b>list</b> holds many <b>elements</b> under one name.</p><p><code>scores ← [88, 92, 75]</code></p>', note: 'Line up five students holding values. The line is the list; each student is an element.' },
-      { kicker: 'Positions', title: 'Indexes start at 1', cards: [['scores[1]', 'First element'], ['scores[2] ← 95', 'Change the second'], ['Out of range', 'Index 0 or past the end = error'], ['Other languages', 'Often start at 0; AP starts at 1']], note: 'The AP exam reference sheet always uses index 1 first. Remind students often.' },
-      { kicker: 'Why', title: 'Data abstraction', cards: [['One name', 'Instead of many variables'], ['Any size', 'Works for 5 or 5,000 values'], ['Loops', 'Process every element'], ['Easier', 'To read, fix and change']], note: 'AP wording: "the list manages complexity because..." Have students practice finishing that sentence.' }
-    ],
-    guided: { title: 'What is it?', items: [['t ← [5, 10, 15]; t[2]', '10'], ['t[3] ← 1; t', '[5, 10, 1]'], ['t[4]', 'Error: out of range'], ['t[1] + t[2]', '15']] },
-    misconceptions: ['"The first index is 0." In AP pseudocode it is 1.', '"A list is one value." It is a collection; each element can be used on its own.', '"Lists are only for numbers." Lists can hold strings, Booleans and even other lists.'],
-    career: 'App developers store playlists, shopping carts, contact lists and high-score tables in lists and similar structures.',
-    exit: { scene: { code: 'f ← ["kiwi", "plum", "fig"]\nf[2] ← "pear"' }, qs: ['What is f[1]?', 'What is the list now?', 'Give one reason lists manage complexity.'], a: 'kiwi · ["kiwi", "pear", "fig"] · one name for many values, works with loops, or easy to change' },
-    classwork: {
-      A: { title: 'Index practice', skill: 'Code analysis', instr: 'The list is  team ← ["Ada", "Raj", "Mei", "Leo", "Zoe"]. Fill in the table.', cols: ['Expression', 'Value or result'],
-        rows: [['team[1]', 'Ada'], ['team[4]', 'Leo'], ['team[5]', 'Zoe'], ['team[6]', 'Error: out of range'], ['team[2] after team[2] ← "Sam"', 'Sam']] },
-      B: { title: 'Trace the list', skill: 'Code analysis', scene: { code: 'pts ← [2, 4, 6, 8]\npts[1] ← pts[4]\npts[4] ← pts[2] + pts[3]\nDISPLAY(pts)' },
-        qs: [['What is the list after the second line?', 1, '[8, 4, 6, 8]'], ['What is displayed? Show your work.', 2, '[8, 4, 6, 10], because pts[2] + pts[3] = 4 + 6 = 10 is stored at index 4.']] },
-      C: { title: 'List or separate variables?', skill: 'Abstraction in program development', instr: 'Choose and explain.',
-        items: [['The high temperature for each of 31 days', 'List: many values of the same kind.'], ['A player\'s name and the game\'s difficulty level', 'Separate variables: two different single values.'], ['Every item in an online shopping cart', 'List: the number of items changes.']] },
-      D: [
-        { q: 'vals ← [3, 6, 9, 12]. What is vals[2]?', a: ['3', '6', '9', '12'], c: 1 },
-        { q: 'A list has 5 elements. Which index causes an error in AP pseudocode?', a: ['1', '3', '5', '6'], c: 3 },
-        { q: 'Which best explains how a list manages complexity?', a: ['It makes each value smaller', 'It lets many values be stored and processed under one name', 'It hides bugs', 'It removes the need for variables'], c: 1 },
-        { q: 'n ← [1, 2, 3]; n[3] ← n[1]. What is the list?', a: ['[3, 2, 1]', '[1, 2, 1]', '[1, 2, 3]', '[3, 2, 3]'], c: 1 }
-      ],
-      reflect: ['Name three lists you use in everyday apps.', 'Answers vary: playlists, contacts, messages, to-do items, search results.'],
-      E: { pics: [['📋 Many values under one name is a…', ['list', 'bit', 'loop'], 0], ['1️⃣ In AP pseudocode the first index is…', ['1', '0', '10'], 0]],
-        bank: ['list', 'element', 'index', 'one'], frames: [['A ___ stores many values.', 'list'], ['Each value in a list is an ___.', 'element'], ['The position of a value is its ___.', 'index'], ['AP lists start at index ___.', 'one']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"vals ← [3, 6, 9, 12]. What is vals[2]?","a":["3","6","9","12"],"c":1},
+    {"q":"A list has 5 elements. Which index causes an error in AP pseudocode?","a":["1","3","5","6"],"c":3},
+    {"q":"Which best explains how a list manages complexity?","a":["It makes each value smaller","It lets many values be stored and processed under one name","It hides bugs","It removes the need for variables"],"c":1},
+    {"q":"n ← [1, 2, 3]; n[3] ← n[1]. What is the list?","a":["[3, 2, 1]","[1, 2, 1]","[1, 2, 3]","[3, 2, 3]"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.3', title: 'Mathematical Expressions', tagline: 'Arithmetic, MOD, order of operations, and sequencing',
@@ -242,41 +183,12 @@ CSPC.lesson({
     { t: 'mc', scene: { code: 'result ← 3 + 18 MOD 4 * 2' }, q: 'AP-style: What value is assigned to result?', a: ['2', '5', '7', '10'], c: 2,
       why: 'MOD and * have the same priority, done left to right: 18 MOD 4 = 2, then 2 * 2 = 4, then 3 + 4 = 7.' }
   ],
-  teacher: {
-    overview: 'Students define an algorithm and its three building blocks, then focus on sequencing and arithmetic. They evaluate expressions with + - * / and MOD, apply order of operations (MOD has the same priority as multiplication and division), and see how reordering statements changes results.',
-    objectives: ['Define algorithm, sequencing, selection and iteration.', 'Evaluate expressions with arithmetic operators and MOD.', 'Apply order of operations, including parentheses.', 'Explain how the order of statements affects a result.', 'Use MOD to test for even numbers and to find leftovers.'],
-    skills: [['Code analysis', 'evaluate expressions that use arithmetic operators'], ['Algorithms and program development', 'express an algorithm that uses sequencing'], ['Computational solution design', 'choose MOD to solve remainder problems']],
-    csta: ['3A-AP-13', '3A-AP-15'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['say each step aloud: "first ___, then ___"', 'use the frame "___ MOD ___ is ___ because ___"', 'match operator symbols to words (times, divided by, remainder)'],
-    warmup: { title: 'Sharing pizza', scene: { note: '14 slices of pizza.\n4 friends share them equally.\nHow many slices does each friend get? How many are left over?' },
-      prompt: 'Write both answers.', reveal: 'Each gets 3 and 2 are left over. The leftover is 14 MOD 4 = 2.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Algorithms', cards: [['Algorithm', 'A finite set of steps'], ['Sequencing', 'Steps in order'], ['Selection', 'Choose a path'], ['Iteration', 'Repeat steps']], note: 'Every algorithm can be built from these three. Today is sequencing.' },
-      { kicker: 'Operators', title: 'Arithmetic and MOD', cards: [['+ - * /', 'The usual math'], ['a MOD b', 'Remainder of a ÷ b'], ['Even?', 'n MOD 2 = 0'], ['Small MOD big', '3 MOD 10 = 3']], note: 'Do several MOD problems aloud. Small MOD big surprises students.' },
-      { kicker: 'Rules', title: 'Order of operations', html: '<p>1. Parentheses</p><p>2. <code>*</code> <code>/</code> <code>MOD</code>, left to right</p><p>3. <code>+</code> <code>-</code>, left to right</p>', note: 'Evaluate 3 + 18 MOD 4 * 2 step by step on the board.' }
-    ],
-    guided: { title: 'Evaluate', items: [['22 MOD 5', '2'], ['6 + 4 / 2', '8'], ['(6 + 4) / 2', '5'], ['5 MOD 9', '5']] },
-    misconceptions: ['"MOD is the same as division." MOD gives the remainder, not the quotient.', '"Do math left to right always." Multiplication, division and MOD come before addition and subtraction.', '"3 MOD 10 is 0." A smaller number MOD a bigger number is the smaller number.'],
-    career: 'Game programmers use MOD to wrap a character around the screen, and finance developers rely on correct order of operations in every formula.',
-    exit: { scene: { code: 'n ← 23\nr ← n MOD 5\nq ← (n - r) / 5' }, qs: ['What is r?', 'What is q?', 'Is 23 even? Write the MOD test you would use.'], a: '3 · 4 · No; 23 MOD 2 = 1, not 0' },
-    classwork: {
-      A: { title: 'Evaluate', skill: 'Code analysis', instr: 'Write the value of each expression.', cols: ['Expression', 'Value'],
-        rows: [['19 MOD 4', '3'], ['5 + 3 * 3', '14'], ['(5 + 3) * 3', '24'], ['4 MOD 9', '4'], ['20 - 12 / 4', '17']] },
-      B: { title: 'Order matters', skill: 'Code analysis', scene: { code: 'n ← 4\nn ← n + 6\nn ← n * 3\nDISPLAY(n)' },
-        qs: [['What is displayed?', 1, '30'], ['Swap lines 2 and 3. What is displayed now, and why is it different?', 2, '18, because 4 * 3 = 12 and then 12 + 6 = 18. The steps happen in a different sequence.']] },
-      C: { title: 'Use MOD', skill: 'Computational solution design', instr: 'Write an expression with MOD for each task.',
-        items: [['Check whether n is odd', 'n MOD 2 = 1'], ['The last digit of a whole number n', 'n MOD 10'], ['Seconds left over after whole minutes in s seconds', 's MOD 60']] },
-      D: [
-        { q: 'What is 26 MOD 6?', a: ['2', '4', '6', '20'], c: 0 },
-        { q: 'What is the value of 8 - 2 * 3?', a: ['18', '2', '6', '-2'], c: 1 },
-        { q: 'Which describes sequencing?', a: ['Repeating steps', 'Choosing between two paths', 'Running statements in the order they are written', 'Storing a list'], c: 2 },
-        { q: 'Which expression is true when the number n is a multiple of 5?', a: ['n MOD 5 = 0', 'n MOD 5 = 5', 'n / 5 = 0', 'n MOD 2 = 0'], c: 0 }
-      ],
-      reflect: ['Describe a real situation where you care about the remainder, not the quotient.', 'Answers vary: leftover seats, days of the week, splitting items into teams.'],
-      E: { pics: [['➗ The remainder after division is found with…', ['MOD', 'ADD', 'LIST'], 0], ['( ) What is evaluated first?', ['parentheses', 'addition', 'nothing'], 0]],
-        bank: ['remainder', 'order', 'algorithm', 'first'], frames: [['MOD gives the ___.', 'remainder'], ['Statements run in ___.', 'order'], ['An ___ is a set of steps.', 'algorithm'], ['Parentheses are done ___.', 'first']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is 26 MOD 6?","a":["2","4","6","20"],"c":0},
+    {"q":"What is the value of 8 - 2 * 3?","a":["18","2","6","-2"],"c":1},
+    {"q":"Which describes sequencing?","a":["Repeating steps","Choosing between two paths","Running statements in the order they are written","Storing a list"],"c":2},
+    {"q":"Which expression is true when the number n is a multiple of 5?","a":["n MOD 5 = 0","n MOD 5 = 5","n / 5 = 0","n MOD 2 = 0"],"c":0}
+  ] } }
 });
 CSPC.lesson({
   id: '3.4', title: 'Strings', tagline: 'Joining text, taking pieces of text, and string length',
@@ -333,41 +245,12 @@ CSPC.lesson({
       a: ['Concat("ra", Reverse("dar"))', 'Concat("rad", Reverse("ra"))', 'Concat(Reverse("rad"), "ar")', 'Reverse(Concat("ar", "rad"))'], c: 1,
       why: 'Reverse("ra") is "ar". "rad" followed by "ar" is "radar". Check the others the same way: they give "rarad", "darar" and "darra".' }
   ],
-  teacher: {
-    overview: 'Students work with strings as ordered sequences of characters. They join strings with concatenation, extract parts with substrings, and count characters with length, using procedures that are defined in the question just as the AP exam does. They also separate text digits from numbers.',
-    objectives: ['Describe a string as an ordered sequence of characters.', 'Predict the result of concatenating strings.', 'Find a substring given a start position and a length.', 'Find the length of a string, counting spaces.', 'Distinguish a string of digits from a number.'],
-    skills: [['Code analysis', 'determine the result of string operations'], ['Algorithms and program development', 'build new strings from existing ones'], ['Abstraction in program development', 'use string procedures from their descriptions']],
-    csta: ['3A-AP-13', '3A-AP-17'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['spell out a string character by character, naming each position', 'use the frame "Joining ___ and ___ gives ___"', 'underline substrings in printed words'],
-    warmup: { title: 'Username maker', scene: { note: 'Your school makes usernames like this:\nfirst letter of first name + last name + graduation year\nMaria Lopez, 2028 → mlopez2028' },
-      prompt: 'Write the username for yourself and one friend. What steps did you follow?', reveal: 'You took a piece of one string (a substring) and joined pieces together (concatenation). Programs do exactly this.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Strings', html: '<p>A <b>string</b> is characters in order, inside quotes.</p><p>Spaces and digits count as characters.</p>', note: 'Count the characters in "AP CSP" together.' },
-      { kicker: 'Join', title: 'Concatenation', cards: [['CONCAT("sun", "set")', '"sunset"'], ['No free spaces', 'Add " " yourself'], ['Order matters', 'CONCAT(b, a) is different'], ['"4" and "5"', '"45", not 9']], note: 'Have students predict before each reveal.' },
-      { kicker: 'Take apart', title: 'Substring and length', cards: [['LEN("code")', '4'], ['SUBSTRING("computer", 4, 3)', '"put"'], ['Positions', 'Start at 1'], ['On the exam', 'Read the procedure description']], note: 'The AP exam defines string procedures in each question. Teach students to underline what the parameters mean.' }
-    ],
-    guided: { title: 'What is the result?', items: [['CONCAT("foot", "ball")', 'football'], ['LEN("a b")', '3'], ['SUBSTRING("planet", 1, 4)', 'plan'], ['CONCAT("1", "1")', '11 (a string)']] },
-    misconceptions: ['"Concatenation adds a space." It joins exactly what you give it.', '"Spaces do not count." A space is a character.', '"\"12\" + \"3\" is 15." Strings are joined, not added.'],
-    career: 'Web developers build messages, URLs and usernames from strings, and security analysts search text logs for suspicious substrings.',
-    exit: { scene: { code: 'w ← "classroom"\nDISPLAY(SUBSTRING(w, 6, 4))\nDISPLAY(LEN(w))' }, qs: ['What is the first thing displayed?', 'What is the second?', 'Write a CONCAT that makes "homework" from two strings.'], a: 'room · 9 · CONCAT("home", "work")' },
-    classwork: {
-      A: { title: 'String results', skill: 'Code analysis', instr: 'SUBSTRING(str, start, length) starts at position 1. Write each result.', cols: ['Expression', 'Result'],
-        rows: [['CONCAT("rain", "bow")', 'rainbow'], ['LEN("New York")', '8'], ['SUBSTRING("science", 1, 3)', 'sci'], ['SUBSTRING("science", 4, 4)', 'ence'], ['CONCAT("2", "0")', '20 (a string)']] },
-      B: { title: 'Build a username', skill: 'Algorithms and program development', scene: { code: 'first ← "Jordan"\nlast ← "Nguyen"\nyear ← "27"\nuser ← CONCAT(SUBSTRING(first, 1, 1), last)\nuser ← CONCAT(user, year)\nDISPLAY(user)' },
-        qs: [['What is displayed?', 1, 'JNguyen27'], ['Change the code so the username uses the first 3 letters of the last name instead of the whole last name. What would it display?', 3, 'Use SUBSTRING(last, 1, 3) in place of last. It displays JNgu27.']] },
-      C: { title: 'Fix it', skill: 'Code analysis', instr: 'Explain the bug and the fix.',
-        items: [['CONCAT("Hello", "world") shows Helloworld.', 'No space was included. Use "Hello " or add " " between them.'], ['A program adds "5" and "6" and gets 56.', 'They are strings, so they were joined. Use the numbers 5 and 6 to get 11.'], ['LEN("go team") is expected to be 6.', 'The space counts; the length is 7.']] },
-      D: [
-        { q: 'What does CONCAT("data", "base") produce?', a: ['data base', 'database', 'basedata', 'data+base'], c: 1 },
-        { q: 'What is LEN("hi mom")?', a: ['4', '5', '6', '2'], c: 2 },
-        { q: 'SUBSTRING(str, start, length) starts counting at 1. What is SUBSTRING("program", 4, 4)?', a: ['prog', 'gram', 'ogra', 'ram'], c: 1 },
-        { q: 'Which value is a string?', a: ['15', '"15"', '1.5', 'true'], c: 1 }
-      ],
-      reflect: ['Where have you seen a program build a message with your name in it?', 'Answers vary: welcome messages, emails, game greetings. The program concatenates stored text with the name.'],
-      E: { pics: [['🔤 Text inside quotes is a…', ['string', 'number', 'loop'], 0], ['🔗 Joining two strings is…', ['concatenation', 'division', 'sorting'], 0]],
-        bank: ['string', 'join', 'substring', 'length'], frames: [['A ___ is a sequence of characters.', 'string'], ['To concatenate means to ___ strings.', 'join'], ['A ___ is part of a string.', 'substring'], ['The ___ is the number of characters.', 'length']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What does CONCAT(\"data\", \"base\") produce?","a":["data base","database","basedata","data+base"],"c":1},
+    {"q":"What is LEN(\"hi mom\")?","a":["4","5","6","2"],"c":2},
+    {"q":"SUBSTRING(str, start, length) starts counting at 1. What is SUBSTRING(\"program\", 4, 4)?","a":["prog","gram","ogra","ram"],"c":1},
+    {"q":"Which value is a string?","a":["15","\"15\"","1.5","true"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.5', title: 'Boolean Expressions', tagline: 'True or false: comparisons, NOT, AND and OR',
@@ -428,41 +311,12 @@ CSPC.lesson({
       a: ['member AND (total > 100) AND holiday', 'member OR ((total > 100) AND holiday)', '(member OR (total > 100)) AND holiday', 'member OR (total > 100) OR holiday'], c: 1,
       why: 'Being a member is enough on its own (OR). The other way needs both a large total and a holiday (AND), grouped in parentheses.' }
   ],
-  teacher: {
-    overview: 'Students evaluate Boolean expressions built from relational operators and the logical operators NOT, AND and OR. They use truth tables, translate everyday rules such as "at least" and "both" into expressions, and practice equivalent forms like NOT (x > 5) and x ≤ 5.',
-    objectives: ['Evaluate comparisons with =, ≠, >, <, ≥ and ≤.', 'Evaluate expressions with NOT, AND and OR.', 'Complete a truth table for AND and OR.', 'Translate a rule in words into a Boolean expression.', 'Recognize equivalent Boolean expressions.'],
-    skills: [['Code analysis', 'evaluate Boolean expressions'], ['Algorithms and program development', 'write conditions for a rule'], ['Computational solution design', 'translate requirements into logic']],
-    csta: ['3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['state rules with "both ... and ..." or "either ... or ..."', 'use the frame "___ is true because ___"', 'complete a truth table with a partner'],
-    warmup: { title: 'Stand up if...', scene: { note: 'Stand up if you are wearing blue AND you have a pencil.\nStand up if you are wearing blue OR you have a pencil.' },
-      prompt: 'Which rule made more people stand? Why?', reveal: 'OR is true for more people because only one part needs to be true. AND needs both.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Boolean expressions', html: '<p>A <b>Boolean expression</b> is <b>true</b> or <b>false</b>.</p><p>Comparisons: <code>= ≠ &gt; &lt; ≥ ≤</code></p>', note: 'Remind students: = compares, ← assigns.' },
-      { kicker: 'Logic', title: 'NOT, AND, OR', cards: [['NOT', 'Flips the value'], ['AND', 'Both must be true'], ['OR', 'At least one is true'], ['Parentheses', 'Make the grouping clear']], note: 'Build the truth table with students supplying each row.' },
-      { kicker: 'Words to logic', title: 'Translate rules', cards: [['"at least 13"', 'age ≥ 13'], ['"under 5"', 'n < 5'], ['"both"', 'AND'], ['"either"', 'OR']], note: 'Boundary words ("at least", "more than", "no more than") are where AP mistakes happen.' }
-    ],
-    guided: { title: 'True or false?', items: [['(4 > 1) AND (2 > 3)', 'false'], ['(4 > 1) OR (2 > 3)', 'true'], ['NOT (3 = 3)', 'false'], ['(6 ≥ 6) AND (NOT false)', 'true']] },
-    misconceptions: ['"OR means only one side is true." OR is also true when both are true.', '"NOT (x > 5) means x < 5." It means x ≤ 5.', '"= stores a value." In AP pseudocode = compares; ← stores.'],
-    career: 'Search engines, spam filters and security rules all rely on Boolean logic: "from a contact AND not marked as spam".',
-    exit: { scene: { code: 'age ← 16\nlicense ← false' }, qs: ['(age ≥ 16) AND license', '(age ≥ 16) OR license', 'NOT license'], a: 'false · true · true' },
-    classwork: {
-      A: { title: 'Truth table', skill: 'Code analysis', instr: 'Complete the table.', cols: ['A', 'B', 'A AND B', 'A OR B', 'NOT A'],
-        rows: [['true', 'true', 'true', 'true', 'false'], ['true', 'false', 'false', 'true', 'false'], ['false', 'true', 'false', 'true', 'true'], ['false', 'false', 'false', 'false', 'true']] },
-      B: { title: 'Evaluate with values', skill: 'Code analysis', scene: { code: 'n ← 14\nlimit ← 10\ndone ← false' },
-        qs: [['Evaluate (n > limit) AND (NOT done). Show each part.', 2, 'n > limit is true, NOT done is true, so the result is true.'], ['Evaluate (n MOD 2 = 1) OR done. Show each part.', 2, 'n MOD 2 is 0, so the first part is false. done is false. false OR false is false.']] },
-      C: { title: 'Write the expression', skill: 'Algorithms and program development', instr: 'Write a Boolean expression for each rule.',
-        items: [['A student is on the honor roll when gpa is at least 3.5.', 'gpa ≥ 3.5'], ['A user can log in when the password is correct and the account is not locked.', 'passwordOK AND (NOT locked)'], ['Shipping is free for members or for orders over 50 dollars.', 'member OR (total > 50)']] },
-      D: [
-        { q: 'What is the value of (3 < 5) AND (5 < 3)?', a: ['true', 'false', '3', '5'], c: 1 },
-        { q: 'What is the value of NOT (2 = 2)?', a: ['true', 'false', '2', '0'], c: 1 },
-        { q: 'Which expression is true when x is 10?', a: ['x > 10', 'x ≠ 10', 'x ≥ 10', 'x < 10'], c: 2 },
-        { q: 'A OR B is false when:', a: ['A is true and B is false', 'both are true', 'both are false', 'A is false and B is true'], c: 2 }
-      ],
-      reflect: ['Write a rule from your school or home that uses AND or OR.', 'Answers vary, for example: you may leave early if you have a note AND a parent signs you out.'],
-      E: { pics: [['✅❌ A value that is true or false is a…', ['Boolean', 'string', 'list'], 0], ['🤝 Both sides must be true for…', ['AND', 'OR', 'NOT'], 0]],
-        bank: ['true', 'both', 'one', 'flips'], frames: [['7 > 2 is ___.', 'true'], ['AND needs ___ sides to be true.', 'both'], ['OR needs at least ___ side to be true.', 'one'], ['NOT ___ the value.', 'flips']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is the value of (3 < 5) AND (5 < 3)?","a":["true","false","3","5"],"c":1},
+    {"q":"What is the value of NOT (2 = 2)?","a":["true","false","2","0"],"c":1},
+    {"q":"Which expression is true when x is 10?","a":["x > 10","x ≠ 10","x ≥ 10","x < 10"],"c":2},
+    {"q":"A OR B is false when:","a":["A is true and B is false","both are true","both are false","A is false and B is true"],"c":2}
+  ] } }
 });
 CSPC.lesson({
   id: '3.6', title: 'Conditionals', tagline: 'Selection: IF and IF-ELSE make programs choose',
@@ -518,41 +372,12 @@ CSPC.lesson({
     { t: 'mc', scene: { code: 'x ← 5\nIF (x > 3)\n{\n   x ← x + 4\n}\nELSE\n{\n   x ← x - 4\n}\nIF (x > 8)\n{\n   x ← 0\n}\nDISPLAY(x)' }, q: 'AP-style: What is displayed when this code segment runs?', a: ['0', '1', '5', '9'], c: 0,
       why: '5 > 3 is true, so x becomes 9. Then 9 > 8 is true, so x becomes 0.' }
   ],
-  teacher: {
-    overview: 'Students use selection to make programs choose. They write and trace IF and IF-ELSE statements in AP pseudocode, learn that IF-ELSE runs exactly one block while separate IFs are each evaluated, and use boundary values to test conditions.',
-    objectives: ['Explain selection and identify the condition in a conditional.', 'Trace an IF statement and an IF-ELSE statement.', 'Explain the difference between IF-ELSE and two separate IFs.', 'Write a conditional for a rule given in words.', 'Choose boundary test values for a condition.'],
-    skills: [['Code analysis', 'determine the result of conditionals'], ['Algorithms and program development', 'express an algorithm that uses selection'], ['Code analysis', 'identify test cases that reveal errors']],
-    csta: ['3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['say conditionals aloud as "if ___, then ___; otherwise ___"', 'point to the block that runs for a given value', 'write a rule from daily life as an IF-ELSE'],
-    warmup: { title: 'Everyday if', scene: { note: 'IF it is raining, take an umbrella.\nOTHERWISE, wear sunglasses.' },
-      prompt: 'Write two more if / otherwise rules from your day.', reveal: 'Each rule has a condition and two paths. Programs make choices the same way with IF and ELSE.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Selection', html: '<p><b>Selection</b>: the program chooses a path using a <b>condition</b> (a Boolean expression).</p>', note: 'Connect to the previous lesson: conditions are Boolean expressions.' },
-      { kicker: 'One path', title: 'IF', cards: [['True', 'Run the block'], ['False', 'Skip the block'], ['After', 'Keep going with the next line'], ['Braces', 'Show what is inside']], note: 'Trace the jacket example with 58 and with 75.' },
-      { kicker: 'Two paths', title: 'IF-ELSE', cards: [['True', 'First block only'], ['False', 'ELSE block only'], ['Exactly one', 'Never both, never neither'], ['Two IFs', 'Each one is checked']], note: 'Contrast IF-ELSE with two separate IFs using the x ← 12 example.' }
-    ],
-    guided: { title: 'What is displayed?', items: [['x is 3: IF (x > 2) display "A"', 'A'], ['x is 2: IF (x > 2) display "A" ELSE display "B"', 'B'], ['n is 10: IF (n MOD 5 = 0) display "five"', 'five'], ['s is 59: IF (s ≥ 60) display "pass" ELSE display "retry"', 'retry']] },
-    misconceptions: ['"ELSE needs its own condition." ELSE runs whenever the IF condition is false.', '"Two IFs work the same as IF-ELSE." Both IF blocks can run.', '"Code after the IF is part of it." Only the statements inside the braces belong to the block.'],
-    career: 'Every app uses conditionals: a banking app checks IF the balance is enough, and a game checks IF the player touched the goal.',
-    exit: { scene: { code: 'k ← 8\nIF (k > 5)\n{\n   k ← k + 2\n}\nELSE\n{\n   k ← k - 2\n}\nDISPLAY(k)' }, qs: ['What is displayed?', 'What would be displayed if k started at 5?', 'How many blocks of an IF-ELSE run?'], a: '10 · 3 · exactly one' },
-    classwork: {
-      A: { title: 'Which block runs?', skill: 'Code analysis', instr: 'The code is: IF (speed > 65) { DISPLAY("Slow down") } ELSE { DISPLAY("OK") }. Fill in the table.', cols: ['speed', 'Condition true or false?', 'Displayed'],
-        rows: [['70', 'true', 'Slow down'], ['65', 'false', 'OK'], ['30', 'false', 'OK'], ['66', 'true', 'Slow down'], ['0', 'false', 'OK']] },
-      B: { title: 'Trace it', skill: 'Code analysis', scene: { code: 'bal ← 20\ncost ← 25\nIF (bal ≥ cost)\n{\n   bal ← bal - cost\n   DISPLAY("Bought")\n}\nELSE\n{\n   DISPLAY("Need more money")\n}\nDISPLAY(bal)' },
-        qs: [['What is displayed? Explain.', 2, 'Need more money, then 20. 20 ≥ 25 is false, so the ELSE block runs and bal does not change.'], ['What is displayed if bal starts at 40?', 2, 'Bought, then 15.']] },
-      C: { title: 'Write the conditional', skill: 'Algorithms and program development', instr: 'Write an IF or IF-ELSE in pseudocode.',
-        items: [['Display "Hot" when temp is above 85.', 'IF (temp > 85) { DISPLAY("Hot") }'], ['Display "Even" or "Odd" for a number n.', 'IF (n MOD 2 = 0) { DISPLAY("Even") } ELSE { DISPLAY("Odd") }'], ['Add 10 bonus points when lives equals 3.', 'IF (lives = 3) { points ← points + 10 }']] },
-      D: [
-        { q: 'x is 4. IF (x > 4) { DISPLAY("A") } ELSE { DISPLAY("B") }. What is displayed?', a: ['A', 'B', 'A and B', 'Nothing'], c: 1 },
-        { q: 'When does the ELSE block of an IF-ELSE statement run?', a: ['Always', 'When the condition is true', 'When the condition is false', 'Never'], c: 2 },
-        { q: 'y is 10. IF (y ≥ 10) { y ← y + 1 }  IF (y > 10) { y ← y * 2 }. What is y?', a: ['10', '11', '20', '22'], c: 3 },
-        { q: 'A condition in an IF statement must evaluate to what kind of value?', a: ['A number', 'A string', 'A Boolean', 'A list'], c: 2 }
-      ],
-      reflect: ['Describe a decision an app you use must make with an IF.', 'Answers vary: IF the password matches, IF the battery is low, IF a message is unread.'],
-      E: { pics: [['🔀 Choosing a path in a program is called…', ['selection', 'iteration', 'a list'], 0], ['❌ The block that runs when the condition is false is…', ['ELSE', 'IF', 'DISPLAY'], 0]],
-        bank: ['true', 'false', 'condition', 'one'], frames: [['The IF block runs when the condition is ___.', 'true'], ['The ELSE block runs when the condition is ___.', 'false'], ['A ___ is a Boolean expression.', 'condition'], ['IF-ELSE runs exactly ___ block.', 'one']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"x is 4. IF (x > 4) { DISPLAY(\"A\") } ELSE { DISPLAY(\"B\") }. What is displayed?","a":["A","B","A and B","Nothing"],"c":1},
+    {"q":"When does the ELSE block of an IF-ELSE statement run?","a":["Always","When the condition is true","When the condition is false","Never"],"c":2},
+    {"q":"y is 10. IF (y ≥ 10) { y ← y + 1 }  IF (y > 10) { y ← y * 2 }. What is y?","a":["10","11","20","22"],"c":3},
+    {"q":"A condition in an IF statement must evaluate to what kind of value?","a":["A number","A string","A Boolean","A list"],"c":2}
+  ] } }
 });
 CSPC.lesson({
   id: '3.7', title: 'Nested Conditionals', tagline: 'A choice inside a choice: IF statements within IF statements',
@@ -608,41 +433,12 @@ CSPC.lesson({
     { t: 'mc', scene: { code: 'IF (x > 0)\n{\n   IF (y > 0)\n   {\n      DISPLAY("one")\n   }\n   ELSE\n   {\n      DISPLAY("two")\n   }\n}\nELSE\n{\n   DISPLAY("three")\n}' }, q: 'AP-style: Which values of x and y cause "two" to be displayed?', a: ['x = 3, y = 5', 'x = 3, y = -5', 'x = -3, y = 5', 'x = -3, y = -5'], c: 1,
       why: '"two" needs the outer condition true (x > 0) and the inner condition false (y is not greater than 0). x = 3, y = -5 fits.' }
   ],
-  teacher: {
-    overview: 'Students extend selection to nested conditionals. They trace a single path through code with an IF inside an IF or inside an ELSE, use nesting to choose among three or more outcomes, see why the order of tests matters, and connect a nested IF to a compound AND condition.',
-    objectives: ['Identify outer and inner conditions in a nested conditional.', 'Trace nested conditionals for given values.', 'Write a nested conditional with three outcomes.', 'Explain why the order of the tests matters.', 'Rewrite a simple nested IF as one condition with AND.'],
-    skills: [['Code analysis', 'determine the result of nested conditionals'], ['Algorithms and program development', 'express an algorithm with nested selection'], ['Code analysis', 'find values that reach a given block']],
-    csta: ['3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['trace a path aloud: "first ___ is false, so ___; then ___ is true, so ___"', 'highlight the block that runs with a colored pencil', 'explain to a partner why one test must come first'],
-    warmup: { title: 'Getting dressed', scene: { note: 'IF it is cold:\n      IF it is raining: wear a raincoat\n      OTHERWISE: wear a sweater\nOTHERWISE: wear a T-shirt' },
-      prompt: 'What do you wear when it is warm and raining? Why?', reveal: 'A T-shirt. Because it is not cold, the rain question is never asked. Inner conditions are only checked inside their block.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Nested conditionals', html: '<p>A conditional <b>inside</b> another conditional.</p><p>The inner condition is checked <b>only if</b> its block is reached.</p>', note: 'Use the ticket example. Ask what happens when hasTicket is false and age is 20.' },
-      { kicker: 'Many outcomes', title: 'A, B or C', cards: [['Test 1', 'score ≥ 90 → A'], ['ELSE test 2', 'score ≥ 80 → B'], ['ELSE', 'C'], ['Order', 'Biggest cutoff first']], note: 'Swap the tests and trace 95 to show the bug.' },
-      { kicker: 'AP skill', title: 'Follow one path', cards: [['1', 'Evaluate the outer condition'], ['2', 'Enter only the block that runs'], ['3', 'Repeat for inner conditionals'], ['Nested IF', 'Same as AND']], note: 'AP questions ask which values reach a certain DISPLAY. Work backward from the block.' }
-    ],
-    guided: { title: 'What is displayed?', items: [['score 95 in the A/B/C code', 'A'], ['score 80', 'B'], ['score 79', 'C'], ['raining true, windy true', 'Stay inside']] },
-    misconceptions: ['"All conditions are checked every time." Inner conditions in a skipped block are never evaluated.', '"The order of tests does not matter." A wider test placed first can hide the others.', '"More than one path can run." Exactly one path is followed.'],
-    career: 'Tax software, shipping calculators and game rules use nested decisions: IF the country is the US, THEN check the state, THEN check the weight.',
-    exit: { scene: { code: 'n ← 15\nIF (n > 10)\n{\n   IF (n > 20)\n   {\n      DISPLAY("big")\n   }\n   ELSE\n   {\n      DISPLAY("medium")\n   }\n}\nELSE\n{\n   DISPLAY("small")\n}' }, qs: ['What is displayed?', 'Give a value of n that displays "small".', 'Give a value of n that displays "big".'], a: 'medium · any value of 10 or less · any value greater than 20' },
-    classwork: {
-      A: { title: 'Trace the path', skill: 'Code analysis', instr: 'Use the Hot / Nice / Cold code: IF (temp > 85) Hot, ELSE IF (temp > 60) Nice, ELSE Cold.', cols: ['temp', 'temp > 85?', 'temp > 60? (if checked)', 'Displayed'],
-        rows: [['95', 'true', 'not checked', 'Hot'], ['70', 'false', 'true', 'Nice'], ['85', 'false', 'true', 'Nice'], ['60', 'false', 'false', 'Cold'], ['10', 'false', 'false', 'Cold']] },
-      B: { title: 'Find the values', skill: 'Code analysis', scene: { code: 'IF (speed > 30)\n{\n   IF (inSchoolZone)\n   {\n      DISPLAY("Ticket")\n   }\n   ELSE\n   {\n      DISPLAY("OK")\n   }\n}\nELSE\n{\n   DISPLAY("Safe")\n}' },
-        qs: [['Give values of speed and inSchoolZone that display "Ticket".', 2, 'Any speed above 30 with inSchoolZone true, for example 40 and true.'], ['Is inSchoolZone checked when speed is 20? Explain.', 2, 'No. 20 > 30 is false, so the program skips the first block and displays "Safe".']] },
-      C: { title: 'Write it', skill: 'Algorithms and program development', instr: 'Write a nested conditional in pseudocode.',
-        items: [['Display "Gold" for 100 points or more, "Silver" for 50 or more, otherwise "Bronze".', 'IF (p ≥ 100) Gold ELSE { IF (p ≥ 50) Silver ELSE Bronze }'], ['Display "Free" if a rider is a student and it is a weekday.', 'IF (isStudent) { IF (isWeekday) { DISPLAY("Free") } }, or one IF with AND'], ['Display "positive", "negative" or "zero" for a number n.', 'IF (n > 0) positive ELSE { IF (n < 0) negative ELSE zero }']] },
-      D: [
-        { q: 'When is the inner condition of a nested conditional evaluated?', a: ['Always', 'Only when the block that contains it runs', 'Never', 'Before the outer condition'], c: 1 },
-        { q: 'n is 55. IF (n ≥ 100) "Large" ELSE IF (n ≥ 50) "Medium" ELSE "Small". What is displayed?', a: ['Large', 'Medium', 'Small', 'Medium and Small'], c: 1 },
-        { q: 'An IF with another IF directly inside it (and no ELSE) behaves like which operator?', a: ['OR', 'NOT', 'AND', 'MOD'], c: 2 },
-        { q: 'Why should a program test score ≥ 90 before score ≥ 80 when assigning A and B?', a: ['It runs faster', 'Otherwise a 95 would match the ≥ 80 test first and get a B', 'It does not matter', 'Because 90 is an even number'], c: 1 }
-      ],
-      reflect: ['Describe a decision in your life that has a question inside a question.', 'Answers vary. Look for an outer question whose answer decides whether the inner question is asked.'],
-      E: { pics: [['🪆 A conditional inside another conditional is…', ['nested', 'a list', 'a loop'], 0], ['🛣️ How many paths run each time?', ['one', 'two', 'all'], 0]],
-        bank: ['nested', 'inner', 'order', 'one'], frames: [['An IF inside an IF is ___.', 'nested'], ['The ___ condition is checked second.', 'inner'], ['The ___ of the tests matters.', 'order'], ['Only ___ path runs.', 'one']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"When is the inner condition of a nested conditional evaluated?","a":["Always","Only when the block that contains it runs","Never","Before the outer condition"],"c":1},
+    {"q":"n is 55. IF (n ≥ 100) \"Large\" ELSE IF (n ≥ 50) \"Medium\" ELSE \"Small\". What is displayed?","a":["Large","Medium","Small","Medium and Small"],"c":1},
+    {"q":"An IF with another IF directly inside it (and no ELSE) behaves like which operator?","a":["OR","NOT","AND","MOD"],"c":2},
+    {"q":"Why should a program test score ≥ 90 before score ≥ 80 when assigning A and B?","a":["It runs faster","Otherwise a 95 would match the ≥ 80 test first and get a B","It does not matter","Because 90 is an even number"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.8', title: 'Iteration', tagline: 'Loops: REPEAT n TIMES and REPEAT UNTIL',
@@ -699,41 +495,12 @@ CSPC.lesson({
     { t: 'mc', scene: { code: 'i ← 1\nsum ← 0\nREPEAT UNTIL (i > 4)\n{\n   sum ← sum + i\n   i ← i + 1\n}\nDISPLAY(sum)' }, q: 'AP-style: What is displayed when this code segment runs?', a: ['4', '6', '10', '15'], c: 2,
       why: 'The loop adds 1, 2, 3 and 4 to sum. When i becomes 5 the condition is true and the loop stops. 1 + 2 + 3 + 4 = 10.' }
   ],
-  teacher: {
-    overview: 'Students use iteration to repeat code. They trace REPEAT n TIMES and REPEAT UNTIL loops with a table, count the number of passes, recognize that REPEAT UNTIL checks its condition first (so the body may run zero times), and identify infinite loops.',
-    objectives: ['Explain iteration and why loops are used.', 'Trace a REPEAT n TIMES loop.', 'Trace a REPEAT UNTIL loop and count its passes.', 'Explain when a REPEAT UNTIL loop runs zero times.', 'Identify and fix an infinite loop.'],
-    skills: [['Code analysis', 'determine the result of iteration statements'], ['Algorithms and program development', 'express an algorithm that uses iteration'], ['Code analysis', 'identify and correct errors in loops']],
-    csta: ['3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['count passes aloud with a partner: "after pass 1, x is ___"', 'use the frame "The loop stops when ___"', 'act out a loop with repeated movements and a stop signal'],
-    warmup: { title: 'Do it again', scene: { note: 'Coach says: "Do 10 jumping jacks."\nCoach says: "Run laps until I blow the whistle."' },
-      prompt: 'How are these two instructions different?', reveal: 'The first repeats a fixed number of times (REPEAT 10 TIMES). The second repeats until something becomes true (REPEAT UNTIL).' },
-    teach: [
-      { kicker: 'Big idea', title: 'Iteration', html: '<p><b>Iteration</b> = repeating a block of code with a <b>loop</b>.</p><p>Shorter code that works for any number of repeats.</p>', note: 'Show 5 identical DISPLAY lines, then the loop version.' },
-      { kicker: 'Fixed count', title: 'REPEAT n TIMES', cards: [['Runs', 'Exactly n passes'], ['Trace', 'One table row per pass'], ['Accumulate', 'total ← total + 5'], ['Count', 'count ← count + 1']], note: 'Trace the total example on the board.' },
-      { kicker: 'Condition', title: 'REPEAT UNTIL', cards: [['Check first', 'Before every pass'], ['True', 'Stop'], ['Already true', 'Zero passes'], ['Never true', 'Infinite loop']], note: 'AP trap: students assume the body runs at least once. Show the count ← 20 example.' }
-    ],
-    guided: { title: 'Trace together', items: [['s ← 0; REPEAT 3 TIMES { s ← s + 4 }', 's is 12'], ['n ← 5; REPEAT UNTIL (n ≤ 0) { n ← n - 2 }', 'n is -1 after 3 passes'], ['k ← 9; REPEAT UNTIL (k > 3) { k ← k + 1 }', 'k is 9; zero passes'], ['m ← 1; REPEAT UNTIL (m = 6) { m ← m + 2 }', 'Infinite: 1, 3, 5, 7 ...']] },
-    misconceptions: ['"REPEAT UNTIL runs while the condition is true." It runs while the condition is false and stops when it becomes true.', '"The loop body always runs once." REPEAT UNTIL can run zero times.', '"The loop stops at the exact target." It stops at the first value that makes the condition true, which may overshoot.'],
-    career: 'Animators, game developers and robotics engineers use loops constantly: draw every frame, move until the sensor sees a wall, check every message.',
-    exit: { scene: { code: 'n ← 2\nREPEAT 3 TIMES\n{\n   n ← n * 3\n}\nDISPLAY(n)' }, qs: ['What is displayed?', 'How many passes does the loop make?', 'Write a REPEAT UNTIL loop that counts k up from 0 to 5.'], a: '54 · 3 · k ← 0; REPEAT UNTIL (k = 5) { k ← k + 1 }' },
-    classwork: {
-      A: { title: 'Trace table', skill: 'Code analysis', instr: 'The code is: a ← 2, b ← 0, REPEAT 4 TIMES { b ← b + a; a ← a + 1 }. Fill in the values at the end of each pass.', cols: ['Pass', 'b', 'a'],
-        rows: [['1', '2', '3'], ['2', '5', '4'], ['3', '9', '5'], ['4', '14', '6']] },
-      B: { title: 'Until when?', skill: 'Code analysis', scene: { code: 'water ← 0\nREPEAT UNTIL (water ≥ 10)\n{\n   water ← water + 4\n}\nDISPLAY(water)' },
-        qs: [['What is displayed, and how many passes does the loop make?', 2, '12, after 3 passes (4, 8, 12).'], ['Change the condition to (water = 10). What happens and why?', 2, 'An infinite loop: water is 4, 8, 12, 16 ... and never exactly 10.']] },
-      C: { title: 'Which loop?', skill: 'Algorithms and program development', instr: 'Choose REPEAT n TIMES or REPEAT UNTIL and explain.',
-        items: [['Display a message 7 times.', 'REPEAT 7 TIMES: the number of passes is known.'], ['Keep asking for a password until it is correct.', 'REPEAT UNTIL: we do not know how many tries it takes.'], ['Move a robot forward until it reaches a wall.', 'REPEAT UNTIL: it stops when a condition becomes true.']] },
-      D: [
-        { q: 'x ← 3; REPEAT 3 TIMES { x ← x + 2 }. What is x?', a: ['5', '6', '9', '11'], c: 2 },
-        { q: 'When does a REPEAT UNTIL loop stop?', a: ['When its condition becomes true', 'When its condition becomes false', 'After exactly 10 passes', 'It never stops'], c: 0 },
-        { q: 'n ← 1; REPEAT UNTIL (n > 20) { n ← n * 3 }. What is n after the loop?', a: ['9', '20', '27', '81'], c: 2 },
-        { q: 'Which loop is infinite if k starts at 1?', a: ['REPEAT UNTIL (k > 8) { k ← k + 2 }', 'REPEAT UNTIL (k = 8) { k ← k + 2 }', 'REPEAT 8 TIMES { k ← k + 2 }', 'REPEAT UNTIL (k ≥ 1) { k ← k + 2 }'], c: 1 }
-      ],
-      reflect: ['What is something you repeat every day until a condition is true?', 'Answers vary: brush until the timer ends, study until I can answer every card.'],
-      E: { pics: [['🔁 Code that repeats is a…', ['loop', 'string', 'list'], 0], ['♾️ A loop that never stops is…', ['infinite', 'nested', 'empty'], 0]],
-        bank: ['loop', 'true', 'before', 'infinite'], frames: [['A ___ repeats a block of code.', 'loop'], ['REPEAT UNTIL stops when the condition is ___.', 'true'], ['The condition is checked ___ each pass.', 'before'], ['A loop that never ends is ___.', 'infinite']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"x ← 3; REPEAT 3 TIMES { x ← x + 2 }. What is x?","a":["5","6","9","11"],"c":2},
+    {"q":"When does a REPEAT UNTIL loop stop?","a":["When its condition becomes true","When its condition becomes false","After exactly 10 passes","It never stops"],"c":0},
+    {"q":"n ← 1; REPEAT UNTIL (n > 20) { n ← n * 3 }. What is n after the loop?","a":["9","20","27","81"],"c":2},
+    {"q":"Which loop is infinite if k starts at 1?","a":["REPEAT UNTIL (k > 8) { k ← k + 2 }","REPEAT UNTIL (k = 8) { k ← k + 2 }","REPEAT 8 TIMES { k ← k + 2 }","REPEAT UNTIL (k ≥ 1) { k ← k + 2 }"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.9', title: 'Developing Algorithms', tagline: 'Different algorithms, same result, and building new algorithms from old ones',
@@ -793,41 +560,12 @@ CSPC.lesson({
       no: { 2: 'OR is true for 4, which is divisible by 2 but not by 3.' },
       why: 'A number is divisible by both 2 and 3 exactly when it is divisible by 6. The OR version is true for too many numbers.' }
   ],
-  teacher: {
-    overview: 'Students step back from single statements to whole algorithms. They compare different algorithms for the same problem, see that similar-looking algorithms can behave differently, practice standard patterns (sum, count, average, maximum, minimum, divisibility), and build new algorithms by combining and modifying existing ones.',
-    objectives: ['Decide whether two algorithms are equivalent by testing inputs.', 'Explain why similar algorithms can give different results.', 'Recognize sum, count, average, maximum and minimum patterns.', 'Create a new algorithm by combining or modifying existing ones.', 'Explain the benefits of reusing tested algorithms.'],
-    skills: [['Algorithms and program development', 'express and combine algorithms'], ['Code analysis', 'compare algorithms and determine their results'], ['Computational solution design', 'reuse existing algorithms as building blocks']],
-    csta: ['3A-AP-13', '3A-AP-17', '3A-IC-26'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['compare two algorithms using "both ... but ..."', 'name the pattern (sum, count, maximum) for a task card', 'explain a combined algorithm step by step with "first, next, finally"'],
-    warmup: { title: 'Two ways to school', scene: { note: 'Route A: walk to the bus stop, ride the bus, walk in.\nRoute B: ride a bike the whole way.\nBoth get you to school.' },
-      prompt: 'How are the routes the same? How are they different?', reveal: 'Same result, different steps. Algorithms are like routes: several can solve the same problem, and some may be faster or simpler.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Many algorithms, one problem', cards: [['Equivalent', 'Same result for every input'], ['Look alike', 'May still act differently'], ['Test', 'Try several inputs and edge cases'], ['Prefer', 'Clear and correct']], note: 'Have pairs find an input where algorithms A and B on the Learn page differ.' },
-      { kicker: 'Patterns', title: 'Building blocks', cards: [['Sum', 'Start at 0, add each'], ['Count', 'Start at 0, add 1 when true'], ['Average', 'Sum ÷ how many'], ['Max / min', 'Keep the best so far']], note: 'These patterns appear all over the AP exam and in the Create task.' },
-      { kicker: 'Create', title: 'Combine and modify', html: '<p>Build new algorithms from ones that already work.</p><p>It <b>saves time</b> and <b>reduces errors</b>.</p>', note: 'Build "largest of three" from "larger of two" together.' }
-    ],
-    guided: { title: 'Same or different?', items: [['x ← x + 2 then x ← x + 3   vs   x ← x + 5', 'Same'], ['x ← x * 2 then x ← x + 3   vs   x ← x + 3 then x ← x * 2', 'Different'], ['n MOD 2 = 0   vs   NOT (n MOD 2 = 1)', 'Same for whole numbers'], ['n > 5   vs   n ≥ 5', 'Different when n is 5']] },
-    misconceptions: ['"There is one correct algorithm for each problem." Many different algorithms can be correct.', '"If two algorithms look alike, they do the same thing." Order and conditions can change the result.', '"Reusing code is cheating." Reusing tested algorithms (with credit) is good practice.'],
-    career: 'Software engineers rarely start from nothing. They combine known algorithms for sorting, searching and math to build maps, stores and games.',
-    exit: { scene: { code: 'IF (p > q)\n{\n   big ← p\n}\nELSE\n{\n   big ← q\n}' }, qs: ['What does this algorithm find?', 'How could you use it to find the largest of three numbers?', 'Name one benefit of reusing a tested algorithm.'], a: 'The larger of p and q · compare big with the third number and replace it if the third is larger · saves time or reduces errors' },
-    classwork: {
-      A: { title: 'Name the pattern', skill: 'Algorithms and program development', instr: 'Write sum, count, average, maximum or minimum for each task.', cols: ['Task', 'Pattern'],
-        rows: [['The lowest price in a list of prices', 'Minimum'], ['How many emails are unread', 'Count'], ['The mean quiz score for the class', 'Average'], ['Total points scored in a season', 'Sum'], ['The tallest player on the team', 'Maximum']] },
-      B: { title: 'Equivalent or not?', skill: 'Code analysis', scene: { code: '// One\ny ← x * 3\ny ← y + 6\n\n// Two\ny ← x + 2\ny ← y * 3' },
-        qs: [['Find y for x = 1 and x = 4 with each algorithm.', 2, 'x = 1: One gives 9, Two gives 9. x = 4: One gives 18, Two gives 18.'], ['Are the algorithms equivalent? Explain.', 2, 'Yes. (x + 2) * 3 equals 3x + 6, so they give the same result for every x.']] },
-      C: { title: 'Combine', skill: 'Computational solution design', instr: 'List the building blocks you would combine.',
-        items: [['Find the average of only the passing scores.', 'A test for passing, a sum, a count, then sum ÷ count.'], ['Find how many numbers from 1 to 100 are divisible by 7.', 'A loop, a MOD test and a counter.'], ['Find the smallest of four numbers.', 'Reuse "smaller of two" three times, keeping the best so far.']] },
-      D: [
-        { q: 'Two algorithms are equivalent when they:', a: ['Have the same number of lines', 'Give the same result for every input', 'Use the same variable names', 'Were written by the same person'], c: 1 },
-        { q: 'Which pattern answers "how many values are negative"?', a: ['Sum', 'Count', 'Maximum', 'Average'], c: 1 },
-        { q: 'x is 3. Algorithm A: x ← x + 2, x ← x * 2. Algorithm B: x ← x * 2, x ← x + 2. What are the results?', a: ['10 and 8', '8 and 10', '10 and 10', '8 and 8'], c: 0 },
-        { q: 'What is a benefit of building a new algorithm from existing, tested algorithms?', a: ['It guarantees the fastest program', 'It reduces development time and errors', 'It removes the need for testing', 'It makes the code secret'], c: 1 }
-      ],
-      reflect: ['Describe two different ways to do the same everyday task. Which is better, and why?', 'Answers vary. Look for same result, different steps, and a reason such as fewer steps or less chance of error.'],
-      E: { pics: [['🧱 Reusing an algorithm inside a new one makes it a building…', ['block', 'bug', 'bit'], 0], ['⚖️ Two algorithms with the same result for every input are…', ['equivalent', 'infinite', 'nested'], 0]],
-        bank: ['sum', 'count', 'maximum', 'equivalent'], frames: [['A ___ adds up all the values.', 'sum'], ['A ___ tells how many.', 'count'], ['The ___ is the largest value.', 'maximum'], ['Algorithms with the same results are ___.', 'equivalent']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Two algorithms are equivalent when they:","a":["Have the same number of lines","Give the same result for every input","Use the same variable names","Were written by the same person"],"c":1},
+    {"q":"Which pattern answers \"how many values are negative\"?","a":["Sum","Count","Maximum","Average"],"c":1},
+    {"q":"x is 3. Algorithm A: x ← x + 2, x ← x * 2. Algorithm B: x ← x * 2, x ← x + 2. What are the results?","a":["10 and 8","8 and 10","10 and 10","8 and 8"],"c":0},
+    {"q":"What is a benefit of building a new algorithm from existing, tested algorithms?","a":["It guarantees the fastest program","It reduces development time and errors","It removes the need for testing","It makes the code secret"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.10', title: 'Lists', tagline: 'INSERT, APPEND, REMOVE, LENGTH, FOR EACH and linear search',
@@ -884,41 +622,12 @@ CSPC.lesson({
     { t: 'mc', scene: { code: 'words ← ["sun", "moon", "star"]\nresult ← []\nFOR EACH w IN words\n{\n   INSERT(result, 1, w)\n}\nDISPLAY(result)' }, q: 'AP-style: What is displayed when this code segment runs?', a: ['["sun", "moon", "star"]', '["star", "moon", "sun"]', '["star"]', '["sun", "sun", "sun"]'], c: 1,
       why: 'Each word is inserted at the front, pushing earlier words right, so the new list is in reverse order.' }
   ],
-  teacher: {
-    overview: 'Students use the AP list procedures APPEND, INSERT, REMOVE and LENGTH, tracing how each one changes a list. They traverse lists with FOR EACH to sum, count, find a maximum and search, and they describe linear search and its worst case.',
-    objectives: ['Predict the result of APPEND, INSERT, REMOVE and LENGTH.', 'Trace a FOR EACH loop over a list.', 'Use traversal to sum, count or find the maximum of a list.', 'Describe linear search and its worst case.', 'Find and fix a bug in a list traversal.'],
-    skills: [['Code analysis', 'determine the result of list operations and traversals'], ['Algorithms and program development', 'write algorithms that traverse lists'], ['Abstraction in program development', 'use lists to manage complexity']],
-    csta: ['3A-AP-14', '3A-AP-15', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['rewrite the list after each step and read it aloud', 'use action verbs: append, insert, remove, shift', 'explain a traversal with "for each ___, the program ___"'],
-    warmup: { title: 'The lunch line', scene: { note: 'Line: Ana, Ben, Cy\n1. Dee joins the end.\n2. Eli cuts in at position 2.\n3. The first person leaves.' },
-      prompt: 'Write the line after each step.', reveal: 'Ana, Ben, Cy, Dee → Ana, Eli, Ben, Cy, Dee → Eli, Ben, Cy, Dee. That is APPEND, INSERT and REMOVE.' },
-    teach: [
-      { kicker: 'Big idea', title: 'List procedures', cards: [['APPEND(L, v)', 'Add at the end'], ['INSERT(L, i, v)', 'Add at i, shift right'], ['REMOVE(L, i)', 'Delete at i, shift left'], ['LENGTH(L)', 'How many elements']], note: 'Act it out with students standing in a line holding values.' },
-      { kicker: 'Visit all', title: 'FOR EACH traversal', html: '<p><code>FOR EACH item IN aList</code> gives each element in order.</p><p>Use it to <b>sum</b>, <b>count</b>, find a <b>max</b>, or <b>search</b>.</p>', note: 'Trace the sum loop with a short list, one row per element.' },
-      { kicker: 'Search', title: 'Linear search', cards: [['How', 'Check each element in order'], ['Works on', 'Any list, sorted or not'], ['Best case', 'Found first'], ['Worst case', 'Checks every element']], note: 'Hide a card among 10 face-down cards and search left to right.' }
-    ],
-    guided: { title: 'What is the list?', items: [['[1, 2, 3] then APPEND(L, 4)', '[1, 2, 3, 4]'], ['[1, 2, 3] then INSERT(L, 1, 0)', '[0, 1, 2, 3]'], ['[1, 2, 3] then REMOVE(L, 2)', '[1, 3]'], ['LENGTH([7, 7, 7, 7])', '4']] },
-    misconceptions: ['"INSERT replaces the element." It shifts the others right; the list grows.', '"After REMOVE, the index is empty." Later elements shift left to fill the gap.', '"FOR EACH gives the index." It gives each element\'s value.'],
-    career: 'Social media feeds, shopping carts and message inboxes are lists that apps append to, remove from and search all day long.',
-    exit: { scene: { code: 'L ← [8, 3]\nAPPEND(L, 5)\nINSERT(L, 1, 1)\nREMOVE(L, 3)' }, qs: ['What is the list at the end?', 'What is LENGTH(L)?', 'Which kind of search checks each element in order?'], a: '[1, 8, 5] · 3 · linear (sequential) search' },
-    classwork: {
-      A: { title: 'Change the list', skill: 'Code analysis', instr: 'Start with L ← [3, 6, 9]. The steps happen in order. Write the list after each one.', cols: ['Step', 'List after the step'],
-        rows: [['APPEND(L, 12)', '[3, 6, 9, 12]'], ['INSERT(L, 1, 0)', '[0, 3, 6, 9, 12]'], ['REMOVE(L, 3)', '[0, 3, 9, 12]'], ['L[2] ← 5', '[0, 5, 9, 12]'], ['INSERT(L, 5, 20)', '[0, 5, 9, 12, 20]']] },
-      B: { title: 'Trace the traversal', skill: 'Code analysis', scene: { code: 'temps ← [68, 75, 81, 59]\nwarm ← 0\nFOR EACH t IN temps\n{\n   IF (t > 70)\n   {\n      warm ← warm + 1\n   }\n}\nDISPLAY(warm)' },
-        qs: [['What is displayed? Which elements were counted?', 2, '2. It counted 75 and 81.'], ['Change the code so it displays the total of all the temperatures. Write the changed lines.', 2, 'Remove the IF and use warm ← warm + t (or a new variable total ← total + t). It would display 283.']] },
-      C: { title: 'Which procedure?', skill: 'Algorithms and program development', instr: 'Name the list procedure and write the call.',
-        items: [['Add "milk" to the end of the list groceries.', 'APPEND(groceries, "milk")'], ['Delete the first item of the list queue.', 'REMOVE(queue, 1)'], ['Put "Zoe" at the front of the list names.', 'INSERT(names, 1, "Zoe")']] },
-      D: [
-        { q: 'L ← [1, 2, 3]. After INSERT(L, 2, 9), what is L?', a: ['[1, 9, 3]', '[1, 9, 2, 3]', '[1, 2, 9, 3]', '[9, 1, 2, 3]'], c: 1 },
-        { q: 'L ← [4, 5, 6, 7]. After REMOVE(L, 1), what is L[1]?', a: ['4', '5', '6', 'Nothing'], c: 1 },
-        { q: 'What does FOR EACH item IN aList do?', a: ['Runs once', 'Gives each element of the list in order', 'Sorts the list', 'Removes every element'], c: 1 },
-        { q: 'A linear search for a value that is not in a list of 40 elements checks how many elements?', a: ['1', '6', '20', '40'], c: 3 }
-      ],
-      reflect: ['Describe a time you searched for something by checking one item after another.', 'Answers vary: looking for a book on an unsorted shelf, a sock in a drawer, a name on a sign-in sheet.'],
-      E: { pics: [['➕ Adding to the end of a list is…', ['APPEND', 'REMOVE', 'LENGTH'], 0], ['🚶 Visiting every element one at a time is…', ['traversing', 'deleting', 'sorting'], 0]],
-        bank: ['end', 'right', 'left', 'each'], frames: [['APPEND adds a value at the ___.', 'end'], ['INSERT shifts the other elements ___.', 'right'], ['REMOVE shifts the later elements ___.', 'left'], ['A linear search checks ___ element in order.', 'each']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"L ← [1, 2, 3]. After INSERT(L, 2, 9), what is L?","a":["[1, 9, 3]","[1, 9, 2, 3]","[1, 2, 9, 3]","[9, 1, 2, 3]"],"c":1},
+    {"q":"L ← [4, 5, 6, 7]. After REMOVE(L, 1), what is L[1]?","a":["4","5","6","Nothing"],"c":1},
+    {"q":"What does FOR EACH item IN aList do?","a":["Runs once","Gives each element of the list in order","Sorts the list","Removes every element"],"c":1},
+    {"q":"A linear search for a value that is not in a list of 40 elements checks how many elements?","a":["1","6","20","40"],"c":3}
+  ] } }
 });
 CSPC.lesson({
   id: '3.11', title: 'Binary Search', tagline: 'Finding a value fast in a sorted list by cutting it in half',
@@ -974,41 +683,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: A sorted list contains 127 elements. What is the <b>maximum</b> number of elements a binary search will examine to find a value or show that it is not there?', a: ['7', '8', '64', '127'], c: 0,
       why: 'Halving 127 gives 63, 31, 15, 7, 3, 1: that is 7 checks in all, because 2^7 = 128 is the first power of 2 greater than 127.' }
   ],
-  teacher: {
-    overview: 'Students learn binary search through the number guessing game and then on sorted lists. They step through searches by checking the middle and discarding half, explain why sorted data is required, and compare the worst case number of checks with linear search for growing list sizes.',
-    objectives: ['Describe the steps of binary search.', 'Carry out a binary search on a small sorted list.', 'Explain why the list must be sorted.', 'Estimate the maximum number of checks for a list of a given size.', 'Choose between linear and binary search for a situation.'],
-    skills: [['Algorithms and program development', 'explain how a search algorithm works'], ['Code analysis', 'compare the number of steps algorithms take'], ['Computational solution design', 'choose an algorithm that fits the data']],
-    csta: ['3B-AP-10', '3B-AP-11', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['play the guessing game using "higher", "lower", "middle"', 'use the frame "The middle is ___, so I keep the ___ half"', 'compare the two searches using "faster" and "works when"'],
-    warmup: { title: 'Guess my number', scene: { note: 'I am thinking of a number from 1 to 100.\nAfter each guess I say "higher", "lower" or "correct".\nWhat is your first guess?' },
-      prompt: 'Play with a partner. Count your guesses. What strategy needs the fewest?', reveal: 'Guess the middle every time. You need at most 7 guesses for 1 to 100, because each guess removes half of the numbers.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Binary search', cards: [['1', 'Check the middle'], ['2', 'Target smaller? Keep left'], ['3', 'Target larger? Keep right'], ['4', 'Repeat']], note: 'Walk through the 7-element example on the Learn page.' },
-      { kicker: 'Requirement', title: 'Sorted data only', html: '<p>Binary search needs the list to be <b>sorted</b>.</p><p>Not sorted? Use <b>linear search</b> (or sort first).</p>', note: 'Run binary search on an unsorted list to show it fail.' },
-      { kicker: 'Speed', title: 'Halving is powerful', cards: [['100 elements', 'About 7 checks'], ['1,000', 'About 10'], ['1,000,000', 'About 20'], ['Double the list', 'One more check']], note: 'AP questions ask for the maximum number of checks. Teach: count how many times you can halve, or find the power of 2 just above n.' }
-    ],
-    guided: { title: 'How many checks at most?', items: [['7 elements', '3'], ['15 elements', '4'], ['63 elements', '6'], ['A linear search of 63 elements', '63']] },
-    misconceptions: ['"Binary search works on any list." Only on sorted data.', '"Binary search is only for numbers." It works for anything that can be put in order, like names.', '"Binary search always finds it on the first try." It may take several halvings, but far fewer than linear search.'],
-    career: 'Databases and search tools use sorted indexes and binary search style lookups to find one record among millions in an instant.',
-    exit: { scene: { table: [['Index', '1', '2', '3', '4', '5', '6', '7'], ['Value', '2', '5', '11', '14', '20', '26', '33']] }, qs: ['Searching for 5: which value is checked first?', 'Which half is kept?', 'Why must the list be sorted?'], a: '14 · the left half (2, 5, 11) · so that comparing with the middle tells which half can contain the target' },
-    classwork: {
-      A: { title: 'Step through a search', skill: 'Algorithms and program development', instr: 'Sorted list: 3, 7, 10, 16, 19, 24, 28, 35, 41, 50, 62 (11 elements). Search for 41. Fill in each check.', cols: ['Check', 'Part still being searched', 'Middle value', 'Decision'],
-        rows: [['1', '3 to 62 (all 11)', '24', '41 is larger: keep right'], ['2', '28, 35, 41, 50, 62', '41', 'Found']] },
-      B: { title: 'Compare the searches', skill: 'Code analysis', scene: { note: 'A library has 4,000 books sorted by ID number.\nA librarian needs to find one book by its ID.' },
-        qs: [['In the worst case, how many IDs does a linear search check? How many does a binary search check? Show your thinking.', 3, 'Linear: 4,000. Binary: about 12, because 2^12 = 4,096 is the first power of 2 above 4,000.'], ['The books are later stored in random order. Which search still works? Why?', 2, 'Only linear search, because binary search requires sorted data.']] },
-      C: { title: 'Which search?', skill: 'Computational solution design', instr: 'Choose linear or binary search and explain.',
-        items: [['Find a word in a printed dictionary.', 'Binary: the words are in alphabetical order.'], ['Find a certain card in a shuffled deck.', 'Linear: the cards are not sorted.'], ['Find a student in a list of 3,000 sorted by ID.', 'Binary: sorted and large, so halving saves a lot of checks.']] },
-      D: [
-        { q: 'Which is required for binary search?', a: ['A list of numbers only', 'A sorted list', 'A list with fewer than 100 elements', 'A list with no repeated values'], c: 1 },
-        { q: 'What does binary search do after checking the middle element and not finding the target?', a: ['Checks the next element', 'Discards the half that cannot contain the target', 'Starts again at the beginning', 'Sorts the list'], c: 1 },
-        { q: 'About how many checks does binary search need, at most, for a sorted list of 500 elements?', a: ['9', '50', '250', '500'], c: 0 },
-        { q: 'Which statement is true?', a: ['Linear search requires sorted data', 'Binary search is usually slower on large sorted lists', 'Linear search can be used on any list', 'Binary search checks every element'], c: 2 }
-      ],
-      reflect: ['When do you use a "halving" strategy in real life?', 'Answers vary: finding a page in a book, a name in a sorted list, a station on a radio dial.'],
-      E: { pics: [['✂️ Binary search cuts the list in…', ['half', 'thirds', 'tenths'], 0], ['🔤 Binary search needs the list to be…', ['sorted', 'short', 'empty'], 0]],
-        bank: ['middle', 'sorted', 'half', 'linear'], frames: [['Binary search checks the ___ element first.', 'middle'], ['The list must be ___.', 'sorted'], ['Each check removes ___ of the elements.', 'half'], ['A ___ search checks one element at a time.', 'linear']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is required for binary search?","a":["A list of numbers only","A sorted list","A list with fewer than 100 elements","A list with no repeated values"],"c":1},
+    {"q":"What does binary search do after checking the middle element and not finding the target?","a":["Checks the next element","Discards the half that cannot contain the target","Starts again at the beginning","Sorts the list"],"c":1},
+    {"q":"About how many checks does binary search need, at most, for a sorted list of 500 elements?","a":["9","50","250","500"],"c":0},
+    {"q":"Which statement is true?","a":["Linear search requires sorted data","Binary search is usually slower on large sorted lists","Linear search can be used on any list","Binary search checks every element"],"c":2}
+  ] } }
 });
 CSPC.lesson({
   id: '3.12', title: 'Calling Procedures', tagline: 'Procedures, parameters, arguments and return values',
@@ -1063,41 +743,12 @@ CSPC.lesson({
     { t: 'mc', scene: { code: 'PROCEDURE mystery(x, y)\n{\n   result ← x\n   REPEAT y TIMES\n   {\n      result ← result + x\n   }\n   RETURN(result)\n}' }, q: 'AP-style: What value is returned by the call <code>mystery(4, 2)</code>?', a: ['6', '8', '12', '16'], c: 2,
       why: 'result starts at 4. The loop adds 4 two times: 8, then 12. The procedure returns 12.' }
   ],
-  teacher: {
-    overview: 'Students learn to read and call procedures in AP pseudocode. They distinguish parameters from arguments, follow the flow of control into a procedure and back, use RETURN values inside expressions (including nested calls), and see the difference between displaying a value and returning it.',
-    objectives: ['Define procedure, parameter, argument and return value.', 'Trace the flow of control when a procedure is called.', 'Evaluate calls to procedures that return values, including nested calls.', 'Explain the difference between DISPLAY and RETURN.', 'Explain that RETURN ends a procedure.'],
-    skills: [['Code analysis', 'determine the result of procedure calls'], ['Abstraction in program development', 'use procedures without needing their inner details'], ['Algorithms and program development', 'call procedures with appropriate arguments']],
-    csta: ['3A-AP-17', '3A-AP-18', '3A-AP-13'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['label a code sample with "parameter", "argument" and "call"', 'trace the flow aloud: "the program jumps to ___, then returns to ___"', 'use the frame "The call ___ returns ___"'],
-    warmup: { title: 'The vending machine', scene: { note: 'You press B4 and put in $2.\nThe machine does its work inside.\nA snack comes out.' },
-      prompt: 'What are the inputs? What is the output? Do you need to know how the machine works inside?', reveal: 'Inputs: the code and the money (arguments). Output: the snack (return value). You can use it without knowing how it works, just like calling a procedure.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Procedures', html: '<p>A <b>procedure</b> is a named block of code you can <b>call</b>.</p><p>One definition, many calls.</p>', note: 'Students already call DISPLAY. Point out that it is a procedure.' },
-      { kicker: 'Inputs', title: 'Parameters and arguments', cards: [['Parameter', 'Variable in the definition'], ['Argument', 'Value in the call'], ['greet(name)', 'name is the parameter'], ['greet("Ava")', '"Ava" is the argument']], note: 'Mnemonic: Arguments are Actual values.' },
-      { kicker: 'Outputs', title: 'RETURN and flow', cards: [['Call', 'Jump into the procedure'], ['RETURN(v)', 'Stop and send v back'], ['Use it', 'x ← double(5) + 1'], ['DISPLAY vs RETURN', 'Show on screen vs give back a value']], note: 'Trace triple(triple(2)) from the inside out.' }
-    ],
-    guided: { title: 'Evaluate', items: [['double(7)', '14'], ['double(3) + double(4)', '14'], ['double(double(1))', '4'], ['area(2, 5) with RETURN(length * width)', '10']] },
-    misconceptions: ['"Parameter and argument mean the same thing." The parameter is the variable; the argument is the value passed.', '"DISPLAY returns a value." DISPLAY only shows it; RETURN gives it back to the program.', '"Code after RETURN still runs." RETURN ends the procedure immediately.'],
-    career: 'Developers call procedures written by others all day, such as a payment procedure or a map procedure, without needing to know how they work inside.',
-    exit: { scene: { code: 'PROCEDURE half(n)\n{\n   RETURN(n / 2)\n}\n\nDISPLAY(half(20) + half(6))' }, qs: ['What is displayed?', 'Name the parameter.', 'Name one argument.'], a: '13 · n · 20 or 6' },
-    classwork: {
-      A: { title: 'Evaluate the calls', skill: 'Code analysis', instr: 'Use: PROCEDURE addFive(n) { RETURN(n + 5) } and PROCEDURE times(a, b) { RETURN(a * b) }.', cols: ['Expression', 'Value'],
-        rows: [['addFive(10)', '15'], ['times(3, 4)', '12'], ['addFive(times(2, 3))', '11'], ['times(addFive(1), 2)', '12'], ['addFive(addFive(0))', '10']] },
-      B: { title: 'Follow the flow', skill: 'Code analysis', scene: { code: 'PROCEDURE show(word)\n{\n   DISPLAY(word)\n   DISPLAY("!")\n}\n\nDISPLAY("1")\nshow("hi")\nDISPLAY("2")\nshow("bye")' },
-        qs: [['Write everything that is displayed, in order.', 2, '1, hi, !, 2, bye, !'], ['Which name is the parameter, and what are the arguments?', 2, 'The parameter is word. The arguments are "hi" and "bye".']] },
-      C: { title: 'DISPLAY or RETURN?', skill: 'Abstraction in program development', instr: 'Should the procedure display or return its result? Explain.',
-        items: [['A procedure that calculates a tip, used later to find the total bill.', 'Return, so the program can use the value.'], ['A procedure that shows a welcome message.', 'Display: it only needs to show text.'], ['A procedure that finds the larger of two numbers for another calculation.', 'Return, so the result can be stored or used in an expression.']] },
-      D: [
-        { q: 'In PROCEDURE greet(name), what is name?', a: ['An argument', 'A parameter', 'A return value', 'A call'], c: 1 },
-        { q: 'PROCEDURE inc(n) { RETURN(n + 1) }. What is inc(inc(3))?', a: ['4', '5', '6', '7'], c: 1 },
-        { q: 'What happens when a RETURN statement runs?', a: ['The program ends', 'The procedure stops and control goes back to the call', 'The procedure starts over', 'Nothing'], c: 1 },
-        { q: 'Why are procedures useful?', a: ['They make programs run on any computer', 'The same code can be reused by calling it with different arguments', 'They remove the need for variables', 'They prevent all errors'], c: 1 }
-      ],
-      reflect: ['What is something you use every day without knowing how it works inside?', 'Answers vary: a microwave, an elevator, a search box. Like a procedure, you give inputs and get a result.'],
-      E: { pics: [['📞 Running a procedure by its name is a…', ['call', 'list', 'loop'], 0], ['↩️ The value a procedure sends back is the…', ['return value', 'parameter', 'index'], 0]],
-        bank: ['procedure', 'argument', 'parameter', 'return'], frames: [['A ___ is a named block of code.', 'procedure'], ['The value passed in a call is an ___.', 'argument'], ['The input variable in the definition is a ___.', 'parameter'], ['RETURN sends back a ___ value.', 'return']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"In PROCEDURE greet(name), what is name?","a":["An argument","A parameter","A return value","A call"],"c":1},
+    {"q":"PROCEDURE inc(n) { RETURN(n + 1) }. What is inc(inc(3))?","a":["4","5","6","7"],"c":1},
+    {"q":"What happens when a RETURN statement runs?","a":["The program ends","The procedure stops and control goes back to the call","The procedure starts over","Nothing"],"c":1},
+    {"q":"Why are procedures useful?","a":["They make programs run on any computer","The same code can be reused by calling it with different arguments","They remove the need for variables","They prevent all errors"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.13', title: 'Developing Procedures', tagline: 'Writing your own procedures: procedural abstraction and modularity',
@@ -1152,41 +803,12 @@ CSPC.lesson({
     { t: 'mc', scene: { code: 'PROCEDURE countAbove(aList, limit)\n{\n   c ← 0\n   FOR EACH v IN aList\n   {\n      IF (v > limit)\n      {\n         c ← c + 1\n      }\n   }\n   RETURN(c)\n}' }, q: 'AP-style: What is returned by <code>countAbove([5, 12, 9, 20, 12], 10)</code>?', a: ['2', '3', '4', '44'], c: 1,
       why: 'Three values are greater than 10: 12, 20 and 12.' }
   ],
-  teacher: {
-    overview: 'Students move from calling procedures to writing them. They replace duplicate code with a procedure, use parameters to generalize, return results, and explain procedural abstraction and modularity as tools for managing complexity. This is the key idea behind the Create performance task written response about a student-developed procedure.',
-    objectives: ['Identify duplicate code that should become a procedure.', 'Write a procedure with parameters and a return value.', 'Explain how parameters generalize a procedure.', 'Explain procedural abstraction and modularity.', 'Trace programs that call student-written procedures.'],
-    skills: [['Abstraction in program development', 'develop procedural abstractions to manage complexity'], ['Algorithms and program development', 'write procedures with parameters and return values'], ['Code analysis', 'determine the result of calls to a procedure']],
-    csta: ['3A-AP-17', '3A-AP-18', '3B-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['explain "what it does" versus "how it does it" for a procedure', 'use the frame "The parameter ___ lets the procedure ___"', 'match jobs to modules on cards'],
-    warmup: { title: 'Recipe cards', scene: { note: 'A cookbook has 20 recipes that each include the same 6 steps for "make pie crust".\nThe author wants to improve the crust.' },
-      prompt: 'What is the problem? How would you redesign the cookbook?', reveal: 'Write "pie crust" once on its own page and have each recipe say "make pie crust". One change fixes all 20. That is a procedure.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Procedural abstraction', html: '<p>Name a task. Use it by <b>what</b> it does, not <b>how</b>.</p><p>Less repeated code. One place to fix.</p>', note: 'Show the circle area before and after from the Learn page.' },
-      { kicker: 'Write one', title: 'Anatomy of a procedure', cards: [['Header', 'PROCEDURE name(parameters)'], ['Body', 'The steps inside { }'], ['RETURN', 'Give back the result'], ['Call', 'name(arguments)']], note: 'Write isPassing(score) together, then call it three times.' },
-      { kicker: 'Design', title: 'Generalize and modularize', cards: [['Parameters', 'One procedure, many inputs'], ['Modularity', 'Each part has one job'], ['Teams', 'Parts can be built separately'], ['Change inside', 'Callers still work']], note: 'For the Create task, students must explain how their procedure manages complexity. Practice saying it.' }
-    ],
-    guided: { title: 'Procedure or not?', items: [['The same 4 lines appear in 6 places', 'Yes: make a procedure'], ['A line that runs once at the start', 'No need'], ['Tax is computed for every item with a different price', 'Yes: tax(price)'], ['Three procedures drawCat, drawDog, drawFish that differ only by a picture name', 'One procedure draw(animal)']] },
-    misconceptions: ['"Procedures make programs longer." They remove repeated code and make programs shorter and clearer.', '"You must understand the inside of a procedure to use it." You only need its name, inputs and what it returns.', '"A procedure can only be used once." It can be called any number of times.'],
-    career: 'Large programs are built by teams that divide the work into modules: one engineer writes login, another writes payments, and they connect through procedures.',
-    exit: { scene: { code: 'PROCEDURE cube(n)\n{\n   RETURN(n * n * n)\n}' }, qs: ['What is cube(3)?', 'Write a call that stores cube(2) in v.', 'Name one benefit of writing cube as a procedure.'], a: '27 · v ← cube(2) · reuse, less duplicate code, easier to read or change' },
-    classwork: {
-      A: { title: 'Evaluate', skill: 'Code analysis', instr: 'Use: PROCEDURE bonus(points) { IF (points > 100) { RETURN(points + 20) } RETURN(points) }.', cols: ['Call', 'Value returned'],
-        rows: [['bonus(50)', '50'], ['bonus(100)', '100'], ['bonus(101)', '121'], ['bonus(200)', '220'], ['bonus(bonus(90))', '90']] },
-      B: { title: 'Remove the repetition', skill: 'Abstraction in program development', scene: { code: 'DISPLAY(70 * 0.15)\nDISPLAY(42 * 0.15)\nDISPLAY(18 * 0.15)' },
-        qs: [['Write a procedure tip(bill) that returns 15 percent of the bill.', 2, 'PROCEDURE tip(bill) { RETURN(bill * 0.15) }'], ['Rewrite the three lines using your procedure. What is the benefit if the tip changes to 20 percent?', 3, 'DISPLAY(tip(70)), DISPLAY(tip(42)), DISPLAY(tip(18)). Only one number inside the procedure needs to change.']] },
-      C: { title: 'Design the modules', skill: 'Computational solution design', instr: 'List two or three procedures you would write for each program.',
-        items: [['A grade calculator', 'For example: average(scores), letterGrade(avg), showReport(name, grade)'], ['A tic-tac-toe game', 'For example: drawBoard(), placeMark(spot, player), checkWinner()'], ['A weather app', 'For example: getForecast(city), toCelsius(f), showIcon(condition)']] },
-      D: [
-        { q: 'What is procedural abstraction?', a: ['Deleting code', 'Using a named procedure without needing to know how it works inside', 'Writing every step in one long program', 'Making a program run faster'], c: 1 },
-        { q: 'Why do parameters make a procedure more useful?', a: ['They make it run once', 'They let it work with different input values', 'They hide errors', 'They remove the need for RETURN'], c: 1 },
-        { q: 'PROCEDURE add3(n) { RETURN(n + 3) }. What is add3(4) * 2?', a: ['10', '11', '14', '24'], c: 2 },
-        { q: 'Dividing a program into separate parts that each do one job is called:', a: ['Iteration', 'Modularity', 'Overflow', 'Concatenation'], c: 1 }
-      ],
-      reflect: ['Think of a chore with repeated steps. How could you describe it once and reuse it?', 'Answers vary. Look for naming the task and changing only the inputs (parameters).'],
-      E: { pics: [['♻️ A procedure lets you ___ code.', ['reuse', 'delete', 'hide'], 0], ['🧩 Splitting a program into parts is…', ['modularity', 'overflow', 'sampling'], 0]],
-        bank: ['one', 'parameters', 'return', 'modules'], frames: [['With a procedure, a fix is made in ___ place.', 'one'], ['___ let a procedure work for many inputs.', 'parameters'], ['Use ___ to give back a result.', 'return'], ['A big program is divided into ___.', 'modules']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"What is procedural abstraction?","a":["Deleting code","Using a named procedure without needing to know how it works inside","Writing every step in one long program","Making a program run faster"],"c":1},
+    {"q":"Why do parameters make a procedure more useful?","a":["They make it run once","They let it work with different input values","They hide errors","They remove the need for RETURN"],"c":1},
+    {"q":"PROCEDURE add3(n) { RETURN(n + 3) }. What is add3(4) * 2?","a":["10","11","14","24"],"c":2},
+    {"q":"Dividing a program into separate parts that each do one job is called:","a":["Iteration","Modularity","Overflow","Concatenation"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.14', title: 'Libraries', tagline: 'Reusing code that others wrote: libraries, APIs and documentation',
@@ -1242,41 +864,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: A programmer uses a library procedure to sort a list. Later, the library\'s authors improve how the procedure works inside, but its name, parameters and result stay the same. Which statement is true?', a: ['The programmer must rewrite the whole program', 'The programmer\'s program will still work, because it depends only on the interface', 'The sorted lists will now be in a different order', 'The procedure can no longer be called'], c: 1,
       why: 'Programs depend on the API (name, parameters, behavior), not on the hidden details. That is why abstraction makes software easier to maintain.' }
   ],
-  teacher: {
-    overview: 'Students learn that modern programs are built from libraries of existing procedures. They read API-style documentation to call procedures correctly, weigh the benefits (time, reliability) against the responsibilities (documentation, licenses, dependencies), and connect libraries to abstraction.',
-    objectives: ['Define software library, API and documentation.', 'Use documentation to call a library procedure correctly.', 'Explain how libraries save time and reduce errors.', 'Describe risks of depending on outside code.', 'Connect libraries to procedural abstraction.'],
-    skills: [['Abstraction in program development', 'use existing procedures through their interface'], ['Code analysis', 'evaluate calls using documentation'], ['Responsible computing', 'credit and follow the license of reused code']],
-    csta: ['3A-AP-20', '3B-AP-16', '3A-AP-18'], cte: ['10.0', '4.0', '8.0'],
-    wida: ['read a documentation table and say "this procedure needs ___ and returns ___"', 'sort benefit and risk cards', 'use the frame "A library is useful because ___"'],
-    warmup: { title: 'Build or borrow?', scene: { note: 'You are making a pizza for dinner.\nDo you grow the wheat, grind the flour and make the cheese yourself?' },
-      prompt: 'What do you make yourself, and what do you get ready-made? Why?', reveal: 'Most people use ready-made ingredients and focus on the recipe. Programmers use libraries the same way and focus on what is new in their program.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Libraries', html: '<p>A <b>library</b> = procedures already written and tested.</p><p>Reuse them instead of starting from zero.</p>', note: 'Name libraries students may have used: turtle graphics, math, random.' },
-      { kicker: 'How to use', title: 'API and documentation', cards: [['Name', 'What to call'], ['Parameters', 'What to pass, in what order'], ['Behavior', 'What it does or returns'], ['Example', 'A sample call']], note: 'Have students use the documentation table to evaluate nested calls.' },
-      { kicker: 'Think', title: 'Benefits and risks', cards: [['Saves time', 'Do not reinvent it'], ['Fewer errors', 'Tested by many people'], ['Dependency', 'Your code relies on theirs'], ['License', 'Check how you may use it']], note: 'AP questions focus on the benefits and on the role of documentation.' }
-    ],
-    guided: { title: 'Use the documentation', items: [['SQRT(81)', '9'], ['MAX(4, 11)', '11'], ['MIN(MAX(2, 7), 5)', '5'], ['DRAW_CIRCLE(0, 0, 10): what is 10?', 'The radius']] },
-    misconceptions: ['"Good programmers write everything themselves." Good programmers reuse tested code and focus on what is new.', '"You must read the code of a library to use it." The documentation is enough.', '"Free libraries can be used any way you want." Licenses set the rules.'],
-    career: 'Web and app developers combine dozens of libraries for payments, maps and charts. Reading documentation is a daily job skill.',
-    exit: { scene: { table: [['Procedure', 'What the documentation says'], ['POWER(base, exp)', 'Returns base multiplied by itself exp times']] }, qs: ['What is POWER(2, 3)?', 'What two things must you pass to POWER?', 'Give one benefit of using a library.'], a: '8 · the base and the exponent, in that order · saves time, or the code is already tested' },
-    classwork: {
-      A: { title: 'Read the documentation', skill: 'Code analysis', instr: 'MAX(a, b) returns the larger value, MIN(a, b) the smaller, ABS(n) removes the sign, SQRT(n) returns the square root.', cols: ['Call', 'Value'],
-        rows: [['MAX(12, 9)', '12'], ['MIN(12, 9)', '9'], ['ABS(-15)', '15'], ['SQRT(MAX(16, 4))', '4'], ['MIN(ABS(-2), 5)', '2']] },
-      B: { title: 'Write the documentation', skill: 'Abstraction in program development', scene: { code: 'PROCEDURE discount(price, percent)\n{\n   RETURN(price - price * percent / 100)\n}' },
-        qs: [['Write documentation for this procedure: what it does, what each parameter means, and what it returns.', 3, 'discount(price, percent) returns the price after taking percent off. price is the original cost. percent is the discount from 0 to 100. Example: discount(50, 20) returns 40.'], ['What does discount(80, 25) return?', 1, '60']] },
-      C: { title: 'Benefit or risk?', skill: 'Responsible computing', instr: 'Explain what the programmer should do.',
-        items: [['A free chart library has no documentation.', 'Look for another library or be careful: without documentation it is hard to use correctly.'], ['A library\'s license says "not for commercial use" and the app will be sold.', 'Do not use it for this app, or get permission. Follow the license.'], ['A library has been tested by thousands of users.', 'A benefit: it is likely reliable. Still test your own program.']] },
-      D: [
-        { q: 'A software library is best described as:', a: ['A collection of reusable procedures', 'A type of variable', 'A storage device', 'A programming error'], c: 0 },
-        { q: 'Which is the main reason to read a library\'s documentation?', a: ['To learn who wrote it', 'To learn how to call its procedures correctly', 'To make the program slower', 'To change the library\'s code'], c: 1 },
-        { q: 'Which is a benefit of using libraries?', a: ['Programs never fail', 'Less time is needed to build complex programs', 'No testing is needed', 'The program has no dependencies'], c: 1 },
-        { q: 'What does an API describe?', a: ['The price of a computer', 'How to use the procedures of a library', 'The size of a file', 'The speed of the Internet'], c: 1 }
-      ],
-      reflect: ['Name an app feature you think was built with a library, and explain why.', 'Answers vary: maps, logins, payments, charts. These are common, complex features that are easier to reuse than rewrite.'],
-      E: { pics: [['📚 A collection of ready-made procedures is a…', ['library', 'loop', 'bit'], 0], ['📖 Written instructions for using code are…', ['documentation', 'variables', 'errors'], 0]],
-        bank: ['library', 'time', 'documentation', 'tested'], frames: [['A ___ has procedures you can reuse.', 'library'], ['Libraries save ___.', 'time'], ['Read the ___ before you call a procedure.', 'documentation'], ['Library code is already ___.', 'tested']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A software library is best described as:","a":["A collection of reusable procedures","A type of variable","A storage device","A programming error"],"c":0},
+    {"q":"Which is the main reason to read a library's documentation?","a":["To learn who wrote it","To learn how to call its procedures correctly","To make the program slower","To change the library's code"],"c":1},
+    {"q":"Which is a benefit of using libraries?","a":["Programs never fail","Less time is needed to build complex programs","No testing is needed","The program has no dependencies"],"c":1},
+    {"q":"What does an API describe?","a":["The price of a computer","How to use the procedures of a library","The size of a file","The speed of the Internet"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.15', title: 'Random Values', tagline: 'RANDOM(a, b): programs that do not do the same thing every time',
@@ -1334,41 +927,12 @@ CSPC.lesson({
       no: { 3: 'RANDOM(0, 5) has six possible values: 0, 1, 2, 3, 4, 5.' },
       why: 'RANDOM(1, 5) has five equally likely values, so one value is 1 out of 5, which is 20 percent.' }
   ],
-  teacher: {
-    overview: 'Students use RANDOM(a, b) from the AP reference sheet. They list the possible values (both ends included), decide which outputs of a code segment are possible or impossible, compute simple probabilities, and write conditions that are true a chosen percent of the time.',
-    objectives: ['State the possible results of RANDOM(a, b).', 'Decide which outputs of a code segment are possible.', 'Find the chance that a condition with RANDOM is true.', 'Write a condition that is true a given percent of the time.', 'Select a random element from a list.'],
-    skills: [['Code analysis', 'determine the possible results of code that uses random values'], ['Algorithms and program development', 'write expressions that generate random values'], ['Computational solution design', 'use randomness to model chance']],
-    csta: ['3A-AP-13', '3A-DA-12'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['list possible outcomes aloud: "it could be ___ or ___"', 'use the frame "The chance is ___ out of ___"', 'roll a die and connect it to RANDOM(1, 6)'],
-    warmup: { title: 'Roll it', scene: { note: 'Roll one die 10 times and write the results.\nCompare with a partner.' },
-      prompt: 'Did you get the same list as your partner? What numbers were possible? Which were impossible?', reveal: 'Results differ, but only 1 to 6 are possible. RANDOM(1, 6) does the same thing in a program.' },
-    teach: [
-      { kicker: 'Big idea', title: 'RANDOM(a, b)', html: '<p>A random <b>whole number</b> from a to b, <b>including both</b>.</p><p>Each value is <b>equally likely</b>.</p>', note: 'RANDOM(1, 3): ask students to shout all possible values.' },
-      { kicker: 'AP skill', title: 'Possible or impossible?', cards: [['Smallest', 'Use the smallest of each RANDOM'], ['Largest', 'Use the largest of each'], ['Different runs', 'Different results'], ['Never', 'Values outside the range']], note: 'For x + y with two RANDOM(1, 3), list the range 2 to 6.' },
-      { kicker: 'Chance', title: 'How likely?', cards: [['Count', 'Values that make it true'], ['Divide', 'By all possible values'], ['20%', 'RANDOM(1, 5) = 1'], ['30%', 'RANDOM(1, 10) ≤ 3']], note: 'Common trap: RANDOM(0, 5) has six values, not five.' }
-    ],
-    guided: { title: 'What is possible?', items: [['RANDOM(5, 8)', '5, 6, 7, 8'], ['RANDOM(1, 2) * 10', '10 or 20'], ['RANDOM(1, 6) > 6', 'Never true'], ['Chance that RANDOM(1, 4) ≤ 3', '3 out of 4']] },
-    misconceptions: ['"RANDOM(1, 10) cannot return 10." Both ends are included.', '"RANDOM(0, 5) has five values." It has six.', '"A random program gives the same output each time." It can differ on every run.'],
-    career: 'Game designers use random values for loot and enemies, and security engineers rely on strong randomness to create keys and passwords.',
-    exit: { scene: { code: 'r ← RANDOM(1, 5)\nDISPLAY(r * 2)' }, qs: ['List every value that can be displayed.', 'Can it display 5? Why?', 'What is the chance it displays 10?'], a: '2, 4, 6, 8, 10 · No: every result is an even number · 1 out of 5' },
-    classwork: {
-      A: { title: 'Possible values', skill: 'Code analysis', instr: 'List all possible values of each expression.', cols: ['Expression', 'Possible values'],
-        rows: [['RANDOM(1, 4)', '1, 2, 3, 4'], ['RANDOM(0, 2)', '0, 1, 2'], ['RANDOM(1, 3) + 10', '11, 12, 13'], ['RANDOM(1, 2) * 5', '5, 10'], ['RANDOM(7, 7)', '7']] },
-      B: { title: 'Possible or not?', skill: 'Code analysis', scene: { code: 'a ← RANDOM(1, 4)\nb ← RANDOM(2, 3)\nDISPLAY(a * b)' },
-        qs: [['What are the smallest and largest values that can be displayed?', 2, 'Smallest 1 * 2 = 2. Largest 4 * 3 = 12.'], ['Can the program display 5? Can it display 6? Explain.', 3, '5 is not possible, because 5 can only be made as 1 * 5 or 5 * 1, and b is never 1 or 5. 6 is possible: a = 2 with b = 3, or a = 3 with b = 2.']] },
-      C: { title: 'Write the condition', skill: 'Algorithms and program development', instr: 'Write a condition with RANDOM that is true this often.',
-        items: [['Half of the time', 'RANDOM(1, 2) = 1'], ['10 percent of the time', 'RANDOM(1, 10) = 1'], ['75 percent of the time', 'RANDOM(1, 4) ≤ 3']] },
-      D: [
-        { q: 'Which value can RANDOM(4, 9) NOT return?', a: ['4', '6', '9', '10'], c: 3 },
-        { q: 'How many different values can RANDOM(0, 9) return?', a: ['8', '9', '10', '11'], c: 2 },
-        { q: 'What is the chance that RANDOM(1, 5) returns 2?', a: ['1 out of 2', '1 out of 5', '2 out of 5', '1 out of 4'], c: 1 },
-        { q: 'A program displays RANDOM(1, 3) + RANDOM(1, 3). Which value is possible?', a: ['1', '5', '7', '9'], c: 1 }
-      ],
-      reflect: ['Where do apps and games you use need randomness?', 'Answers vary: shuffling songs, dealing cards, random enemies, choosing a daily winner.'],
-      E: { pics: [['🎲 A value you cannot predict is…', ['random', 'sorted', 'nested'], 0], ['🔢 RANDOM(1, 6) is like rolling a…', ['die', 'coin', 'wheel with 10 parts'], 0]],
-        bank: ['random', 'both', 'equally', 'different'], frames: [['RANDOM gives a ___ whole number.', 'random'], ['RANDOM(a, b) includes ___ a and b.', 'both'], ['Each value is ___ likely.', 'equally'], ['Each run can give a ___ result.', 'different']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which value can RANDOM(4, 9) NOT return?","a":["4","6","9","10"],"c":3},
+    {"q":"How many different values can RANDOM(0, 9) return?","a":["8","9","10","11"],"c":2},
+    {"q":"What is the chance that RANDOM(1, 5) returns 2?","a":["1 out of 2","1 out of 5","2 out of 5","1 out of 4"],"c":1},
+    {"q":"A program displays RANDOM(1, 3) + RANDOM(1, 3). Which value is possible?","a":["1","5","7","9"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.16', title: 'Simulations', tagline: 'Using programs to model the real world',
@@ -1427,41 +991,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: A biologist uses a simulation to study how a fish population changes over 50 years. Which statement is true?', a: ['The simulation will exactly match what happens in the real lake', 'The simulation can be run with different starting values to compare outcomes, but its results depend on its assumptions', 'The simulation needs 50 years to run', 'Simulations cannot use random values'], c: 1,
       why: 'A simulation gives quick, repeatable predictions, but it is an abstraction: its accuracy depends on the assumptions built into the model.' }
   ],
-  teacher: {
-    overview: 'Students learn that simulations are abstractions of real objects and events used to draw inferences and make predictions. They identify why a simulation is chosen over a real experiment, trace simple random simulations, and analyze how simplifying assumptions and missing factors limit or bias the results.',
-    objectives: ['Define simulation and model.', 'Give reasons for using a simulation instead of a real experiment.', 'Explain the role of random numbers and repeated trials.', 'Identify simplifying assumptions in a simulation.', 'Explain how missing factors can make results inaccurate or biased.'],
-    skills: [['Computational solution design', 'explain how a simulation models a real situation'], ['Data analysis', 'draw conclusions from simulation results'], ['Responsible computing', 'identify bias and limits in models']],
-    csta: ['3A-DA-12', '3B-DA-07', '3A-IC-25'], cte: ['5.0', '10.0', '4.0'],
-    wida: ['explain a choice using "because it is safer / cheaper / faster"', 'list "included" and "left out" factors in a T-chart', 'use the frame "The result might be wrong because ___"'],
-    warmup: { title: 'Fire drill', scene: { note: 'Your school practices fire drills.\nNobody starts a real fire to practice.' },
-      prompt: 'Why is a drill used instead of the real thing? What does the drill leave out?', reveal: 'A drill is safe and repeatable, like a simulation. It leaves out smoke, heat and panic, so it is not perfect. Simulations have the same strengths and limits.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Simulations', html: '<p>A <b>simulation</b> models something real so we can study it and <b>predict</b>.</p><p>It is an <b>abstraction</b>: some details are left out.</p>', note: 'Ask for examples: weather apps, flight simulators, sports video games.' },
-      { kicker: 'Why', title: 'Safer, cheaper, faster', cards: [['Dangerous', 'Crashes, fires, diseases'], ['Expensive', 'Bridges, rockets'], ['Slow', 'Climate, populations'], ['Repeatable', 'Change settings and run again']], note: 'Have students give one new example for each card.' },
-      { kicker: 'Careful', title: 'Limits', cards: [['Assumptions', 'Every model simplifies'], ['Left out', 'Missing factors cause errors'], ['Bias', 'Results lean one way'], ['Check', 'Compare with real data']], note: 'AP questions ask for a benefit or a limitation. The limitation is nearly always a simplifying assumption.' }
-    ],
-    guided: { title: 'Benefit or limit?', items: [['Run 10,000 trials in one second', 'Benefit: fast and repeatable'], ['Assumes all cars drive the same speed', 'Limit: simplifying assumption'], ['Test a flood without flooding a town', 'Benefit: safe'], ['Ignores wind in a rocket model', 'Limit: a missing factor']] },
-    misconceptions: ['"A simulation shows exactly what will happen." It gives predictions based on a simplified model.', '"More detail is always better." Extra detail costs time; good models keep what matters for the question.', '"Random simulations are useless because results change." Many trials reveal reliable patterns.'],
-    career: 'Meteorologists, epidemiologists, engineers and game designers all build and run simulations to predict weather, disease spread, crash safety and game balance.',
-    exit: { scene: { note: 'A simulation predicts how fast a rumor spreads in a school.\nIt assumes every student tells exactly 2 friends each hour.' }, qs: ['Name one benefit of using this simulation.', 'Name the simplifying assumption.', 'How could the result be checked?'], a: 'It is fast and repeatable and harms no one · every student tells exactly 2 friends each hour · compare with real data, for example a survey' },
-    classwork: {
-      A: { title: 'Why simulate?', skill: 'Computational solution design', instr: 'Give the main reason a simulation is used: dangerous, expensive, too slow, or hard to repeat.', cols: ['Situation', 'Main reason'],
-        rows: [['Testing car air bags', 'Dangerous (and expensive)'], ['Predicting a hurricane\'s path', 'Hard to repeat; cannot experiment on a real storm'], ['How a city grows in 30 years', 'Too slow'], ['Comparing 50 airplane wing shapes', 'Expensive'], ['Practicing surgery', 'Dangerous']] },
-      B: { title: 'Read the simulation', skill: 'Data analysis', scene: { code: 'late ← 0\nREPEAT 100 TIMES\n{\n   IF (RANDOM(1, 10) ≤ 2)\n   {\n      late ← late + 1\n   }\n}\nDISPLAY(late)' },
-        qs: [['This models 100 school days where the bus is late 20 percent of the time. About what number is displayed? Will it be the same every run?', 2, 'About 20. No, it changes a little each run because of the random numbers.'], ['Name one real factor this model leaves out.', 2, 'For example weather, traffic, the day of the week, or a substitute driver.']] },
-      C: { title: 'Find the assumption', skill: 'Responsible computing', instr: 'Write one simplifying assumption and how it could affect the result.',
-        items: [['A lunch line model where every student buys the same meal.', 'Real students choose different meals; real times and food needs will differ.'], ['A sports game that gives each team the same skill.', 'Real teams differ, so predictions of winners would be poor.'], ['A plant growth model that assumes sun every day.', 'Cloudy or rainy days are ignored, so growth may be overestimated.']] },
-      D: [
-        { q: 'Which is a benefit of using a simulation?', a: ['It is always perfectly accurate', 'It can test dangerous situations safely', 'It never needs to be checked', 'It removes the need for data'], c: 1 },
-        { q: 'A simulation leaves out some real-world details. This is called:', a: ['An overflow', 'An abstraction with simplifying assumptions', 'A linear search', 'Metadata'], c: 1 },
-        { q: 'Why are random numbers used in many simulations?', a: ['To make programs slower', 'To model events that vary in the real world', 'To avoid using variables', 'To sort data'], c: 1 },
-        { q: 'A simulation of earthquakes ignores the type of soil. What is the most likely effect?', a: ['No effect', 'Predictions may be less accurate', 'The program will not run', 'The results will be lossless'], c: 1 }
-      ],
-      reflect: ['What would you like to simulate, and what details would you leave out?', 'Answers vary. Look for a clear question, the factors kept, and at least one factor left out on purpose.'],
-      E: { pics: [['🌦️ A weather forecast uses a…', ['simulation', 'substring', 'swap'], 0], ['✂️ A model leaves out some…', ['details', 'computers', 'answers'], 0]],
-        bank: ['model', 'safer', 'many', 'assumptions'], frames: [['A simulation is a ___ of something real.', 'model'], ['A simulation can be ___ than a real test.', 'safer'], ['We run it ___ times.', 'many'], ['Results depend on the model\'s ___.', 'assumptions']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which is a benefit of using a simulation?","a":["It is always perfectly accurate","It can test dangerous situations safely","It never needs to be checked","It removes the need for data"],"c":1},
+    {"q":"A simulation leaves out some real-world details. This is called:","a":["An overflow","An abstraction with simplifying assumptions","A linear search","Metadata"],"c":1},
+    {"q":"Why are random numbers used in many simulations?","a":["To make programs slower","To model events that vary in the real world","To avoid using variables","To sort data"],"c":1},
+    {"q":"A simulation of earthquakes ignores the type of soil. What is the most likely effect?","a":["No effect","Predictions may be less accurate","The program will not run","The results will be lossless"],"c":1}
+  ] } }
 });
 CSPC.lesson({
   id: '3.17', title: 'Algorithmic Efficiency', tagline: 'How the number of steps grows: reasonable time, unreasonable time and heuristics',
@@ -1517,41 +1052,12 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: An algorithm solves a problem for a list of n items in 3n² + 2n steps. A second algorithm solves the same problem in 2ⁿ steps. Which statement is true?', a: ['Both run in reasonable time', 'The first runs in reasonable time; the second does not', 'The second runs in reasonable time; the first does not', 'Neither runs in reasonable time'], c: 1,
       why: '3n² + 2n is a polynomial, so it is reasonable. 2ⁿ is exponential, which is unreasonable for large n.' }
   ],
-  teacher: {
-    overview: 'Students compare algorithms by how their step counts grow with input size. They distinguish decision and optimization problems, classify polynomial growth as reasonable and exponential or factorial growth as unreasonable, and explain why heuristics are used when exact solutions are impractical.',
-    objectives: ['Distinguish decision problems from optimization problems.', 'Estimate the steps of simple loops and nested loops.', 'Classify run times as reasonable or unreasonable.', 'Compare two algorithms\' efficiency for a large input.', 'Explain what a heuristic is and when it is used.'],
-    skills: [['Code analysis', 'compare the efficiency of algorithms'], ['Algorithms and program development', 'explain how step counts grow with input size'], ['Computational solution design', 'choose a heuristic when an exact solution is impractical']],
-    csta: ['3B-AP-11', '3A-AP-15', '3B-AP-10'], cte: ['5.0', '10.0', '2.0'],
-    wida: ['compare using "grows faster than" and "takes fewer steps than"', 'complete a growth table and describe the pattern', 'use the frame "A heuristic is needed because ___"'],
-    warmup: { title: 'Handshakes', scene: { note: 'Everyone in a group shakes hands with everyone else once.\n4 people = 6 handshakes.\nWhat about 8 people? 30 people?' },
-      prompt: 'Find the number for 8 people. Does it double when the group doubles?', reveal: '8 people need 28 handshakes and 30 people need 435. The work grows much faster than the group, roughly like n². Efficiency is about this growth.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Efficiency', html: '<p><b>Efficiency</b>: how the number of <b>steps</b> grows as the input size <b>n</b> grows.</p><p>One loop: about n steps. Loop in a loop: about n².</p>', note: 'Use the growth table. Have students read down the 2ⁿ column aloud.' },
-      { kicker: 'Classify', title: 'Reasonable vs unreasonable', cards: [['Reasonable', 'Polynomial: n, n², n³'], ['Unreasonable', 'Exponential 2ⁿ, factorial n!'], ['Decision', 'Yes or no answer'], ['Optimization', 'Find the best']], note: 'The AP exam does not use Big-O notation. It uses the words reasonable and unreasonable.' },
-      { kicker: 'Good enough', title: 'Heuristics', cards: [['When', 'The best answer takes too long'], ['What', 'A quick, good enough method'], ['Tradeoff', 'May not be the best answer'], ['Example', 'Nearest stop first']], note: 'Try a 6-city route by eye, then by nearest-neighbor.' }
-    ],
-    guided: { title: 'Reasonable or not?', items: [['n² + 3n steps', 'Reasonable'], ['2ⁿ steps', 'Unreasonable'], ['1000n steps', 'Reasonable'], ['n! steps', 'Unreasonable']] },
-    misconceptions: ['"Unreasonable means impossible." The problem can be solved, but it takes too long for large inputs.', '"A faster computer fixes exponential algorithms." Growth soon outruns any hardware.', '"A heuristic gives the best answer." It gives a good answer fast, not a guaranteed best.'],
-    career: 'Logistics companies, airlines and chip designers rely on heuristics every day, because the perfect schedule or route would take far too long to compute.',
-    exit: { scene: { note: 'Algorithm X: n² steps.   Algorithm Y: 2ⁿ steps.' }, qs: ['How many steps does each take for n = 10?', 'Which runs in reasonable time?', 'When would you use a heuristic?'], a: 'X: 100, Y: 1,024 · X · when finding the best answer would take an unreasonable amount of time' },
-    classwork: {
-      A: { title: 'Growth table', skill: 'Code analysis', instr: 'Fill in the number of steps.', cols: ['n', 'n steps', 'n² steps', '2ⁿ steps'],
-        rows: [['2', '2', '4', '4'], ['4', '4', '16', '16'], ['8', '8', '64', '256'], ['10', '10', '100', '1,024'], ['16', '16', '256', '65,536']] },
-      B: { title: 'Count the steps', skill: 'Code analysis', scene: { code: '// Program 1\nFOR EACH x IN list\n{\n   DISPLAY(x)\n}\n\n// Program 2\nFOR EACH x IN list\n{\n   FOR EACH y IN list\n   {\n      DISPLAY(x * y)\n   }\n}' },
-        qs: [['The list has 100 elements. How many times does DISPLAY run in each program?', 2, 'Program 1: 100. Program 2: 100 × 100 = 10,000.'], ['Do these programs run in reasonable time? Explain.', 2, 'Yes. Their steps grow like n and n², which are polynomials.']] },
-      C: { title: 'Heuristic or exact?', skill: 'Computational solution design', instr: 'Choose and explain.',
-        items: [['Find the highest score in a list of 500 scores.', 'Exact: one pass through the list is fast.'], ['Find the best order to deliver packages to 80 houses.', 'Heuristic: there are far too many possible orders to check them all.'], ['Check whether a name is in a sorted list of 10,000 names.', 'Exact: binary search needs about 14 checks.']] },
-      D: [
-        { q: 'Which number of steps is considered an unreasonable run time?', a: ['n', 'n²', '2ⁿ', '100n'], c: 2 },
-        { q: 'Which is an optimization problem?', a: ['Is 17 prime?', 'What is the cheapest way to ship 30 boxes?', 'Does the list contain 5?', 'Is the list sorted?'], c: 1 },
-        { q: 'A heuristic is most useful when:', a: ['An exact solution can be found quickly', 'An exact solution would take an unreasonable amount of time', 'There is no problem to solve', 'The data is lossless'], c: 1 },
-        { q: 'A loop inside a loop over the same list of n items runs its inner statement about how many times?', a: ['n', '2n', 'n²', '2ⁿ'], c: 2 }
-      ],
-      reflect: ['Describe a time you chose a "good enough" solution because the perfect one would take too long.', 'Answers vary: packing a bag, choosing a route, making a schedule. That is using a heuristic.'],
-      E: { pics: [['📈 Growth like 2ⁿ is called…', ['exponential', 'linear', 'sorted'], 0], ['👍 A quick, good enough method is a…', ['heuristic', 'bug', 'byte'], 0]],
-        bank: ['steps', 'reasonable', 'unreasonable', 'heuristic'], frames: [['Efficiency counts the ___ an algorithm needs.', 'steps'], ['n² steps is a ___ run time.', 'reasonable'], ['2ⁿ steps is an ___ run time.', 'unreasonable'], ['A ___ finds a good enough answer.', 'heuristic']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which number of steps is considered an unreasonable run time?","a":["n","n²","2ⁿ","100n"],"c":2},
+    {"q":"Which is an optimization problem?","a":["Is 17 prime?","What is the cheapest way to ship 30 boxes?","Does the list contain 5?","Is the list sorted?"],"c":1},
+    {"q":"A heuristic is most useful when:","a":["An exact solution can be found quickly","An exact solution would take an unreasonable amount of time","There is no problem to solve","The data is lossless"],"c":1},
+    {"q":"A loop inside a loop over the same list of n items runs its inner statement about how many times?","a":["n","2n","n²","2ⁿ"],"c":2}
+  ] } }
 });
 CSPC.lesson({
   id: '3.18', title: 'Undecidable Problems', tagline: 'Some problems cannot be solved by any algorithm',
@@ -1608,40 +1114,11 @@ CSPC.lesson({
     { t: 'mc', q: 'AP-style: Which of the following best describes an undecidable problem?', a: ['A problem for which an algorithm exists but runs in unreasonable time', 'A problem that can be solved only by using a heuristic', 'A problem for which no algorithm can be constructed that always produces a correct yes or no answer', 'A problem for which the correct answer changes every time'], c: 2,
       why: 'Undecidable means no algorithm can always give a correct answer. Unreasonable time and heuristics apply to problems that are solvable but slow.' }
   ],
-  teacher: {
-    overview: 'Students learn that computing has limits. They define decidable and undecidable problems, meet the halting problem, and practice the distinction the AP exam tests most: an undecidable problem has no algorithm that is correct for all inputs (even though some instances can be solved), which is different from a solvable problem that takes unreasonable time.',
-    objectives: ['Define decidable and undecidable problems.', 'Describe the halting problem.', 'Explain that some instances of an undecidable problem can be solved.', 'Distinguish undecidable problems from problems that take unreasonable time.', 'Evaluate claims about what software can do.'],
-    skills: [['Algorithms and program development', 'explain the existence of undecidable problems'], ['Computational solution design', 'recognize the limits of algorithms'], ['Code analysis', 'reason about whether a loop halts']],
-    csta: ['3B-AP-11', '3A-IC-26'], cte: ['5.0', '10.0', '2.0'],
-    wida: ['sort problem cards into "always solvable", "too slow" and "no algorithm"', 'use the frame "An undecidable problem is one where ___"', 'explain to a partner why a faster computer does not help'],
-    warmup: { title: 'Will it ever stop?', scene: { note: 'Rule: start with any whole number.\nIf it is even, cut it in half. If it is odd, triple it and add 1.\nKeep going until you reach 1.\nTry 6, then 7.' },
-      prompt: 'Did both reach 1? Do you think every starting number does?', reveal: '6 takes 8 steps and 7 takes 16 steps. Nobody has proven it stops for every number. Deciding whether programs halt is hard, and for all programs in general it is impossible.' },
-    teach: [
-      { kicker: 'Big idea', title: 'Decidable vs undecidable', cards: [['Decidable', 'An algorithm is always correct'], ['Undecidable', 'No such algorithm can exist'], ['Not about speed', 'More time does not help'], ['Example', 'The halting problem']], note: 'Stress the words "for all inputs".' },
-      { kicker: 'Famous', title: 'The halting problem', html: '<p>Will <b>any</b> given program, with a given input, <b>stop</b> or run <b>forever</b>?</p><p>Proven: no algorithm can answer this for all programs.</p>', note: 'We can decide some programs by looking. The claim is about one algorithm for every program.' },
-      { kicker: 'AP skill', title: 'Three kinds of hard', cards: [['Fast', 'Algorithm in reasonable time'], ['Too slow', 'Algorithm exists; use a heuristic'], ['Undecidable', 'No algorithm for all cases'], ['Some instances', 'Can still be solved']], note: 'AP answer choices mix up "undecidable" and "unreasonable time". Practice telling them apart.' }
-    ],
-    guided: { title: 'Which kind?', items: [['Is 1,000 greater than 999?', 'Decidable, fast'], ['Best schedule for 1,000 flights, by checking every schedule', 'Decidable but unreasonable time'], ['Will this arbitrary program crash on some input?', 'Undecidable in general'], ['Is this word in the dictionary?', 'Decidable, fast']] },
-    misconceptions: ['"Undecidable means very slow." Slow problems have algorithms; undecidable problems have none.', '"No case of an undecidable problem can be solved." Many individual cases can be.', '"Future computers will solve it." The limit is mathematical, not about hardware.'],
-    career: 'Engineers who build compilers, antivirus tools and code checkers know their tools cannot catch every problem in every program, so they design for "most cases" and add human review.',
-    exit: { scene: { note: 'Problem A: Is a given number divisible by 3?\nProblem B: Will a given program ever stop?' }, qs: ['Which problem is decidable?', 'Which is undecidable, and what is its name?', 'Would a faster computer make Problem B decidable?'], a: 'A · B, the halting problem · No' },
-    classwork: {
-      A: { title: 'Classify', skill: 'Algorithms and program development', instr: 'Write decidable or undecidable, and give a reason.', cols: ['Problem', 'Decidable or undecidable?', 'Reason'],
-        rows: [['Is a given year a leap year?', 'Decidable', 'A fixed set of MOD checks always works'], ['Will a given program run forever?', 'Undecidable', 'It is the halting problem'], ['Is a given list sorted?', 'Decidable', 'Compare each pair of neighbors'], ['Do two given programs always behave the same for every input?', 'Undecidable', 'No algorithm can check all programs and inputs'], ['Is a given word a palindrome?', 'Decidable', 'Compare it with its reverse']] },
-      B: { title: 'Halts or not?', skill: 'Code analysis', scene: { code: '// Program 1\nn ← 10\nREPEAT UNTIL (n ≤ 0)\n{\n   n ← n - 3\n}\n\n// Program 2\nn ← 10\nREPEAT UNTIL (n = 0)\n{\n   n ← n - 3\n}' },
-        qs: [['Does each program halt? Explain.', 3, 'Program 1 halts: n goes 7, 4, 1, -2 and -2 ≤ 0 is true. Program 2 never halts: n skips over 0 and keeps getting smaller.'], ['You decided these two cases. Does that make the halting problem decidable? Explain.', 2, 'No. Some instances can be solved, but no single algorithm works for every possible program.']] },
-      C: { title: 'Evaluate the claim', skill: 'Computational solution design', instr: 'Is the claim believable? Explain.',
-        items: [['"This app tells you if any number is prime."', 'Believable: it is decidable, though slow for huge numbers.'], ['"This tool finds every bug in every program, guaranteed."', 'Not believable: questions about all programs, like halting, are undecidable.'], ['"This tool finds many common infinite loops."', 'Believable: some instances can be detected.']] },
-      D: [
-        { q: 'A decidable problem is one where:', a: ['No algorithm exists', 'An algorithm gives a correct answer for every input', 'The answer is always yes', 'Only a heuristic works'], c: 1 },
-        { q: 'Which is an example of an undecidable problem?', a: ['Sorting a list', 'The halting problem', 'Finding the largest number', 'Checking whether a number is even'], c: 1 },
-        { q: 'Which statement is true about undecidable problems?', a: ['They can be solved with enough time', 'Some instances can be solved, but no algorithm solves all of them', 'They are the same as exponential problems', 'They do not exist'], c: 1 },
-        { q: 'How is an "unreasonable time" problem different from an undecidable one?', a: ['It has an algorithm, but the algorithm is too slow for large inputs', 'It has no algorithm', 'It has no inputs', 'There is no difference'], c: 0 }
-      ],
-      reflect: ['Does it surprise you that some problems can never be solved by any program? Why or why not?', 'Answers vary. Look for the idea that the limit is about logic, not about how powerful computers are.'],
-      E: { pics: [['🛑 To "halt" means to…', ['stop', 'start', 'sort'], 0], ['🚫 A problem with no algorithm for all inputs is…', ['undecidable', 'decidable', 'reasonable'], 0]],
-        bank: ['decidable', 'undecidable', 'halting', 'every'], frames: [['A ___ problem has an algorithm that always works.', 'decidable'], ['An ___ problem has no such algorithm.', 'undecidable'], ['The ___ problem asks if a program will stop.', 'halting'], ['The algorithm must be correct for ___ input.', 'every']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A decidable problem is one where:","a":["No algorithm exists","An algorithm gives a correct answer for every input","The answer is always yes","Only a heuristic works"],"c":1},
+    {"q":"Which is an example of an undecidable problem?","a":["Sorting a list","The halting problem","Finding the largest number","Checking whether a number is even"],"c":1},
+    {"q":"Which statement is true about undecidable problems?","a":["They can be solved with enough time","Some instances can be solved, but no algorithm solves all of them","They are the same as exponential problems","They do not exist"],"c":1},
+    {"q":"How is an \"unreasonable time\" problem different from an undecidable one?","a":["It has an algorithm, but the algorithm is too slow for large inputs","It has no algorithm","It has no inputs","There is no difference"],"c":0}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSPC : globalThis.CSPC);

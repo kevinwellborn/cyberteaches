@@ -49,42 +49,12 @@ CSAC.lesson({
     { t: 'mc', q: 'AP-style: A city collects data from traffic cameras to plan new bike lanes. Which practice best protects residents\' privacy?', a: ['Store full video of every car forever', 'Count bikes and cars without storing faces or license plates', 'Post all video online', 'Share plate numbers with advertisers'], c: 1,
       why: 'Collect only what the purpose needs (counts), not identifying details.' }
   ],
-  teacher: {
-    overview: 'Students examine the ethics of data collection: privacy, security, bias and misuse. They practice responsible data habits, such as collecting only what is needed, getting consent, protecting stored data and checking for missing groups, using realistic scenarios.',
-    objectives: ['Identify privacy, security, bias and misuse risks.', 'Explain why removing names may not anonymize data.', 'Describe responsible data practices.', 'Recognize how biased data leads to unfair results.'],
-    skills: [['Analyze Code', 'evaluate risks in data use'], ['Design Code', 'plan responsible data collection'], ['Document Code', 'explain data decisions']],
-    csta: ['3A-IC-29', '3B-IC-28', '3A-DA-09'], cte: ['10.0', '8.0', '5.0'],
-    wida: ['sort risk cards', 'use "Collecting ___ is risky because ___"', 'discuss in pairs before writing'],
-    warmup: { title: 'Your data trail', scene: { note: 'List 5 apps or sites you used this week.\nFor each, guess one piece of data it collected about you.' },
-      prompt: 'Which one surprised you most?', reveal: 'Answers vary: location, search history, contacts, purchase history. Most apps collect more than people expect.' },
-    teach: [
-      { kicker: 'Why', title: 'Data has value', cards: [['Helps', 'Better maps, music picks'], ['Earns money', 'Ads'], ['Risk', 'Leaks'], ['Risk', 'Unfair results']], note: 'Discuss the warm-up lists.' },
-      { kicker: 'Risks', title: 'Four big risks', cards: [['Privacy', 'Personal details shared'], ['Security', 'Breaches'], ['Bias', 'Missing groups'], ['Misuse', 'New purposes']], note: 'Sort scenario cards.' },
-      { kicker: 'Myth', title: 'Anonymous?', html: '<p>Removing names is not enough. Birth date + ZIP code + gender can often identify a person.</p>', note: 'Discuss re-identification.' },
-      { kicker: 'Practice', title: 'Responsible habits', cards: [['Need', 'Collect less'], ['Consent', 'Ask first'], ['Protect', 'Encrypt'], ['Check', 'Who is missing?']], note: 'Apply to a class app idea.' }
-    ],
-    guided: { title: 'Name the risk', items: [['App sells browsing history', 'Misuse / privacy'], ['Database leaked online', 'Security'], ['Model trained on one region', 'Bias'], ['Fitness map shows home route', 'Privacy']] },
-    misconceptions: ['"Removing names makes data anonymous." Other details can identify people.', '"Data is neutral." It reflects how and from whom it was collected.', '"More data is always better." More data means more risk.'],
-    career: 'Data scientists, privacy officers and security engineers all work on data ethics. Laws such as COPPA protect children\'s data online.',
-    exit: { qs: ['Name two risks of collecting personal data.', 'Why might a data set be biased?', 'Give one responsible data practice.'], a: 'Privacy, security (also bias, misuse) · It leaves out or underrepresents a group · Collect only what you need' },
-    classwork: {
-      A: { title: 'Name the risk', skill: 'Analyze Code', instr: 'Name the risk and a fix.', cols: ['Situation', 'Risk / fix'],
-        rows: [['Photo app reads all contacts', 'Privacy / ask only for photos'], ['Grades stored without a password', 'Security / require sign-in'], ['Survey only in English', 'Bias / offer other languages'], ['Email list sold to advertisers', 'Misuse / get consent or do not sell'], ['Data kept for 20 years', 'Security / delete when not needed']] },
-      B: { title: 'Review a design', skill: 'Design Code', scene: { note: 'A school wants an app to track how students get to school.\nIt plans to collect: name, home address, GPS route every day, travel mode.' },
-        qs: [['Which data is not needed to count how students travel?', 2, 'Name, home address and daily GPS routes; travel mode alone is enough.'], ['Suggest a safer design.', 1, 'Answers vary: an anonymous daily survey of travel mode.']] },
-      C: { title: 'Spot the bias', skill: 'Analyze Code', instr: 'Explain who is missing.',
-        items: [['A phone survey called only landlines', 'People with only cell phones, often younger'], ['Self-driving car tested only in sunny weather', 'Drivers in rain or snow'], ['A reading app tested only with adults', 'Children']] },
-      D: [
-        { q: 'Collecting only needed data reduces…', a: ['risk', 'speed', 'accuracy', 'storage cost only'], c: 0 },
-        { q: 'A data set that leaves out a group may cause…', a: ['bias', 'compile errors', 'faster code', 'consent'], c: 0 },
-        { q: 'Permission to use data is…', a: ['consent', 'encryption', 'abstraction', 'a breach'], c: 0 },
-        { q: 'Removing names always makes data anonymous.', a: ['True', 'False'], c: 1 }
-      ],
-      reflect: ['Would you share your location with an app to get better recommendations? Why or why not?', 'Answers vary.'],
-      E: { pics: [['🔓 Stolen data is a…', ['breach', 'loop', 'class'], 0], ['⚖️ Unfair patterns in data are…', ['bias', 'arrays', 'consent'], 0]],
-        bank: ['privacy', 'consent', 'bias', 'breach'], frames: [['Location sharing affects ___.', 'privacy'], ['Ask for ___ before collecting.', 'consent'], ['Missing groups cause ___.', 'bias'], ['Leaked passwords are a ___.', 'breach']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Collecting only needed data reduces…","a":["risk","speed","accuracy","storage cost only"],"c":0},
+    {"q":"A data set that leaves out a group may cause…","a":["bias","compile errors","faster code","consent"],"c":0},
+    {"q":"Permission to use data is…","a":["consent","encryption","abstraction","a breach"],"c":0},
+    {"q":"Removing names always makes data anonymous.","a":["True","False"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -135,42 +105,12 @@ CSAC.lesson({
     { t: 'mc', scene: { table: [['Month', 'Visitors'], ['Jan', '1,200'], ['Feb', ''], ['Mar', '1,500']] }, q: 'AP-style: A program finds the average visitors per month. Which approach is most reasonable?', a: ['Treat the blank as 0 without saying so', 'Skip the blank month and note that it is missing', 'Make up a number', 'Stop the program'], c: 1,
       why: 'Treating a blank as 0 would wrongly lower the average. Skip it and report the gap.' }
   ],
-  teacher: {
-    overview: 'Students learn the vocabulary of data sets (records and fields), write specific data questions, read small tables, and recognize limits such as missing values, small samples and correlation versus causation. This sets up arrays and ArrayLists as ways to store data sets.',
-    objectives: ['Identify records and fields.', 'Write answerable data questions.', 'Recognize missing values and small samples.', 'Distinguish correlation from causation.'],
-    skills: [['Analyze Code', 'interpret data'], ['Design Code', 'plan how a program answers a data question'], ['Document Code', 'state the limits of results']],
-    csta: ['3A-DA-11', '3A-DA-12', '3B-DA-06'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['label rows and columns', 'use "One limit of this data is ___"', 'sentence strips for cause and correlation'],
-    warmup: { title: 'Class poll', scene: { note: 'Quick poll: How many hours did you sleep last night?\nWrite the class results on the board.' },
-      prompt: 'What question can this data answer? What can it not answer?', reveal: 'It can answer "What was the average sleep last night?" It cannot say why, or what is typical every night (small sample, one night).' },
-    teach: [
-      { kicker: 'Vocabulary', title: 'Records and fields', cards: [['Record', 'One row'], ['Field', 'One column'], ['Data set', 'The whole table'], ['Value', 'One cell']], note: 'Label the bike trips table.' },
-      { kicker: 'Questions', title: 'Be specific', cards: [['Vague', 'Is biking popular?'], ['Specific', 'Trips in Denver in 2025?'], ['Vague', 'Do people like it?'], ['Specific', 'How many rated it 5?']], note: 'Rewrite vague questions.' },
-      { kicker: 'Limits', title: 'Data can mislead', html: '<p>Missing values, small samples, biased sources, and <b>correlation ≠ causation</b>.</p>', note: 'Ice cream and sunburn example.' },
-      { kicker: 'Programs', title: 'How code helps', cards: [['Loop', 'Visit each record'], ['Count', 'How many match'], ['Total', 'Add values'], ['Compare', 'Find the max']], note: 'Preview arrays.' }
-    ],
-    guided: { title: 'Correlation or cause?', items: [['More umbrellas, more wet roads', 'Rain causes both'], ['More study time, higher scores', 'Likely some cause, but check other factors'], ['More firefighters, more damage', 'Bigger fires cause both'], ['Taller kids know more words', 'Age causes both']] },
-    misconceptions: ['"If two things rise together, one causes the other." Not necessarily.', '"Any data set represents everyone." Check the sample.', '"Blank means zero." A blank is missing.'],
-    career: 'Data analysts in sports, health and business answer questions like these every day. Journalists check data before reporting on it.',
-    exit: { qs: ['What is a record?', 'Give one reason data might mislead.', 'Explain correlation vs causation in one sentence.'], a: 'One row of data · Missing values or small sample · Changing together does not prove one causes the other' },
-    classwork: {
-      A: { title: 'Read the data', skill: 'Analyze Code', instr: 'Use the bike trips table from the lesson.', cols: ['Question', 'Answer'],
-        rows: [['Austin trips in 2024', '18,200'], ['Which city grew from 2024 to 2025?', 'Austin'], ['Denver change from 2024 to 2025', 'Down 700'], ['Total trips in 2025', '51,300'], ['How many records?', '4']] },
-      B: { title: 'Plan a program', skill: 'Design Code', scene: { note: 'You have a data set of 500 songs with fields: title, artist, year, plays.\nQuestion: Which song from 2025 was played the most?' },
-        qs: [['Describe the steps a program would take.', 3, 'Loop through songs; skip any not from 2025; keep the one with the most plays so far; report its title.'], ['Name one problem the data could have.', 1, 'Answers vary: missing play counts, wrong years.']] },
-      C: { title: 'What is the limit?', skill: 'Document Code', instr: 'Explain why each conclusion may be wrong.',
-        items: [['5 friends prefer cats, so most people prefer cats', 'Small, non-random sample'], ['Cities with more libraries have more crime, so libraries cause crime', 'Bigger cities have more of both'], ['Average score is 60 but 10 scores are blank and counted as 0', 'Missing values treated as 0']] },
-      D: [
-        { q: 'A column in a data set is a…', a: ['record', 'field', 'sample', 'loop'], c: 1 },
-        { q: 'Correlation proves causation.', a: ['True', 'False'], c: 1 },
-        { q: 'A survey of 5 people is a…', a: ['small sample', 'large sample', 'census', 'field'], c: 0 },
-        { q: 'Programs process records using…', a: ['loops', 'comments', 'constructors only', 'nothing'], c: 0 }
-      ],
-      reflect: ['What question about your school would you like to answer with data? What data would you need?', 'Answers vary.'],
-      E: { pics: [['📋 One row of data is a…', ['record', 'field', 'loop'], 0], ['📈 Two values changing together show…', ['correlation', 'consent', 'scope'], 0]],
-        bank: ['record', 'field', 'sample', 'correlation'], frames: [['A row is a ___.', 'record'], ['A column is a ___.', 'field'], ['The people surveyed are the ___.', 'sample'], ['Moving together is ___.', 'correlation']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A column in a data set is a…","a":["record","field","sample","loop"],"c":1},
+    {"q":"Correlation proves causation.","a":["True","False"],"c":1},
+    {"q":"A survey of 5 people is a…","a":["small sample","large sample","census","field"],"c":0},
+    {"q":"Programs process records using…","a":["loops","comments","constructors only","nothing"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -222,42 +162,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'String[] words = new String[4];\nwords[1] = "hi";\nSystem.out.println(words[0] + " " + words[1].length());' }, q: 'AP-style: What is printed?', a: ['null 2', ' 2', 'hi 2', 'NullPointerException'], c: 0,
       why: 'words[0] is null, and concatenating null prints "null". words[1] is "hi", which has length 2.' }
   ],
-  teacher: {
-    overview: 'Students create arrays with new and initializer lists, access and modify elements by index, use the length field, recall default element values, and avoid ArrayIndexOutOfBoundsException. They see that array variables hold references.',
-    objectives: ['Create arrays two ways.', 'Read and change elements by index.', 'Use length and find the last index.', 'Predict default values and out-of-bounds errors.'],
-    skills: [['Develop Code', 'create and use arrays'], ['Analyze Code', 'trace array changes'], ['Design Code', 'choose array size and type']],
-    csta: ['3A-AP-14', '3A-AP-15'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['draw arrays as rows of numbered boxes', 'use "arr[___] is ___"', 'act out with students holding index cards'],
-    warmup: { title: 'Mailboxes', scene: { note: 'An apartment has a row of mailboxes numbered 0 to 7.\nHow many mailboxes are there?\nWhat number is on the last one?' },
-      prompt: 'Explain the pattern.', reveal: '8 mailboxes; the last is 7. When numbering starts at 0, the last number is one less than the count.' },
-    teach: [
-      { kicker: 'Create', title: 'Two ways', cards: [['new int[5]', '5 zeros'], ['{4, 8, 15}', '3 given values'], ['Type', 'int[]'], ['Size', 'Fixed']], note: 'Draw both as boxes.' },
-      { kicker: 'Access', title: 'Index from 0', cards: [['arr[0]', 'First'], ['arr[length - 1]', 'Last'], ['arr[i] = v', 'Change'], ['arr.length', 'No ()']], note: 'Trace the names example.' },
-      { kicker: 'Defaults', title: 'Starting values', html: '<p>int 0, double 0.0, boolean false, objects <b>null</b>.</p>', note: 'Predict new String[3].' },
-      { kicker: 'Errors', title: 'Out of bounds', cards: [['arr[-1]', 'Error'], ['arr[length]', 'Error'], ['Message', 'ArrayIndexOutOfBoundsException'], ['Fix', 'Check the index']], note: 'Run it on purpose.' }
-    ],
-    guided: { title: 'Predict', items: [['{5, 6, 7}[1]', '6'], ['new int[4].length', '4'], ['new boolean[2][0]', 'false'], ['{"a", "b"}[2]', 'Out of bounds error']] },
-    misconceptions: ['"The first index is 1." It is 0.', '"arr.length() works." Arrays use length with no parentheses.', '"Arrays can grow." Their size is fixed.'],
-    career: 'Arrays store pixels in images, samples in audio and readings from sensors. They are the most basic data structure in programming.',
-    exit: { qs: ['Create an array of 6 doubles.', 'What is the last index of an array of length 10?', 'What does new String[2] contain?'], a: 'double[] d = new double[6]; · 9 · null, null' },
-    classwork: {
-      A: { title: 'Trace the array', skill: 'Analyze Code', instr: 'Start with int[] a = {3, 1, 4, 1, 5}.', cols: ['Expression', 'Value'],
-        rows: [['a[0]', '3'], ['a[4]', '5'], ['a.length', '5'], ['a[1] + a[3]', '2'], ['a[a.length - 1]', '5']] },
-      B: { title: 'Changes', skill: 'Analyze Code', scene: { code: 'int[] x = new int[4];\nx[0] = 7;\nx[3] = x[0] * 2;\nx[1] = x[3] - 4;' },
-        qs: [['Write the final contents of x.', 2, '{7, 10, 0, 14}'], ['Which element was never set, and what is its value?', 1, 'x[2], which is 0.']] },
-      C: { title: 'Write the code', skill: 'Develop Code', instr: 'Write one line for each.',
-        items: [['Create an array of the days Mon to Fri', 'String[] days = {"Mon", "Tue", "Wed", "Thu", "Fri"};'], ['Create an array of 30 booleans', 'boolean[] seen = new boolean[30];'], ['Set the last element of int[] a to 0', 'a[a.length - 1] = 0;']] },
-      D: [
-        { q: 'The first index of an array is…', a: ['0', '1', '-1', 'length'], c: 0 },
-        { q: 'new int[3] contains…', a: ['0, 0, 0', 'null, null, null', 'nothing', '1, 2, 3'], c: 0 },
-        { q: 'Array size is found with…', a: ['arr.length', 'arr.length()', 'arr.size()', 'length(arr)'], c: 0 },
-        { q: 'arr[arr.length] causes…', a: ['the last element', 'an out-of-bounds error', 'null', '0'], c: 1 }
-      ],
-      reflect: ['Name something in real life that is like an array.', 'Answers vary: a row of lockers, an egg carton, days of the week.'],
-      E: { pics: [['🔢 An element\'s position is its…', ['index', 'type', 'name'], 0], ['📦 One value in an array is an…', ['element', 'class', 'loop'], 0]],
-        bank: ['index', 'zero', 'length', 'element'], frames: [['Each element has an ___.', 'index'], ['Indexes start at ___.', 'zero'], ['arr.___ gives the size.', 'length'], ['arr[0] is the first ___.', 'element']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"The first index of an array is…","a":["0","1","-1","length"],"c":0},
+    {"q":"new int[3] contains…","a":["0, 0, 0","null, null, null","nothing","1, 2, 3"],"c":0},
+    {"q":"Array size is found with…","a":["arr.length","arr.length()","arr.size()","length(arr)"],"c":0},
+    {"q":"arr[arr.length] causes…","a":["the last element","an out-of-bounds error","null","0"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -309,42 +219,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int[] a = {1, 2, 3, 4};\nfor (int i = 1; i < a.length; i++)\n{\n    a[i] = a[i] + a[i - 1];\n}' }, q: 'AP-style: What are the contents of a after the loop?', a: ['{1, 3, 5, 7}', '{1, 3, 6, 10}', '{2, 4, 6, 8}', '{1, 2, 3, 4}'], c: 1,
       why: 'Each element adds the already-updated one before it: 1, 1+2=3, 3+3=6, 6+4=10.' }
   ],
-  teacher: {
-    overview: 'Students traverse arrays with indexed for loops, while loops, reverse loops and enhanced for loops. They learn which tasks need an index (changing elements, positions, neighbors) and that assigning to an enhanced-for variable does not change the array.',
-    objectives: ['Traverse an array with an indexed loop.', 'Use an enhanced for loop to read elements.', 'Explain why for-each cannot change primitive elements.', 'Traverse in reverse and by steps.'],
-    skills: [['Develop Code', 'write array traversals'], ['Analyze Code', 'trace traversals'], ['Design Code', 'choose a loop type']],
-    csta: ['3A-AP-15', '3A-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['point to each box as the loop runs', 'use "For each ___ in ___"', 'trace in a table: i, a[i], result'],
-    warmup: { title: 'Taking attendance', scene: { note: 'A teacher reads names down a list.\nOption 1: "Student 1, student 2, student 3…"\nOption 2: "Ana, Ben, Cy…"\nWhich option tells you the position? Which is simpler?' },
-      prompt: 'When would you need the position?', reveal: 'Option 1 uses positions (an index); Option 2 is simpler (for-each). You need positions to change a seat or compare neighbors.' },
-    teach: [
-      { kicker: 'Indexed', title: 'for with i', cards: [['Start', 'i = 0'], ['Stop', 'i < arr.length'], ['Use', 'arr[i]'], ['Change', 'arr[i] = …']], note: 'Trace nums.' },
-      { kicker: 'For-each', title: 'Enhanced for', cards: [['Syntax', 'for (int n : arr)'], ['Gets', 'Each element'], ['No', 'Index'], ['Read only', 'For primitives']], note: 'Rewrite a sum with for-each.' },
-      { kicker: 'Trap', title: 'Changing elements', html: '<p><b>n = n * 2</b> in a for-each changes a copy. Use <b>arr[i] = arr[i] * 2</b>.</p>', note: 'Show both outputs.' },
-      { kicker: 'Variations', title: 'Other traversals', cards: [['Reverse', 'i = length - 1; i >= 0; i--'], ['Every other', 'i += 2'], ['Neighbors', 'i = 1, use a[i - 1]'], ['Early stop', 'while with a condition']], note: 'Trace the running total challenge.' }
-    ],
-    guided: { title: 'Which loop?', items: [['Find the total', 'For-each'], ['Set all to 0', 'Indexed'], ['Print backwards', 'Indexed (reverse)'], ['Find the max', 'Either']] },
-    misconceptions: ['"For-each changes the array." Not for primitives.', '"i <= arr.length is fine." It goes out of bounds.', '"For-each gives the index." It does not.'],
-    career: 'Music apps traverse arrays of audio samples to apply effects. Weather apps traverse arrays of hourly readings.',
-    exit: { qs: ['Write a header to visit every index of arr.', 'Write a for-each header for a double array temps.', 'Why does for (int n : a) n = 0; not clear the array?'], a: 'for (int i = 0; i < arr.length; i++) · for (double t : temps) · n is a copy' },
-    classwork: {
-      A: { title: 'Trace it', skill: 'Analyze Code', instr: 'a = {6, 2, 9, 4}. Give the output or result.', cols: ['Loop', 'Result'],
-        rows: [['Sum with for-each', '21'], ['Print in reverse', '4 9 2 6'], ['Print even indexes', '6 9'], ['Count values > 5', '2'], ['for-each x = 0; then a[0]', '6']] },
-      B: { title: 'Change in place', skill: 'Develop Code', scene: { code: 'int[] scores = {70, 85, 90};\n// add 5 bonus points to every score' },
-        qs: [['Write the loop.', 3, 'for (int i = 0; i < scores.length; i++) scores[i] += 5;'], ['Why will a for-each loop not work here?', 1, 'Assigning to the for-each variable changes only a copy.']] },
-      C: { title: 'Write the traversal', skill: 'Develop Code', instr: 'Write a loop for each task.',
-        items: [['Print every name in String[] names', 'for (String n : names) System.out.println(n);'], ['Set every element of int[] a to its index', 'for (int i = 0; i < a.length; i++) a[i] = i;'], ['Print the elements of int[] a backwards', 'for (int i = a.length - 1; i >= 0; i--) System.out.println(a[i]);']] },
-      D: [
-        { q: 'for (int i = 0; i < a.length; i++) visits…', a: ['every index', 'all but the last', 'one too many', 'only index 0'], c: 0 },
-        { q: 'In for (int n : a), n is…', a: ['an index', 'a copy of each element', 'the array', 'the length'], c: 1 },
-        { q: 'To double each element in place, use…', a: ['for-each', 'an indexed loop', 'no loop', 'a String'], c: 1 },
-        { q: 'A reverse loop starts at…', a: ['0', 'a.length', 'a.length - 1', '1'], c: 2 }
-      ],
-      reflect: ['When would you choose an enhanced for loop over an indexed loop?', 'Answers vary: when you only need to read each element.'],
-      E: { pics: [['🚶 Visiting every element is to…', ['traverse', 'construct', 'cast'], 0], ['➰ for (int n : a) is an…', ['enhanced for loop', 'if statement', 'array'], 0]],
-        bank: ['traverse', 'index', 'copy', 'length'], frames: [['Loops ___ an array.', 'traverse'], ['Changing elements needs an ___.', 'index'], ['The for-each variable is a ___.', 'copy'], ['Stop before arr.___.', 'length']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"for (int i = 0; i < a.length; i++) visits…","a":["every index","all but the last","one too many","only index 0"],"c":0},
+    {"q":"In for (int n : a), n is…","a":["an index","a copy of each element","the array","the length"],"c":1},
+    {"q":"To double each element in place, use…","a":["for-each","an indexed loop","no loop","a String"],"c":1},
+    {"q":"A reverse loop starts at…","a":["0","a.length","a.length - 1","1"],"c":2}
+  ] } }
 });
 
 CSAC.lesson({
@@ -396,42 +276,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static boolean mystery(int[] a)\n{\n    for (int i = 0; i < a.length; i++)\n    {\n        for (int j = i + 1; j < a.length; j++)\n        {\n            if (a[i] == a[j]) return true;\n        }\n    }\n    return false;\n}' }, q: 'AP-style: What does mystery return?', a: ['true if the array is sorted', 'true if any value appears more than once', 'true if all values are equal', 'true if the array is empty'], c: 1,
       why: 'It compares every pair and returns true as soon as two match.' }
   ],
-  teacher: {
-    overview: 'Students write the standard array algorithms on the AP exam: sum and average, minimum and maximum, counting, any and all checks, consecutive and duplicate checks, swapping, reversing and rotating. They choose correct starting values and loop bounds.',
-    objectives: ['Write sum, average, min and max.', 'Write count, any and all checks.', 'Swap with a temp variable.', 'Reverse and rotate an array in place.'],
-    skills: [['Develop Code', 'write array algorithms'], ['Analyze Code', 'trace array algorithms'], ['Design Code', 'choose starting values and bounds']],
-    csta: ['3A-AP-15', '3B-AP-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['act out a swap with two cups and a spare cup', 'use "start with ___ and ___"', 'trace in a table'],
-    warmup: { title: 'Swap two drinks', scene: { note: 'You have juice in cup A and milk in cup B.\nHow do you swap them so A has milk and B has juice?' },
-      prompt: 'What extra thing do you need?', reveal: 'A third, empty cup. Pour A into it, B into A, then the spare into B. That is a swap with a temp variable.' },
-    teach: [
-      { kicker: 'Patterns', title: 'One pass', cards: [['Sum', 'Start 0, add'], ['Max', 'Start a[0], replace'], ['Count', 'Start 0, ++ on match'], ['Average', '(double) sum / length']], note: 'Write all in one loop.' },
-      { kicker: 'Booleans', title: 'Any and all', cards: [['Any', 'Start false'], ['All', 'Start true'], ['Any match', 'Set true'], ['All miss', 'Set false']], note: 'Pairs write allPositive and hasZero.' },
-      { kicker: 'Swap', title: 'Use temp', html: '<p><b>temp = a[i]; a[i] = a[j]; a[j] = temp;</b></p>', note: 'Act out with cups.' },
-      { kicker: 'Rearrange', title: 'Reverse and rotate', cards: [['Reverse', 'Swap ends to middle'], ['Stop', 'length / 2'], ['Rotate left', 'Save a[0], shift, put at end'], ['Neighbors', 'i < length - 1']], note: 'Trace both.' }
-    ],
-    guided: { title: 'Trace on {4, 7, 1, 7}', items: [['Sum', '19'], ['Max', '7'], ['Count of 7', '2'], ['Reverse', '{7, 1, 7, 4}']] },
-    misconceptions: ['"Start max at 0." Fails for all-negative arrays.', '"a[i] = a[j]; a[j] = a[i]; swaps." It loses a value.', '"Reverse loops to length." That swaps everything back.'],
-    career: 'Spreadsheet functions like SUM, MAX and COUNTIF run these exact algorithms. Photo apps flip images by reversing rows of pixels.',
-    exit: { qs: ['What should min start at?', 'Write the three lines to swap a[0] and a[2].', 'What does an "all" check start as?'], a: 'a[0] · int t = a[0]; a[0] = a[2]; a[2] = t; · true' },
-    classwork: {
-      A: { title: 'Run the algorithms', skill: 'Analyze Code', instr: 'Use a = {5, -3, 8, 8, 2}.', cols: ['Algorithm', 'Result'],
-        rows: [['Sum', '20'], ['Min', '-3'], ['Count of 8', '2'], ['All positive?', 'false'], ['Has consecutive equal pair?', 'true']] },
-      B: { title: 'Rotate right', skill: 'Develop Code', scene: { code: 'int[] a = {1, 2, 3, 4};\n// rotate right by one: {4, 1, 2, 3}' },
-        qs: [['Write the code.', 4, 'int last = a[a.length - 1]; for (int i = a.length - 1; i > 0; i--) a[i] = a[i - 1]; a[0] = last;'], ['Why must the loop go backwards?', 1, 'Going forward would copy a[0] into every spot.']] },
-      C: { title: 'Write the method', skill: 'Develop Code', instr: 'Write the loop body logic.',
-        items: [['countAbove(int[] a, int t): how many > t', 'int c = 0; for (int x : a) if (x > t) c++; return c;'], ['allEven(int[] a)', 'for (int x : a) if (x % 2 != 0) return false; return true;'], ['indexOfMax(int[] a)', 'int m = 0; for (int i = 1; i < a.length; i++) if (a[i] > a[m]) m = i; return m;']] },
-      D: [
-        { q: 'A swap needs…', a: ['a temp variable', 'a loop', 'a String', 'nothing extra'], c: 0 },
-        { q: 'An "any" check starts…', a: ['true', 'false', '0', 'null'], c: 1 },
-        { q: 'Reversing in place loops to…', a: ['a.length', 'a.length / 2', 'a.length - 1', '1'], c: 1 },
-        { q: 'To compare neighbors, the loop stops at…', a: ['i < a.length', 'i < a.length - 1', 'i <= a.length', 'i < 1'], c: 1 }
-      ],
-      reflect: ['Which algorithm from today would a game leaderboard use? How?', 'Answers vary: max to find the top score.'],
-      E: { pics: [['🔁 Exchanging two values is a…', ['swap', 'loop', 'class'], 0], ['👯 A repeated value is a…', ['duplicate', 'index', 'field'], 0]],
-        bank: ['swap', 'temp', 'max', 'reverse'], frames: [['Exchange two values with a ___.', 'swap'], ['Save one value in ___.', 'temp'], ['The largest is the ___.', 'max'], ['Swap ends to ___ an array.', 'reverse']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A swap needs…","a":["a temp variable","a loop","a String","nothing extra"],"c":0},
+    {"q":"An \"any\" check starts…","a":["true","false","0","null"],"c":1},
+    {"q":"Reversing in place loops to…","a":["a.length","a.length / 2","a.length - 1","1"],"c":1},
+    {"q":"To compare neighbors, the loop stops at…","a":["i < a.length","i < a.length - 1","i <= a.length","i < 1"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -483,42 +333,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: '// temps.txt contains: 70 72 68 75\nScanner in = new Scanner(new File("temps.txt"));\nint count = 0, sum = 0;\nwhile (in.hasNext())\n{\n    int t = in.nextInt();\n    if (t > 70)\n    {\n        sum += t;\n        count++;\n    }\n}\nSystem.out.println(sum / count);' }, q: 'AP-style: What is printed?', a: ['71', '73', '147', '2'], c: 1,
       why: 'Only 72 and 75 are over 70. (72 + 75) / 2 = 147 / 2 = 73 with int division.' }
   ],
-  teacher: {
-    overview: 'Students read data sets from text files with File and Scanner, declare throws IOException, loop with hasNext, choose nextInt, nextDouble, next or nextLine to match the data, and close the Scanner.',
-    objectives: ['Create a Scanner for a file.', 'Declare throws IOException.', 'Read until the end of the file with hasNext.', 'Choose the right Scanner method for each value.'],
-    skills: [['Develop Code', 'read data from a file'], ['Analyze Code', 'trace file-reading loops'], ['Design Code', 'match reads to the file format']],
-    csta: ['3A-AP-14', '3A-DA-10'], cte: ['10.0', '5.0', '4.0'],
-    wida: ['label each token in a sample file', 'use "The loop stops when ___"', 'match method cards to data'],
-    warmup: { title: 'Reading a list', scene: { note: 'Your teacher hands you a sheet of numbers.\nHow do you know when you have read them all?' },
-      prompt: 'Describe how you would add them up.', reveal: 'You keep reading while there are numbers left. Scanner does the same with hasNext().' },
-    teach: [
-      { kicker: 'Open', title: 'File and Scanner', cards: [['File', 'Names the file'], ['Scanner', 'Reads it'], ['throws IOException', 'Required'], ['close()', 'When done']], note: 'Show imports.' },
-      { kicker: 'Loop', title: 'Until the end', cards: [['hasNext()', 'More data?'], ['nextInt()', 'Read an int'], ['next()', 'Read a word'], ['nextLine()', 'Read a line']], note: 'Trace the scores example.' },
-      { kicker: 'Format', title: 'Match the data', html: '<p>Read values in the <b>same order</b> they appear: "Ana 11 3.8" → next, nextInt, nextDouble.</p>', note: 'Practice with three file formats.' },
-      { kicker: 'Errors', title: 'What can go wrong', cards: [['Missing file', 'IOException'], ['Past the end', 'NoSuchElementException'], ['Wrong type', 'InputMismatchException'], ['Fix', 'Check hasNext, match types']], note: 'Show each error briefly.' }
-    ],
-    guided: { title: 'Which method?', items: [['Read 42', 'nextInt()'], ['Read 3.5', 'nextDouble()'], ['Read Ana', 'next()'], ['Read a whole sentence', 'nextLine()']] },
-    misconceptions: ['"new Scanner("data.txt") reads the file." It reads the text of the name.', '"nextInt returns 0 at the end." It throws an exception.', '"throws IOException is optional." It is required.'],
-    career: 'Data engineers load files of sensor readings, sales and logs every day. Reading files is the first step of most data projects.',
-    exit: { qs: ['Write the line that opens scores.txt.', 'What does hasNext() return?', 'Why does main need throws IOException?'], a: 'Scanner in = new Scanner(new File("scores.txt")); · true if more data remains · The file might be missing' },
-    classwork: {
-      A: { title: 'Pick the read', skill: 'Analyze Code', instr: 'Write the Scanner calls to read one line of the file.', cols: ['File line', 'Calls'],
-        rows: [['Rex 3', 'next(); nextInt();'], ['98.6', 'nextDouble();'], ['Ana 11 3.8', 'next(); nextInt(); nextDouble();'], ['Hello world', 'nextLine(); (or next(); next();)'], ['5 10 15', 'nextInt(); nextInt(); nextInt();']] },
-      B: { title: 'Trace the file loop', skill: 'Analyze Code', scene: { code: '// items.txt contains: pen 2 book 12 cup 5\nint total = 0;\nwhile (in.hasNext())\n{\n    String item = in.next();\n    int price = in.nextInt();\n    if (price > 3) total += price;\n}' },
-        qs: [['What is total at the end?', 1, '17 (book 12 + cup 5).'], ['What would happen if the file ended with "pen" and no price?', 2, 'nextInt would throw NoSuchElementException.']] },
-      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write code for each task (assume Scanner in is open).',
-        items: [['Count how many ints are in the file', 'int c = 0; while (in.hasNext()) { in.nextInt(); c++; }'], ['Print every word longer than 5 letters', 'while (in.hasNext()) { String w = in.next(); if (w.length() > 5) System.out.println(w); }'], ['Find the average of all doubles', 'double s = 0; int c = 0; while (in.hasNext()) { s += in.nextDouble(); c++; } double avg = s / c;']] },
-      D: [
-        { q: 'To read a file, wrap the name in a…', a: ['File', 'String', 'int', 'Math'], c: 0 },
-        { q: 'hasNext() returns…', a: ['the next value', 'true if data remains', 'the file name', 'nothing'], c: 1 },
-        { q: 'next() reads…', a: ['one word', 'one line', 'one int', 'the whole file'], c: 0 },
-        { q: 'A method that opens a file must declare…', a: ['throws IOException', 'static', 'void', 'private'], c: 0 }
-      ],
-      reflect: ['What data set would you like to load from a file? What would each line look like?', 'Answers vary: "Ana 92" for each student score.'],
-      E: { pics: [['📄 A Java class that reads input is…', ['Scanner', 'Math', 'String'], 0], ['❓ The method that checks for more data is…', ['hasNext', 'close', 'length'], 0]],
-        bank: ['Scanner', 'hasNext', 'File', 'IOException'], frames: [['A ___ reads values.', 'Scanner'], ['Loop while ___ is true.', 'hasNext'], ['Wrap the name in a ___.', 'File'], ['A missing file causes an ___.', 'IOException']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"To read a file, wrap the name in a…","a":["File","String","int","Math"],"c":0},
+    {"q":"hasNext() returns…","a":["the next value","true if data remains","the file name","nothing"],"c":1},
+    {"q":"next() reads…","a":["one word","one line","one int","the whole file"],"c":0},
+    {"q":"A method that opens a file must declare…","a":["throws IOException","static","void","private"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -570,42 +390,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int[] a = {4, -9, 3};\nint lo = Integer.MAX_VALUE;\nint hi = Integer.MIN_VALUE;\nfor (int x : a)\n{\n    if (x < lo) lo = x;\n    if (x > hi) hi = x;\n}\nSystem.out.println(hi - lo);' }, q: 'AP-style: What is printed?', a: ['13', '7', '-5', '12'], c: 0,
       why: 'hi is 4 and lo is -9, so hi - lo = 13.' }
   ],
-  teacher: {
-    overview: 'Students use the Integer and Double wrapper classes, recognize autoboxing and unboxing, avoid unboxing null, use MIN_VALUE and MAX_VALUE as safe starting values, and convert text to numbers with parseInt and parseDouble.',
-    objectives: ['Explain why wrapper classes exist.', 'Identify autoboxing and unboxing.', 'Use Integer.MIN_VALUE and MAX_VALUE.', 'Convert Strings to numbers.'],
-    skills: [['Analyze Code', 'identify boxing and unboxing'], ['Develop Code', 'use wrapper methods'], ['Design Code', 'choose starting values']],
-    csta: ['3A-AP-14', '3B-AP-16'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['draw a box around a number to show wrapping', 'use "___ is autoboxing because ___"', 'match code to boxing or unboxing'],
-    warmup: { title: 'Gift wrap', scene: { note: 'A store only ships packages, not loose items.\nHow do you ship a single pen?' },
-      prompt: 'How do you get the pen back out?', reveal: 'Put it in a box (wrap it) and unwrap it later. Integer wraps an int so it can go where only objects fit.' },
-    teach: [
-      { kicker: 'Why', title: 'Objects only', cards: [['ArrayList', 'Holds objects'], ['int', 'Not an object'], ['Integer', 'Wraps an int'], ['Double', 'Wraps a double']], note: 'Preview ArrayList<Integer>.' },
-      { kicker: 'Auto', title: 'Boxing and unboxing', cards: [['Integer a = 5', 'Box'], ['int b = a', 'Unbox'], ['a + 1', 'Unbox, add'], ['null', 'Cannot unbox']], note: 'Show the NullPointerException.' },
-      { kicker: 'Limits', title: 'MIN and MAX', html: '<p>Integer.MAX_VALUE = 2147483647. Start a <b>min</b> at MAX_VALUE and a <b>max</b> at MIN_VALUE.</p>', note: 'Trace the hi-lo challenge.' },
-      { kicker: 'Text', title: 'Parsing numbers', cards: [['parseInt("42")', '42'], ['parseDouble("3.5")', '3.5'], ['"5" + 7', '"57"'], ['Bad text', 'NumberFormatException']], note: 'Connect to file and survey data.' }
-    ],
-    guided: { title: 'Box, unbox or parse?', items: [['Integer k = 9;', 'Autobox'], ['int j = k;', 'Unbox'], ['Integer.parseInt("12")', 'Parse to 12'], ['Integer n = null; int m = n;', 'NullPointerException']] },
-    misconceptions: ['"Integer and int are identical." Integer can be null and is an object.', '"\"5\" + 5 is 10." It is "55".', '"Start max at 0." Use the first value or Integer.MIN_VALUE.'],
-    career: 'Apps receive numbers as text from forms, files and the web, then parse them. Overflow beyond MAX_VALUE has caused real bugs in games and finance software.',
-    exit: { qs: ['Give an example of autoboxing.', 'What does Integer.parseInt("8") * 2 return?', 'What happens when you unbox null?'], a: 'Integer x = 3; · 16 · NullPointerException' },
-    classwork: {
-      A: { title: 'Evaluate it', skill: 'Analyze Code', instr: 'Give the value or result.', cols: ['Expression', 'Result'],
-        rows: [['Integer.parseInt("20") + 1', '21'], ['"20" + 1', '"201"'], ['Double.parseDouble("1.5") * 2', '3.0'], ['Integer a = 4; a + a', '8'], ['Integer z = null; int y = z;', 'NullPointerException']] },
-      B: { title: 'Find the range', skill: 'Develop Code', scene: { code: 'int[] t = {12, -4, 30, 7};\nint lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE;\nfor (int x : t) { if (x < lo) lo = x; if (x > hi) hi = x; }' },
-        qs: [['What are lo and hi after the loop?', 1, 'lo is -4 and hi is 30.'], ['Why not start lo at 0?', 2, 'If all values were positive, 0 would wrongly stay the minimum.']] },
-      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write one or two lines for each.',
-        items: [['Convert String s = "77" to an int n', 'int n = Integer.parseInt(s);'], ['Store the int 5 in an Integer variable box', 'Integer box = 5;'], ['Find the max of int[] a starting from Integer.MIN_VALUE', 'int m = Integer.MIN_VALUE; for (int x : a) if (x > m) m = x;']] },
-      D: [
-        { q: 'Integer is a…', a: ['primitive', 'wrapper class', 'loop', 'String'], c: 1 },
-        { q: 'int y = new Integer-valued x; is…', a: ['autoboxing', 'unboxing', 'parsing', 'casting'], c: 1 },
-        { q: 'Integer.parseInt("9") returns…', a: ['"9"', '9', '9.0', 'null'], c: 1 },
-        { q: 'The largest int is…', a: ['Integer.MAX_VALUE', 'Integer.MIN_VALUE', '1000000', 'Double.MAX'], c: 0 }
-      ],
-      reflect: ['Where might a program get numbers as text? Why must it parse them?', 'Answers vary: a form field or a file; text cannot be used in math.'],
-      E: { pics: [['🎁 An object holding an int is an…', ['Integer', 'Scanner', 'array'], 0], ['🔢 Turning "42" into 42 is…', ['parsing', 'looping', 'printing'], 0]],
-        bank: ['wrapper', 'autoboxing', 'unboxing', 'parseInt'], frames: [['Integer is a ___ class.', 'wrapper'], ['Integer a = 5; is ___.', 'autoboxing'], ['int b = a; is ___.', 'unboxing'], ['Use ___ to read "42" as 42.', 'parseInt']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Integer is a…","a":["primitive","wrapper class","loop","String"],"c":1},
+    {"q":"int y = new Integer-valued x; is…","a":["autoboxing","unboxing","parsing","casting"],"c":1},
+    {"q":"Integer.parseInt(\"9\") returns…","a":["\"9\"","9","9.0","null"],"c":1},
+    {"q":"The largest int is…","a":["Integer.MAX_VALUE","Integer.MIN_VALUE","1000000","Double.MAX"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -657,42 +447,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'ArrayList<String> w = new ArrayList<String>();\nw.add("a"); w.add("b"); w.add("c"); w.add("d");\nw.remove(1);\nw.add(1, w.get(2));\nw.set(0, "z");\nSystem.out.println(w);' }, q: 'AP-style: What is printed?', a: ['[z, d, c, d]', '[z, c, d, d]', '[z, b, c, d]', '[z, d, b, c]'], c: 0,
       why: 'After remove(1): [a, c, d]. get(2) is d; add(1, d): [a, d, c, d]. set(0, z): [z, d, c, d].' }
   ],
-  teacher: {
-    overview: 'Students create ArrayList objects with a generic type and use size, add, add at an index, get, set and remove. They trace how indexes shift on insert and remove, and compare ArrayLists with arrays.',
-    objectives: ['Create an ArrayList with a generic type.', 'Use size, add, get, set and remove.', 'Trace index shifts.', 'Compare arrays and ArrayLists.'],
-    skills: [['Develop Code', 'use ArrayList methods'], ['Analyze Code', 'trace list changes'], ['Design Code', 'choose array or ArrayList']],
-    csta: ['3A-AP-14', '3B-AP-16'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['act out a line of students that grows and shrinks', 'use "After ___, the list is ___"', 'trace with sticky notes'],
-    warmup: { title: 'Lunch line', scene: { note: 'Five students are in a lunch line.\nSomeone cuts in at spot 2. Then the first student leaves.\nWho is first now? How many are in line?' },
-      prompt: 'Draw the line after each change.', reveal: 'Positions shift as people join or leave. ArrayList add(i, x) and remove(i) work the same way.' },
-    teach: [
-      { kicker: 'Create', title: 'ArrayList<Type>', cards: [['import', 'java.util.ArrayList'], ['<String>', 'Element type'], ['<Integer>', 'Not int'], ['new', 'Starts empty']], note: 'Write two declarations.' },
-      { kicker: 'Methods', title: 'Six to know', cards: [['size()', 'Count'], ['add(x) / add(i, x)', 'Append / insert'], ['get(i) / set(i, x)', 'Read / replace'], ['remove(i)', 'Delete and shift']], note: 'Trace the A, B, C example.' },
-      { kicker: 'Shift', title: 'Indexes move', html: '<p>Insert at i: later elements move <b>right</b>. Remove at i: later elements move <b>left</b>.</p>', note: 'Use the lunch line.' },
-      { kicker: 'Compare', title: 'Array vs ArrayList', cards: [['Size', 'Fixed vs grows'], ['Length', '.length vs .size()'], ['Access', '[i] vs .get(i)'], ['Types', 'Any vs objects']], note: 'Students sort cards.' }
-    ],
-    guided: { title: 'Trace [5, 6, 7]', items: [['add(8)', '[5, 6, 7, 8]'], ['add(0, 4)', '[4, 5, 6, 7]'], ['set(2, 0)', '[5, 6, 0]'], ['remove(1)', '[5, 7]']] },
-    misconceptions: ['"ArrayList<int> works." Use Integer.', '"remove(i) leaves a gap." Later elements shift left.', '"Use .length for ArrayList." Use .size().'],
-    career: 'Playlists, shopping carts and chat histories change size all the time. Lists like ArrayList power them.',
-    exit: { qs: ['Create an ArrayList of Doubles named prices.', 'What does remove(0) do to the other elements?', 'What does set return?'], a: 'ArrayList<Double> prices = new ArrayList<Double>(); · They shift left · The old element' },
-    classwork: {
-      A: { title: 'Trace the list', skill: 'Analyze Code', instr: 'Start with [a, b, c] each time. Give the list after the call.', cols: ['Call', 'List'],
-        rows: [['add("d")', '[a, b, c, d]'], ['add(0, "z")', '[z, a, b, c]'], ['set(1, "q")', '[a, q, c]'], ['remove(2)', '[a, b]'], ['remove(0) then add("a")', '[b, c, a]']] },
-      B: { title: 'Trace a sequence', skill: 'Analyze Code', scene: { code: 'ArrayList<Integer> n = new ArrayList<Integer>();\nn.add(3); n.add(6); n.add(9);\nn.add(1, 4);\nn.remove(2);\nn.set(0, n.get(2));' },
-        qs: [['Write the list after each line.', 3, '[3], [3, 6], [3, 6, 9]; [3, 4, 6, 9]; [3, 4, 9]; [9, 4, 9].'], ['What is n.size() at the end?', 1, '3']] },
-      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write code for each task.',
-        items: [['Create a list of Strings and add "Mon" and "Tue"', 'ArrayList<String> d = new ArrayList<String>(); d.add("Mon"); d.add("Tue");'], ['Insert "Sun" at the front of d', 'd.add(0, "Sun");'], ['Replace the last element of d with "Wed"', 'd.set(d.size() - 1, "Wed");']] },
-      D: [
-        { q: 'ArrayList is in…', a: ['java.util', 'java.io', 'java.lang.Math', 'java.text'], c: 0 },
-        { q: 'The number of elements is given by…', a: ['size()', 'length', 'length()', 'count()'], c: 0 },
-        { q: 'add(0, x) puts x…', a: ['at the end', 'at the front', 'nowhere', 'at index 1'], c: 1 },
-        { q: 'remove(i) returns…', a: ['nothing', 'the removed element', 'the new size', 'true'], c: 1 }
-      ],
-      reflect: ['Name an app feature that needs a list that grows and shrinks.', 'Answers vary: a shopping cart.'],
-      E: { pics: [['📏 The count of elements in an ArrayList is its…', ['size', 'length', 'index'], 0], ['➕ Putting an element at an index is to…', ['insert', 'delete', 'parse'], 0]],
-        bank: ['size', 'add', 'remove', 'Integer'], frames: [['Use ___() to count elements.', 'size'], ['___ puts an element at the end.', 'add'], ['___ deletes and shifts left.', 'remove'], ['Store ints as ___.', 'Integer']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"ArrayList is in…","a":["java.util","java.io","java.lang.Math","java.text"],"c":0},
+    {"q":"The number of elements is given by…","a":["size()","length","length()","count()"],"c":0},
+    {"q":"add(0, x) puts x…","a":["at the end","at the front","nowhere","at index 1"],"c":1},
+    {"q":"remove(i) returns…","a":["nothing","the removed element","the new size","true"],"c":1}
+  ] } }
 });
 
 CSAC.lesson({
@@ -743,42 +503,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static void mystery(ArrayList<Integer> a)\n{\n    int i = 0;\n    while (i < a.size())\n    {\n        if (a.get(i) % 2 == 0) a.remove(i);\n        else i++;\n    }\n}\n// a is [4, 6, 7, 8, 9]' }, q: 'AP-style: What does a contain after mystery(a)?', a: ['[7, 9]', '[6, 7, 9]', '[4, 7, 9]', '[6, 8]'], c: 0,
       why: 'It removes even numbers and only moves on when nothing was removed, so none are skipped.' }
   ],
-  teacher: {
-    overview: 'Students traverse ArrayLists with indexed and enhanced for loops, change elements with set, and remove elements safely by looping backwards or increasing the index only when nothing is removed. They see the skip error and ConcurrentModificationException.',
-    objectives: ['Traverse an ArrayList two ways.', 'Change elements with set in an indexed loop.', 'Remove elements without skipping.', 'Avoid ConcurrentModificationException.'],
-    skills: [['Develop Code', 'write list traversals'], ['Analyze Code', 'find skip errors'], ['Design Code', 'choose a safe removal strategy']],
-    csta: ['3A-AP-15', '3A-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['act out removal with students in a line', 'use "Removing at i shifts ___"', 'trace with sticky notes'],
-    warmup: { title: 'Collecting homework', scene: { note: 'You walk down a row collecting papers only from students in red shirts.\nWhen a student leaves, everyone behind them slides forward one seat.\nIf you always step forward one seat, who might you miss?' },
-      prompt: 'How can you avoid missing someone?', reveal: 'You miss the student who slid into the seat you just checked. Fix: start from the back of the row.' },
-    teach: [
-      { kicker: 'Loops', title: 'Two ways', cards: [['Index', 'i < list.size()'], ['Read', 'list.get(i)'], ['Change', 'list.set(i, x)'], ['for-each', 'Read only']], note: 'Rewrite an array loop for a list.' },
-      { kicker: 'Trap', title: 'The skip error', html: '<p>Remove at i → the next element moves to i → then i++ skips it.</p>', note: 'Trace [2, -1, -3, 4].' },
-      { kicker: 'Fixes', title: 'Safe removal', cards: [['Backwards', 'size() - 1 down to 0'], ['Forward', 'i++ only if kept'], ['while', 'Same idea'], ['for-each', 'Never remove']], note: 'Students code both fixes.' },
-      { kicker: 'Error', title: 'ConcurrentModification', cards: [['Cause', 'Change size in for-each'], ['add', 'Also causes it'], ['set', 'Fine in indexed loop'], ['Fix', 'Use an index']], note: 'Show the exception.' }
-    ],
-    guided: { title: 'Remove odds from [1, 3, 4, 5]', items: [['Forward, always i++', '[3, 4] (3 skipped)'], ['Backwards', '[4]'], ['Forward, i++ only if kept', '[4]'], ['for-each with remove', 'Exception']] },
-    misconceptions: ['"Forward removal with i++ is fine." It skips elements.', '"I can remove in a for-each." It throws an exception.', '"Assigning to the for-each variable changes the list." It does not.'],
-    career: 'Email apps filter spam, and stores remove sold-out items from lists. Safe removal prevents subtle bugs.',
-    exit: { qs: ['Write a header to loop backwards over list.', 'Why does a forward loop with i++ skip elements when removing?', 'What exception does removing in a for-each cause?'], a: 'for (int i = list.size() - 1; i >= 0; i--) · The next element shifts into i · ConcurrentModificationException' },
-    classwork: {
-      A: { title: 'Predict the result', skill: 'Analyze Code', instr: 'Start with [5, 10, 10, 3, 10].', cols: ['Code idea', 'Result'],
-        rows: [['Forward loop, remove 10s, always i++', '[5, 10, 3]'], ['Backward loop, remove 10s', '[5, 3]'], ['Count 10s', '3'], ['set each to x + 1', '[6, 11, 11, 4, 11]'], ['for-each, remove 10s', 'ConcurrentModificationException']] },
-      B: { title: 'Fix the filter', skill: 'Develop Code', scene: { code: '// remove every word that starts with "x"\nfor (int i = 0; i < w.size(); i++)\n{\n    if (w.get(i).startsWith("x")) w.remove(i);\n}' },
-        qs: [['Give a list where this fails, and explain.', 2, '["xa", "xb", "c"]: removing "xa" shifts "xb" into index 0, then i becomes 1 and "xb" is skipped.'], ['Rewrite the loop correctly.', 2, 'for (int i = w.size() - 1; i >= 0; i--) if (w.get(i).startsWith("x")) w.remove(i);']] },
-      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write the loop for each task.',
-        items: [['Print every element of list with its index', 'for (int i = 0; i < list.size(); i++) System.out.println(i + ": " + list.get(i));'], ['Add 1 to every Integer in nums', 'for (int i = 0; i < nums.size(); i++) nums.set(i, nums.get(i) + 1);'], ['Remove every empty String from s', 'for (int i = s.size() - 1; i >= 0; i--) if (s.get(i).equals("")) s.remove(i);']] },
-      D: [
-        { q: 'An ArrayList loop stops at…', a: ['i < list.size()', 'i < list.length', 'i <= list.size()', 'i < 10'], c: 0 },
-        { q: 'Removing while looping forward with i++ can…', a: ['skip elements', 'add elements', 'sort the list', 'do nothing'], c: 0 },
-        { q: 'Changing a list\'s size in a for-each causes…', a: ['ConcurrentModificationException', 'NullPointerException', 'nothing', 'a faster loop'], c: 0 },
-        { q: 'To change an element in a loop, use…', a: ['set(i, x)', 'the for-each variable', 'get(i, x)', 'length'], c: 0 }
-      ],
-      reflect: ['Explain the skip error using an example from real life.', 'Answers vary: the homework collection warm-up.'],
-      E: { pics: [['🔙 Looping from the end to the start is a…', ['backward traversal', 'swap', 'parse'], 0], ['🧹 Keeping only matching elements is to…', ['filter', 'sort', 'cast'], 0]],
-        bank: ['size', 'backwards', 'skip', 'set'], frames: [['Loop while i < list.___().', 'size'], ['Loop ___ to remove safely.', 'backwards'], ['Forward removal can ___ elements.', 'skip'], ['Use ___ to change an element.', 'set']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"An ArrayList loop stops at…","a":["i < list.size()","i < list.length","i <= list.size()","i < 10"],"c":0},
+    {"q":"Removing while looping forward with i++ can…","a":["skip elements","add elements","sort the list","do nothing"],"c":0},
+    {"q":"Changing a list's size in a for-each causes…","a":["ConcurrentModificationException","NullPointerException","nothing","a faster loop"],"c":0},
+    {"q":"To change an element in a loop, use…","a":["set(i, x)","the for-each variable","get(i, x)","length"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -829,42 +559,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static ArrayList<Integer> mystery(ArrayList<Integer> a)\n{\n    ArrayList<Integer> r = new ArrayList<Integer>();\n    for (int x : a)\n    {\n        if (!r.contains(x)) r.add(x);\n    }\n    return r;\n}\n// a is [3, 1, 3, 2, 1]' }, q: 'AP-style: What does mystery(a) return?', a: ['[3, 1, 2]', '[1, 2, 3]', '[3, 1, 3, 2, 1]', '[2]'], c: 0,
       why: 'It adds each value the first time it appears, keeping the original order. (contains checks if r already has it.)' }
   ],
-  teacher: {
-    overview: 'Students apply standard algorithms to ArrayLists: min, max, sum and average; counting and any/all checks; filtering into a new list; inserting into a sorted list; and removing duplicates without skipping elements.',
-    objectives: ['Write min, max, sum and average for lists.', 'Filter into a new list.', 'Insert into a sorted list.', 'Remove duplicates correctly.'],
-    skills: [['Develop Code', 'write ArrayList algorithms'], ['Analyze Code', 'trace list algorithms'], ['Design Code', 'choose to change a list or build a new one']],
-    csta: ['3A-AP-15', '3B-AP-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['use sticky notes as list elements', 'use "The method returns a new list of ___"', 'trace in a table'],
-    warmup: { title: 'Sorted bookshelf', scene: { note: 'Books on a shelf are in order by number: 2, 5, 8, 11.\nYou get book 6. Where does it go?\nHow did you find the spot?' },
-      prompt: 'Describe your steps.', reveal: 'You scan until you find the first book bigger than 6 (8) and put it before that one. That is insert-in-order.' },
-    teach: [
-      { kicker: 'Patterns', title: 'Familiar algorithms', cards: [['Sum', 'sum += x'], ['Max', 'Start list.get(0)'], ['Count', 'c++ on match'], ['Average', 'sum / size()']], note: 'Translate from arrays.' },
-      { kicker: 'Filter', title: 'New list', cards: [['Create', 'new ArrayList'], ['Loop', 'Each element'], ['Match', 'out.add(x)'], ['Return', 'out']], note: 'Original stays the same.' },
-      { kicker: 'Insert', title: 'Keep it sorted', html: '<p>Find the first element ≥ x with a while loop guarded by <b>i &lt; list.size()</b>, then <b>add(i, x)</b>.</p>', note: 'Use the bookshelf.' },
-      { kicker: 'Dupes', title: 'Remove duplicates', cards: [['Nested loop', 'Compare pairs'], ['Remove', 'j-- or go backwards'], ['New list', 'Add if not seen'], ['contains', 'Checks membership']], note: 'Compare two approaches.' }
-    ],
-    guided: { title: 'Run on [7, 2, 7, 5]', items: [['Sum', '21'], ['Max', '7'], ['Filter > 4', '[7, 7, 5]'], ['Remove duplicates', '[7, 2, 5]']] },
-    misconceptions: ['"Filtering changes the original list." Build a new list instead.', '"get(i) before checking i < size() is fine." It can go out of bounds.', '"Removing inside nested loops is easy." It can skip elements.'],
-    career: 'Search filters on shopping sites, sorted leaderboards and duplicate removal in contact lists all use these algorithms.',
-    exit: { qs: ['Write the line that adds w to a list named out.', 'Where does 4 go in [1, 3, 9]?', 'Why start max at list.get(0)?'], a: 'out.add(w); · Index 2, before 9 · It is a real element, so it works for any values' },
-    classwork: {
-      A: { title: 'Run the algorithm', skill: 'Analyze Code', instr: 'Use list = [12, 5, 18, 5, 9].', cols: ['Algorithm', 'Result'],
-        rows: [['Sum', '49'], ['Min', '5'], ['Count of 5', '2'], ['Filter > 8', '[12, 18, 9]'], ['Remove duplicates (keep first)', '[12, 5, 18, 9]']] },
-      B: { title: 'Insert in order', skill: 'Analyze Code', scene: { code: '// list is [10, 20, 30]\nint i = 0;\nwhile (i < list.size() && list.get(i) < x) i++;\nlist.add(i, x);' },
-        qs: [['What is the list when x is 25? When x is 5? When x is 40?', 3, '[10, 20, 25, 30]; [5, 10, 20, 30]; [10, 20, 30, 40].'], ['What would go wrong if the && conditions were swapped?', 1, 'When x is 40, get(3) would be called and throw IndexOutOfBoundsException.']] },
-      C: { title: 'Write the method', skill: 'Develop Code', instr: 'Write each method body.',
-        items: [['countOver(ArrayList<Integer> a, int t)', 'int c = 0; for (int x : a) if (x > t) c++; return c;'], ['startsWithA(ArrayList<String> w): new list of words starting with "A"', 'ArrayList<String> r = new ArrayList<String>(); for (String s : w) if (s.startsWith("A")) r.add(s); return r;'], ['average(ArrayList<Double> d)', 'double s = 0; for (double x : d) s += x; return s / d.size();']] },
-      D: [
-        { q: 'A filter method usually returns…', a: ['a new list', 'nothing', 'the size', 'a boolean'], c: 0 },
-        { q: 'To insert in order, find…', a: ['the first larger element', 'the last element', 'the middle', 'index 0'], c: 0 },
-        { q: 'max should start at…', a: ['list.get(0)', '0', 'list.size()', 'null'], c: 0 },
-        { q: 'Removing duplicates with nested loops needs care because…', a: ['removals shift elements', 'lists cannot hold duplicates', 'it never works', 'contains is slow'], c: 0 }
-      ],
-      reflect: ['Pick one algorithm from today and describe an app that would use it.', 'Answers vary: filter for search results.'],
-      E: { pics: [['🧹 Keeping only matching elements is to…', ['filter', 'swap', 'parse'], 0], ['📚 Smallest to largest is…', ['sorted order', 'random order', 'scope'], 0]],
-        bank: ['filter', 'insert', 'duplicate', 'new'], frames: [['Keep matches with a ___.', 'filter'], ['___ x at index i with add(i, x).', 'insert'], ['A repeated value is a ___.', 'duplicate'], ['A filter returns a ___ list.', 'new']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A filter method usually returns…","a":["a new list","nothing","the size","a boolean"],"c":0},
+    {"q":"To insert in order, find…","a":["the first larger element","the last element","the middle","index 0"],"c":0},
+    {"q":"max should start at…","a":["list.get(0)","0","list.size()","null"],"c":0},
+    {"q":"Removing duplicates with nested loops needs care because…","a":["removals shift elements","lists cannot hold duplicates","it never works","contains is slow"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -916,42 +616,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int[][] g = new int[3][3];\nfor (int i = 0; i < 3; i++)\n{\n    g[i][i] = i + 1;\n}\nSystem.out.println(g[1][1] + g[2][0] + g[2][2]);' }, q: 'AP-style: What is printed?', a: ['5', '6', '3', '4'], c: 0,
       why: 'The loop fills the diagonal with 1, 2, 3. g[1][1] is 2, g[2][0] is 0 and g[2][2] is 3: total 5.' }
   ],
-  teacher: {
-    overview: 'Students create 2D arrays with new and initializer lists, access elements with [row][col], find the number of rows and columns, recall default values, and avoid out-of-bounds indexes.',
-    objectives: ['Create a 2D array two ways.', 'Access and change elements with [row][col].', 'Find rows with length and columns with [0].length.', 'Avoid out-of-bounds errors.'],
-    skills: [['Develop Code', 'create and use 2D arrays'], ['Analyze Code', 'trace 2D array access'], ['Design Code', 'model a grid with a 2D array']],
-    csta: ['3A-AP-14', '3A-DA-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['label rows and columns on a grid', 'use "grid[___][___] is ___"', 'play a seat-finding game'],
-    warmup: { title: 'Theater seats', scene: { note: 'A ticket says: Row C, Seat 4.\nWhy does the ticket need two numbers?\nWhich do you find first?' },
-      prompt: 'How would a computer store every seat?', reveal: 'A seat needs a row and a seat number. You find the row first, then the seat. A 2D array does the same: grid[row][col].' },
-    teach: [
-      { kicker: 'Create', title: 'Two ways', cards: [['new int[3][4]', '3 rows, 4 cols'], ['{ {1,2}, {3,4} }', 'Given values'], ['Defaults', '0, 0.0, false, null'], ['Shape', 'Rectangular']], note: 'Draw both grids.' },
-      { kicker: 'Access', title: '[row][col]', cards: [['First index', 'Row'], ['Second index', 'Column'], ['Start', '0'], ['Change', 'm[r][c] = v']], note: 'Play the seat game.' },
-      { kicker: 'Size', title: 'Rows and columns', html: '<p><b>m.length</b> = rows. <b>m[0].length</b> = columns.</p>', note: 'Ask why m[0] is used.' },
-      { kicker: 'Rows', title: 'Each row is an array', cards: [['m[1]', 'A 1D array'], ['m[1].length', 'Columns'], ['m[1][2]', 'One value'], ['Out of bounds', 'Row or col too big']], note: 'Pass a row to a 1D method.' }
-    ],
-    guided: { title: 'Use { {3, 1, 4}, {1, 5, 9} }', items: [['m[0][2]', '4'], ['m[1][1]', '5'], ['m.length', '2'], ['m[1].length', '3']] },
-    misconceptions: ['"The first index is the column." It is the row.', '"m.length is the number of columns." It is the number of rows.', '"m[2][0] is fine in a 2-row array." It is out of bounds.'],
-    career: 'Images are 2D arrays of pixels, spreadsheets are grids of cells, and game boards like chess and tic-tac-toe are 2D arrays.',
-    exit: { qs: ['Create a 2D double array with 5 rows and 2 columns.', 'How do you get the number of columns?', 'What is m[1][0] in { {7, 8}, {9, 10} }?'], a: 'double[][] d = new double[5][2]; · m[0].length · 9' },
-    classwork: {
-      A: { title: 'Read the grid', skill: 'Analyze Code', instr: 'Use int[][] g = { {2, 7, 1}, {8, 2, 8}, {1, 8, 2} }.', cols: ['Expression', 'Value'],
-        rows: [['g[0][1]', '7'], ['g[2][0]', '1'], ['g.length', '3'], ['g[1].length', '3'], ['g[1][2] + g[2][1]', '16']] },
-      B: { title: 'Trace the changes', skill: 'Analyze Code', scene: { code: 'int[][] b = new int[2][3];\nb[0][0] = 5;\nb[1][2] = b[0][0] * 2;\nb[0][2] = b[1][2] - 1;' },
-        qs: [['Draw the grid after the code runs.', 2, 'Row 0: 5, 0, 9. Row 1: 0, 0, 10.'], ['Which elements were never set, and what are they?', 1, 'b[0][1], b[1][0] and b[1][1] are 0.']] },
-      C: { title: 'Write the code', skill: 'Develop Code', instr: 'Write one line for each.',
-        items: [['A 3 by 3 char-free tic-tac-toe board of Strings', 'String[][] board = new String[3][3];'], ['Put "X" in the center of board', 'board[1][1] = "X";'], ['Store the number of rows of board in r', 'int r = board.length;']] },
-      D: [
-        { q: 'In grid[2][5], 2 is the…', a: ['row', 'column', 'size', 'value'], c: 0 },
-        { q: 'grid.length gives the number of…', a: ['rows', 'columns', 'elements', 'bytes'], c: 0 },
-        { q: 'new boolean[2][2] is filled with…', a: ['true', 'false', 'null', '0'], c: 1 },
-        { q: 'The number of columns is…', a: ['grid[0].length', 'grid.length', 'grid.size()', 'grid.cols'], c: 0 }
-      ],
-      reflect: ['Name something in real life that is a grid. What are its rows and columns?', 'Answers vary: a calendar month (weeks are rows, days are columns).'],
-      E: { pics: [['➡️ A horizontal line in a grid is a…', ['row', 'column', 'loop'], 0], ['⬇️ A vertical line in a grid is a…', ['column', 'row', 'index'], 0]],
-        bank: ['row', 'column', 'length', '2D'], frames: [['The first index is the ___.', 'row'], ['The second index is the ___.', 'column'], ['grid.___ is the number of rows.', 'length'], ['A grid is a ___ array.', '2D']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"In grid[2][5], 2 is the…","a":["row","column","size","value"],"c":0},
+    {"q":"grid.length gives the number of…","a":["rows","columns","elements","bytes"],"c":0},
+    {"q":"new boolean[2][2] is filled with…","a":["true","false","null","0"],"c":1},
+    {"q":"The number of columns is…","a":["grid[0].length","grid.length","grid.size()","grid.cols"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1003,42 +673,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int[][] g = { {1, 2, 3}, {4, 5, 6}, {7, 8, 9} };\nint s = 0;\nfor (int r = 0; r < g.length; r++)\n{\n    for (int c = 0; c < g[0].length; c++)\n    {\n        if (r + c == 2) s += g[r][c];\n    }\n}\nSystem.out.println(s);' }, q: 'AP-style: What is printed?', a: ['15', '12', '6', '9'], c: 0,
       why: 'r + c == 2 picks g[0][2], g[1][1] and g[2][0]: 3 + 5 + 7 = 15 (the anti-diagonal).' }
   ],
-  teacher: {
-    overview: 'Students traverse 2D arrays with nested loops in row-major and column-major order and with nested enhanced for loops. They count inner-loop passes, change elements with indexes, and use m.length and m[0].length correctly for non-square grids.',
-    objectives: ['Traverse in row-major order.', 'Traverse in column-major order.', 'Use nested enhanced for loops.', 'Use correct bounds for rows and columns.'],
-    skills: [['Develop Code', 'write 2D traversals'], ['Analyze Code', 'predict traversal order'], ['Design Code', 'choose the loop order for a task']],
-    csta: ['3A-AP-15', '3A-AP-14'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['trace a path on a grid with a finger', 'use "In ___ order, the outer loop picks the ___"', 'number cells in visit order'],
-    warmup: { title: 'Reading order', scene: { note: 'You read a page left to right, top to bottom.\nA newspaper column is read top to bottom, then the next column.\nHow are these two orders different?' },
-      prompt: 'Number the cells of a 2 by 3 grid both ways.', reveal: 'Row by row: 1 2 3 / 4 5 6. Column by column: 1 3 5 / 2 4 6. These are row-major and column-major order.' },
-    teach: [
-      { kicker: 'Row-major', title: 'Rows outside', cards: [['Outer', 'r < m.length'], ['Inner', 'c < m[0].length'], ['Access', 'm[r][c]'], ['Order', 'Like reading']], note: 'Trace on the board.' },
-      { kicker: 'Column-major', title: 'Columns outside', cards: [['Outer', 'c < m[0].length'], ['Inner', 'r < m.length'], ['Access', 'Still m[r][c]'], ['Order', 'Down each column']], note: 'Number the cells.' },
-      { kicker: 'For-each', title: 'Rows then values', html: '<p><b>for (int[] row : m)</b> then <b>for (int v : row)</b>. Read only for primitives.</p>', note: 'Write a total.' },
-      { kicker: 'Bugs', title: 'Bounds', cards: [['Rows', 'm.length'], ['Columns', 'm[0].length'], ['Square grids', 'Hide the bug'], ['Test', 'A 2 by 5 grid']], note: 'Show the crash.' }
-    ],
-    guided: { title: 'Order for { {a, b, c}, {d, e, f} }', items: [['Row-major', 'a b c d e f'], ['Column-major', 'a d b e c f'], ['Row 1 backwards', 'f e d'], ['Column 2 only', 'c f']] },
-    misconceptions: ['"Column-major uses m[c][r]." The access is still m[r][c].', '"Use m.length for both loops." Columns use m[0].length.', '"Nested for-each can change ints." It changes copies.'],
-    career: 'Photo filters loop over every pixel row by row. Spreadsheets total columns with column-major loops.',
-    exit: { qs: ['Write the two loop headers for row-major order.', 'What does column-major print for { {1, 2}, {3, 4} }?', 'Type of row in for (int[] row : m)?'], a: 'for (int r = 0; r < m.length; r++) / for (int c = 0; c < m[0].length; c++) · 1 3 2 4 · int[]' },
-    classwork: {
-      A: { title: 'Predict the order', skill: 'Analyze Code', instr: 'Use m = { {1, 2, 3}, {4, 5, 6} }.', cols: ['Traversal', 'Output'],
-        rows: [['Row-major', '1 2 3 4 5 6'], ['Column-major', '1 4 2 5 3 6'], ['Row-major, rows backwards', '4 5 6 1 2 3'], ['Only column 1', '2 5'], ['Total with nested for-each', '21']] },
-      B: { title: 'Column totals', skill: 'Develop Code', scene: { code: 'int[][] sales = { {3, 5, 2}, {4, 1, 6} };\n// print the total of each column' },
-        qs: [['Write the nested loops.', 3, 'for (int c = 0; c < sales[0].length; c++) { int t = 0; for (int r = 0; r < sales.length; r++) t += sales[r][c]; System.out.println(t); }'], ['What does it print?', 1, '7, 6, 8']] },
-      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write a traversal for each task.',
-        items: [['Count the zeros in int[][] g', 'int z = 0; for (int[] row : g) for (int v : row) if (v == 0) z++;'], ['Set every element of g to -1', 'for (int r = 0; r < g.length; r++) for (int c = 0; c < g[0].length; c++) g[r][c] = -1;'], ['Print the last row of g', 'for (int c = 0; c < g[0].length; c++) System.out.print(g[g.length - 1][c] + " ");']] },
-      D: [
-        { q: 'Row-major order uses the ___ loop on the outside.', a: ['row', 'column', 'while', 'for-each only'], c: 0 },
-        { q: 'For a 3 by 4 array, a full traversal runs the inner body…', a: ['7 times', '12 times', '3 times', '4 times'], c: 1 },
-        { q: 'The column loop should stop at…', a: ['m[0].length', 'm.length', 'm.size()', '10'], c: 0 },
-        { q: 'In column-major order, the access is…', a: ['m[r][c]', 'm[c][r]', 'm[c]', 'm.get(r, c)'], c: 0 }
-      ],
-      reflect: ['When would column-major order be more useful than row-major? Give an example.', 'Answers vary: totaling each subject column in a gradebook.'],
-      E: { pics: [['📖 Visiting one row at a time is…', ['row-major', 'column-major', 'random'], 0], ['🔁 A loop inside a loop is…', ['nested', 'empty', 'static'], 0]],
-        bank: ['row-major', 'column-major', 'nested', 'inner'], frames: [['Left to right, top to bottom is ___.', 'row-major'], ['Top to bottom, then next column is ___.', 'column-major'], ['2D traversals use ___ loops.', 'nested'], ['The ___ loop runs fully each outer pass.', 'inner']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Row-major order uses the ___ loop on the outside.","a":["row","column","while","for-each only"],"c":0},
+    {"q":"For a 3 by 4 array, a full traversal runs the inner body…","a":["7 times","12 times","3 times","4 times"],"c":1},
+    {"q":"The column loop should stop at…","a":["m[0].length","m.length","m.size()","10"],"c":0},
+    {"q":"In column-major order, the access is…","a":["m[r][c]","m[c][r]","m[c]","m.get(r, c)"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1089,42 +729,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static int mystery(int[][] g)\n{\n    int count = 0;\n    for (int r = 0; r < g.length; r++)\n    {\n        boolean ok = true;\n        for (int c = 1; c < g[0].length; c++)\n        {\n            if (g[r][c] < g[r][c - 1]) ok = false;\n        }\n        if (ok) count++;\n    }\n    return count;\n}\n// g is { {1, 2, 3}, {3, 1, 2}, {4, 4, 9} }' }, q: 'AP-style: What does mystery(g) return?', a: ['1', '2', '3', '0'], c: 1,
       why: 'It counts rows in non-decreasing order. Rows 0 and 2 qualify; row 1 does not.' }
   ],
-  teacher: {
-    overview: 'Students apply standard algorithms to 2D arrays: whole-grid sums, counts, min and max; single-row and single-column processing; any/all checks; diagonals; and safe neighbor checks with bounds tests placed first.',
-    objectives: ['Write whole-grid algorithms.', 'Process one row or one column.', 'Check neighbors safely.', 'Write any/all checks for a grid or each row.'],
-    skills: [['Develop Code', 'write 2D algorithms'], ['Analyze Code', 'trace grid algorithms'], ['Design Code', 'decide which index to fix']],
-    csta: ['3A-AP-15', '3B-AP-10'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['color a row and a column on a grid', 'use "To sum row ___, fix ___"', 'point to the four neighbors of a cell'],
-    warmup: { title: 'Gradebook', scene: { note: 'A gradebook has a row for each student and a column for each quiz.\nHow do you find one student\'s total?\nHow do you find the class average on Quiz 2?' },
-      prompt: 'Which index stays the same in each case?', reveal: 'A student total keeps the row fixed and goes across. A quiz average keeps the column fixed and goes down.' },
-    teach: [
-      { kicker: 'Whole grid', title: 'Familiar patterns', cards: [['Sum', 'Nested loops'], ['Max', 'Start g[0][0]'], ['Count', 'c++ on match'], ['All', 'Start true']], note: 'Write max together.' },
-      { kicker: 'One line', title: 'Fix an index', cards: [['Row r', 'Loop c'], ['Column c', 'Loop r'], ['Diagonal', 'g[i][i]'], ['Each row', 'Reset inside outer loop']], note: 'Use the gradebook.' },
-      { kicker: 'Neighbors', title: 'Look around', html: '<p>Up g[r-1][c], down g[r+1][c], left g[r][c-1], right g[r][c+1]. <b>Bounds check first.</b></p>', note: 'Trace the neighbor challenge.' },
-      { kicker: 'Per row', title: 'Row results', cards: [['Reset', 'Inside the outer loop'], ['Check', 'In the inner loop'], ['Record', 'After the inner loop'], ['Example', 'Count sorted rows']], note: 'Trace the AP-style mystery.' }
-    ],
-    guided: { title: 'Use { {4, 9}, {2, 7}, {6, 1} }', items: [['Total', '29'], ['Row 1 sum', '9'], ['Column 0 sum', '12'], ['Max', '9']] },
-    misconceptions: ['"Columns use g.length." They use g[0].length.', '"Bounds checks can go after the access." The access would crash first.', '"Start a max row sum at 0." Fails for negative values.'],
-    career: 'Weather maps, game boards and spreadsheets all use 2D algorithms. Minesweeper counts neighboring mines exactly this way.',
-    exit: { qs: ['Write a loop that sums column 0 of g.', 'What is the left neighbor of g[r][c], and what bounds check does it need?', 'What should max start at?'], a: 'for (int r = 0; r < g.length; r++) s += g[r][0]; · g[r][c - 1], needs c > 0 · g[0][0]' },
-    classwork: {
-      A: { title: 'Run it', skill: 'Analyze Code', instr: 'Use g = { {3, 8, 1}, {9, 2, 7}, {4, 6, 5} }.', cols: ['Algorithm', 'Result'],
-        rows: [['Total', '45'], ['Row 2 sum', '15'], ['Column 1 sum', '16'], ['Main diagonal sum', '10'], ['Count of values > 5', '4']] },
-      B: { title: 'Neighbor count', skill: 'Analyze Code', scene: { code: '// g is { {0, 1, 0},\n//         {1, 1, 1},\n//         {0, 1, 0} }\n// count neighbors (up, down, left, right) equal to 1' },
-        qs: [['How many neighbors of g[1][1] equal 1?', 1, '4'], ['How many neighbors of g[0][0] equal 1, and which checks stop the code from going out of bounds?', 2, '2 (right and below). r > 0 and c > 0 are false, so above and left are skipped.']] },
-      C: { title: 'Write the method', skill: 'Develop Code', instr: 'Write each method body.',
-        items: [['maxInRow(int[][] g, int r)', 'int m = g[r][0]; for (int c = 1; c < g[0].length; c++) if (g[r][c] > m) m = g[r][c]; return m;'], ['colAverage(int[][] g, int c)', 'double s = 0; for (int r = 0; r < g.length; r++) s += g[r][c]; return s / g.length;'], ['hasZero(int[][] g)', 'for (int[] row : g) for (int v : row) if (v == 0) return true; return false;']] },
-      D: [
-        { q: 'To sum one column, fix…', a: ['the column index', 'the row index', 'both', 'neither'], c: 0 },
-        { q: 'The cell below g[r][c] is…', a: ['g[r + 1][c]', 'g[r][c + 1]', 'g[r - 1][c]', 'g[c][r]'], c: 0 },
-        { q: 'The main diagonal is…', a: ['g[i][i]', 'g[0][i]', 'g[i][0]', 'g[i][g.length]'], c: 0 },
-        { q: 'A bounds check should come…', a: ['before the array access', 'after the access', 'in a comment', 'only in main'], c: 0 }
-      ],
-      reflect: ['Describe a game that uses a grid. Which 2D algorithm would it need?', 'Answers vary: tic-tac-toe checks each row, column and diagonal.'],
-      E: { pics: [['➕ The total of one row is a…', ['row sum', 'column sum', 'index'], 0], ['🏘️ A cell next to another is a…', ['neighbor', 'diagonal', 'row'], 0]],
-        bank: ['row', 'column', 'neighbor', 'bounds'], frames: [['To sum a row, fix the ___.', 'row'], ['To sum a column, fix the ___.', 'column'], ['g[r - 1][c] is the ___ above.', 'neighbor'], ['Check ___ before reading a neighbor.', 'bounds']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"To sum one column, fix…","a":["the column index","the row index","both","neither"],"c":0},
+    {"q":"The cell below g[r][c] is…","a":["g[r + 1][c]","g[r][c + 1]","g[r - 1][c]","g[c][r]"],"c":0},
+    {"q":"The main diagonal is…","a":["g[i][i]","g[0][i]","g[i][0]","g[i][g.length]"],"c":0},
+    {"q":"A bounds check should come…","a":["before the array access","after the access","in a comment","only in main"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1176,42 +786,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int[] a = {3, 6, 9, 12, 15, 18, 21, 24};\nint low = 0, high = a.length - 1, checks = 0;\nwhile (low <= high)\n{\n    int mid = (low + high) / 2;\n    checks++;\n    if (a[mid] == 24) break;\n    else if (a[mid] < 24) low = mid + 1;\n    else high = mid - 1;\n}\nSystem.out.println(checks);' }, q: 'AP-style: What is printed?', a: ['3', '4', '8', '2'], c: 1,
       why: 'mids are 3 (12), 5 (18), 6 (21), then 7 (24): 4 checks.' }
   ],
-  teacher: {
-    overview: 'Students write linear search for arrays and ArrayLists, returning an index or -1, and trace binary search on sorted arrays with low, high and mid. They compare the number of checks each algorithm needs.',
-    objectives: ['Write linear search.', 'Trace binary search.', 'Explain why binary search needs sorted data.', 'Compare the number of checks.'],
-    skills: [['Develop Code', 'write linear search'], ['Analyze Code', 'trace binary search'], ['Design Code', 'choose a search algorithm']],
-    csta: ['3B-AP-10', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['play a number-guessing game', 'use "Binary search needs the data to be ___"', 'trace low, high, mid in a table'],
-    warmup: { title: 'Guess my number', scene: { note: 'I am thinking of a number from 1 to 100.\nAfter each guess I say "higher" or "lower".\nWhat is the best first guess? How many guesses will you need at most?' },
-      prompt: 'Explain your strategy.', reveal: 'Guess 50, then halve the range each time. At most 7 guesses. That is binary search.' },
-    teach: [
-      { kicker: 'Linear', title: 'Check each one', cards: [['Loop', 'Every index'], ['Match', 'return i'], ['End', 'return -1'], ['Data', 'Any order']], note: 'Write it for arrays and ArrayLists.' },
-      { kicker: 'Binary', title: 'Halve it', cards: [['Needs', 'Sorted data'], ['mid', '(low + high) / 2'], ['Too small', 'low = mid + 1'], ['Too big', 'high = mid - 1']], note: 'Trace with a table.' },
-      { kicker: 'Speed', title: 'How many checks?', html: '<p>Linear: up to <b>n</b>. Binary: about <b>log₂ n</b>: 1,000 → 10, 1,000,000 → 20.</p>', note: 'Use the guessing game.' },
-      { kicker: 'Bugs', title: 'Common mistakes', cards: [['else return -1', 'Stops too early'], ['== on Strings', 'Use equals'], ['Unsorted data', 'Binary fails'], ['low < high', 'Can miss last check']], note: 'Fix each one.' }
-    ],
-    guided: { title: 'Binary search {1, 3, 5, 7, 9, 11, 13} for 11', items: [['mid 1', '3 (7), go right'], ['mid 2', '5 (11), found'], ['Checks', '2'], ['Linear checks', '6']] },
-    misconceptions: ['"Binary search works on any list." It needs sorted data.', '"Return -1 in an else inside the loop." It stops after one check.', '"Binary search is always better." On small or unsorted lists, linear is fine.'],
-    career: 'Databases and search engines use binary search and its relatives to find records among billions. Phone contact search is a classic example.',
-    exit: { qs: ['What does linear search return if the target is missing?', 'What must be true before binary search?', 'First mid for indexes 0 to 9?'], a: '-1 · The data is sorted · 4' },
-    classwork: {
-      A: { title: 'Linear search', skill: 'Analyze Code', instr: 'Use a = {8, 2, 5, 2, 9}. Give the result and the number of checks.', cols: ['Target', 'Result / checks'],
-        rows: [['8', '0 / 1'], ['5', '2 / 3'], ['2', '1 / 2'], ['9', '4 / 5'], ['7', '-1 / 5']] },
-      B: { title: 'Trace binary search', skill: 'Analyze Code', scene: { code: '// a = {4, 10, 15, 22, 31, 40, 48, 57, 63}\n// search for 48' },
-        qs: [['Make a table of low, high and mid for each step.', 3, '0,8,4 (31, go right) · 5,8,6 (48, found).'], ['How many checks did it take? How many would linear search take?', 1, '2 checks; linear search takes 7.']] },
-      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write each method body.',
-        items: [['indexOf(String[] w, String t)', 'for (int i = 0; i < w.length; i++) if (w[i].equals(t)) return i; return -1;'], ['contains(ArrayList<Integer> a, int t)', 'for (int x : a) if (x == t) return true; return false;'], ['lastIndexOf(int[] a, int t)', 'for (int i = a.length - 1; i >= 0; i--) if (a[i] == t) return i; return -1;']] },
-      D: [
-        { q: 'Binary search requires…', a: ['sorted data', 'Strings', 'even length', 'no duplicates'], c: 0 },
-        { q: 'Linear search on 500 elements checks at most…', a: ['9', '250', '500', '1'], c: 2 },
-        { q: 'mid for low = 4 and high = 9 is…', a: ['6', '6.5', '7', '5'], c: 0 },
-        { q: 'If a[mid] < target, binary search sets…', a: ['low = mid + 1', 'high = mid - 1', 'mid = 0', 'low = 0'], c: 0 }
-      ],
-      reflect: ['Where do you search in daily life? Is it more like linear or binary search?', 'Answers vary: a dictionary is binary; looking through a messy drawer is linear.'],
-      E: { pics: [['🔍 Checking each item in order is…', ['linear search', 'binary search', 'sorting'], 0], ['✂️ Halving sorted data each step is…', ['binary search', 'linear search', 'a loop error'], 0]],
-        bank: ['linear', 'binary', 'sorted', 'target'], frames: [['___ search works on any data.', 'linear'], ['___ search halves the data.', 'binary'], ['Binary search needs ___ data.', 'sorted'], ['The value we look for is the ___.', 'target']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Binary search requires…","a":["sorted data","Strings","even length","no duplicates"],"c":0},
+    {"q":"Linear search on 500 elements checks at most…","a":["9","250","500","1"],"c":2},
+    {"q":"mid for low = 4 and high = 9 is…","a":["6","6.5","7","5"],"c":0},
+    {"q":"If a[mid] < target, binary search sets…","a":["low = mid + 1","high = mid - 1","mid = 0","low = 0"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1262,42 +842,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'int[] a = {7, 2, 9, 4, 3};\nfor (int i = 1; i < 3; i++)\n{\n    int key = a[i];\n    int j = i - 1;\n    while (j >= 0 && a[j] > key)\n    {\n        a[j + 1] = a[j];\n        j--;\n    }\n    a[j + 1] = key;\n}' }, q: 'AP-style: What is a after this code runs?', a: ['{2, 7, 9, 4, 3}', '{2, 3, 4, 7, 9}', '{2, 4, 7, 9, 3}', '{7, 2, 9, 4, 3}'], c: 0,
       why: 'Only passes i = 1 and i = 2 run. 2 moves before 7; 9 stays. The rest is unchanged.' }
   ],
-  teacher: {
-    overview: 'Students trace and write selection sort and insertion sort, describe how each pass changes the array, count passes and swaps, and compare when each algorithm does more or less work.',
-    objectives: ['Trace selection sort pass by pass.', 'Trace insertion sort pass by pass.', 'Write both algorithms.', 'Compare the two algorithms.'],
-    skills: [['Analyze Code', 'trace sorting passes'], ['Develop Code', 'write sorting algorithms'], ['Design Code', 'compare algorithms']],
-    csta: ['3B-AP-10', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['sort number cards by hand', 'use "After pass ___, the array is ___"', 'act out selection and insertion sort'],
-    warmup: { title: 'Sort the cards', scene: { note: 'You get 5 cards: 7, 2, 9, 4, 3.\nSort them smallest to largest in your hand.\nWrite down exactly what you did.' },
-      prompt: 'Compare your method with a partner\'s.', reveal: 'Many people pick the smallest card each time (selection sort) or slide each new card into place (insertion sort, like sorting a hand of cards).' },
-    teach: [
-      { kicker: 'Selection', title: 'Pick the smallest', cards: [['Pass i', 'Find min in i..end'], ['Swap', 'a[i] and a[min]'], ['After pass k', 'First k final'], ['Passes', 'n - 1']], note: 'Trace {5, 2, 4, 1}.' },
-      { kicker: 'Insertion', title: 'Slide into place', cards: [['key', 'a[i]'], ['Shift', 'Larger values right'], ['Place', 'a[j + 1] = key'], ['Front', 'Always sorted']], note: 'Trace with cards.' },
-      { kicker: 'Compare', title: 'Which does less work?', html: '<p>Insertion sort is fast on <b>nearly sorted</b> data. Selection sort always scans the whole unsorted part.</p>', note: 'Count comparisons on a sorted array.' },
-      { kicker: 'Bugs', title: 'Common mistakes', cards: [['a[j] < a[i]', 'Should be a[min]'], ['Missing temp', 'Loses a value'], ['j > 0', 'Misses index 0'], ['i starts at 0', 'Insertion starts at 1']], note: 'Fix each bug.' }
-    ],
-    guided: { title: 'Sort {3, 1, 2}', items: [['Selection pass 1', '{1, 3, 2}'], ['Selection pass 2', '{1, 2, 3}'], ['Insertion pass 1', '{1, 3, 2}'], ['Insertion pass 2', '{1, 2, 3}']] },
-    misconceptions: ['"Selection and insertion sort are the same." Selection swaps the minimum; insertion shifts.', '"Insertion sort puts final values in front after pass 1." Later values can still move in.', '"Sorting needs n passes." It needs n - 1.'],
-    career: 'Every app that shows a ranked list sorts data. Understanding simple sorts helps engineers choose faster ones for big data.',
-    exit: { qs: ['Selection sort {9, 4, 7}: array after pass 1?', 'Insertion sort {9, 4, 7}: array after pass 1?', 'Which is faster on nearly sorted data?'], a: '{4, 9, 7} · {4, 9, 7} · Insertion sort' },
-    classwork: {
-      A: { title: 'Trace selection sort', skill: 'Analyze Code', instr: 'Sort {8, 3, 6, 1, 5}. Write the array after each pass.', cols: ['Pass', 'Array'],
-        rows: [['1', '{1, 3, 6, 8, 5}'], ['2', '{1, 3, 6, 8, 5}'], ['3', '{1, 3, 5, 8, 6}'], ['4', '{1, 3, 5, 6, 8}'], ['Swaps that changed the array', '3']] },
-      B: { title: 'Trace insertion sort', skill: 'Analyze Code', scene: { code: '// insertion sort on {8, 3, 6, 1, 5}' },
-        qs: [['Write the array after each pass (i = 1 to 4).', 4, '{3, 8, 6, 1, 5}, {3, 6, 8, 1, 5}, {1, 3, 6, 8, 5}, {1, 3, 5, 6, 8}'], ['On which pass did the most elements shift?', 1, 'Pass 3 (i = 3): 8, 6 and 3 shift right for 1.']] },
-      C: { title: 'Fix the sort', skill: 'Develop Code', instr: 'Each line has a bug. Write the fix.',
-        items: [['Selection: if (a[j] < a[i]) min = j;', 'if (a[j] < a[min]) min = j;'], ['Insertion: while (j > 0 && a[j] > key)', 'while (j >= 0 && a[j] > key)'], ['Selection swap: a[i] = a[min]; a[min] = a[i];', 'int t = a[i]; a[i] = a[min]; a[min] = t;']] },
-      D: [
-        { q: 'Selection sort swaps the ___ into place each pass.', a: ['smallest remaining element', 'largest element', 'middle element', 'first element'], c: 0 },
-        { q: 'Insertion sort\'s inner loop…', a: ['shifts larger elements right', 'finds the minimum', 'halves the array', 'reverses the array'], c: 0 },
-        { q: 'Sorting 6 elements with selection sort takes how many passes?', a: ['5', '6', '3', '36'], c: 0 },
-        { q: 'Which is faster on an almost sorted array?', a: ['insertion sort', 'selection sort', 'they are always equal', 'neither works'], c: 0 }
-      ],
-      reflect: ['How do you sort things in real life (cards, books, laundry)? Which algorithm is it most like?', 'Answers vary: sorting a hand of cards is like insertion sort.'],
-      E: { pics: [['👆 Picking the smallest each pass is…', ['selection sort', 'insertion sort', 'binary search'], 0], ['🃏 Sliding each card into place is…', ['insertion sort', 'selection sort', 'linear search'], 0]],
-        bank: ['selection', 'insertion', 'pass', 'swap'], frames: [['___ sort finds the smallest.', 'selection'], ['___ sort shifts values right.', 'insertion'], ['One run of the outer loop is a ___.', 'pass'], ['Exchange two values with a ___.', 'swap']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Selection sort swaps the ___ into place each pass.","a":["smallest remaining element","largest element","middle element","first element"],"c":0},
+    {"q":"Insertion sort's inner loop…","a":["shifts larger elements right","finds the minimum","halves the array","reverses the array"],"c":0},
+    {"q":"Sorting 6 elements with selection sort takes how many passes?","a":["5","6","3","36"],"c":0},
+    {"q":"Which is faster on an almost sorted array?","a":["insertion sort","selection sort","they are always equal","neither works"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1349,42 +899,12 @@ CSAC.lesson({
     { t: 'mc', scene: { code: 'public static String mystery(String s)\n{\n    if (s.length() <= 1) return s;\n    return mystery(s.substring(1)) + s.substring(0, 1);\n}' }, q: 'AP-style: What does mystery("code") return?', a: ['code', 'edoc', 'odec', 'ecod'], c: 1,
       why: 'Each call moves the first letter to the end of the result for the rest: the String is reversed.' }
   ],
-  teacher: {
-    overview: 'Students identify base cases and recursive calls, trace recursive methods that return values (factorial, sum, power, digit count, String reversal), predict output when printing happens before or after the recursive call, and recognize infinite recursion.',
-    objectives: ['Identify the base case and recursive call.', 'Trace recursive methods.', 'Predict output order.', 'Recognize infinite recursion.'],
-    skills: [['Analyze Code', 'trace recursion'], ['Develop Code', 'write simple recursive methods'], ['Design Code', 'choose a base case']],
-    csta: ['3B-AP-10', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['act out calls with students passing a ball down a line', 'use "The base case is ___"', 'trace with a stack of sticky notes'],
-    warmup: { title: 'Russian dolls', scene: { note: 'A set of nesting dolls: open one, and there is a smaller one inside.\nWhen do you stop opening?\nHow many dolls are there in total?' },
-      prompt: 'Describe counting the dolls as a rule that uses itself.', reveal: 'Count = 1 + (count of the dolls inside). Stop at the smallest doll, which has nothing inside. That is a base case.' },
-    teach: [
-      { kicker: 'Parts', title: 'Base case + recursive call', cards: [['Base case', 'Stop and return'], ['Recursive call', 'Smaller problem'], ['Progress', 'Move toward base'], ['Missing base', 'StackOverflowError']], note: 'Label factorial.' },
-      { kicker: 'Trace', title: 'Down, then up', cards: [['Down', 'Write each call'], ['Bottom', 'Base case value'], ['Up', 'Combine results'], ['Tool', 'Stack of notes']], note: 'Trace sum(3) together.' },
-      { kicker: 'Order', title: 'Print before or after', html: '<p>Print <b>before</b> the call: big to small. Print <b>after</b> the call: small to big.</p>', note: 'Run countDown and countUp.' },
-      { kicker: 'Patterns', title: 'Common recursive methods', cards: [['factorial', 'n * f(n - 1)'], ['digits', '1 + f(n / 10)'], ['power', 'b * f(b, e - 1)'], ['reverse', 'f(rest) + first']], note: 'Students trace one each.' }
-    ],
-    guided: { title: 'Trace it', items: [['factorial(3)', '6'], ['sum(5)', '15'], ['power(3, 2)', '9'], ['digits(55)', '2']] },
-    misconceptions: ['"Recursion is a loop that forgets." Each call keeps its own variables.', '"The base case is optional." Without it, recursion never ends.', '"Output always comes out in call order." It depends on where the print is.'],
-    career: 'Recursion is used to explore folders on a computer, search game moves, and draw fractal graphics.',
-    exit: { qs: ['What are the two parts of a recursive method?', 'What does sum(3) return (sum(0) = 0)?', 'What error does infinite recursion cause?'], a: 'Base case and recursive call · 6 · StackOverflowError' },
-    classwork: {
-      A: { title: 'Trace the calls', skill: 'Analyze Code', instr: 'Give the return value.', cols: ['Call', 'Returns'],
-        rows: [['factorial(4)', '24'], ['sum(6)', '21'], ['power(5, 3)', '125'], ['digits(9)', '1'], ['mystery("abc") (reverse)', 'cba']] },
-      B: { title: 'Before or after?', skill: 'Analyze Code', scene: { code: 'public static void f(int n)\n{\n    if (n == 0) return;\n    System.out.print(n + " ");\n    f(n - 1);\n    System.out.print(n + " ");\n}' },
-        qs: [['What does f(3) print?', 2, '3 2 1 1 2 3'], ['Explain why the numbers appear twice.', 1, 'Each call prints before its recursive call and again after it returns.']] },
-      C: { title: 'Write it', skill: 'Develop Code', instr: 'Write each recursive method.',
-        items: [['countStars(int n): print n stars recursively', 'if (n == 0) return; System.out.print("*"); countStars(n - 1);'], ['sumDigits(int n): sum of the digits', 'if (n < 10) return n; return n % 10 + sumDigits(n / 10);'], ['countA(String s): number of "a" characters', 'if (s.length() == 0) return 0; return (s.substring(0, 1).equals("a") ? 1 : 0) + countA(s.substring(1));']] },
-      D: [
-        { q: 'The base case…', a: ['stops the recursion', 'is the first call', 'is always n == 0', 'causes an error'], c: 0 },
-        { q: 'Infinite recursion causes…', a: ['StackOverflowError', 'NullPointerException', 'nothing', 'a compile error'], c: 0 },
-        { q: 'factorial(3) returns…', a: ['3', '6', '9', '1'], c: 1 },
-        { q: 'If the print is after the recursive call, the output is…', a: ['in reverse call order', 'in call order', 'empty', 'random'], c: 0 }
-      ],
-      reflect: ['Describe something in nature or art that repeats inside itself, like recursion.', 'Answers vary: tree branches, ferns, mirrors facing each other.'],
-      E: { pics: [['🪆 A method calling itself is…', ['recursion', 'iteration', 'casting'], 0], ['🛑 The stopping condition is the…', ['base case', 'loop', 'index'], 0]],
-        bank: ['recursion', 'base', 'smaller', 'stack'], frames: [['A method calling itself is ___.', 'recursion'], ['The ___ case stops it.', 'base'], ['Each call solves a ___ problem.', 'smaller'], ['Waiting calls are on the call ___.', 'stack']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"The base case…","a":["stops the recursion","is the first call","is always n == 0","causes an error"],"c":0},
+    {"q":"Infinite recursion causes…","a":["StackOverflowError","NullPointerException","nothing","a compile error"],"c":0},
+    {"q":"factorial(3) returns…","a":["3","6","9","1"],"c":1},
+    {"q":"If the print is after the recursive call, the output is…","a":["in reverse call order","in call order","empty","random"],"c":0}
+  ] } }
 });
 
 CSAC.lesson({
@@ -1435,41 +955,11 @@ CSAC.lesson({
     { t: 'mc', scene: { code: '// merge sort on [5, 1, 4, 2, 3]\n// left half [5, 1], right half [4, 2, 3]' }, q: 'AP-style: After both halves are sorted but before the final merge, what are the two halves?', a: ['[1, 5] and [2, 3, 4]', '[5, 1] and [4, 2, 3]', '[1, 2] and [3, 4, 5]', '[1, 4] and [2, 3, 5]'], c: 0,
       why: 'Each half is sorted recursively: [1, 5] and [2, 3, 4]. The final merge gives [1, 2, 3, 4, 5].' }
   ],
-  teacher: {
-    overview: 'Students trace recursive binary search with low and high parameters, trace merge sort through splitting and merging, merge two sorted lists by hand, and compare merge sort with selection and insertion sort.',
-    objectives: ['Trace recursive binary search.', 'Identify base cases in recursive search and sort.', 'Trace merge sort splits and merges.', 'Compare sorting algorithms.'],
-    skills: [['Analyze Code', 'trace recursive algorithms'], ['Design Code', 'choose a sorting algorithm'], ['Develop Code', 'write recursive binary search']],
-    csta: ['3B-AP-10', '3B-AP-11'], cte: ['10.0', '5.0', '2.0'],
-    wida: ['merge two sorted card piles by hand', 'use "Merge sort splits ___ until ___"', 'draw the split tree'],
-    warmup: { title: 'Two sorted piles', scene: { note: 'You have two piles of sorted test papers (by score).\nHow do you combine them into one sorted pile quickly?' },
-      prompt: 'Describe your method.', reveal: 'Look at the top of each pile and take the smaller one each time. That is merging, the key step of merge sort.' },
-    teach: [
-      { kicker: 'Search', title: 'Recursive binary search', cards: [['Base 1', 'low > high → -1'], ['Base 2', 'a[mid] == t'], ['Right half', 'mid + 1, high'], ['Left half', 'low, mid - 1']], note: 'Trace with a table of calls.' },
-      { kicker: 'Sort', title: 'Merge sort', cards: [['Split', 'In half'], ['Recurse', 'Sort each half'], ['Base', 'One element'], ['Merge', 'Combine sorted halves']], note: 'Draw the split tree.' },
-      { kicker: 'Merge', title: 'Smaller front first', html: '<p>Compare the fronts of both halves, take the smaller, repeat; then copy what is left.</p>', note: 'Use card piles.' },
-      { kicker: 'Compare', title: 'Which sort?', cards: [['Selection', 'Simple, slow'], ['Insertion', 'Good when nearly sorted'], ['Merge', 'Fast, extra array'], ['Exam', 'Trace all three']], note: 'Discuss trade-offs.' }
-    ],
-    guided: { title: 'Merge these', items: [['[1, 4] + [2, 3]', '[1, 2, 3, 4]'], ['[5] + [2]', '[2, 5]'], ['[3, 8, 9] + [1, 10]', '[1, 3, 8, 9, 10]'], ['[] + [6, 7]', '[6, 7]']] },
-    misconceptions: ['"Merge sort sorts while splitting." It sorts while merging.', '"Recursive binary search needs no base case for missing targets." It needs low > high.', '"Merge sort uses no extra memory." It uses a temporary array.'],
-    career: 'Merge sort ideas power sorting in large databases and programming libraries. Divide and conquer is a key strategy in computer science.',
-    exit: { qs: ['Merge [3, 6] and [1, 8].', 'What is the base case of merge sort?', 'Name one base case of recursive binary search.'], a: '[1, 3, 6, 8] · One element · low > high (or found)' },
-    classwork: {
-      A: { title: 'Merge by hand', skill: 'Analyze Code', instr: 'Merge each pair of sorted lists.', cols: ['Halves', 'Merged'],
-        rows: [['[2, 7] and [3, 4]', '[2, 3, 4, 7]'], ['[1, 9] and [5]', '[1, 5, 9]'], ['[4, 6, 8] and [5, 7]', '[4, 5, 6, 7, 8]'], ['[10] and [2]', '[2, 10]'], ['[1, 2] and [3, 4]', '[1, 2, 3, 4]']] },
-      B: { title: 'Trace merge sort', skill: 'Analyze Code', scene: { code: '// merge sort on [9, 4, 7, 2, 8, 1, 6, 3]' },
-        qs: [['Show each level of splitting.', 2, '[9,4,7,2] [8,1,6,3] → [9,4] [7,2] [8,1] [6,3] → single elements.'], ['Show each level of merging.', 2, '[4,9] [2,7] [1,8] [3,6] → [2,4,7,9] [1,3,6,8] → [1,2,3,4,6,7,8,9].']] },
-      C: { title: 'Trace recursive binary search', skill: 'Analyze Code', instr: 'a = {2, 5, 8, 12, 16, 23, 38, 56, 72}. List the calls (low, high).',
-        items: [['search for 23', '(0, 8) mid 4 → (5, 8) mid 6 → (5, 5) mid 5, found'], ['search for 2', '(0, 8) → (0, 3) mid 1 → (0, 0) mid 0, found'], ['search for 40', '(0, 8) → (5, 8) → (7, 8) mid 7 → (7, 6) returns -1']] },
-      D: [
-        { q: 'Merge sort\'s base case is…', a: ['one element', 'two elements', 'a sorted array', 'an empty loop'], c: 0 },
-        { q: 'Merging takes…', a: ['the smaller front element', 'the larger element', 'the middle element', 'a random element'], c: 0 },
-        { q: 'Recursive binary search returns -1 when…', a: ['low > high', 'mid is 0', 'the array is sorted', 'low == high'], c: 0 },
-        { q: 'On large arrays, which is usually fastest?', a: ['merge sort', 'selection sort', 'insertion sort on random data', 'they are equal'], c: 0 }
-      ],
-      reflect: ['Explain divide and conquer using an everyday task.', 'Answers vary: cleaning a house room by room.'],
-      E: { pics: [['🔀 Combining two sorted lists is to…', ['merge', 'split', 'swap'], 0], ['✂️ Splitting a problem into parts is…', ['divide and conquer', 'linear search', 'casting'], 0]],
-        bank: ['merge', 'split', 'half', 'base'], frames: [['Merge sort ___s the array.', 'split'], ['It ___s sorted halves.', 'merge'], ['Binary search keeps one ___.', 'half'], ['One element is the ___ case.', 'base']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Merge sort's base case is…","a":["one element","two elements","a sorted array","an empty loop"],"c":0},
+    {"q":"Merging takes…","a":["the smaller front element","the larger element","the middle element","a random element"],"c":0},
+    {"q":"Recursive binary search returns -1 when…","a":["low > high","mid is 0","the array is sorted","low == high"],"c":0},
+    {"q":"On large arrays, which is usually fastest?","a":["merge sort","selection sort","insertion sort on random data","they are equal"],"c":0}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CSAC : globalThis.CSAC);
