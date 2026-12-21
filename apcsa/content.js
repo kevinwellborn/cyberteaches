@@ -189,14 +189,14 @@ window.AP_UNITS = [
 
 window.AP_LABS = {};
 
-// Leave title empty to hide every book section. Fill in when the AP CS A book is published.
+// Leave title empty to hide every book section.
 window.AP_BOOK = {
-  title: '',
+  title: "Kevin Wellborn's AP® Computer Science A Study Guide",
   author: 'Kevin Wellborn',
-  tagline: '',
-  description: '',
-  buyUrl: '',
-  cover: '',
+  tagline: 'A study guide for all 4 AP CSA units, written to go with these free lessons.',
+  description: '53 topic-by-topic lessons with visual notes and Java code walkthroughs, 675 practice questions with explained answers, a full-length practice exam (42 multiple-choice + 4 free-response questions), and a Java quick reference. Watch the matching video lessons on the CyberTeaches YouTube channel.',
+  buyUrl: 'https://www.amazon.com/dp/B0HSFF7QNJ?tag=kevinwellborn-20',
+  cover: 'book-cover.jpg',
   chapters: {}
 };
 
