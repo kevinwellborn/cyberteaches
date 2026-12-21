@@ -19,6 +19,16 @@ FONT_DIR = os.environ.get('FONT_DIR', '/tmp/vid/fonts')
 
 UNIT_COLORS = {1: '#3B5BDB', 2: '#0E7C86', 3: '#C2417A', 4: '#D97E16', 5: '#2E9363'}
 UNIT_TITLES = {1: 'My Digital Life', 2: 'Privacy and Safety', 3: 'Kindness and Community', 4: 'News and Media Literacy', 5: 'Create and Share Responsibly'}
+# Other courses use the same tool: a script with "course": "aifound" (file scripts/aif-<id>.json) picks these labels and colors.
+COURSES = {
+  'digcit': dict(name='Digital Citizenship', colors=dict(UNIT_COLORS), titles=dict(UNIT_TITLES), poster=['Be', 'safe,', 'kind &', 'smart!']),
+  'aifound': dict(name='AI Foundations', colors={1: '#C2417A', 2: '#3B5BDB', 3: '#7A4FD0', 4: '#0E7C86', 5: '#D97E16'},
+                  titles={1: 'What AI Is', 2: 'How Machines Learn', 3: 'Generative AI', 4: 'Using AI Responsibly', 5: 'AI and Your Future'}, poster=['Think,', 'check &', 'create', 'smart!']),
+}
+def use_course(key):
+    global COURSE_NAME; c = COURSES[key or 'digcit']; COURSE_NAME = c['name']
+    UNIT_COLORS.clear(); UNIT_COLORS.update(c['colors']); UNIT_TITLES.clear(); UNIT_TITLES.update(c['titles']); return c
+COURSE_NAME = 'Digital Citizenship'
 INK, NAVY, GOLD = '#14212B', '#111A33', '#E9B21B'
 
 CASTS = {
@@ -295,6 +305,16 @@ def icon(d, name, x, y, r, col):
     elif name == 'camera':
         d.rounded_rectangle([x - s, y - s * .55, x + s, y + s * .75], r // 8, fill=white); d.ellipse([x - s * .4, y - s * .3, x + s * .4, y + s * .5], fill=rgb(col))
         d.rectangle([x - s * .4, y - s * .8, x + s * .1, y - s * .5], fill=white)
+    elif name == 'bulb':
+        d.ellipse([x - s * .7, y - s, x + s * .7, y + s * .4], fill=white); d.rectangle([x - s * .35, y + s * .3, x + s * .35, y + s * .85], fill=white)
+        d.line([(x - s * .35, y + s * .55), (x + s * .35, y + s * .55)], fill=rgb(col), width=max(4, W_ // 2))
+    elif name == 'chart':
+        for k, hh in enumerate((.5, 1.0, 1.6)): d.rectangle([x - s * .9 + k * s * .65, y + s * .8 - hh * s, x - s * .45 + k * s * .65, y + s * .8], fill=white)
+        d.line([(x - s, y - s * .1), (x - s * .2, y - s * .5), (x + s * .3, y - s * .3), (x + s, y - s * .95)], fill=white, width=max(4, W_ * 2 // 3))
+    elif name == 'spark':
+        for rr, k in ((1.0, 0), (.5, 1)):
+            q = s * rr; cx2, cy2 = (x - s * .15, y + s * .1) if k == 0 else (x + s * .6, y - s * .6)
+            d.polygon([(cx2, cy2 - q), (cx2 + q * .25, cy2 - q * .25), (cx2 + q, cy2), (cx2 + q * .25, cy2 + q * .25), (cx2, cy2 + q), (cx2 - q * .25, cy2 + q * .25), (cx2 - q, cy2), (cx2 - q * .25, cy2 - q * .25)], fill=white)
     elif name == 'play': d.polygon([(x - s * .5, y - s * .75), (x + s * .85, y), (x - s * .5, y + s * .75)], fill=white)
     else: d.text((x, y), name[:1].upper(), font=font('display', r), fill=white, anchor='mm')
 
@@ -312,7 +332,7 @@ def board_img(b, stage, meta, cast):
         d.text((w // 2, 250), f'UNIT {meta["unit"]} · LESSON {meta["id"]}', font=font('bold', 64), fill=rgb('#FFFFFF', 220), anchor='mm')
         lines = wrap(d, meta['title'], font('display', 150), w - 200)
         for i, ln in enumerate(lines): d.text((w // 2, 470 + i * 170 - (len(lines) - 1) * 85), ln, font=font('display', 150), fill=rgb('#FFFFFF'), anchor='mm')
-        sub = f'Digital Citizenship · {UNIT_TITLES[meta["unit"]]}'; pw = max(520, int(d.textlength(sub, font=font('bold', 56)) / 2) + 70)
+        sub = f'{COURSE_NAME} · {UNIT_TITLES[meta["unit"]]}'; pw = max(520, int(d.textlength(sub, font=font('bold', 56)) / 2) + 70)
         d.rounded_rectangle([w // 2 - pw, 900, w // 2 + pw, 1010], 55, fill=rgb('#FFFFFF', 40))
         d.text((w // 2, 955), sub, font=font('bold', 56), fill=rgb('#FFFFFF'), anchor='mm')
         d.text((w // 2, 1220), 'CyberTeaches', font=font('display', 70), fill=rgb(GOLD), anchor='mm')
@@ -518,7 +538,7 @@ def main():
     ap.add_argument('--skip-missing', action='store_true', help='leave out lines whose ElevenLabs clip is missing (e.g. jokes not recorded yet)')
     ap.add_argument('--export3d', default='', help='write timeline, boards, captions and audio to this folder for the 3D renderer (3d/render.js)')
     a = ap.parse_args()
-    meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]
+    meta = json.load(open(os.path.join(HERE, 'scripts', a.lesson + '.json'))); cast = CASTS[a.cast]; course = use_course(meta.get('course'))
     names = {'kid': cast['kid']['name'], 'helper': cast['helper']['name']}
     os.makedirs(a.out, exist_ok=True)
     flat = [(sc_i, ln[0], ln[1].format(**names), ln[2] if len(ln) > 2 else None) for sc_i, sc in enumerate(meta['scenes']) for ln in sc['lines']]
@@ -586,7 +606,7 @@ def main():
     for y in range(H): bd.line([(0, y), (W, y)], fill=tuple(round(c1[i] + (c2[i] - c1[i]) * y / H) for i in range(3)) + (255,))
     bd.rectangle([0, 860, W, H], fill=rgb(cast['floor'])); bd.rectangle([0, 856, W, 866], fill=mix(cast['floor'], .25, '#000000'))
     bd.text((40, 34), 'CyberTeaches', font=font('display', 38), fill=rgb(NAVY), anchor='la')
-    bd.text((W - 40, 40), f'Digital Citizenship · Lesson {meta["id"]}', font=font('bold', 32), fill=rgb('#5A6874'), anchor='ra')
+    bd.text((W - 40, 40), f'{COURSE_NAME} · Lesson {meta["id"]}', font=font('bold', 32), fill=rgb('#5A6874'), anchor='ra')
     actors = {'kid': Actor(cast['kid'], 'left'), 'helper': Actor(cast['helper'], 'right')}
     pos = {'kid': (40, 300), 'helper': (W - 40 - CW, 300)}
     rnd = random.Random(7); blinks = {w: sorted(rnd.uniform(0, total) for _ in range(int(total / 3.2))) for w in actors}
@@ -619,7 +639,7 @@ def main():
             if (who, txt) not in cfiles:
                 fn = f'cap-{len(cfiles)}.png'; cap_img(who, txt).save(os.path.join(X, fn)); cfiles[(who, txt)] = fn
         json.dump(dict(id=meta['id'], title=meta['title'], unit=meta['unit'], fps=FPS, total=total, scene_at=scene_at,
-                       board_size=[BW, BH], unit_color=UNIT_COLORS[meta['unit']],
+                       board_size=[BW, BH], unit_color=UNIT_COLORS[meta['unit']], poster=course['poster'], course=COURSE_NAME,
                        events=[dict(who=e['who'], text=e['text'], show=e['show'], scene=e['scene'], start=e['start'], end=e['end'], env=e['env']) for e in events],
                        marks=[[t0, sc_i, st, bfiles[(sc_i, st)], meta['scenes'][sc_i]['board']['type']] for (t0, sc_i, st) in marks],
                        caps=[[s0, e2, cfiles[(who, txt)]] for (s0, e2, who, txt) in caps]), open(os.path.join(X, 'timeline.json'), 'w'))

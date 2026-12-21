@@ -1,0 +1,84 @@
+{
+ "id": "1.1",
+ "course": "aifound",
+ "title": "AI in Your Day",
+ "unit": 1,
+ "scenes": [
+  {"board": {"type": "title"},
+   "lines": [
+    ["kid", "Hey {helper}! Today's lesson is called AI in Your Day. But I didn't use any AI today. I just woke up and came to school."],
+    ["helper", "Are you sure, {kid}? I bet you used AI before breakfast. Let's find out."],
+    ["kid", "Wait. {helper}, are YOU an AI?"],
+    ["helper", "I'm a cartoon robot. I run on jokes and good lessons."]
+   ]},
+  {"board": {"type": "bullets", "head": "What is AI?", "items": [["bulb", "A computer system that does a job that usually needs human thinking"], ["eye", "RECOGNIZE: tell what is in a photo, a sound or a sentence"], ["chart", "PREDICT: make a smart guess about what comes next"], ["spark", "CREATE: make something new, like writing or a picture"]]},
+   "lines": [
+    ["helper", "AI stands for artificial intelligence. Artificial means made by people. Intelligence means the ability to learn and solve problems.", 1],
+    ["helper", "So AI is a computer system that does a job that usually needs human thinking."],
+    ["helper", "Most AI tools do one of three jobs. Some recognize things, like a face in a photo or a word you said.", 2],
+    ["helper", "Some predict. They make a smart guess, like how long the bus will take.", 3],
+    ["helper", "And some create something new, like a paragraph or a picture.", 4],
+    ["kid", "Recognize, predict, create. Got it!"]
+   ]},
+  {"board": {"type": "columns", "head": "AI in Jay's morning", "cols": [["Recognize", "#C2417A"], ["Predict", "#3B5BDB"]], "items": [[0, "Face unlock on my phone"], [1, "Next-word suggestions"], [1, "Bus app: 7 minutes away"], [0, "Spam filter in email"], [1, "A music mix made for me"]]},
+   "lines": [
+    ["helper", "Okay {kid}, what did you do this morning?"],
+    ["kid", "My phone unlocked when it saw my face.", 1],
+    ["helper", "That's AI! It recognized your face."],
+    ["kid", "Then I texted my friend, and the keyboard guessed my next word.", 2],
+    ["helper", "AI again. It predicted the word you wanted."],
+    ["kid", "The bus app said the bus was seven minutes away because of traffic.", 3],
+    ["kid", "My email moved a weird message to the spam folder.", 4],
+    ["kid", "And my music app played a mix made just for me!", 5],
+    ["helper", "All AI! Recognizing and predicting, all before first period."],
+    ["kid", "Whoa. AI was hiding everywhere, and it never even said hi."]
+   ]},
+  {"board": {"type": "columns", "head": "Regular program or AI tool?", "cols": [["Regular program", "#5A6874"], ["AI tool", "#C2417A"]], "items": [[0, "Follows exact steps a person wrote"], [1, "Learned patterns from many examples"], [0, "Same answer every time"], [1, "Gives a best guess that can be wrong"], [0, "Calculator, timer, flashlight"], [1, "Face unlock, translation, chatbot"]]},
+   "lines": [
+    ["kid", "So is every computer program AI?"],
+    ["helper", "Nope! A regular program follows exact steps that a person wrote.", 1],
+    ["helper", "An AI tool learned patterns from lots and lots of examples.", 2],
+    ["helper", "A regular program gives the same answer every time. Twelve plus thirty is always forty-two.", 3],
+    ["helper", "But an AI tool gives its best guess. It's usually right, but sometimes it's wrong.", 4],
+    ["kid", "So a calculator, a timer, and a flashlight app are regular programs.", 5],
+    ["helper", "And face unlock, translation, and chatbots are AI tools.", 6],
+    ["kid", "Poor calculator. It only knows one trick."],
+    ["helper", "But it's really, really good at that trick."]
+   ]},
+  {"board": {"type": "chat", "head": "AI is a tool, not a person", "group": "ChatHelper (a made-up chatbot)", "msgs": [["Jay", "Do you have feelings? Are you my friend?", "#D97E16"], ["ChatHelper", "I'm a computer program, so I don't have feelings. I can help you practice spelling, but for real friendship, talk to the people in your life.", "#C2417A"]]},
+   "lines": [
+    ["kid", "Some chatbots talk just like people. I asked one if it was my friend.", 1],
+    ["helper", "And here's what it said.", 2],
+    ["helper", "AI can sound like a person, but it does not think or feel the way you do. It has no feelings and no idea if its answer is true."],
+    ["helper", "People build AI, train it, and decide how to use it. That's why a smart AI user always checks the answer, especially when it matters."],
+    ["kid", "{helper}, do YOU have feelings?"],
+    ["helper", "Only one. I feel hungry for batteries."]
+   ]},
+  {"board": {"type": "check3", "head": "Is it AI? Ask:", "items": [["RECOGNIZE?", "Does it tell what something is?", "#C2417A"], ["PREDICT?", "Does it make a smart guess?", "#3B5BDB"], ["CREATE?", "Does it make something new?", "#7A4FD0"]]},
+   "lines": [
+    ["helper", "Here's a trick to spot AI. Ask three questions."],
+    ["helper", "Does it recognize something, like a face, a song, or a word?", 1],
+    ["helper", "Does it predict something, like traffic or what you'll like next?", 2],
+    ["helper", "Does it create something new, like writing or a picture?", 3],
+    ["kid", "If the answer is yes, it probably uses AI!"]
+   ]},
+  {"board": {"type": "post", "head": "Try it!", "user": "{kidlow}_plays", "text": "My calculator app is SO smart. It's definitely AI!", "plain": true, "verdict": ["NOT AI", "A calculator follows exact steps. Same answer every time."]},
+   "lines": [
+    ["kid", "Okay, I'm ready. My calculator app is so smart. It's definitely AI!"],
+    ["helper", "Hmm. Does it recognize, predict, or create?"],
+    ["kid", "It just adds numbers. Oh! It follows exact steps. It's a regular program!", 1],
+    ["helper", "Correct! Smart calculator, but not AI."]
+   ]},
+  {"board": {"type": "recap", "head": "Recap", "items": ["AI does jobs that need human thinking.", "It recognizes, predicts or creates.", "Regular program: exact steps. AI: best guess.", "AI is a tool, not a person. Check its answers!"]},
+   "lines": [
+    ["helper", "Let's recap. AI is a computer system that does jobs that usually need human thinking.", 1],
+    ["kid", "It recognizes, predicts, or creates.", 2],
+    ["helper", "A regular program follows exact steps. An AI tool learned from examples and gives a best guess.", 3],
+    ["kid", "And AI is a tool, not a person, so always check its answers.", 4],
+    ["helper", "Great job, {kid}! Now go find the AI in your day."],
+    ["kid", "Starting with you, {helper}!"],
+    ["helper", "I told you, I'm a cartoon. Beep boop."]
+   ]},
+  {"board": {"type": "end"}, "lines": []}
+ ]
+}

@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
 const W = 1920, H = 1080;
+let POSTER = null;      // wall poster words, from timeline.json (per course)
 const col = c => new THREE.Color(c);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const ease = u => { u = clamp(u); return u * u * (3 - 2 * u) };
@@ -256,7 +257,7 @@ function makeSet(scene, unitColor){
   mesh(new THREE.BoxGeometry(.05, 1.7, .04), std('#FFFFFF'), 0, 0, .05, win); mesh(new THREE.BoxGeometry(1.5, .05, .04), std('#FFFFFF'), 0, 0, .05, win);
   // right wall poster: a little shield badge
   const badge = textTexture(0, 256, 320, (g, w, h) => { g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, w, h); g.fillStyle = unitColor; g.fillRect(16, 16, w - 32, h - 32);
-    g.fillStyle = '#FFFFFF'; g.font = '800 46px "Bricolage Grotesque", sans-serif'; g.textAlign = 'center'; g.fillText('Be', w / 2, 120); g.fillText('safe,', w / 2, 170); g.fillText('kind &', w / 2, 220); g.fillText('smart!', w / 2, 270) });
+    g.fillStyle = '#FFFFFF'; g.font = '800 46px "Bricolage Grotesque", sans-serif'; g.textAlign = 'center'; (POSTER || ['Be', 'safe,', 'kind &', 'smart!']).forEach((t, i) => g.fillText(t, w / 2, 120 + i * 50)) });
   mesh(new THREE.BoxGeometry(.9, 1.12, .03), new THREE.MeshStandardMaterial({map: badge, roughness: .7}), 4.1, 2.75, -4.55, scene);
 }
 
@@ -289,7 +290,7 @@ window.setup = async function(dataUrl){
   scene.add(key);
   const rim = new THREE.DirectionalLight('#CFE3FF', 1.1); rim.position.set(5, 4, -3); scene.add(rim);
   const fill = new THREE.DirectionalLight('#FFFFFF', .5); fill.position.set(0, 2, 8); scene.add(fill);
-  makeSet(scene, T.unit_color);
+  POSTER = T.poster || null; makeSet(scene, T.unit_color);
   const screen = makeScreen(scene, T.board_size[0] / T.board_size[1]);
   const KIDBOT = !/kid=human/.test(location.search);   // the kid robot plays Jay (Kevin 2026-12-19); ?kid=human for the teen Jay
   const jay = KIDBOT ? makeKidBot() : makeJay(), bit = makeBit();
