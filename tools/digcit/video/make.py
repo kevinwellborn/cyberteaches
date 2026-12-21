@@ -611,7 +611,7 @@ def main():
     names = {'kid': cast['kid']['name'], 'helper': cast['helper']['name']}
     os.makedirs(a.out, exist_ok=True)
     flat = [(sc_i, ln[0], ln[1].format(**names), ln[2] if len(ln) > 2 else None) for sc_i, sc in enumerate(meta['scenes']) for ln in sc['lines']]
-    # a line with a 4th item "laugh" ends a joke: an audience laugh (sfx/laugh-N.wav, original, made by sfx/make_laugh.py) plays after it
+    # a line with a 4th item "laugh" ends a joke: a short robot chuckle (sfx/chuckle.wav, made by sfx/make_laugh_options.py) plays after it
     laughs = {i for i, ln in enumerate(ln for sc in meta['scenes'] for ln in sc['lines']) if len(ln) > 3 and ln[3] == 'laugh'}
     if a.lines:
         os.makedirs(os.path.join(HERE, 'lines'), exist_ok=True)
@@ -630,7 +630,7 @@ def main():
         while k < len(flat) and flat[k][0] == sc_i:
             _, who, text, show = flat[k]; dur = len(clips[k]) / SR
             events.append(dict(who=who, text=text, show=show, start=t, end=t + dur, clip=clips[k], scene=sc_i, laugh=k in laughs)); t += dur + 0.38
-            if k in laughs: t += 1.5
+            if k in laughs: t += 0.55
             k += 1
         t += sc.get('hold', 0.6)
     total = t + 0.5
@@ -643,8 +643,8 @@ def main():
     for e in events: put(e['clip'], e['start'])
     import soundfile as _sf
     for n_, e in enumerate([e for e in events if e['laugh']]):
-        lf = os.path.join(HERE, 'sfx', f'laugh-{n_ % 3}.wav')
-        if os.path.exists(lf): put(_sf.read(lf, dtype='float32')[0] * 0.9, e['end'] + 0.08)
+        lf = os.path.join(HERE, 'sfx', 'chuckle.wav')     # Kevin's pick 2026-12-21: short robot chuckle beeps (option 4)
+        if os.path.exists(lf): put(_sf.read(lf, dtype='float32')[0] * 0.7, e['end'] + 0.05)
     put(chime([784, 659, 1047]), scene_at[-1] + 0.2)
     # mouth levels per frame from loudness
     def env(e):
