@@ -2,7 +2,7 @@
 // Value: { id: 'YouTube id', at: 'publish time (ISO)' }. A video shows only after its publish time,
 // so scheduled uploads appear on their day. Also used by the Classroom Edition (academy/aiolympiad).
 window.AIO_LESSON_VIDEOS = {
-  '1.1': { id: '3ffeGVflj1M', at: '2026-12-10T22:00:00Z' },
+  '1.1': { id: '3ffeGVfIj1M', at: '2026-12-10T22:00:00Z' },
   '1.2': { id: 'VNAED0PsfhU', at: '2026-12-11T22:00:00Z' },
   '1.3': { id: 'UycdPbi-QiQ', at: '2026-12-12T22:00:00Z' },
   '1.4': { id: 'vUmWhSkFf5E', at: '2026-12-13T22:00:00Z' },
