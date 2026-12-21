@@ -31,5 +31,10 @@ for (const L of DCT.LESSONS) {
   (W.D || []).forEach((q, i) => { if (!(q.c >= 0 && q.c < q.a.length)) err(L.id, 'classwork D' + (i + 1) + ' answer out of range') });
   if (W.E) W.E.frames.forEach(([s, a]) => { if (!W.E.bank.includes(a)) err(L.id, 'frame answer "' + a + '" not in the word bank'); if (!s.includes('___')) err(L.id, 'frame without ___') });
 }
+// Every lesson needs a Netville mission (academy/digcit/missions.js) and a Quiz Battle set (node tools/digcit/quiz-build.js).
+globalThis.window = globalThis; require(path.join(DIR, 'missions.js'));
+DCT.Missions.missing().forEach(id => err(id, 'no mission in academy/digcit/missions.js'));
+const quiz = fs.readFileSync(path.join(ROOT, 'academy/quiz/digcit-sets.js'), 'utf8');
+DCT.LESSONS.forEach(L => { if (!quiz.includes('"dct' + L.id + '"')) err(L.id, 'no Quiz Battle set: run node tools/digcit/quiz-build.js') });
 console.log(DCT.LESSONS.length + ' lessons, ' + DCT.count() + ' challenges, ' + bad + ' problems');
 process.exit(bad ? 1 : 0);

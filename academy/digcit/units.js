@@ -106,4 +106,6 @@
   // The AI coach ("Stuck?" hint and "Explain in my language") needs learnHelp support for course 'digcit'
   // (assets/ai/digcit.json + a functions deploy). Off until then.
   DCT.AI_HINTS = false;
+  // Quiz Battle: one 10-question game per lesson in academy/quiz/digcit-sets.js (node tools/digcit/quiz-build.js).
+  DCT.QUIZ = true;
 })(typeof window !== 'undefined' ? window : globalThis);
