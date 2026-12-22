@@ -82,4 +82,6 @@
   // The AI coach ("Stuck?" hint and "Explain in my language") needs learnHelp support for course 'aifound'
   // (assets/ai/aifound.json + a functions deploy). Off until then.
   AIF.AI_HINTS = false;
+  // Quiz Battle: one 10-question game per lesson in academy/quiz/aifound-sets.js (node tools/aifound/quiz-build.js).
+  AIF.QUIZ = true;
 })(typeof window !== 'undefined' ? window : globalThis);
