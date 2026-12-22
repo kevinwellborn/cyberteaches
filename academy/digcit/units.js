@@ -69,7 +69,7 @@
   // Free tier (same as the other Classroom Editions): all of Unit 1 is free for everyone. Units 2-5 need a teacher's
   // class (teachers and parents/homeschools register for a free account first). Class lesson locks: classes/{code}.dctOpen =
   // lesson ids the teacher opened; a class that never set it has all of Unit 1 open.
-  DCT.INTRO_VIDEO = '';   // Kevin is making the videos (2026-12-17); add the YouTube ids here when they are up.
+  DCT.INTRO_VIDEO = 'Oo95exSVmvU';   // "Start Here" intro (Jay + Bit), public, 2026-12-22
   DCT.FREE_UNIT = 1;
   DCT.FIRST = '1.1';
   DCT.freeIds = () => DCT.OUTLINE.filter(o => o.unit === DCT.FREE_UNIT).map(o => o.id);
