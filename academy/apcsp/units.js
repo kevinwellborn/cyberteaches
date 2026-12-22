@@ -94,7 +94,8 @@ CSPC.FREE_UNIT = 1;
     '3.16': { short: 'Q1kVJ-EKp-Q' }, '3.17': { short: 'jZosZAMguk8' }, '3.18': { short: '4zdVcqSkHSI' },
     '4.1': { short: '0VSxXP-VvM8' }, '4.2': { short: 'qFFs5LARHfg' }, '4.3': { short: 'vETiUqJBuAQ' },
     '5.1': { short: 'WW2TPO01hIA' }, '5.2': { short: 'REfLgZH2SfY' }, '5.3': { short: 'mL5kL7om5SM' },
-    '5.4': { short: 'DNzoIWqLcUs' }, '5.5': { short: 'NSkxi6UXp9k' }, '5.6': { short: '8wCTBWAAwvs' }
+    '5.4': { short: 'DNzoIWqLcUs' }, '5.5': { short: 'NSkxi6UXp9k' }, '5.6': { short: '8wCTBWAAwvs' },
+    '6.1': { short: 'hoUmzH8bjSE' }, '6.2': { short: 'QBN5L3T8Iqo' }, '6.3': { short: 'Ws7eFcJ7c9k' }, '6.4': { short: 'LmLWWjUsx44' }
   };
   CSPC.UNIT_VIDEOS = { 1: '03P7zSqePew', 2: 'erTLU5dGASU', 3: 'w4GluXj58RY', 4: 'ocNhWNBNoHo', 5: 'haTm7yLUPyo' };
   // The AI coach for challenges ("Stuck?" hint and "Explain in my language") needs the learnHelp function deployed with
