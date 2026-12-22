@@ -1,0 +1,134 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, a new app says its AI is ninety nine percent accurate. That's amazing, right?"
+ },
+ {
+  "who": "helper",
+  "text": "Maybe. The real question is: ninety nine percent on what? Today we'll learn how builders test if a model really learned."
+ },
+ {
+  "who": "helper",
+  "text": "Imagine your teacher hands out the exact test questions to study, then gives you that same test."
+ },
+ {
+  "who": "helper",
+  "text": "A perfect score wouldn't prove you learned anything. You might have just memorized."
+ },
+ {
+  "who": "kid",
+  "text": "AI has the same problem?"
+ },
+ {
+  "who": "helper",
+  "text": "Yes. So builders split their data. The training set is what the model learns from, often about eighty percent."
+ },
+ {
+  "who": "helper",
+  "text": "The test set is kept hidden until the end, to check the model on things it has never seen."
+ },
+ {
+  "who": "helper",
+  "text": "Accuracy is how often the model is right on the test set. Correct predictions divided by total predictions."
+ },
+ {
+  "who": "helper",
+  "text": "If a model gets forty five of fifty test photos right,"
+ },
+ {
+  "who": "helper",
+  "text": "that's forty five divided by fifty, ninety percent."
+ },
+ {
+  "who": "kid",
+  "text": "And ten out of ten is a hundred percent!"
+ },
+ {
+  "who": "helper",
+  "text": "True, but with only ten test photos, be careful. A tiny test doesn't prove much."
+ },
+ {
+  "who": "helper",
+  "text": "Sometimes a model scores almost a hundred percent on its training data but does badly on the test set. It memorized details instead of the real pattern. That's called overfitting."
+ },
+ {
+  "who": "helper",
+  "text": "Say a model trains on a few photos of your cat on a red blanket."
+ },
+ {
+  "who": "helper",
+  "text": "It might learn red blanket equals cat. Show it a dog on a red blanket, and it says cat."
+ },
+ {
+  "who": "kid",
+  "text": "That's like memorizing the practice test and bombing the real one."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. A big gap between training score and test score is the warning sign."
+ },
+ {
+  "who": "kid",
+  "text": "Not that I've ever done that."
+ },
+ {
+  "who": "helper",
+  "text": "Of course not."
+ },
+ {
+  "who": "helper",
+  "text": "A good test set is never used for training,"
+ },
+ {
+  "who": "helper",
+  "text": "is big enough to mean something,"
+ },
+ {
+  "who": "helper",
+  "text": "and looks like the real world, with the same variety of people, places, and situations."
+ },
+ {
+  "who": "kid",
+  "text": "So that ninety nine percent app should tell us how it was tested."
+ },
+ {
+  "who": "helper",
+  "text": "Now you're thinking like an AI builder."
+ },
+ {
+  "who": "kid",
+  "text": "Check out this ad. A hundred percent accurate!"
+ },
+ {
+  "who": "helper",
+  "text": "Read the small print."
+ },
+ {
+  "who": "kid",
+  "text": "Tested on the same twenty photos it trained on. That's not a fair test at all!"
+ },
+ {
+  "who": "helper",
+  "text": "Right. That's the answer key problem again."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Split your data into a training set to learn, and a hidden test set to check."
+ },
+ {
+  "who": "kid",
+  "text": "Accuracy is correct divided by total, on the test set."
+ },
+ {
+  "who": "helper",
+  "text": "A model that aces training but fails the test is overfitting."
+ },
+ {
+  "who": "kid",
+  "text": "And a fair test set is never trained on, big enough, and like the real world."
+ },
+ {
+  "who": "helper",
+  "text": "Perfect. Time for the challenges."
+ }
+]

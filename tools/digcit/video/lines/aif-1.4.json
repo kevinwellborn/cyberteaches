@@ -1,0 +1,138 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I predict I'll get an A on today's quiz."
+ },
+ {
+  "who": "helper",
+  "text": "How sure are you?"
+ },
+ {
+  "who": "kid",
+  "text": "About fifty percent."
+ },
+ {
+  "who": "helper",
+  "text": "That's a coin flip. Maybe study a little more."
+ },
+ {
+  "who": "helper",
+  "text": "Today we'll learn how AI makes predictions, and how sure it really is."
+ },
+ {
+  "who": "helper",
+  "text": "When a model looks at something new, it doesn't know the answer. It makes a prediction, its best guess from the patterns it learned."
+ },
+ {
+  "who": "helper",
+  "text": "Many AI tools also give a confidence score. How sure the model is, often shown as a percent."
+ },
+ {
+  "who": "helper",
+  "text": "This one says dog, ninety seven percent sure. Very confident."
+ },
+ {
+  "who": "helper",
+  "text": "This one says dog, but only fifty eight percent. Barely more than a coin flip."
+ },
+ {
+  "who": "helper",
+  "text": "And cat, ninety three percent."
+ },
+ {
+  "who": "kid",
+  "text": "Wait, that second one is a fox!"
+ },
+ {
+  "who": "helper",
+  "text": "Good eye!"
+ },
+ {
+  "who": "helper",
+  "text": "High confidence usually means the model has seen many similar examples."
+ },
+ {
+  "who": "helper",
+  "text": "But a model can be very confident and still wrong, especially with something unusual, like a fox that looks like a dog."
+ },
+ {
+  "who": "helper",
+  "text": "Low confidence is a signal to slow down and check."
+ },
+ {
+  "who": "kid",
+  "text": "So a confidence score is like a friend saying, I'm pretty sure."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. Useful, but not proof."
+ },
+ {
+  "who": "helper",
+  "text": "Predictions come from patterns in past data. A maps app predicts traffic from what happened on past Mondays at eight."
+ },
+ {
+  "who": "helper",
+  "text": "A music app predicts what you'll like from what you and similar people played before."
+ },
+ {
+  "who": "helper",
+  "text": "But when the world changes, like a new road, old patterns can lead to wrong predictions until the model is updated."
+ },
+ {
+  "who": "helper",
+  "text": "For small things, like a song pick, a wrong guess is no big deal."
+ },
+ {
+  "who": "helper",
+  "text": "For a spam filter, check your junk folder sometimes."
+ },
+ {
+  "who": "helper",
+  "text": "But for big things like health,"
+ },
+ {
+  "who": "helper",
+  "text": "or grades, a person should check the AI's prediction before acting."
+ },
+ {
+  "who": "helper",
+  "text": "That's called keeping a human in the loop. Some colleges and companies use AI to sort applications, and people argue a human should always check."
+ },
+ {
+  "who": "kid",
+  "text": "My bird app says this is a bald eagle, fifty four percent sure. Should I tell everyone?"
+ },
+ {
+  "who": "helper",
+  "text": "What do you think?"
+ },
+ {
+  "who": "kid",
+  "text": "Fifty four percent is almost a coin flip. I should check a bird guide first!"
+ },
+ {
+  "who": "helper",
+  "text": "Smart move."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. AI answers are predictions, best guesses from patterns in past data."
+ },
+ {
+  "who": "kid",
+  "text": "A confidence score shows how sure the model is."
+ },
+ {
+  "who": "helper",
+  "text": "But sure is not the same as right."
+ },
+ {
+  "who": "kid",
+  "text": "And when the stakes are high, keep a human in the loop!"
+ },
+ {
+  "who": "helper",
+  "text": "I predict you'll do great on the challenges. But check your own answers."
+ }
+]

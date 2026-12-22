@@ -1,0 +1,150 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, why does the voice assistant on my phone understand my dad but not me?"
+ },
+ {
+  "who": "helper",
+  "text": "It probably comes down to the data it learned from. Today we'll see how data teaches an AI, and why good data matters so much."
+ },
+ {
+  "who": "helper",
+  "text": "A machine learning model only knows what its training data taught it."
+ },
+ {
+  "who": "helper",
+  "text": "Data is information. Photos,"
+ },
+ {
+  "who": "helper",
+  "text": "sounds,"
+ },
+ {
+  "who": "helper",
+  "text": "words,"
+ },
+ {
+  "who": "helper",
+  "text": "and numbers."
+ },
+ {
+  "who": "helper",
+  "text": "A big collection of examples used for training is called a dataset."
+ },
+ {
+  "who": "kid",
+  "text": "So good data makes a good model?"
+ },
+ {
+  "who": "helper",
+  "text": "Right. And bad data makes a bad model, no matter how smart the computer is. People say: garbage in, garbage out."
+ },
+ {
+  "who": "helper",
+  "text": "Every training example has a label, the right answer. This dog photo is labeled dog."
+ },
+ {
+  "who": "helper",
+  "text": "This cat photo is labeled cat."
+ },
+ {
+  "who": "helper",
+  "text": "But if someone labels a dog photo as cat by mistake, the model learns the wrong lesson."
+ },
+ {
+  "who": "kid",
+  "text": "And lots of wrong labels make a confused model."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. Labels must be accurate."
+ },
+ {
+  "who": "helper",
+  "text": "Imagine a dog finder trained only on golden dogs on green grass."
+ },
+ {
+  "who": "helper",
+  "text": "It might decide that dog means something yellow on grass. Then it would miss a black poodle on a couch!"
+ },
+ {
+  "who": "helper",
+  "text": "Good training data is varied. Many breeds, colors, sizes, places, and angles. For people, many skin tones, ages, voices, and accents."
+ },
+ {
+  "who": "kid",
+  "text": "So ask: does my data look like the real world?"
+ },
+ {
+  "who": "helper",
+  "text": "That's the big question."
+ },
+ {
+  "who": "helper",
+  "text": "Models usually need many examples. Three photos are not enough to learn what a dog is."
+ },
+ {
+  "who": "helper",
+  "text": "But more isn't always better. A thousand blurry, wrong, or copied photos"
+ },
+ {
+  "who": "helper",
+  "text": "teach less than two hundred clear, correct, varied ones."
+ },
+ {
+  "who": "helper",
+  "text": "And data must be collected fairly, with permission, and without private information."
+ },
+ {
+  "who": "kid",
+  "text": "So an app can't just grab everyone's selfies to train on?"
+ },
+ {
+  "who": "helper",
+  "text": "It shouldn't. People should know and agree. That's a big debate in AI right now."
+ },
+ {
+  "who": "kid",
+  "text": "My team is building a fruit finder. Look what happened."
+ },
+ {
+  "who": "helper",
+  "text": "Uh oh. What's the problem?"
+ },
+ {
+  "who": "kid",
+  "text": "Our data only had red apples! We need more varied photos."
+ },
+ {
+  "who": "helper",
+  "text": "Great fix. Otherwise your app would be a red apple finder."
+ },
+ {
+  "who": "kid",
+  "text": "Which is a very small market."
+ },
+ {
+  "who": "helper",
+  "text": "Very small."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. A model only knows what its training data taught it."
+ },
+ {
+  "who": "kid",
+  "text": "Labels must be right."
+ },
+ {
+  "who": "helper",
+  "text": "The data must be varied, like the real world, with enough clear examples collected with permission."
+ },
+ {
+  "who": "kid",
+  "text": "And garbage in, garbage out!"
+ },
+ {
+  "who": "helper",
+  "text": "You got it! Now try the challenges."
+ }
+]

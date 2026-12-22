@@ -1,0 +1,118 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, my friend's photo app keeps tagging her as someone else, but it works fine for me. Why?"
+ },
+ {
+  "who": "helper",
+  "text": "That might be AI bias. Today we'll learn where it comes from, and how to fix it."
+ },
+ {
+  "who": "helper",
+  "text": "Bias means leaning unfairly toward or against something."
+ },
+ {
+  "who": "helper",
+  "text": "AI bias is when an AI system works better for some groups of people than others, or treats people unfairly."
+ },
+ {
+  "who": "helper",
+  "text": "AI isn't unfair on purpose. It copies the patterns in its data, and the data can be lopsided."
+ },
+ {
+  "who": "helper",
+  "text": "Missing data. A voice assistant trained mostly on adult voices struggles with kids' voices."
+ },
+ {
+  "who": "kid",
+  "text": "That explains my phone!"
+ },
+ {
+  "who": "helper",
+  "text": "Unbalanced data. A skin check app trained mostly on light skin works worse on dark skin."
+ },
+ {
+  "who": "helper",
+  "text": "Unfair history. If past hiring decisions were unfair, a model trained on them can repeat that unfairness."
+ },
+ {
+  "who": "helper",
+  "text": "And design choices. What the builders chose to measure, test, and care about."
+ },
+ {
+  "who": "helper",
+  "text": "Look at this test. Group A had nine thousand training photos, and the AI was ninety seven percent accurate for them."
+ },
+ {
+  "who": "helper",
+  "text": "Group B had only one thousand photos, and got seventy eight percent."
+ },
+ {
+  "who": "kid",
+  "text": "So if the data leans one way, the results lean the same way."
+ },
+ {
+  "who": "helper",
+  "text": "Bias in, bias out. And because AI makes millions of decisions, a small bias can affect a huge number of people."
+ },
+ {
+  "who": "helper",
+  "text": "How do we fix it? Collect more balanced data that includes everyone who will use the AI."
+ },
+ {
+  "who": "helper",
+  "text": "Test accuracy for each group, not just overall."
+ },
+ {
+  "who": "helper",
+  "text": "Include diverse people on the team that builds and tests it."
+ },
+ {
+  "who": "helper",
+  "text": "Let people report problems, and keep a human in the loop for big decisions."
+ },
+ {
+  "who": "helper",
+  "text": "Here's a made-up company report. Their hiring AI learned from ten years of past hires."
+ },
+ {
+  "who": "helper",
+  "text": "But ninety percent of those past hires were from one group."
+ },
+ {
+  "who": "kid",
+  "text": "Then the AI will probably favor that group. Bias in, bias out. They should test each group and get balanced data."
+ },
+ {
+  "who": "helper",
+  "text": "You'd make a great AI auditor."
+ },
+ {
+  "who": "kid",
+  "text": "Is that a real job?"
+ },
+ {
+  "who": "helper",
+  "text": "It is, and it's growing."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. AI bias is when AI works better for some groups, or treats people unfairly."
+ },
+ {
+  "who": "kid",
+  "text": "It comes from missing or lopsided data, unfair history, and design choices."
+ },
+ {
+  "who": "helper",
+  "text": "A good overall score can hide a group the AI fails, so test group by group."
+ },
+ {
+  "who": "kid",
+  "text": "And fix it with balanced data, testing, diverse teams, and human checks."
+ },
+ {
+  "who": "helper",
+  "text": "Excellent. Go try the challenges."
+ }
+]

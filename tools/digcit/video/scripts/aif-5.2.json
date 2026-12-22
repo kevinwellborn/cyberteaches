@@ -265,7 +265,7 @@
     "type": "post",
     "head": "Try it!",
     "user": "{kidlow}_designs",
-    "text": "Problem: students at our school forget which bin to use, so recycling gets thrown away. Idea: a camera that recognizes trash and lights up the right bin.",
+    "text": "Problem: students forget which bin to use. Idea: a camera that spots the trash and lights up the right bin.",
     "plain": true,
     "verdict": [
      "GOOD AI FIT",

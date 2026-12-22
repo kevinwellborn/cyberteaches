@@ -1,0 +1,146 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, will AI take all the jobs before I even graduate?"
+ },
+ {
+  "who": "helper",
+  "text": "Let's look at that carefully. Today we'll see how AI changes jobs, and which skills matter more than ever."
+ },
+ {
+  "who": "helper",
+  "text": "Every job is a bundle of tasks. A veterinarian examines animals,"
+ },
+ {
+  "who": "helper",
+  "text": "talks with owners,"
+ },
+ {
+  "who": "helper",
+  "text": "reads X-rays,"
+ },
+ {
+  "who": "helper",
+  "text": "writes notes,"
+ },
+ {
+  "who": "helper",
+  "text": "and orders supplies."
+ },
+ {
+  "who": "helper",
+  "text": "AI might help with some of those tasks, like drafting notes or spotting something on an X-ray, while people still do the others."
+ },
+ {
+  "who": "kid",
+  "text": "So the question isn't, will AI take this job? It's, which tasks will change?"
+ },
+ {
+  "who": "helper",
+  "text": "Exactly."
+ },
+ {
+  "who": "helper",
+  "text": "Automate means AI does a task mostly by itself, like sorting packages,"
+ },
+ {
+  "who": "helper",
+  "text": "or answering simple where's my order questions."
+ },
+ {
+  "who": "helper",
+  "text": "Assist, also called augment, means AI helps a person do a task better or faster, like suggesting code to a programmer,"
+ },
+ {
+  "who": "helper",
+  "text": "or highlighting a spot on an X-ray for a doctor to look at."
+ },
+ {
+  "who": "helper",
+  "text": "Some skills are hard for AI and valuable in almost every job. Empathy and teamwork,"
+ },
+ {
+  "who": "helper",
+  "text": "creativity,"
+ },
+ {
+  "who": "helper",
+  "text": "judgment and ethics,"
+ },
+ {
+  "who": "helper",
+  "text": "and checking AI's work for mistakes."
+ },
+ {
+  "who": "kid",
+  "text": "That's a lot of what we've been practicing in this course."
+ },
+ {
+  "who": "helper",
+  "text": "That's on purpose."
+ },
+ {
+  "who": "helper",
+  "text": "Some people build AI. Machine learning engineers,"
+ },
+ {
+  "who": "helper",
+  "text": "data scientists,"
+ },
+ {
+  "who": "helper",
+  "text": "and AI trainers who write examples and rate answers."
+ },
+ {
+  "who": "helper",
+  "text": "Many more use AI in their field. Nurses,"
+ },
+ {
+  "who": "helper",
+  "text": "farmers,"
+ },
+ {
+  "who": "helper",
+  "text": "game designers, lawyers, and mechanics."
+ },
+ {
+  "who": "helper",
+  "text": "Learning how AI works, like you're doing now, is a head start."
+ },
+ {
+  "who": "kid",
+  "text": "I want to be a vet someday. What changes?"
+ },
+ {
+  "who": "helper",
+  "text": "AI might order supplies and help read X-rays. You'd still comfort worried owners, and make the final call."
+ },
+ {
+  "who": "kid",
+  "text": "So I still get to pet the dogs."
+ },
+ {
+  "who": "helper",
+  "text": "Petting dogs is safely a human task."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Jobs are bundles of tasks."
+ },
+ {
+  "who": "kid",
+  "text": "AI may automate some tasks, and assist people with others."
+ },
+ {
+  "who": "helper",
+  "text": "Empathy, creativity, judgment, and checking AI's work matter more than ever."
+ },
+ {
+  "who": "kid",
+  "text": "And there are careers building AI and using it in almost every field."
+ },
+ {
+  "who": "helper",
+  "text": "Great. Let's do the challenges."
+ }
+]

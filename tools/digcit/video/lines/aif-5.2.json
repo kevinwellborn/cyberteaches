@@ -1,0 +1,122 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I want to build an AI app! I just don't know what it should do yet."
+ },
+ {
+  "who": "helper",
+  "text": "Ha. That's backwards, and super common. Today we'll learn to start with a real problem, then decide if AI even fits."
+ },
+ {
+  "who": "helper",
+  "text": "Good designers don't start with, let's use AI! They start with a problem, and the people who have it."
+ },
+ {
+  "who": "helper",
+  "text": "Then they ask, what's the simplest tool that solves it?"
+ },
+ {
+  "who": "helper",
+  "text": "Sometimes that's a checklist, a timer, or a simple rule."
+ },
+ {
+  "who": "helper",
+  "text": "And sometimes, it's AI."
+ },
+ {
+  "who": "helper",
+  "text": "Here's a design process. One: understand users. Talk to the people with the problem."
+ },
+ {
+  "who": "helper",
+  "text": "Two: define the problem in one clear sentence."
+ },
+ {
+  "who": "helper",
+  "text": "Three: brainstorm many ideas, AI and not AI."
+ },
+ {
+  "who": "helper",
+  "text": "Four: plan and test. Data, risks, and how to measure success."
+ },
+ {
+  "who": "helper",
+  "text": "AI fits when the task has patterns that are hard to write as rules, and there's good data. Sorting recycling photos into bins? Yes. Visual patterns and lots of photos."
+ },
+ {
+  "who": "helper",
+  "text": "Ringing a bell at three o'clock? No. A simple timer works."
+ },
+ {
+  "who": "helper",
+  "text": "Deciding who gets suspended? Not alone. That's high-stakes, and needs people."
+ },
+ {
+  "who": "kid",
+  "text": "So AI is a tool, not the goal."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly."
+ },
+ {
+  "who": "helper",
+  "text": "Every AI design should answer four questions. Data: what will it learn from, and is it fair, varied, and private?"
+ },
+ {
+  "who": "helper",
+  "text": "Risks: what mistakes could it make, and who could be hurt?"
+ },
+ {
+  "who": "helper",
+  "text": "Safeguards: human checks, clear labels, and a way to appeal."
+ },
+ {
+  "who": "helper",
+  "text": "And success: how will you measure if it actually helps?"
+ },
+ {
+  "who": "kid",
+  "text": "Okay. I talked to students. They forget which bin to use, so recycling gets thrown away."
+ },
+ {
+  "who": "helper",
+  "text": "Clear problem. Your idea?"
+ },
+ {
+  "who": "kid",
+  "text": "A camera that recognizes the trash and lights up the right bin."
+ },
+ {
+  "who": "helper",
+  "text": "Good AI fit. What if it's wrong?"
+ },
+ {
+  "who": "kid",
+  "text": "The bins have pictures too, and we track how much recycling we save."
+ },
+ {
+  "who": "helper",
+  "text": "Now that's a real design. Way better than build an AI app."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Start with users and a clear problem statement, not with AI."
+ },
+ {
+  "who": "kid",
+  "text": "Brainstorm AI and non-AI ideas."
+ },
+ {
+  "who": "helper",
+  "text": "AI fits pattern tasks with good data, not tasks a simple rule can do, or very harmful ones."
+ },
+ {
+  "who": "kid",
+  "text": "And plan the data, risks, safeguards, and how to measure success."
+ },
+ {
+  "who": "helper",
+  "text": "Great. On to the challenges."
+ }
+]

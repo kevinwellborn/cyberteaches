@@ -1,0 +1,134 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, my teacher's email went to my spam folder, and I missed the field trip form."
+ },
+ {
+  "who": "helper",
+  "text": "Ouch. That's an AI mistake, and today we'll learn there are two different kinds."
+ },
+ {
+  "who": "helper",
+  "text": "Many AI tools answer a yes or no question. Is this email spam? Is there a person in the road?"
+ },
+ {
+  "who": "helper",
+  "text": "A false positive, or false alarm, is when the AI says yes but the real answer is no. Like your teacher's email going to spam."
+ },
+ {
+  "who": "helper",
+  "text": "A false negative, or miss, is when the AI says no but the real answer is yes. Like a scam email landing in your inbox."
+ },
+ {
+  "who": "kid",
+  "text": "So my field trip form was a false positive."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly."
+ },
+ {
+  "who": "helper",
+  "text": "Builders count all four outcomes in a table. Spam the AI caught, that's right."
+ },
+ {
+  "who": "helper",
+  "text": "Spam it missed, a false negative."
+ },
+ {
+  "who": "helper",
+  "text": "Real mail it flagged, a false positive."
+ },
+ {
+  "who": "helper",
+  "text": "And real mail delivered correctly."
+ },
+ {
+  "who": "helper",
+  "text": "Two boxes are right answers, and two are mistakes."
+ },
+ {
+  "who": "helper",
+  "text": "It depends on the situation. For a smoke alarm, a false alarm is annoying, but a miss could be deadly. Better to have more false alarms."
+ },
+ {
+  "who": "helper",
+  "text": "For a cheating detector, a false alarm accuses an honest student. That can be worse than missing some cheating."
+ },
+ {
+  "who": "helper",
+  "text": "Builders move a threshold, like a sensitivity dial. Turn it up and you catch more, with more false alarms. Turn it down, fewer false alarms but more misses."
+ },
+ {
+  "who": "kid",
+  "text": "So you ask: who gets hurt by a false alarm, and who gets hurt by a miss?"
+ },
+ {
+  "who": "helper",
+  "text": "That's the key question."
+ },
+ {
+  "who": "helper",
+  "text": "Accuracy alone can hide problems. A model can be ninety five percent accurate overall,"
+ },
+ {
+  "who": "helper",
+  "text": "but make most of its mistakes on one group of people."
+ },
+ {
+  "who": "helper",
+  "text": "Good builders check which mistakes happen, and who they happen to, not just the total score."
+ },
+ {
+  "who": "kid",
+  "text": "Like a face scanner that only fails for some people."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. We'll dig into that next lesson."
+ },
+ {
+  "who": "kid",
+  "text": "Our school's camera flagged me for using my phone. It was my calculator!"
+ },
+ {
+  "who": "helper",
+  "text": "So which mistake was that?"
+ },
+ {
+  "who": "kid",
+  "text": "The AI said yes, but the answer was no. A false positive!"
+ },
+ {
+  "who": "helper",
+  "text": "Correct. And a good school has a person check before anyone gets in trouble."
+ },
+ {
+  "who": "kid",
+  "text": "My calculator is innocent."
+ },
+ {
+  "who": "helper",
+  "text": "Your calculator has been cleared."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. A false positive is a false alarm."
+ },
+ {
+  "who": "kid",
+  "text": "A false negative is a miss."
+ },
+ {
+  "who": "helper",
+  "text": "A threshold trades one mistake for the other."
+ },
+ {
+  "who": "kid",
+  "text": "And good builders check who the mistakes hurt."
+ },
+ {
+  "who": "helper",
+  "text": "Great work. On to the challenges."
+ }
+]

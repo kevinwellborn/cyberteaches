@@ -1,0 +1,134 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, a chatbot gave me three sources for my report. I clicked one, and the page didn't exist."
+ },
+ {
+  "who": "helper",
+  "text": "That's called an AI hallucination. Today we'll learn why it happens, and how to check before you trust."
+ },
+ {
+  "who": "helper",
+  "text": "Because chatbots predict likely words, they sometimes write things that sound real but are false. A fake date,"
+ },
+ {
+  "who": "helper",
+  "text": "a book that doesn't exist,"
+ },
+ {
+  "who": "helper",
+  "text": "a made-up quote,"
+ },
+ {
+  "who": "helper",
+  "text": "or a link that goes nowhere."
+ },
+ {
+  "who": "helper",
+  "text": "It's not lying on purpose. It predicted words that fit the pattern of a good answer."
+ },
+ {
+  "who": "kid",
+  "text": "So it's like a student who didn't read the book but writes the essay anyway."
+ },
+ {
+  "who": "helper",
+  "text": "Pretty much."
+ },
+ {
+  "who": "helper",
+  "text": "Be extra careful with dates and numbers,"
+ },
+ {
+  "who": "helper",
+  "text": "quotes,"
+ },
+ {
+  "who": "helper",
+  "text": "sources and links,"
+ },
+ {
+  "who": "helper",
+  "text": "and anything about health, money, or safety, where a mistake can hurt."
+ },
+ {
+  "who": "helper",
+  "text": "To verify a fact, look it up somewhere reliable. A textbook, an encyclopedia, or a library database."
+ },
+ {
+  "who": "helper",
+  "text": "An official site, like a government agency, a museum, or a science group."
+ },
+ {
+  "who": "helper",
+  "text": "Even better, two or more trusted sources that agree."
+ },
+ {
+  "who": "helper",
+  "text": "If you can't find it anywhere trustworthy, treat it as unverified, and don't use it."
+ },
+ {
+  "who": "helper",
+  "text": "You can ask a chatbot for sources, but the sources can be made up too!"
+ },
+ {
+  "who": "helper",
+  "text": "Always open the link or find the book yourself, and check that it really says what the AI claims."
+ },
+ {
+  "who": "helper",
+  "text": "Treat AI like a classmate's notes. Helpful, but check before you hand it in."
+ },
+ {
+  "who": "kid",
+  "text": "Teachers can tell when the sources are fake, huh?"
+ },
+ {
+  "who": "helper",
+  "text": "Very quickly."
+ },
+ {
+  "who": "kid",
+  "text": "I asked FactBot about a book on bees."
+ },
+ {
+  "who": "helper",
+  "text": "It sounds very confident. What would you check?"
+ },
+ {
+  "who": "kid",
+  "text": "The book title, the year, and that award. I'd search the library catalog first."
+ },
+ {
+  "who": "helper",
+  "text": "And if you can't find them?"
+ },
+ {
+  "who": "kid",
+  "text": "Then it's unverified. I don't use it."
+ },
+ {
+  "who": "helper",
+  "text": "Perfect. That answer was completely made up."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Chatbots can hallucinate false facts, quotes, books, and links."
+ },
+ {
+  "who": "kid",
+  "text": "Check dates, numbers, quotes, and sources, especially for health, money, and safety."
+ },
+ {
+  "who": "helper",
+  "text": "Verify with reliable sources, ideally two that agree."
+ },
+ {
+  "who": "kid",
+  "text": "And open AI's sources myself."
+ },
+ {
+  "who": "helper",
+  "text": "Great. Now go check the challenges."
+ }
+]

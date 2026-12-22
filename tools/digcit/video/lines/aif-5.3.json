@@ -1,0 +1,118 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, how does the help bot on the library website understand my questions?"
+ },
+ {
+  "who": "helper",
+  "text": "It's simpler than a big chatbot. Today we'll plan a helper bot of our own."
+ },
+ {
+  "who": "helper",
+  "text": "Many helper bots don't write brand new answers. They figure out what the user wants, then give a prepared answer."
+ },
+ {
+  "who": "helper",
+  "text": "When do you close?"
+ },
+ {
+  "who": "helper",
+  "text": "Are you open late tonight?"
+ },
+ {
+  "who": "helper",
+  "text": "Different words, but the same intent: hours. An intent is what the user wants."
+ },
+ {
+  "who": "helper",
+  "text": "Then the bot gives the prepared hours answer."
+ },
+ {
+  "who": "helper",
+  "text": "To teach the bot, give each intent several example phrases, written different ways. For hours: when do you close, open on Saturday, what are your hours."
+ },
+ {
+  "who": "helper",
+  "text": "For find book: do you have dragon books, where's the science section."
+ },
+ {
+  "who": "helper",
+  "text": "The bot learns the pattern, so it can match new questions. More varied examples, better matching. That's training data again!"
+ },
+ {
+  "who": "helper",
+  "text": "No bot understands everything. A fallback is what the bot says when it isn't confident."
+ },
+ {
+  "who": "helper",
+  "text": "A good fallback admits it doesn't know, and points to a person or another way to get help."
+ },
+ {
+  "who": "helper",
+  "text": "It should never make something up."
+ },
+ {
+  "who": "kid",
+  "text": "Unlike FactBot from Lesson 3.3."
+ },
+ {
+  "who": "helper",
+  "text": "Unlike FactBot."
+ },
+ {
+  "who": "helper",
+  "text": "Test your bot with questions written by other people, using words you didn't think of."
+ },
+ {
+  "who": "helper",
+  "text": "Track which ones it gets right."
+ },
+ {
+  "who": "helper",
+  "text": "When it fails, add new example phrases, or a new intent."
+ },
+ {
+  "who": "helper",
+  "text": "And plan for safety. The bot shouldn't ask for personal information, and should send serious problems, like someone feeling unsafe, to a real person."
+ },
+ {
+  "who": "kid",
+  "text": "A classmate tested our bot."
+ },
+ {
+  "who": "helper",
+  "text": "Did it understand?"
+ },
+ {
+  "who": "kid",
+  "text": "No, but the fallback worked."
+ },
+ {
+  "who": "kid",
+  "text": "So I'll add casual phrases like shutting down and tonite to the hours intent."
+ },
+ {
+  "who": "helper",
+  "text": "That's exactly how real bot builders improve their bots."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Helper bots match a question to an intent, and give a prepared response."
+ },
+ {
+  "who": "kid",
+  "text": "Train each intent with varied example phrases."
+ },
+ {
+  "who": "helper",
+  "text": "Add a fallback that admits I'm not sure, and points to a person."
+ },
+ {
+  "who": "kid",
+  "text": "And test with new questions from other people, then fix the failures."
+ },
+ {
+  "who": "helper",
+  "text": "Great. Go build one in the challenges."
+ }
+]

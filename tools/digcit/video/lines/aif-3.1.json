@@ -1,0 +1,146 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I asked a chatbot to help with my essay outline, and it wrote a whole page in two seconds. How?"
+ },
+ {
+  "who": "helper",
+  "text": "It's not magic. It's prediction. Today we'll see how a chatbot actually writes."
+ },
+ {
+  "who": "helper",
+  "text": "Most AI we've seen so far sorted or predicted things. Spam or not spam, what video comes next."
+ },
+ {
+  "who": "helper",
+  "text": "Generative AI is different. It creates new things. Text,"
+ },
+ {
+  "who": "helper",
+  "text": "pictures,"
+ },
+ {
+  "who": "helper",
+  "text": "music, and voices."
+ },
+ {
+  "who": "helper",
+  "text": "A chatbot is generative AI that writes text and answers you in a conversation."
+ },
+ {
+  "who": "helper",
+  "text": "Try this. Finish the sentence: peanut butter and..."
+ },
+ {
+  "who": "kid",
+  "text": "Jelly!"
+ },
+ {
+  "who": "helper",
+  "text": "You've seen that pattern a lot. A chatbot works a lot like that. It was trained on a huge amount of text, books, websites, and articles."
+ },
+ {
+  "who": "helper",
+  "text": "You type a prompt."
+ },
+ {
+  "who": "helper",
+  "text": "It picks a likely next word, then the next, then the next,"
+ },
+ {
+  "who": "helper",
+  "text": "until the answer is done."
+ },
+ {
+  "who": "kid",
+  "text": "So it's like the next-word suggestions on my keyboard, but way bigger."
+ },
+ {
+  "who": "helper",
+  "text": "That's a great way to put it."
+ },
+ {
+  "who": "helper",
+  "text": "Chatbots really work with tokens, small pieces of text."
+ },
+ {
+  "who": "helper",
+  "text": "A token can be a whole word, part of a word, like un, believ, able, or a punctuation mark."
+ },
+ {
+  "who": "helper",
+  "text": "There's some chance in which piece it picks, so the same question can get a slightly different answer each time."
+ },
+ {
+  "who": "kid",
+  "text": "That's why my friend got a different answer than me!"
+ },
+ {
+  "who": "helper",
+  "text": "A chatbot is great at writing words that sound right. But it doesn't look things up like a person checking a book, and it doesn't understand or have feelings."
+ },
+ {
+  "who": "helper",
+  "text": "It can write smooth, confident sentences that are wrong,"
+ },
+ {
+  "who": "helper",
+  "text": "be out of date if it learned from older text,"
+ },
+ {
+  "who": "helper",
+  "text": "and repeat unfair ideas from its training text."
+ },
+ {
+  "who": "kid",
+  "text": "So it's a word predictor, not a know-it-all."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. Smooth writing is not proof."
+ },
+ {
+  "who": "kid",
+  "text": "I asked a chatbot who won our science fair."
+ },
+ {
+  "who": "helper",
+  "text": "And?"
+ },
+ {
+  "who": "kid",
+  "text": "It said Priya Shah won with a solar backpack. But our fair was yesterday!"
+ },
+ {
+  "who": "helper",
+  "text": "So the chatbot couldn't possibly know. It predicted words that sound like a real answer."
+ },
+ {
+  "who": "kid",
+  "text": "Who even is Priya Shah?"
+ },
+ {
+  "who": "helper",
+  "text": "Nobody. It made her up."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Generative AI creates new things."
+ },
+ {
+  "who": "kid",
+  "text": "A chatbot writes by predicting the next token, again and again."
+ },
+ {
+  "who": "helper",
+  "text": "That's why answers can change each time."
+ },
+ {
+  "who": "kid",
+  "text": "And why it can sound smooth but still be wrong, out of date, or unfair."
+ },
+ {
+  "who": "helper",
+  "text": "Nicely done. On to the challenges."
+ }
+]

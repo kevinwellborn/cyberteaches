@@ -453,9 +453,9 @@ def board_img(b, stage, meta, cast):
         d.ellipse([x0 + 40, y0 + 35, x0 + 140, y0 + 135], fill=rgb(cast['kid']['color']))
         d.text((x0 + 90, y0 + 85), re.sub(r'[^A-Za-z]', '', b['user'].format(kidlow=cast['kid']['name'].lower()))[:1].upper(), font=font('display', 60), fill=rgb('#FFFFFF'), anchor='mm')
         d.text((x0 + 170, y0 + 85), b['user'].format(kidlow=cast['kid']['name'].lower()), font=font('bold', 52), fill=rgb(INK), anchor='lm')
-        f = font('body', 58); ls = wrap(d, b['text'], f, x1 - x0 - 100)
-        for k, ln in enumerate(ls): d.text((x0 + 50, y0 + 190 + k * 70), ln, font=f, fill=rgb(INK), anchor='la')
-        py = y0 + 210 + len(ls) * 70
+        fs_ = 80 if b.get('plain') else 58; f = font('bold' if b.get('plain') else 'body', fs_); ls = wrap(d, b['text'], f, x1 - x0 - 100)
+        for k, ln in enumerate(ls): d.text((x0 + 50, y0 + 190 + k * int(fs_ * 1.2)), ln, font=f, fill=rgb(INK), anchor='la')
+        py = y0 + 210 + len(ls) * int(fs_ * 1.2)
         if b.get('comment'):
             d.line([(x0 + 40, py + 10), (x1 - 40, py + 10)], fill=rgb('#D3DCE3'), width=4)
             d.rounded_rectangle([x0 + 50, py + 50, x1 - 50, py + 230], 30, fill=rgb('#F1F4F8'))
@@ -468,9 +468,11 @@ def board_img(b, stage, meta, cast):
         if stage >= 1:
             st = Image.new('RGBA', (1100, 420), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
             sd.rounded_rectangle([10, 10, 1090, 410], 40, fill=rgb('#FFFFFF', 235), outline=rgb('#C2412F'), width=18)
-            sd.text((550, 150), b['verdict'][0], font=font('display', 150), fill=rgb('#C2412F'), anchor='mm')
+            vf = 150
+            while sd.textlength(b['verdict'][0], font=font('display', vf)) > 980: vf -= 6
+            sd.text((550, 150), b['verdict'][0], font=font('display', vf), fill=rgb('#C2412F'), anchor='mm')
             for k, ln in enumerate(wrap(sd, b['verdict'][1], font('bold', 52), 980)): sd.text((550, 290 + k * 60), ln, font=font('bold', 52), fill=rgb(INK), anchor='mm')
-            st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, (int(h * .76) if b.get('comment') else int(h * .68)) - st.height // 2))
+            st = st.rotate(-8, expand=True, resample=Image.BICUBIC); im.alpha_composite(st, (w // 2 - st.width // 2, (int(h * .76) if b.get('comment') else int(h * .8) if b.get('plain') else int(h * .68)) - st.height // 2))
     elif t == 'pics':
         header(b['head']); pics_board(im, d, b, stage, col, w, h, 210)
     elif t == 'recap':

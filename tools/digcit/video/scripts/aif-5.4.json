@@ -225,7 +225,7 @@
     "type": "post",
     "head": "Example pitch opener",
     "user": "LineSmart pitch",
-    "text": "Every day, 200 students wait 15 minutes in the lunch line. LineSmart predicts busy times from past line counts, so the cafeteria can open a second line before the rush.",
+    "text": "200 students wait 15 minutes in the lunch line every day. LineSmart predicts the rush, so a second line opens in time.",
     "plain": true,
     "verdict": [
      "STRONG OPENER",

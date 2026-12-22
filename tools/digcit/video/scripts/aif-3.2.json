@@ -253,7 +253,7 @@
     "type": "post",
     "head": "Try it!",
     "user": "{kidlow}_prompts",
-    "text": "Weak: \"help with history\". Better: \"I am in 8th grade. Quiz me with 5 questions on the causes of the American Revolution, one at a time.\"",
+    "text": "\"I am in 8th grade. Quiz me with 5 questions on the causes of the American Revolution, one at a time.\"",
     "plain": true,
     "verdict": [
      "STRONG PROMPT",

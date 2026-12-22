@@ -1,0 +1,122 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I saw a video of a famous singer saying something wild. Then someone said it was a deepfake."
+ },
+ {
+  "who": "helper",
+  "text": "Today we'll learn how AI makes fake pictures, voices, and videos, and how to check before you believe or share."
+ },
+ {
+  "who": "helper",
+  "text": "Some generative AI tools make images from a text prompt, like a cat astronaut in watercolor. They learned patterns of shapes, colors, and styles from huge numbers of pictures."
+ },
+ {
+  "who": "helper",
+  "text": "Other tools can copy a person's voice from a short recording,"
+ },
+ {
+  "who": "helper",
+  "text": "or change a video to make someone appear to say or do something they never did."
+ },
+ {
+  "who": "helper",
+  "text": "A deepfake is a fake video, picture, or audio made with AI to look or sound like a real person. Some are jokes or movie effects. Others are used to trick people, like a fake voice call from your cousin asking for money,"
+ },
+ {
+  "who": "helper",
+  "text": "spread false news, like a fake video of a leader,"
+ },
+ {
+  "who": "helper",
+  "text": "or bully or embarrass someone, like a fake picture of a classmate."
+ },
+ {
+  "who": "kid",
+  "text": "That last one is really serious."
+ },
+ {
+  "who": "helper",
+  "text": "It is. In many places it breaks school rules, or even the law."
+ },
+ {
+  "who": "helper",
+  "text": "Older AI images had clues, like strange hands or melted text. New tools are much better, so clues aren't enough. Check the source and the story instead. Who posted it first?"
+ },
+ {
+  "who": "helper",
+  "text": "Do trusted news sources show it? Big events get reported."
+ },
+ {
+  "who": "helper",
+  "text": "Is it trying to make you upset or rush you? That's a red flag."
+ },
+ {
+  "who": "helper",
+  "text": "And for a voice call asking for money, hang up and call back on a number you know."
+ },
+ {
+  "who": "kid",
+  "text": "Seeing is no longer believing."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly."
+ },
+ {
+  "who": "helper",
+  "text": "Making AI pictures can be creative and fun. Just follow three rules. Consent: never make fake images, voices, or videos of real people without their permission."
+ },
+ {
+  "who": "helper",
+  "text": "Label it. Say when something is AI-made."
+ },
+ {
+  "who": "helper",
+  "text": "And pause before sharing. If you're not sure it's real, don't spread it."
+ },
+ {
+  "who": "kid",
+  "text": "I got this voice message. It really sounds like my cousin."
+ },
+ {
+  "who": "helper",
+  "text": "What are the red flags?"
+ },
+ {
+  "who": "kid",
+  "text": "Rushing, secrets, and gift card codes. I'll call my cousin back on the number I already have."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly right. A real cousin won't mind."
+ },
+ {
+  "who": "kid",
+  "text": "A real cousin would ask for pizza, not gift cards."
+ },
+ {
+  "who": "helper",
+  "text": "Fair point."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Generative AI can make images, clone voices, and change videos."
+ },
+ {
+  "who": "kid",
+  "text": "Deepfakes can trick people, spread false news, or bully."
+ },
+ {
+  "who": "helper",
+  "text": "Check who posted it, whether trusted news reports it, and call back on a known number."
+ },
+ {
+  "who": "kid",
+  "text": "And get consent, label AI media, and pause before sharing."
+ },
+ {
+  "who": "helper",
+  "text": "Great work. On to the challenges."
+ }
+]

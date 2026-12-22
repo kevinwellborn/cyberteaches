@@ -1,0 +1,142 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I have to pitch my AI idea to the class. I'm nervous."
+ },
+ {
+  "who": "helper",
+  "text": "A recipe helps. Today we'll learn how to pitch an AI idea that's useful, fair, and safe."
+ },
+ {
+  "who": "helper",
+  "text": "A pitch is a short presentation that convinces people your idea is worth building."
+ },
+ {
+  "who": "helper",
+  "text": "Inventors pitch to investors,"
+ },
+ {
+  "who": "helper",
+  "text": "students pitch to principals, and employees pitch to their teams."
+ },
+ {
+  "who": "helper",
+  "text": "A great AI pitch shows the idea is useful, doable, and responsible."
+ },
+ {
+  "who": "helper",
+  "text": "Use six parts, about thirty seconds each. One: the problem, and who has it."
+ },
+ {
+  "who": "helper",
+  "text": "Two: how the AI helps. What it predicts or creates."
+ },
+ {
+  "who": "helper",
+  "text": "Three: the data it learns from."
+ },
+ {
+  "who": "helper",
+  "text": "Four: the risks. Mistakes, bias, privacy."
+ },
+ {
+  "who": "helper",
+  "text": "Five: safeguards. Human checks, labels, appeal."
+ },
+ {
+  "who": "helper",
+  "text": "Six: how you'll measure success."
+ },
+ {
+  "who": "kid",
+  "text": "That's every unit of this course in one pitch!"
+ },
+ {
+  "who": "helper",
+  "text": "That's the idea."
+ },
+ {
+  "who": "helper",
+  "text": "Judges are impressed when you think about the hard parts. What happens when the AI is wrong?"
+ },
+ {
+  "who": "helper",
+  "text": "Does it work for all users?"
+ },
+ {
+  "who": "helper",
+  "text": "What data do you need, and is it private?"
+ },
+ {
+  "who": "helper",
+  "text": "Is AI even the best tool?"
+ },
+ {
+  "who": "helper",
+  "text": "Being honest about risks makes your pitch stronger, not weaker."
+ },
+ {
+  "who": "helper",
+  "text": "Here's a strong opener. Every day, two hundred students wait fifteen minutes in the lunch line."
+ },
+ {
+  "who": "helper",
+  "text": "LineSmart predicts busy times from past line counts, so the cafeteria can open a second line before the rush."
+ },
+ {
+  "who": "kid",
+  "text": "A real problem, and a number that proves it."
+ },
+ {
+  "who": "helper",
+  "text": "Numbers make people listen."
+ },
+ {
+  "who": "kid",
+  "text": "Also, everyone cares about lunch."
+ },
+ {
+  "who": "helper",
+  "text": "Universally."
+ },
+ {
+  "who": "helper",
+  "text": "When classmates pitch, give feedback that's kind, specific, and helpful. Start with, I like."
+ },
+ {
+  "who": "helper",
+  "text": "I wonder."
+ },
+ {
+  "who": "helper",
+  "text": "And, what if."
+ },
+ {
+  "who": "kid",
+  "text": "Like: I like that you planned a human check. I wonder how you'll get enough photos. What if you test it at two schools?"
+ },
+ {
+  "who": "helper",
+  "text": "Perfect feedback."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. A pitch convinces people an idea is worth building."
+ },
+ {
+  "who": "kid",
+  "text": "A strong AI pitch covers the problem, how the AI helps, data, risks, safeguards, and success."
+ },
+ {
+  "who": "helper",
+  "text": "Being honest about risks makes it stronger."
+ },
+ {
+  "who": "kid",
+  "text": "And feedback is kind and specific. I like, I wonder, what if."
+ },
+ {
+  "who": "helper",
+  "text": "Congratulations on finishing AI Foundations, Jay. Go pitch something great."
+ }
+]

@@ -1,0 +1,150 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I opened a video app for five minutes, and somehow it's been an hour."
+ },
+ {
+  "who": "helper",
+  "text": "That's not an accident. Today we'll see how your feed decides what to show you, and how to take back control."
+ },
+ {
+  "who": "helper",
+  "text": "Every recommended for you list comes from a recommendation system. It predicts what you'll click, watch, or buy."
+ },
+ {
+  "who": "helper",
+  "text": "It learns from signals. How long you watch,"
+ },
+ {
+  "who": "helper",
+  "text": "what you like,"
+ },
+ {
+  "who": "helper",
+  "text": "what you skip,"
+ },
+ {
+  "who": "helper",
+  "text": "what you search,"
+ },
+ {
+  "who": "helper",
+  "text": "what you share,"
+ },
+ {
+  "who": "helper",
+  "text": "and what people similar to you enjoyed."
+ },
+ {
+  "who": "kid",
+  "text": "Wait, even skipping is a signal?"
+ },
+ {
+  "who": "helper",
+  "text": "Everything is a signal."
+ },
+ {
+  "who": "helper",
+  "text": "Most apps earn money from ads. So many recommendation systems are built to keep you watching as long as possible. That's called optimizing for engagement."
+ },
+ {
+  "who": "helper",
+  "text": "But what keeps you watching isn't always what's best for you, true, or kind. Shocking or angry videos often get lots of clicks."
+ },
+ {
+  "who": "kid",
+  "text": "So the app's goal and my goal aren't always the same."
+ },
+ {
+  "who": "helper",
+  "text": "That's a really important insight."
+ },
+ {
+  "who": "helper",
+  "text": "Say you watch a few videos about skateboarding."
+ },
+ {
+  "who": "helper",
+  "text": "The feed shows you more, so you watch more, so it shows even more."
+ },
+ {
+  "who": "helper",
+  "text": "Over time, your feed becomes a filter bubble. You mostly see one kind of video, or one side of an issue, and you might not notice what's missing."
+ },
+ {
+  "who": "kid",
+  "text": "That happens with news and politics too, right?"
+ },
+ {
+  "who": "helper",
+  "text": "Yes, and that's where it really matters."
+ },
+ {
+  "who": "helper",
+  "text": "Use not interested and unfollow. They're signals too."
+ },
+ {
+  "who": "helper",
+  "text": "Search for new topics on purpose."
+ },
+ {
+  "who": "helper",
+  "text": "Turn off autoplay, and check the app's settings for history and personalization."
+ },
+ {
+  "who": "helper",
+  "text": "And notice how you feel. If a feed makes you angry or anxious, change what you feed it."
+ },
+ {
+  "who": "kid",
+  "text": "Every click is a vote."
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. So vote on purpose."
+ },
+ {
+  "who": "kid",
+  "text": "Okay, my feed is literally all skate videos now."
+ },
+ {
+  "who": "helper",
+  "text": "So what can you do?"
+ },
+ {
+  "who": "kid",
+  "text": "Tap not interested on a few, and search for something new, like coding or cooking."
+ },
+ {
+  "who": "helper",
+  "text": "Pop that bubble."
+ },
+ {
+  "who": "kid",
+  "text": "Maybe a video about skateboarding robots?"
+ },
+ {
+  "who": "helper",
+  "text": "That's still a skate video, Jay."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. Recommendation systems predict what you'll click."
+ },
+ {
+  "who": "kid",
+  "text": "They learn from signals like watch time, likes, and skips."
+ },
+ {
+  "who": "helper",
+  "text": "Many are built for engagement, to keep you watching for ads."
+ },
+ {
+  "who": "kid",
+  "text": "And I can pop filter bubbles with not interested, new searches, and settings."
+ },
+ {
+  "who": "helper",
+  "text": "Great job. Now the challenges."
+ }
+]

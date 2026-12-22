@@ -1,0 +1,122 @@
+[
+ {
+  "who": "kid",
+  "text": "Bit, I asked a chatbot about volcanoes and got a giant wall of text. Useless."
+ },
+ {
+  "who": "helper",
+  "text": "Then let's fix the question, not the chatbot. Today is all about writing good prompts."
+ },
+ {
+  "who": "helper",
+  "text": "A prompt is what you type to tell an AI what you want."
+ },
+ {
+  "who": "helper",
+  "text": "If you type, tell me about dogs,"
+ },
+ {
+  "who": "helper",
+  "text": "the chatbot has to guess. A history? A poem? How to train one? Vague prompts get vague answers."
+ },
+ {
+  "who": "helper",
+  "text": "Strong prompts usually have four parts. The task, what to do. List, explain, quiz me."
+ },
+ {
+  "who": "helper",
+  "text": "Context. Who it's for and why."
+ },
+ {
+  "who": "helper",
+  "text": "Format. Bullets, a table, three sentences."
+ },
+ {
+  "who": "helper",
+  "text": "And limits. Length, level, and what to avoid."
+ },
+ {
+  "who": "helper",
+  "text": "Weak prompt: volcanoes."
+ },
+ {
+  "who": "helper",
+  "text": "Strong prompt: I'm in seventh grade studying for a science quiz. Explain how volcanoes erupt in three short bullet points, using simple words. Then give me two practice questions."
+ },
+ {
+  "who": "kid",
+  "text": "Task, context, format, and limits. All four!"
+ },
+ {
+  "who": "helper",
+  "text": "And the answer will actually help you study."
+ },
+ {
+  "who": "helper",
+  "text": "Prompting is a conversation. If the answer isn't what you need, revise."
+ },
+ {
+  "who": "helper",
+  "text": "Make it shorter."
+ },
+ {
+  "who": "helper",
+  "text": "Use an example from sports."
+ },
+ {
+  "who": "helper",
+  "text": "And remember, a great prompt still doesn't make the answer true. Check facts, and never put private information in a prompt."
+ },
+ {
+  "who": "kid",
+  "text": "Same skills work for job applications and college essays, right? Being clear about what you want?"
+ },
+ {
+  "who": "helper",
+  "text": "Exactly. Clear instructions are a life skill."
+ },
+ {
+  "who": "kid",
+  "text": "My turn. Weak prompt: help with history."
+ },
+ {
+  "who": "helper",
+  "text": "How would you fix it?"
+ },
+ {
+  "who": "kid",
+  "text": "I'm in eighth grade. Quiz me with five questions on the causes of the American Revolution, one at a time."
+ },
+ {
+  "who": "helper",
+  "text": "That's a strong prompt. You'd get an A in prompting."
+ },
+ {
+  "who": "kid",
+  "text": "Is that a real class?"
+ },
+ {
+  "who": "helper",
+  "text": "Some colleges have one now."
+ },
+ {
+  "who": "helper",
+  "text": "Let's recap. A prompt is an instruction."
+ },
+ {
+  "who": "kid",
+  "text": "Strong prompts have a task, context, a format, and limits."
+ },
+ {
+  "who": "helper",
+  "text": "If the answer misses, revise."
+ },
+ {
+  "who": "kid",
+  "text": "And check facts and keep private info out."
+ },
+ {
+  "who": "helper",
+  "text": "Great. Let's try the challenges."
+ }
+]

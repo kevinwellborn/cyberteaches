@@ -48,7 +48,7 @@ lesson('3.2', 'Writing Good Prompts', [
   H("Make it shorter.", 2), H("Use an example from sports.", 3),
   H("And remember, a great prompt still doesn't make the answer true. Check facts, and never put private information in a prompt.", 4),
   K("Same skills work for job applications and college essays, right? Being clear about what you want?"), H("Exactly. Clear instructions are a life skill.")),
- sc({'type': 'post', 'head': 'Try it!', 'user': '{kidlow}_prompts', 'text': 'Weak: "help with history". Better: "I am in 8th grade. Quiz me with 5 questions on the causes of the American Revolution, one at a time."', 'plain': True, 'verdict': ['STRONG PROMPT', 'Task + context + format + limits.']},
+ sc({'type': 'post', 'head': 'Try it!', 'user': '{kidlow}_prompts', 'text': '"I am in 8th grade. Quiz me with 5 questions on the causes of the American Revolution, one at a time."', 'plain': True, 'verdict': ['STRONG PROMPT', 'Task + context + format + limits.']},
   K("My turn. Weak prompt: help with history."), H("How would you fix it?"),
   K("I'm in eighth grade. Quiz me with five questions on the causes of the American Revolution, one at a time.", 1),
   H("That's a strong prompt. You'd get an A in prompting."), K("Is that a real class?"), H("Some colleges have one now.", laugh=True)),
