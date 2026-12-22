@@ -70,14 +70,37 @@
   // Free tier (same as the other Classroom Editions): all of Unit 1 is free for everyone. Units 2-5 need a teacher's
   // class (teachers and parents/homeschools register for a free account first). Class lesson locks: classes/{code}.aifOpen =
   // lesson ids the teacher opened; a class that never set it has all of Unit 1 open.
-  AIF.INTRO_VIDEO = '';   // No videos yet; add the YouTube ids here when Kevin makes them.
+  AIF.INTRO_VIDEO = '';   // No course intro video yet.
   AIF.FREE_UNIT = 1;
   AIF.FIRST = '1.1';
   AIF.freeIds = () => AIF.OUTLINE.filter(o => o.unit === AIF.FREE_UNIT).map(o => o.id);
   AIF.openList = cls => (cls && Array.isArray(cls.aifOpen)) ? cls.aifOpen.map(String) : AIF.freeIds();
   // Videos from the CyberTeaches YouTube channel, one per lesson (watched in class): {'1.1': {short: '<id>'}}. A lesson
   // without a video skips the Watch card, and its slides use a "Read with a partner" step instead.
-  AIF.VIDEOS = {};
+  // CyberTeaches YouTube videos (playlist "AI Foundations"), scheduled to go public daily at 7 PM Pacific.
+  AIF.VIDEOS = {
+    '1.1': {short: 'QmauhnUso6k', at: '2026-12-22T19:00:00-08:00'},
+    '1.2': {short: 'PwyFDW9IXYg', at: '2026-12-23T19:00:00-08:00'},
+    '1.3': {short: '7yuDtp2X-tA', at: '2026-12-24T19:00:00-08:00'},
+    '1.4': {short: 'LK1Nm08awww', at: '2026-12-25T19:00:00-08:00'},
+    '2.1': {short: 'i6CdlEvh4U4', at: '2026-12-26T19:00:00-08:00'},
+    '2.2': {short: 'a4URLYdnMs0', at: '2026-12-27T19:00:00-08:00'},
+    '2.3': {short: 'sTq-uQS4OYA', at: '2026-12-28T19:00:00-08:00'},
+    '2.4': {short: '4oPb0zX3lS8', at: '2026-12-29T19:00:00-08:00'},
+    '3.1': {short: 'qRBgzJx3YUo', at: '2026-12-30T19:00:00-08:00'},
+    '3.2': {short: 'sq1H0Q9tjpY', at: '2026-12-31T19:00:00-08:00'},
+    '3.3': {short: 'pIzv0QtfWFU', at: '2027-01-01T19:00:00-08:00'},
+    '3.4': {short: 'zgyDU5jFpag', at: '2027-01-02T19:00:00-08:00'},
+    '4.1': {short: 'vK9H5E79EBw', at: '2027-01-03T19:00:00-08:00'},
+    '4.2': {short: 'FbSuUxndcP8', at: '2027-01-04T19:00:00-08:00'},
+    '4.3': {short: 'fhreHWsAl6g', at: '2027-01-05T19:00:00-08:00'},
+    '4.4': {short: '4G-GYX_wHi0', at: '2027-01-06T19:00:00-08:00'},
+    '5.1': {short: 'yOH-5itM_N4', at: '2027-01-07T19:00:00-08:00'},
+    '5.2': {short: 'hnVdxn243UA', at: '2027-01-08T19:00:00-08:00'},
+    '5.3': {short: 'FK4PMSOFVqk', at: '2027-01-09T19:00:00-08:00'},
+    '5.4': {short: '1o4WuO8nlJc', at: '2027-01-10T19:00:00-08:00'},
+  };
+  AIF.videoLive = (v, now) => !!(v && v.short) && (!v.at || (now || Date.now()) >= Date.parse(v.at));
   AIF.UNIT_VIDEOS = {};
   // The AI coach ("Stuck?" hint and "Explain in my language") needs learnHelp support for course 'aifound'
   // (assets/ai/aifound.json + a functions deploy). Off until then.
