@@ -39,10 +39,15 @@ def silence(sec):
     return p
 
 
+MAX = int(os.environ.get("KV_MAX", "10"))  # lines per process; memory grows, so run.sh restarts us
+done_now = 0
 for ln in lines:
     out = os.path.join(outdir, f"b{ln['n']:03d}.wav")
     if os.path.exists(out):
         continue
+    if done_now >= MAX:
+        print("RESTART", flush=True); sys.exit(3)
+    done_now += 1
     sents = [s for s in re.split(r"(?<=[.!?])\s+", " ".join(speakable(ln["text"]).split())) if s]
     parts = []
     for si, s in enumerate(sents):
@@ -57,6 +62,11 @@ for ln in lines:
             if dev == "mps":
                 torch.mps.empty_cache()
             heard = mlx_whisper.transcribe(tmp, path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language="en")["text"]
+            try:
+                import mlx.core as mx
+                (getattr(mx, "clear_cache", None) or mx.metal.clear_cache)()
+            except Exception:
+                pass
             score = difflib.SequenceMatcher(None, norm(s), norm(heard)).ratio()
             if score > best[0]:
                 best = (score, tmp)
