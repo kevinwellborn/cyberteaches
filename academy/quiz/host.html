@@ -21,6 +21,7 @@
 <script src="questions.js?v=22"></script>
 <script src="apcyber-sets.js?v=1"></script>
 <script src="digcit-sets.js?v=1"></script>
+<script src="aifound-sets.js?v=1"></script>
 <script src="quiz.js?v=3"></script>
 <script src="music.js?v=1"></script>
 <script>
@@ -80,9 +81,9 @@ function setupView(msg){
   const want = new URLSearchParams(location.search).get('lesson');
   // Python Quest sets show only once their lesson is open in python/levels.js.
   const pyOpen = n => (window.PQ_LESSONS || []).some(L => L.n === n && !L.soon);
-  // Classroom Edition sets (AP Cybersecurity, Digital Citizenship) show only with ?course=apcyber / ?course=digcit
-  // (or one lesson with ?lesson=cy1.1 / ?lesson=dct1.1).
-  const HIDDEN = {apcyber: '🛡️ AP Cybersecurity games', digcit: '🌐 Digital Citizenship games'};
+  // Classroom Edition sets (AP Cybersecurity, Digital Citizenship, AI Foundations) show only with ?course=apcyber / digcit / aifound
+  // (or one lesson with ?lesson=cy1.1 / ?lesson=dct1.1 / ?lesson=aif1.1).
+  const HIDDEN = {apcyber: '🛡️ AP Cybersecurity games', digcit: '🌐 Digital Citizenship games', aifound: '🤖 AI Foundations games'};
   const only = new URLSearchParams(location.search).get('course'), cyOnly = !!HIDDEN[only];
   const sets = Object.entries(QUIZZES).filter(([n, s]) => s.course !== 'python' || pyOpen(s.n)).filter(([n, s]) => cyOnly ? s.course === only : !HIDDEN[s.course] || n === want).filter(([n]) => !want || !QUIZZES[want] || n === want);
   // Python sets in course order (Lesson 1, 4, 6, 7...), after the rover sets.

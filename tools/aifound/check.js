@@ -65,5 +65,8 @@ for (const [u, LAB] of Object.entries(AIF.SIM_LABS || {})) {
     }
   }
 }
+// Every lesson needs a Quiz Battle set (node tools/aifound/quiz-build.js).
+const quizSets = fs.readFileSync(path.join(ROOT, 'academy/quiz/aifound-sets.js'), 'utf8');
+AIF.LESSONS.forEach(L => { if (!quizSets.includes('"aif' + L.id + '"')) err(L.id, 'no Quiz Battle set: run node tools/aifound/quiz-build.js') });
 console.log(AIF.LESSONS.length + ' lessons, ' + AIF.count() + ' challenges, ' + bad + ' problems');
 process.exit(bad ? 1 : 0);
