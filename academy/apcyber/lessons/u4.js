@@ -50,41 +50,12 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Malware spread to 200,000 computers in one day by exploiting a Windows flaw, without users clicking anything. Which type was it, and what would have prevented it?', a: ['A worm; installing the security patch', 'A trojan; a longer password', 'A virus; a privacy screen', 'Spyware; a guest network'], c: 0,
       why: 'Spreading by itself through a software flaw is a worm. Patching the flaw closes the door.' }
   ],
-  teacher: {
-    overview: 'Students identify malware types (virus, worm, trojan, ransomware, spyware, keylogger, rootkit, botnet) by how they spread and what they do, and name the device vulnerabilities attackers use: missing patches, default passwords, extra services, admin accounts and zero-days.',
-    objectives: ['Classify malware by how it spreads and what it does.', 'Explain device vulnerabilities, including zero-days.', 'Recognize warning signs of a trojan download.', 'Describe the steps of a ransomware attack.'],
-    skills: [['Detect attacks', 'name malware from its behavior'], ['Analyze risk', 'find device vulnerabilities'], ['Mitigate risk', 'connect each weakness to a fix']],
-    csta: ['3A-NI-05', '3A-NI-06', '3B-NI-04'], cte: ['A5.2', 'A5.3', '8.8'],
-    wida: ['classify malware into groups and explain the choice', 'describe a sequence of events in an attack with sequence words', 'compare two malware types using both, but and while'],
-    warmup: { title: 'Too good to be true?', scene: { paper: 'Pop-up: "Congratulations! You won 10,000 free V-Bucks!\nDownload our generator now. Run as administrator."' },
-      prompt: 'Would you click it? What could go wrong?', reveal: 'This is a trojan trick: a "free" tool that installs malware. Asking for admin rights gives it full control of the device.' },
-    teach: [
-      { kicker: 'Analyze risk', title: 'Device vulnerabilities', cards: [['Missing patches', 'Known holes left open'], ['Default passwords', 'Published online'], ['Admin every day', 'Malware gets full control'], ['Zero-day', 'No patch exists yet']], note: 'Ask students when they last updated their phone.' },
-      { kicker: 'Detect attacks', title: 'Malware family', cards: [['Virus', 'Rides on files'], ['Worm', 'Spreads alone'], ['Trojan', 'Disguised as useful'], ['Ransomware', 'Locks files for money'], ['Spyware / keylogger', 'Watches and records'], ['Rootkit', 'Hides with deep control']], note: 'Two questions: How did it spread? What does it do?' },
-      { kicker: 'How it gets in', title: 'Infection routes', cards: [['Phishing', 'Attachments and links'], ['Downloads', 'Fake or pirated software'], ['USB', 'Found or shared drives'], ['Network', 'Worms exploit unpatched systems']], note: 'Connect back to Unit 1: social engineering is often the first step.' }
-    ],
-    guided: { title: 'Name the malware', items: [['Spreads by itself across a network', 'Worm'], ['A fake "PC cleaner" that steals data', 'Trojan'], ['Locks files and demands money', 'Ransomware'], ['Records every keystroke', 'Keylogger']] },
-    misconceptions: ['"Every malware is a virus." Virus is one type; worms, trojans and ransomware work differently.', '"Phones and Macs cannot get malware." Every operating system can be attacked.', '"Antivirus catches everything." New malware and zero-days can slip past; patching and safe habits matter.'],
-    career: 'Malware analysts take malware apart in safe labs to learn how it works and write detection signatures. Vulnerability managers track missing patches across thousands of devices.',
-    exit: { scene: { paper: 'A school\'s computers all show: "Your files are encrypted. Pay 2 Bitcoin in 72 hours." It spread from one laptop to 300 computers overnight without anyone clicking.' }, qs: ['What two types of malware behavior do you see?', 'Name one control that could have stopped it.'], a: 'Ransomware (encrypts and demands payment) that spread like a worm (no clicks) · patching, segmentation, backups, endpoint protection.' },
-    classwork: {
-      A: { title: 'Malware match-up', skill: 'Detect attacks', instr: 'Write how each malware spreads or gets in, and what it does.', cols: ['Malware', 'How it spreads / gets in', 'What it does'],
-        rows: [['Virus', 'Attached to files that are opened or shared', 'Damages or changes files, spreads to more files'], ['Worm', 'By itself across networks, using unpatched holes', 'Spreads fast, can carry other malware'], ['Trojan', 'Disguised as a useful download', 'Gives attackers access or steals data'], ['Ransomware', 'Phishing, worms, stolen logins', 'Encrypts files and demands payment'], ['Keylogger', 'Trojans, phishing, infected USB', 'Records keystrokes like passwords']] },
-      B: { title: 'Investigate the outbreak', skill: 'Detect attacks · Analyze risk', scene: { paper: 'Incident notes, Oak Valley High\n· Mon 8:10 Ms. Park opens "Invoice_Nov.pdf.exe" from an email.\n· Mon 8:12 Her laptop (admin account, last updated in March) slows down.\n· Mon 9:00 Six other laptops on the same network slow down. Nobody on them clicked anything.\n· Mon 11:30 Files on the shared drive end in ".locked". A note asks for payment.' },
-        qs: [['What types of malware behavior happened? Give evidence for each.', 3, 'Trojan/phishing (fake PDF that is really .exe), worm (spread to six laptops with no clicks), ransomware (.locked files and a payment note).'], ['List three vulnerabilities that made this worse.', 3, 'Admin account, missing updates since March, flat network so it spread, shared drive with no backups mentioned, staff not trained to spot fake attachments.']] },
-      C: { title: 'Weakness to fix', skill: 'Mitigate risk', instr: 'Write one control that fixes each vulnerability.',
-        items: [['A security camera still uses the default password.', 'Change it to a long, unique password; put cameras on their own network.'], ['Laptops are missing updates.', 'Turn on automatic updates and track patch status.'], ['Students use admin accounts.', 'Give them standard accounts; only IT uses admin (least privilege).']] },
-      D: [
-        { q: 'Which malware spreads by itself without anyone clicking?', a: ['Worm', 'Trojan', 'Keylogger', 'Adware'], c: 0 },
-        { q: 'A vulnerability with no patch because the maker does not know about it is…', a: ['A zero-day', 'A firewall', 'A DMZ', 'A hash'], c: 0 },
-        { q: 'Malware disguised as a useful program is a…', a: ['Trojan', 'Worm', 'Rootkit', 'Patch'], c: 0 },
-        { q: 'What does ransomware usually do?', a: ['Encrypts files and demands payment', 'Speeds up a computer', 'Blocks phishing', 'Updates software'], c: 0 }
-      ],
-      reflect: ['Why is installing updates quickly one of the most important things you can do?', 'Updates patch known holes. Once a flaw is public, attackers race to use it on devices that have not updated.'],
-      E: { pics: [['🐛 Malware that spreads by itself is a…', ['worm', 'patch', 'mouse'], 0], ['🔒💰 Malware that locks files for money is…', ['ransomware', 'a firewall', 'Wi-Fi'], 0]],
-        bank: ['patch', 'trojan', 'worm', 'update'], frames: [['A ___ hides inside a fake game.', 'trojan'], ['A ___ spreads with no clicks.', 'worm'], ['A ___ fixes a security hole.', 'patch'], ['I ___ my phone every week.', 'update']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Which malware spreads by itself without anyone clicking?","a":["Worm","Trojan","Keylogger","Adware"],"c":0},
+    {"q":"A vulnerability with no patch because the maker does not know about it is…","a":["A zero-day","A firewall","A DMZ","A hash"],"c":0},
+    {"q":"Malware disguised as a useful program is a…","a":["Trojan","Worm","Rootkit","Patch"],"c":0},
+    {"q":"What does ransomware usually do?","a":["Encrypts files and demands payment","Speeds up a computer","Blocks phishing","Updates software"],"c":0}
+  ] } }
 });
 
 CY.lesson({
@@ -137,41 +108,12 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which change would most improve the security of a school\'s staff logins?', a: ['Require MFA with an authenticator app', 'Require passwords to change every week', 'Allow 6-character passwords', 'Add a second security question'], c: 0,
       why: 'MFA blocks most password attacks, even when a password is stolen. Weekly changes lead to weak, predictable passwords.' }
   ],
-  teacher: {
-    overview: 'Students classify authentication factors, identify true multifactor authentication, compare password strength, recognize brute force, spraying and credential stuffing, and explain why sites store salted password hashes.',
-    objectives: ['Classify factors as know, have or are.', 'Decide whether a login method is true MFA.', 'Compare password strength and explain why length matters.', 'Identify password attacks in descriptions and logs.', 'Explain hashing and salting.'],
-    skills: [['Mitigate risk', 'choose strong authentication'], ['Detect attacks', 'spot password attacks in logs'], ['Analyze risk', 'judge password and login strength']],
-    csta: ['3A-NI-06', '3A-NI-07', '3B-NI-04'], cte: ['A5.3', 'A5.2', '2.6'],
-    wida: ['classify factors and explain using because', 'compare passwords using comparative words (stronger, longer, weaker)', 'explain how hashing works using a sequence'],
-    warmup: { title: 'Prove it!', scene: { paper: 'You call the bank. They ask you to prove you are you.\nWhat could you give them?' },
-      prompt: 'List three different ways to prove who you are.', reveal: 'Answers fall into three groups: something you know (password), have (phone, card), or are (fingerprint, face). Using two different groups is MFA.' },
-    teach: [
-      { kicker: 'Mitigate risk', title: 'Three factors', cards: [['Know', 'Password, PIN'], ['Have', 'Phone, security key, badge'], ['Are', 'Fingerprint, face'], ['MFA', 'Two or more DIFFERENT kinds']], note: 'Quick poll: is password + PIN MFA? (No.)' },
-      { kicker: 'Detect attacks', title: 'Password attacks', cards: [['Brute force', 'Try everything'], ['Dictionary', 'Try common words'], ['Spraying', 'One password, many accounts'], ['Credential stuffing', 'Reuse leaked passwords']], note: 'Demo idea: show a password strength meter (never type real passwords).' },
-      { kicker: 'How it works', title: 'Hashing and salting', cards: [['Hash', 'One-way fingerprint'], ['Login check', 'Hash what you type, compare'], ['Salt', 'Random extra data per user'], ['Red flag', 'A site that can email your password back']], note: 'Analogy: a hash is like a smoothie, you cannot turn it back into the fruit.' }
-    ],
-    guided: { title: 'MFA or not?', items: [['Password + fingerprint', 'MFA (know + are)'], ['Password + PIN', 'Not MFA (both know)'], ['Security key + face scan', 'MFA (have + are)'], ['Two passwords', 'Not MFA (both know)']] },
-    misconceptions: ['"Symbols make a password strong." Length matters most; P@ssw0rd! is on every leak list.', '"MFA is any two steps." The factors must be different kinds.', '"Websites can see my password." Good sites only store a salted hash.'],
-    career: 'Identity and access management (IAM) engineers set up MFA, single sign-on and password policies for whole organizations.',
-    exit: { scene: { paper: 'Login options for the gradebook:\nA) Password only (8 characters)\nB) Password + PIN\nC) Passphrase + code from an authenticator app' }, qs: ['Which option is true MFA?', 'Why are the others weaker?'], a: 'C · A uses one factor and a short password; B uses two "know" factors, so it is not MFA.' },
-    classwork: {
-      A: { title: 'Factor sort', skill: 'Mitigate risk', instr: 'Write the factor type (know, have or are) and whether each login is MFA.', cols: ['Login method', 'Factor types', 'MFA? (yes/no)'],
-        rows: [['Password + fingerprint', 'Know + are', 'Yes'], ['Password + PIN', 'Know + know', 'No'], ['Badge + PIN', 'Have + know', 'Yes'], ['Face scan only', 'Are', 'No'], ['Passphrase + security key', 'Know + have', 'Yes']] },
-      B: { title: 'Investigate the logins', skill: 'Detect attacks · Analyze evidence', scene: { log: ['TIME   RESULT USER      PASSWORD TRIED   SOURCE', '07:58  OK     tnguyen   ********         10.0.20.31', '08:20  FAIL   admin     aaaa1            45.9.1.7', '08:20  FAIL   admin     aaaa2            45.9.1.7', '08:20  FAIL   admin     aaaa3            45.9.1.7', '09:15  FAIL   jlopez    Fall2026!        88.2.3.4', '09:15  FAIL   kwhite    Fall2026!        88.2.3.4', '09:15  FAIL   rshah     Fall2026!        88.2.3.4'] },
-        qs: [['Name the two attacks in this log and give evidence for each.', 3, '45.9.1.7: brute force (trying aaaa1, aaaa2, aaaa3 on one account). 88.2.3.4: password spraying (one password, Fall2026!, on many accounts).'], ['Recommend two controls that would stop both attacks.', 2, 'MFA, account lockout / rate limiting, alerts on many failures, blocking the source addresses, long unique passwords.']] },
-      C: { title: 'Make it stronger', skill: 'Mitigate risk', instr: 'Explain what is weak about each password habit and how to fix it.',
-        items: [['Using "Soccer2010" for every account', 'Short, guessable and reused. Use a long unique passphrase per site with a password manager.'], ['Writing the password on a sticky note on the monitor', 'Anyone nearby can read it. Use a password manager instead.'], ['A site emails your password back to you', 'The site does not hash passwords. Use a unique password there and turn on MFA.']] },
-      D: [
-        { q: 'A fingerprint is an example of something you…', a: ['Are', 'Know', 'Have', 'Hash'], c: 0 },
-        { q: 'Trying one common password on thousands of accounts is…', a: ['Password spraying', 'Brute force on one account', 'Phishing', 'Hashing'], c: 0 },
-        { q: 'Which makes a password strongest?', a: ['Length', 'One symbol', 'A capital first letter', 'Your birthday'], c: 0 },
-        { q: 'What do safe websites store instead of your password?', a: ['A salted hash', 'The password in plain text', 'Your fingerprint photo', 'Nothing at all'], c: 0 }
-      ],
-      reflect: ['Why does MFA protect you even if your password is stolen?', 'The attacker still needs the second factor, like your phone or fingerprint, which they do not have.'],
-      E: { pics: [['📱 A code on your phone is something you…', ['have', 'are', 'eat'], 0], ['👆 A fingerprint is something you…', ['are', 'have', 'know'], 0]],
-        bank: ['long', 'unique', 'phone', 'hash'], frames: [['A strong password is ___.', 'long'], ['Use a ___ password for each site.', 'unique'], ['MFA can send a code to my ___.', 'phone'], ['Websites store a ___ of my password.', 'hash']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"A fingerprint is an example of something you…","a":["Are","Know","Have","Hash"],"c":0},
+    {"q":"Trying one common password on thousands of accounts is…","a":["Password spraying","Brute force on one account","Phishing","Hashing"],"c":0},
+    {"q":"Which makes a password strongest?","a":["Length","One symbol","A capital first letter","Your birthday"],"c":0},
+    {"q":"What do safe websites store instead of your password?","a":["A salted hash","The password in plain text","Your fingerprint photo","Nothing at all"],"c":0}
+  ] } }
 });
 
 CY.lesson({
@@ -222,41 +164,12 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: Which control best protects student data on a laptop that might be lost or stolen?', a: ['Full-disk encryption with a strong screen lock', 'A brighter screen', 'A larger hard drive', 'Turning off the firewall'], c: 0,
       why: 'Encryption plus a lock means a thief cannot read the data, even by removing the drive.' }
   ],
-  teacher: {
-    overview: 'Students learn to harden devices by shrinking the attack surface (patching, removing extras, changing defaults, least privilege, host firewalls), protect data with encryption, screen locks, backups and remote wipe, and manage many devices with endpoint protection, allow listing and MDM.',
-    objectives: ['Define attack surface and hardening.', 'Audit a device and list settings to fix.', 'Explain full-disk encryption, the 3-2-1 backup rule and remote wipe.', 'Choose protections for laptops, phones and IoT devices.'],
-    skills: [['Mitigate risk', 'harden devices and choose protections'], ['Analyze risk', 'audit settings for weaknesses'], ['Detect attacks', 'know which tools watch devices for malware']],
-    csta: ['3A-NI-06', '3A-NI-07', '3B-NI-04'], cte: ['A5.3', 'A5.2', '2.6'],
-    wida: ['give recommendations with should and because', 'compare two devices using comparative words', 'explain a process in order with sequence words'],
-    warmup: { title: 'Lost phone', scene: { paper: 'You leave your phone on the bus.\nIt has no screen lock.\nWhat could a stranger see or do?' },
-      prompt: 'List three things a stranger could do. What one setting would have helped most?', reveal: 'Read messages, log in to apps, see photos, reset passwords. A screen lock (plus encryption and remote wipe) protects the data.' },
-    teach: [
-      { kicker: 'Mitigate risk', title: 'Hardening', cards: [['Patch', 'Turn on automatic updates'], ['Remove extras', 'Fewer apps and services'], ['Defaults', 'Change passwords and settings'], ['Least privilege', 'Standard account daily']], note: 'Attack surface = all the doors. Hardening closes doors.' },
-      { kicker: 'Protect data', title: 'If the device is lost or locked', cards: [['Encryption', 'Unreadable without the key'], ['Screen lock', 'Short timeout + PIN/biometric'], ['3-2-1 backups', '3 copies, 2 media, 1 offsite'], ['Remote wipe', 'Erase a lost device']], note: 'Ask: who backs up their phone? Where?' },
-      { kicker: 'At scale', title: 'Managing many devices', cards: [['Endpoint protection', 'Scans for malware'], ['EDR', 'Watches behavior, can isolate'], ['Allow listing', 'Only approved apps run'], ['MDM', 'Push settings to thousands of devices']], note: 'Schools use MDM for Chromebooks and iPads.' }
-    ],
-    guided: { title: 'Fix the device', items: [['Screen lock: never', 'Set a 5-minute lock with a PIN'], ['Daily account: admin', 'Use a standard account'], ['Updates: off', 'Turn on automatic updates'], ['Camera password: admin', 'Change to a long unique password']] },
-    misconceptions: ['"Antivirus alone keeps me safe." Hardening, patching and backups are just as important.', '"Encryption slows everything down so much it is not worth it." Modern devices encrypt with little slowdown.', '"Backups on the same computer are enough." Ransomware or theft takes them too; keep one offsite or offline.'],
-    career: 'Endpoint and systems administrators harden and manage thousands of devices with MDM and EDR tools.',
-    exit: { scene: { paper: 'A teacher\'s laptop: admin account, no screen lock, no encryption, updates off, and a "free PDF converter" from an unknown site.' }, qs: ['Name three fixes.', 'Which fix protects the data if the laptop is stolen?'], a: 'Standard account, screen lock, encryption, updates on, remove the unknown app · full-disk encryption (with a screen lock).' },
-    classwork: {
-      A: { title: 'Device audit', skill: 'Analyze risk · Mitigate risk', instr: 'For each setting, write OK or Fix, and what to do.', cols: ['Setting', 'OK or Fix?', 'What to do'],
-        rows: [['Automatic updates: off', 'Fix', 'Turn on automatic updates'], ['Daily account: standard', 'OK', 'Keep it'], ['Disk encryption: off', 'Fix', 'Turn on BitLocker / FileVault'], ['Screen lock: never', 'Fix', 'Lock after a few minutes with a PIN'], ['Backups: weekly to cloud + external drive', 'OK', 'Test a restore sometimes']] },
-      B: { title: 'Harden the classroom', skill: 'Mitigate risk', scene: { paper: 'Room 204 devices:\n· 30 student Chromebooks (no MDM, students can install anything)\n· Teacher laptop (admin account, never updated)\n· Smart TV (default password, on the staff network)\n· Document camera (firmware from 2019)\n· No backups of the teacher\'s files' },
-        qs: [['List four problems in Room 204.', 4, 'No MDM / students install anything; teacher uses admin and never updates; smart TV default password on the staff network; old document camera firmware; no backups.'], ['Write a hardening plan with at least four steps.', 4, 'Enroll Chromebooks in MDM with allow listing; give the teacher a standard account and turn on updates; change the TV password and move it to an IoT network; update camera firmware; set up 3-2-1 backups.']] },
-      C: { title: 'Pick the protection', skill: 'Mitigate risk', instr: 'Write the best protection for each problem.',
-        items: [['A phone might be lost on a field trip.', 'Screen lock + encryption + remote wipe (MDM).'], ['Ransomware could lock the office files.', '3-2-1 backups with an offline or offsite copy, tested regularly.'], ['Students keep installing games on lab computers.', 'Standard accounts and application allow listing.']] },
-      D: [
-        { q: 'All the ways an attacker could get into a device is called the…', a: ['Attack surface', 'Firewall', 'Hash', 'Backup'], c: 0 },
-        { q: 'Which protects a stolen laptop\'s data?', a: ['Full-disk encryption', 'A bigger screen', 'More games', 'An admin account'], c: 0 },
-        { q: 'In the 3-2-1 rule, how many copies are offsite?', a: ['1', '2', '3', '0'], c: 0 },
-        { q: 'A tool that manages settings on thousands of school tablets is…', a: ['MDM', 'DNS', 'A DMZ', 'A keylogger'], c: 0 }
-      ],
-      reflect: ['Why is removing software you do not use a security step?', 'Every app can have vulnerabilities. Fewer apps means fewer ways for attackers to get in and fewer things to patch.'],
-      E: { pics: [['🔒 A lock screen protects my…', ['phone', 'shoes', 'lunch'], 0], ['💾 An extra copy of my files is a…', ['backup', 'virus', 'port'], 0]],
-        bank: ['update', 'encrypt', 'backup', 'lock'], frames: [['I ___ my laptop every week.', 'update'], ['I ___ my drive so thieves cannot read it.', 'encrypt'], ['I keep a ___ of my files.', 'backup'], ['My screen will ___ after 5 minutes.', 'lock']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"All the ways an attacker could get into a device is called the…","a":["Attack surface","Firewall","Hash","Backup"],"c":0},
+    {"q":"Which protects a stolen laptop's data?","a":["Full-disk encryption","A bigger screen","More games","An admin account"],"c":0},
+    {"q":"In the 3-2-1 rule, how many copies are offsite?","a":["1","2","3","0"],"c":0},
+    {"q":"A tool that manages settings on thousands of school tablets is…","a":["MDM","DNS","A DMZ","A keylogger"],"c":0}
+  ] } }
 });
 
 CY.lesson({
@@ -306,40 +219,11 @@ CY.lesson({
     { t: 'mc', q: 'AP-style: An analyst sees a new administrator account, disabled antivirus and connections to an unknown IP address on a staff laptop. What should happen first?', a: ['Isolate the laptop from the network', 'Ignore it until the end of the week', 'Delete the event logs to save space', 'Give the new account a stronger password'], c: 0,
       why: 'Several IoCs together mean a likely compromise. Contain first, then investigate.' }
   ],
-  teacher: {
-    overview: 'Students recognize indicators of compromise on devices, read event logs and process lists to piece together an attack, learn what EDR does, and practice first response: contain, report, preserve evidence, eradicate and recover.',
-    objectives: ['List common indicators of compromise.', 'Read an event log and put attack clues in order.', 'Explain what EDR and file integrity checks do.', 'Choose first response steps and explain why containment comes first.'],
-    skills: [['Detect attacks', 'find IoCs in logs and device behavior'], ['Analyze evidence', 'build a timeline from clues'], ['Mitigate risk', 'contain and recover from an attack']],
-    csta: ['3A-NI-05', '3B-DA-05', '3A-NI-06'], cte: ['A5.2', 'A5.3', '8.8'],
-    wida: ['describe a timeline using sequence words', 'explain evidence using because and so', 'give instructions in order for a response plan'],
-    warmup: { title: 'Something is wrong', scene: { paper: 'Your computer suddenly:\n· is very slow\n· has a new toolbar you never installed\n· shows "Antivirus is off"' },
-      prompt: 'What do you think happened? What would you do first?', reveal: 'These are indicators of compromise. First: disconnect from the network and tell IT. Do not keep using it or try to "fix" it yourself.' },
-    teach: [
-      { kicker: 'Detect attacks', title: 'Indicators of compromise', cards: [['Security off', 'Antivirus or firewall disabled'], ['Unknown things', 'Programs, extensions, startup items'], ['New accounts', 'Admins nobody created'], ['Strange traffic', 'Connections to unknown addresses']], note: 'One clue might be nothing; several together tell a story.' },
-      { kicker: 'Analyze evidence', title: 'Where to look', cards: [['Event logs', 'Logins, installs, services'], ['Processes', 'What is running and using CPU'], ['Startup / tasks', 'Persistence'], ['EDR', 'Behavior alerts, isolation']], note: 'Walk through the Learn page log as a class and build the timeline.' },
-      { kicker: 'Respond', title: 'First response', cards: [['Contain', 'Disconnect from the network'], ['Report + preserve', 'Tell IT, keep the logs'], ['Eradicate', 'Remove malware / reimage'], ['Recover', 'Clean backups, new passwords, patch']], note: 'Students should never try to remove malware on school devices themselves; they report it.' }
-    ],
-    guided: { title: 'IoC or normal?', items: [['Antivirus turned off by itself', 'IoC'], ['Scheduled Windows update', 'Normal'], ['New admin account "support_adm"', 'IoC'], ['Process "svch0st.exe" at 100% CPU', 'IoC']] },
-    misconceptions: ['"Restart it and the malware is gone." Malware uses persistence to come back.', '"Wipe it right away." Contain and preserve evidence first, so the cause can be found and fixed.', '"Slow means hacked." Slowness alone can be normal; look for several IoCs together.'],
-    career: 'Incident responders and digital forensics analysts collect evidence from compromised devices, build timelines and guide recovery.',
-    exit: { scene: { log: ['09:00 Software installed "Game Booster" (unknown)', '09:01 Service stopped  Antivirus', '09:03 Startup item added  gb_update.exe'] }, qs: ['Name two indicators of compromise.', 'What is the first response step?'], a: 'Unknown software, antivirus stopped, new startup item (persistence) · contain: disconnect the device from the network and report it.' },
-    classwork: {
-      A: { title: 'IoC checklist', skill: 'Detect attacks', instr: 'Write IoC or Normal, and explain why.', cols: ['What you see', 'IoC or Normal?', 'Why'],
-        rows: [['Antivirus disabled, nobody turned it off', 'IoC', 'Malware often turns off security tools'], ['Chrome updated overnight', 'Normal', 'Automatic updates are expected'], ['New admin account "it_helper"', 'IoC', 'Attackers create accounts to keep access'], ['Files now end in ".crypt"', 'IoC', 'Sign of ransomware'], ['Login from your laptop at school', 'Normal', 'Expected place and device']] },
-      B: { title: 'Build the timeline', skill: 'Analyze evidence · Detect attacks', scene: { log: ['TIME   EVENT', '10:42  Email attachment opened: "Field_Trip_Form.docm" (user: rbaker)', '10:43  Process started: powershell.exe (hidden window)', '10:44  Service stopped: Antivirus real-time protection', '10:45  Scheduled task created: "Updater" runs at every logon', '10:47  Outbound connection: 203.0.113.66:443 (every 60 seconds)', '11:30  Files renamed: *.docx -> *.docx.locked'] },
-        qs: [['Explain what happened, step by step, using the log.', 4, 'A macro document was opened, it ran hidden PowerShell, turned off antivirus, created a scheduled task (persistence), beaconed to 203.0.113.66, then encrypted files (ransomware).'], ['What should the response team do first, and what next?', 3, 'First contain: disconnect the laptop. Then report, preserve the logs, reimage the device, restore files from clean backups, change rbaker\'s passwords, block the address and the macro attachments.']] },
-      C: { title: 'Response steps', skill: 'Mitigate risk', instr: 'Write which response step each action is (contain, eradicate or recover), and why it matters.',
-        items: [['Turn off the laptop\'s Wi-Fi.', 'Contain: stops spreading and data theft.'], ['Reimage the laptop.', 'Eradicate: removes hidden malware and persistence.'], ['Restore files from last night\'s offline backup.', 'Recover: gets work back without paying a ransom.']] },
-      D: [
-        { q: 'Evidence that a device may be hacked is called…', a: ['An indicator of compromise', 'A patch', 'A firewall rule', 'A backup'], c: 0 },
-        { q: 'What is the first response step for an infected computer?', a: ['Disconnect it from the network', 'Pay the ransom', 'Delete the logs', 'Share the files'], c: 0 },
-        { q: 'Malware that adds a startup task so it runs after a restart is using…', a: ['Persistence', 'Encryption', 'MFA', 'Segmentation'], c: 0 },
-        { q: 'Which tool can isolate a device automatically when it sees attack behavior?', a: ['EDR', 'DNS', 'A VLAN', 'A password manager'], c: 0 }
-      ],
-      reflect: ['Why is it important to keep the logs instead of wiping the device right away?', 'Logs show how the attacker got in and what they did, so the hole can be fixed and other devices can be checked.'],
-      E: { pics: [['🔌 First, ___ the device from the network.', ['disconnect', 'decorate', 'download'], 0], ['🚫🛡️ Antivirus turned off by itself is a…', ['warning sign', 'good thing', 'game'], 0]],
-        bank: ['report', 'disconnect', 'log', 'clue'], frames: [['I ___ the laptop from Wi-Fi.', 'disconnect'], ['I ___ the problem to IT.', 'report'], ['The event ___ shows what happened.', 'log'], ['A new admin account is a ___.', 'clue']] }
-    }
-  }
+  teacher: { classwork: { D: [   // teacher kit removed (tools/lessons-split.js); only the review questions stay
+    {"q":"Evidence that a device may be hacked is called…","a":["An indicator of compromise","A patch","A firewall rule","A backup"],"c":0},
+    {"q":"What is the first response step for an infected computer?","a":["Disconnect it from the network","Pay the ransom","Delete the logs","Share the files"],"c":0},
+    {"q":"Malware that adds a startup task so it runs after a restart is using…","a":["Persistence","Encryption","MFA","Segmentation"],"c":0},
+    {"q":"Which tool can isolate a device automatically when it sees attack behavior?","a":["EDR","DNS","A VLAN","A password manager"],"c":0}
+  ] } }
 });
 })(typeof window !== 'undefined' ? window.CY : globalThis.CY);

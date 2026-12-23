@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 2.4 Classwork · Using Programs with Data</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 2.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-2-4-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSP · Lesson 2.4 classwork</span><h1>Using Programs with Data</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> filter</span><span>sort</span><span>transform</span><span>combine</span><span>visualization</span><span>outlier</span><span>iterative</span></div>
+  <h2>Part A · Which step? <span class="pts">Data analysis</span></h2>
+  <p class="instr">Name the step (filter, sort, transform, combine or visualize) and explain.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Task</th><th>Step</th><th>Why</th></tr></thead>
+    <tbody><tr><td>1</td><td>Show only movies rated PG</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Change all times from minutes to hours</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>List teams from most wins to fewest</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Draw a bar chart of votes per candidate</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Join a class list with a library checkout list by student ID</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Trace the program <span class="pts">Code analysis</span></h2>
+  <pre class="logbox" style="">temps ← [72, 95, 88, 101, 90]
+hot ← []
+FOR EACH t IN temps
+{
+   IF (t ≥ 90)
+   {
+      APPEND(hot, t)
+   }
+}
+DISPLAY(hot)</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What does the program display?</p><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Change the program so it displays every temperature converted to Celsius instead. Write the new line inside the loop.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Can this data answer it? <span class="pts">Data analysis</span></h2>
+  <p class="instr">The data has: book title, author, checkout date, return date. Write yes or no and explain.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Which book was checked out most often?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">How long do students usually keep a book?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Did students enjoy the book?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> A program keeps only the songs longer than 3 minutes from a playlist. What is this called?</p><ol type="A"><li>Sorting</li><li>Filtering</li><li>Compressing</li><li>Combining</li></ol></div>
+  <div class="mc"><p><b>12.</b> Which visualization best shows how a city&#39;s population changed from 1950 to 2020?</p><ol type="A"><li>A line graph</li><li>A list of names</li><li>A single number</li><li>A photo of the city</li></ol></div>
+  <div class="mc"><p><b>13.</b> A program multiplies every price in a list by 1.1 to add tax. What kind of processing is this?</p><ol type="A"><li>Filtering</li><li>Transforming</li><li>Sorting</li><li>Cleaning</li></ol></div>
+  <div class="mc"><p><b>14.</b> A data set lists each student&#39;s ID, grade and lunch choice. Which question can it answer?</p><ol type="A"><li>Which lunch is most popular in each grade</li><li>How tall each student is</li><li>Why students choose their lunch</li><li>What students eat at home</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">What question about your school would you like to answer with data? What data would you need?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>filter</b> <span class="es" lang="es">(filtrar)</span></li><li><b>sort</b> <span class="es" lang="es">(ordenar)</span></li><li><b>transform</b> <span class="es" lang="es">(transformar)</span></li><li><b>combine</b> <span class="es" lang="es">(combinar)</span></li><li><b>visualization</b> <span class="es" lang="es">(visualización)</span></li></ol>
+    <ol class="mm" type="a"><li>a chart, graph or map that shows data</li><li>change every value in a data set in the same way</li><li>join data from two or more sources</li><li>keep only the data that meets a condition</li><li>put data in order</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🔍 Keeping only the rows you need is…</p><div class="opts"><span><b>a)</b> filtering</span><span><b>b)</b> sorting</span><span><b>c)</b> binary</span></div></div>
+  <div class="mc"><p><b>16.</b> 📈 A line graph is best for change over…</p><div class="opts"><span><b>a)</b> time</span><span><b>b)</b> color</span><span><b>c)</b> names</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>filter</span><span>sort</span><span>chart</span><span>question</span></div>
+  <p class="frame"><b>17.</b> I <span class="gap"></span> the data to keep only grade 9.</p>
+  <p class="frame"><b>18.</b> I <span class="gap"></span> the scores from high to low.</p>
+  <p class="frame"><b>19.</b> A <span class="gap"></span> helps people see patterns.</p>
+  <p class="frame"><b>20.</b> Each answer can lead to a new <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-2-4-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

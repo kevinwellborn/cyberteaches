@@ -13,7 +13,15 @@
     var l = document.createElement('link'); l.id = 'ctai-css'; l.rel = 'stylesheet'; l.href = '/assets/ai/ai.css?v=3';
     document.head.appendChild(l);
   }
-  function on() { return ON || /[?&]ai=1/.test(location.search); }
+  // The teacher can turn AI helpers off for a class; a student in that class gets this flag (academy/cloud.js, classAI).
+  function classOff() { try { return !!localStorage.getItem('ct-ai-off'); } catch (e) { return false; } }
+  if (classOff()) document.documentElement.classList.add('ctai-off');
+  if (!document.getElementById('ctai-off-css')) {
+    var st = document.createElement('style'); st.id = 'ctai-off-css';
+    st.textContent = 'html.ctai-off [class^="ctai-"],html.ctai-off [class*=" ctai-"]{display:none!important}';
+    document.head.appendChild(st);
+  }
+  function on() { return !classOff() && (ON || /[?&]ai=1/.test(location.search)); }
   function visitor() {
     var k = 'cyberteaches:help:id'; // same id as the help chat, so limits are per browser
     try {
@@ -24,6 +32,7 @@
   }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function ask(tool, fields, done) {
+    if (classOff()) return done('Your teacher turned off the AI helpers for your class.');
     var body = {tool: tool, visitor: visitor()};
     for (var k in fields) body[k] = fields[k];
     var x = new XMLHttpRequest();

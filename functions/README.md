@@ -1,12 +1,13 @@
 # Teacher access emails
 
-Three emails from two Cloud Functions in `index.js` (email text in `emails.js`):
+Four emails from three Cloud Functions in `index.js` (email text in `emails.js`):
 
 | When | Who gets the email |
 | --- | --- |
 | A teacher sends "Request teacher access" (a new `teachers/{uid}` doc) | Kevin (`ADMIN_EMAIL`), with the name, school, school website, email, the school checks below, and a link to the Admin panel. Reply goes to the teacher. |
 | Right after the request | The teacher: "We got your request, and we approve it once we verify your application." |
 | Kevin clicks **Approve** on the Admin panel (status changes to `approved`) | The teacher, with a "Sign in to CyberTeaches" button. Sent once; Reject and Remove send nothing. |
+| Someone sends the CTE pilot form (`/cte/#pilot`) or the contact form (`/about/#contact`); both add a `pilotRequests` doc (`pilotRequestAlert`) | Kevin, with every field from the form and a link to the Admin panel. Reply goes to the sender. No "we got it" email: these forms need no sign-in, so the address is unchecked. At most 40 a day (`mailUsage/pilot_<date>`); every entry still shows on the Admin panel. |
 
 Mail is sent from Kevin's Gmail (kevinwellborn714@gmail.com) with a Gmail **app password** stored in Google Secret Manager
 as `GMAIL_APP_PASSWORD`. The password is never in this repo.
@@ -181,3 +182,30 @@ Then set `var ON = true` in `assets/ai/ai.js`.
 - Emulator: as for the help chat, and add `LEARN_DATA_BASE=http://127.0.0.1:8090/assets/ai/` to `functions/.env.local`.
   In the page, run `localStorage.setItem('cyberteaches:aiEndpoint','http://127.0.0.1:5001/demo-cyberteaches/us-central1/learnHelp')`
   and open the exam with `?ai=1`.
+
+## Student logins (no stored passwords)
+
+`studentLogin` sets a new password for a teacher-made student login, or removes one, on the server. The site no longer keeps student passwords: the teacher sees a new password once on the Teacher Dashboard (to print cards), and "New password" makes another. Only the class's teacher (or the admin) can call it, and only for that class's `@students.cyberteaches.com` accounts.
+
+It also removes passwords that older versions saved in `classes/{code}/logins`: for one class when its teacher opens Student logins, and for every class the first time the admin opens the Teacher Dashboard.
+
+Turn it on, in this order (before the site change goes live):
+
+1. `firebase deploy --only functions --project cyberteaches-c7316 --account kevinwellborn714@gmail.com`
+2. `firebase deploy --only firestore:rules --project cyberteaches-c7316 --account kevinwellborn714@gmail.com` (the rules now refuse a `password` field on logins)
+3. Merge the site change, then open the Teacher Dashboard once as the admin.
+
+## AI helpers switch per class
+
+`classes/{code}.aiOff = true` (the "AI helpers for this class" box on the Teacher Dashboard) hides every AI helper and the help chat for students in that class, and `learnHelp` refuses AI grading for that class. No deploy is needed for the switch itself; the grading check ships with the functions deploy above.
+
+## Final exams graded on the server (`gradeFinal`)
+
+The AP Cybersecurity Classroom Edition Semester 1 Final (`#F1`, review key `ucyf1`) has no answers on the page. Part A is
+graded by `gradeFinal` (no AI): the page saves the student's answers (`review.ucyf1.answers.mc`, `answers.kv = 2`), then sends
+`{idToken, exam: 'cyf1'}`; the function grades that try once and writes `score`, `missed`, `best`, `graded` on `users/{uid}`
+and the class roster row. The class's teacher can send `{idToken, exam, code}` to score every turned-in try that is still
+unscored. At most 3 graded tries per student a day (`finalLimits/`, no client access).
+Part B's scoring points are not in `assets/ai/reviews.json` either: `learnHelp` (tool `written`) merges them from the key.
+The key is `functions/final-keys/cyf1.enc.json` (encrypted with the answer-key secret, read from Firestore
+`config/answerKey.secret`), written by `node tools/apcyber/final-build.js`. A changed key needs a functions deploy.

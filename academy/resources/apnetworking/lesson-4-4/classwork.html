@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP Networking Lesson 4.4 Classwork · Routing Across the Internet</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#0E7C86;--lv-ink:#FFFFFF;--lv-soft:#DDF1F2;--accent:#0E7C86;--accent-soft:#DDF1F2">
+<div class="toolbar">
+  <a class="btn" href="../">← AP Networking resources</a><span class="label">Classroom Edition · Lesson 4.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-4-4-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP Networking · Lesson 4.4 classwork</span><h1>Routing Across the Internet</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> hop</span><span>NAT</span><span>public IP address</span><span>next hop</span><span>metric</span><span>default route</span><span>dynamic routing</span><span>traceroute</span></div>
+  <h2>Part A · Choose the route <span class="pts">Analyze</span></h2>
+  <p class="instr">Routing table: 10.8.0.0/16 via 172.16.0.2 (metric 20); 10.8.0.0/16 via 172.16.0.6 (metric 110); 192.168.40.0/24 via 172.16.0.10 (metric 5); 0.0.0.0/0 via 203.0.113.1 (metric 1).</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Destination</th><th>Next hop</th><th>Why</th></tr></thead>
+    <tbody><tr><td>1</td><td>10.8.9.1</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>192.168.40.77</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>8.8.4.4</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>10.8.200.5 (after the 172.16.0.2 link fails)</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>192.168.41.5</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · A payment&#39;s journey <span class="pts">Analyze</span></h2>
+  <pre class="logbox" style="">Command Prompt
+C:\&gt; tracert pay.example-processor.com
+ 1     1 ms     1 ms     2 ms  192.168.20.1
+ 2     8 ms     9 ms     8 ms  198.51.100.1
+ 3   210 ms   205 ms   215 ms  198.51.100.45
+ 4   212 ms   208 ms   214 ms  203.0.113.2
+ 5   209 ms   211 ms   213 ms  203.0.113.25</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Where does the delay start? Use the output.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Who most likely owns the hop where the delay starts, and who should the store contact?</p><div class="ln"></div><div class="ln"></div></div></div></div><div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Explain why the processor sees the store as one address.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Correct the statement <span class="pts">Explain</span></h2>
+  <p class="instr">Each statement is wrong. Correct it.</p>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">&quot;Routers choose the highest metric.&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">&quot;BGP is used inside a small office to count hops.&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">11</span><div class="task"><div class="lines"><p style="margin:0 0 6px">&quot;NAT gives each laptop its own public address.&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>12.</b> Which route does a router prefer?</p><ol type="A"><li>Highest metric</li><li>Lowest metric</li><li>Newest route</li><li>Longest route</li></ol></div>
+  <div class="mc"><p><b>13.</b> What is 0.0.0.0/0?</p><ol type="A"><li>A broadcast address</li><li>The default route</li><li>A private network</li><li>A MAC address</li></ol></div>
+  <div class="mc"><p><b>14.</b> Which protocol uses hop count?</p><ol type="A"><li>RIP</li><li>OSPF</li><li>BGP</li><li>IS-IS</li></ol></div>
+  <div class="mc"><p><b>15.</b> In traceroute output, what does * * * mean?</p><ol type="A"><li>A very fast reply</li><li>No reply from that hop</li><li>The destination was reached</li><li>A NAT address</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Think about how a map app reroutes you around traffic. How is that like dynamic routing? How is it different?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>hop</b> <span class="es" lang="es">(salto)</span></li><li><b>NAT</b> <span class="es" lang="es">(NAT (traducción de direcciones))</span></li><li><b>public IP address</b> <span class="es" lang="es">(dirección IP pública)</span></li><li><b>next hop</b> <span class="es" lang="es">(siguiente salto)</span></li><li><b>metric</b> <span class="es" lang="es">(métrica)</span></li></ol>
+    <ol class="mm" type="a"><li>the cost of a route; the lowest metric wins</li><li>an address that can be reached on the internet</li><li>the next router a packet is sent to</li><li>one forward from one router to the next</li><li>Network Address Translation: many private addresses share one public address</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>16.</b> 🦘 One forward from router to router is a…</p><div class="opts"><span><b>a)</b> hop</span><span><b>b)</b> port</span><span><b>c)</b> frame</span></div></div>
+  <div class="mc"><p><b>17.</b> 🏷️ Many private addresses share one public address with…</p><div class="opts"><span><b>a)</b> NAT</span><span><b>b)</b> DNS</span><span><b>c)</b> SSH</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>hop</span><span>metric</span><span>NAT</span><span>traceroute</span></div>
+  <p class="frame"><b>18.</b> The lowest <span class="gap"></span> wins.</p>
+  <p class="frame"><b>19.</b> <span class="gap"></span> shows every hop on the path.</p>
+  <p class="frame"><b>20.</b> <span class="gap"></span> hides internal addresses.</p>
+  <p class="frame"><b>21.</b> Each router-to-router forward is a <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-4-4-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

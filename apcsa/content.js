@@ -189,14 +189,14 @@ window.AP_UNITS = [
 
 window.AP_LABS = {};
 
-// Leave title empty to hide every book section. Fill in when the AP CS A book is published.
+// Leave title empty to hide every book section.
 window.AP_BOOK = {
-  title: '',
+  title: "Kevin Wellborn's AP® Computer Science A Study Guide",
   author: 'Kevin Wellborn',
-  tagline: '',
-  description: '',
-  buyUrl: '',
-  cover: '',
+  tagline: 'A study guide for all 4 AP CSA units, written to go with these free lessons.',
+  description: '53 topic-by-topic lessons with visual notes and Java code walkthroughs, 675 practice questions with explained answers, a full-length practice exam (42 multiple-choice + 4 free-response questions), and a Java quick reference. Watch the matching video lessons on the CyberTeaches YouTube channel.',
+  buyUrl: 'https://www.amazon.com/dp/B0HSFF7QNJ?tag=kevinwellborn-20',
+  cover: 'book-cover.jpg',
   chapters: {}
 };
 
@@ -205,12 +205,12 @@ window.AP_VIDEOS = {
   channelUrl: 'https://www.youtube.com/@cyberteaches',
   // Main CyberTeaches video for each topic (newest upload).
   topics: {
-    '1.1': 'yfyUabf1c0A',
-    '1.2': 'DAXGo2MsSzw',
-    '1.3': 'X5TnU42Og_4',
-    '1.4': 'JVZ_c5Rkca0',
-    '1.5': 'rVKMSQm-nEM',
-    '1.6': 'PYLSjDnfs5k'
+    '1.1': 'dFnyu6XmZ5k',
+    '1.2': 'Mncr8A07djA',
+    '1.3': 'jQ_vLGNIxvE',
+    '1.4': 'aoFOvXRW5eQ',
+    '1.5': '9hKQlUgsmBo',
+    '1.6': 'QLZkoWGvOzc'
   },
   // Other CyberTeaches videos for the same topic, shown under the main video.
   more: {

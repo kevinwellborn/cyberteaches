@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 1.6 Classwork · Compound Assignment Operators</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 1.6</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-1-6-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 1.6 classwork</span><h1>Compound Assignment Operators</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> compound assignment operator</span><span>increment</span><span>decrement</span><span>counter</span><span>accumulator</span><span>update</span></div>
+  <h2>Part A · Long form and shortcut <span class="pts">Develop Code</span></h2>
+  <p class="instr">Write the shortcut for each statement.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Long form</th><th>Shortcut</th></tr></thead>
+    <tbody><tr><td>1</td><td>points = points + 25;</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>lives = lives - 1;</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>size = size * 2;</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>seconds = seconds % 60;</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>name = name + &quot;!&quot;;</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Trace the updates <span class="pts">Analyze Code</span></h2>
+  <pre class="logbox" style="">int a = 5;
+int b = 2;
+a *= b;
+b += a;
+a -= 3;
+b /= a;</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Make a trace table for a and b.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What are a and b at the end?</p><div class="ln"></div></div></div></div>
+  <h2>Part C · Counter or accumulator? <span class="pts">Design Code</span></h2>
+  <p class="instr">Write counter or accumulator, and the Java update statement.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Number of students who turned in homework</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Total money raised at a bake sale, adding each sale</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Number of times a button was clicked</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Which statement is the same as x = x * 4;?</p><ol type="A"><li>x =* 4;</li><li>x *= 4;</li><li>x * 4;</li><li>x++4;</li></ol></div>
+  <div class="mc"><p><b>12.</b> If int x = 17; then x %= 5; runs, what is x?</p><ol type="A"><li>2</li><li>3</li><li>3.4</li><li>12</li></ol></div>
+  <div class="mc"><p><b>13.</b> If int y = 11; then y /= 2; runs, what is y?</p><ol type="A"><li>5</li><li>5.5</li><li>6</li><li>22</li></ol></div>
+  <div class="mc"><p><b>14.</b> What is the value of k after int k = 4; k--; k--; k++; runs?</p><ol type="A"><li>2</li><li>3</li><li>4</li><li>5</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Name one thing in your life that works like a counter and one that works like an accumulator.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>compound assignment operator</b> <span class="es" lang="es">(operador de asignación compuesta)</span></li><li><b>increment</b> <span class="es" lang="es">(incrementar)</span></li><li><b>decrement</b> <span class="es" lang="es">(decrementar)</span></li><li><b>counter</b> <span class="es" lang="es">(contador)</span></li><li><b>accumulator</b> <span class="es" lang="es">(acumulador)</span></li></ol>
+    <ol class="mm" type="a"><li>subtract 1 from a variable, written x--</li><li>a variable that keeps a running total, usually updated with +=</li><li>add 1 to a variable, written x++</li><li>an operator like += that does math and assignment in one step</li><li>a variable that keeps count, usually updated with ++</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> ➕ x += 3 means…</p><div class="opts"><span><b>a)</b> add 3 to x</span><span><b>b)</b> x is 3</span><span><b>c)</b> compare x to 3</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔢 count++ means…</p><div class="opts"><span><b>a)</b> add 1 to count</span><span><b>b)</b> count is positive</span><span><b>c)</b> double count</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>increment</span><span>decrement</span><span>counter</span><span>total</span></div>
+  <p class="frame"><b>17.</b> x++ is an <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> x-- is a <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> A <span class="gap"></span> counts how many times something happens.</p>
+  <p class="frame"><b>20.</b> An accumulator keeps a running <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-1-6-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

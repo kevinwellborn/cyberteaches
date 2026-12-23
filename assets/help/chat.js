@@ -3,6 +3,13 @@
 // The conversation stays in this browser tab only (sessionStorage). Nothing is sent until the visitor asks.
 (function () {
   if (window.top !== window || document.getElementById('cth-btn')) return;
+  // A student whose teacher turned AI helpers off for the class gets no AI chat (academy/cloud.js sets this flag).
+  try { if (localStorage.getItem('ct-ai-off')) return; } catch (e) {}
+  if (!document.getElementById('cth-off-css')) {
+    var st = document.createElement('style'); st.id = 'cth-off-css';
+    st.textContent = 'html.ctai-off .cth-btn,html.ctai-off .cth-panel{display:none!important}';
+    document.head.appendChild(st);
+  }
   var ENDPOINT = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/helpChat';
   try { var dev = localStorage.getItem('cyberteaches:helpEndpoint'); if (dev && /^http:\/\/(localhost|127\.0\.0\.1)[:/]/.test(dev)) ENDPOINT = dev; } catch (e) {}
   var KEY = 'cyberteaches:help', MAX = 500;
@@ -52,7 +59,8 @@
       + '<form class="cth-form"><label class="cth-sr" for="cth-q">Your question</label>'
       + '<textarea id="cth-q" rows="1" maxlength="' + MAX + '" placeholder="Type your question"></textarea>'
       + '<button type="submit" class="cth-send" aria-label="Send">&#10148;</button></form>'
-      + '<p class="cth-note">AI answers can be wrong. Please don\'t type your name, email or passwords. <button type="button" class="cth-clear">Start over</button></p>';
+      + '<p class="cth-note">AI answers can be wrong. Please don\'t type your name, email or passwords. <button type="button" class="cth-clear">Start over</button></p>'
+      + '<p class="cth-note cth-human">Need a person? <a href="/about/?topic=general#contact">Contact CyberTeaches</a>.</p>';
     document.body.appendChild(panel);
     list = panel.querySelector('.cth-list'); form = panel.querySelector('form'); box = panel.querySelector('textarea'); sendBtn = panel.querySelector('.cth-send');
     panel.querySelector('.cth-x').addEventListener('click', close);
@@ -102,7 +110,7 @@
       .catch(function () { return ''; })
       .then(function (reply) {
         clearTimeout(timer); wait.remove(); busy = false; sendBtn.disabled = false;
-        if (!reply) { bubble('assistant cth-err', '<p>Sorry, the help chat could not be reached. Check your connection and try again, or use the <a href="/about/#contact">contact form</a>.</p>'); return; }
+        if (!reply) { bubble('assistant cth-err', '<p>Sorry, the help chat could not be reached. Check your connection and try again, or <a href="/about/?topic=support#contact">contact CyberTeaches with the contact form</a>.</p>'); return; }
         var m = load(); m.push({role: 'assistant', text: reply}); save(m);
         bubble('assistant', format(reply));
         box.focus();

@@ -7,6 +7,16 @@
     enabled: !!cfg, ready: false, user: null, profile: null, error: null,
     onChange(fn){ listeners.push(fn); fn(Cloud) }
   };
+  // Teacher redo for a quiz or study guide (classes/{code}.redo['{uid}_{key}']): '{tries}:{mode}' opens it again while the student's
+  // saved tries still equal {tries}; 'a{time}:new' (the ↺ Reopen button, for a cell with no score) while the saved entry is older
+  // than {time}. Either way it works once: the next turn-in raises tries and has a newer time.
+  Cloud.redoMatch = (redo, r) => {
+    if(redo == null || !r) return false;
+    const t = String(redo).split(':')[0];
+    if(t[0] !== 'a') return +t === r.tries;
+    const at = r.at ? (r.at.toMillis ? r.at.toMillis() : r.at.seconds != null ? r.at.seconds * 1000 : +new Date(r.at)) : 0;
+    return at < +t.slice(1);
+  };
   if(!cfg) return;
 
   const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
@@ -40,11 +50,27 @@
           Cloud.profileFailed = !Cloud.profile;
           if(Cloud.profile && Cloud.profile.classCode) rememberClass(u.uid, Cloud.profile);
           if(!Cloud.profile) Cloud.profile = {...recallClass(u.uid)};
-        }
+          await classAI(u, Cloud.profile.classCode);
+          if(!Cloud.profileFailed) syncReviews(u, Cloud.profile);   // in the background; the page doesn't wait
+        } else classAI(null);
         Cloud.ready = true; emit();
       });
     })
     .catch(e => { console.error('Sign-in is unavailable', e); Cloud.enabled = false; Cloud.ready = true; emit() });
+
+  // The teacher's "AI helpers" switch (classes/{code}.aiOff). A student in a class with AI turned off gets the flag
+  // localStorage 'ct-ai-off', which assets/ai/ai.js and assets/help/chat.js read on every page, even pages without sign-in.
+  async function classAI(u, code){
+    let off = false;
+    if(u && code && isStudentAcct(u)){
+      try { const s = await db.collection('classes').doc(code).get(); off = !!(s.exists && s.data().aiOff) } catch(e){ console.error(e); return }
+    }
+    try { if(off) localStorage.setItem('ct-ai-off', code); else localStorage.removeItem('ct-ai-off') } catch(e){}
+    document.documentElement.classList.toggle('ctai-off', off);
+  }
+  // The admin always sees the AI tools; anyone who joined a class (classCode on their account) follows that class.
+  const isStudentAcct = u => !(u.email && u.email.toLowerCase() === ADMIN_EMAIL);
+  Cloud.setClassAI = (code, off) => db.collection('classes').doc(code).update({aiOff: !!off});
 
   Cloud.signIn = async () => {
     const p = new firebase.auth.GoogleAuthProvider();
@@ -124,7 +150,8 @@
     .onSnapshot(s => cb(s.exists ? s.data() : null), e => { console.error(e); cb(null, e) });
   // notes = the optional "Anything else?" box (special requests, questions). Only sent when filled in.
   // role = 'teacher' or 'parent' (parent or homeschool family; website optional for them).
-  Cloud.requestTeacher = async (name, school, website, notes, role) => {
+  // extra = {subject, grades, state} from the request form (what they teach, or their children's grades, and where).
+  Cloud.requestTeacher = async (name, school, website, notes, role, extra) => {
     const d = {
       name: String(name).trim().slice(0, 60), school: String(school).trim().slice(0, 80), website: String(website || '').trim().slice(0, 120),
       email: Cloud.user.email || '', status: 'pending', requestedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -132,15 +159,46 @@
     const n = String(notes || '').trim().slice(0, 1000);
     if (n) d.notes = n;
     if (role === 'parent') d.role = 'parent';
+    const x = extra || {};
+    const subject = String(x.subject || '').trim().slice(0, 80), state = String(x.state || '').trim().slice(0, 40);
+    const grades = Cloud.GRADES.filter(g => (x.grades || []).includes(g));
+    if (subject) d.subject = subject;
+    if (grades.length) d.grades = grades;
+    if (state) d.state = state;
     const ref = db.collection('teachers').doc(Cloud.user.uid);
     try { return await ref.set(d) }
     catch (e) {
-      // Older Firestore rules don't know "role" yet: send the request anyway, with the role at the start of the note.
-      if (!d.role || e.code !== 'permission-denied') throw e;
-      delete d.role; d.notes = ('[Parent / homeschool] ' + (n || '')).trim().slice(0, 1000);
+      // Older Firestore rules don't know these fields yet: send the request anyway, with them at the start of the note.
+      if (e.code !== 'permission-denied' || !(d.role || d.subject || d.grades || d.state)) throw e;
+      const tag = [d.role ? 'Parent / homeschool' : '', d.subject ? 'Subject: ' + d.subject : '',
+        d.grades ? 'Grades: ' + Cloud.gradesText(d.grades) : '', d.state ? 'State: ' + d.state : ''].filter(Boolean).join(' | ');
+      delete d.role; delete d.subject; delete d.grades; delete d.state;
+      d.notes = ('[' + tag + '] ' + n).trim().slice(0, 1000);
       return ref.set(d);
     }
   };
+  // Grades a teacher can pick on the request form (more than one), in order.
+  Cloud.GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'];
+  // ['6','7','8','10','Adult'] -> "6-8, 10, Adult" (K counts as the grade before 1).
+  Cloud.gradesText = list => {
+    const order = ['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+    const idx = (list || []).map(g => order.indexOf(String(g))).filter(i => i >= 0).sort((a, b) => a - b);
+    const out = [];
+    for (let i = 0; i < idx.length; i++) {
+      let j = i; while (j + 1 < idx.length && idx[j + 1] === idx[j] + 1) j++;
+      out.push(j - i >= 2 ? order[idx[i]] + '-' + order[idx[j]] : j > i ? order[idx[i]] + ', ' + order[idx[j]] : order[idx[i]]);
+      i = j;
+    }
+    if ((list || []).includes('Adult')) out.push('College / adult');
+    return out.join(', ');
+  };
+  // US states (and DC, territories) for the request form, plus a choice for teachers outside the US.
+  Cloud.US_STATES = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado', 'Connecticut', 'Delaware', 'District of Columbia', 'Florida',
+    'Georgia', 'Hawaii', 'Idaho', 'Illinois', 'Indiana', 'Iowa', 'Kansas', 'Kentucky', 'Louisiana', 'Maine', 'Maryland', 'Massachusetts', 'Michigan',
+    'Minnesota', 'Mississippi', 'Missouri', 'Montana', 'Nebraska', 'Nevada', 'New Hampshire', 'New Jersey', 'New Mexico', 'New York', 'North Carolina',
+    'North Dakota', 'Ohio', 'Oklahoma', 'Oregon', 'Pennsylvania', 'Rhode Island', 'South Carolina', 'South Dakota', 'Tennessee', 'Texas', 'Utah',
+    'Vermont', 'Virginia', 'Washington', 'West Virginia', 'Wisconsin', 'Wyoming', 'American Samoa', 'Guam', 'Northern Mariana Islands', 'Puerto Rico',
+    'U.S. Virgin Islands', 'Outside the US'];
   // School website typed on the request form: adds https:// when missing. Returns '' when it isn't a web address.
   Cloud.normalizeSite = v => {
     v = String(v || '').trim(); if(!v) return '';
@@ -245,45 +303,173 @@
   // AP Cybersecurity Classroom Edition (academy/apcyber/): stars per challenge in their own field (cy.stars = {'1.1-3': 3, ...}).
   // The course page batches changes (a save at most every few seconds, and when the page is hidden), so a lesson costs only a few writes.
   // AP Cybersecurity Classroom Edition progress: cy.stars (challenge stars) and cy.reviews (unit review quiz {best, last, tries, at}).
-  Cloud.saveCy = async ({stars, reviews}) => {
+  // ctf = Capture the Flag results {u1: {'c1-1': {p: points, h: 1 if the hint was used, t: time}}} (academy/apcyber/ctf.js).
+  Cloud.saveCy = async ({stars, reviews, ctf}) => {
     if(!Cloud.user) return;
     const uid = Cloud.user.uid, base = who(), cy = reviews ? {stars, reviews} : {stars};
+    if(ctf && Object.keys(ctf).length) cy.ctf = ctf;
     await db.collection('users').doc(uid).set({...base, cy}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
     if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, cy}, {merge: true});
     Cloud.profile = {...Cloud.profile, cy: {...((Cloud.profile || {}).cy || {}), ...cy}};
   };
 
+  // AP CSP Classroom Edition (academy/apcsp/): same shape as AP Cybersecurity, in its own field csp = {stars, reviews}.
+  Cloud.saveCsp = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), csp = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, csp}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, csp}, {merge: true});
+    Cloud.profile = {...Cloud.profile, csp: {...((Cloud.profile || {}).csp || {}), ...csp}};
+  };
+
+  // AI Olympiad Classroom Edition (academy/aiolympiad/): same shape as AP CSP, in its own field aio = {stars, reviews}.
+  Cloud.saveAio = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), aio = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, aio}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, aio}, {merge: true});
+    Cloud.profile = {...Cloud.profile, aio: {...((Cloud.profile || {}).aio || {}), ...aio}};
+  };
+
+  // AI Explorers Classroom Edition (academy/aiexplorers/, middle school AI): same shape, in its own field aix = {stars, reviews}.
+  Cloud.saveAix = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), aix = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, aix}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, aix}, {merge: true});
+    Cloud.profile = {...Cloud.profile, aix: {...((Cloud.profile || {}).aix || {}), ...aix}};
+  };
+
+  // AP Networking Classroom Edition (academy/apnetworking/): same shape as AP CSP, in its own field apn = {stars, reviews}.
+  Cloud.saveApn = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), apn = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, apn}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, apn}, {merge: true});
+    Cloud.profile = {...Cloud.profile, apn: {...((Cloud.profile || {}).apn || {}), ...apn}};
+  };
+
+  // Digital Citizenship Classroom Edition (academy/digcit/, middle school): same shape, in its own field dct = {stars, reviews}.
+  // pals = the student's CyberPals (academy/digcit/pals.js): [{s, c, l, evo, at}], one per finished lesson.
+  Cloud.saveDct = async ({stars, reviews, pals}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), dct = reviews ? {stars, reviews} : {stars};
+    if(pals) dct.pals = pals;
+    await db.collection('users').doc(uid).set({...base, dct}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, dct}, {merge: true});
+    Cloud.profile = {...Cloud.profile, dct: {...((Cloud.profile || {}).dct || {}), ...dct}};
+  };
+
+  // AI Foundations Classroom Edition (academy/aifound/, grades 6-12): same shape, in its own field aif = {stars, reviews}.
+  Cloud.saveAif = async ({stars, reviews}) => {
+    if(!Cloud.user) return;
+    const uid = Cloud.user.uid, base = who(), aif = reviews ? {stars, reviews} : {stars};
+    await db.collection('users').doc(uid).set({...base, aif}, {merge: true});
+    const cc = Cloud.profile && Cloud.profile.classCode;
+    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, aif}, {merge: true});
+    Cloud.profile = {...Cloud.profile, aif: {...((Cloud.profile || {}).aif || {}), ...aif}};
+  };
+
+  // CyberPals Class Quest board (classes/{code}/palBoard/{uid}): a short name and the student's pals as short strings
+  // 'lesson:species:color' (+ ':e' when evolved). Classmates and the teacher read it to add up the class goal.
+  Cloud.savePalBoard = (code, pals) => db.collection('classes').doc(code).collection('palBoard').doc(Cloud.user.uid)
+    .set({name: shortName(who().name), pals, updatedAt: firebase.firestore.FieldValue.serverTimestamp()});
+  Cloud.getPalBoard = code => db.collection('classes').doc(code).collection('palBoard').get().then(s => s.docs.map(d => ({uid: d.id, ...d.data()})));
+
+  // Review and study guide scores go to the student's record AND the class roster row the teacher reads, in ONE commit,
+  // so the student can never have a score that the teacher doesn't see (2026-12-14: some scores reached users/{uid}
+  // but not the roster, or nothing at all, on the school network). If the SDK's commit hasn't finished in 10 seconds
+  // (school filters can hold back its connection), the same two writes go as a plain HTTPS request (Cloud.restUpdate's route).
+  const reviewRest = (uid, cc, base, key, entry) => {
+    const name = p => `projects/${cfg.projectId}/databases/(default)/documents/${p}`;
+    const plain = {...entry}; delete plain.at; delete plain.written;   // at = server time below; written is cleared by replacing the map
+    const one = p => ({update: {name: name(p), fields: {name: toVal(base.name), email: toVal(base.email), review: {mapValue: {fields: {[key]: toVal(plain)}}}}},
+      updateMask: {fieldPaths: ['name', 'email', 'review.' + key]},
+      updateTransforms: [{fieldPath: 'updatedAt', setToServerValue: 'REQUEST_TIME'}, {fieldPath: 'review.' + key + '.at', setToServerValue: 'REQUEST_TIME'}]});
+    return restCall('POST', ':commit', '', {writes: [one('users/' + uid), ...(cc ? [one(`classes/${cc}/students/${uid}`)] : [])]});
+  };
+  const saveReviewKey = async (uid, cc, base, key, entry) => {
+    const b = db.batch(), data = {...base, review: {[key]: entry}};
+    b.set(db.collection('users').doc(uid), data, {merge: true});
+    if(cc) b.set(db.collection('classes').doc(cc).collection('students').doc(uid), data, {merge: true});
+    let timer; const slow = new Promise(r => { timer = setTimeout(() => r('slow'), 10000) });
+    const sdk = b.commit();
+    const first = await Promise.race([sdk.then(() => 'ok'), slow]).finally(() => clearTimeout(timer));
+    if(first === 'ok'){ checkRoster(uid, cc, base, key, entry); return }
+    sdk.catch(e => console.error('SDK review save', e));   // it may still land later: same values, so no harm
+    await reviewRest(uid, cc, base, key, entry);
+    checkRoster(uid, cc, base, key, entry);
+  };
+  // After a save, read the roster row back once (in the background): if the teacher's copy doesn't have this try, write it again.
+  // (2026-12-16: a student's page said "turned in" while the teacher's dashboard showed nothing.)
+  function checkRoster(uid, cc, base, key, entry){
+    if(!cc) return;
+    const ref = db.collection('classes').doc(cc).collection('students').doc(uid);
+    setTimeout(() => ref.get().then(row => { const have = ((row.exists && row.data().review) || {})[key];
+      if(have && (have.tries || 0) >= (entry.tries || 0)) return;
+      console.warn('Score missing on the class roster: sending it again');
+      return ref.set({...base, review: {[key]: entry}}, {merge: true}) }).catch(e => console.error('Roster check', e)), 3000);
+  }
+  // Older saves wrote the student's record first and the roster second, so a dropped connection could leave a score
+  // the teacher can't see. Once per change, copy the student's review scores to their roster row (a deep merge: the
+  // teacher's written-answer grades on the roster stay). Runs when the account loads on any page.
+  const reviewSig = r => JSON.stringify(Object.keys(r).sort().map(k => [k, r[k] && r[k].tries, r[k] && r[k].at && r[k].at.seconds]));
+  async function syncReviews(u, p){
+    const cc = p && p.classCode, r = p && p.review;
+    if(!cc || !r || !Object.keys(r).length || !isStudentAcct(u)) return;
+    const mark = 'ct-revsync-' + u.uid + '-' + cc, sig = reviewSig(r);
+    try { if(localStorage.getItem(mark) === sig) return } catch(e){}
+    const ref = db.collection('classes').doc(cc).collection('students').doc(u.uid);
+    try {
+      const row = await ref.get(), have = (row.exists && row.data().review) || {};
+      const missing = Object.keys(r).filter(k => !have[k] || (have[k].tries || 0) < (r[k].tries || 0));
+      if(missing.length) await ref.set({review: Object.fromEntries(missing.map(k => [k, r[k]]))}, {merge: true});
+      try { localStorage.setItem(mark, sig) } catch(e){}
+    } catch(e){ console.error('Could not copy review scores to the class roster', e) }
+  }
+
   // Unit review quiz scores (academy/review/unit-N/quiz.html), in their own field: review.u1 = {score, total, best, tries, missed, at}.
   // Two writes per quiz check (the student's record and, in a class, the roster row the teacher reads). Returns the saved entry.
   // answers ({questionId: answer}) lets the quiz show the student's own answers again once the teacher shares the right ones.
-  Cloud.saveReview = async (unit, {score, total, missed, answers}) => {
+  Cloud.saveReview = async (unit, {score, total, missed, answers, open}) => {
     if(!Cloud.user) return null;
     const uid = Cloud.user.uid, key = 'u' + unit, prev = ((Cloud.profile || {}).review || {})[key] || {};
     const entry = {score, total, missed: (missed || []).slice(0, 50), best: answers ? score : Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
       at: firebase.firestore.FieldValue.serverTimestamp()};
     if(answers) entry.answers = answers;
+    if(open) entry.open = open;   // how many written questions the quiz showed: the total is then 75 multiple choice + 25 written (academy/score100.js)
+    const away = window.Focus && Focus.data(key); if(away) Object.assign(entry, away);   // "Left page" count (academy/focus.js)
     const base = who();
     // A new turn-in clears the teacher's grade for the written answers (review.uN.written, saved by the learnHelp function).
     const stored = answers ? {...entry, written: firebase.firestore.FieldValue.delete()} : entry;
-    await db.collection('users').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
-    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: stored}}, {merge: true});
+    await saveReviewKey(uid, cc, base, key, stored);
+    if(away) Focus.finish(key);
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };
 
-  // Unit review study guide (academy/review/unit-N/): score out of 100 when every question is answered.
-  // review.g{unit} = {score (latest), first (the score the teacher sees), best, total, tries, at}.
-  Cloud.saveGuide = async (unit, {score, total, reset}) => {
+  // Unit review study guide (academy/review/unit-N/): score out of 100 when every question is answered, or when the student
+  // turns it in early ("Turn in my study guide"; skipped = how many questions were left, they count as 0).
+  // review.g{unit} = {score (latest), first (the score the teacher sees), best, total, tries, skipped, at}.
+  // An early turn-in doesn't fix "first": when the student answers the rest later, the finished score replaces it.
+  Cloud.saveGuide = async (unit, {score, total, reset, skipped}) => {
     if(!Cloud.user) return null;
     const uid = Cloud.user.uid, key = 'g' + unit, prev = ((Cloud.profile || {}).review || {})[key] || {};
-    const entry = {score, total, first: !reset && prev.first != null ? prev.first : score, best: Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
-      at: firebase.firestore.FieldValue.serverTimestamp()};
+    const keepFirst = !reset && prev.first != null && !(prev.skipped > 0);
+    const entry = {score, total, first: keepFirst ? prev.first : score, best: Math.max(score, prev.best || 0), tries: (prev.tries || 0) + 1,
+      skipped: skipped > 0 ? skipped : 0, at: firebase.firestore.FieldValue.serverTimestamp()};
+    const away = window.Focus && Focus.data(key); if(away) Object.assign(entry, away);   // "Left page" count (academy/focus.js)
     const base = who();
-    await db.collection('users').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
     const cc = Cloud.profile && Cloud.profile.classCode;
-    if(cc) await db.collection('classes').doc(cc).collection('students').doc(uid).set({...base, review: {[key]: entry}}, {merge: true});
+    await saveReviewKey(uid, cc, base, key, entry);
+    if(away) Focus.finish(key);
     Cloud.profile = {...Cloud.profile, review: {...((Cloud.profile || {}).review || {}), [key]: {...entry, at: new Date()}}};
     return {...entry, classCode: cc || null};
   };
@@ -356,26 +542,27 @@
       await sdb.collection('classes').doc(cls.code).collection('students').doc(u.uid).set({name, email: '', username, progress: {}, bonus: {}, updatedAt: at});
       return u.uid;
     }, true);
+    // The password is NOT saved: the teacher sees it once on the dashboard (to print cards), then only a new one can be made.
     await db.collection('classes').doc(cls.code).collection('logins').doc(uid).set({
-      name, username, password, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      name, username, createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
     return uid;
   };
-  Cloud.resetStudentPassword = async (code, login, password) => {
-    await asStudent(loginEmail(code, login.username), login.password, u => u.updatePassword(password));
-    await db.collection('classes').doc(code).collection('logins').doc(login.uid).update({password});
+  // New passwords and removals run on the server (functions/index.js, studentLogin), so no password has to be kept.
+  const LOGIN_FN = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/studentLogin';
+  const loginCall = async body => {
+    const idToken = await Cloud.user.getIdToken();
+    const r = await fetch(LOGIN_FN, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({...body, idToken})});
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok || !j.ok) throw Object.assign(new Error(j.error || ('HTTP ' + r.status)), {status: r.status});
+    return j;
   };
-  Cloud.removeStudentLogin = async (code, login) => {
-    await asStudent(loginEmail(code, login.username), login.password, async (u, sdb) => {
-      await sdb.collection('users').doc(u.uid).delete();
-      await u.delete();
-    });
-    await db.collection('classes').doc(code).collection('students').doc(login.uid).delete();
-    await db.collection('classes').doc(code).collection('board').doc(login.uid).delete().catch(() => {});
-    await db.collection('classes').doc(code).collection('pyBoard').doc(login.uid).delete().catch(() => {});
-    await db.collection('classes').doc(code).collection('logins').doc(login.uid).delete();
-  };
+  Cloud.resetStudentPassword = (code, login, password) => loginCall({action: 'reset', code, uid: login.uid, password});
+  Cloud.removeStudentLogin = (code, login) => loginCall({action: 'remove', code, uid: login.uid});
+  // Removes passwords that older versions of the site saved for this class (or, for the admin with no code, every class).
+  Cloud.scrubStoredPasswords = code => loginCall(code ? {action: 'scrub', code} : {action: 'scrubAll'});
 
+  Cloud.setClassCourse = (code, course) => db.collection('classes').doc(code).update({course: course || firebase.firestore.FieldValue.delete()});
   Cloud.archiveClass = (code, archived) => db.collection('classes').doc(code).update({archived: !!archived});
   // Deletes a class for good: its student logins (and their accounts), roster, leaderboard, then the class itself.
   Cloud.deleteClass = async (code, onStep) => {
@@ -395,13 +582,15 @@
     await ref.delete();
   };
 
-  Cloud.createClass = async name => {
+  Cloud.createClass = async (name, course) => {
     const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     for(let attempt = 0; attempt < 3; attempt++){
       let code = ''; for(let i = 0; i < 6; i++) code += ABC[Math.floor(Math.random() * ABC.length)];
       try {
         await db.collection('classes').doc(code).set({
           name, teacherUid: Cloud.user.uid, teacherName: Cloud.user.displayName || '',
+          // course = the one course this class uses (rover, python, apcyber, apcsp, apcsa, apnetworking, aiolympiad, aiexplorers, digcit, aifound); students see only it. Missing = every course (older classes).
+          ...(course ? {course} : {}),
           // New classes start with every lesson locked except Lesson 1 (and the review study guides); the teacher unlocks them on the dashboard.
           locked: typeof UNITS !== 'undefined' ? [...UNITS.filter(u => u.n !== 1).map(u => u.n), ...(typeof REVIEWS !== 'undefined' ? REVIEWS.map(q => q.guideId) : [])] : [],
           createdAt: firebase.firestore.FieldValue.serverTimestamp()

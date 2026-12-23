@@ -7,7 +7,7 @@
   const me = document.currentScript.src, ACADEMY = new URL('../', me).href;   // this file lives in academy/resources/
   const load = src => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s) });
   let cloud = null, secret = null;
-  const ready = () => cloud || (cloud = (window.Cloud ? Promise.resolve() : load(ACADEMY + 'firebase-config.js').then(() => load(ACADEMY + 'cloud.js?v=29')))
+  const ready = () => cloud || (cloud = (window.Cloud ? Promise.resolve() : load(ACADEMY + 'firebase-config.js').then(() => load(ACADEMY + 'cloud.js?v=32')))
     .then(() => new Promise(ok => Cloud.onChange(c => { if (c.ready) ok() }))));
   const fail = msg => { const e = new Error(msg); e.teacher = true; throw e };
   async function getSecret(){

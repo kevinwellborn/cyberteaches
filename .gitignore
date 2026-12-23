@@ -11,3 +11,15 @@ academy/resources/**/classwork-key.docx
 tools/apcyber/keys/
 .tmp-harness/
 functions/.env.local
+# AP CSP Classroom Edition plain answer keys: encrypt with node tools/apcsp/lock.js, commit only answer-key.enc.json
+tools/apcsp/keys/
+# AP Networking Classroom Edition plain answer keys: encrypt with node tools/apnetworking/lock.js, commit only answer-key.enc.json
+tools/apnetworking/keys/
+
+# AP CSA Classroom Edition plain answer keys: encrypt with node tools/apcsa/lock.js, commit only answer-key.enc.json
+tools/apcsa/keys/
+tools/video-backup/.bunny
+# Digital Citizenship Classroom Edition plain answer keys: encrypt with node tools/digcit/lock.js, commit only answer-key.enc.json
+tools/digcit/keys/
+# AI Foundations Classroom Edition plain answer keys: encrypt with node tools/aifound/lock.js, commit only answer-key.enc.json
+tools/aifound/keys/

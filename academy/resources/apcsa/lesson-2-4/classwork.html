@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 2.4 Classwork · Nested if Statements</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 2.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-2-4-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 2.4 classwork</span><h1>Nested if Statements</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> multiway selection</span><span>else if</span><span>nested if</span><span>outer condition</span><span>inner condition</span><span>dangling else</span></div>
+  <h2>Part A · Trace the chain <span class="pts">Analyze Code</span></h2>
+  <p class="instr">Code: if (n &lt; 0) r = &quot;neg&quot;; else if (n == 0) r = &quot;zero&quot;; else if (n &lt; 10) r = &quot;small&quot;; else r = &quot;big&quot;;</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">n</th><th>r</th></tr></thead>
+    <tbody><tr><td>1</td><td>-5</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>0</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>7</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>10</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>99</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Fix the order <span class="pts">Design Code</span></h2>
+  <pre class="logbox" style="">if (speed &gt; 0) { label = &quot;moving&quot;; }
+else if (speed &gt; 60) { label = &quot;fast&quot;; }
+else { label = &quot;stopped&quot;; }</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What label does a speed of 75 get? Why is that wrong?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Rewrite the chain so speeds over 60 get &quot;fast&quot;.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Write the chain <span class="pts">Develop Code</span></h2>
+  <p class="instr">Write an if / else if / else statement.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Battery: 80 or more prints &quot;Full&quot;, 20 or more prints &quot;OK&quot;, otherwise &quot;Low&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Print &quot;Positive&quot;, &quot;Negative&quot; or &quot;Zero&quot; for int n</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Inside if (loggedIn), print &quot;Admin&quot; if isAdmin is true, otherwise &quot;User&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> In an if / else if / else chain, which block runs?</p><ol type="A"><li>Every true block</li><li>The first true block, or else</li><li>The last true block</li><li>All blocks</li></ol></div>
+  <div class="mc"><p><b>12.</b> x is 12. if (x &gt; 10) A; else if (x &gt; 5) B; else C; Which runs?</p><ol type="A"><li>A</li><li>B</li><li>A and B</li><li>C</li></ol></div>
+  <div class="mc"><p><b>13.</b> When is a nested (inner) if checked?</p><ol type="A"><li>Always</li><li>Only when the outer condition is true</li><li>Only when the outer condition is false</li><li>Before the outer if</li></ol></div>
+  <div class="mc"><p><b>14.</b> x is 12. if (x &gt; 10) A; if (x &gt; 5) B; Which run?</p><ol type="A"><li>A only</li><li>B only</li><li>A and B</li><li>Neither</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Describe a rule with three or more choices from a game or sport.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>multiway selection</b> <span class="es" lang="es">(selección múltiple)</span></li><li><b>else if</b> <span class="es" lang="es">(else if)</span></li><li><b>nested if</b> <span class="es" lang="es">(if anidado)</span></li><li><b>outer condition</b> <span class="es" lang="es">(condición externa)</span></li><li><b>inner condition</b> <span class="es" lang="es">(condición interna)</span></li></ol>
+    <ol class="mm" type="a"><li>the condition of the if inside another if</li><li>an if statement inside another if statement</li><li>the condition of the if that contains another if</li><li>choosing one of several paths with if, else if and else</li><li>a branch checked only when every condition above it was false</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🪜 if / else if / else picks…</p><div class="opts"><span><b>a)</b> one path out of many</span><span><b>b)</b> every path</span><span><b>c)</b> no path</span></div></div>
+  <div class="mc"><p><b>16.</b> 📦 An if inside another if is…</p><div class="opts"><span><b>a)</b> nested</span><span><b>b)</b> void</span><span><b>c)</b> static</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>else if</span><span>first</span><span>nested</span><span>order</span></div>
+  <p class="frame"><b>17.</b> Use <span class="gap"></span> for more than two choices.</p>
+  <p class="frame"><b>18.</b> Only the <span class="gap"></span> true block runs.</p>
+  <p class="frame"><b>19.</b> An if inside an if is <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> The <span class="gap"></span> of conditions matters.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-2-4-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

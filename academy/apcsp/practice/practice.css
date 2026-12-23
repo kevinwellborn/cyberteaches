@@ -1,0 +1,25 @@
+/* AP CSP "Code it" practice (academy/apcsp/practice/). Builds on ../apcsp.css and ../project/project.css. */
+.pcrumbs a.full{background:var(--good-soft);border-color:#9BD4B5;color:var(--good)}
+.pcrumbs a.on.full{background:var(--navy);color:#fff}
+.mtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin:14px 0 4px}
+.mtab{flex:1 0 150px;text-align:left;background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;gap:2px}
+.mtab span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mtab b{font-size:15px;line-height:1.25}
+.mtab i{font-style:normal;color:var(--gold);letter-spacing:1px}
+.mtab.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.mtab.done{background:var(--good-soft);border-color:#9BD4B5}
+.mission .mhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mstars{color:var(--gold);font-size:22px;letter-spacing:2px}
+.mtask{font-size:17.5px;margin:8px 0 6px}
+.apbox{border:2px dashed var(--line);border-radius:12px;padding:8px 12px;margin:8px 0}
+.apbox summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.apbox pre{margin:8px 0 4px;font:15px/1.5 var(--f-mono);background:var(--panel-2);border-radius:10px;padding:10px 12px;white-space:pre-wrap}
+.fbok,.fbno{border-radius:12px;padding:10px 12px;font-size:15.5px}
+.fbok{background:var(--good-soft);border:2px solid #9BD4B5;color:#0B5E3C}
+.fbno{background:#FFF4E5;border:2px solid #F3C98B;color:#7A4A00}
+.mhelp{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.hint{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--panel-2)}
+.hint summary{cursor:pointer;font-weight:700}
+.hint code{white-space:pre-wrap}
+.hint .codeshot{margin-top:8px;font-size:14px}
+.ide .idecode textarea{min-height:260px}

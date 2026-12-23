@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.8 Classwork · Iteration</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 3.8</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-8-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSP · Lesson 3.8 classwork</span><h1>Iteration</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> iteration</span><span>loop</span><span>REPEAT n TIMES</span><span>REPEAT UNTIL</span><span>infinite loop</span><span>pass</span><span>counter</span></div>
+  <h2>Part A · Trace table <span class="pts">Code analysis</span></h2>
+  <p class="instr">The code is: a ← 2, b ← 0, REPEAT 4 TIMES { b ← b + a; a ← a + 1 }. Fill in the values at the end of each pass.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Pass</th><th>b</th><th>a</th></tr></thead>
+    <tbody><tr><td>1</td><td>1</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>2</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>3</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>4</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Until when? <span class="pts">Code analysis</span></h2>
+  <pre class="logbox" style="">water ← 0
+REPEAT UNTIL (water ≥ 10)
+{
+   water ← water + 4
+}
+DISPLAY(water)</pre>
+  <div class="q"><span class="num">5</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What is displayed, and how many passes does the loop make?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Change the condition to (water = 10). What happens and why?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Which loop? <span class="pts">Algorithms and program development</span></h2>
+  <p class="instr">Choose REPEAT n TIMES or REPEAT UNTIL and explain.</p>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Display a message 7 times.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Keep asking for a password until it is correct.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Move a robot forward until it reaches a wall.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>10.</b> x ← 3; REPEAT 3 TIMES { x ← x + 2 }. What is x?</p><ol type="A"><li>5</li><li>6</li><li>9</li><li>11</li></ol></div>
+  <div class="mc"><p><b>11.</b> When does a REPEAT UNTIL loop stop?</p><ol type="A"><li>When its condition becomes true</li><li>When its condition becomes false</li><li>After exactly 10 passes</li><li>It never stops</li></ol></div>
+  <div class="mc"><p><b>12.</b> n ← 1; REPEAT UNTIL (n &gt; 20) { n ← n * 3 }. What is n after the loop?</p><ol type="A"><li>9</li><li>20</li><li>27</li><li>81</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which loop is infinite if k starts at 1?</p><ol type="A"><li>REPEAT UNTIL (k &gt; 8) { k ← k + 2 }</li><li>REPEAT UNTIL (k = 8) { k ← k + 2 }</li><li>REPEAT 8 TIMES { k ← k + 2 }</li><li>REPEAT UNTIL (k ≥ 1) { k ← k + 2 }</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">What is something you repeat every day until a condition is true?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>iteration</b> <span class="es" lang="es">(iteración)</span></li><li><b>loop</b> <span class="es" lang="es">(bucle)</span></li><li><b>REPEAT n TIMES</b> <span class="es" lang="es">(repetir n veces)</span></li><li><b>REPEAT UNTIL</b> <span class="es" lang="es">(repetir hasta)</span></li><li><b>infinite loop</b> <span class="es" lang="es">(bucle infinito)</span></li></ol>
+    <ol class="mm" type="a"><li>code that repeats</li><li>a loop that runs a fixed number of times</li><li>a loop that runs until a condition becomes true</li><li>repeating a block of code</li><li>a loop whose stopping condition never becomes true</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>14.</b> 🔁 Code that repeats is a…</p><div class="opts"><span><b>a)</b> loop</span><span><b>b)</b> string</span><span><b>c)</b> list</span></div></div>
+  <div class="mc"><p><b>15.</b> ♾️ A loop that never stops is…</p><div class="opts"><span><b>a)</b> infinite</span><span><b>b)</b> nested</span><span><b>c)</b> empty</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>loop</span><span>true</span><span>before</span><span>infinite</span></div>
+  <p class="frame"><b>16.</b> A <span class="gap"></span> repeats a block of code.</p>
+  <p class="frame"><b>17.</b> REPEAT UNTIL stops when the condition is <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> The condition is checked <span class="gap"></span> each pass.</p>
+  <p class="frame"><b>19.</b> A loop that never ends is <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-8-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

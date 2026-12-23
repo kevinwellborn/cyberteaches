@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 4.4 Classwork · Array Traversals</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 4.4</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-4-4-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 4.4 classwork</span><h1>Array Traversals</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> traverse</span><span>enhanced for loop</span><span>loop variable</span><span>in bounds</span><span>reverse traversal</span></div>
+  <h2>Part A · Trace it <span class="pts">Analyze Code</span></h2>
+  <p class="instr">a = {6, 2, 9, 4}. Give the output or result.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Loop</th><th>Result</th></tr></thead>
+    <tbody><tr><td>1</td><td>Sum with for-each</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Print in reverse</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Print even indexes</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Count values &gt; 5</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>for-each x = 0; then a[0]</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Change in place <span class="pts">Develop Code</span></h2>
+  <pre class="logbox" style="">int[] scores = {70, 85, 90};
+// add 5 bonus points to every score</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Write the loop.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Why will a for-each loop not work here?</p><div class="ln"></div></div></div></div>
+  <h2>Part C · Write the traversal <span class="pts">Develop Code</span></h2>
+  <p class="instr">Write a loop for each task.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Print every name in String[] names</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Set every element of int[] a to its index</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Print the elements of int[] a backwards</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> for (int i = 0; i &lt; a.length; i++) visits…</p><ol type="A"><li>every index</li><li>all but the last</li><li>one too many</li><li>only index 0</li></ol></div>
+  <div class="mc"><p><b>12.</b> In for (int n : a), n is…</p><ol type="A"><li>an index</li><li>a copy of each element</li><li>the array</li><li>the length</li></ol></div>
+  <div class="mc"><p><b>13.</b> To double each element in place, use…</p><ol type="A"><li>for-each</li><li>an indexed loop</li><li>no loop</li><li>a String</li></ol></div>
+  <div class="mc"><p><b>14.</b> A reverse loop starts at…</p><ol type="A"><li>0</li><li>a.length</li><li>a.length - 1</li><li>1</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">When would you choose an enhanced for loop over an indexed loop?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>traverse</b> <span class="es" lang="es">(recorrer)</span></li><li><b>enhanced for loop</b> <span class="es" lang="es">(bucle for mejorado)</span></li><li><b>loop variable</b> <span class="es" lang="es">(variable del bucle)</span></li><li><b>in bounds</b> <span class="es" lang="es">(dentro de los límites)</span></li><li><b>reverse traversal</b> <span class="es" lang="es">(recorrido inverso)</span></li></ol>
+    <ol class="mm" type="a"><li>visiting elements from last to first</li><li>the variable that holds the current index or element</li><li>an index from 0 to length - 1</li><li>visit each element of a collection</li><li>a loop that visits each element without an index (for-each)</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🚶 Visiting every element is to…</p><div class="opts"><span><b>a)</b> traverse</span><span><b>b)</b> construct</span><span><b>c)</b> cast</span></div></div>
+  <div class="mc"><p><b>16.</b> ➰ for (int n : a) is an…</p><div class="opts"><span><b>a)</b> enhanced for loop</span><span><b>b)</b> if statement</span><span><b>c)</b> array</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>traverse</span><span>index</span><span>copy</span><span>length</span></div>
+  <p class="frame"><b>17.</b> Loops <span class="gap"></span> an array.</p>
+  <p class="frame"><b>18.</b> Changing elements needs an <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> The for-each variable is a <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> Stop before arr.<span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-4-4-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

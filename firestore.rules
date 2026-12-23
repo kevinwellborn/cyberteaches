@@ -18,14 +18,25 @@ service cloud.firestore {
     match /teachers/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'email', 'school', 'website', 'notes', 'role', 'status', 'requestedAt'])
+        && request.resource.data.keys().hasOnly(['name', 'email', 'school', 'website', 'notes', 'role', 'subject', 'grades', 'state', 'status', 'requestedAt'])
         && request.resource.data.status == 'pending'
         && request.resource.data.name is string && request.resource.data.name.size() <= 60
         && request.resource.data.school is string && request.resource.data.school.size() <= 80
         && (!('website' in request.resource.data) || (request.resource.data.website is string && request.resource.data.website.size() <= 120))
         && (!('notes' in request.resource.data) || (request.resource.data.notes is string && request.resource.data.notes.size() <= 1000))
-        && (!('role' in request.resource.data) || request.resource.data.role in ['teacher', 'parent']);
+        && (!('role' in request.resource.data) || request.resource.data.role in ['teacher', 'parent'])
+        // What they teach (or their children's grades), and where: from the request form.
+        && (!('subject' in request.resource.data) || (request.resource.data.subject is string && request.resource.data.subject.size() <= 80))
+        && (!('state' in request.resource.data) || (request.resource.data.state is string && request.resource.data.state.size() <= 40))
+        && (!('grades' in request.resource.data) || (request.resource.data.grades is list && request.resource.data.grades.size() <= 14
+          && request.resource.data.grades.hasOnly(['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'])));
       allow update, delete: if isAdmin();
+    }
+    // Public, counts-only site stats (the home page's "teachers by state" map). Anyone can read; only the admin writes.
+    // Never put names, emails or schools here.
+    match /stats/{doc} {
+      allow read: if true;
+      allow write: if isAdmin();
     }
     // Site settings for approved teachers (the secret that unlocks the answer key). Only the admin writes them.
     match /config/{doc} {
@@ -47,6 +58,8 @@ service cloud.firestore {
         && request.resource.data.teacherUid == request.auth.uid
         && code.matches('^[A-Z0-9]{6}$');
       allow delete: if signedIn() && resource.data.teacherUid == request.auth.uid;
+      // The admin may archive or unarchive any class (for example one whose owner no longer has teacher access). Nothing else changes.
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['archived']);
       // pyUnits = the Python Quest units (2 to 7) the teacher opened for this class. Unit 1 is always open.
       // Only an approved teacher (or the admin) can open units, so a student can't unlock them with their own class.
       allow update: if signedIn() && resource.data.teacherUid == request.auth.uid
@@ -78,6 +91,18 @@ service cloud.firestore {
           && request.resource.data.name is string && request.resource.data.name.size() <= 40
           && request.resource.data.points is int && request.resource.data.points >= 0 && request.resource.data.points <= 500000
           && request.resource.data.solved is int && request.resource.data.solved >= 0 && request.resource.data.solved <= 2000;
+        allow delete: if signedIn() && (request.auth.uid == uid || teacherOf(code));
+      }
+      // CyberPals Class Quest board (Digital Citizenship, academy/digcit/pals.js): a short name and the student's pals as short
+      // strings ('1.1:lockit:red'). Students in the class and its teacher read it to add up the class goal; each student writes only their own row.
+      match /palBoard/{uid} {
+        allow read: if signedIn() && (teacherOf(code)
+          || get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('classCode', '') == code);
+        allow create, update: if signedIn() && request.auth.uid == uid
+          && exists(/databases/$(database)/documents/classes/$(code))
+          && request.resource.data.keys().hasOnly(['name', 'pals', 'updatedAt'])
+          && request.resource.data.name is string && request.resource.data.name.size() <= 40
+          && request.resource.data.pals is list && request.resource.data.pals.size() <= 60;
         allow delete: if signedIn() && (request.auth.uid == uid || teacherOf(code));
       }
       // Leaderboard: a short name, total stars, puzzles solved and today's starting total. Students in the class (and its teacher) can read it;
@@ -337,9 +362,11 @@ service cloud.firestore {
         }
       }
 
-      // Student logins the teacher made (name, username, password). Only the class's teacher can see or change them.
+      // Student logins the teacher made (name, username). Only the class's teacher can see or change them.
+      // Passwords are never stored here (new passwords are set by the studentLogin function), so a write with one is refused.
       match /logins/{uid} {
-        allow read, write: if signedIn() && teacherOf(code);
+        allow read, delete: if signedIn() && teacherOf(code);
+        allow create, update: if signedIn() && teacherOf(code) && !('password' in request.resource.data);
       }
     }
 
@@ -379,6 +406,40 @@ service cloud.firestore {
           && exists(/databases/$(database)/documents/quizzes/$(pin)/players/$(request.auth.uid));
         allow delete: if signedIn() && isHost();
       }
+    }
+
+    // ---- Teacher reviews (academy/reviews.js) ----
+    // One review per teacher (doc id = their uid). Only approved teachers (and parents/homeschools) write their own, from the
+    // Teacher Dashboard; students can't (they are never approved teachers). Every teacher save goes back to 'pending'.
+    // Only the author and the admin can read it. The admin approves, hides or deletes.
+    match /reviews/{uid} {
+      function rv(k, n) { return request.resource.data[k] is string && request.resource.data[k].size() <= n; }
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid && approvedTeacher()
+        && request.resource.data.keys().hasOnly(['rating', 'text', 'name', 'title', 'role', 'school', 'course', 'grades', 'classTaught', 'publish', 'status', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['rating', 'text', 'name', 'publish', 'status', 'updatedAt'])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.rating is int && request.resource.data.rating >= 1 && request.resource.data.rating <= 5
+        && rv('text', 1000) && request.resource.data.text.size() >= 20
+        && rv('name', 60) && request.resource.data.name.size() > 0
+        && (!('role' in request.resource.data) || rv('role', 60))
+        && (!('school' in request.resource.data) || rv('school', 80))
+        && (!('course' in request.resource.data) || rv('course', 20))
+        && (!('title' in request.resource.data) || request.resource.data.title in ['Mr.', 'Ms.', 'Mrs.', 'Dr.', 'Mx.', 'Coach', 'Professor'])
+        && (!('classTaught' in request.resource.data) || rv('classTaught', 80))
+        && (!('grades' in request.resource.data) || (request.resource.data.grades is list && request.resource.data.grades.size() <= 14
+          && request.resource.data.grades.hasOnly(['K', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', 'Adult'])))
+        && request.resource.data.publish is bool
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin();
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+    // Approved reviews shown on the public site (home page and /reviews/). Anyone can read; only the admin publishes.
+    // The author may delete their own (an edited review comes off the site until it is approved again).
+    match /publicReviews/{uid} {
+      allow read: if true;
+      allow create, update: if isAdmin();
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
     }
 
     // CTE pilot requests from cyberteaches.com/cte/. Anyone (signed in or not) can send one; only the admin reads them.

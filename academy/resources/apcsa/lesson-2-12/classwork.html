@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 2.12 Classwork · Informal Run-Time Analysis</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 2.12</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-2-12-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 2.12 classwork</span><h1>Informal Run-Time Analysis</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> statement execution count</span><span>run time</span><span>efficient</span><span>trace</span><span>input size</span></div>
+  <h2>Part A · Count the runs <span class="pts">Analyze Code</span></h2>
+  <p class="instr">How many times does the body run?</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Loop</th><th>Runs</th></tr></thead>
+    <tbody><tr><td>1</td><td>for (i = 0; i &lt; 25; i++)</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>for (i = 0; i &lt; 25; i += 5)</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>for (i = 1; i &lt; 50; i *= 3)</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>for (i &lt; 4) for (j &lt; 9)</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>for (i = 0; i &lt; 6; i++) for (j = 0; j &lt; i; j++)</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Compare two methods <span class="pts">Design Code</span></h2>
+  <pre class="logbox" style="">// Method A
+int sum = 0;
+for (int i = 1; i &lt;= n; i++) sum += i;
+
+// Method B
+int sum = n * (n + 1) / 2;</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">How many additions does A do for n = 1,000? How many calculations does B do?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Which is more efficient and why?</p><div class="ln"></div></div></div></div>
+  <h2>Part C · What happens when n doubles? <span class="pts">Analyze Code</span></h2>
+  <p class="instr">n goes from 50 to 100. Give the old and new counts.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">for (i &lt; n)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">for (i &lt; n) for (j &lt; n)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">for (i = 1; i &lt; n; i *= 2)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> for (int i = 0; i &lt; 40; i += 8) runs…</p><ol type="A"><li>5 times</li><li>8 times</li><li>40 times</li><li>4 times</li></ol></div>
+  <div class="mc"><p><b>12.</b> Nested loops each to 9 run the body…</p><ol type="A"><li>18 times</li><li>81 times</li><li>9 times</li><li>90 times</li></ol></div>
+  <div class="mc"><p><b>13.</b> If n doubles, nested n × n loops run…</p><ol type="A"><li>the same</li><li>twice as much</li><li>four times as much</li><li>half as much</li></ol></div>
+  <div class="mc"><p><b>14.</b> for (int i = 1; i &lt; 32; i *= 2) runs…</p><ol type="A"><li>5 times</li><li>16 times</li><li>32 times</li><li>6 times</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Describe a time you found a faster way to do a repeated task. How many steps did you save?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>statement execution count</b> <span class="es" lang="es">(conteo de ejecuciones)</span></li><li><b>run time</b> <span class="es" lang="es">(tiempo de ejecución)</span></li><li><b>efficient</b> <span class="es" lang="es">(eficiente)</span></li><li><b>trace</b> <span class="es" lang="es">(rastrear)</span></li><li><b>input size</b> <span class="es" lang="es">(tamaño de entrada)</span></li></ol>
+    <ol class="mm" type="a"><li>how long an algorithm takes, often measured by counting steps</li><li>follow code step by step, tracking values</li><li>how much data the algorithm works on, often called n</li><li>the number of times a statement runs</li><li>gets the result with fewer steps</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> ⏱️ Fewer steps for the same result is more…</p><div class="opts"><span><b>a)</b> efficient</span><span><b>b)</b> nested</span><span><b>c)</b> random</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔢 How much data an algorithm handles is its…</p><div class="opts"><span><b>a)</b> input size</span><span><b>b)</b> index</span><span><b>c)</b> scope</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>efficient</span><span>count</span><span>multiply</span><span>quadruples</span></div>
+  <p class="frame"><b>17.</b> Fewer steps means more <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> We <span class="gap"></span> how many times a statement runs.</p>
+  <p class="frame"><b>19.</b> For nested fixed loops, <span class="gap"></span> the counts.</p>
+  <p class="frame"><b>20.</b> For n × n loops, doubling n <span class="gap"></span> the work.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-2-12-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

@@ -435,5 +435,623 @@
     "sample": "To keep the file private, Ana encrypts it with the teacher's public key, and only the teacher's private key can decrypt it. To sign it, Ana uses her own private key, and the teacher checks the signature with Ana's public key. A certificate is important because a trusted certificate authority signs it to prove that the public key really belongs to that person, so an attacker cannot trick Ana into using a fake key."
    }
   }
+ },
+ "cyfguide-1": {
+  "exam": "AP Cybersecurity Classroom Edition, Semester 1 Final Study Guide (Units 1-3)",
+  "course": "AP Cybersecurity",
+  "kind": "written",
+  "context": "A study guide practice question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written practice 1",
+    "prompt": "Jasmine does homework at a busy coffee shop. She sees two networks: \"Daily_Grind\" and \"Daily_Grind_FREE\". Explain two risks of using public Wi-Fi like this, and describe two things Jasmine can do to stay safe.",
+    "points": [
+     "Names one real risk, such as an evil twin (a fake network with a similar name) set up by an attacker",
+     "Names a second, different risk, such as eavesdropping or an on-path attacker reading or changing traffic on an open network",
+     "Gives one good protection, such as asking staff which network is real, or using a trusted VPN",
+     "Gives a second, different protection, such as using only HTTPS sites, turning off auto-join, using her phone hotspot, or not logging in to important accounts"
+    ],
+    "sample": "One risk is an evil twin: \"Daily_Grind_FREE\" could be a fake network an attacker set up to catch people. Another risk is eavesdropping, because other people on an open network could read traffic that is not encrypted. To stay safe, Jasmine can ask the staff which network is real and turn on a trusted VPN. She can also turn off auto-join and use her phone hotspot for important accounts."
+   },
+   "1": {
+    "title": "Written practice 2",
+    "prompt": "A school keeps its grade server in a closet that is usually unlocked. A camera watches the hallway, but no one reviews the video. Identify one vulnerability and one threat in this story. Then recommend one preventive control and one detective control, and say what each one does.",
+    "points": [
+     "Names a vulnerability (a weakness), such as the unlocked closet or the video no one reviews",
+     "Names a threat (someone or something that could cause harm), such as a student or intruder changing grades or stealing the server",
+     "Recommends a fitting preventive control and what it does, such as a lock or badge reader that keeps people out",
+     "Recommends a fitting detective control and what it does, such as reviewed camera video, an access log, or a door alarm that alerts someone"
+    ],
+    "sample": "One vulnerability is that the closet is usually unlocked. One threat is a student or intruder who could change grades or steal the server. A preventive control is a badge lock on the closet, which lets only IT staff in. A detective control is reviewing the camera video and a door alarm, which tells someone when the door opens so they can respond."
+   }
+  }
+ },
+ "cspclass-1": {
+  "exam": "AP CSP Classroom Edition, Unit 1 Review: Creative Development",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A team of four students is building an app that helps classmates find a seat on the school bus. Explain one way that having teammates with different backgrounds could make the app better. Then describe how the team could use pair programming while writing the code.",
+    "points": [
+     "Explains a benefit of diverse perspectives, such as noticing needs of different users, more ideas, or reducing bias",
+     "Gives a concrete example connected to the bus app, such as a student who rides a different bus, uses a wheelchair, or is learning English noticing a problem others would miss",
+     "Describes pair programming correctly: a driver types the code and a navigator reviews and plans, and partners switch roles regularly"
+    ],
+    "sample": "Having teammates with different backgrounds helps because each person notices different problems and ideas, which reduces bias in the app. For example, a student who is learning English might notice that the app needs simple words or another language, and a student who uses a wheelchair might ask for a way to find accessible seats. In pair programming, one student is the driver and types the code while the other is the navigator who reviews each line and plans the next step, and they switch roles every 10 or 15 minutes."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A program should display \"Free shipping\" when an order total is 50 dollars or more. It uses the condition IF (total > 50). Name the kind of error in this program, give a test case that would reveal it, and explain how to fix it.",
+    "points": [
+     "Identifies it as a logic error (the program runs but gives a wrong result)",
+     "Gives the boundary test case of exactly 50 and explains the expected output (\"Free shipping\") versus what happens (no free shipping)",
+     "Explains the fix: change the condition to total >= 50 (total ≥ 50)"
+    ],
+    "sample": "This is a logic error because the program runs without stopping, but it gives the wrong result for one case. A test case that shows it is a total of exactly 50, because the customer should get free shipping but the condition total > 50 is false when total is 50. To fix it, change the condition to total ≥ 50 so that 50 dollars also gets free shipping."
+   }
+  }
+ },
+ "cspclass-2": {
+  "exam": "AP CSP Classroom Edition, Unit 2 Review: Data",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A parking garage uses a 6-bit counter to store how many cars are inside. Explain how many different values the counter can store, and what will happen when car number 64 enters. Then suggest one way to fix the problem.",
+    "points": [
+     "States that 6 bits give 2^6 = 64 different values, 0 to 63",
+     "Explains that 64 does not fit in 6 bits, so an overflow error happens and the stored count is wrong (for example it wraps to 0)",
+     "Gives a reasonable fix, such as using more bits (7 bits store up to 127) for the counter"
+    ],
+    "sample": "With 6 bits the counter can store 64 values, from 0 to 63. When the 64th car enters, an overflow error happens because the number 64 needs 7 bits, so the counter shows a wrong value such as 0. One fix is to use more bits for the counter, for example 8 bits, which can count up to 255."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A streaming company wants to send movies to phones, and a law office wants to store signed contracts. For each one, choose lossless or lossy compression and explain the tradeoff. Then name one piece of metadata each file could have.",
+    "points": [
+     "Chooses lossy for streaming movies and explains the tradeoff: much smaller files and faster streaming, but some quality is lost and the original cannot be restored",
+     "Chooses lossless for contracts and explains that every detail must be restored exactly, even though the file is reduced less",
+     "Names a reasonable piece of metadata for each file, such as the movie length or title and the contract date or author"
+    ],
+    "sample": "The streaming company should use lossy compression because it makes the movie files much smaller so they stream quickly, and losing a little picture quality is acceptable. The law office should use lossless compression because every word and signature must be restored exactly, even though the files will not shrink as much. Metadata for the movie could be its length, and for the contract it could be the date it was signed."
+   }
+  }
+ },
+ "cspclass-3": {
+  "exam": "AP CSP Classroom Edition, Unit 3 Review: Algorithms and Programming",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A list named temps holds the high temperature for each day of a month. Describe an algorithm, in words or pseudocode, that finds how many days were hotter than 90 degrees. Name the variable you use to count, the kind of loop you use, and the condition you check.",
+    "points": [
+     "Starts a counter variable at 0 before the loop",
+     "Uses a loop that visits every element of the list (for example FOR EACH t IN temps)",
+     "Checks the condition t > 90 and adds 1 to the counter when it is true, then displays the counter after the loop"
+    ],
+    "sample": "First I set count to 0. Then I use a FOR EACH loop to visit every temperature t in temps. Inside the loop I check IF (t > 90), and when it is true I set count to count + 1. At the end I display count, which is the number of days hotter than 90 degrees."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A school has a list of 2,000 student ID numbers sorted from smallest to largest. Compare linear search and binary search for finding one ID. Explain how each one works, about how many IDs each checks in the worst case, and what would have to be true about the list for binary search to work.",
+    "points": [
+     "Explains linear search (check each element in order) with a worst case of 2,000 checks",
+     "Explains binary search (check the middle, discard the half that cannot contain the target, repeat) with a worst case of about 11 checks",
+     "States that binary search requires the list to be sorted"
+    ],
+    "sample": "Linear search works by checking each ID in order from the start, and in the worst case it checks all 2,000 IDs. Binary search works by checking the middle ID, throwing away the half that cannot contain the target, and repeating, so in the worst case it checks about 11 IDs because 2 to the power 11 is 2,048. Binary search only works if the list is sorted, which this list is."
+   }
+  }
+ },
+ "cspclass-4": {
+  "exam": "AP CSP Classroom Edition, Unit 4 Review: Computer Systems and Networks",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A video call between two cities keeps working even after a storm cuts one of the cables between them. Explain what fault tolerance is and how the design of the Internet made the call keep working. Then give one cost of building a network this way.",
+    "points": [
+     "Defines fault tolerance as a system continuing to work when part of it fails",
+     "Explains that redundancy (more than one path) lets routers send packets along a different route",
+     "Gives a reasonable cost, such as extra cables, devices or money needed for redundant paths"
+    ],
+    "sample": "Fault tolerance means a system keeps working even when a part of it fails. The call kept working because the Internet is redundant: there is more than one path between the two cities, so routers sent the packets along a different route. One cost is that redundancy needs extra cables and routers, which cost more money to build and maintain."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A program needs to resize 1,000 photos. A student says, \"If I use 4 processors at the same time instead of 1, it will always be exactly 4 times faster.\" Explain what parallel computing is and why the student is not completely right.",
+    "points": [
+     "Defines parallel computing as splitting a program into parts that run at the same time on more than one processor",
+     "Explains that some part of the work is sequential (must run in order, such as loading the list or combining results) and is not sped up",
+     "Concludes that the speedup is limited, so it is less than 4 times"
+    ],
+    "sample": "Parallel computing means breaking a program into smaller parts and running some of them at the same time on more than one processor. The student is not completely right because some steps are sequential, such as reading the list of photos and saving the final report, and those steps take the same time no matter how many processors are used. The total time is the sequential part plus the parallel part, so the program is faster but less than 4 times faster."
+   }
+  }
+ },
+ "cspclass-5": {
+  "exam": "AP CSP Classroom Edition, Unit 5 Review: Impact of Computing",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A city makes a free app that shows the location of every bus in real time. Describe one beneficial effect and one harmful effect of this computing innovation, and explain how the digital divide could affect who gets the benefit.",
+    "points": [
+     "Describes a reasonable beneficial effect (for example riders save time or plan trips better)",
+     "Describes a reasonable harmful effect (for example privacy of driver or rider location data, less help for people at stops, or people depending on the app)",
+     "Explains that people without a smartphone, data plan or reliable Internet cannot use the app, so they do not get the benefit"
+    ],
+    "sample": "One benefit is that riders can see when the bus will come, so they waste less time waiting. One harm is that location data about buses and riders could be collected and used to track people. The digital divide matters because people who do not have a smartphone or a data plan cannot use the app, so the people who may need the bus most could get the least benefit."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A student gets an email that says, \"Your school account will be deleted today. Click this link and type your password to keep it.\" Name this kind of attack, explain how it works, and describe two things the student can do to keep the account safe.",
+    "points": [
+     "Names the attack as phishing",
+     "Explains that it tricks the user into giving personal information such as a password, often with a fake link and a rushed message",
+     "Gives two reasonable protections (for example do not click the link and go to the real site, report the email, use multifactor authentication, use a strong unique password)"
+    ],
+    "sample": "This attack is called phishing. It works by tricking a person into typing personal information, like a password, into a fake page, and it uses a scary deadline so the person does not stop to think. Two ways to stay safe are to not click the link and instead go to the real school site or ask a teacher, and to turn on multifactor authentication so a stolen password alone is not enough."
+   }
+  }
+ },
+ "cspclass-6": {
+  "exam": "AP CSP Classroom Edition, Unit 6 Review: Create Performance Task",
+  "course": "AP Computer Science Principles",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A \"Reading Log\" program stores the minutes read on each day in a list named minutes. A procedure countGoalDays(log, goal) loops through the list and counts the days with at least goal minutes. Describe two calls to countGoalDays that use different arguments. For each call, give the expected result and explain why the two calls give different results.",
+    "points": [
+     "Describes a first call with specific arguments (a list of values and a goal) and its correct expected result",
+     "Describes a second call with different arguments and its correct expected result",
+     "Explains the difference using the condition: a day is counted only when its minutes are greater than or equal to the goal"
+    ],
+    "sample": "First call: countGoalDays([30, 10, 45], 20), which returns 2 because 30 and 45 are at least 20, so the IF is true two times. Second call: countGoalDays([30, 10, 45], 50), which returns 0 because no value is at least 50, so the IF is never true and count stays 0. The results differ because the goal argument changes which days pass the condition."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "In the same Reading Log program, explain how the list minutes manages complexity. Describe what the program would need if it did not use a list, and what would have to change to track 30 days instead of 5.",
+    "points": [
+     "States what the list stores (the minutes read on each day) under one name",
+     "Explains that without the list the program would need a separate variable and separate comparison code for each day",
+     "Explains that with the list the same loop works for 30 days, while without it many variables and statements would have to be added"
+    ],
+    "sample": "The list minutes stores the minutes read on every day under one name. Without it, the program would need a separate variable for each day, such as day1 to day5, and a separate IF statement to check each one. To track 30 days with the list, only the number of inputs changes and the same FOR EACH loop still works, but without the list I would have to add 25 more variables and 25 more IF statements."
+   }
+  }
+ },
+ "apnclass-1": {
+  "exam": "AP Networking Classroom Edition, Unit 1 Review: Managing My Connections",
+  "course": "AP Networking",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A student says their laptop has been very slow for two days. Task Manager shows memory (RAM) at 95% and CPU at 20%, and 14 programs open automatically at startup. A ping to the home router gets fast replies with no lost packets. Using the troubleshooting process, explain the most likely root cause, the solution you would choose, and how you would verify and document the fix.",
+    "points": [
+     "Identifies the root cause as memory filled by too many programs opening at startup, using the 95% memory and startup evidence",
+     "Rules out the network using the fast ping with no lost packets (and/or rules out the CPU at 20%)",
+     "Chooses a solution that fixes the root cause, such as turning off unneeded startup programs (adding RAM if it is still needed)",
+     "Describes verifying (restart and check memory and speed during normal work) and documenting (symptom, evidence, fix, result)"
+    ],
+    "sample": "The most likely root cause is that too many programs open at startup and fill the memory, because Task Manager shows memory at 95% and 14 startup programs, while the CPU is only at 20%. The network is probably not the problem because the ping to the router gets fast replies with no lost packets. I would fix it by turning off the startup programs the student does not need. To verify, I would restart the laptop, check that memory use is much lower, and have the student do their normal work to make sure it stays fast. In my notes I would write the symptom, the Task Manager evidence, which startup programs I turned off, and that the laptop is fast now."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A student uses one short password for every account, connects to any open Wi-Fi network automatically, and never installs updates. Describe two threats this student faces, the possible impact of each, and a control that reduces each threat. Then explain why multifactor authentication would help even if their password is stolen.",
+    "points": [
+     "Names a threat linked to the reused or weak password (guessing or a leaked password used on other accounts) with an impact such as account takeover",
+     "Names a threat linked to auto-joining open Wi-Fi (evil twin or snooping) or to skipping updates (malware using known holes), with an impact",
+     "Gives a matching control for each threat, such as unique passphrases or a password manager, turning off auto-join or using a VPN, and turning on automatic updates",
+     "Explains MFA: a second, different kind of factor (something you have or are) is still needed, so a stolen password alone is not enough"
+    ],
+    "sample": "One threat is that attackers guess the short password or use it after it leaks from one site, which could lead to someone taking over all of the student's accounts. A control is using a long, unique passphrase for every account with a password manager. Another threat is joining an evil twin network, which could lead to an attacker seeing or changing what the student sends. A control is turning off auto-join and using a VPN on public Wi-Fi. MFA helps because the attacker would also need something the student has, like the code on their phone, so the stolen password alone would not let them log in."
+   }
+  }
+ },
+ "apnclass-2": {
+  "exam": "AP Networking Classroom Edition, Unit 2 Review: Managing My Shared Connections",
+  "course": "AP Networking",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "In a family home, no device can load any website. Every laptop has a normal address like 192.168.1.40 and can ping the router at 192.168.1.1, but pings to internet addresses time out. The modem's Online light is blinking orange, and the ISP's outage page shows no outage. Explain where the root cause most likely is, the steps you would take to fix it, and how you would verify and document the fix.",
+    "points": [
+     "Places the root cause between the router and the ISP (the modem or the cables to it), using the failed internet pings and the blinking Online light",
+     "Rules out the devices and the inside of the network (normal addresses, router answers) and rules out an ISP outage (no outage reported)",
+     "Describes a reasonable fix in order: check and reseat the modem cables, then restart the modem first and the router second (not a factory reset)",
+     "Describes verifying (steady Online light, WAN connected, several devices load websites) and documenting (scope, evidence, steps, result)"
+    ],
+    "sample": "The root cause is most likely the modem or the cable between the modem and the wall or the router, because every device fails, pings to the internet time out, and the modem's Online light is blinking orange. I can rule out the laptops and the home network because they have normal addresses and can reach the router, and I can rule out an ISP outage because the outage page shows none. To fix it I would check and reseat the modem's cables, then unplug the modem and router, plug in the modem first, wait for a steady Online light, and then plug in the router. To verify, I would check the router's WAN status says Connected and load websites on several devices. In my notes I would write the scope, the ping and light evidence, the steps I took and the result."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A small office has six staff laptops, an accounting computer with payroll records, a shared printer, two smart TVs in the lobby, a security camera that no longer gets updates, and free Wi-Fi for customers. The router still uses its default admin password. Describe two vulnerabilities and their possible impact, then explain how you would use segmentation and firewall rules to protect the accounting computer.",
+    "points": [
+     "Identifies the default router admin password as a vulnerability with a clear impact (an attacker takes control of the router, changes settings or watches traffic)",
+     "Identifies a second vulnerability, such as the unpatched camera, customers on the same network, or IoT devices, with an impact",
+     "Describes segments based on trust and need: staff and accounting (trusted), IoT (TVs, camera), guest (customers, internet only)",
+     "Gives at least one firewall rule that protects the accounting computer, such as denying the guest and IoT segments from reaching the staff segment, plus default deny inbound"
+    ],
+    "sample": "One vulnerability is the default admin password on the router, which could lead to an attacker logging in, taking control of the router and changing its settings. Another is the security camera that no longer gets updates, which could be taken over and used to attack other devices on the network. I would group the devices into a staff segment for the laptops, printer and accounting computer, an IoT segment for the smart TVs and camera, and a guest segment for customers with internet only and client isolation. A firewall rule I would add is to deny all traffic from the guest and IoT segments to the staff segment, because then an infected camera or a customer's phone cannot reach the payroll records. I would also deny new inbound connections from the internet by default and change the admin password."
+   }
+  }
+ },
+ "apnclass-3": {
+  "exam": "AP Networking Classroom Edition, Unit 3 Review: Managing Many Connections",
+  "course": "AP Networking",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A school is splitting its network block 10.60.0.0/24 into subnets. The Classroom segment needs 100 hosts, the Staff segment needs 50 hosts, and the Camera segment needs 20 hosts. Determine the CIDR and address range for each segment, largest first, and explain how you chose each size. Then describe one control that keeps students in the Classroom segment from reaching the Staff segment, using least privilege.",
+    "points": [
+     "Sizes the Classroom segment correctly: 100 + 2 = 102, rounded up to 128, a /25 from 10.60.0.0 to 10.60.0.127 (126 usable)",
+     "Sizes the Staff segment correctly: 52 rounds up to 64, a /26 from 10.60.0.128 to 10.60.0.191 (62 usable)",
+     "Sizes the Camera segment correctly: 22 rounds up to 32, a /27 from 10.60.0.192 to 10.60.0.223 (30 usable), with no overlapping ranges",
+     "Describes a least-privilege control, such as a firewall or ACL rule that denies Classroom traffic to the Staff segment by default and allows only needed services (for example, printing), with a reason"
+    ],
+    "sample": "The Classroom segment needs 100 + 2 = 102 addresses, so it gets a /25 from 10.60.0.0 to 10.60.0.127, which has 126 usable hosts. The Staff segment needs 50 + 2 = 52 addresses, which rounds up to 64, so it gets a /26 from 10.60.0.128 to 10.60.0.191 with 62 usable hosts. The Camera segment needs 20 + 2 = 22 addresses, which rounds up to 32, so it gets a /27 from 10.60.0.192 to 10.60.0.223 with 30 usable hosts. Placing the largest subnet first keeps the ranges from overlapping. To keep students out of the Staff segment, I would add a firewall rule on the router that denies all traffic from 10.60.0.0/25 to 10.60.0.128/26, with a DENY ALL at the bottom of the list, and allow only the services students really need, such as printing. This follows least privilege because students get only the access they need."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "On tournament morning, Judge-Laptop-3 cannot reach the score server. It has the static address 10.0.30.70 with the mask 255.255.255.192 and the gateway 10.0.30.1. The Judges segment is 10.0.30.0/26, and every other judge laptop works. Identify the root cause using the evidence, describe a solution, and explain how the technician should verify the fix and what to document.",
+    "points": [
+     "Identifies the root cause: 10.0.30.70 is outside the Judges subnet, because a /26 starting at 10.0.30.0 covers only 10.0.30.0 to 10.0.30.63",
+     "Uses the evidence that other judge laptops work to rule out the gateway, switch or server",
+     "Describes a solution: change the address to a free address inside 10.0.30.1 to 10.0.30.62 that is not the gateway and not in a DHCP pool (or set the laptop to DHCP)",
+     "Describes verification (ipconfig, ping the gateway and the score server, open the score system) and documentation (update the IP scheme and the change log with the problem, fix and result)"
+    ],
+    "sample": "The root cause is that the static address 10.0.30.70 is outside the Judges subnet. A /26 has a block size of 64, so the subnet 10.0.30.0/26 covers 10.0.30.0 to 10.0.30.63, and .70 is in a different network from the gateway. The other judge laptops work, so the gateway, the switch and the score server are fine. To fix it, I would change the laptop's address to a free address inside the subnet, such as 10.0.30.20, after checking that no other device and no DHCP pool uses it. To verify, I would run ipconfig to check the new settings, ping the gateway 10.0.30.1 and the score server, and open the score system. In the network document I would record the new static address in the IP scheme and add a log entry with the symptom, the wrong address, the fix and the result."
+   }
+  }
+ },
+ "apnclass-4": {
+  "exam": "AP Networking Classroom Edition, Unit 4 Review: Managing Our Global Connections",
+  "course": "AP Networking",
+  "kind": "written",
+  "context": "A unit review question. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A regional pharmacy's main store loses its connection to the prescription database for two hours on a Monday morning. The investigation finds that the registers, staff laptops and customer Wi-Fi share one flat network, and a customer device flooded the network with traffic. Explain two impacts of the outage, identify which CIA property was compromised, and describe the steps to configure VLANs on the store switch that would separate the three groups.",
+    "points": [
+     "Explains two distinct impacts tied to the scenario, such as delayed prescriptions (a health risk), long lines and lost productivity, lost sales, or damaged reputation and trust",
+     "Identifies availability as the compromised property, because the database could not be reached when it was needed",
+     "Describes planning and creating VLANs with IDs and names for registers, staff and guests, and assigning end-device ports as access ports",
+     "Describes setting the uplink to the router as a trunk port and verifying with show vlan brief and ping or traceroute within and between VLANs"
+    ],
+    "sample": "One impact is that pharmacists could not check insurance or drug interactions, so customers could not get their prescriptions on time, which is a health risk for people who need their medicine. Another impact is long lines and lost sales, and if outages keep happening, customers may lose trust in the pharmacy and go elsewhere. The CIA property compromised was availability, because the prescription database could not be reached when staff needed it. To configure VLANs, I would first plan three VLANs, such as 10 Registers, 20 Staff and 30 Guest, then create each VLAN on the switch with its ID and name, then assign the register, staff and Wi-Fi ports as access ports in the right VLAN and set the uplink to the router as a trunk port. Finally I would verify with show vlan brief and with ping tests: devices in the same VLAN should reach each other, and guest devices should not reach the register VLAN."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A technician at a grocery store runs tracert to the payment processor because card payments take more than 10 seconds. Hops 1 to 3 (192.168.20.1, 198.51.100.1 and 198.51.100.45) reply in 1 to 12 ms, and hops 4 to 6 reply in about 190 ms. The technician must also collect the payment log from the store server with a secure protocol. Explain where the delay begins and who should be contacted, describe the role of hop 1, and write the commands to download /var/log/pos/payments.log from the server 10.40.2.15 with SFTP, explaining why SFTP is used instead of FTP.",
+    "points": [
+     "Identifies that the delay begins between hop 3 and hop 4, using the jump from about 12 ms to about 190 ms that stays high",
+     "Explains that the delay is outside the store's network (past the store gateway and first ISP hops), so the store should report it to its ISP or the payment processor with the tracert output",
+     "Identifies hop 1 (192.168.20.1) as the store's default gateway, the first router traffic reaches",
+     "Writes correct SFTP commands (sftp user@10.40.2.15, cd /var/log/pos, get payments.log, or get /var/log/pos/payments.log) and explains that SFTP runs over SSH and encrypts the credentials and data while FTP sends them in plain text"
+    ],
+    "sample": "The delay begins between hop 3 and hop 4 because the times stay between 1 and 12 ms through hop 3 and then jump to about 190 ms at hop 4 and stay high for every hop after it. The store's own network and its first ISP hops are fast, so the store should contact its ISP or the payment processor and send them the tracert output that shows where the delay starts. Hop 1, 192.168.20.1, is the store's default gateway, the first router that the traffic reaches when it leaves the store network. To download the log I would type sftp tech@10.40.2.15, then cd /var/log/pos, then get payments.log. SFTP is better than FTP because it runs over SSH, so the password and the payment log are encrypted, while FTP sends both in plain text that anyone capturing traffic could read."
+   }
+  }
+ },
+ "dctclass-1": {
+  "exam": "Digital Citizenship Classroom Edition, Unit 1 Review: My Digital Life",
+  "course": "Digital Citizenship (middle school)",
+  "kind": "written",
+  "context": "A unit review question for a middle school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A student wants to post this: \"Skipping the test tomorrow lol. Meet me at Cedar Park at 3, I'm always there!\" Use the Safe, Kind, True check and what you know about digital footprints to explain two problems with this post. Then rewrite the post, or explain what the student should do instead.",
+    "points": [
+     "Names a safety problem: the post tells strangers where and when the student will be (Cedar Park at 3, \"always there\")",
+     "Names a footprint or reputation problem: bragging about skipping a test could be seen later by teachers, coaches or others and hurt the student's reputation",
+     "Explains that posts can last and spread (screenshots, shares) even if deleted later",
+     "Gives a rewrite or a better choice that is safe, kind and true (no place or time, nothing about skipping, or not posting at all)"
+    ],
+    "sample": "One problem is that the post is not safe, because it tells anyone who sees it that the student is at Cedar Park at 3 every day, so a stranger could find them. Another problem is that bragging about skipping a test adds a negative digital footprint. A teacher or coach could see it later, and even if the student deletes it, someone might already have a screenshot. A better post would be \"Studying hard for tomorrow's test! Wish me luck 📚\" with no place or time."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "Mo spends about five hours a day watching short videos. He is tired at school, his grades are dropping, and he says, \"I just can't stop.\" Explain two ways the app may be designed to keep Mo watching, and describe a balance plan with at least three specific changes that could help him.",
+    "points": [
+     "Names a design feature that keeps users watching (autoplay, endless scroll, streaks, notifications or surprise rewards) and explains how it works",
+     "Names a second design feature, or explains why apps use them (more time on the app means more ads and money)",
+     "Gives at least three specific changes, such as turning off autoplay or notifications, a time limit or reminder, charging the phone outside the bedroom, homework before videos, or screen-free activities",
+     "Connects the plan to Mo's problems (more sleep, better focus on school work)"
+    ],
+    "sample": "The app keeps Mo watching with autoplay, so the next video starts before he decides, and an endless feed that never gives him a stopping point. Apps do this because more time watching means more ads. To help, Mo could turn off autoplay and notifications, set a one-hour daily time reminder, and charge his phone in the kitchen at night. This would help because he would get more sleep, so he is not tired at school, and he would have time for homework first."
+   }
+  }
+ },
+ "dctclass-2": {
+  "exam": "Digital Citizenship Classroom Edition, Unit 2 Review: Privacy and Safety",
+  "course": "Digital Citizenship (middle school)",
+  "kind": "written",
+  "context": "A unit review question for a middle school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "Jada gets this text: \"Your GameZone account will be DELETED in 1 hour! Log in here to save it: gamezone-verify.co/login\". Explain two clues that show this is a phishing scam, what could happen if Jada logs in, and the steps she should take instead.",
+    "points": [
+     "Names an urgency or pressure clue (DELETED in 1 hour, all capitals, scary threat)",
+     "Names a link clue: the web address is not the real company website (look-alike domain), or companies do not ask you to log in through a text link",
+     "Explains the risk: the fake page steals her username and password so the scammer can take over or sell the account",
+     "Gives safe steps: do not tap the link, go to the real app or website herself, report or block the message, tell a trusted adult, change the password if she already typed it"
+    ],
+    "sample": "One clue is the pressure: it says the account will be deleted in one hour so Jada will panic and not think. Another clue is the link, gamezone-verify.co, which is not the real GameZone website. If Jada logs in, the fake page will steal her password and the scammer could take over her account. Instead, she should not tap the link, open the real GameZone app herself to check, block and report the text, and tell a trusted adult."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "Theo uses the password \"theo2013\" for his email, his game account and his school account. Explain why this is risky in two ways, then describe a better plan that includes a strong password idea and 2-step login.",
+    "points": [
+     "Explains the password is weak because it uses his name and a birth year that are easy to guess",
+     "Explains reuse is risky: if one site is hacked or tricked, attackers can try the same password on his other accounts",
+     "Gives a better plan: a long passphrase of random words, a different password for each account, and/or a password manager",
+     "Explains 2-step login: a second check like a code on a phone means a stolen password alone is not enough"
+    ],
+    "sample": "This is risky because \"theo2013\" uses his name and birth year, which anyone who knows him could guess. It is also risky because he uses it everywhere, so if one site is hacked the attacker can get into all three accounts. A better plan is a long passphrase like \"purple-tiger-pizza-river\" for email, a different one for each account, and a password manager to remember them. 2-step login helps because even if someone steals the password, they also need the code sent to Theo's phone."
+   }
+  }
+ },
+ "dctclass-3": {
+  "exam": "Digital Citizenship Classroom Edition, Unit 3 Review: Kindness and Community",
+  "course": "Digital Citizenship (middle school)",
+  "kind": "written",
+  "context": "A unit review question for a middle school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "In a class group chat, three students keep posting jokes about Nadia's accent every day. Nadia has stopped talking in class. Explain why this is cyberbullying and not just joking, then describe what an upstander could do, including at least one private action and one way to get help.",
+    "points": [
+     "Uses the markers of bullying: it is on purpose, repeated (every day) and there is an imbalance of power (three against one)",
+     "Explains why it is not joking: Nadia is not laughing, she is hurt (stopped talking) and cannot make it stop",
+     "Gives a private upstander action, such as a kind private message to Nadia or privately asking the posters to stop",
+     "Gives a way to get help: save screenshots, report the messages, and/or tell a trusted adult like a teacher or counselor"
+    ],
+    "sample": "This is cyberbullying because the students do it on purpose, every day, and it is three people against one. It is not just joking because Nadia is not laughing; she is so hurt that she stopped talking in class. An upstander could send Nadia a private message like \"Those jokes aren't okay. I like hearing your ideas in class.\" They could also not laugh along, save screenshots, report the messages and tell the school counselor."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "Eli texts his friend Rosa \"WHATEVER. do it yourself.\" after she asks for help with a project. Rosa is hurt and stops replying. Explain why text messages are easy to misunderstand, what made Eli's message sound angry, and how he could fix the situation.",
+    "points": [
+     "Explains that text has no tone of voice or facial expressions, so the reader guesses the tone",
+     "Names at least one feature that made it sound angry (ALL CAPS, short reply with a period, blunt words)",
+     "Describes a fix: apologize, explain what he meant, and/or move the conversation to a call or in person",
+     "Mentions a habit for next time, such as pausing before sending when upset"
+    ],
+    "sample": "Text is easy to misunderstand because Rosa can't hear Eli's voice or see his face, so she guesses the tone. Eli's message sounded angry because \"WHATEVER\" is in all caps, which reads like shouting, and \"do it yourself.\" is short and blunt. To fix it, Eli could send \"Sorry, I was stressed and that came out wrong. I can help after dinner,\" or call her. Next time he could pause before sending when he is upset."
+   }
+  }
+ },
+ "dctclass-4": {
+  "exam": "Digital Citizenship Classroom Edition, Unit 4 Review: News and Media Literacy",
+  "course": "Digital Citizenship (middle school)",
+  "kind": "written",
+  "context": "A unit review question for a middle school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "You see this post: \"BREAKING: Our state is cancelling summer break next year! Share before they delete this!\" from an account called @real_news_now_77, with no link. Explain at least three warning signs and describe how you would use lateral reading to check it before deciding whether to share.",
+    "points": [
+     "Names warning signs: no link or source, an unknown account with a look-alike \"news\" name, pressure to share (\"before they delete this\"), a shocking claim, caps",
+     "Explains lateral reading: open new tabs and search for the claim and the account to see what reliable sources say",
+     "Names reliable sources to check, such as the state education department, the school district or established news outlets",
+     "Makes a reasoned share decision: do not share unless reliable sources confirm it"
+    ],
+    "sample": "One warning sign is that there is no link or source. Another is the account name, @real_news_now_77, which sounds like a fake news page. A third is the pressure to \"share before they delete this.\" To read laterally, I would open a new tab and search \"summer break cancelled [my state]\" and check the state education website and my school district. I would not share it unless reliable sources confirmed it, because it is probably misinformation."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A video app keeps showing Maya more and more videos about extreme dieting after she watched one. Explain how the recommendation algorithm chose these videos, why the app wants her to keep watching, and two things Maya could do to change her feed.",
+    "points": [
+     "Explains the algorithm uses her activity (watching, watch time, likes, searches) to predict and show similar content",
+     "Explains the business reason: more watch time means more ads and data, which earns money",
+     "Notes the risk: a filter bubble or more extreme content that could affect her health or how she sees herself",
+     "Gives two actions: \"Not interested\", search for different topics, follow different creators, take breaks, or talk to a trusted adult"
+    ],
+    "sample": "The algorithm chose these videos because Maya watched one, so it predicted she would watch more like it and kept showing similar, more extreme ones. The app wants her to keep watching because more time on the app means more ads and more data, which makes money. This could trap her in a filter bubble that makes extreme dieting seem normal. Maya could tap \"Not interested\" on those videos and search for and follow different topics she enjoys, and talk to a trusted adult if the videos make her feel bad."
+   }
+  }
+ },
+ "dctclass-5": {
+  "exam": "Digital Citizenship Classroom Edition, Unit 5 Review: Create and Share Responsibly",
+  "course": "Digital Citizenship (middle school)",
+  "kind": "written",
+  "context": "A unit review question for a middle school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "Leo is making a slideshow about wolves for class. He wants to use a photo he found on a search engine, a popular song as background music, and a paragraph from a website. Explain the copyright and credit problems with his plan and how he could fix each one.",
+    "points": [
+     "Explains the photo is copyrighted by default (found online does not mean free); fix: use his own, public domain or Creative Commons image with credit, or ask permission",
+     "Explains the popular song is owned by the artist or label; fix: use public domain or CC music with credit, or no music",
+     "Explains copying the paragraph without quotation marks and credit is plagiarism; fix: paraphrase in his own words with credit, or quote with quotation marks and credit",
+     "Mentions a citation or credit slide listing who made each item and where it came from"
+    ],
+    "sample": "The photo is a problem because someone owns the copyright, even if it is easy to download, so Leo could use a Creative Commons wolf photo and credit the photographer. The song is a problem because the artist owns it, so he could use public domain or CC BY music with credit. The paragraph is a problem because copying it without credit is plagiarism, so he could paraphrase it in his own words and name the website. He should add a credits slide listing every source."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "Ava's teacher allows AI for brainstorming but not for writing. Ava asks a chatbot for facts about honeybees, and it gives her a statistic and a book title. Explain how Ava can use AI honestly on this project, why she must check the AI's answers, and what personal information she should keep out of her prompts.",
+    "points": [
+     "Describes honest use within the rule: brainstorm questions or ideas, then research and write the project herself, and tell the teacher how she used AI",
+     "Explains AI can hallucinate (make up facts, numbers or books that sound real) and can show bias",
+     "Explains how to check: look for the statistic and book in reliable sources (library, encyclopedia, science organization)",
+     "Names personal information to keep out (full name, school, address, passwords, photos of others) because prompts may be saved"
+    ],
+    "sample": "Ava can use AI honestly by asking it to brainstorm questions about honeybees, then finding the answers herself and writing in her own words, and adding a note that she used AI for brainstorming. She must check the answers because AI can make up statistics and books that sound real. She could search for the book title in the library catalog and check the statistic on a science website. She should not type her full name, school or address because what she types may be saved."
+   }
+  }
+ },
+ "aifclass-1": {
+  "exam": "AI Foundations Classroom Edition, Unit 1 Review: What AI Is",
+  "course": "AI Foundations (AI literacy, grades 6-12)",
+  "kind": "written",
+  "context": "A unit review question for a middle or high school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A school wants an app that decides if a student is late. Another school wants an app that recognizes which bird is in a photo. Explain which one needs machine learning and which one can use simple rules, and why. Use the words \"rules,\" \"data\" and \"pattern\" in your answer.",
+    "points": [
+     "Says the late-student app can use simple rules (for example, \"if the student arrives after 8:00, mark late\") because the rule is clear and easy to write",
+     "Says the bird app needs machine learning because birds look different in many ways and it is too hard to write rules for every picture",
+     "Explains that machine learning learns a pattern from data: many labeled bird photos",
+     "Uses the words rules, data and pattern correctly"
+    ],
+    "sample": "The late-student app can use simple rules because the rule is clear: if a student arrives after 8:00, mark them late. The bird app needs machine learning because birds come in many colors, shapes and poses, so it is almost impossible to write a rule for every photo. It learns the pattern from data: thousands of bird photos that people have labeled with the right bird name. Then it can guess the bird in a new photo."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A team trained an animal app using 1,000 photos of dogs, but almost all of them were small dogs on grass. Now the app often fails on big dogs and on dogs in the snow. Explain why this happened and describe two ways to improve the training data.",
+    "points": [
+     "Explains the AI learned from its training data, so it only learned what small dogs on grass look like",
+     "Says the data was not varied or not representative of the real world (missing big dogs, snow, other places)",
+     "Gives one specific improvement: add photos of big dogs, many breeds and sizes",
+     "Gives a second specific improvement: add photos in different places, weather and lighting (snow, indoors), and check that labels are correct"
+    ],
+    "sample": "The app fails because an AI only learns from the examples it is given. It saw mostly small dogs on grass, so it may think \"small and on grass\" is part of being a dog. The data was not varied enough to match the real world. To improve it, the team could add many photos of big dogs and different breeds, and add photos taken in snow, indoors and at night. They should also check that every photo is labeled correctly."
+   }
+  }
+ },
+ "aifclass-2": {
+  "exam": "AI Foundations Classroom Edition, Unit 2 Review: How Machines Learn",
+  "course": "AI Foundations (AI literacy, grades 6-12)",
+  "kind": "written",
+  "context": "A unit review question for a middle or high school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "A pool safety camera uses AI to warn lifeguards when a swimmer might be in trouble. Explain what a false positive and a false negative would be for this camera, which mistake is worse, and whether the camera should be set to be more or less sensitive.",
+    "points": [
+     "Describes a false positive: the camera warns about a swimmer who is actually fine (false alarm)",
+     "Describes a false negative: the camera misses a swimmer who is really in trouble",
+     "Says the false negative (miss) is worse because someone could be hurt or drown, while a false alarm only costs the lifeguard a quick check",
+     "Says it should be more sensitive (accept more false alarms to have fewer misses), and lifeguards should still watch the pool"
+    ],
+    "sample": "A false positive would be the camera warning that a swimmer is in trouble when they are just playing. A false negative would be the camera not noticing a swimmer who really is in trouble. The worse mistake is the false negative because a person could drown, but a false alarm only means a lifeguard looks and sees everyone is fine. The camera should be set to be more sensitive, so it catches more real problems, and lifeguards should keep watching too."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A face-unlock feature works well for most people but often fails for people with darker skin. Explain how bias in the training data could cause this, why a high overall accuracy number might hide the problem, and two things the company should do.",
+    "points": [
+     "Explains that if the training photos had fewer people with darker skin, the AI learned less about those faces (bias in, bias out)",
+     "Explains that overall accuracy averages everyone together, so a big error rate for one group can be hidden by many correct results for others",
+     "Gives one fix: collect more varied, representative training photos (with permission)",
+     "Gives a second fix: test accuracy separately for different groups before launch and keep fixing, or offer another unlock option"
+    ],
+    "sample": "This could happen because the training data had many more photos of people with lighter skin, so the AI learned those faces better. This is bias in, bias out. The overall accuracy can hide it because if most testers have lighter skin, the app can score 95% while still failing often for darker-skinned users. The company should collect more varied photos with people's permission and test the results separately for each group before launching, and offer a backup like a passcode."
+   }
+  }
+ },
+ "aifclass-3": {
+  "exam": "AI Foundations Classroom Edition, Unit 3 Review: Generative AI",
+  "course": "AI Foundations (AI literacy, grades 6-12)",
+  "kind": "written",
+  "context": "A unit review question for a middle or high school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "Sam asked a chatbot for facts for a history report. The chatbot gave three facts, a quote from a famous person, and a link to a source. Explain why Sam should not copy this straight into the report, using what you know about how chatbots write and AI hallucinations. Then describe how Sam should check it.",
+    "points": [
+     "Explains that chatbots predict likely next words from patterns, not look up checked facts",
+     "Defines hallucination: the chatbot can write facts, quotes or links that sound real but are false or made up",
+     "Says quotes, dates, numbers and sources need extra checking, and AI-given links can be fake",
+     "Describes checking in reliable sources (textbook, library database, official or museum site), using two sources that agree, opening the link, and leaving out anything that cannot be verified"
+    ],
+    "sample": "Sam should not copy it because chatbots write by predicting likely words, not by checking facts. This can cause hallucinations, which means the chatbot can invent facts, quotes or links that sound real but are false. The quote and the link especially need checking, because AI can make up both. To check it, Sam should look up each fact and the quote in a textbook or the library database, open the link to see if it is real and says the same thing, and leave out anything he cannot verify."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A video spreads at school that seems to show a classmate saying mean things about a teacher. The classmate says it is a deepfake. Explain what a deepfake is, how students could check whether the video is real, and what a responsible student should do.",
+    "points": [
+     "Defines a deepfake: fake video, picture or audio made with AI to make a real person seem to say or do something they did not",
+     "Explains that visual clues are not enough anymore and describes checking the source: who posted it first, whether it comes from a trusted account, whether it is trying to make people upset",
+     "Says a responsible student does not share it until it is verified, because sharing can spread a fake and hurt someone",
+     "Mentions supporting the classmate and/or telling a trusted adult, since a fake of a real person made without consent can be cyberbullying"
+    ],
+    "sample": "A deepfake is a fake video, picture or voice made with AI so that a real person seems to say or do something they never did. To check if it is real, students could find out who posted it first and whether that account is trustworthy, and notice that it seems made to make people angry. Looking for glitches is not enough because new AI is very realistic. A responsible student should not share it, should be kind to the classmate, and should tell a teacher or trusted adult, because a fake video of a real person can be cyberbullying."
+   }
+  }
+ },
+ "aifclass-4": {
+  "exam": "AI Foundations Classroom Edition, Unit 4 Review: Using AI Responsibly",
+  "course": "AI Foundations (AI literacy, grades 6-12)",
+  "kind": "written",
+  "context": "A unit review question for a middle or high school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "Lina's teacher allows AI for brainstorming only. Lina asked a chatbot for essay topic ideas, then had it write her first paragraph. She also typed her full name, school and home address so the chatbot could \"personalize\" the essay. Explain what Lina did right and the two mistakes she made, and what she should do now.",
+    "points": [
+     "Says asking for topic ideas was allowed because the policy permits brainstorming",
+     "Says having AI write a paragraph broke the class AI policy and is not her own work (academic honesty)",
+     "Says sharing her full name, school and address was a privacy mistake because chats can be saved, reviewed or used for training",
+     "Gives next steps: rewrite the paragraph herself, add an honest AI use note, ask the teacher if unsure, and keep personal information out of prompts (and use privacy settings)"
+    ],
+    "sample": "Lina did the brainstorming right because her teacher allows AI for topic ideas. Her first mistake was letting the chatbot write her first paragraph, which breaks the policy and means the work is not really hers. Her second mistake was typing her full name, school and home address, because AI chats can be saved, read by people or used for training. Now she should write the paragraph herself, add a note saying she used AI only for topic ideas, and never put personal information in a prompt again."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A company uses an AI tool to decide which people get approved to rent apartments. Applicants are not told AI is used, no person checks the results, and rejections are final. Explain why this is a high-stakes use of AI and which fair-AI principles are missing, then write two rules that would make it fairer.",
+    "points": [
+     "Explains it is high-stakes because a wrong or biased decision affects where people can live",
+     "Names transparency as missing (applicants are not told AI is used or why they were rejected)",
+     "Names human oversight and appeal as missing (no person checks, decisions are final), and/or fairness testing",
+     "Writes two clear rules, such as tell applicants AI is used and give a reason, have a person review decisions, let people appeal, test the AI for bias across groups; and notes the company stays accountable"
+    ],
+    "sample": "This is high-stakes because a mistake or a biased decision could stop someone from finding a home. The missing principles are transparency, because applicants are not told AI is used or why they were rejected, human oversight, because no person checks the results, and appeal, because the decision is final. Two rules that would help are: a trained person must review every AI recommendation before a decision, and applicants must be told AI was used and be able to ask for a human review. The company is still accountable for the tool it chose."
+   }
+  }
+ },
+ "aifclass-5": {
+  "exam": "AI Foundations Classroom Edition, Unit 5 Review: AI and Your Future",
+  "course": "AI Foundations (AI literacy, grades 6-12)",
+  "kind": "written",
+  "context": "A unit review question for a middle or high school student. The scenario is in the question itself.",
+  "parts": {
+   "0": {
+    "title": "Written question 1",
+    "prompt": "Pick a job you know well (for example, nurse, chef, coach or mechanic). Explain one task AI might automate, one task AI might assist (augment), and one task people will still lead in that job. Then explain one human skill that will matter more in that job as AI spreads.",
+    "points": [
+     "Names a job and a realistic task that AI could automate (repeated, pattern-based work)",
+     "Names a realistic task where AI helps a person who stays in charge (assist or augment)",
+     "Names a task people will still lead and explains why (empathy, judgment, creativity, trust)",
+     "Names a human skill (empathy, creativity, judgment, teamwork, checking AI's work) and explains why it matters more"
+    ],
+    "sample": "In the job of nurse, AI might automate scheduling and reminders for medicine times. AI could assist by drafting patient notes or flagging changes in heart rate for the nurse to check. People will still lead comforting scared patients and explaining care to families, because that takes empathy and trust. A skill that will matter more is checking AI's work, because the nurse has to catch the AI's mistakes before they hurt a patient."
+   },
+   "1": {
+    "title": "Written question 2",
+    "prompt": "A team pitches \"LostAndFound AI\": students upload a photo of a lost item, and the AI matches it to photos of items in the school lost-and-found. Explain whether AI is a good fit, what data it needs, one risk with a safeguard, and how the team could measure success.",
+    "points": [
+     "Judges the fit with a reason: matching items in photos is a visual pattern task that is hard to write as simple rules, or explains why a simpler tool could also work",
+     "Describes the data: many photos of lost-and-found items, ideally from different angles and lighting, labeled by item type",
+     "Names a realistic risk (wrong matches, someone claiming another person's item, photos showing faces or personal info) and a matching safeguard (staff confirm before returning, owner describes the item, blur faces, no names in photos)",
+     "Gives a measurable success criterion, such as more items returned to owners or fewer items left at the end of the month"
+    ],
+    "sample": "AI is a good fit because matching a water bottle or jacket in two different photos is a visual pattern that is hard to describe with simple rules. It needs data such as many labeled photos of lost-and-found items taken from different angles and in different light. One risk is a wrong match, or someone claiming an item that is not theirs, so a safeguard is that a staff member checks the match and asks the owner to describe the item before returning it. The team will know it works if more items get back to their owners and fewer are left at the end of each month."
+   }
+  }
  }
 }

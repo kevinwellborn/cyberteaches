@@ -3,7 +3,7 @@
 // so the browser only sends which question it is and the student's answer, never the question or the rubric.
 //   node tools/ai/build-frq.js           write assets/ai/frq.json
 //   node tools/ai/build-frq.js --check   exit 1 if the file is out of date (run after editing an exam's free response)
-// Keys: apcyber-1, apcyber-2 (part "0".."4"), cyclass-1..5 (Classroom Edition unit reviews, part "0", "1"), apcsp-1 (part "0".."3"), apcsa-1, apcsa-2 (part "question-part", e.g. "0-1").
+// Keys: apcyber-1, apcyber-2 (part "0".."4"), cyclass-1..5 / cspclass-1..5 (Classroom Edition unit reviews, part "0", "1"), apcsp-1 (part "0".."3"), apcsa-1, apcsa-2 (part "question-part", e.g. "0-1").
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
 const OUT = path.join(ROOT, 'assets', 'ai', 'frq.json');
@@ -64,6 +64,53 @@ function build() {
       const parts = {};
       qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
       out[`cyclass-${u}`] = {exam: `AP Cybersecurity Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Cybersecurity', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
+    }
+  }
+  {
+    // AP Cybersecurity Classroom Edition: Semester 1 Final Study Guide written practice (academy/apcyber/final-guide.js).
+    const CY = load(['academy/apcyber/units.js', 'academy/apcyber/final-guide.js'], 'CY'), G = CY.FGUIDE;
+    const parts = {};
+    G.written.forEach((q, i) => { parts[i] = {title: `Written practice ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+    out['cyfguide-1'] = {exam: `AP Cybersecurity Classroom Edition, ${G.title} (Units 1-3)`, course: 'AP Cybersecurity', kind: 'written', context: 'A study guide practice question. The scenario is in the question itself.', parts};
+  }
+  {
+    // AP CSP Classroom Edition: the written questions of each unit review (academy/apcsp/written.js).
+    const CSPC = load(['academy/apcsp/units.js', 'academy/apcsp/written.js'], 'CSPC');
+    for (const [u, qs] of Object.entries(CSPC.WRITTEN)) {
+      const unit = CSPC.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`cspclass-${u}`] = {exam: `AP CSP Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Computer Science Principles', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
+    }
+  }
+  {
+    // AP Networking Classroom Edition: the written questions of each unit review (academy/apnetworking/written.js).
+    const APN = load(['academy/apnetworking/units.js', 'academy/apnetworking/written.js'], 'APN');
+    for (const [u, qs] of Object.entries(APN.WRITTEN)) {
+      const unit = APN.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`apnclass-${u}`] = {exam: `AP Networking Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AP Networking', kind: 'written', context: 'A unit review question. The scenario is in the question itself.', parts};
+    }
+  }
+  {
+    // Digital Citizenship Classroom Edition (middle school): the written questions of each unit review (academy/digcit/written.js).
+    const DCT = load(['academy/digcit/units.js', 'academy/digcit/written.js'], 'DCT');
+    for (const [u, qs] of Object.entries(DCT.WRITTEN)) {
+      const unit = DCT.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`dctclass-${u}`] = {exam: `Digital Citizenship Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'Digital Citizenship (middle school)', kind: 'written', context: 'A unit review question for a middle school student. The scenario is in the question itself.', parts};
+    }
+  }
+  {
+    // AI Foundations Classroom Edition (grades 6-12 AI literacy): the written questions of each unit review (academy/aifound/written.js).
+    const AIF = load(['academy/aifound/units.js', 'academy/aifound/written.js'], 'AIF');
+    for (const [u, qs] of Object.entries(AIF.WRITTEN)) {
+      const unit = AIF.UNITS.find(x => x.u === +u);
+      const parts = {};
+      qs.forEach((q, i) => { parts[i] = {title: `Written question ${i + 1}`, prompt: q.q, points: q.points, sample: q.sample}; });
+      out[`aifclass-${u}`] = {exam: `AI Foundations Classroom Edition, Unit ${u} Review: ${unit.title}`, course: 'AI Foundations (AI literacy, grades 6-12)', kind: 'written', context: 'A unit review question for a middle or high school student. The scenario is in the question itself.', parts};
     }
   }
   return JSON.stringify(out, null, 1) + '\n';

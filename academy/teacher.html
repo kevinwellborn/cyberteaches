@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CyberTeaches Teacher Dashboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
 <style>
 /* Layout: header, class picker row, then one class at a time: join details beside summary, full-width roster grid below */
 :root{
@@ -68,6 +67,11 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balanc
 .newclass input{border:2px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--panel);min-width:0;width:220px;max-width:100%}
 .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px;margin-bottom:16px}
 .code{font-family:var(--f-mono);font-size:40px;font-weight:600;letter-spacing:.18em;margin:4px 0 8px}
+.coursesel{font:inherit;font-size:15px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel,#fff);color:inherit;max-width:100%}
+.assignbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.assignbar .label{margin:0}
+.coderow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.coderow .code{margin-right:4px}
 .linkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .linkrow code{font-family:var(--f-mono);font-size:13px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;overflow-wrap:anywhere;min-width:0;flex:1}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:10px}
@@ -75,6 +79,12 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balanc
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%;border-radius:99px}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+/* Wide tables (Kevin 2026-12-15): a second scrollbar on top, kept in step with the bottom one. The student progress tables
+   get their own height, so the header row and the Student column stay in view and the bottom scrollbar is always on screen. */
+.topscroll{overflow-x:auto;overflow-y:hidden;height:16px;margin:0 0 4px;border-radius:8px}
+.topscroll>div{height:1px}
+#classview .tablewrap[id]{max-height:75vh;overflow:auto}
+#classview .tablewrap[id] thead{position:sticky;top:0;z-index:3}
 table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
 th{font-weight:700;color:var(--muted);font-size:12px;background:var(--panel-2)}
@@ -156,6 +166,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 .th-form fieldset{border:0;padding:0;margin:0;display:flex;gap:12px} .th-form fieldset label{flex-direction:row;font-weight:500} .th-form legend{font-weight:600;font-size:14px} .th-note{flex:1 1 260px} .th-note input{width:100%}
 .th-doc{border:1px solid var(--line,#ddd);border-radius:12px;padding:12px 16px;margin-top:8px;background:var(--panel-2,#fafafa)} .th-doc h4{margin:14px 0 4px} .th-doc ul{margin:0;padding-left:4px;list-style:none} .th-doc li{margin:3px 0} .th-actions{display:flex;gap:8px;margin-top:8px}
 .tstat{font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px;background:var(--panel-2)} .tstat.pending{background:#FFF1C9;color:#7A5200} .tstat.approved{background:#D8F3E4;color:#0B5E3C} .tstat.rejected{background:#FBDAD5;color:#8A1C10}
+#adminview .toolbar h2{font-size:19px} #adminview .toolbar.fold{margin:8px 0 4px} #adminview select.field,#adminview input.field{padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--panel-2);color:var(--ink);font-size:15px} #ctTable td,#ctTable th{text-align:left;vertical-align:top}
 .stulvl{display:block;margin-top:4px;font:inherit;font-size:12px;border:1px solid var(--c,var(--line));border-radius:8px;padding:2px 6px;background:var(--cs,var(--panel));color:var(--c,var(--muted));font-weight:700;max-width:170px}
 .note{margin-top:18px;font-size:14px}
 .err{color:var(--bad);font-weight:700}
@@ -192,11 +203,16 @@ body{border-top:6px solid var(--lv,var(--accent))}
 .keycard pre{margin:0;background:var(--panel-2);border-radius:10px;padding:10px 12px;font-family:var(--f-mono);font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
 .keycard a{display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:var(--accent)}
 @media (max-width:820px){ .top2{grid-template-columns:minmax(0,1fr)} }
+  /* CyberPals (digcit/teacher-tab.js) */
+  .pquests{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:8px}
+  .pq{border:1px solid var(--line);border-radius:12px;padding:8px 10px}.pq.done{background:#FFF7DA;border-color:#E9B21B}
+  .pqg{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+  .pbook{display:inline-flex;gap:2px;flex-wrap:wrap}
 </style>
-<script async src="/analytics.js?v=1"></script>
-<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=3"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap"><script defer src="/assets/site-nav.js?v=3"></script><!--/ct-nav-head-->
+<script async src="/analytics.js?v=2"></script>
+<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=10"><link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-52323b.css"><script defer src="/assets/site-nav.js?v=10"></script><link rel="canonical" href="https://cyberteaches.com/academy/teacher.html"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberteaches.com/"},{"@type":"ListItem","position":2,"name":"Teacher Dashboard","item":"https://cyberteaches.com/academy/teacher.html"}]}</script><!--/ct-nav-head-->
 </head><body>
-<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd"><summary>Courses</summary><div class="ctn-panel ctn-wide"><div class="ctn-group"><h3>Code Lab (games)</h3><a href="/academy/">Rover Coding<small>Block coding puzzles</small></a><a href="/academy/python/">Python Quest<small>Type real Python</small></a><a href="/app-builder/">App Builder<small>Build your own app</small></a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a></div><div class="ctn-group"><h3>AP courses</h3><a href="/academy/apcyber/">AP Cybersecurity Classroom<small>Full course for classes</small></a><a href="/apcybersecurity/">AP Cybersecurity<small>Free self-study course</small></a><a href="/apcsp/">AP CSP</a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking</a></div><div class="ctn-group"><h3>Certification and exams</h3><a href="/securityplus/">CompTIA Security+</a><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a></div></div></details><details class="ctn-dd ctn-on"><summary>For teachers</summary><div class="ctn-panel"><a href="/academy/teacher.html" aria-current="page">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a><a href="/homeschool/">Homeschool</a><a href="/vocabulary/">Vocabulary lists</a></div></details><a class="" href="/cte/">For districts</a><details class="ctn-dd"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="/#book">Books</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a></div></details><a class="ctn-award" href="/award-tracker/"><img src="/award-tracker-icon.png" alt="" width="22" height="22">Award Tracker</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div><nav class="ctn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Teacher Dashboard</span></li></ol></nav></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
+<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd"><summary>Courses</summary><div class="ctn-panel ctn-wide ctn-c4"><div class="ctn-group ctn-sw"><h3>Software and Systems<small>Pathway 1</small></h3><a href="/academy/">Rover Coding<small>Classroom · block coding</small></a><a href="/academy/python/">Python Quest<small>Classroom · real Python</small></a><a href="/app-builder/">App Builder<small>Classroom · build an app</small></a><a href="/academy/apcsp/">AP CSP<small>Classroom · Self-study</small></a><a href="/academy/apcsa/">AP CSA (Java)<small>Classroom · Self-study</small></a></div><div class="ctn-group ctn-cy"><h3>Cybersecurity<small>Pathway 2</small></h3><a href="/academy/digcit/">Digital Citizenship<small>Classroom · middle school</small></a><a href="/academy/apnetworking/">AP Networking<small>Classroom · Self-study</small></a><a href="/academy/apcyber/">AP Cybersecurity<small>Classroom · Self-study</small></a><a href="/securityplus/">CompTIA Security+<small>Self-study · certification</small></a></div><div class="ctn-group ctn-ai"><h3>Artificial Intelligence<small>Pathway 3</small></h3><a href="/academy/aifound/">AI Foundations<small>Classroom · no coding</small></a><a href="/academy/aiexplorers/">AI Explorers<small>Classroom · Self-study</small></a><a href="/academy/aiolympiad/">AI Olympiad prep<small>Classroom · Self-study</small></a><a href="/#courses">All courses on one map<small>Every pathway, step by step</small></a></div><div class="ctn-group"><h3>Practice<small>Use with any course</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd ctn-on"><summary>For teachers</summary><div class="ctn-panel"><div class="ctn-group"><h3>Teach</h3><a href="/academy/teacher.html" aria-current="page">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a></div><div class="ctn-group"><h3>Plan</h3><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/vocabulary/">Vocabulary lists</a></div><div class="ctn-group"><h3>More</h3><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/homeschool/">Homeschool</a></div></div></details><a class="" href="/cte/">For schools</a><details class="ctn-dd"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a><a href="/congressional-award-tracker/">Congressional Award Tracker<small>Free app for students</small></a></div></details><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div><nav class="ctn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Teacher Dashboard</span></li></ol></nav></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
 <div class="wrap">
   <header class="topbar">
     <a class="brand" href="./">
@@ -212,22 +228,103 @@ body{border-top:6px solid var(--lv,var(--accent))}
 </div>
 <script src="course.js?v=30"></script>
 <script src="firebase-config.js"></script>
-<script src="cloud.js?v=31"></script>
+<script src="cloud.js?v=45"></script>
+<script src="focus.js?v=2"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
 <script src="tourney.js?v=1"></script>
-<script src="apcyber/units.js?v=1"></script>
-<script src="/assets/ai/ai.js?v=6"></script>
-<script src="written-grading.js?v=2"></script>
+<script src="apcyber/units.js?v=2"></script>
+<script src="/assets/ai/ai.js?v=8"></script>
+<script src="score100.js?v=1"></script>
+<script src="written-grading.js?v=5"></script>
 <script src="teacher-helper.js?v=1"></script>
-<script src="apcyber/lessons/u1.js?v=1"></script>
-<script src="apcyber/lessons/u2.js?v=1"></script>
-<script src="apcyber/lessons/u3.js?v=1"></script>
-<script src="apcyber/lessons/u4.js?v=1"></script>
-<script src="apcyber/lessons/u5.js?v=1"></script>
-<script src="apcyber/teacher-tab.js?v=5"></script>
+<script src="reviews.js?v=3"></script>
+<script src="apcyber/lessons/u1.js?v=3"></script>
+<script src="apcyber/lessons/u2.js?v=3"></script>
+<script src="apcyber/lessons/u3.js?v=3"></script>
+<script src="apcyber/lessons/u4.js?v=3"></script>
+<script src="apcyber/lessons/u5.js?v=3"></script>
+<script src="apcyber/cases.js?v=1"></script>
+<script src="apcyber/ctf.js?v=1"></script>
+<script src="apcyber/final.js?v=2"></script>
+<script src="apcyber/final-key.js?v=1"></script>
+<script src="apcyber/final-guide.js?v=1"></script>
+<script src="resources/key-lock.js?v=1"></script>
+<script src="apcyber/teacher-tab.js?v=14"></script>
+<script src="apcsp/units.js?v=11"></script>
+<script src="apcsp/lessons/u1.js?v=3"></script>
+<script src="apcsp/lessons/u2.js?v=2"></script>
+<script src="apcsp/lessons/u3.js?v=2"></script>
+<script src="apcsp/lessons/u4.js?v=2"></script>
+<script src="apcsp/lessons/u5.js?v=2"></script>
+<script src="apcsp/lessons/u6.js?v=3"></script>
+<script src="apcsp/project/projects.js?v=1"></script>
+<script src="apcsp/practice/missions-1.js?v=1"></script>
+<script src="apcsp/practice/missions-3a.js?v=1"></script>
+<script src="apcsp/practice/missions-3b.js?v=1"></script>
+<script src="apcsp/teacher-tab.js?v=8"></script>
+<script src="aiolympiad/units.js?v=2"></script>
+<script src="aiolympiad/lessons/u1.js?v=1"></script>
+<script src="aiolympiad/lessons/u2.js?v=1"></script>
+<script src="aiolympiad/lessons/u3.js?v=1"></script>
+<script src="aiolympiad/lessons/u4.js?v=1"></script>
+<script src="aiolympiad/lessons/u5.js?v=1"></script>
+<script src="aiolympiad/lessons/u6.js?v=1"></script>
+<script src="aiolympiad/lessons/u7.js?v=1"></script>
+<script src="aiolympiad/lessons/u8.js?v=1"></script>
+<script src="aiolympiad/lessons/u9.js?v=1"></script>
+<script src="aiolympiad/lessons/u10.js?v=1"></script>
+<script src="aiolympiad/lessons/u11.js?v=1"></script>
+<script src="aiolympiad/teacher-tab.js?v=15"></script>
+<script src="apcsa/units.js?v=1"></script>
+<script src="apcsa/lessons/u1.js?v=3"></script>
+<script src="apcsa/lessons/u2.js?v=2"></script>
+<script src="apcsa/lessons/u3.js?v=2"></script>
+<script src="apcsa/lessons/u4.js?v=2"></script>
+<script src="apcsa/teacher-tab.js?v=3"></script>
+<script src="aiexplorers/units.js?v=1"></script>
+<script src="aiexplorers/lessons/u1.js?v=1"></script>
+<script src="aiexplorers/teacher-tab.js?v=3"></script>
+<script src="apnetworking/units.js?v=6"></script>
+<script src="apnetworking/lessons/u1.js?v=3"></script>
+<script src="apnetworking/lessons/u2.js?v=2"></script>
+<script src="apnetworking/lessons/u3.js?v=2"></script>
+<script src="apnetworking/lessons/u4.js?v=2"></script>
+<script src="apnetworking/teacher-tab.js?v=7"></script>
+<script src="digcit/units.js?v=4"></script>
+<script src="digcit/lessons/u1.js?v=2"></script>
+<script src="digcit/lessons/u2.js?v=2"></script>
+<script src="digcit/lessons/u3.js?v=2"></script>
+<script src="digcit/lessons/u4.js?v=2"></script>
+<script src="digcit/lessons/u5.js?v=2"></script>
+<script src="digcit/pals.js?v=1"></script>
+<script src="digcit/teacher-tab.js?v=2"></script>
+<script src="aifound/units.js?v=2"></script>
+<script src="aifound/lessons/u1.js?v=3"></script>
+<script src="aifound/lessons/u2.js?v=2"></script>
+<script src="aifound/lessons/u3.js?v=2"></script>
+<script src="aifound/lessons/u4.js?v=2"></script>
+<script src="aifound/lessons/u5.js?v=2"></script>
+<script src="aifound/labs.js?v=1"></script>
+<script src="aifound/teacher-tab.js?v=2"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
+// Copy buttons: <button data-copy="text" data-copied="Code copied">. Works on school Chromebooks where the
+// Clipboard API is blocked (falls back to a hidden textarea + execCommand). One handler for every course tab.
+async function copyText(text){
+  try{ if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(text); return true } }catch(e){}
+  const t=document.createElement('textarea'); t.value=text; t.setAttribute('readonly',''); t.style.cssText='position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(t); t.select(); t.setSelectionRange(0,text.length);
+  let ok=false; try{ ok=document.execCommand('copy') }catch(e){} t.remove(); return ok;
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-copy]'); if(!b) return; e.preventDefault();
+  const label=b.dataset.label||(b.dataset.label=b.textContent);
+  const ok=await copyText(b.dataset.copy);
+  b.textContent=ok?(b.dataset.copied||'Copied'):'Press Ctrl+C';
+  if(!ok){ const r=document.createRange(); const el=b.previousElementSibling||b; r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r) }
+  clearTimeout(b._t); b._t=setTimeout(()=>{ if(b.isConnected) b.textContent=label },2000);
+});
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const app=$('#app'), acct=$('#acct');
 const openUnits=new Set();  // lessons expanded in the progress table
@@ -332,33 +429,37 @@ function renderAcct(c){
 }
 
 function dashboard(admin){
-  app.innerHTML=`${admin?'<section id="adminview" class="panel" style="margin-top:6px"></section>':''}<nav class="courseswitch" aria-label="Course to manage"><span class="label">Course</span><button class="tab" id="crsRover" aria-pressed="${course==='rover'}">Coding Academy</button><button class="tab" id="crsPy" aria-pressed="${course==='python'}">🐍 Python Quest</button><button class="tab" id="crsCy" aria-pressed="${course==='apcyber'}">🛡️ AP Cybersecurity</button><a class="tab" href="../app-builder/teacher.html">App Builder</a><span class="muted">Your classes work in every course. Pick the course you want to manage.</span></nav>
+  app.innerHTML=`${admin?'<section id="adminview" class="panel" style="margin-top:6px"></section>':''}<div id="reviewbanner"></div><nav class="courseswitch" aria-label="Course to manage"><span class="label">Course</span><button class="tab" id="crsRover" aria-pressed="${course==='rover'}">Coding Academy</button><button class="tab" id="crsPy" aria-pressed="${course==='python'}">🐍 Python Quest</button><button class="tab" id="crsCy" aria-pressed="${course==='apcyber'}">🛡️ AP Cybersecurity</button><button class="tab" id="crsCsp" aria-pressed="${course==='apcsp'}">💻 AP CSP</button><button class="tab" id="crsCsa" aria-pressed="${course==='apcsa'}">☕ AP CSA</button><button class="tab" id="crsAio" aria-pressed="${course==='aiolympiad'}">🧠 AI Olympiad</button><button class="tab" id="crsAix" aria-pressed="${course==='aiexplorers'}">🧭 AI Explorers</button><button class="tab" id="crsApn" aria-pressed="${course==='apnetworking'}">🌐 AP Networking</button><button class="tab" id="crsDct" aria-pressed="${course==='digcit'}">🛡️ Digital Citizenship</button><button class="tab" id="crsAif" aria-pressed="${course==='aifound'}">🤖 AI Foundations</button><a class="tab" href="../app-builder/teacher.html">App Builder</a><span class="muted">Each class uses the one course you pick for it. Students see only that course.</span></nav>
     <div class="toolbar" style="margin-top:6px"><h2>Your classes</h2></div>
     <div class="classes" id="classes"></div>
-    <form class="newclass" id="newclass"><label class="label" for="cname" style="align-self:center">New class</label><input id="cname" placeholder="e.g. Period 3 Coding" maxlength="60" required><button class="btn primary" id="cbtn">Create class</button><span class="err" id="cerr" role="alert"></span></form>
-    <section id="tourneyview" style="margin-top:12px"></section><div id="classview"></div><section id="loginsview"></section>
+    <form class="newclass" id="newclass"><label class="label" for="cname" style="align-self:center">New class</label><input id="cname" placeholder="e.g. Period 3 Coding" maxlength="60" required><label class="label" for="ccourse" style="align-self:center">Course</label><select id="ccourse" class="coursesel" required><option value="">Pick a course…</option>${COURSES.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><button class="btn primary" id="cbtn">Create class</button><span class="err" id="cerr" role="alert"></span></form>
+    <section id="tourneyview" style="margin-top:12px"></section><div id="assignbar"></div><div id="classview"></div><section id="loginsview"></section>
     <section id="resview"><div class="toolbar"><h2>Teacher resources</h2><div class="spacer"></div><a class="btn primary" href="resources/">Open Teacher resources</a></div>
       <p class="muted" style="margin:0">Lesson plans, slides to teach each lesson before students start the puzzles, and printable classwork with an answer key.</p></section>
+    <section id="reviewview"></section>
     <section id="keyview"><div class="toolbar"><h2>Answer key</h2><div class="spacer"></div><button class="btn" id="keyBtn" aria-expanded="false">Show answers</button></div>
       <p class="muted" style="margin:0">A 3-star solution for every puzzle, for teachers only. Answers stay hidden until you press Show answers, so it is safe to project this page.</p><div id="keybody"></div></section>
     <section id="aihelpview"></section>`;
   $('#keyBtn').onclick=toggleKey;
   if(window.TH) TH.mount($('#aihelpview'));
   if(admin) adminPanel();
+  if(window.Reviews) Reviews.mount($('#reviewbanner'), $('#reviewview'));   // review request after ~2 weeks (teachers only; students never see this page)
   $('#newclass').addEventListener('submit',async e=>{
-    e.preventDefault(); const name=$('#cname').value.trim(); if(!name) return;
+    e.preventDefault(); const name=$('#cname').value.trim(), crs=$('#ccourse').value; if(!name) return;
+    if(!crs){ $('#cerr').textContent='Pick the course this class will use.'; $('#ccourse').focus(); return }
     $('#cbtn').disabled=true; $('#cerr').textContent='';
-    try{ const code=await Cloud.createClass(name); $('#cname').value=''; selectClass(code) }
+    try{ const code=await Cloud.createClass(name, crs); $('#cname').value=''; $('#ccourse').value=''; pickCourse(crs); selectClass(code) }
     catch(err){ console.error(err); $('#cerr').textContent='Could not create the class. Check that the Firestore rules are published.' }
     $('#cbtn').disabled=false;
   });
   if(stopClasses) stopClasses();
   stopClasses=Cloud.watchClasses((list,err)=>{
-    const snap=c=>JSON.stringify([c.locked||[], c.unlocked||[], c.published||[], c.redo||{}, c.level||'', c.levels||{}, !!c.duels, !!c.races, (c.tourney&&c.tourney.id)||'', c.pyLocked||[], c.pyUnlocked||[], c.pyPublished||[], c.pyUnits||[], c.cyOpen||null]);
+    const snap=c=>JSON.stringify([c.locked||[], c.unlocked||[], c.published||[], c.redo||{}, c.level||'', c.levels||{}, !!c.duels, !!c.races, (c.tourney&&c.tourney.id)||'', c.pyLocked||[], c.pyUnlocked||[], c.pyPublished||[], c.pyUnits||[], c.cyOpen||null, c.cspOpen||null, c.csaOpen||null, c.aioOpen||null, c.aixOpen||null, c.apnOpen||null, c.dctOpen||null, c.aifOpen||null, c.course||'']);
     const was=snap(classes.find(c=>c.code===current)||{});
     classes=list.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
     const now=classes.find(c=>c.code===current); if(now && snap(now)!==was && ($('#locks')||$('#pyLocks')||$('#cyLocks'))) renderClass();
     renderTabs(err);
+    if(window.Reviews && !err) Reviews.onClasses(classes.filter(c=>!c.pending));
     const cur=classes.find(c=>c.code===current);
     if(!cur || (cur.archived && !showArchived && !keepArchived)){
       const saved=pick.get(), ok=c=>(!c.archived||showArchived)&&!c.pending;  // a class still being created is selected by createClass once it is saved
@@ -377,11 +478,12 @@ function renderTabs(err){
   if(!classes.length){ box.innerHTML='<span class="muted">No classes yet.</span>'; return }
   const arch=classes.filter(c=>c.archived), live=classes.filter(c=>!c.archived);
   if(!live.length && !showArchived) box.insertAdjacentHTML('beforeend','<span class="muted">No active classes.</span>');
-  (showArchived?classes:live).forEach(c=>{ const b=document.createElement('button'); b.className='tab'+(c.archived?' archived':''); b.textContent=(c.name||c.code)+(c.archived?' (archived)':''); b.setAttribute('aria-pressed',String(c.code===current)); b.onclick=()=>selectClass(c.code); box.appendChild(b) });
+  (showArchived?classes:live).forEach(c=>{ const b=document.createElement('button'); b.className='tab'+(c.archived?' archived':''); b.textContent=(c.name||c.code)+(c.archived?' (archived)':''); if(c.course) b.title=COURSE_NAME[c.course]||''; b.setAttribute('aria-pressed',String(c.code===current)); b.onclick=()=>selectClass(c.code); box.appendChild(b) });
   if(arch.length){ const t=document.createElement('button'); t.className='btn small'; t.textContent=showArchived?'Hide archived':`Archived classes (${arch.length})`; t.setAttribute('aria-pressed',String(showArchived)); t.onclick=()=>{ showArchived=!showArchived; renderTabs() }; box.appendChild(t) }
 }
 function selectClass(code){
   current=code; pick.set(code); renderTabs();
+  const sc=classes.find(x=>x.code===code); if(sc && sc.course && sc.course!==course) pickCourse(sc.course);
   if(stopRoster) stopRoster();
   roster=[]; renderClass();
   stopRoster=Cloud.watchRoster(code,(list,err)=>{ roster=list.sort((a,b)=>(a.name||'').localeCompare(b.name||'')); renderClass(err) });
@@ -436,6 +538,9 @@ async function toggleKey(){
 
 // ---------- student logins: a username and password for each student, made by the teacher ----------
 let logins=[], stopLogins=null;
+// Passwords are never saved. A new password is kept here, in this page only, so the teacher can print cards;
+// after a reload it is gone and the teacher makes a new one. (Older versions saved them; scrubbed when the list loads.)
+const freshPw={}, scrubbed=new Set();
 const WORDS=['rover','comet','orbit','pixel','robot','rocket','planet','moon','laser','cactus','tiger','panda','maple','river','cloud','ocean','sunny','zebra','lemon','mango','piano','falcon','galaxy','nova','lunar','crater','otter','koala','bison','canyon','meadow','summit','harbor','island','jungle','glacier'];
 const rnd=n=>{ const a=new Uint32Array(1); crypto.getRandomValues(a); return a[0]%n };
 const newPassword=()=>WORDS[rnd(WORDS.length)]+(10+rnd(90));
@@ -452,6 +557,7 @@ function renderLogins(){
     <div class="logins">
       <form class="panel" id="addLogins"><label class="label" for="names">Add students</label>
         <p class="muted" style="margin:6px 0 0">Type one student name per line. Each student gets a username and password, so they can sign in without an email or Google account.</p>
+        <p class="muted" style="margin:6px 0 0">For student privacy, passwords are not saved. Each one shows here only until you leave this page, so print the login cards right away. Lost a password? Click New password.</p>
         <textarea id="names" placeholder="Maya Johnson&#10;Leo Park&#10;Ana Silva"></textarea>
         <button class="btn primary" id="addBtn">Create logins</button> <span id="addMsg" role="status" class="muted"></span></form>
       <div class="tablewrap" id="loginList"><div class="empty">Loading…</div></div>
@@ -461,21 +567,22 @@ function renderLogins(){
   $('#printCards').onclick=()=>printCards(code);
   if(stopLogins) stopLogins();
   logins=[];
-  stopLogins=Cloud.watchLogins(code,(list,err)=>{ if(code!==current) return; logins=list.sort((a,b)=>(a.name||'').localeCompare(b.name||'')); renderLoginList(err) });
+  stopLogins=Cloud.watchLogins(code,(list,err)=>{ if(code!==current) return; logins=list.sort((a,b)=>(a.name||'').localeCompare(b.name||'')); renderLoginList(err);
+    if(!err && !scrubbed.has(code) && logins.some(l=>l.password!==undefined)){ scrubbed.add(code); Cloud.scrubStoredPasswords(code).catch(e=>{ console.error(e); scrubbed.delete(code) }) } });
 }
 function renderLoginList(err){
   const box=$('#loginList'); if(!box) return;
-  $('#printCards').disabled=!logins.length;
+  $('#printCards').disabled=!logins.some(l=>freshPw[l.uid]);
   if(err){ box.innerHTML='<div class="empty err">Could not load student logins. Check that the latest Firestore rules are published.</div>'; return }
   if(!logins.length){ box.innerHTML='<div class="empty">No student logins yet. Add names on the left.</div>'; return }
-  box.innerHTML=`<table><thead><tr><th>Student</th><th>Username</th><th>Password</th><th></th></tr></thead><tbody>${logins.map(l=>`<tr data-uid="${esc(l.uid)}"><td><b>${esc(l.name)}</b></td><td class="un">${esc(l.username)}</td><td class="pw">${esc(l.password)}</td>
+  box.innerHTML=`<table><thead><tr><th>Student</th><th>Username</th><th>Password</th><th></th></tr></thead><tbody>${logins.map(l=>`<tr data-uid="${esc(l.uid)}"><td><b>${esc(l.name)}</b></td><td class="un">${esc(l.username)}</td><td class="pw">${freshPw[l.uid]?esc(freshPw[l.uid]):'<span class="muted" style="font-family:inherit">Not shown (not saved)</span>'}</td>
     <td class="acts"><button class="btn sm" data-act="reset">New password</button> <button class="btn sm" data-act="remove">Remove</button></td></tr>`).join('')}</tbody></table>`;
   box.querySelectorAll('button[data-act]').forEach(b=>b.onclick=async()=>{
     const l=logins.find(x=>x.uid===b.closest('tr').dataset.uid); if(!l) return;
     const code=current;
     if(b.dataset.act==='remove' && !confirm('Remove '+l.name+'? Their login and saved progress will be deleted.')) return;
     b.disabled=true; b.textContent='Working…';
-    try{ if(b.dataset.act==='reset') await Cloud.resetStudentPassword(code,l,newPassword()); else await Cloud.removeStudentLogin(code,l) }
+    try{ if(b.dataset.act==='reset'){ const pw=newPassword(); await Cloud.resetStudentPassword(code,l,pw); freshPw[l.uid]=pw; renderLoginList() } else await Cloud.removeStudentLogin(code,l) }
     catch(e){ console.error(e); alert('That did not work. Check your internet connection and try again.'); renderLoginList() }
   });
 }
@@ -486,12 +593,13 @@ async function addLogins(code){
   if(!names.length){ msg.textContent='Type at least one name.'; return }
   btn.disabled=true;
   const taken=new Set(logins.map(l=>l.username)); const failed=[];
+  let freshUid;
   for(let i=0;i<names.length;i++){
     msg.textContent=`Creating ${i+1} of ${names.length}…`;
     try{
       // A username can be left over from a login that was only half made; if so, move on to the next free one.
       for(let tries=0;;tries++){
-        try{ await Cloud.createStudentLogin(cls,{name:names[i], username:makeUsername(names[i],taken), password:newPassword()}); break }
+        try{ const pw=newPassword(); freshUid=await Cloud.createStudentLogin(cls,{name:names[i], username:makeUsername(names[i],taken), password:pw}); freshPw[freshUid]=pw; break }
         catch(e){ if(e.code!=='auth/email-already-in-use'||tries>=3) throw e }
       }
     }
@@ -503,7 +611,8 @@ async function addLogins(code){
   $('#names').value=failed.join('\n');
   const off=failed.length && failed.length===names.length && !logins.length;
   msg.innerHTML=off?'<span class="err">Student logins are not switched on yet. In Firebase, turn on Email/Password under Authentication, Sign-in method.</span>'
-    : failed.length?`<span class="err">${failed.length} could not be created and ${failed.length>1?'are':'is'} still in the box. Try again in a minute.</span>`:'Done.';
+    : failed.length?`<span class="err">${failed.length} could not be created and ${failed.length>1?'are':'is'} still in the box. Try again in a minute.</span>`:'Done. Print the login cards now: passwords are not saved.';
+  renderLoginList();
 }
 function printCards(code){
   const cls=classes.find(c=>c.code===code)||{code,name:code};
@@ -516,9 +625,9 @@ function printCards(code){
     .card h2{margin:0 0 4px;font-size:18px}.card p{margin:4px 0;font-size:14px}
     .card b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:17px}
     @media print{ .noprint{display:none} }</style></head><body>
-    <p class="noprint"><button onclick="print()">Print</button> Cut along the dashed lines and give each student their card.</p>
-    <div class="grid">${logins.map(l=>`<div class="card"><h2>${esc(l.name)}</h2><p>Go to ${esc(url)}</p><p>Click <b style="font-family:inherit;font-size:14px">Sign in</b>, then Student login.</p>
-      <p>Class code: <b>${esc(cls.code)}</b></p><p>Username: <b>${esc(l.username)}</b></p><p>Password: <b>${esc(l.password)}</b></p></div>`).join('')}</div></body></html>`);
+    <p class="noprint"><button onclick="print()">Print</button> Cut along the dashed lines and give each student their card. Passwords are not saved, so only students who got a new password on this visit are on this page.</p>
+    <div class="grid">${logins.filter(l=>freshPw[l.uid]).map(l=>`<div class="card"><h2>${esc(l.name)}</h2><p>Go to ${esc(url)}</p><p>Click <b style="font-family:inherit;font-size:14px">Sign in</b>, then Student login.</p>
+      <p>Class code: <b>${esc(cls.code)}</b></p><p>Username: <b>${esc(l.username)}</b></p><p>Password: <b>${esc(freshPw[l.uid])}</b></p></div>`).join('')}</div></body></html>`);
   w.document.close();
 }
 const joinLink=code=>new URL('./?class='+code, location.href).href;
@@ -533,12 +642,44 @@ const classLevel=c=>LEVELS_AVAILABLE.includes(c&&c.level)?c.level:DEFAULT_LEVEL;
 const studentLevel=(c,s)=>{ const v=(c&&c.levels||{})[s.uid]; return LEVELS_AVAILABLE.includes(v)?v:classLevel(c) };
 // Course tab: Coding Academy (rover puzzles) or Python Quest. The class, code and student list are shared;
 // Python Quest stars are kept in their own field (students/{uid}.py.stars = {'1-1': 3, ...}).
+const COURSES=[['rover','Rover Coding'],['python','Python Quest'],['apcyber','AP Cybersecurity Classroom Edition'],['apcsp','AP CSP Classroom Edition'],['apcsa','AP CSA Classroom Edition'],['apnetworking','AP Networking Classroom Edition'],['aiolympiad','AI Olympiad Classroom Edition'],['aiexplorers','AI Explorers Classroom Edition'],['digcit','Digital Citizenship Classroom Edition'],['aifound','AI Foundations Classroom Edition']];
+const COURSE_NAME=Object.fromEntries(COURSES);
 let course=(()=>{ try{ return localStorage.getItem('ct-teacher-course')||'rover' }catch(e){ return 'rover' } })();
-function setCourse(v){
+function pickCourse(v){
   course=v; try{ localStorage.setItem('ct-teacher-course',v) }catch(e){}
-  [['crsRover','rover'],['crsPy','python'],['crsCy','apcyber']].forEach(([id,k])=>{ const b=$('#'+id); if(b) b.setAttribute('aria-pressed',String(course===k)) });
+  [['crsRover','rover'],['crsPy','python'],['crsCy','apcyber'],['crsCsp','apcsp'],['crsCsa','apcsa'],['crsAio','aiolympiad'],['crsAix','aiexplorers'],['crsApn','apnetworking'],['crsDct','digcit'],['crsAif','aifound']].forEach(([id,k])=>{ const b=$('#'+id); if(b) b.setAttribute('aria-pressed',String(course===k)) });
   ['#resview','#keyview'].forEach(q=>{ const e=$(q); if(e) e.hidden=course!=='rover' });
-  renderClass(lastRosterErr);
+}
+function setCourse(v){ pickCourse(v); renderClass(lastRosterErr) }
+// The one course a class uses (classes/{code}.course). Students in the class see only that course; other course pages
+// show them a "Your class uses ..." screen (academy/assigned.js). No course = every course (classes made before this).
+function renderAssign(){
+  const box=$('#assignbar'); if(!box) return;
+  const c=classes.find(x=>x.code===current); if(!c){ box.innerHTML=''; return }
+  const name=COURSE_NAME[c.course];
+  box.innerHTML=`<section class="panel assignbar"><label class="label" for="asgSel">Course for ${esc(c.name||c.code)}</label>
+    <select id="asgSel" class="coursesel"><option value=""${c.course?'':' selected'}>${c.course?'All courses (not assigned)':'Not assigned yet: pick a course…'}</option>${COURSES.map(([k,n])=>`<option value="${k}"${c.course===k?' selected':''}>${esc(n)}</option>`).join('')}</select>
+    <span class="muted">${name?`Students in this class see only <b>${esc(name)}</b>.`:'Students in this class can open every course. Pick one so they see only that course.'}</span>
+    ${name&&c.course!==course?`<button class="btn small" id="asgGo">Manage ${esc(name)}</button>`:''}<span class="err" id="asgErr" role="alert"></span>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:600"><input type="checkbox" id="aiSw"${c.aiOff?'':' checked'} style="margin-top:4px">
+      <span>AI helpers for this class<br><span class="muted" style="font-weight:400">AI feedback, the AI coach, AI-graded written answers and the help chat. When on, what a student types into them is sent to Anthropic's Claude to write a reply (not saved, not used for training). Turn off if your school has not approved AI tools.</span></span></label>
+    <span class="err" id="aiErr" role="alert"></span>
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:600"><input type="checkbox" id="fsSw"${c.examFs?' checked':''} style="margin-top:4px">
+      <span>⛶ Full screen for quizzes<br><span class="muted" style="font-weight:400">Review quizzes, study guides and unit reviews open in full screen, and leaving full screen is recorded. Leaving the page (another tab, app or window, or a browser side panel such as an AI helper) is always recorded: look for <b>⚠️ Left</b> next to a score (hover it to see when), and the <b>left page</b> columns in the CSV. A web page can't block other apps or AI side panels; it can only notice when the student leaves.</span></span></label>
+    <span class="err" id="fsErr" role="alert"></span></section>`;
+  $('#asgSel').onchange=async e=>{ const v=e.target.value; $('#asgErr').textContent='';
+    try{ await Cloud.setClassCourse(c.code, v); c.course=v||undefined; if(v) pickCourse(v); renderClass(lastRosterErr) }
+    catch(err){ console.error(err); $('#asgErr').textContent='Could not save. Check your connection and try again.' } };
+  $('#aiSw').onchange=async e=>{ const on=e.target.checked; $('#aiErr').textContent='';
+    try{ await Cloud.setClassAI(c.code, !on); c.aiOff=!on }
+    catch(err){ console.error(err); e.target.checked=!on; $('#aiErr').textContent='Could not save. Check your connection and try again.' } };
+  // classes/{code}.examFs: read by academy/focus.js on every quiz page. Saved both ways (SDK + REST) like the lesson locks.
+  $('#fsSw').onchange=e=>{ const on=e.target.checked; $('#fsErr').textContent=''; c.examFs=on; let done=false;
+    const ok=()=>{ done=true }, bad=err=>{ console.error(err); if(!done){ e.target.checked=!on; c.examFs=!on; $('#fsErr').textContent='Could not save. Check your connection and try again.' } };
+    let fails=0; const fail=err=>{ if(++fails===2) bad(err) };
+    Cloud.db.collection('classes').doc(c.code).update({examFs: on}).then(ok, fail);
+    Cloud.restUpdate('classes/'+c.code, {examFs: on}).then(ok, fail) };
+  const g=$('#asgGo'); if(g) g.onclick=()=>setCourse(c.course);
 }
 let lastRosterErr=null;
 const pyTag=n=>window.PQ_TAG?PQ_TAG(n):'L'+n, pyName=n=>window.PQ_NAME?PQ_NAME(n):'Lesson '+n;
@@ -611,9 +752,9 @@ function renderPython(err){
   const board=roster.map(s=>({name:short(s.name), stars:pyTotal(s), solved:pySolved(s)})).filter(r=>r.stars>0).sort((a,b)=>b.stars-a.stars||b.solved-a.solved||a.name.localeCompare(b.name));
   let place=0, prev=-1;
   view.innerHTML=`<div class="top2">
-    <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="code">${esc(c.code)}</div>
-      <p class="muted" style="margin:0 0 8px">Same class and code as the Coding Academy. Students open <b>Python Quest</b> from the Academy home page (or this link) while signed in:</p>
-      <div class="linkrow"><code id="jl">${esc(new URL('./python/', location.href).href)}</code><button class="btn" id="copy">Copy link</button></div>
+    <section class="panel"><span class="label">${esc(c.name)} · class code</span><div class="coderow"><div class="code">${esc(c.code)}</div><button class="btn primary" data-copy="${esc(c.code)}" data-copied="Code copied">Copy code</button></div>
+      <p class="muted" style="margin:0 0 8px">Same class and code as the Coding Academy. Share this link: it signs students in, fills in the class code and opens <b>Python Quest</b>:</p>
+      <div class="linkrow"><code id="jl">${esc(joinLink(c.code)+'&next=python')}</code><button class="btn" data-copy="${esc(joinLink(c.code)+'&next=python')}">Copy link</button></div>
       <p style="margin:10px 0 0"><a class="btn" href="resources/python/" target="_blank" rel="noopener">📚 Python lesson plans and classwork</a></p>
       <p class="muted" style="margin:10px 0 0">🎓 Students get a printable certificate when they finish a unit. Preview: ${(window.PQ_UNITS||[]).map(u=>`<a href="python/certificate.html?unit=${u.u}&preview=1" target="_blank" rel="noopener">Unit ${u.u}</a>`).join(' · ')}</p></section>
     <section class="panel" data-foldpanel="summary"><span class="label">Python Quest summary</span>
@@ -642,13 +783,12 @@ function renderPython(err){
     ${err?'':certSection('python', c)}
     ${board.length?`<div class="toolbar"><h2>Python Quest leaderboard</h2></div><section class="panel"><div class="tablewrap"><table><thead><tr><th>#</th><th class="l">Student</th><th>Stars</th><th>Levels</th></tr></thead><tbody>${board.map((r,i)=>{ if(r.stars!==prev){ place=i+1; prev=r.stars } return `<tr><td><b>${place===1?'👑':place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${r.solved}</td></tr>` }).join('')}</tbody></table></div></section>`:''}`;
   foldify(view);
-  $('#copy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('#jl').textContent); $('#copy').textContent='Copied' }catch(e){} };
   wireCerts('python', c);
   const tw=$('#pyTable'); tw.onclick=e=>{
     const rd=e.target.closest('.redobtn');
     if(rd){ const st=roster.find(x=>rd.dataset.key.startsWith(x.uid+'_')), what=/_gp?\d+$/.test(rd.dataset.key)?'study guide':'quiz', keep=rd.dataset.mode==='keep';
       if(!confirm('Let '+((st&&st.name)||'this student')+' do this '+what+' again?\n\n'+(keep?(what==='quiz'?'Their earlier answers stay filled in so they can fix them.':'Their right answers stay; the questions they got wrong open again.'):'They start over with nothing filled in.')+' Their new score will replace this one.')) return;
-      rd.closest('.redobtns').innerHTML='<small class="redoon">Redo allowed · '+(keep?'continue':'start over')+'</small>'; const k='redo.'+rd.dataset.key; save({[k]: rd.dataset.tries+':'+rd.dataset.mode}, {[k]: rd.dataset.tries+':'+rd.dataset.mode}); return }
+      rd.closest('.redobtns').innerHTML='<small class="redoon">'+(rd.dataset.tries==='a'?'Reopened':'Redo allowed · '+(keep?'continue':'start over'))+'</small>'; const k='redo.'+rd.dataset.key, t=rd.dataset.tries==='a'?'a'+Date.now():rd.dataset.tries; save({[k]: t+':'+rd.dataset.mode}, {[k]: t+':'+rd.dataset.mode}); return }
     const b=e.target.closest('[data-pyunit]'); if(!b) return; const u=+b.dataset.pyunit;
     pyOpen.has(u)?pyOpen.delete(u):pyOpen.add(u); const x=tw.scrollLeft; tw.innerHTML=pyTable(); tw.scrollLeft=x;
     const nb=tw.querySelector(`[data-pyunit="${u}"]`); if(nb) nb.focus() };
@@ -681,18 +821,53 @@ function renderPython(err){
   $('#pyLockAll').onclick=()=>{ const all=[...PY_LESSONS.map(u=>u.n), ...PY_REVIEWS.map(r=>r.guideId)]; save({pyLocked: all, pyUnlocked: [], pyUnits: []}, {pyLocked: all, pyUnlocked: [], pyUnits: []}) };
   $('#csv').onclick=()=>{
     const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
-    const lines=[['Student','Email or username',...PY_LEVELS.map(l=>pyTag(l.lesson)+'.'+(l.num||l.k)+' '+l.name),...PY_LESSONS.map(u=>pyName(u.n)+' score'),'Solved','Stars',...PY_REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',u.name+' quiz',u.name+' quiz out of'])].map(q).join(',')];
-    roster.forEach(s=>lines.push([s.name,s.email||s.username,...PY_LEVELS.map(l=>pyStars(s)[l.id]||0),...PY_LESSONS.map(u=>pyScore(s,u.n)),pySolved(s),pyTotal(s),...PY_REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.unit], g=(s.review||{})['g'+u.unit]; return [g?(g.first!=null?g.first:g.score):'', r?r.best:'', r?r.total:''] })].map(q).join(',')));
+    const lines=[['Student','Email or username',...PY_LEVELS.map(l=>pyTag(l.lesson)+'.'+(l.num||l.k)+' '+l.name),...PY_LESSONS.map(u=>pyName(u.n)+' score'),'Solved','Stars',...PY_REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),...Score100.csvHead(u.name+' quiz'),...(window.Focus?Focus.csvHead(u.name+' quiz'):[])])].map(q).join(',')];
+    roster.forEach(s=>lines.push([s.name,s.email||s.username,...PY_LEVELS.map(l=>pyStars(s)[l.id]||0),...PY_LESSONS.map(u=>pyScore(s,u.n)),pySolved(s),pyTotal(s),...PY_REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.unit], g=(s.review||{})['g'+u.unit]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), ...Score100.csv(Score100.fromReview(r)), ...(window.Focus?Focus.csv(r):[])] })].map(q).join(',')));
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=(c.name||c.code)+' Python Quest.csv'; a.click();
   };
 }
+// Student updates redraw the whole class view. Keep each table's left/right (and up/down) scroll position across redraws
+// of the same class, so the teacher is not sent back to the first lesson every time a student earns a star.
+let scrollClass=null;
 function renderClass(err){
+  const wraps=()=>[...document.querySelectorAll('#classview .tablewrap')];
+  const key=(w,i)=>course+':'+(w.id||i), pos={};
+  if(scrollClass===current) wraps().forEach((w,i)=>{ if(w.scrollLeft||w.scrollTop) pos[key(w,i)]=[w.scrollLeft,w.scrollTop] });
+  scrollClass=current;
+  try{ return renderClassView(err) }
+  finally{ wraps().forEach((w,i)=>{ const p=pos[key(w,i)]; if(p){ w.scrollLeft=p[0]; w.scrollTop=p[1] } addTopScroll(w) });
+    // Written answers only: CSV or print, for any quiz of this course with written answers (academy/written-grading.js).
+    if(window.WR&&WR.panel){ try{ WR.panel($('#classview')); foldify($('#classview')) }catch(e){ console.error(e) } } }
+}
+// A scrollbar above a wide table that moves with the one below it. Hidden when the table fits.
+function addTopScroll(w){
+  if(w.dataset.topscroll) return; w.dataset.topscroll='1';
+  const bar=document.createElement('div'); bar.className='topscroll'; bar.setAttribute('aria-hidden','true'); bar.hidden=true;
+  const inner=document.createElement('div'); bar.appendChild(inner); w.before(bar);
+  const size=()=>{ inner.style.width=w.scrollWidth+'px'; bar.style.width=w.offsetWidth?w.offsetWidth+'px':''; bar.hidden=!w.offsetWidth||w.scrollWidth<=w.clientWidth+1; bar.scrollLeft=w.scrollLeft };
+  bar.addEventListener('scroll',()=>{ if(Math.abs(w.scrollLeft-bar.scrollLeft)>1) w.scrollLeft=bar.scrollLeft },{passive:true});
+  w.addEventListener('scroll',()=>{ if(Math.abs(bar.scrollLeft-w.scrollLeft)>1) bar.scrollLeft=w.scrollLeft },{passive:true});
+  if(window.ResizeObserver){ const ro=new ResizeObserver(size); ro.observe(w); const watch=()=>{ const t=w.firstElementChild; if(t) ro.observe(t) }; watch();
+    new MutationObserver(()=>{ watch(); size() }).observe(w,{childList:true}) }
+  size();
+}
+// Tables drawn outside renderClass (leaderboards, admin lists) get the top scrollbar too.
+new MutationObserver(()=>document.querySelectorAll('.tablewrap:not([data-topscroll])').forEach(addTopScroll)).observe(document.body,{childList:true,subtree:true});
+function renderClassView(err){
   lastRosterErr=err||null;
-  const cr=$('#crsRover'), cp=$('#crsPy'), cc=$('#crsCy');
-  if(cr && !cr.onclick){ cr.onclick=()=>setCourse('rover'); cp.onclick=()=>setCourse('python'); if(cc) cc.onclick=()=>setCourse('apcyber'); ['#resview','#keyview'].forEach(q=>{ const e=$(q); if(e) e.hidden=course!=='rover' }) }
+  const cr=$('#crsRover'), cp=$('#crsPy'), cc=$('#crsCy'), cs=$('#crsCsp'), cj=$('#crsCsa'), ca=$('#crsAio'), cx=$('#crsAix'), cn=$('#crsApn'), cd=$('#crsDct'), cf=$('#crsAif');
+  if(cr && !cr.onclick){ cr.onclick=()=>setCourse('rover'); cp.onclick=()=>setCourse('python'); if(cc) cc.onclick=()=>setCourse('apcyber'); if(cs) cs.onclick=()=>setCourse('apcsp'); if(cj) cj.onclick=()=>setCourse('apcsa'); if(ca) ca.onclick=()=>setCourse('aiolympiad'); if(cx) cx.onclick=()=>setCourse('aiexplorers'); if(cn) cn.onclick=()=>setCourse('apnetworking'); if(cd) cd.onclick=()=>setCourse('digcit'); if(cf) cf.onclick=()=>setCourse('aifound'); ['#resview','#keyview'].forEach(q=>{ const e=$(q); if(e) e.hidden=course!=='rover' }) }
   const tv=$('#tourneyview'); if(tv) tv.hidden=course!=='rover';
+  renderAssign();
   if(course==='python') return renderPython(err);
   if(course==='apcyber' && window.CY) return renderCyber(err);
+  if(course==='apcsp' && window.CSPC) return renderCsp(err);
+  if(course==='apcsa' && window.CSAC) return renderCsa(err);
+  if(course==='aiolympiad' && window.AIO) return renderAio(err);
+  if(course==='aiexplorers' && window.AIX) return renderAix(err);
+  if(course==='apnetworking' && window.APN) return renderApn(err);
+  if(course==='digcit' && window.DCT) return renderDct(err);
+  if(course==='aifound' && window.AIF) return renderAif(err);
   const view=$('#classview'); if(!view) return;
   const c=classes.find(x=>x.code===current)||{code:current,name:current};
   const solved=s=>levelsOf(studentLevel(c,s)).filter(l=>(s.progress||{})[l.n]).length;
@@ -700,9 +875,9 @@ function renderClass(err){
   const lessonDone=UNITS.map(u=>({u, done:roster.filter(s=>levelsOf(studentLevel(c,s),u.n).every(l=>(s.progress||{})[l.n])).length}));
   const cl=classLevel(c); applyLevelTheme(cl);
   view.innerHTML=`<div class="top2">
-    <section class="panel"><span class="label">${esc(c.name)} · class code</span><span class="lvtag" style="${levelStyle(cl)}">${LEVEL_NAMES[cl]} level</span><div class="code">${esc(c.code)}</div>
+    <section class="panel"><span class="label">${esc(c.name)} · class code</span><span class="lvtag" style="${levelStyle(cl)}">${LEVEL_NAMES[cl]} level</span><div class="coderow"><div class="code">${esc(c.code)}</div><button class="btn primary" data-copy="${esc(c.code)}" data-copied="Code copied">Copy code</button></div>
       <p class="muted" style="margin:0 0 8px">Students sign in with Google and enter this code. Or share this link, which fills in the code for them:</p>
-      <div class="linkrow"><code id="jl">${esc(joinLink(c.code))}</code><button class="btn" id="copy">Copy link</button></div>
+      <div class="linkrow"><code id="jl">${esc(joinLink(c.code))}</code><button class="btn" data-copy="${esc(joinLink(c.code))}">Copy link</button></div>
       <p class="muted" style="margin:10px 0 0">No Google accounts for students? <a href="#loginsview">Make student logins</a> with a username and password instead.</p>
       <p class="muted" style="margin:10px 0 0">🎓 Students get a printable certificate when they finish a unit (Lessons ${CERT_UNITS.map(u=>u.from+'-'+u.to).join(', ')}) at their level. Preview: ${CERT_UNITS.map(u=>`<a href="certificate.html?unit=${u.u}&level=${cl}&preview=1" target="_blank" rel="noopener">Unit ${u.u}</a>`).join(' · ')}</p></section>
     <section class="panel" data-foldpanel="summary"><span class="label">Class summary</span>
@@ -742,7 +917,6 @@ function renderClass(err){
     </div>
     <p class="err" id="setErr" role="alert"></p>`;
   foldify(view);
-  $('#copy').onclick=async()=>{ try{ await navigator.clipboard.writeText(joinLink(c.code)); $('#copy').textContent='Copied' }catch(e){ const r=document.createRange(); r.selectNodeContents($('#jl')); getSelection().removeAllRanges(); getSelection().addRange(r) } };
   $('#csv').onclick=()=>downloadCsv(c);
   wireCerts('rover', c);
   $('#archiveBtn').onclick=async()=>{ $('#setErr').textContent=''; keepArchived=showArchived; try{ await Cloud.archiveClass(c.code,!c.archived) }catch(e){ console.error(e); $('#setErr').textContent='Could not save. Check your connection and try again.' } };
@@ -787,7 +961,7 @@ function renderClass(err){
     if(rd){ const st=roster.find(x=>rd.dataset.key.startsWith(x.uid+'_'));
       const what=/_gp?\d+$/.test(rd.dataset.key)?'study guide':'quiz', keep=rd.dataset.mode==='keep';
       if(!confirm('Let '+((st&&st.name)||'this student')+' do this '+what+' again?\n\n'+(keep?(what==='quiz'?'Their earlier answers stay filled in so they can fix them.':'Their right answers stay; the questions they got wrong open again.'):'They start over with nothing filled in.')+' Their new score will replace this one.')) return;
-      rd.closest('.redobtns').innerHTML='<small class="redoon">Redo allowed · '+(keep?'continue':'start over')+'</small>'; const k='redo.'+rd.dataset.key; save({[k]: rd.dataset.tries+':'+rd.dataset.mode}); return }
+      rd.closest('.redobtns').innerHTML='<small class="redoon">'+(rd.dataset.tries==='a'?'Reopened':'Redo allowed · '+(keep?'continue':'start over'))+'</small>'; const k='redo.'+rd.dataset.key, t=rd.dataset.tries==='a'?'a'+Date.now():rd.dataset.tries; save({[k]: t+':'+rd.dataset.mode}); return }
     const rm=e.target.closest('.rmstu');
     if(rm){ const st=roster.find(x=>x.uid===rm.dataset.uid); if(!st) return;
       if(!confirm('Remove '+(st.name||'this student')+' from '+(c.name||c.code)+'?\n\nUse this when a student joined the wrong class. Their stars are kept in their own account. If they are still in this class, they will show up again the next time they play.')) return;
@@ -864,23 +1038,31 @@ function raceTable(){
     return `<tr class="${place<=3?'place'+place:''}"><td><b>${place===1?'👑':place}</b></td><td class="l"><b>${esc(r.name)}</b></td><td><b>${r.stars}</b> ⭐</td><td>${r.wins}</td></tr>` }).join('')}</tbody></table>`;
 }
 // Unit review study guides (academy/review/unit-N/): s.review.g1 = {score, first, best, total, tries, at}, out of 100, written when a
-// signed-in student has answered every study guide question. Only the first answer to each question counts; the column shows the first score.
+// signed-in student has answered every study guide question, or turned it in early (r.skipped = questions left, counted as 0). Only the first answer to each question counts; the column shows the first score.
 // Redo: lets one student do the quiz or study guide again (e.g. turned in by mistake). classes/{code}.redo['{uid}_{key}'] = '{tries}:{mode}'
 // holds the student's number of tries now, so the redo works once: their next turn-in raises tries and closes it.
 // mode keep = continue with their earlier answers (study guide: only the wrong ones open again); new = start over with nothing filled in.
 const redoOf=(c,k)=>{ const v=(c.redo||{})[k]; if(v==null) return null; const [t,m]=String(v).split(':'); return {tries:+t, mode:m||'new'} };
+// Reopen (Kevin 2026-12-16, a student was stuck on "See my quiz" while no score showed here): every empty quiz / study guide
+// cell has a small ↺ button. It saves redo['{uid}_{key}'] = 'a{time}:new', and the student's page opens again if what it has
+// saved is older than that time (so it works even when the score never reached this roster, and only once).
+function reopenBtn(s,key){ const c=classes.find(x=>x.code===current)||{}, v=(c.redo||{})[s.uid+'_'+key];
+  if(v!=null&&String(v)[0]==='a') return '<small class="redoon" title="If this student had it turned in, they can do it again now.">Reopened</small>';
+  return `<span class="redobtns"><button class="btn sm redobtn" type="button" data-key="${esc(s.uid+'_'+key)}" data-tries="a" data-mode="new" title="Student stuck? If their page says it is turned in but no score shows here, this opens it again for them (start over).">↺</button></span>` }
 function redoBtn(s,key,r){ const c=classes.find(x=>x.code===current)||{}, k=s.uid+'_'+key, d=redoOf(c,k), on=d&&d.tries===r.tries;
   if(on) return `<small class="redoon" title="This student can do it again now. Their new score will replace this one.">Redo allowed · ${d.mode==='keep'?'continue':'start over'}</small>`;
   return `<span class="redobtns"><button class="btn sm redobtn" type="button" data-key="${esc(k)}" data-tries="${r.tries}" data-mode="keep" title="Let this student do it again with their earlier answers filled in, to fix them. Their new score replaces this one.">↺ Continue</button><button class="btn sm redobtn" type="button" data-key="${esc(k)}" data-tries="${r.tries}" data-mode="new" title="Let this student do it again from the start, with nothing filled in. Their new score replaces this one.">↺ Start over</button></span>` }
-function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span class="muted">–</span>';
+function guideCell(s,n){ const r=(s.review||{})['g'+n]; if(!r) return '<span class="muted">–</span>'+reopenBtn(s,'g'+n);
   const first=r.first!=null?r.first:r.score, pct=Math.round(100*first/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
-  const tip=`Study guide: ${first}/${r.total}${r.tries>1?`. Did it ${r.tries} times; best ${r.best}, last ${r.score}`:''}.`;
-  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span><small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
+  const tip=`Study guide: ${first}/${r.total}${r.skipped?`. Turned in early with ${r.skipped} question${r.skipped>1?'s':''} skipped (counted as 0)`:''}${r.tries>1?`. Did it ${r.tries} times; best ${r.best}, last ${r.score}`:''}.`;
+  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${first}</b>/${r.total}</span>${r.skipped?`<small class="muted" title="${esc(tip)}"> ${r.skipped} skipped</small>`:''}${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${r.at&&r.at.toDate?ago(r.at):''}</small>${redoBtn(s,'g'+n,r)}` }
 // Unit review quizzes (academy/review/unit-N/quiz.html): s.review.u1 = {score, total, best, tries, missed, at}, written when a signed-in student checks the quiz.
-function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>';
-  const pct=Math.round(100*r.best/r.total), cls=pct>=90?'s3':pct>=70?'s2':'s1';
-  const tip=`Best ${r.best}/${r.total} (${pct}%). Last try ${r.score}/${r.total}${r.missed&&r.missed.length?', missed question'+(r.missed.length>1?'s ':' ')+r.missed.join(', '):''}. ${r.tries} tr${r.tries>1?'ies':'y'}.`;
-  return `<span class="qz ${cls}" title="${esc(tip)}"><b>${r.best}</b>/${r.total}</span><small class="muted"> ${pct}%${r.tries>1?' · '+r.tries+' tries':''}</small><small class="muted qzlast">${[r.score!==r.best?'last '+r.score:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}${window.WR?WR.chip(s,'u'+n,r):''}` }
+function reviewCell(s,n){ const r=(s.review||{})['u'+n]; if(!r) return '<span class="muted">–</span>'+reopenBtn(s,'u'+n);
+  // One total out of 100 (academy/score100.js): with written answers, multiple choice counts 75 and written 25. A teacher's
+  // change to a written grade reaches the roster, so the total here changes with it.
+  const c=Score100.fromReview(r);
+  const tip=`Multiple choice ${r.best}/${r.total} points${c.hasW?` (= ${c.mc}/${c.mcMax})`:''}${c.hasW?`, written ${c.graded?c.wr+'/'+c.wrMax:'not graded yet'}`:''}, total ${c.total}/100${c.graded?'':' so far'}. ${r.score!==r.best?`Last try ${r.score}/${r.total}. `:''}${r.missed&&r.missed.length?'Missed question'+(r.missed.length>1?'s ':' ')+r.missed.join(', ')+'. ':''}${r.tries} tr${r.tries>1?'ies':'y'}.`;
+  return `<span class="qz" title="${esc(tip)}">${Score100.cell(c)}</span><small class="muted">${r.tries>1?' '+r.tries+' tries':''}</small>${window.Focus?Focus.chip(r):''}<small class="muted qzlast">${[r.score!==r.best?'last '+r.score+'/'+r.total:'', r.at&&r.at.toDate?ago(r.at):''].filter(Boolean).join(' · ')}</small>${r.answers?redoBtn(s,'u'+n,r):''}${window.WR?WR.chip(s,'u'+n,r):''}` }
 function table(){
   // Lessons start collapsed to just their Score (out of 100, see lessonScore in course.js). Clicking a lesson shows its puzzles.
   // Columns show the class level's puzzles; a student on another level gets their own level's score and a note.
@@ -902,11 +1084,16 @@ function table(){
 function downloadCsv(c){
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const cl=classLevel(c), cols=levelsOf(cl);
-  const lines=[['Student','Email or username','Level',...cols.map(l=>'L'+l.unit+'.'+l.k+' '+l.title),...UNITS.map(u=>'Lesson '+u.n+' score'),'Solved','Stars','Rank',...REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',u.name+' quiz best',u.name+' quiz last',u.name+' quiz out of',u.name+' quiz tries']),'Last active'].map(q).join(',')];
-  roster.forEach(s=>{ const p=s.progress||{}, stars=totalStars(p), sl=studentLevel(c,s); lines.push([s.name,s.email||s.username,LEVEL_NAMES[sl],...cols.map(l=>sl===cl?(p[l.n]||0):''),...UNITS.map(u=>lessonScore(p,u.n,sl)),levelsOf(sl).filter(l=>p[l.n]).length,stars,rankFor(stars).title,...REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.n], g=(s.review||{})['g'+u.n]; return [g?(g.first!=null?g.first:g.score):'', ...(r?[r.best,r.score,r.total,r.tries]:['','','',''])] }),s.updatedAt&&s.updatedAt.toDate?s.updatedAt.toDate().toISOString():''].map(q).join(',')) });
+  const lines=[['Student','Email or username','Level',...cols.map(l=>'L'+l.unit+'.'+l.k+' '+l.title),...UNITS.map(u=>'Lesson '+u.n+' score'),'Solved','Stars','Rank',...REVIEWS.flatMap(u=>[u.name+' study guide (out of 100)',...(window.Focus?Focus.csvHead(u.name+' study guide'):[]),...Score100.csvHead(u.name+' quiz'),u.name+' quiz tries',...(window.Focus?Focus.csvHead(u.name+' quiz'):[])]),'Last active'].map(q).join(',')];
+  roster.forEach(s=>{ const p=s.progress||{}, stars=totalStars(p), sl=studentLevel(c,s); lines.push([s.name,s.email||s.username,LEVEL_NAMES[sl],...cols.map(l=>sl===cl?(p[l.n]||0):''),...UNITS.map(u=>lessonScore(p,u.n,sl)),levelsOf(sl).filter(l=>p[l.n]).length,stars,rankFor(stars).title,...REVIEWS.flatMap(u=>{ const r=(s.review||{})['u'+u.n], g=(s.review||{})['g'+u.n]; return [g?(g.first!=null?g.first:g.score):'', ...(window.Focus?Focus.csv(g):[]), ...Score100.csv(Score100.fromReview(r)),r?r.tries:'', ...(window.Focus?Focus.csv(r):[])] }),s.updatedAt&&s.updatedAt.toDate?s.updatedAt.toDate().toISOString():''].map(q).join(',')) });
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/csv'})); a.download=(c.name||c.code).replace(/[^a-z0-9]+/gi,'-')+'-progress.csv'; document.body.appendChild(a); a.click(); a.remove();
 }
 
+// Admin: once per browser, remove every student password that older versions of the site saved (functions: studentLogin).
+function scrubAllOnce(){
+  const k='ct-scrubbed-passwords'; try{ if(localStorage.getItem(k)) return }catch(e){}
+  Cloud.scrubStoredPasswords().then(r=>{ console.log('Removed stored student passwords:', r.removed); try{ localStorage.setItem(k, '1') }catch(e){} }).catch(e=>console.error('Could not remove stored passwords', e));
+}
 if(!window.Cloud || !Cloud.enabled) notConfigured();
 else Cloud.onChange(c=>{
   if(!c.enabled){ notConfigured(); return }
@@ -919,7 +1106,7 @@ else Cloud.onChange(c=>{
   if(stopRoster){ stopRoster(); stopRoster=null } if(stopDuel){ stopDuel(); stopDuel=null } if(stopRace){ stopRace(); stopRace=null } if(stopBoard){ stopBoard(); stopBoard=null } if(stopClasses){ stopClasses(); stopClasses=null } if(stopLogins){ stopLogins(); stopLogins=null }
   current=null;
   if(stopStatus){ stopStatus(); stopStatus=null }
-  if(!u) signInView(); else if(Cloud.isStudentLogin(c.user)) studentAccount(); else if(Cloud.isAdmin(c.user)) dashboard(true); else gate(c.user);
+  if(!u) signInView(); else if(Cloud.isStudentLogin(c.user)) studentAccount(); else if(Cloud.isAdmin(c.user)){ dashboard(true); scrubAllOnce() } else gate(c.user);
 });
 // Teachers need Kevin's approval before they can use the dashboard (teachers/{uid}.status).
 let stopStatus=null, shownStatus=null;
@@ -936,6 +1123,10 @@ function gate(user){
     const so=$('#so'); if(so) so.onclick=()=>Cloud.signOut();
   });
 }
+// Subjects on the teacher request form (plus "Other" with a text box).
+const REQ_SUBJECTS=['Computer Science','Cybersecurity','Information Technology / Networking','CTE (Career Technical Education)','Engineering / Robotics','Technology / STEM',
+  'Business / Marketing','Math','Science','English / ELA','ELD / ESL','World Languages','Social Studies / History','Art / Music / Media Arts','Physical Education / Health',
+  'Library / Media','Special Education','Gifted and Talented','Elementary (all subjects)','Counselor / Administrator / Coach'];
 function requestView(user){
   app.innerHTML=`<section class="hero"><span class="label">For teachers, parents and homeschools</span><h1 style="margin-top:8px">Ask for dashboard access</h1>
     <p>The dashboard is for teachers, parents and homeschool families. Tell us who you are and the site admin will approve your account, usually within a day. You are signed in as <b>${esc(user.email)}</b>.</p>
@@ -944,9 +1135,17 @@ function requestView(user){
       <div class="row" role="radiogroup" style="gap:16px;flex-wrap:wrap;margin:4px 0 10px">
         <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="teacher" ${REQ_ROLE==='parent'?'':'checked'}> Teacher</label>
         <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="parent" ${REQ_ROLE==='parent'?'checked':''}> Parent or homeschool</label></div>
-      <label class="label" for="rName">Your name</label><input class="field" id="rName" maxlength="60" autocomplete="name" placeholder="e.g. Ms. Rivera" value="${esc(user.displayName||'')}">
-      <label class="label" for="rSchool" id="rSchoolL">School</label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
-      <label class="label" for="rSite" id="rSiteL">School website</label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
+      <p class="muted" style="margin:0 0 8px;font-size:14px">Every question with a <span style="color:#dc2626">*</span> is required.</p>
+      <label class="label" for="rName">Your name <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rName" maxlength="60" autocomplete="name" placeholder="e.g. Ms. Rivera" value="${esc(user.displayName||'')}">
+      <label class="label" for="rSchool"><span id="rSchoolL">School</span> <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">
+      <div id="rSubjectBox"><label class="label" for="rSubject">What subject do you teach? <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><select class="field" id="rSubject" required><option value="">Choose your subject</option>${REQ_SUBJECTS.map(v=>`<option>${v}</option>`).join('')}<option value="Other">Other (type it below)</option></select>
+        <div id="rSubjectOtherBox" hidden><label class="label" for="rSubjectOther">Type your subject <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rSubjectOther" maxlength="80" autocomplete="off" placeholder="e.g. Math and Computer Science"></div>
+        <p class="muted" style="margin:4px 0 10px;font-size:14px">Teach more than one? Pick the main one, or choose Other and type them all.</p></div>
+      <span class="label"><span id="rGradesL">What grade or grades do you teach?</span> <span class="req" aria-hidden="true" style="color:#dc2626">*</span></span>
+      <div class="row" role="group" aria-labelledby="rGradesL" id="rGrades" style="gap:6px 14px;flex-wrap:wrap;margin:4px 0 4px">${Cloud.GRADES.map(g=>`<label style="display:flex;gap:5px;align-items:center;cursor:pointer;min-width:3.2em"><input type="checkbox" name="rGrade" value="${g}"> ${g==='Adult'?'College / adult':g}</label>`).join('')}</div>
+      <p class="muted" style="margin:0 0 10px;font-size:14px" id="rGradesHint">Check every grade that fits.</p>
+      <label class="label" for="rState">What state? <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><select class="field" id="rState" required><option value="">Choose your state</option>${Cloud.US_STATES.map(v=>`<option>${v}</option>`).join('')}</select>
+      <label class="label" for="rSite" id="rSiteL" style="margin-top:10px">School website <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rSite" type="url" inputmode="url" maxlength="120" autocomplete="url" placeholder="e.g. lincolnhigh.org">
       <p class="muted" style="margin:4px 0 10px;font-size:14px" id="rSiteHint">We use it to confirm your school. Signing in with your school email helps us approve you faster.</p>
       <label class="label" for="rNotes">Anything else? <span class="muted" style="font-weight:normal">(optional)</span></label><textarea class="field" id="rNotes" rows="4" maxlength="1000" style="resize:vertical;font:inherit" placeholder="Special requests, questions, or anything you want us to know"></textarea>
       <p class="muted" style="margin:4px 0 10px;font-size:14px">For example: the courses you plan to use, how many students you have, or a question for us.</p>
@@ -956,17 +1155,26 @@ function requestView(user){
   const roleUi=()=>{ const p=role()==='parent';
     $('#rSchoolL').textContent=p?'Homeschool or family name':'School';
     $('#rSchool').placeholder=p?'e.g. Rivera Family Homeschool':'e.g. Lincoln High School';
-    $('#rSiteL').innerHTML=p?'Website <span class="muted" style="font-weight:normal">(optional)</span>':'School website';
+    $('#rSiteL').innerHTML=p?'Website <span class="muted" style="font-weight:normal">(optional)</span>':'School website <span class="req" aria-hidden="true" style="color:#dc2626">*</span>';
     $('#rSite').placeholder=p?'e.g. your homeschool co-op or blog':'e.g. lincolnhigh.org';
+    $('#rSubjectBox').hidden=p;
+    $('#rGradesL').textContent=p?'What grade or grades are your children in?':'What grade or grades do you teach?';
     $('#rSiteHint').textContent=p?'Leave it blank if you don\'t have one. You make a class for your family and add your children, no email needed for them.':'We use it to confirm your school. Signing in with your school email helps us approve you faster.' };
   app.querySelectorAll('input[name="rRole"]').forEach(r=>r.onchange=roleUi); roleUi();
+  $('#rSubject').onchange=()=>{ const o=$('#rSubject').value==='Other'; $('#rSubjectOtherBox').hidden=!o; if(o) $('#rSubjectOther').focus() };
   $('#reqForm').addEventListener('submit',async e=>{ e.preventDefault();
     const r=role(), name=$('#rName').value.trim(), school=$('#rSchool').value.trim(), rawSite=$('#rSite').value.trim(), site=Cloud.normalizeSite(rawSite), notes=$('#rNotes').value.trim(), msg=$('#reqMsg');
     if(!name) return msg.textContent='Type your name.'; if(!school) return msg.textContent=r==='parent'?'Type your homeschool or family name.':'Type your school.';
+    const pick=$('#rSubject').value, other=$('#rSubjectOther').value.trim();
+    if(r==='teacher'&&!pick) return msg.textContent='Choose the subject you teach.';
+    if(r==='teacher'&&pick==='Other'&&!other) return msg.textContent='Type the subject you teach.';
+    const subject=r==='parent'?'':pick==='Other'?other:pick, grades=[...app.querySelectorAll('input[name="rGrade"]:checked')].map(c=>c.value), state=$('#rState').value;
+    if(!grades.length) return msg.textContent=r==='parent'?'Check your children\'s grade or grades.':'Check the grade or grades you teach.';
+    if(!state) return msg.textContent='Choose your state (or "Outside the US").';
     if(r==='teacher'&&!site) return msg.textContent='Type your school website, for example lincolnhigh.org.';
     if(r==='parent'&&rawSite&&!site) return msg.textContent='That website doesn\'t look right. Fix it or leave it blank.';
     $('#reqGo').disabled=true; msg.textContent='';
-    try{ await Cloud.requestTeacher(name,school,site,notes,r) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
+    try{ await Cloud.requestTeacher(name,school,site,notes,r,{subject,grades,state}) }catch(err){ console.error(err); msg.textContent='Could not send the request. Check your connection and try again.'; $('#reqGo').disabled=false }
   });
 }
 function waitView(t){
@@ -981,6 +1189,7 @@ async function loadPilots(){
   try{
     const snap=await Cloud.db.collection('pilotRequests').get();
     const list=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>String(b.at||'').localeCompare(String(a.at||'')));
+    const pb=$('#pilotBadge'); if(pb) pb.innerHTML=list.length?`<span class="tstat" style="font-size:13px;vertical-align:middle">${list.length}</span>`:'';
     if(!list.length){ el.innerHTML='<p class="muted">No pilot requests yet.</p>'; return }
     el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Contact</th><th>District / school</th><th>Pathways</th><th>Students</th><th>Sent</th><th></th></tr></thead><tbody>${list.map(p=>`<tr>
       <td class="name"><b>${esc(p.name)}</b><small><a href="mailto:${esc(p.email)}">${esc(p.email)}</a> · ${esc(p.role)}</small></td>
@@ -992,15 +1201,28 @@ async function loadPilots(){
   }catch(e){ console.error(e); el.innerHTML='<p class="err">Could not load pilot requests. Check that the Firestore rules are published.</p>' }
 }
 
-// ---------- admin: monthly usage counts for grant applications (aggregate only, never names) ----------
-// Reads teachers, classes and users (the admin may read all three under the current rules) and keeps one row per month
-// in config/usage (admin-only write), so the history grows each time Kevin presses "Count now". No rules change needed.
+// ---------- admin: dated usage reports for grant applications (aggregate only, never names) ----------
+// Reads teachers, classes and users (the admin may read all three under the current rules). Each "Save report" adds one
+// dated row to config/usage.reports[YYYY-MM-DD] (admin-only write; same day = replaced), listed oldest first with the
+// newest at the bottom and the change since the report before, so Kevin can show growth. Older monthly rows in
+// config/usage.months are shown too (dated by the day they were counted). No rules change needed.
 const USAGE_COLS=[['teachers','Approved teachers'],['newTeachers','New teachers this month'],['classes','Classes'],['newClasses','New classes this month'],
   ['students','Student accounts'],['inClass','Students in a class'],['active30','Active in last 30 days'],['activeMonth','Active this month'],
   ['rover','Rover puzzles solved'],['python','Python levels solved'],['apcyber','AP Cyber challenges solved'],['puzzles','All puzzles solved']];
-let usageRows={};
+// Running totals: these get a "+N since last report" note. The others restart each month, so a change would mislead.
+const USAGE_GROW=new Set(['teachers','classes','students','inClass','rover','python','apcyber','puzzles']);
+const USAGE_TOP=[['teachers','teachers'],['classes','classes'],['students','students'],['puzzles','puzzles solved']];
+let usageRows={};   // day (YYYY-MM-DD) -> counts
 const ymOf=ts=>{ const d=ts&&ts.toDate?ts.toDate():null; return d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'):'' };
+const dayOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const solvedIn=o=>Object.values(o||{}).filter(v=>Number(v)>0).length;
+function usageFromConfig(c){
+  const rows={};
+  // Older monthly counts: date each by the day it was counted (or the 1st of that month if missing).
+  Object.entries((c&&c.months)||{}).forEach(([m,r])=>{ const t=r&&r.countedAt?new Date(r.countedAt):null; rows[t&&!isNaN(t)?dayOf(t):m+'-01']=r });
+  Object.entries((c&&c.reports)||{}).forEach(([d,r])=>{ rows[d]=r });
+  return rows;
+}
 async function countUsage(){
   const [ts,cs,us]=await Promise.all(['teachers','classes','users'].map(c=>Cloud.db.collection(c).get()));
   const now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'), month30=Date.now()-30*864e5;
@@ -1021,34 +1243,52 @@ async function countUsage(){
     r.rover+=rover; r.python+=py; r.apcyber+=cy;
   });
   r.puzzles=r.rover+r.python+r.apcyber; r.countedAt=now.toISOString();
-  usageRows={...usageRows,[ym]:r};
-  await Cloud.setConfig('usage',{months:{[ym]:r}});
+  const day=dayOf(now);
+  usageRows={...usageRows,[day]:r};
+  await Cloud.setConfig('usage',{reports:{[day]:r}});
   return r;
+}
+const fmtDay=d=>{ const t=new Date(d+'T12:00:00'); return isNaN(t)?d:t.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) };
+function usageDelta(v,p){
+  const d=Number(v||0)-Number(p||0);
+  if(!d) return '<small class="muted" style="display:block">no change</small>';
+  return `<small style="display:block;color:${d>0?'#15803d':'#b91c1c'};font-weight:600">${d>0?'+':''}${d.toLocaleString()}</small>`;
 }
 function drawUsage(){
   const box=$('#usageBox'); if(!box) return;
-  const months=Object.keys(usageRows).sort().reverse();
-  $('#usageCsv').disabled=!months.length;
-  if(!months.length){ box.innerHTML='<p class="muted">No months counted yet. Press Count now.</p>'; return }
+  const days=Object.keys(usageRows).sort();   // oldest first: each new report goes under the one before
+  $('#usageCsv').disabled=!days.length;
+  if(!days.length){ box.innerHTML='<p class="muted">No reports saved yet. Press Save report.</p>'; return }
   const n=v=>Number(v||0).toLocaleString();
-  box.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Month</th>${USAGE_COLS.map(([,t])=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${months.map(m=>`<tr><td class="name"><b>${esc(m)}</b><small>counted ${esc(String(usageRows[m].countedAt||'').slice(0,10))}</small></td>${USAGE_COLS.map(([k])=>`<td>${n(usageRows[m][k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-    <p class="muted" style="margin:6px 0 0;font-size:13px">Students = accounts that solved at least one puzzle or joined a class (teachers and the admin are left out). Active = saved progress in that time. Totals are as of the day counted.</p>`;
+  const first=usageRows[days[0]], last=usageRows[days[days.length-1]];
+  const growth=days.length>1?`<p style="margin:0 0 8px"><b>Growth since ${esc(fmtDay(days[0]))}</b> (${days.length} reports): ${USAGE_TOP.map(([k,t])=>{ const d=Number(last[k]||0)-Number(first[k]||0); return `${d>=0?'+':''}${d.toLocaleString()} ${t} (${n(first[k])} → ${n(last[k])})` }).join(', ')}.</p>`:'';
+  box.innerHTML=`${growth}<div class="tablewrap"><table><thead><tr><th class="name">Report date</th>${USAGE_COLS.map(([,t])=>`<th>${t}</th>`).join('')}</tr></thead><tbody>${days.map((d,i)=>{ const r=usageRows[d], p=i?usageRows[days[i-1]]:null;
+      return `<tr><td class="name"><b>${esc(fmtDay(d))}</b>${i===days.length-1&&days.length>1?'<small>newest</small>':''}</td>${USAGE_COLS.map(([k])=>`<td>${n(r[k])}${p&&USAGE_GROW.has(k)?usageDelta(r[k],p[k]):''}</td>`).join('')}</tr>` }).join('')}</tbody></table></div>
+    <p class="muted" style="margin:6px 0 0;font-size:13px">Newest report is at the bottom. Green/red numbers = change since the report above it. Students = accounts that solved at least one puzzle or joined a class (teachers and the admin are left out). Active = saved progress in that time. Totals are as of the report date.</p>`;
 }
 async function usagePanel(){
-  try{ const c=await Cloud.getConfig('usage'); usageRows=(c&&c.months)||{} }catch(e){ console.error(e) }
+  try{ usageRows=usageFromConfig(await Cloud.getConfig('usage')) }catch(e){ console.error(e) }
   drawUsage();
   $('#usageGo').onclick=async()=>{ const b=$('#usageGo'), m=$('#usageMsg'); b.disabled=true; m.textContent='Counting…';
-    try{ const r=await countUsage(); m.textContent=`Saved: ${r.teachers} teachers, ${r.classes} classes, ${r.students} students, ${r.puzzles.toLocaleString()} puzzles solved.`; drawUsage() }
+    try{ const r=await countUsage(); m.textContent=`Saved report for ${fmtDay(dayOf(new Date()))}: ${r.teachers} teachers, ${r.classes} classes, ${r.students} students, ${r.puzzles.toLocaleString()} puzzles solved.`; drawUsage() }
     catch(e){ console.error(e); m.textContent='Could not count. Check your connection and try again.' }
     b.disabled=false };
   $('#usageCsv').onclick=()=>{
-    const rows=[['Month',...USAGE_COLS.map(([,t])=>t),'Counted on'],...Object.keys(usageRows).sort().map(m=>[m,...USAGE_COLS.map(([k])=>usageRows[m][k]||0),String(usageRows[m].countedAt||'').slice(0,10)])];
+    const days=Object.keys(usageRows).sort();
+    const rows=[['Report date',...USAGE_COLS.map(([,t])=>t)],...days.map(d=>[d,...USAGE_COLS.map(([k])=>usageRows[d][k]||0)])];
     const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n')],{type:'text/csv'}));
-    a.download='cyberteaches-usage.csv'; document.body.appendChild(a); a.click(); a.remove();
+    a.download='cyberteaches-usage-reports.csv'; document.body.appendChild(a); a.click(); a.remove();
   };
 }
 
 // ---------- admin: approve teachers, set the answer key secret ----------
+// What they teach (or their children's grades) and their state, under the name on the Admin panel.
+function teachInfo(t){
+  const bits=[t.subject?esc(t.subject):'', t.grades&&t.grades.length?(t.role==='parent'?'Children: grade ':t.grades.length>1?'Grades ':'Grade ')+esc(Cloud.gradesText(t.grades)):'', t.state?esc(t.state):''].filter(Boolean);
+  // No state on file (older requests): let the admin pick one, so the home page map can count this teacher.
+  const pick=!contactRow(t).state?`<label style="display:block;margin-top:4px;font-size:12px">State missing: <select class="field" data-setstate="${esc(t.uid)}" style="max-width:170px;margin:0;padding:2px 6px;font-size:12px"><option value="">Choose…</option>${Cloud.US_STATES.map(v=>`<option>${esc(v)}</option>`).join('')}</select></label>`:'';
+  return (bits.length?`<small style="display:block;white-space:normal;margin-top:2px">${bits.join(' · ')}</small>`:'')+pick;
+}
 // What the admin sees under the school: its website, whether it answered (checked by the server), and whether the email matches it.
 function schoolCheck(t){
   if(!t.website) return '<small style="display:block" class="muted">No website given</small>';
@@ -1059,23 +1299,256 @@ function schoolCheck(t){
     (c&&c.title?`<small style="display:block;max-width:34ch;white-space:normal" class="muted">“${esc(c.title)}”</small>`:'')+
     `<small style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px">${site}${mail}</small>`;
 }
+// ---------- admin: public "teachers by state" map on the home page (counts only, never names or schools) ----------
+// Each time the Admin panel loads the teacher list, count APPROVED teachers (not parents) by state and, if the counts
+// changed, save them to stats/usMap (plus counts per subject for the home page strip). The home page reads that one
+// public document. Rule: anyone reads, admin writes.
+// One-time fill (Dec 2026): 8 approved teachers asked for access before the form had a State question. Kevin looked
+// up their schools' states. Matched by a SHA-256 of the email so no names, emails or schools are in this public file.
+// Runs when the Admin panel loads and only sets a state that is still empty. Safe to delete after it has run once.
+const KNOWN_STATES={
+    'cb0f36762bec69c2ba33851d983259c8b7c41fa2a988052cf3095493bdda6a19':'Pennsylvania',
+    '4c47d99a60dc4ebcb7288733d7da651cd0e234e8e668898e23775f423b548128':'Florida',
+    '5f20f0c4216cc87dba99370266d954e13a47b27fbe1b949058b481e4a3584e62':'Connecticut',
+    '388de1311f527f926f5649613ad5bb94fbeb50d09afcc9284458893b7a74f0c9':'New Jersey',
+    '3f8979c97bc3a84e9672c2ba3c16e0768b5c7175297cc5b30f6bcf611cbff9f7':'Massachusetts',
+    '68ed49698a588d8a769c652dd2cbd8efc20829dc7bb85e7ab6f2c0fead639662':'New York',
+    'afc2f8f038826610c58d69540e48865b53d5d12b2306b8e4e7feb7817fc5d283':'Colorado',
+    '51e699d5597224b05106e58de84eb12f3fc3a5a3d2c019ff3ca45db2d7fbc23e':'California'
+};
+let knownStatesDone=false;
+async function fillKnownStates(list){
+  if(knownStatesDone||!window.crypto||!crypto.subtle) return; knownStatesDone=true;
+  for(const t of list){
+    if(t.status!=='approved'||contactRow(t).state||!t.email) continue;
+    const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(String(t.email).trim().toLowerCase()));
+    const h=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+    if(KNOWN_STATES[h]) await Cloud.db.collection('teachers').doc(t.uid).update({state:KNOWN_STATES[h]}).catch(err=>console.error('State not saved',err));
+  }
+}
+let usMapLast='';
+function publishUsMap(list){
+  const states={}, subjects={}; let outside=0, teachers=0;
+  list.map(contactRow).filter(r=>r.status==='approved'&&r.role==='teacher').forEach(r=>{
+    teachers++;
+    const sub=REQ_SUBJECTS.includes(r.subject)?r.subject:'Other'; subjects[sub]=(subjects[sub]||0)+1;   // home page "teachers approved" strip
+    if(r.state==='Outside the US') outside++;
+    else if(Cloud.US_STATES.includes(r.state)) states[r.state]=(states[r.state]||0)+1;
+  });
+  const sig=o=>JSON.stringify([Object.entries(o.states||{}).sort(),o.outside||0,o.teachers||0,Object.entries(o.subjects||{}).sort()]);
+  const now={states,outside,teachers,subjects};
+  if(sig(now)===usMapLast) return; usMapLast=sig(now);
+  const ref=Cloud.db.collection('stats').doc('usMap');
+  ref.get().then(d=>{ if(d.exists&&sig(d.data())===sig(now)) return;
+    return ref.set({...now, updated:new Date().toISOString().slice(0,10)}) })
+    .catch(err=>console.error('US map not saved (are the Firestore rules published?)',err));
+}
+
+// ---------- admin: teacher contact list (every form answer in one sortable chart, CSV + copy emails) ----------
+// Requests sent while the rules didn't know role/subject/grades/state put them at the start of the note: "[Parent / homeschool | Subject: Math | Grades: 6-8 | State: Texas] note".
+function contactRow(t){
+  let notes=String(t.notes||''), subject=t.subject||'', grades=t.grades&&t.grades.length?Cloud.gradesText(t.grades):'', state=t.state||'', parent=t.role==='parent';
+  const m=notes.match(/^\[([^\]]*)\]\s*/);
+  if(m && /Parent \/ homeschool|Subject: |Grades: |State: /.test(m[1])){
+    m[1].split(' | ').forEach(b=>{ if(b==='Parent / homeschool') parent=true; else if(b.startsWith('Subject: ')) subject=subject||b.slice(9); else if(b.startsWith('Grades: ')) grades=grades||b.slice(8); else if(b.startsWith('State: ')) state=state||b.slice(7) });
+    notes=notes.slice(m[0].length);
+  }
+  const d=ts=>ts&&ts.toDate?ts.toDate():null;
+  return {uid:t.uid, name:t.name||'', email:t.email||'', role:parent?'parent':'teacher', school:t.school||'', subject, grades, state, website:t.website||'', notes:notes.trim(),
+    status:t.status||'', asked:d(t.requestedAt), decided:d(t.decidedAt)};
+}
+const CT_COLS=[['name','Name'],['email','Email'],['role','Role'],['school','School / family'],['subject','Subject'],['grades','Grades'],['state','State'],['website','Website'],['notes','Note'],['status','Status'],['asked','Asked'],['decided','Approved / rejected']];
+const ctDay=d=>d?d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'):'';
+const ctText=(r,k)=>k==='role'?(r.role==='parent'?'Parent / homeschool':'Teacher'):k==='status'?(r.status==='pending'?'Waiting':r.status==='approved'?'Approved':r.status==='rejected'?'Rejected':r.status):(k==='asked'||k==='decided')?ctDay(r[k]):String(r[k]||'');
+let ctRows=[], ctSort={k:'asked',dir:-1};
+function contactsSet(list){
+  ctRows=list.map(contactRow);
+  const sel=$('#ctState'); if(sel){ const keep=sel.value, states=[...new Set(ctRows.map(r=>r.state).filter(Boolean))].sort();
+    sel.innerHTML='<option value="">All states</option>'+states.map(v=>`<option>${esc(v)}</option>`).join(''); if(states.includes(keep)) sel.value=keep }
+  contactsDraw();
+}
+function contactsShown(){
+  const q=($('#ctSearch')||{}).value||'', st=($('#ctStatus')||{}).value||'', ro=($('#ctRole')||{}).value||'', sa=($('#ctState')||{}).value||'', hn=($('#ctNotes')||{}).checked;
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  const out=ctRows.filter(r=>(!st||r.status===st)&&(!ro||r.role===ro)&&(!sa||r.state===sa)&&(!hn||r.notes)&&
+    words.every(w=>CT_COLS.some(([k])=>ctText(r,k).toLowerCase().includes(w))));
+  const {k,dir}=ctSort;
+  return out.sort((a,b)=>{ if(k==='asked'||k==='decided'){ const x=a[k]?a[k].getTime():0, y=b[k]?b[k].getTime():0; return (x-y)*dir }
+    return ctText(a,k).localeCompare(ctText(b,k),undefined,{sensitivity:'base'})*dir || (a.name||'').localeCompare(b.name||'') });
+}
+function contactsDraw(){
+  const el=$('#contactList'); if(!el) return;
+  if(!ctRows.length){ el.innerHTML='<p class="muted">No teacher requests yet.</p>'; return }
+  const rows=contactsShown(), n=rows.length;
+  $('#ctMsg').textContent=`Showing ${n} of ${ctRows.length}`;
+  const cell=(r,k)=>{ const v=ctText(r,k);
+    if(k==='name') return `<td class="l"><b>${esc(v)}</b></td>`;
+    if(k==='email') return `<td class="l"><a href="mailto:${esc(v)}">${esc(v)}</a></td>`;
+    if(k==='website') return `<td class="l">${v?`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${esc(v.replace(/^https?:\/\//,'').replace(/\/$/,''))}</a>`:'–'}</td>`;
+    if(k==='notes') return `<td class="l" style="min-width:24ch;max-width:44ch;white-space:pre-line">${v?esc(v):'<span class="muted">–</span>'}</td>`;
+    if(k==='status') return `<td><span class="tstat ${esc(r.status)}">${esc(v)}</span></td>`;
+    return `<td class="l"${k==='school'||k==='subject'?' style="min-width:14ch;white-space:normal"':' style="white-space:nowrap"'}>${v?esc(v):'<span class="muted">–</span>'}</td>` };
+  el.innerHTML=n?`<div class="tablewrap"><table id="ctTable"><thead><tr>${CT_COLS.map(([k,l])=>`<th class="l"><button type="button" class="linkbtn" data-ctsort="${k}" style="font:inherit;font-weight:700;color:inherit;white-space:nowrap" aria-label="Sort by ${l}">${l}${ctSort.k===k?(ctSort.dir>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${CT_COLS.map(([k])=>cell(r,k)).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nobody matches these filters.</p>';
+}
+function contactsWire(){
+  ['#ctSearch','#ctStatus','#ctRole','#ctState','#ctNotes'].forEach(id=>{ const e=$(id); if(e) e.addEventListener(id==='#ctSearch'?'input':'change',contactsDraw) });
+  $('#contactList').addEventListener('click',e=>{ const b=e.target.closest('[data-ctsort]'); if(!b) return; const k=b.dataset.ctsort;
+    ctSort=ctSort.k===k?{k,dir:-ctSort.dir}:{k,dir:k==='asked'||k==='decided'?-1:1}; contactsDraw() });
+  $('#ctCopy').onclick=async()=>{ const list=[...new Set(contactsShown().map(r=>r.email.trim()).filter(Boolean))];
+    if(!list.length){ $('#ctMsg').textContent='No emails to copy.'; return }
+    try{ await navigator.clipboard.writeText(list.join(', ')); $('#ctMsg').textContent=`Copied ${list.length} email${list.length>1?'s':''}. Paste them into BCC so teachers don't see each other's addresses.` }
+    catch(err){ prompt('Copy these emails:',list.join(', ')) } };
+  $('#ctCsv').onclick=()=>{ const rows=contactsShown(); if(!rows.length){ $('#ctMsg').textContent='Nothing to download.'; return }
+    const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+    const csv=[CT_COLS.map(c=>q(c[1])).join(','),...rows.map(r=>CT_COLS.map(([k])=>q(ctText(r,k))).join(','))].join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download='cyberteaches-teachers-'+ctDay(new Date())+'.csv'; document.body.appendChild(a); a.click(); a.remove() };
+}
+// ---------- admin: statistics by teacher, school, class and course (counts only, never student names) ----------
+// Reads teachers, classes and users once when Kevin presses Show statistics (the admin may read all three under the current rules).
+// A student belongs to the class in users/{uid}.classCode (one class at a time); teachers and the admin are not counted as students.
+const ST_VIEWS={
+  teacher:{label:'By teacher',cols:[['teacher','Teacher'],['email','Email'],['school','School / family'],['state','State'],['classes','Classes'],['courses','Courses'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]},
+  school:{label:'By school',cols:[['school','School / family'],['state','State'],['teachers','Teachers'],['classes','Classes'],['courses','Courses'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]},
+  cls:{label:'By class',cols:[['name','Class'],['code','Code'],['arch',''],['teacher','Teacher'],['school','School / family'],['state','State'],['courses','Course'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved'],['created','Created']]},
+  course:{label:'By course',cols:[['courses','Course'],['schools','Schools'],['teachers','Teachers'],['classes','Classes'],['students','Students'],['active7','Active this week'],['active30','Active 30 days'],['solved','Puzzles solved']]}
+};
+const ST_NUM=new Set(['classes','students','active7','active30','solved','teachers','schools']);
+let stData=null, stView='teacher', stSort={k:'students',dir:-1};
+const courseName=k=>k?((COURSES.find(c=>c[0]===k)||[])[1]||k):'Not assigned yet';
+async function statsLoad(){
+  const [ts,cs,us]=await Promise.all(['teachers','classes','users'].map(c=>Cloud.db.collection(c).get()));
+  const teachers=new Map(ts.docs.map(d=>[d.id,contactRow({uid:d.id,...d.data()})]));
+  const wk=Date.now()-7*864e5, mo=Date.now()-30*864e5;
+  const classes=new Map(cs.docs.map(d=>{ const c=d.data(), t=teachers.get(c.teacherUid);
+    const admin=!t&&c.teacherUid===(Cloud.user&&Cloud.user.uid);
+    return [d.id,{code:d.id, name:c.name||'', course:c.course||'', archived:!!c.archived, teacherUid:c.teacherUid||'',
+      teacher:t?t.name:(c.teacherName||'Unknown teacher')+(admin?' (admin)':''), noReq:!t&&!admin, email:t?t.email:'', school:t?t.school.trim():(admin?'CyberTeaches (admin)':'No teacher request on file'), state:t?t.state:'',
+      created:c.createdAt&&c.createdAt.toDate?c.createdAt.toDate():null, students:0, active7:0, active30:0, solved:0}] }));
+  const tot={students:0, inClass:0, noClass:0, active7:0};
+  us.docs.forEach(d=>{ const u=d.data();
+    if(teachers.has(d.id)||Cloud.isAdmin({email:u.email})) return;
+    const solved=solvedIn(u.progress)+solvedIn(u.py&&u.py.stars)+solvedIn(u.cy&&u.cy.stars)+solvedIn(u.csp&&u.csp.stars)+solvedIn(u.csa&&u.csa.stars)+solvedIn(u.aio&&u.aio.stars)+solvedIn(u.aix&&u.aix.stars)+solvedIn(u.apn&&u.apn.stars)+solvedIn(u.dct&&u.dct.stars)+solvedIn(u.aif&&u.aif.stars);
+    if(!solved&&!u.classCode) return;   // signed in once but never played or joined a class
+    const t=u.updatedAt&&u.updatedAt.toDate?u.updatedAt.toDate().getTime():0;
+    tot.students++; if(t>=wk) tot.active7++;
+    const c=u.classCode&&classes.get(u.classCode);
+    if(!c){ tot.noClass++; return }
+    tot.inClass++; c.students++; c.solved+=solved; if(t>=wk) c.active7++; if(t>=mo) c.active30++;
+  });
+  stData={classes:[...classes.values()], tot, at:new Date()};
+}
+// Adds up a list of classes into one row (a teacher, a school or a course).
+function stSum(list,extra){
+  const r={...extra, classes:list.length, students:0, active7:0, active30:0, solved:0};
+  const crs=new Set(), tch=new Set(), sch=new Set();
+  list.forEach(c=>{ r.students+=c.students; r.active7+=c.active7; r.active30+=c.active30; r.solved+=c.solved; crs.add(courseName(c.course)); tch.add(c.teacherUid); if(c.school&&!c.noReq) sch.add(c.school.toLowerCase()+'|'+c.state) });
+  r.courses=[...crs].sort().join(', '); r.teachers=tch.size; r.schools=sch.size; return r;
+}
+const stGroup=(list,keyOf,extraOf)=>{ const m=new Map(); list.forEach(c=>{ const k=keyOf(c); if(!m.has(k)) m.set(k,[]); m.get(k).push(c) });
+  return [...m.values()].map(g=>stSum(g,extraOf(g[0]))) };
+function stClassesShown(){
+  const crs=($('#stCourse')||{}).value||'', sa=($('#stState')||{}).value||'', arch=($('#stArch')||{}).checked;
+  return stData.classes.filter(c=>(arch||!c.archived)&&(!crs||(crs==='none'?!c.course:c.course===crs))&&(!sa||c.state===sa));
+}
+const stText=(r,k)=>k==='arch'?'':k==='created'?ctDay(r.created):k==='name'?r.name+(r.archived?' (archived)':''):String(r[k]==null?'':r[k]);
+function stRows(){
+  const list=stClassesShown();
+  let rows= stView==='cls'?list.map(c=>({...c, courses:courseName(c.course)}))
+    : stView==='teacher'?stGroup(list,c=>c.teacherUid,c=>({teacher:c.teacher,email:c.email,school:c.school,state:c.state,noReq:c.noReq}))
+    : stView==='school'?stGroup(list,c=>c.school&&!c.noReq?c.school.toLowerCase()+'|'+c.state:'?'+c.teacherUid,c=>({school:c.noReq?c.school+' ('+c.teacher+')':c.school||('No school given ('+c.teacher+')'),state:c.state}))
+    : stGroup(list,c=>c.course,c=>({courses:courseName(c.course)}));
+  const words=(($('#stSearch')||{}).value||'').toLowerCase().split(/\s+/).filter(Boolean), cols=ST_VIEWS[stView].cols;
+  rows=rows.filter(r=>words.every(w=>cols.some(([k])=>stText(r,k).toLowerCase().includes(w))));
+  const {k,dir}=stSort, num=ST_NUM.has(k)||k==='created';
+  if(!cols.some(c=>c[0]===k)) return rows.sort((a,b)=>b.students-a.students);
+  return rows.sort((a,b)=>(num?((k==='created'?(a.created?a.created.getTime():0):a[k]||0)-(k==='created'?(b.created?b.created.getTime():0):b[k]||0)):stText(a,k).localeCompare(stText(b,k),undefined,{sensitivity:'base'}))*dir || b.students-a.students);
+}
+function statsDraw(){
+  const el=$('#statsBox'); if(!el||!stData) return;
+  const t=stData.tot, list=stClassesShown(), all=stSum(list,{}), n=v=>Number(v||0).toLocaleString();
+  const card=(v,l)=>`<div style="flex:1 1 130px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)"><div style="font-size:26px;font-weight:800">${n(v)}</div><div class="muted" style="font-size:13px">${l}</div></div>`;
+  $('#stCards').innerHTML=card(all.schools,'Schools / families')+card(all.teachers,'Teachers with classes')+card(all.classes,'Classes')+card(all.students,'Students in these classes')+card(all.active7,'Active this week')+card(t.noClass,'Students not in a class (all)');
+  $('#stTabs').querySelectorAll('[data-stview]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stview===stView));
+  const rows=stRows(), cols=ST_VIEWS[stView].cols;
+  $('#stMsg').textContent=`${rows.length} row${rows.length===1?'':'s'} · counted ${stData.at.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`;
+  el.innerHTML=rows.length?`<div class="tablewrap"><table id="stTable"><thead><tr>${cols.map(([k,l])=>!l?'<th></th>':`<th class="l"><button type="button" class="linkbtn" data-stsort="${k}" style="font:inherit;font-weight:700;color:inherit;white-space:nowrap" aria-label="Sort by ${l}">${l}${stSort.k===k?(stSort.dir>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr${r.noReq?' style="background:rgba(245,158,11,.10)"':''}>${cols.map(([k])=>{ const v=stText(r,k);
+      if(ST_NUM.has(k)) return `<td>${k==='students'?`<b>${n(v)}</b>`:n(v)}</td>`;
+      if(k==='email') return `<td class="l">${v?`<a href="mailto:${esc(v)}">${esc(v)}</a>`:'<span class="muted">–</span>'}</td>`;
+      if(k==='code') return `<td class="l"><code>${esc(v)}</code></td>`;
+      if(k==='arch') return `<td><button class="btn small" data-starch="${esc(r.code)}" title="${r.archived?'Show this class in its teacher\'s list again':'Hide this class from its teacher\'s list. Nothing is deleted.'}">${r.archived?'Unarchive':'Archive'}</button></td>`;
+      return `<td class="l" style="${k==='courses'||k==='school'?'min-width:14ch;white-space:normal':'white-space:nowrap'}">${k==='teacher'||k==='name'||(k==='school'&&stView==='school')||(k==='courses'&&stView==='course')?`<b>${esc(v)}</b>`:v?esc(v):'<span class="muted">–</span>'}</td>` }).join('')}</tr>`).join('')}
+    <tr style="border-top:2px solid var(--line)">${cols.map(([k],i)=>`<td class="l"><b>${i===0?'Total':ST_NUM.has(k)&&k!=='teachers'&&k!=='schools'&&k!=='classes'?n(rows.reduce((s,r)=>s+(r[k]||0),0)):''}</b></td>`).join('')}</tr></tbody></table></div>`:'<p class="muted">Nothing matches these filters.</p>';
+}
+function statsWire(){
+  $('#stGo').onclick=async()=>{ const b=$('#stGo'); b.disabled=true; $('#stMsg').textContent='Counting…';
+    try{ await statsLoad();
+      const sel=$('#stState'), keep=sel.value, states=[...new Set(stData.classes.map(c=>c.state).filter(Boolean))].sort();
+      sel.innerHTML='<option value="">All states</option>'+states.map(v=>`<option>${esc(v)}</option>`).join(''); if(states.includes(keep)) sel.value=keep;
+      $('#stBody').hidden=false; b.textContent='Count again'; statsDraw() }
+    catch(e){ console.error(e); $('#stMsg').textContent='Could not count. Check your connection and try again.' }
+    b.disabled=false };
+  $('#stCourse').innerHTML='<option value="">All courses</option>'+COURSES.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')+'<option value="none">Not assigned yet</option>';
+  ['#stSearch','#stCourse','#stState','#stArch'].forEach(id=>$(id).addEventListener(id==='#stSearch'?'input':'change',statsDraw));
+  $('#stTabs').addEventListener('click',e=>{ const b=e.target.closest('[data-stview]'); if(!b) return; stView=b.dataset.stview; statsDraw() });
+  $('#statsBox').addEventListener('click',async e=>{ const ab=e.target.closest('[data-starch]'); if(ab){ const c=stData.classes.find(x=>x.code===ab.dataset.starch); if(!c) return; ab.disabled=true;
+      try{ await Cloud.archiveClass(c.code,!c.archived); c.archived=!c.archived; statsDraw(); $('#stMsg').textContent=`${c.name||c.code} ${c.archived?'archived':'unarchived'}.` }
+      catch(err){ console.error(err); ab.disabled=false; $('#stMsg').textContent=err.code==='permission-denied'?'Not allowed yet: publish the new Firestore rules first.':'Could not save. Try again.' } return }
+    const b=e.target.closest('[data-stsort]'); if(!b) return; const k=b.dataset.stsort;
+    stSort=stSort.k===k?{k,dir:-stSort.dir}:{k,dir:ST_NUM.has(k)||k==='created'?-1:1}; statsDraw() });
+  $('#stCsv').onclick=()=>{ if(!stData) return; const rows=stRows(), cols=ST_VIEWS[stView].cols.filter(c=>c[1]), q=v=>`"${String(v).replace(/"/g,'""')}"`;
+    const csv=[cols.map(c=>q(c[1])).join(','),...rows.map(r=>cols.map(([k])=>q(stText(r,k))).join(','))].join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));
+    a.download='cyberteaches-stats-'+({teacher:'teachers',school:'schools',cls:'classes',course:'courses'}[stView])+'-'+ctDay(new Date())+'.csv'; document.body.appendChild(a); a.click(); a.remove() };
+}
 let stopTeachers=null;
 function adminPanel(){
   const box=$('#adminview'); if(!box) return;
-  box.innerHTML=`<div class="toolbar"><h2>Admin · Teacher access</h2></div>
+  box.innerHTML=`<span class="label">Admin panel</span> <span class="muted" style="font-size:13px">Click a title to open or close it.</span>
+    <div class="toolbar" data-fold="admin-teachers"><h2>Teacher access <span id="waitBadge"></span></h2></div>
     <p class="muted" style="margin:0 0 8px">Teachers and parents / homeschool families who sign in ask for access here (parents are marked, and a website is optional for them). Approve real teachers and families; reject anyone else. Only approved teachers can create classes and read the answer key.</p>
     <div id="teacherList"><p class="muted">Loading…</p></div>
-    <h3 style="margin:18px 0 6px">CTE pilot requests and contact messages</h3>
+    <div class="toolbar" data-fold="admin-stats" id="statsHead"><h2>Statistics: students by teacher, school, class and course</h2></div>
+    <p class="muted" style="margin:0 0 8px">How many students each teacher, school and class has, and which course each class uses. Counts only, no student names. A student counts in the class they are in now. “No teacher request on file” = the class owner's teacher request was removed (or never made), so they are not in the teacher list but their class still works (rows shaded yellow). In <b>By class</b> you can Archive a class: it leaves its teacher's class list, students can still sign in and play, nothing is deleted, and Unarchive brings it back. Active = saved progress in that time. Press <b>Show statistics</b> when you want fresh numbers (it reads every account once).</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn primary" id="stGo">Show statistics</button><span id="stMsg" class="muted" role="status"></span></div>
+    <div id="stBody" hidden>
+      <div id="stCards" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+      <nav class="courseswitch" id="stTabs" aria-label="Group statistics" style="margin:0 0 8px">${Object.entries(ST_VIEWS).map(([k,v])=>`<button type="button" class="tab" data-stview="${k}" aria-pressed="${k===stView}">${v.label}</button>`).join('')}</nav>
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+        <input class="field" id="stSearch" type="search" placeholder="Search teacher, school, class…" style="max-width:260px;margin:0" aria-label="Search the statistics">
+        <select class="field" id="stCourse" style="max-width:230px;margin:0" aria-label="Course"></select>
+        <select class="field" id="stState" style="max-width:170px;margin:0" aria-label="State"><option value="">All states</option></select>
+        <label style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="stArch"> Include archived classes</label>
+        <button class="btn" id="stCsv">Download CSV</button></div>
+      <div id="statsBox"></div>
+    </div>
+    <div class="toolbar" data-fold="admin-contacts" id="contactsHead"><h2>Teacher contact list</h2></div>
+    <p class="muted" style="margin:0 0 8px">Everything each teacher and family answered on the request form, in one chart. Search or filter it, click a column title to sort, then copy the emails (for a BCC mailing) or download it for Google Sheets or Excel.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+      <input class="field" id="ctSearch" type="search" placeholder="Search name, email, school, note…" style="max-width:260px;margin:0" aria-label="Search the contact list">
+      <select class="field" id="ctStatus" style="max-width:150px;margin:0" aria-label="Status"><option value="">All statuses</option><option value="approved">Approved</option><option value="pending">Waiting</option><option value="rejected">Rejected</option></select>
+      <select class="field" id="ctRole" style="max-width:170px;margin:0" aria-label="Role"><option value="">Teachers + parents</option><option value="teacher">Teachers</option><option value="parent">Parents / homeschool</option></select>
+      <select class="field" id="ctState" style="max-width:170px;margin:0" aria-label="State"><option value="">All states</option></select>
+      <label style="display:flex;gap:5px;align-items:center;cursor:pointer"><input type="checkbox" id="ctNotes"> Has a note</label></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn" id="ctCopy">Copy emails</button><button class="btn" id="ctCsv">Download CSV</button><span id="ctMsg" class="muted" role="status"></span></div>
+    <div id="contactList"><p class="muted">Loading…</p></div>
+    <div class="toolbar" data-fold="admin-reviews"><h2>Teacher reviews <span id="reviewBadge"></span></h2></div>
+    <p class="muted" style="margin:0 0 8px">Reviews teachers wrote on their dashboard. <b>Approve and publish</b> puts a review on the home page (“What teachers say”) and on <a href="../reviews/" target="_blank" rel="noopener">cyberteaches.com/reviews</a>. Only reviews whose teacher ticked “you may post this” can be published; the rest are private feedback. When a teacher edits a review, it comes off the site until you approve it again.</p>
+    <div id="reviewList"><p class="muted">Loading…</p></div>
+    <div class="toolbar" data-fold="admin-pilots"><h2>CTE pilot requests and contact messages <span id="pilotBadge"></span></h2></div>
     <p class="muted" style="margin:0 0 8px">Districts that asked for a free pilot on <a href="../cte/#pilot" target="_blank" rel="noopener">cyberteaches.com/cte</a>, and messages from the <a href="../about/#contact" target="_blank" rel="noopener">contact form</a> (role starts with “Contact:”). Reply to them by email.</p>
     <div id="pilotList"><p class="muted">Loading…</p></div>
-    <h3 style="margin:18px 0 6px">Usage for grant reports</h3>
-    <p class="muted" style="margin:0 0 8px">Totals only, no names. Press <b>Count now</b> once a month (for example on the 1st): it saves that month's numbers, so the table builds a monthly history for grant applications. Counting reads every account once, so don't press it many times a day.</p>
-    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="usageGo">Count now</button><button class="btn" id="usageCsv" disabled>Download CSV</button><span id="usageMsg" class="muted" role="status"></span></div>
-    <div id="usageBox"><p class="muted">Loading saved months…</p></div>
-    <h3 style="margin:18px 0 6px">Answer key secret</h3>
+    <div class="toolbar" data-fold="admin-usage"><h2>Usage for grant reports</h2></div>
+    <p class="muted" style="margin:0 0 8px">Totals only, no names. Press <b>Save report</b> whenever you want a snapshot (for example on the 1st of each month or before a grant application). Each report is saved with its date and added under the earlier ones, with the growth since the report before, so you can show how the site is growing. Saving again on the same day replaces that day's report. Counting reads every account once, so don't press it many times a day.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="usageGo">Save report</button><button class="btn" id="usageCsv" disabled>Download CSV</button><span id="usageMsg" class="muted" role="status"></span></div>
+    <div id="usageBox"><p class="muted">Loading saved reports…</p></div>
+    <div class="toolbar" data-fold="admin-secret"><h2>Answer key secret</h2></div>
     <p class="muted" style="margin:0 0 8px">The answer key on this page is encrypted. Approved teachers unlock it with this secret. <span id="secretState"></span></p>
     <form class="row" id="secretForm" style="gap:8px;flex-wrap:wrap"><input class="field" id="secretIn" style="max-width:420px" placeholder="Paste the secret" autocomplete="off"><button class="btn" id="secretGo">Save secret</button><span id="secretMsg" class="muted"></span></form>`;
-  loadPilots(); usagePanel();
+  foldify(box);
+  if(window.Reviews) Reviews.adminMount($('#reviewList'), $('#reviewBadge'));
+  loadPilots(); usagePanel(); contactsWire(); statsWire();
   Cloud.getConfig('answerKey').then(c=>{ $('#secretState').textContent=c&&c.secret?'A secret is saved.':'No secret saved yet, so the answer key cannot be opened.' }).catch(()=>{});
   $('#secretForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=$('#secretIn').value.trim(); if(!v) return;
     try{ await Cloud.setConfig('answerKey',{secret:v}); keyData=null; $('#secretMsg').textContent='Saved.'; $('#secretState').textContent='A secret is saved.'; $('#secretIn').value='' }catch(err){ console.error(err); $('#secretMsg').textContent='Could not save.' } });
@@ -1083,17 +1556,22 @@ function adminPanel(){
   stopTeachers=Cloud.watchTeachers((list,err)=>{
     const el=$('#teacherList'); if(!el) return;
     if(err){ el.innerHTML='<p class="err">Could not load teacher requests. Check that the Firestore rules are published.</p>'; return }
+    contactsSet(list);
+    fillKnownStates(list); publishUsMap(list);
+    const nWait=list.filter(t=>t.status==='pending').length, wb=$('#waitBadge'); if(wb) wb.innerHTML=nWait?`<span class="tstat pending" style="font-size:13px;vertical-align:middle">${nWait} waiting</span>`:'';
     if(!list.length){ el.innerHTML='<p class="muted">No teacher requests yet.</p>'; return }
     const order={pending:0,approved:1,rejected:2};
     list.sort((a,b)=>(order[a.status]??3)-(order[b.status]??3) || (a.name||'').localeCompare(b.name||''));
     el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Teacher</th><th>School</th><th>Status</th><th>Asked</th><th></th></tr></thead><tbody>${list.map(t=>`<tr>
-      <td class="name"><b>${esc(t.name)}</b>${t.role==='parent'?' <span class="tstat approved" title="Parent or homeschool family">Parent / homeschool</span>':''}<small>${esc(t.email)}</small>${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
+      <td class="name"><b>${esc(t.name)}</b>${t.role==='parent'?' <span class="tstat approved" title="Parent or homeschool family">Parent / homeschool</span>':''}<small>${esc(t.email)}</small>${teachInfo(t)}${t.notes?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(t.notes)}</small>`:''}</td><td>${esc(t.school)}${schoolCheck(t)}</td>
       <td><span class="tstat ${esc(t.status)}">${t.status==='pending'?'Waiting':t.status==='approved'?'Approved':'Rejected'}</span></td><td>${ago(t.requestedAt)}</td>
       <td style="white-space:nowrap">${t.status!=='approved'?`<button class="btn" data-act="approved" data-uid="${esc(t.uid)}">Approve</button> `:''}${t.status!=='rejected'?`<button class="btn" data-act="rejected" data-uid="${esc(t.uid)}">Reject</button> `:''}<button class="btn" data-act="remove" data-uid="${esc(t.uid)}" title="Delete the request; the teacher can ask again">Remove</button></td></tr>`).join('')}</tbody></table></div>`;
+    el.onchange=async e=>{ const sel=e.target.closest('select[data-setstate]'); if(!sel||!sel.value) return; sel.disabled=true;
+      try{ await Cloud.db.collection('teachers').doc(sel.dataset.setstate).update({state:sel.value}) }catch(err){ console.error(err); sel.disabled=false; alert('Could not save the state. Try again.') } };
     el.onclick=async e=>{ const b=e.target.closest('button[data-act]'); if(!b) return; b.disabled=true;
       try{ if(b.dataset.act==='remove') await Cloud.removeTeacher(b.dataset.uid); else await Cloud.setTeacherStatus(b.dataset.uid,b.dataset.act) }catch(err){ console.error(err); b.disabled=false; alert('Could not save. Try again.') } };
   });
 }
 </script>
-<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn.</p></div><div><h2>Courses</h2><ul><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/academy/apcyber/">AP Cybersecurity Classroom</a></li><li><a href="/apcybersecurity/">AP Cybersecurity</a></li><li><a href="/apcsp/">AP CSP</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/#book">Books</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
+<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn. Questions? <a href="/about/?topic=general#contact">Contact CyberTeaches</a>.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/apcsa/">AP CSA Classroom Edition</a></li><li><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition</a></li><li><a href="/academy/digcit/">Digital Citizenship Classroom Edition</a></li><li><a href="/academy/aifound/">AI Foundations Classroom Edition</a></li><li><a href="/academy/aiexplorers/">AI Explorers Classroom Edition</a></li><li><a href="/academy/apnetworking/">AP Networking Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking (self-study)</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/privacy/">Student privacy</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
 </body></html>

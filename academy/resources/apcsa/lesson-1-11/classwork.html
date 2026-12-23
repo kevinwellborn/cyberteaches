@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 1.11 Classwork · The Math Class</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 1.11</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-1-11-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 1.11 classwork</span><h1>The Math Class</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> Math class</span><span>absolute value</span><span>exponent</span><span>square root</span><span>random</span><span>inclusive</span><span>range</span></div>
+  <h2>Part A · Evaluate it <span class="pts">Analyze Code</span></h2>
+  <p class="instr">Write the value, or the range of possible values.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Expression</th><th>Value or range</th></tr></thead>
+    <tbody><tr><td>1</td><td>Math.abs(-15)</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Math.pow(2, 5)</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Math.sqrt(81)</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>(int) (Math.random() * 5)</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>(int) (Math.random() * 12) + 1</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Fix the random roll <span class="pts">Develop Code</span></h2>
+  <pre class="logbox" style="">// Should simulate a 20-sided die: 1 to 20
+int roll = (int) Math.random() * 20 + 1;</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What value does roll always get? Why?</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Rewrite the line so roll is 1 to 20.</p><div class="ln"></div></div></div></div>
+  <h2>Part C · Write the expression <span class="pts">Develop Code</span></h2>
+  <p class="instr">Write a Java expression for each.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A random int from 0 to 99</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A random int from 50 to 60</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">The distance between ints a and b (always positive)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> What is the value of Math.sqrt(36)?</p><ol type="A"><li>6</li><li>6.0</li><li>18.0</li><li>1296.0</li></ol></div>
+  <div class="mc"><p><b>12.</b> What is the largest value of (int) (Math.random() * 5) + 1?</p><ol type="A"><li>4</li><li>5</li><li>6</li><li>1</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which expression gives a random int from 0 to 9?</p><ol type="A"><li>(int) (Math.random() * 9)</li><li>(int) (Math.random() * 10)</li><li>(int) Math.random() * 10</li><li>Math.random() * 10</li></ol></div>
+  <div class="mc"><p><b>14.</b> What type does Math.pow return?</p><ol type="A"><li>int</li><li>double</li><li>boolean</li><li>String</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Name a game or app that uses random numbers. What range would it need?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>Math class</b> <span class="es" lang="es">(clase Math)</span></li><li><b>absolute value</b> <span class="es" lang="es">(valor absoluto)</span></li><li><b>exponent</b> <span class="es" lang="es">(exponente)</span></li><li><b>square root</b> <span class="es" lang="es">(raíz cuadrada)</span></li><li><b>random</b> <span class="es" lang="es">(aleatorio)</span></li></ol>
+    <ol class="mm" type="a"><li>a number&#39;s distance from zero, always 0 or more</li><li>a number that, multiplied by itself, gives the original number</li><li>chosen by chance, so it cannot be predicted</li><li>a Java class of static methods for math, such as sqrt and pow</li><li>how many times a base is multiplied by itself</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🎲 A die roll from 1 to 6 is a…</p><div class="opts"><span><b>a)</b> random number</span><span><b>b)</b> square root</span><span><b>c)</b> String</span></div></div>
+  <div class="mc"><p><b>16.</b> 📏 The distance of -8 from zero is its…</p><div class="opts"><span><b>a)</b> absolute value</span><span><b>b)</b> exponent</span><span><b>c)</b> remainder</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>random</span><span>double</span><span>abs</span><span>range</span></div>
+  <p class="frame"><b>17.</b> Math.<span class="gap"></span>() gives a number from 0.0 up to 1.0.</p>
+  <p class="frame"><b>18.</b> Math.sqrt returns a <span class="gap"></span>.</p>
+  <p class="frame"><b>19.</b> Math.<span class="gap"></span>(-3) is 3.</p>
+  <p class="frame"><b>20.</b> 1 to 6 is the <span class="gap"></span> of a die.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-1-11-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

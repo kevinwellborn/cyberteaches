@@ -1,6 +1,7 @@
 // CyberTeaches Cloud Functions: teacher access emails and the help chat.
 //  - teacherRequestAlert: a teacher asks for access (teachers/{uid} is created) -> email Kevin, and a "we got it" email to the teacher.
 //  - teacherApprovedEmail: Kevin approves on the Admin panel (status becomes 'approved') -> email the teacher.
+//  - pilotRequestAlert: the CTE pilot form (/cte/) or the contact form (/about/) adds pilotRequests/{id} -> email Kevin.
 //  - helpChat: the "Ask CyberTeaches" chat bubble on every page (assets/help/chat.js). Setup and limits: functions/README.md.
 //  - learnHelp: AI learning helpers (functions/learn.js), e.g. feedback on AP practice exam free-response answers.
 // Mail goes out through Kevin's Gmail with an app password kept in Secret Manager (GMAIL_APP_PASSWORD),
@@ -12,7 +13,7 @@ const nodemailer = require('nodemailer');
 const {initializeApp} = require('firebase-admin/app');
 const {getFirestore} = require('firebase-admin/firestore');
 const {getAuth} = require('firebase-admin/auth');
-const {requestAlert, receivedNote, approvedNote, justApproved} = require('./emails');
+const {requestAlert, receivedNote, approvedNote, justApproved, pilotAlert} = require('./emails');
 const {checkSite} = require('./site-check');
 initializeApp();
 
@@ -53,6 +54,22 @@ exports.teacherApprovedEmail = onDocumentUpdated(opts, async event => {
   const to = usable(after.email);
   if (!to) { logger.warn('Approved teacher has no usable email', {uid: event.params.uid}); return; }
   await send(to, approvedNote(after));
+});
+
+// The pilot and contact forms need no sign-in, so a bot could fill them over and over. Cap the alerts per day
+// (every entry still shows on the Admin panel), and never email the sender (see pilotAlert in emails.js).
+const PILOT_EMAILS_PER_DAY = 40;
+exports.pilotRequestAlert = onDocumentCreated({...opts, document: 'pilotRequests/{id}', maxInstances: 1}, async event => {
+  const p = event.data && event.data.data();
+  if (!p) return;
+  const ref = getFirestore().doc(`mailUsage/pilot_${new Date().toISOString().slice(0, 10)}`);
+  const n = await getFirestore().runTransaction(async tx => {
+    const c = ((await tx.get(ref)).data() || {}).count || 0;
+    tx.set(ref, {count: c + 1}, {merge: true});
+    return c + 1;
+  });
+  if (n > PILOT_EMAILS_PER_DAY) { logger.warn('Daily pilot/contact email cap reached, not emailing', {id: event.params.id, n}); return; }
+  await send(ADMIN_EMAIL, pilotAlert(p));
 });
 
 // ---------------- Help chat ----------------
@@ -208,8 +225,13 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
   const name = String(body.tool || '');
   const tool = Object.prototype.hasOwnProperty.call(learn.TOOLS, name) ? learn.TOOLS[name] : null;
   if (!tool) return res.status(400).json({error: learn.MSG.error});
-  const data = await toolData(typeof tool.data === 'function' ? tool.data(body.course) : tool.data);
+  let data = await toolData(typeof tool.data === 'function' ? tool.data(body.course) : tool.data);
   if (!data) return res.status(503).json({error: learn.MSG.error});
+  // Final exams: the written questions' scoring points are only in the encrypted key (functions/final-keys/), not on the site.
+  if (name === 'written' && finals.isExam(String(body.review || '').slice(1))) {
+    try { data = finals.writtenRubric(String(body.review), data, finals.loadKey(String(body.review).slice(1), await answerSecret())); }
+    catch (e) { logger.error('Could not open the final exam key', String(e)); return res.status(503).json({error: learn.MSG.error}); }
+  }
   // Teacher-only tools: the caller must be signed in as the class's teacher (or the admin). The student's answers are read
   // here, never taken from the browser, and the result is saved on the student's records for the dashboard and the quiz page.
   let teacher = null, row = null;
@@ -221,6 +243,7 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
     const db = getFirestore();
     const [cls, stu] = await Promise.all([db.doc(`classes/${code}`).get(), db.doc(`classes/${code}/students/${uid}`).get()]);
     if (!cls.exists || (cls.data().teacherUid !== teacher.uid && teacher.email !== ADMIN_EMAIL)) return res.status(403).json({error: 'Only this class\'s teacher can grade it.'});
+    if (cls.data().aiOff && body.action !== 'save') return res.status(403).json({error: 'AI helpers are turned off for this class. Turn them on in the class settings to use AI grading.'});
     const r = stu.exists && (stu.data().review || {})[rk];
     if (!r || !r.answers) return res.status(404).json({error: 'This student has not turned in this quiz.'});
     row = {code, uid, rk, r};
@@ -281,5 +304,124 @@ exports.learnHelp = onRequest({region: 'us-central1', secrets: [ANTHROPIC_API_KE
   } catch (e) {
     logger.error('AI helper API error', {tool: name, status: e.status, type: e.error && e.error.error && e.error.error.type});
     return res.status(502).json({error: learn.MSG.error});
+  }
+});
+
+// ---------- Final exams graded on the server (functions/final-grade.js) ----------
+// The exam page has no answers. When a student turns in (Cloud.saveReview writes review.u<exam>.answers), the page calls
+// gradeFinal {idToken, exam}; this reads the student's saved answers, grades Part A with the encrypted key and writes
+// score, missed, best and graded (= the try it graded) on users/{uid} and the class roster row. A try is graded once and
+// re-asking returns the same result, so the function can't be used to test answers. The class's teacher (or the admin)
+// can send {idToken, exam, code} to grade every turned-in try in the class that is not graded yet (if the student's
+// page could not reach this function). The key's secret is Firestore config/answerKey.secret, like every answer key.
+const finals = require('./final-grade');
+let secretCache = null;
+async function answerSecret() {
+  if (secretCache && Date.now() - secretCache.at < 10 * 60 * 1000) return secretCache.v;
+  const d = await getFirestore().doc('config/answerKey').get();
+  const v = d.exists ? String(d.data().secret || '') : '';
+  if (!v) throw new Error('no answer key secret in config/answerKey');
+  secretCache = {v, at: Date.now()};
+  return v;
+}
+exports.gradeFinal = onRequest({region: 'us-central1', maxInstances: 3, concurrency: 20, memory: '256MiB', timeoutSeconds: 60}, async (req, res) => {
+  const fail = {error: 'Your exam could not be scored right now. It is saved: your teacher can score it.'};
+  if (!cors(req, res, fail, 4000)) return;
+  const body = req.body || {}, exam = String(body.exam || ''), rk = 'u' + exam, code = body.code == null ? '' : String(body.code);
+  if (!finals.isExam(exam) || (code && !/^[A-Z0-9]{6}$/.test(code))) return res.status(400).json(fail);
+  let caller;
+  try { caller = await getAuth().verifyIdToken(String(body.idToken || '')); }
+  catch (e) { return res.status(401).json({error: 'Please sign in again, then try once more.'}); }
+  const db = getFirestore();
+  let key;
+  try { key = finals.loadKey(exam, await answerSecret()); }
+  catch (e) { logger.error('Could not open the final exam key', String(e)); return res.status(503).json(fail); }
+  const result = e => ({score: e.score, missed: e.missed || [], graded: e.graded, tries: e.tries});
+  // Grades one turned-in try and saves it on both records. Returns the saved fields.
+  const gradeRow = async (uid, cc, e) => {
+    const g = finals.grade(key, e.answers.mc);
+    const add = {score: g.score, missed: g.missed, best: g.score, graded: e.tries || 1, gradedAt: FieldValue.serverTimestamp()};
+    const write = {review: {[rk]: add}};
+    await Promise.all([db.doc(`users/${uid}`).set(write, {merge: true}), ...(cc ? [db.doc(`classes/${cc}/students/${uid}`).set(write, {merge: true})] : [])]);
+    return {...add, tries: e.tries || 1};
+  };
+  // Not scored yet, in the format of the server-graded page (answers.kv = 2: choice numbers in the public file's order).
+  const pending = e => !!(e && e.answers && typeof e.answers.mc === 'string' && e.answers.kv === 2 && e.score == null);
+  try {
+    if (!code) {   // the student's own try
+      const u = await db.doc(`users/${caller.uid}`).get(), e = u.exists && (u.data().review || {})[rk];
+      if (!e || !e.answers || typeof e.answers.mc !== 'string') return res.status(404).json({error: 'No turned-in exam was found.'});
+      if (!pending(e)) return res.json(result(e));
+      // At most 3 graded tries a day per student (a retake is one), so the function can't be used to test answers.
+      const lim = db.doc(`finalLimits/${exam}_${caller.uid}`), today = new Date().toISOString().slice(0, 10);
+      const over = await db.runTransaction(async tx => { const d = (await tx.get(lim)).data() || {}, n = d.day === today ? d.n || 0 : 0;
+        if (n >= 3) return true; tx.set(lim, {day: today, n: n + 1}); return false; });
+      if (over) return res.status(429).json({error: 'Your exam is saved. Your teacher will score it.'});
+      return res.json(result(await gradeRow(caller.uid, u.data().classCode || '', e)));
+    }
+    const cls = await db.doc(`classes/${code}`).get();
+    if (!cls.exists || (cls.data().teacherUid !== caller.uid && caller.email !== ADMIN_EMAIL)) return res.status(403).json({error: 'Only this class\'s teacher can score it.'});
+    const rows = await db.collection(`classes/${code}/students`).get();
+    let graded = 0;
+    for (const r of rows.docs) { const e = (r.data().review || {})[rk]; if (pending(e)) { await gradeRow(r.id, code, e); graded++; } }
+    return res.json({graded});
+  } catch (e) {
+    logger.error('gradeFinal failed', {exam, err: String(e)});
+    return res.status(503).json(fail);
+  }
+});
+
+// ---------- Student logins (functions/student-logins.js) ----------
+// The class's teacher (or the admin) sets a new password or removes a student login. Passwords are never stored:
+// the teacher sees a new one once on the dashboard. "scrub" removes passwords that older versions of the site saved
+// in classes/{code}/logins; "scrubAll" (admin only) does that for every class.
+const logins = require('./student-logins');
+exports.studentLogin = onRequest({region: 'us-central1', maxInstances: 2, concurrency: 20, memory: '256MiB', timeoutSeconds: 120}, async (req, res) => {
+  const fail = {error: 'That did not work. Please try again.'};
+  if (!cors(req, res, fail, 4000)) return;
+  const p = logins.parse(req.body);
+  if (p.error) return res.status(400).json(fail);
+  let caller;
+  try { caller = await getAuth().verifyIdToken(String((req.body || {}).idToken || '')); }
+  catch (e) { return res.status(401).json({error: 'Please sign in again, then try once more.'}); }
+  const isAdmin = caller.email === ADMIN_EMAIL, db = getFirestore();
+  const scrub = async snap => {
+    const old = snap.docs.filter(d => d.get('password') !== undefined);
+    for (let i = 0; i < old.length; i += 400) {
+      const batch = db.batch();
+      old.slice(i, i + 400).forEach(d => batch.update(d.ref, {password: FieldValue.delete()}));
+      await batch.commit();
+    }
+    return old.length;
+  };
+  try {
+    if (p.action === 'scrubAll') {
+      if (!isAdmin) return res.status(403).json(fail);
+      return res.json({ok: true, removed: await scrub(await db.collectionGroup('logins').get())});
+    }
+    const cls = await db.doc(`classes/${p.code}`).get();
+    if (!cls.exists || (cls.data().teacherUid !== caller.uid && !isAdmin)) return res.status(403).json({error: 'Only this class\'s teacher can change its logins.'});
+    if (p.action === 'scrub') return res.json({ok: true, removed: await scrub(await db.collection(`classes/${p.code}/logins`).get())});
+    const login = await db.doc(`classes/${p.code}/logins/${p.uid}`).get();
+    if (!login.exists) return res.status(404).json({error: 'That student login was not found.'});
+    let user = null;
+    try { user = await getAuth().getUser(p.uid); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; }
+    // Only accounts that are this class's teacher-made logins, never a Google or teacher account.
+    if (user && !logins.belongsToClass(user.email, p.code)) return res.status(403).json(fail);
+    if (p.action === 'reset') {
+      if (!user) return res.status(404).json({error: 'That student login was not found.'});
+      await getAuth().updateUser(p.uid, {password: p.password});
+      await login.ref.update({password: FieldValue.delete(), passwordSetAt: FieldValue.serverTimestamp()});
+      return res.json({ok: true});
+    }
+    // remove: the account, its saved progress, its class rows, then the login row.
+    await db.doc(`users/${p.uid}`).delete();
+    if (user) await getAuth().deleteUser(p.uid);
+    await Promise.all(['students', 'board', 'pyBoard'].map(s => db.doc(`classes/${p.code}/${s}/${p.uid}`).delete()));
+    await login.ref.delete();
+    return res.json({ok: true});
+  } catch (e) {
+    logger.error('studentLogin failed', {action: p.action, err: String(e)});
+    return res.status(503).json(fail);
   }
 });

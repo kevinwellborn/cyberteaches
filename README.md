@@ -1,8 +1,8 @@
 # CyberTeaches
 
 Free lessons from Kevin Wellborn, served at https://cyberteaches.com (GitHub Pages, custom domain in `CNAME`).
-The home page (`index.html`) is a hub with a card per course, the AP Cybersecurity book, the YouTube channel,
-and small ad spots (edit `CT_ADS` in `index.html`).
+The home page (`index.html`) is a hub with a card per course, a "Why teachers trust CyberTeaches" section
+(Quiz Battle, AP framework, student privacy) and the YouTube channel. The site shows no book or third-party ads.
 
 | Folder | Course |
 | --- | --- |
@@ -12,6 +12,8 @@ and small ad spots (edit `CT_ADS` in `index.html`).
 | `networking/` | AP Networking (companion site for the book: labs, practice exams, syllabus, teacher keys) |
 | `academy/` | CyberTeaches Academy block coding (grades 6 to 12) |
 | `app-builder/` | App Builder: design and build your own app, with a Congressional App Challenge track (grades 6 to 12) |
+| `ai-olympiad/` | USA AI Olympiad Prep: Python for AI, beginner level (grades 9 to 12) |
+| `ai-explorers/` | AI Explorers: middle school AI, self-study (grades 6 to 8); Classroom Edition in `academy/aiexplorers/` |
 
 Old links keep working: `ap-cyber/` and `teacher.html` redirect, and the hub forwards `?class=CODE` join links
 and `#puzzle-N` links to `academy/`.
@@ -21,6 +23,61 @@ and `#puzzle-N` links to `academy/`.
 `apcybersecurity/` covers all five units and 24 topics of the College Board course framework. Each topic has a short
 paragraph, vocabulary, a video, and AP-style practice questions (`questions.js`). There are six quick labs and a
 pretend-terminal mission for each unit (`missions.js`). Lesson text lives in `apcybersecurity/content.js`.
+
+## USA AI Olympiad Prep (grades 9 to 12)
+
+`ai-olympiad/index.html` is a self-contained, slide-by-slide course that prepares high school students for USAAIO Round 1,
+starting from zero. Python runs in the browser with Pyodide (loaded from cdn.jsdelivr.net the first time a student presses
+Run). Each lesson has readings, Try it cells, quick checks, predict-the-output questions, a line-order puzzle, a bug hunt,
+auto-checked exercises (Python `assert` tests in the lesson data) and a 60-second boss round scored like Round 1 Part 1
+(7.5 right, 1.5 skip, 0 wrong). Students earn XP, levels, badges, a streak and 3 stars per lesson; progress is saved in the
+browser (`localStorage` key `pyai-unit1-v2`).
+
+- Lessons live in the `L` array near the top of the script. Unit 1 has 4 lessons; only the ids in `OPEN` are playable, the
+  rest show as "Coming soon". Add a lesson id to `OPEN` to release it.
+- Students can turn in a progress code (`PYAI1.` + data + check value) from the Trophy room for the teacher's records.
+
+## AI Explorers (middle school, grades 6 to 8)
+
+A middle school AI course in two forms, built from the AI Olympiad course. Unit 1 (What Is AI?) has no coding; later units
+build toward the USA Junior AI Olympiad syllabus.
+
+- Classroom Edition: `academy/aiexplorers/` (namespace `AIX`, progress field `aix`, class lock field `aixOpen`,
+  `Cloud.saveAix`). Lessons are in `lessons/uN.js`; the outline is in `units.js`. It adds a `pix` scene (a pixel grid).
+  Teacher guide: `academy/aiexplorers/teacher-guide.html`. Teacher Dashboard tab: `academy/aiexplorers/teacher-tab.js`.
+- Self-study: `ai-explorers/index.html`, a copy of the AI Olympiad self-study page with sort, paint-by-numbers and pixel
+  blocks, tap-to-answer boss questions, and progress codes starting `AIX1.` (`localStorage` key `aix-unit1-v1`).
+
+## Digital Citizenship (middle school, grades 6 to 8)
+
+A Classroom Edition copied from the AP Networking Classroom Edition, with one level for everyone. 5 units, 21 lessons
+(outline in `units.js`), 252 challenges, all built; Unit 1 is free. The builder moves each printed Part D answer to a
+varied letter (A to D), so the order in `lessons/uN.js` is not the printed order.
+
+- `academy/digcit/` (namespace `DCT`, progress field `dct`, class lock field `dctOpen`, `Cloud.saveDct`, review key
+  `udctN`, written review exam `dctclass-N`). Lessons are in `lessons/uN.js`. Adds a `post` scene (social media post)
+  and a `settings` scene (phone settings toggles). AI hint coach is off (`DCT.AI_HINTS`) until `functions/learn.js`
+  supports course `digcit`.
+- Teacher kit: `node tools/teacher-resources/digcit-build.js`, then `node tools/digcit/lock.js` (answer keys) and
+  `node tools/site-nav.js`. Check lessons with `node tools/digcit/check.js`.
+
+## AI Foundations (AI literacy, grades 6 to 12)
+
+A no-coding Classroom Edition copied from Digital Citizenship (without CyberPals), one level for everyone. Step 1 of the
+AI pathway. 5 units, 20 lessons (outline in `units.js`), 12 challenges each (240), all built. Unit 1 is free. No live
+AI is used by students: every chatbot in the lessons is scripted. Each unit has a review (written questions in
+`written.js`, then `node tools/ai/build-frq.js && node tools/ai/build-reviews.js`), a certificate and a browser AI Lab.
+
+- `academy/aifound/` (namespace `AIF`, progress field `aif`, class lock field `aifOpen`, `Cloud.saveAif`, review key
+  `uaifN`, written review exam `aifclass-N`). Lessons are in `lessons/uN.js` (add the script tag in `index.html`,
+  `certificate.html` and `academy/teacher.html`). Adds a `bot` scene (scripted chatbot) and a `cards` scene (picture cards).
+- Teacher kit: `node tools/teacher-resources/aifound-build.js`, then `node tools/aifound/lock.js` (answer keys) and
+  `node tools/site-nav.js`. Check lessons with `node tools/aifound/check.js`; browser test:
+  `python3 -m http.server 8765` then `PW=$(npm root -g)/playwright node tools/aifound/e2e.js 1 2 3 4 5`.
+- AI Labs: `lab.html?unit=N` (engine `lab.js`, data `labs.js` = `AIF.SIM_LABS`, which also sets `AIF.LABS` for the course
+  page and dashboard). 4 missions per unit; kinds label, train (nearest neighbor), threshold, prompt, claims, decide, bot.
+  Score = activity 70 + check questions 30, saved as `reviews.labN`. `node tools/aifound/check.js -v` proves every
+  train/threshold/bot mission can reach 100%; `node tools/aifound/lab-e2e.js` plays all missions in a browser.
 
 ## AP Computer Science A (high school)
 
@@ -33,6 +90,18 @@ Two full-length practice exams live in `apcsa/exam/` (`exam1.js`, `exam2.js`, ru
 prints a booklet with the key). After editing an exam, run `node tools/check-apcsa-exams.js`: it compiles and runs every
 question that has a `run` field and checks the printed output against the answer. The companion book is not published yet: fill in `AP_BOOK` at the
 bottom of `content.js` (title, buyUrl, cover) when it is, and add it to the Books section of the home page.
+
+### AP CSA Classroom Edition
+
+`academy/apcsa/` is the classroom version of AP CSA, built on the same engine as the AP CSP Classroom Edition (namespace
+`CSAC`, progress in `users/{uid}.csa`, lesson locks in `classes/{code}.csaOpen`, Teacher Dashboard tab `☕ AP CSA`).
+One lesson per framework topic (53, outline in `units.js`); lessons live in `lessons/u1.js` ... `u4.js` and show as
+"Coming soon" until written. Unit 1 is free for everyone. After editing lessons: `node tools/apcsa/check.js`, then
+`node tools/teacher-resources/apcsa-build.js` and `node tools/apcsa/lock.js` (answer keys, needs the answer-key secret).
+The AI coach is off (`CSAC.AI_HINTS = false`) until `assets/ai/apcsa.json` and the learnHelp function support the course.
+Each lesson can have a hands-on lab in `labs/u1.js` ... `u4.js` (attached by lesson id): predict and run, fix it, extend it,
+then an AP-style free-response question with points and rubrics. Students see it on the lesson's 🧪 Lab step (notes saved in
+the browser); teachers get `lab.html` (printable) and the answers and rubrics inside the locked answer key.
 
 ## App Builder (grades 6 to 12)
 

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.18 Classwork · Undecidable Problems</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 3.18</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-18-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSP · Lesson 3.18 classwork</span><h1>Undecidable Problems</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> decidable problem</span><span>undecidable problem</span><span>halting problem</span><span>instance</span><span>halt</span><span>proof</span></div>
+  <h2>Part A · Classify <span class="pts">Algorithms and program development</span></h2>
+  <p class="instr">Write decidable or undecidable, and give a reason.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Problem</th><th>Decidable or undecidable?</th><th>Reason</th></tr></thead>
+    <tbody><tr><td>1</td><td>Is a given year a leap year?</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>Will a given program run forever?</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>Is a given list sorted?</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>Do two given programs always behave the same for every input?</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>Is a given word a palindrome?</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Halts or not? <span class="pts">Code analysis</span></h2>
+  <pre class="logbox" style="">// Program 1
+n ← 10
+REPEAT UNTIL (n ≤ 0)
+{
+   n ← n - 3
+}
+
+// Program 2
+n ← 10
+REPEAT UNTIL (n = 0)
+{
+   n ← n - 3
+}</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Does each program halt? Explain.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">You decided these two cases. Does that make the halting problem decidable? Explain.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Evaluate the claim <span class="pts">Computational solution design</span></h2>
+  <p class="instr">Is the claim believable? Explain.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">&quot;This app tells you if any number is prime.&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">&quot;This tool finds every bug in every program, guaranteed.&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">&quot;This tool finds many common infinite loops.&quot;</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> A decidable problem is one where:</p><ol type="A"><li>No algorithm exists</li><li>An algorithm gives a correct answer for every input</li><li>The answer is always yes</li><li>Only a heuristic works</li></ol></div>
+  <div class="mc"><p><b>12.</b> Which is an example of an undecidable problem?</p><ol type="A"><li>Sorting a list</li><li>The halting problem</li><li>Finding the largest number</li><li>Checking whether a number is even</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which statement is true about undecidable problems?</p><ol type="A"><li>They can be solved with enough time</li><li>Some instances can be solved, but no algorithm solves all of them</li><li>They are the same as exponential problems</li><li>They do not exist</li></ol></div>
+  <div class="mc"><p><b>14.</b> How is an &quot;unreasonable time&quot; problem different from an undecidable one?</p><ol type="A"><li>It has an algorithm, but the algorithm is too slow for large inputs</li><li>It has no algorithm</li><li>It has no inputs</li><li>There is no difference</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Does it surprise you that some problems can never be solved by any program? Why or why not?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>decidable problem</b> <span class="es" lang="es">(problema decidible)</span></li><li><b>undecidable problem</b> <span class="es" lang="es">(problema indecidible)</span></li><li><b>halting problem</b> <span class="es" lang="es">(problema de la parada)</span></li><li><b>instance</b> <span class="es" lang="es">(instancia)</span></li><li><b>halt</b> <span class="es" lang="es">(detenerse)</span></li></ol>
+    <ol class="mm" type="a"><li>a problem for which no algorithm can give a correct answer for every input</li><li>one specific case of a problem, with specific input</li><li>to stop running</li><li>a yes or no problem that an algorithm can answer correctly for every input</li><li>deciding whether any given program will stop or run forever; it is undecidable</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🛑 To &quot;halt&quot; means to…</p><div class="opts"><span><b>a)</b> stop</span><span><b>b)</b> start</span><span><b>c)</b> sort</span></div></div>
+  <div class="mc"><p><b>16.</b> 🚫 A problem with no algorithm for all inputs is…</p><div class="opts"><span><b>a)</b> undecidable</span><span><b>b)</b> decidable</span><span><b>c)</b> reasonable</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>decidable</span><span>undecidable</span><span>halting</span><span>every</span></div>
+  <p class="frame"><b>17.</b> A <span class="gap"></span> problem has an algorithm that always works.</p>
+  <p class="frame"><b>18.</b> An <span class="gap"></span> problem has no such algorithm.</p>
+  <p class="frame"><b>19.</b> The <span class="gap"></span> problem asks if a program will stop.</p>
+  <p class="frame"><b>20.</b> The algorithm must be correct for <span class="gap"></span> input.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-18-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

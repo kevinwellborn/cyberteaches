@@ -17,7 +17,7 @@ const LIMITS = {
   perMinute: 5,            // questions per visitor per minute
   perDay: 30,              // questions per visitor per day
   sitePerDay: 1500,        // questions for the whole site per day
-  monthlyDollars: 15,      // hard monthly cap for ALL AI features together (Kevin chose $15, 2026-12-05); they pause until the 1st when reached
+  monthlyDollars: 30,      // hard monthly cap for ALL AI features together (Kevin: $15 on 2026-12-05, raised to $30 on 2026-12-09); they pause until the 1st when reached
   maxTokens: 1000,         // longest answer (includes the model's thinking)
 };
 

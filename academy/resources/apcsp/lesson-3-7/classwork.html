@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 3.7 Classwork · Nested Conditionals</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 3.7</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-3-7-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSP · Lesson 3.7 classwork</span><h1>Nested Conditionals</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> nested conditional</span><span>outer condition</span><span>inner condition</span><span>path</span><span>indentation</span></div>
+  <h2>Part A · Trace the path <span class="pts">Code analysis</span></h2>
+  <p class="instr">Use the Hot / Nice / Cold code: IF (temp &gt; 85) Hot, ELSE IF (temp &gt; 60) Nice, ELSE Cold.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">temp</th><th>temp &gt; 85?</th><th>temp &gt; 60? (if checked)</th><th>Displayed</th></tr></thead>
+    <tbody><tr><td>1</td><td>95</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>70</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>85</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>60</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>10</td><td class="blank"></td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Find the values <span class="pts">Code analysis</span></h2>
+  <pre class="logbox" style="">IF (speed &gt; 30)
+{
+   IF (inSchoolZone)
+   {
+      DISPLAY(&quot;Ticket&quot;)
+   }
+   ELSE
+   {
+      DISPLAY(&quot;OK&quot;)
+   }
+}
+ELSE
+{
+   DISPLAY(&quot;Safe&quot;)
+}</pre>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Give values of speed and inSchoolZone that display &quot;Ticket&quot;.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Is inSchoolZone checked when speed is 20? Explain.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Write it <span class="pts">Algorithms and program development</span></h2>
+  <p class="instr">Write a nested conditional in pseudocode.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Display &quot;Gold&quot; for 100 points or more, &quot;Silver&quot; for 50 or more, otherwise &quot;Bronze&quot;.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Display &quot;Free&quot; if a rider is a student and it is a weekday.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Display &quot;positive&quot;, &quot;negative&quot; or &quot;zero&quot; for a number n.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> When is the inner condition of a nested conditional evaluated?</p><ol type="A"><li>Always</li><li>Only when the block that contains it runs</li><li>Never</li><li>Before the outer condition</li></ol></div>
+  <div class="mc"><p><b>12.</b> n is 55. IF (n ≥ 100) &quot;Large&quot; ELSE IF (n ≥ 50) &quot;Medium&quot; ELSE &quot;Small&quot;. What is displayed?</p><ol type="A"><li>Large</li><li>Medium</li><li>Small</li><li>Medium and Small</li></ol></div>
+  <div class="mc"><p><b>13.</b> An IF with another IF directly inside it (and no ELSE) behaves like which operator?</p><ol type="A"><li>OR</li><li>NOT</li><li>AND</li><li>MOD</li></ol></div>
+  <div class="mc"><p><b>14.</b> Why should a program test score ≥ 90 before score ≥ 80 when assigning A and B?</p><ol type="A"><li>It runs faster</li><li>Otherwise a 95 would match the ≥ 80 test first and get a B</li><li>It does not matter</li><li>Because 90 is an even number</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Describe a decision in your life that has a question inside a question.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>nested conditional</b> <span class="es" lang="es">(condicional anidado)</span></li><li><b>outer condition</b> <span class="es" lang="es">(condición externa)</span></li><li><b>inner condition</b> <span class="es" lang="es">(condición interna)</span></li><li><b>path</b> <span class="es" lang="es">(camino)</span></li><li><b>indentation</b> <span class="es" lang="es">(sangría)</span></li></ol>
+    <ol class="mm" type="a"><li>spaces at the start of a line that show which block it belongs to</li><li>the blocks of code that actually run for certain values</li><li>a condition checked only inside one block of the outer conditional</li><li>a conditional statement inside another conditional</li><li>the first condition checked</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🪆 A conditional inside another conditional is…</p><div class="opts"><span><b>a)</b> nested</span><span><b>b)</b> a list</span><span><b>c)</b> a loop</span></div></div>
+  <div class="mc"><p><b>16.</b> 🛣️ How many paths run each time?</p><div class="opts"><span><b>a)</b> one</span><span><b>b)</b> two</span><span><b>c)</b> all</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>nested</span><span>inner</span><span>order</span><span>one</span></div>
+  <p class="frame"><b>17.</b> An IF inside an IF is <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> The <span class="gap"></span> condition is checked second.</p>
+  <p class="frame"><b>19.</b> The <span class="gap"></span> of the tests matters.</p>
+  <p class="frame"><b>20.</b> Only <span class="gap"></span> path runs.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-3-7-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSA Lesson 2.6 Classwork · Comparing Boolean Expressions</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#C0502A;--lv-ink:#FFFFFF;--lv-soft:#F9E5DC;--accent:#C0502A;--accent-soft:#F9E5DC">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSA resources</a><span class="label">Classroom Edition · Lesson 2.6</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a><a class="btn" href="lab.html">Lab</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-2-6-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSA · Lesson 2.6 classwork</span><h1>Comparing Boolean Expressions</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> equivalent</span><span>De Morgan&#39;s laws</span><span>negation</span><span>truth table</span><span>simplify</span></div>
+  <h2>Part A · Negate it <span class="pts">Develop Code</span></h2>
+  <p class="instr">Write an equivalent expression without !.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Expression</th><th>Equivalent</th></tr></thead>
+    <tbody><tr><td>1</td><td>!(x &gt; 3)</td><td class="blank"></td></tr>
+      <tr><td>2</td><td>!(y == 0)</td><td class="blank"></td></tr>
+      <tr><td>3</td><td>!(a &amp;&amp; b)</td><td class="blank"></td></tr>
+      <tr><td>4</td><td>!(p &lt; 1 || q &gt; 9)</td><td class="blank"></td></tr>
+      <tr><td>5</td><td>!(s &gt;= 50)</td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Prove it with a table <span class="pts">Analyze Code</span></h2>
+  <div class="mail" style=";white-space:pre-line;background:#FFFBEA">Are !(a || b) and !a || !b equivalent?</div>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Make a truth table with columns a, b, !(a || b) and !a || !b.</p><div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Are they equivalent? Explain.</p><div class="ln"></div></div></div></div>
+  <h2>Part C · Rewrite the condition <span class="pts">Design Code</span></h2>
+  <p class="instr">Use De Morgan&#39;s laws to remove the outer !.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">!(temp &lt; 60 || temp &gt; 90)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">!(hasKey &amp;&amp; doorOpen)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">!(name.equals(&quot;&quot;) || age &lt; 0)</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> Which is equivalent to !(x &lt; 8)?</p><ol type="A"><li>x &gt; 8</li><li>x &gt;= 8</li><li>x &lt;= 8</li><li>x != 8</li></ol></div>
+  <div class="mc"><p><b>12.</b> !(a &amp;&amp; b) is equivalent to…</p><ol type="A"><li>!a &amp;&amp; !b</li><li>!a || !b</li><li>a || b</li><li>a &amp;&amp; !b</li></ol></div>
+  <div class="mc"><p><b>13.</b> !(a || b) is equivalent to…</p><ol type="A"><li>!a &amp;&amp; !b</li><li>!a || !b</li><li>a &amp;&amp; b</li><li>!a || b</li></ol></div>
+  <div class="mc"><p><b>14.</b> Two expressions are equivalent when…</p><ol type="A"><li>they have the same operators</li><li>they give the same result for every input</li><li>they both compile</li><li>they are the same length</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Write a rule from school or home in two equivalent ways.</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>equivalent</b> <span class="es" lang="es">(equivalente)</span></li><li><b>De Morgan&#39;s laws</b> <span class="es" lang="es">(leyes de De Morgan)</span></li><li><b>negation</b> <span class="es" lang="es">(negación)</span></li><li><b>truth table</b> <span class="es" lang="es">(tabla de verdad)</span></li><li><b>simplify</b> <span class="es" lang="es">(simplificar)</span></li></ol>
+    <ol class="mm" type="a"><li>the opposite of a Boolean expression, written with !</li><li>rewrite an expression in a shorter or clearer equivalent form</li><li>rules for moving ! inside parentheses: flip each part and switch &amp;&amp; and ||</li><li>giving the same result for every possible input</li><li>a table showing the result for every combination of true and false</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 🔁 Same result for every input means…</p><div class="opts"><span><b>a)</b> equivalent</span><span><b>b)</b> opposite</span><span><b>c)</b> random</span></div></div>
+  <div class="mc"><p><b>16.</b> ↕️ The opposite of &gt; is…</p><div class="opts"><span><b>a)</b> &lt;=</span><span><b>b)</b> &lt;</span><span><b>c)</b> ==</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>equivalent</span><span>opposite</span><span>switch</span><span>table</span></div>
+  <p class="frame"><b>17.</b> x &gt; 5 and 5 &lt; x are <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> != is the <span class="gap"></span> of ==.</p>
+  <p class="frame"><b>19.</b> De Morgan: flip each part and <span class="gap"></span> the operator.</p>
+  <p class="frame"><b>20.</b> A truth <span class="gap"></span> proves equivalence.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-2-6-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>

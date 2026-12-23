@@ -1,6 +1,6 @@
 // node functions/test.js : checks the email text without Firebase.
 const assert = require('assert');
-const {requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, TEACHER_PAGE} = require('./emails');
+const {pilotAlert, requestAlert, receivedNote, approvedNote, justApproved, siteMatchesEmail, gradesText, isParent, TEACHER_PAGE} = require('./emails');
 const {privateIp, titleOf} = require('./site-check');
 const fs = require('fs'), path = require('path');
 
@@ -58,8 +58,24 @@ assert(b.text.includes('[ok] Website found: "Lincoln High School"') && b.text.in
 // Teacher's optional note goes in both versions, escaped in HTML, and is left out when empty
 const nb = requestAlert({name: 'Pat', email: 'pat@x.org', notes: 'Can I get <b>Python</b> too?\r\nThanks'}, null);
 assert(nb.text.includes('Their note:\nCan I get <b>Python</b> too?\nThanks') && nb.html.includes('Can I get &lt;b&gt;Python&lt;/b&gt; too?'));
-assert(!b.text.includes('Their note') && !b.html.includes('Their note'));
+// Subject, grades and state from the form go in the alert email; grades are shortened the same way as on the Admin panel.
+const gc = /Cloud\.gradesText = (list => \{[\s\S]*?\n  \});/.exec(src); assert(gc, 'found Cloud.gradesText'); const clientGrades = eval(gc[1]);
+for (const [list, want] of [[['6', '7', '8'], '6-8'], [['9', '10'], '9, 10'], [['K', '1', '2', '5'], 'K-2, 5'], [['12', '6', '7', '8', '10', 'Adult'], '6-8, 10, 12, College / adult'], [[], ''], [undefined, '']]) {
+  assert.strictEqual(gradesText(list), want, 'server grades ' + list); assert.strictEqual(clientGrades(list), want, 'client grades ' + list);
+}
+const sg = requestAlert({name: 'Pat', email: 'pat@x.org', subject: 'Computer <Science>', grades: ['9', '10', '11', '12'], state: 'California'}, null);
+assert(sg.text.includes('Subject: Computer <Science>\nGrades: 9-12\nState: California') && sg.html.includes('Computer &lt;Science&gt;') && sg.html.includes('9-12'));
+const pg = requestAlert({name: 'Sam', role: 'parent', grades: ['3', '6'], state: 'Texas'}, null);
+assert(pg.text.includes("Children's grades: 3, 6") && !pg.text.includes('Subject:') && pg.text.includes('State: Texas'));
+assert(requestAlert({name: 'Old'}, null).text.includes('Subject: -'), 'older requests still work');
+// The note section is always there, so Kevin can tell a blank note from a missing one
+const nn = requestAlert({name: 'Pat'}, null); assert(nn.text.includes('Their note:\n(No note.') && nn.html.includes('Their note') && nn.html.includes('No note.'));
+// Fallback note when the rules are older: still counts as a parent
+assert(isParent({notes: '[Parent / homeschool | Grades: 3 | State: Texas] hi'}) && !isParent({notes: '[Subject: Math] hi'}));
+assert(b.text.includes('Their note:\n(No note.') && b.html.includes('No note.'), 'blank note says so');
 assert(requestAlert({name: 'Pat', website: 'https://nope.org'}, {reachable: false, reason: 'no such website'}).text.includes('Website not found (no such website)'));
+const at = requestAlert({name: 'Pat', requestedAt: {toDate: () => new Date('2026-12-09T18:15:00Z')}}, null); assert(at.text.includes('Asked: Dec 9, 2026, 10:15 AM PST'), 'asked time in the email: ' + at.text);
+assert(!requestAlert({name: 'Pat'}, null).text.includes('Asked:'), 'no asked row without a time');
 
 // Site check safety
 for (const ip of ['127.0.0.1', '10.1.2.3', '169.254.169.254', '192.168.0.1', '172.20.0.1', '::1', 'fd00::1', '::ffff:10.0.0.1']) assert(privateIp(ip), ip);
@@ -94,6 +110,18 @@ assert.strictEqual(titleOf('<html><title>\n Lincoln &amp; High </title>'), 'Linc
   dns.lookup = realLookup; global.fetch = realFetch;
   console.log('functions/test.js: all checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
+
+// Pilot form and contact form alerts (pilotRequests)
+const pa = pilotAlert({name: 'James <i>H</i>', email: 'jh@aisd.net', role: 'CTE teacher', district: 'Arlington ISD\r\nBcc: x@y.z', state: 'Texas',
+  school: 'Lamar HS', pathways: 'Cybersecurity, Programming', students: '60', message: 'Hi\nthere <b>', at: '2026-12-07T18:30:00.000Z'});
+assert(pa.subject.startsWith('New CTE pilot request: James <i>H</i> (Arlington ISD Bcc: x@y.z, Texas)') && !/[\r\n]/.test(pa.subject), 'pilot subject one line');
+for (const v of ['jh@aisd.net', 'CTE teacher', 'Texas', 'Lamar HS', 'Cybersecurity, Programming', '60', 'Hi\nthere <b>', 'Dec 7, 2026', TEACHER_PAGE]) assert(pa.text.includes(v), 'pilot text has ' + v);
+assert(pa.html.includes('James &lt;i&gt;H&lt;/i&gt;') && pa.html.includes('there &lt;b&gt;') && !pa.html.includes('<i>H</i>'), 'pilot html escaped');
+assert(pa.replyTo === 'jh@aisd.net');
+const ca = pilotAlert({name: 'Ana', email: 'ana@x.org', role: 'Contact: Accessibility problem', district: 'Not given', state: '', message: 'Buttons too small', at: 'x'});
+assert(ca.subject === 'New contact message: Accessibility problem - Ana', ca.subject);
+assert(ca.text.includes('School / organization: -') && ca.text.includes('Buttons too small') && !ca.text.includes('District:'));
+assert(pilotAlert({}).subject.startsWith('New CTE pilot request: Someone') && pilotAlert({}).replyTo === undefined);
 
 // Help chat
 const help = require('./help');
@@ -159,7 +187,7 @@ console.log('help chat checks passed');
   const learn = require('./learn');
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'reviews.json'), 'utf8'));
   const w = learn.TOOLS.written;
-  assert(w.teacherOnly && data.u1 && data.up10 && data.ucy1 && data.ucy5 && Object.keys(data).length === 21);
+  assert(w.teacherOnly && data.u1 && data.up10 && data.ucy1 && data.ucy5 && Object.keys(data).length >= 22);
   assert(w.prepare({review: 'u99', answers: {}}, data).error);
   const none = w.prepare({review: 'u1', answers: {qo0: ' ', qv0: 1}}, data);
   assert(none.nothing);
@@ -199,10 +227,24 @@ console.log('help chat checks passed');
   assert(Object.keys(cy).length >= 280 && Object.values(cy).every(c => c.lesson && c.q && c.answer));
   const c = h.prepare({course: 'apcyber', level: '1.1-1', program: 'Picked: Curiosity', result: 'That one is not the best answer. Call 555-123-4567'}, cy);
   const cu = c.messages[0].content;
-  assert(c.system === learn.CY_HINT_RULES && cu.includes('Lesson 1.1') && cu.includes('usps-redeliver-help.com') && cu.includes('Right answer (private): Urgency')
+  assert(c.system.includes('AP Cybersecurity Classroom Edition') && c.system.includes('security words') && !c.system.includes('{') && cu.includes('Lesson 1.1') && cu.includes('usps-redeliver-help.com') && cu.includes('Right answer (private): Urgency')
     && cu.includes('Picked: Curiosity') && !cu.includes('555-123-4567'));
   assert(h.prepare({course: 'apcyber', level: '9.9-1'}, cy).error);
   assert(h.prepare({course: 'apcyber', level: '1.1-1'}, cy).messages[0].content.includes('(nothing picked or typed yet)'));
+  // AP CSP and AP Networking Classroom Editions use the same challenge format
+  for (const [course, name, word] of [['apcsp', 'AP Computer Science Principles Classroom Edition', 'computer science words'], ['apnetworking', 'AP Networking Classroom Edition', 'networking words']]) {
+    const d = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', course + '.json'), 'utf8'));
+    assert.strictEqual(h.data(course), course + '.json');
+    assert(Object.keys(d).length >= 40 && Object.values(d).every(x => x.lesson && x.q && x.answer), course + ' data');
+    const q = h.prepare({course, level: '1.1-1', program: 'Picked: something', result: 'Not quite.'}, d);
+    assert(!q.error && q.system.includes(name) && q.system.includes(word) && !q.system.includes('{') && q.messages[0].content.startsWith('<challenge>\n' + name) && q.messages[0].content.includes('Right answer (private)'), course + ' hint');
+    const el = learn.TOOLS.ell.prepare({course, level: '1.1-1', lang: 'vi'}, d);
+    assert(!el.error && el.system.includes(name) && !el.messages[0].content.includes('private') && el.cacheKey.startsWith({apcsp: 'csp', apnetworking: 'apn'}[course] + ':1.1-1:vi:'), course + ' ell');
+  }
+  // scenes only these courses use (code, command window) reach the coach
+  const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
+  const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));
+  assert(Object.values(csp).some(x => x.scene.startsWith('Code:')) && Object.values(apn).some(x => / window:\n/.test(x.scene)), 'code + terminal scenes');
   console.log('hint checks passed');
 }
 
@@ -222,7 +264,7 @@ console.log('help chat checks passed');
   assert.strictEqual(e.finish({explain: '', words: []}, r), null); assert.strictEqual(e.finish(null, r), null);
   const cy = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcyber.json'), 'utf8'));
   const c = e.prepare({course: 'apcyber', level: '1.1-1', lang: 'es'}, cy), cu = c.messages[0].content;
-  assert(c.system === learn.CY_ELL_RULES && cu.includes('usps-redeliver-help.com') && cu.includes('in Spanish') && !cu.includes('Right answer') && !cu.includes('private'));
+  assert(c.system.includes('AP Cybersecurity Classroom Edition') && !c.system.includes('{') && cu.includes('usps-redeliver-help.com') && cu.includes('in Spanish') && !cu.includes('Right answer') && !cu.includes('private'));
   assert(c.cacheKey.startsWith('cy:1.1-1:es:'));
   const js = fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'ai.js'), 'utf8');
   for (const code of Object.keys(learn.LANGS)) assert(js.includes("['" + code + "'"), 'ai.js language list is missing ' + code);
@@ -246,4 +288,48 @@ console.log('help chat checks passed');
   assert.deepStrictEqual(f, {kind: 'subplan', lesson: 'Lesson 4: Repeat until', title: 'Practice', sections: [{heading: 'Questions', items: ['1. What does repeat do?']}]});
   assert.strictEqual(t.finish({title: 'x', sections: []}, r), null); assert.strictEqual(t.finish(null, r), null);
   console.log('teacher helper checks passed');
+}
+
+// Student logins: request checks and class matching (functions/student-logins.js)
+{
+  const L = require('./student-logins');
+  assert.strictEqual(L.loginEmail('ABC234', 'mayaj'), 'mayaj.abc234@students.cyberteaches.com');
+  assert(L.belongsToClass('mayaj.abc234@students.cyberteaches.com', 'ABC234'));
+  assert(!L.belongsToClass('mayaj.abc999@students.cyberteaches.com', 'ABC234'), 'other class');
+  assert(!L.belongsToClass('teacher@school.org', 'ABC234'), 'not a student login');
+  assert(!L.belongsToClass('', ''), 'empty');
+  assert.deepStrictEqual(L.parse({action: 'reset', code: 'ABC234', uid: 'abcdef123', password: 'rover42'}), {action: 'reset', code: 'ABC234', uid: 'abcdef123', password: 'rover42'});
+  assert(L.parse({action: 'reset', code: 'ABC234', uid: 'abcdef123', password: 'abc'}).error, 'short password');
+  assert(L.parse({action: 'reset', code: 'abc234', uid: 'abcdef123', password: 'rover42'}).error, 'code must be upper case');
+  assert(L.parse({action: 'remove', code: 'ABC234', uid: '../x'}).error, 'bad uid');
+  assert.strictEqual(L.parse({action: 'remove', code: 'ABC234', uid: 'abcdef123'}).password, undefined);
+  assert.deepStrictEqual(L.parse({action: 'scrub', code: 'ABC234'}), {action: 'scrub', code: 'ABC234'});
+  assert.deepStrictEqual(L.parse({action: 'scrubAll'}), {action: 'scrubAll'});
+  assert(L.parse({action: 'show', code: 'ABC234'}).error, 'unknown action');
+}
+console.log('student login checks passed');
+
+// ---------- final exams graded on the server (final-grade.js) ----------
+{
+  const F = require('./final-grade');
+  const secret = process.env.ANSWER_KEY_SECRET || (fs.existsSync(path.join(__dirname, '../tools/answer-key/.secret')) ? fs.readFileSync(path.join(__dirname, '../tools/answer-key/.secret'), 'utf8').trim() : '');
+  assert(F.isExam('cyf1') && !F.isExam('__proto__') && !F.isExam('cy1'));
+  assert.strictEqual(F.loadKey('cyf1', ''), null);
+  assert.throws(() => F.loadKey('cyf1', 'wrong secret'));
+  if (secret) {
+    const key = F.loadKey('cyf1', secret), ids = Object.keys(key.mc);
+    assert.strictEqual(ids.length, 36); assert(!('src' in key));
+    const all = ids.map(id => id + ':' + key.mc[id]).join(',');
+    assert.deepStrictEqual(F.grade(key, all), {score: 100, right: 36, total: 36, missed: []});
+    const two = ids.map((id, i) => id + ':' + (i < 2 ? (key.mc[id] + 1) % 4 : key.mc[id])).join(',');
+    assert.deepStrictEqual(F.grade(key, two).missed, ids.slice(0, 2));
+    assert.strictEqual(F.grade(key, '').score, 0);
+    assert.strictEqual(F.grade(key, ids.map(id => id + ':-').join(',')).score, 0);
+    assert.strictEqual(F.grade(key, 'junk,,m1:9x').right, 0);
+    const reviews = JSON.parse(fs.readFileSync(path.join(__dirname, '../assets/ai/reviews.json'), 'utf8'));
+    const merged = F.writtenRubric('ucyf1', reviews, key);
+    assert(merged.ucyf1.questions.every((q, i) => q.points.length === reviews.ucyf1.questions[i].points.length && q.sample.length > 50));
+    assert(!/sample/i.test(JSON.stringify(reviews.ucyf1.questions.map(q => q.sample || ''))) || reviews.ucyf1.questions.every(q => !q.sample), 'reviews.json must not have the final exam samples');
+    console.log('final exam grading checks passed');
+  } else console.log('final exam grading: no ANSWER_KEY_SECRET, key checks skipped');
 }

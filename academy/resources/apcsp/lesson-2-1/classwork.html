@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AP CSP Lesson 2.1 Classwork · Binary Numbers</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../../../favicon.png">
+
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<link rel="stylesheet" href="../../resources.css">
+<link rel="stylesheet" href="../../classwork.css">
+<style>
+.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b8;border-radius:10px;padding:10px 14px;line-height:1.5;text-align:left;margin:6px 0 10px}
+.mail .h{font:12.5px var(--f-mono,monospace);color:#33475b;border-bottom:1px solid #d5dde6;padding-bottom:6px;margin-bottom:6px}
+.mail .att{margin-top:6px;font-size:13px}
+.logbox{background:#0B1620;color:#D7E7EF;border-radius:10px;padding:10px 12px;font:13px var(--f-mono,monospace);white-space:pre-wrap;margin:6px 0 10px}
+.mc ol{margin:4px 0 8px 0;padding-left:26px}.mc ol li{margin:2px 0}
+</style>
+<script async src="/analytics.js?v=2"></script>
+</head>
+<body style="--lv:#3B5BDB;--lv-ink:#FFFFFF;--lv-soft:#E4E9FB;--accent:#3B5BDB;--accent-soft:#E4E9FB">
+<div class="toolbar">
+  <a class="btn" href="../">← AP CSP resources</a><span class="label">Classroom Edition · Lesson 2.1</span><span class="spacer"></span>
+  <a class="btn" href="lesson-plan.html">Lesson plan</a><a class="btn" href="slides.html">Slides</a>
+  <a class="btn" href="classwork-digital.docx" download="lesson-2-1-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>
+</div>
+
+<section class="page">
+  <div class="head">
+    <div><span class="label">AP CSP · Lesson 2.1 classwork</span><h1>Binary Numbers</h1></div>
+    <div class="name">Name<div></div>Date<div></div></div>
+  </div>
+  <div class="key-ref"><span><b>Words:</b> bit</span><span>byte</span><span>binary</span><span>decimal</span><span>overflow error</span><span>roundoff error</span><span>analog data</span><span>sampling</span><span>abstraction</span></div>
+  <h2>Part A · Binary and decimal <span class="pts">Data representation</span></h2>
+  <p class="instr">Fill in the missing column. Show the place values you used.</p>
+  <table class="pat">
+    <thead><tr><th style="width:4%">#</th><th style="width:52%">Binary</th><th>Decimal</th><th>Place values used</th></tr></thead>
+    <tbody><tr><td>1</td><td>0110</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>2</td><td>1001</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>3</td><td>10000</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>4</td><td>11010</td><td class="blank"></td><td class="blank"></td></tr>
+      <tr><td>5</td><td>111111</td><td class="blank"></td><td class="blank"></td></tr></tbody>
+  </table>
+  <h2>Part B · Enough bits? <span class="pts">Data representation</span></h2>
+  <div class="mail" style=";white-space:pre-line;background:#FFFBEA">A club gives each member a member number stored in binary.
+This year the club has 100 members. Next year it may have 300.</div>
+  <div class="q"><span class="num">6</span><div class="task"><div class="lines"><p style="margin:0 0 6px">What is the fewest bits needed for 100 members? Explain.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part B · continued</h2>
+  <div class="q"><span class="num">7</span><div class="task"><div class="lines"><p style="margin:0 0 6px">Will that be enough next year? If not, how many bits are needed and what could go wrong if the club does not change?</p><div class="ln"></div><div class="ln"></div><div class="ln"></div></div></div></div>
+  <h2>Part C · Name the error <span class="pts">Code analysis</span></h2>
+  <p class="instr">Write overflow, roundoff, or no error, and explain why.</p>
+  <div class="q"><span class="num">8</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A 4-bit counter at 15 adds 1.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">9</span><div class="task"><div class="lines"><p style="margin:0 0 6px">A program stores 1/3 and later displays 0.3333333.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+  <div class="q"><span class="num">10</span><div class="task"><div class="lines"><p style="margin:0 0 6px">An 8-bit score goes from 100 to 101.</p><div class="ln"></div><div class="ln"></div></div></div></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part D · AP-style questions <span class="pts">Circle one answer.</span></h2>
+  <div class="mc"><p><b>11.</b> What is the decimal value of binary 1110?</p><ol type="A"><li>7</li><li>12</li><li>14</li><li>1110</li></ol></div>
+  <div class="mc"><p><b>12.</b> A system uses 5 bits to store values. How many different values can it represent?</p><ol type="A"><li>5</li><li>10</li><li>25</li><li>32</li></ol></div>
+  <div class="mc"><p><b>13.</b> Which of the following best explains why a song recorded digitally is not an exact copy of the live sound?</p><ol type="A"><li>Computers cannot store sound</li><li>The sound is sampled at separate moments and each sample uses a limited number of bits</li><li>Digital files are always compressed</li><li>Speakers change the sound</li></ol></div>
+  <div class="mc"><p><b>14.</b> A program uses 3 bits to count from 0. What happens after it reaches 7 and adds 1?</p><ol type="A"><li>It shows 8</li><li>An overflow error occurs</li><li>A roundoff error occurs</li><li>It adds a bit automatically</li></ol></div>
+  <h2>Reflect</h2>
+  <p class="instr" style="margin-bottom:4px">Where else do you see a small number of choices combined to make many patterns (for example, a lock with dials)?</p>
+  <div class="ln"></div><div class="ln"></div><div class="ln"></div>
+</section>
+
+<section class="page">
+  <h2 style="margin-top:0">Part E · Words and pictures <span class="pts">Language practice</span></h2>
+  <p class="instr">Draw a line from each word to its meaning.</p>
+  <div class="match">
+    <ol class="mw"><li><b>bit</b> <span class="es" lang="es">(bit)</span></li><li><b>byte</b> <span class="es" lang="es">(byte)</span></li><li><b>binary</b> <span class="es" lang="es">(binario)</span></li><li><b>decimal</b> <span class="es" lang="es">(decimal)</span></li><li><b>overflow error</b> <span class="es" lang="es">(error de desbordamiento)</span></li></ol>
+    <ol class="mm" type="a"><li>a group of 8 bits</li><li>base 10, the everyday number system with digits 0 to 9</li><li>an error when a number is too large to fit in the bits available</li><li>a binary digit: a 0 or a 1, the smallest unit of data</li><li>base 2, a number system that uses only the digits 0 and 1</li></ol>
+  </div>
+  <p class="instr" style="margin-top:14px">Circle the best answer.</p>
+  <div class="mc"><p><b>15.</b> 💡⚫ One 0 or 1 is called a…</p><div class="opts"><span><b>a)</b> bit</span><span><b>b)</b> byte</span><span><b>c)</b> file</span></div></div>
+  <div class="mc"><p><b>16.</b> 🔢 8 bits together make a…</p><div class="opts"><span><b>a)</b> byte</span><span><b>b)</b> bit</span><span><b>c)</b> list</span></div></div>
+  <p class="instr" style="margin-top:14px">Finish each sentence. Use the word bank.</p>
+  <div class="bank"><b>Word bank:</b> <span>bits</span><span>double</span><span>overflow</span><span>sampling</span></div>
+  <p class="frame"><b>17.</b> Computers store all data as <span class="gap"></span>.</p>
+  <p class="frame"><b>18.</b> Each extra bit will <span class="gap"></span> the number of values.</p>
+  <p class="frame"><b>19.</b> A number that is too big for its bits causes <span class="gap"></span>.</p>
+  <p class="frame"><b>20.</b> Turning sound into bits uses <span class="gap"></span>.</p>
+</section>
+
+<div id="key-slot"></div>
+
+<script src="../../resources.js"></script>
+<script src="../../key-lock.js?v=1"></script>
+<script>
+// The answer key page is encrypted (answer-key.enc.json); KeyLock opens it for approved teachers only.
+document.getElementById('pAll').onclick=e=>KeyLock.run(e.target,async()=>{ const slot=document.getElementById('key-slot'); if(slot){ slot.outerHTML=await KeyLock.html('./') } document.body.classList.remove('no-key'); setTimeout(print,500) });
+document.getElementById('pKeyDoc').onclick=e=>KeyLock.run(e.target,()=>KeyLock.download('./','lesson-2-1-answer-key.docx'));
+document.getElementById('pStudents').onclick=()=>{ document.body.classList.add('no-key'); print(); setTimeout(()=>document.body.classList.remove('no-key'),500) };
+</script>
+</body></html>
