@@ -94,7 +94,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
   // ---------- Teachers ----------
   layout({
     slug: 'teachers/', crumb: 'For teachers',
-    title: 'Free Computer Science and Cybersecurity Curriculum for Teachers (Grades 6-12) | CyberTeaches',
+    title: 'Free Coding and Cybersecurity Curriculum for Teachers and Schools (Grades 6-12) | CyberTeaches',
     desc: 'Free CS and cybersecurity curriculum for middle and high school: block coding, Python, AP CSP, AP Cybersecurity and Security+ with lesson plans, slides, a teacher dashboard and student logins.',
     eyebrow: 'For teachers',
     h1: 'Free computer science and cybersecurity curriculum for middle and high school',
@@ -105,6 +105,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 <section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Courses</span><h2>A course for every class you teach</h2><p>Start middle schoolers with block coding, move to Python and app design, then teach AP Computer Science Principles, AP Cybersecurity, AP Networking or CompTIA Security+.</p></div>
   <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.cspClass, courseCards.cyberClass, courseCards.sec].join('')}</div>
+  <p style="margin-top:18px"><a class="btn" href="../courses/">See all free courses</a></p>
   <p style="margin-top:18px">See every lesson before you teach it: <a href="../academy/lessons/">Rover Coding block coding curriculum (28 lessons)</a> · <a href="../academy/python/lessons/">Python Quest curriculum (21 lessons)</a> · <a href="../academy/resources/">lesson plans and slides</a>.</p>
 </div></section>
 
@@ -165,7 +166,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
   </div>
 </div></section>`,
     faq: [
-      ['Is CyberTeaches really free for teachers?', 'Yes. The courses, lesson plans, slides, classwork, Teacher Dashboard and games are free. There are no third-party ads, and student data is never sold.'],
+      ['Is CyberTeaches really free for teachers?', 'Yes. Student lessons and games are free for everyone. Teacher tools (the Teacher Dashboard, the Classroom Editions, answer keys, lesson plans, slides and classwork) are free for verified teachers. There are no third-party ads, and student data is never sold.'],
+      ['Does CyberTeaches use AI?', 'Yes, as a helper, never as the answer. On coding puzzles and in the Classroom Editions, students can press "Ask the AI coach" for one hint at a time, or "Explain in my language" to read the goal in their home language. Practice exams offer AI feedback on written answers. Nothing is sent until a student clicks, and nothing is saved.'],
       ['Which grades is it for?', 'Middle and high school, grades 6 to 12. Rover Coding and Python Quest work for beginners, and the AP courses and Security+ are for high school.'],
       ['Do my students need an email address?', 'No. Students can sign in with Google, or you can create a username and password for each student in the Teacher Dashboard.'],
       ['Does it work on Chromebooks and with Google Classroom?', 'Yes. Everything runs in the web browser, so Chromebooks, laptops and tablets work. Digital classwork comes as Word files you can post in Google Classroom, and you can share course links in any LMS.'],
