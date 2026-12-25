@@ -144,6 +144,42 @@ small.rank{display:block;font-size:11px}
 .toolbar.fold{margin:10px 0 4px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
 .toolbar.fold.open{margin-top:18px}
 .foldc{display:none!important}
+/* Top of the dashboard: classes + course in one panel, then a sticky search and jump bar (Kevin 2026-12-25: organize + search). */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dashtop{margin-top:6px;padding:14px 18px;display:grid;gap:10px}
+.dashtop .dt-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dashtop .classes{margin:0}
+.dashtop .courseswitch{margin:0;padding:10px 0 0;border-bottom:0;border-top:1px solid var(--line)}
+.dashtop .newclass{padding:10px 12px;border-radius:12px;background:var(--panel-2)}
+.dashtop .newclass[hidden]{display:none}
+.tab .cico{margin-right:6px}
+.dashbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px -6px 6px;padding:8px 6px;background:var(--bg);border-bottom:1px solid transparent}
+.dashbar.stuck{border-bottom-color:var(--line);box-shadow:0 6px 12px -10px rgba(0,0,0,.35)}
+.dsearch{position:relative;flex:1 1 320px;min-width:0}
+.dsearch input{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 12px 9px 38px;background:var(--panel);font-size:16px}
+.dsearch input:focus{border-color:var(--accent);outline:none}
+.dsico{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:15px;pointer-events:none}
+.dsres{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);max-height:min(60vh,460px);overflow:auto;padding:6px;z-index:40}
+.dsres h4{margin:8px 8px 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dsres button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;padding:8px 10px;border-radius:8px;cursor:pointer}
+.dsres button small{color:var(--muted);font-size:13px;margin-left:auto;text-align:right}
+.dsres button:hover,.dsres button.on{background:var(--accent-soft)}
+.dsres .none{margin:8px 10px;color:var(--muted);font-size:14px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.jmenu{position:relative}
+.jmenu>summary{list-style:none;cursor:pointer;border:2px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.jmenu>summary::-webkit-details-marker{display:none}
+.jmenu>summary::after{content:" ▾";color:var(--muted)}
+.jmenu[open]>summary{border-color:var(--accent)}
+.jmenu .jlist{position:absolute;right:0;top:calc(100% + 6px);min-width:250px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35);padding:6px;z-index:40;display:grid}
+.jmenu .jlist button{all:unset;box-sizing:border-box;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:15px}
+.jmenu .jlist button:hover,.jmenu .jlist button:focus-visible{background:var(--accent-soft)}
+.jump .btn.small{font-size:13px}
+@keyframes dsflash{0%,60%{background:color-mix(in srgb,var(--coin) 45%,transparent)}100%{background:transparent}}
+.dsflash,.dsflash>td{animation:dsflash 2.4s ease-out}
+.toolbar.fold.dsflash{animation:none;outline:3px solid var(--coin);outline-offset:2px}
+.foldsum{font-size:14px}
+@media (max-width:640px){ .dashbar{position:static} .jmenu .jlist{left:0;right:auto} }
 .foldmini{margin:4px 0 0;font-weight:700}
 .top2{align-items:start}
 .locks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
@@ -232,7 +268,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
 <script src="focus.js?v=2"></script>
 <script src="python/levels.js?v=34"></script>
 <script src="quiz/questions.js?v=22"></script>
-<script src="tourney.js?v=1"></script>
+<script src="tourney.js?v=2"></script>
 <script src="apcyber/units.js?v=2"></script>
 <script src="/assets/ai/ai.js?v=8"></script>
 <script src="score100.js?v=1"></script>
@@ -366,6 +402,142 @@ document.addEventListener('click', e=>{
 });
 const pick={ get(){ try{ return localStorage.getItem('cyberteaches:teacherClass') }catch(e){ return null } }, set(v){ try{ localStorage.setItem('cyberteaches:teacherClass',v) }catch(e){} } };
 
+// ---------- organize + search (Kevin 2026-12-25) ----------
+// The jump menus and the search read the fold headings that are on the page right now, so every course tab
+// (and anything added later with a <div class="toolbar"><h2>) shows up without extra wiring.
+const JUMP_GROUPS=[
+  ['setup','Set up',/class setup|course for|difficulty|level|open to students|units open|lessons open|logins|class settings/i],
+  ['progress','Progress and grades',/progress|score|review|guide|certificate|final|exam|written|grad|case|badge|mission|medal|project|lab/i],
+  ['games','Games',/leaderboard|duel|flag race|quiz battle|capture the flag|ctf|race|tournament/i],
+  ['teach','Teaching tools',/resource|answer key|teacher helper|share a review/i]];
+// Extra words teachers might type, matched to a section heading.
+const JUMP_WORDS=[[/lock|unlock|open|close|hide/i,/open to students|units open|lessons open/i],[/password|username|login|sign ?in|card/i,/logins/i],
+  [/grade|score|star|csv|export|report/i,/progress|score/i],[/answer|key|solution/i,/answer key/i],[/archive|delete|remove class|rename/i,/class settings/i],
+  [/ai|full ?screen|course|assign/i,/class setup/i],[/certificate|print/i,/certificate/i],[/kahoot|quiz/i,/quiz battle|quiz/i],[/plan|slide|classwork|worksheet/i,/resource/i],
+  [/sub plan|practice question/i,/teacher helper/i],[/teacher|approve|request/i,/teacher access|contact list/i]];
+const jumpTitle=el=>{ const h=el.querySelector('h2'); return h?h.textContent.replace(/\s+/g,' ').trim():'' };
+function jumpSections(){
+  const out=[];
+  document.querySelectorAll('#app .toolbar').forEach(tb=>{
+    if(tb.closest('[hidden]') || tb.closest('.foldc') || !tb.offsetParent) return;
+    const title=jumpTitle(tb); if(!title || title==='Your classes') return;
+    const admin=!!tb.closest('#adminview');
+    const g=admin?'admin':(['teach','games','setup','progress'].map(k=>JUMP_GROUPS.find(x=>x[0]===k)).find(([,,re])=>re.test(title))||['teach'])[0];
+    out.push({tb, title, g});
+  });
+  const ai=$('#aihelpview'); if(ai && ai.firstElementChild && !ai.hidden) out.push({tb:ai, title:'🤖 Teacher helper (AI)', g:'teach'});
+  return out;
+}
+function jumpTo(tb, flashEl){
+  if(!tb) return;
+  if(tb.classList.contains('fold') && !tb.classList.contains('open')){ foldShow(tb,true); foldOpen.add(tb.dataset.foldkey); foldSave() }
+  const d=tb.querySelector('details'); if(d) d.open=true;
+  const el=flashEl||tb, bar=$('#dashbar'), off=(bar&&getComputedStyle(bar).position==='sticky'?bar.offsetHeight:0)+12;
+  window.scrollTo({top:el.getBoundingClientRect().top+scrollY-off, behavior:'smooth'});
+  el.classList.remove('dsflash'); void el.offsetWidth; el.classList.add('dsflash'); setTimeout(()=>el.classList.remove('dsflash'),2600);
+}
+let jumpSig='';
+function drawJump(){
+  const nav=$('#jumpnav'); if(!nav) return;
+  const secs=jumpSections(), sig=secs.map(x=>x.g+':'+x.title).join('|'); if(sig===jumpSig) return; jumpSig=sig;
+  const groups=[...JUMP_GROUPS.map(([k,n])=>[k,n]), ['admin','Admin']];
+  nav.innerHTML=groups.map(([k,n])=>{ const list=secs.map((x,i)=>[x,i]).filter(([x])=>x.g===k); if(!list.length) return '';
+    return `<details class="jmenu"><summary>${esc(n)}</summary><div class="jlist">${list.map(([x,i])=>`<button type="button" data-jump="${i}">${esc(x.title)}</button>`).join('')}</div></details>` }).join('')
+    +'<button type="button" class="btn small" data-folds="open" title="Open every section">Open all</button><button type="button" class="btn small" data-folds="close" title="Close every section">Close all</button>';
+  nav._secs=secs;
+}
+function setAllFolds(open){
+  document.querySelectorAll('#app .fold').forEach(tb=>{ if(tb.closest('[hidden]')) return; foldShow(tb,open); open?foldOpen.add(tb.dataset.foldkey):foldOpen.delete(tb.dataset.foldkey) });
+  foldSave(); jumpSig=''; drawJump();
+}
+// The section (fold) that holds an element, so a search hit inside a closed section can open it first.
+function foldOf(el){
+  for(let n=el; n && n!==document.body; n=n.parentElement){
+    if(n.classList && n.classList.contains('foldc')){ for(let p=n.previousElementSibling; p; p=p.previousElementSibling) if(p.classList.contains('toolbar')) return p }
+    if(n.classList && n.classList.contains('fold') && n.dataset.foldpanel) return n;
+    if(n.previousElementSibling && n.parentElement && n.parentElement.id==='classview'){ for(let p=n; p; p=p.previousElementSibling) if(p.classList && p.classList.contains('toolbar')) return p; return null }
+  }
+  return null;
+}
+// Finds a student's row: the main progress table first, then any other table on the class tab.
+function studentRow(s){
+  const rows=[...document.querySelectorAll('#classview tr')].filter(tr=>{ const td=tr.querySelector('td.name, td.l, td:first-child'); if(!td) return false;
+    const t=tr.textContent; return t.includes(s.name) || (s.email && t.includes(s.email)) });
+  const inProg=rows.find(tr=>{ const f=foldOf(tr); return f && /progress/i.test(jumpTitle(f)) });
+  return inProg||rows[0]||null;
+}
+function goStudent(s){
+  const tr=studentRow(s);
+  if(!tr){ const sec=jumpSections().find(x=>/progress/i.test(x.title)); if(sec) jumpTo(sec.tb); return }
+  const f=foldOf(tr); if(f && !f.classList.contains('open')){ foldShow(f,true); foldOpen.add(f.dataset.foldkey); foldSave() }
+  const w=tr.closest('.tablewrap');
+  requestAnimationFrame(()=>{
+    if(w){ w.scrollLeft=0; const th=w.querySelector('thead'); w.scrollTop=Math.max(0, tr.offsetTop-(th?th.offsetHeight:0)-8) }   // the table scrolls inside its own box
+    jumpTo(f||tr, w||tr);
+    tr.classList.remove('dsflash'); void tr.offsetWidth; tr.classList.add('dsflash'); setTimeout(()=>tr.classList.remove('dsflash'),2600);
+  });
+}
+function goTeacher(r){
+  const sec=jumpSections().find(x=>x.tb.dataset.fold==='admin-teachers'); if(!sec) return;
+  if(!sec.tb.classList.contains('open')){ foldShow(sec.tb,true); foldOpen.add(sec.tb.dataset.foldkey); foldSave() }
+  const tr=[...document.querySelectorAll('#teacherList tr')].find(x=>r.email && x.textContent.includes(r.email));
+  requestAnimationFrame(()=>jumpTo(sec.tb, tr||sec.tb));
+}
+const norm=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function dashResults(q){
+  const n=norm(q).trim(); if(!n) return [];
+  const has=t=>norm(t).includes(n), out=[];
+  const cur=classes.find(c=>c.code===current);
+  roster.filter(s=>has(s.name)||has(s.email)||has(s.username)).slice(0,8)
+    .forEach(s=>out.push({g:'Students'+(cur?' in '+(cur.name||cur.code):''), label:s.name||s.email, sub:s.username?'Username: '+s.username:(s.email||''), go:()=>goStudent(s)}));
+  classes.filter(c=>has(c.name)||has(c.code)||has(COURSE_NAME[c.course])).slice(0,6)
+    .forEach(c=>out.push({g:'Classes', label:(COURSE_ICON[c.course]?COURSE_ICON[c.course]+' ':'')+(c.name||c.code)+(c.archived?' (archived)':''), sub:(COURSE_NAME[c.course]||'No course yet')+' · '+c.code,
+      go:()=>{ if(c.archived && !showArchived){ showArchived=true } selectClass(c.code); window.scrollTo({top:0,behavior:'smooth'}) }}));
+  const secs=jumpSections(), words=JUMP_WORDS.filter(([w])=>w.test(n)).map(([,re])=>re);
+  secs.filter(x=>has(x.title)||words.some(re=>re.test(x.title))).slice(0,8)
+    .forEach(x=>out.push({g:'Sections and tools', label:x.title, sub:x.g==='admin'?'Admin':(JUMP_GROUPS.find(([k])=>k===x.g)||[])[1]||'', go:()=>jumpTo(x.tb)}));
+  if(typeof ctRows!=='undefined' && $('#adminview'))
+    ctRows.filter(r=>has(r.name)||has(r.email)||has(r.school)||has(r.state)||has(r.subject)).slice(0,10)
+      .forEach(r=>out.push({g:'Teachers (admin)', label:r.name||r.email, sub:[r.school,r.state,r.status==='pending'?'Waiting':r.status==='approved'?'Approved':r.status].filter(Boolean).join(' · '), go:()=>goTeacher(r)}));
+  return out;
+}
+function dashSearchInit(){
+  const q=$('#dsq'), box=$('#dsres'), nav=$('#jumpnav'), bar=$('#dashbar'); if(!q) return;
+  let hits=[], on=0;
+  const close=()=>{ box.hidden=true; q.setAttribute('aria-expanded','false') };
+  const draw=()=>{
+    hits=dashResults(q.value); on=0;
+    if(!q.value.trim()){ close(); return }
+    let g='', html='';
+    hits.forEach((h,i)=>{ if(h.g!==g){ g=h.g; html+=`<h4>${esc(g)}</h4>` } html+=`<button type="button" role="option" data-hit="${i}"${i===0?' class="on"':''}><span>${esc(h.label)}</span><small>${esc(h.sub)}</small></button>` });
+    box.innerHTML=html||`<p class="none">Nothing found for “${esc(q.value.trim())}”. Search finds students in the class that is open, your classes, and dashboard sections.</p>`;
+    box.hidden=false; q.setAttribute('aria-expanded','true');
+  };
+  const pickHit=i=>{ const h=hits[i]; if(!h) return; close(); q.blur(); h.go() };
+  q.addEventListener('input',draw); q.addEventListener('focus',()=>{ if(q.value.trim()) draw() });
+  q.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ q.value=''; close(); return }
+    if(e.key==='Enter'){ e.preventDefault(); pickHit(on); return }
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!hits.length) return; on=(on+(e.key==='ArrowDown'?1:hits.length-1))%hits.length;
+      box.querySelectorAll('[data-hit]').forEach(b=>b.classList.toggle('on',+b.dataset.hit===on)); const b=box.querySelector(`[data-hit="${on}"]`); if(b) b.scrollIntoView({block:'nearest'}) }
+  });
+  box.addEventListener('mousedown',e=>e.preventDefault());   // keep focus in the box while clicking a result
+  box.addEventListener('click',e=>{ const b=e.target.closest('[data-hit]'); if(b) pickHit(+b.dataset.hit) });
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('.dsearch')) close();
+    document.querySelectorAll('.jmenu[open]').forEach(d=>{ if(!d.contains(e.target)) d.open=false });
+  });
+  document.addEventListener('keydown',e=>{ if(e.key==='/' && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'') && !document.activeElement.isContentEditable){ e.preventDefault(); q.focus(); q.select() } });
+  nav.addEventListener('click',e=>{
+    const j=e.target.closest('[data-jump]'); if(j){ const x=(nav._secs||[])[+j.dataset.jump]; const d=j.closest('details'); if(d) d.open=false; if(x) jumpTo(x.tb); return }
+    const f=e.target.closest('[data-folds]'); if(f) setAllFolds(f.dataset.folds==='open');
+  });
+  // Course tabs draw their sections later (and redraw on every roster change), so keep the menus in step.
+  let t=0; new MutationObserver(()=>{ clearTimeout(t); t=setTimeout(drawJump,120) }).observe($('#app'),{childList:true,subtree:true});
+  if(window.IntersectionObserver){ const s=document.createElement('div'); bar.before(s); new IntersectionObserver(([en])=>bar.classList.toggle('stuck',!en.isIntersecting)).observe(s) }
+  drawJump();
+}
+
 function signInView(mode){
   mode=mode||'in';
   const titles={in:'Sign in', up:'Create a teacher account', reset:'Reset your password'};
@@ -429,10 +601,15 @@ function renderAcct(c){
 }
 
 function dashboard(admin){
-  app.innerHTML=`${admin?'<section id="adminview" class="panel" style="margin-top:6px"></section>':''}<div id="reviewbanner"></div><nav class="courseswitch" aria-label="Course to manage"><span class="label">Course</span><button class="tab" id="crsRover" aria-pressed="${course==='rover'}">Coding Academy</button><button class="tab" id="crsPy" aria-pressed="${course==='python'}">🐍 Python Quest</button><button class="tab" id="crsCy" aria-pressed="${course==='apcyber'}">🛡️ AP Cybersecurity</button><button class="tab" id="crsCsp" aria-pressed="${course==='apcsp'}">💻 AP CSP</button><button class="tab" id="crsCsa" aria-pressed="${course==='apcsa'}">☕ AP CSA</button><button class="tab" id="crsAio" aria-pressed="${course==='aiolympiad'}">🧠 AI Olympiad</button><button class="tab" id="crsAix" aria-pressed="${course==='aiexplorers'}">🧭 AI Explorers</button><button class="tab" id="crsApn" aria-pressed="${course==='apnetworking'}">🌐 AP Networking</button><button class="tab" id="crsDct" aria-pressed="${course==='digcit'}">🛡️ Digital Citizenship</button><button class="tab" id="crsAif" aria-pressed="${course==='aifound'}">🤖 AI Foundations</button><a class="tab" href="../app-builder/teacher.html">App Builder</a><span class="muted">Each class uses the one course you pick for it. Students see only that course.</span></nav>
-    <div class="toolbar" style="margin-top:6px"><h2>Your classes</h2></div>
-    <div class="classes" id="classes"></div>
-    <form class="newclass" id="newclass"><label class="label" for="cname" style="align-self:center">New class</label><input id="cname" placeholder="e.g. Period 3 Coding" maxlength="60" required><label class="label" for="ccourse" style="align-self:center">Course</label><select id="ccourse" class="coursesel" required><option value="">Pick a course…</option>${COURSES.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><button class="btn primary" id="cbtn">Create class</button><span class="err" id="cerr" role="alert"></span></form>
+  app.innerHTML=`${admin?'<section id="adminview" class="panel" style="margin-top:6px"></section>':''}<div id="reviewbanner"></div><section class="panel dashtop" aria-label="Your classes and course">
+      <div class="dt-row"><span class="label">Your classes</span><div class="classes" id="classes"></div><button class="btn small" type="button" id="newToggle" aria-expanded="false" aria-controls="newclass">+ New class</button></div>
+      <form class="newclass" id="newclass" hidden><label class="label" for="cname" style="align-self:center">New class</label><input id="cname" placeholder="e.g. Period 3 Coding" maxlength="60" required><label class="label" for="ccourse" style="align-self:center">Course</label><select id="ccourse" class="coursesel" required><option value="">Pick a course…</option>${COURSES.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('')}</select><button class="btn primary" id="cbtn">Create class</button><span class="err" id="cerr" role="alert"></span></form>
+      <nav class="dt-row courseswitch" aria-label="Course to manage"><label class="label" for="crsSel">Course</label><select id="crsSel" class="coursesel">${COURSES.map(([k,n])=>`<option value="${k}"${k===course?' selected':''}>${esc(n)}</option>`).join('')}</select><a class="btn small" href="../app-builder/teacher.html">App Builder</a><span class="muted">Each class uses the one course you pick for it. Students see only that course.</span></nav>
+    </section>
+    <div class="dashbar" id="dashbar">
+      <div class="dsearch" role="search"><span class="dsico" aria-hidden="true">🔍</span><label class="sr" for="dsq">Search the dashboard</label><input id="dsq" type="search" autocomplete="off" spellcheck="false" placeholder="Search students, classes and tools (press /)" aria-controls="dsres" aria-expanded="false"><div class="dsres" id="dsres" role="listbox" hidden></div></div>
+      <nav class="jump" id="jumpnav" aria-label="Jump to a part of the dashboard"></nav>
+    </div>
     <section id="tourneyview" style="margin-top:12px"></section><div id="assignbar"></div><div id="classview"></div><section id="loginsview"></section>
     <section id="resview"><div class="toolbar"><h2>Teacher resources</h2><div class="spacer"></div><a class="btn primary" href="resources/">Open Teacher resources</a></div>
       <p class="muted" style="margin:0">Lesson plans, slides to teach each lesson before students start the puzzles, and printable classwork with an answer key.</p></section>
@@ -441,6 +618,9 @@ function dashboard(admin){
       <p class="muted" style="margin:0">A 3-star solution for every puzzle, for teachers only. Answers stay hidden until you press Show answers, so it is safe to project this page.</p><div id="keybody"></div></section>
     <section id="aihelpview"></section>`;
   $('#keyBtn').onclick=toggleKey;
+  $('#crsSel').onchange=e=>setCourse(e.target.value);
+  $('#newToggle').onclick=()=>showNewClass($('#newclass').hidden);
+  dashSearchInit();
   if(window.TH) TH.mount($('#aihelpview'));
   if(admin) adminPanel();
   if(window.Reviews) Reviews.mount($('#reviewbanner'), $('#reviewview'));   // review request after ~2 weeks (teachers only; students never see this page)
@@ -448,7 +628,7 @@ function dashboard(admin){
     e.preventDefault(); const name=$('#cname').value.trim(), crs=$('#ccourse').value; if(!name) return;
     if(!crs){ $('#cerr').textContent='Pick the course this class will use.'; $('#ccourse').focus(); return }
     $('#cbtn').disabled=true; $('#cerr').textContent='';
-    try{ const code=await Cloud.createClass(name, crs); $('#cname').value=''; $('#ccourse').value=''; pickCourse(crs); selectClass(code) }
+    try{ const code=await Cloud.createClass(name, crs); $('#cname').value=''; $('#ccourse').value=''; showNewClass(false); pickCourse(crs); selectClass(code) }
     catch(err){ console.error(err); $('#cerr').textContent='Could not create the class. Check that the Firestore rules are published.' }
     $('#cbtn').disabled=false;
   });
@@ -475,10 +655,10 @@ function dashboard(admin){
 function renderTabs(err){
   const box=$('#classes'); if(!box) return; box.innerHTML='';
   if(err){ box.innerHTML='<span class="err">Could not load classes. Check that the Firestore rules are published.</span>'; return }
-  if(!classes.length){ box.innerHTML='<span class="muted">No classes yet.</span>'; return }
+  if(!classes.length){ box.innerHTML='<span class="muted">No classes yet.</span>'; showNewClass(true); return }
   const arch=classes.filter(c=>c.archived), live=classes.filter(c=>!c.archived);
   if(!live.length && !showArchived) box.insertAdjacentHTML('beforeend','<span class="muted">No active classes.</span>');
-  (showArchived?classes:live).forEach(c=>{ const b=document.createElement('button'); b.className='tab'+(c.archived?' archived':''); b.textContent=(c.name||c.code)+(c.archived?' (archived)':''); if(c.course) b.title=COURSE_NAME[c.course]||''; b.setAttribute('aria-pressed',String(c.code===current)); b.onclick=()=>selectClass(c.code); box.appendChild(b) });
+  (showArchived?classes:live).forEach(c=>{ const b=document.createElement('button'); b.className='tab'+(c.archived?' archived':''); b.textContent=(c.name||c.code)+(c.archived?' (archived)':''); if(COURSE_ICON[c.course]) b.insertAdjacentHTML('afterbegin',`<span class="cico" aria-hidden="true">${COURSE_ICON[c.course]}</span>`); if(c.course) b.title=COURSE_NAME[c.course]||''; b.setAttribute('aria-pressed',String(c.code===current)); b.onclick=()=>selectClass(c.code); box.appendChild(b) });
   if(arch.length){ const t=document.createElement('button'); t.className='btn small'; t.textContent=showArchived?'Hide archived':`Archived classes (${arch.length})`; t.setAttribute('aria-pressed',String(showArchived)); t.onclick=()=>{ showArchived=!showArchived; renderTabs() }; box.appendChild(t) }
 }
 function selectClass(code){
@@ -644,9 +824,12 @@ const studentLevel=(c,s)=>{ const v=(c&&c.levels||{})[s.uid]; return LEVELS_AVAI
 // Python Quest stars are kept in their own field (students/{uid}.py.stars = {'1-1': 3, ...}).
 const COURSES=[['rover','Rover Coding'],['python','Python Quest'],['apcyber','AP Cybersecurity Classroom Edition'],['apcsp','AP CSP Classroom Edition'],['apcsa','AP CSA Classroom Edition'],['apnetworking','AP Networking Classroom Edition'],['aiolympiad','AI Olympiad Classroom Edition'],['aiexplorers','AI Explorers Classroom Edition'],['digcit','Digital Citizenship Classroom Edition'],['aifound','AI Foundations Classroom Edition']];
 const COURSE_NAME=Object.fromEntries(COURSES);
+const COURSE_ICON={rover:'🚀',python:'🐍',apcyber:'🛡️',apcsp:'💻',apcsa:'☕',apnetworking:'🌐',aiolympiad:'🧠',aiexplorers:'🧭',digcit:'🏙️',aifound:'🤖'};
+function showNewClass(open){ const f=$('#newclass'), b=$('#newToggle'); if(!f) return; f.hidden=!open; if(b){ b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Close':'+ New class' } if(open && classes.length) $('#cname').focus() }
 let course=(()=>{ try{ return localStorage.getItem('ct-teacher-course')||'rover' }catch(e){ return 'rover' } })();
 function pickCourse(v){
   course=v; try{ localStorage.setItem('ct-teacher-course',v) }catch(e){}
+  const cs=$('#crsSel'); if(cs && cs.value!==v) cs.value=v;
   [['crsRover','rover'],['crsPy','python'],['crsCy','apcyber'],['crsCsp','apcsp'],['crsCsa','apcsa'],['crsAio','aiolympiad'],['crsAix','aiexplorers'],['crsApn','apnetworking'],['crsDct','digcit'],['crsAif','aifound']].forEach(([id,k])=>{ const b=$('#'+id); if(b) b.setAttribute('aria-pressed',String(course===k)) });
   ['#resview','#keyview'].forEach(q=>{ const e=$(q); if(e) e.hidden=course!=='rover' });
 }
@@ -657,7 +840,8 @@ function renderAssign(){
   const box=$('#assignbar'); if(!box) return;
   const c=classes.find(x=>x.code===current); if(!c){ box.innerHTML=''; return }
   const name=COURSE_NAME[c.course];
-  box.innerHTML=`<section class="panel assignbar"><label class="label" for="asgSel">Course for ${esc(c.name||c.code)}</label>
+  box.innerHTML=`<div class="toolbar" data-fold="class-setup"><h2>⚙️ Class setup</h2><span class="muted foldsum">${name?esc(name):'<b class="err">No course picked yet</b>'} · AI helpers ${c.aiOff?'off':'on'} · Full screen ${c.examFs?'on':'off'}</span></div>
+    <section class="panel assignbar"><label class="label" for="asgSel">Course for ${esc(c.name||c.code)}</label>
     <select id="asgSel" class="coursesel"><option value=""${c.course?'':' selected'}>${c.course?'All courses (not assigned)':'Not assigned yet: pick a course…'}</option>${COURSES.map(([k,n])=>`<option value="${k}"${c.course===k?' selected':''}>${esc(n)}</option>`).join('')}</select>
     <span class="muted">${name?`Students in this class see only <b>${esc(name)}</b>.`:'Students in this class can open every course. Pick one so they see only that course.'}</span>
     ${name&&c.course!==course?`<button class="btn small" id="asgGo">Manage ${esc(name)}</button>`:''}<span class="err" id="asgErr" role="alert"></span>
@@ -667,19 +851,22 @@ function renderAssign(){
     <label style="display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-weight:600"><input type="checkbox" id="fsSw"${c.examFs?' checked':''} style="margin-top:4px">
       <span>⛶ Full screen for quizzes<br><span class="muted" style="font-weight:400">Review quizzes, study guides and unit reviews open in full screen, and leaving full screen is recorded. Leaving the page (another tab, app or window, or a browser side panel such as an AI helper) is always recorded: look for <b>⚠️ Left</b> next to a score (hover it to see when), and the <b>left page</b> columns in the CSV. A web page can't block other apps or AI side panels; it can only notice when the student leaves.</span></span></label>
     <span class="err" id="fsErr" role="alert"></span></section>`;
+  const setupSum=()=>{ const e=box.querySelector('.foldsum'); if(e) e.innerHTML=`${name?esc(name):'<b class="err">No course picked yet</b>'} · AI helpers ${c.aiOff?'off':'on'} · Full screen ${c.examFs?'on':'off'}` };
   $('#asgSel').onchange=async e=>{ const v=e.target.value; $('#asgErr').textContent='';
     try{ await Cloud.setClassCourse(c.code, v); c.course=v||undefined; if(v) pickCourse(v); renderClass(lastRosterErr) }
     catch(err){ console.error(err); $('#asgErr').textContent='Could not save. Check your connection and try again.' } };
   $('#aiSw').onchange=async e=>{ const on=e.target.checked; $('#aiErr').textContent='';
-    try{ await Cloud.setClassAI(c.code, !on); c.aiOff=!on }
+    try{ await Cloud.setClassAI(c.code, !on); c.aiOff=!on; setupSum() }
     catch(err){ console.error(err); e.target.checked=!on; $('#aiErr').textContent='Could not save. Check your connection and try again.' } };
   // classes/{code}.examFs: read by academy/focus.js on every quiz page. Saved both ways (SDK + REST) like the lesson locks.
-  $('#fsSw').onchange=e=>{ const on=e.target.checked; $('#fsErr').textContent=''; c.examFs=on; let done=false;
+  $('#fsSw').onchange=e=>{ const on=e.target.checked; $('#fsErr').textContent=''; c.examFs=on; setupSum(); let done=false;
     const ok=()=>{ done=true }, bad=err=>{ console.error(err); if(!done){ e.target.checked=!on; c.examFs=!on; $('#fsErr').textContent='Could not save. Check your connection and try again.' } };
     let fails=0; const fail=err=>{ if(++fails===2) bad(err) };
     Cloud.db.collection('classes').doc(c.code).update({examFs: on}).then(ok, fail);
     Cloud.restUpdate('classes/'+c.code, {examFs: on}).then(ok, fail) };
   const g=$('#asgGo'); if(g) g.onclick=()=>setCourse(c.course);
+  foldify(box);
+  if(!c.course){ const tb=box.querySelector('.toolbar.fold'); if(tb) foldShow(tb,true) }   // a class with no course yet: show the picker
 }
 let lastRosterErr=null;
 const pyTag=n=>window.PQ_TAG?PQ_TAG(n):'L'+n, pyName=n=>window.PQ_NAME?PQ_NAME(n):'Lesson '+n;

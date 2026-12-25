@@ -430,6 +430,7 @@ function ttRender(){
   const c=TT.cls; if(!c){ box.innerHTML=''; return }
   let panel=document.getElementById('tPanel');
   if(!panel){ box.innerHTML='<section class="panel tpanel" id="tPanel"></section>'; panel=document.getElementById('tPanel') }
+  panel.style.cssText='';
   const d=TT.data, guard=fn=>async e=>{ const b=e.currentTarget; b.disabled=true; try{ await fn() }catch(err){ console.error(err); alert('Could not save. Check your connection and try again.') } b.disabled=false };
   const fsBtn='<button class="btn" id="ttFull">Show full screen</button>';
   if(!TT.id || !d){
@@ -441,6 +442,7 @@ function ttRender(){
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label class="label" for="ttUnit">Lesson</label>
       <select id="ttUnit" style="border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--panel);color:var(--ink);font:inherit;max-width:100%">${units}</select>
       <button class="btn primary" id="ttOpen">Open tournament</button></div>`;
+    if(typeof foldify==='function'){ panel.style.padding='0'; panel.style.border='0'; panel.style.background='none'; foldify(panel) }   // Teacher Dashboard: a closed section until a tournament is open
     $('#ttOpen').onclick=guard(()=>{ TT.lastUnit=+$('#ttUnit').value; return ttOpen(TT.lastUnit) });
     return;
   }
