@@ -61,6 +61,7 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balanc
 .courseswitch{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .courseswitch .tab{text-decoration:none;color:var(--ink)}.courseswitch .tab[aria-pressed="true"]{color:var(--bg)}.courseswitch .muted{font-size:14px}
 .btn.small{padding:4px 10px;font-size:14px;border-radius:99px}
+.btn.resbtn{background:#C8302B;border-color:#C8302B;color:#fff}.btn.resbtn:hover{background:#A82420;border-color:#A82420}
 .btn.danger{border-color:#c0392b;color:#c0392b}
 .settings{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.settings>div{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.settings p{margin:4px 0 10px;font-size:14px}
 .newclass{display:flex;gap:8px;flex-wrap:wrap}
@@ -256,7 +257,7 @@ body{border-top:6px solid var(--lv,var(--accent))}
       CyberTeaches Academy <small>Teacher</small>
     </a>
     <div class="spacer"></div>
-    <a class="btn" href="resources/" style="text-decoration:none">Teacher resources</a>
+    <a class="btn resbtn" href="resources/" style="text-decoration:none">Teacher resources</a>
     <a class="btn" href="quiz/host.html" style="text-decoration:none">Quiz Battle</a>
     <div id="acct" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"></div>
   </header>
@@ -611,7 +612,7 @@ function dashboard(admin){
       <nav class="jump" id="jumpnav" aria-label="Jump to a part of the dashboard"></nav>
     </div>
     <section id="tourneyview" style="margin-top:12px"></section><div id="assignbar"></div><div id="classview"></div><section id="loginsview"></section>
-    <section id="resview"><div class="toolbar"><h2>Teacher resources</h2><div class="spacer"></div><a class="btn primary" href="resources/">Open Teacher resources</a></div>
+    <section id="resview"><div class="toolbar"><h2>Teacher resources</h2><div class="spacer"></div><a class="btn resbtn" href="resources/">Open Teacher resources</a></div>
       <p class="muted" style="margin:0">Lesson plans, slides to teach each lesson before students start the puzzles, and printable classwork with an answer key.</p></section>
     <section id="reviewview"></section>
     <section id="keyview"><div class="toolbar"><h2>Answer key</h2><div class="spacer"></div><button class="btn" id="keyBtn" aria-expanded="false">Show answers</button></div>
