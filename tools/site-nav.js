@@ -42,6 +42,7 @@ const MENU = [
       L('/academy/aiexplorers/', 'AI Explorers', 'Classroom · Self-study'),
       L('/academy/aiolympiad/', 'AI Olympiad prep', 'Classroom · Self-study'),
       L('/#courses', 'All courses on one map', 'Every pathway, step by step'),
+      L('/courses/', 'Every course on one list', 'All free courses, grouped by subject'),
     ] },
     { name: 'Practice', note: 'Use with any course', links: [
       L('/apcybersecurity/exam/', 'AP Cybersecurity practice exams'),
@@ -134,7 +135,7 @@ function section(rel) {
 const NAMES = {
   'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition', 'academy/apcsa/': 'AP CSA Classroom Edition', 'academy/aiolympiad/': 'AI Olympiad Classroom Edition', 'academy/digcit/': 'Digital Citizenship Classroom Edition', 'academy/aifound/': 'AI Foundations Classroom Edition', 'academy/aiexplorers/': 'AI Explorers Classroom Edition', 'ai-explorers/': 'AI Explorers', 'academy/apnetworking/': 'AP Networking Classroom Edition',
   'academy/resources/': 'Teacher resources', 'academy/resources/python/': 'Python Quest', 'academy/resources/apcyber/': 'AP Cybersecurity Classroom', 'academy/resources/apcsp/': 'AP CSP Classroom', 'academy/resources/apcsa/': 'AP CSA Classroom', 'academy/resources/digcit/': 'Digital Citizenship Classroom', 'academy/resources/aifound/': 'AI Foundations Classroom', 'academy/resources/apnetworking/': 'AP Networking Classroom',
-  'cte-curriculum/': 'CTE pathway curriculum', 'computer-science-curriculum/': 'Computer science curriculum', 'cybersecurity-curriculum/': 'Cybersecurity curriculum', 'middle-school-coding/': 'Middle school coding', 'coding-for-kids/': 'Coding for kids and teens',
+  'cte-curriculum/': 'CTE pathway curriculum', 'computer-science-curriculum/': 'Computer science curriculum', 'cybersecurity-curriculum/': 'Cybersecurity curriculum', 'middle-school-coding/': 'Middle school coding', 'coding-for-kids/': 'Coding for kids and teens', 'courses/': 'All courses',
   'academy/quiz/': 'Quiz Battle', 'academy/teacher.html': 'Teacher Dashboard', 'academy/quiz/host.html': 'Host',
   'apcybersecurity/': 'AP Cybersecurity (self-study)', 'apcsp/': 'AP CSP (self-study)', 'apcsa/': 'AP CSA (Java)', 'securityplus/': 'Security+',
   'networking/': 'AP Networking', 'app-builder/': 'App Builder', 'app-builder/teacher.html': 'Teacher guide',
