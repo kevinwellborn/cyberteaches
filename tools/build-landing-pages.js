@@ -88,6 +88,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
     net: card('--c-net', '../networking/', 'AP course · 4 labs · 2 exams', 'AP Networking', 'How devices connect and move data, from Wi-Fi to IP addresses and routing, with two full practice exams.', 'Start AP Networking'),
     cspClass: card('--c-csp', '../academy/apcsp/', 'AP Classroom Edition · teacher dashboard', 'AP CSP Classroom Edition', 'A free AP Computer Science Principles curriculum for teachers: hands-on challenges, class progress, lesson plans, slides and classwork.', 'See the AP CSP curriculum'),
     cyberClass: card('--c-cyber', '../academy/apcyber/', 'AP Classroom Edition · 24 lessons', 'AP Cybersecurity Classroom Edition', 'A free AP Cybersecurity curriculum for teachers: phishing, firewalls, logs and encryption challenges with lesson plans and a teacher dashboard.', 'See the AP Cybersecurity curriculum'),
+    csa: card('--c-csp', '../apcsa/', 'AP course · Java · 2 exams', 'AP Computer Science A', 'Java programming the AP way: objects, loops, classes, arrays and ArrayLists, with two full practice exams.', 'Start AP CSA'),
+    aiexp: card('--c-acad', '../ai-explorers/', 'Middle school · AI', 'AI Explorers', 'How AI learns from data and how computers see, with slide-by-slide lessons, XP, badges and boss rounds.', 'Start AI Explorers'),
     sec: card('--c-sec', '../securityplus/', 'Certification · SY0-801 · 27 lessons', 'CompTIA Security+', 'Prepare for the SY0-801 exam domain by domain, with labs and exam-style practice questions.', 'Start Security+'),
   };
 
@@ -146,7 +148,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Choose a level and unlock lessons</b>Pick Easy, Medium or Hard for the class or for one student, and lock lessons until you are ready.</li>
     <li><b>Watch progress live</b>See stars, scores out of 100 and quiz results for every student and every lesson.</li>
   </ol>
-  <p style="margin-top:18px">Parent or homeschool family? You can use the dashboard too: <a href="../homeschool/#start">see the steps for families</a>.</p>
+  <p style="margin-top:18px">Homeschool family? Dashboard accounts are for school teachers only. Homeschool students use our free <a href="../homeschool/">self-study courses</a>, with no account needed.</p>
   <p>Planning a program? See the <a href="../computer-science-curriculum/">computer science curriculum</a>, the <a href="../cybersecurity-curriculum/">cybersecurity curriculum</a>, <a href="../middle-school-coding/">middle school coding</a> and the <a href="../cte-curriculum/">CTE pathway curriculum</a>.</p>
 </div></section>
 
@@ -323,83 +325,68 @@ ${faq ? `<section class="block faq"><div class="wrap">
   });
 
   // ---------- Homeschool ----------
+  // Kevin 2026-12-27: homeschool families use the self-study courses. We do not open parent / homeschool dashboard
+  // accounts, because we cannot verify who they are (the dashboard shows student progress and answer keys).
   layout({
     slug: 'homeschool/', crumb: 'Homeschool',
-    title: 'Free Homeschool Coding and Cybersecurity Curriculum (Middle and High School) | CyberTeaches',
-    desc: 'Free homeschool computer science curriculum: block coding and Python games, app design, AP CSP and AP Cybersecurity. Self-paced, auto-graded, with a parent progress dashboard. No coding experience needed.',
+    title: 'Free Homeschool Computer Science and Cybersecurity Courses (Self-Study) | CyberTeaches',
+    desc: 'Free self-study computer science for homeschool students: AP CSP, AP CSA, AP Cybersecurity, AP Networking, Security+ and middle school AI. Self-paced and self-checking, with no account needed.',
     eyebrow: 'For homeschool families',
-    h1: 'Free homeschool coding and cybersecurity curriculum, from first program to AP',
-    lead: 'Self-paced computer science for middle and high school. Your student plays, codes and checks their own work, and you can follow every lesson in a free progress dashboard. You do not need to know how to code.',
-    ctas: '<a class="btn primary" href="../academy/">Try Lessons 1-6 free</a><a class="btn" href="#start">How to start at home</a>',
+    h1: 'Free self-study computer science and cybersecurity courses for homeschool students',
+    lead: 'Homeschool students learn with our free self-study courses. They work at their own pace, watch the videos, and check their own answers. No class, no account and no approval are needed, and you do not need to know how to code.',
+    ctas: '<a class="btn primary" href="#path">Pick a self-study course</a><a class="btn" href="#start">How to start at home</a>',
     shot: { src: 'img/landing/python-quest.webp', h: 750, href: '../academy/python/', alt: 'Python Quest: a student writes Python to move an explorer through a jungle temple' },
     body: `
 <section class="block"><div class="wrap">
   <div class="head"><span class="eyebrow">Why it works at home</span><h2>Built so a parent does not have to be the expert</h2></div>
   <div class="grid">
-    <div class="card"><h3>Teaches itself</h3><p>Each lesson explains one idea with pictures and examples, then gives practice. Hints appear when a student is stuck.</p></div>
-    <div class="card"><h3>Grades itself</h3><p>Puzzles check the code, quizzes score themselves, and you see stars and scores out of 100 for every lesson.</p></div>
-    <div class="card"><h3>Grows with your student</h3><p>Three levels (Easy, Medium, Hard) for different ages or experience. Siblings can work at different levels.</p></div>
+    <div class="card"><h3>Teaches itself</h3><p>Each lesson explains one idea with videos, pictures and examples, then gives practice right away.</p></div>
+    <div class="card"><h3>Checks itself</h3><p>Quick checks, labs and practice exams score themselves, so your student knows what to review.</p></div>
+    <div class="card"><h3>Open right away</h3><p>Every self-study course opens with no sign-up. Progress is saved in the browser, and to a Google account if your student signs in.</p></div>
   </div>
 </div></section>
 
 <section class="block alt" id="start"><div class="wrap">
-  <div class="head"><span class="eyebrow">Getting started</span><h2>How to start at home, step by step</h2><p>Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free for everyone with no account. A free parent account opens everything else and lets you follow your child's progress.</p></div>
+  <div class="head"><span class="eyebrow">Getting started</span><h2>How to start at home, step by step</h2><p>Homeschool students use the self-study courses. They are free and open to everyone, with nothing to request.</p></div>
   <ol class="steps">
-    <li><b>Try it first, no account needed</b>Open <a href="../academy/">Rover Coding</a> and play Lessons 1 to 6, or start <a href="../academy/python/">Python Quest</a> Unit 1. Pick Easy, Medium or Hard to fit your child.</li>
-    <li><b>Ask for a free parent account</b>Go to the <a href="../academy/teacher.html?role=parent">dashboard sign-up</a>, sign in with Google or an email and password, choose <i>Parent or homeschool</i>, and type your family or homeschool name. A website is optional.</li>
-    <li><b>Wait for a quick check</b>We look at each request to keep students safe, usually within a day. You get an email when your account is approved.</li>
-    <li><b>Make a class for your family</b>In the dashboard, type a class name (for example your family name) and press Create class. Siblings can share one class and still work at different levels.</li>
-    <li><b>Add your children</b>Make a username and password for each child (no email needed), or let them sign in with Google and join with your class code.</li>
-    <li><b>Open lessons and follow along</b>Unlock lessons and Python Quest units when your child is ready, and see stars, scores and quiz results for every lesson. Print slides, classwork and lesson plans from <a href="../academy/resources/">teacher resources</a> if you like paper too.</li>
+    <li><b>Pick a course</b>Use the <a href="#path">suggested path</a> below to choose a course that fits your student's age and experience.</li>
+    <li><b>Open it and start Lesson 1</b>No account or approval is needed. Your student can sign in with Google to keep progress on any computer, or just use the same browser.</li>
+    <li><b>Learn at your own pace</b>Watch the video, read the lesson, try the lab and answer the quick check. Do one lesson a day or a whole unit a week.</li>
+    <li><b>Finish with a practice exam</b>The AP courses and Security+ end with full practice exams that score themselves.</li>
+    <li><b>Want to try coding games too?</b><a href="../academy/">Rover Coding</a> Lessons 1 to 6 and <a href="../academy/python/">Python Quest</a> Unit 1 are free for everyone with no account.</li>
   </ol>
-  <p style="margin-top:22px"><a class="btn primary" href="../academy/teacher.html?role=parent">Get a free parent account</a></p>
-  <p>Not sure where to start? Read <a href="../coding-for-kids/">coding for kids and teens</a> to pick a course by age.</p>
+  <p style="margin-top:22px"><a class="btn primary" href="#path">Choose a self-study course</a></p>
+  <p><b>Why is there no parent dashboard?</b> Our classroom courses and the Teacher Dashboard are for teachers we can verify at a school, because the dashboard shows student progress and answer keys. We cannot verify family accounts, so we do not open parent or homeschool dashboard accounts. The self-study courses have all the lessons your student needs.</p>
 </div></section>
 
 <section class="block" id="path"><div class="wrap">
-  <div class="head"><span class="eyebrow">Suggested path</span><h2>A homeschool computer science sequence</h2><p>Start where your student is. Younger or brand-new coders begin with blocks, and high schoolers with some experience can jump to Python, App Builder or an AP course.</p></div>
+  <div class="head"><span class="eyebrow">Suggested path</span><h2>A homeschool computer science sequence</h2><p>Start where your student is. Middle schoolers can begin with the free coding games and AI Explorers, and high schoolers can go straight to an AP course.</p></div>
   <table class="path">
-    <thead><tr><th>Step</th><th>Course</th><th>What your student learns</th></tr></thead>
+    <thead><tr><th>Step</th><th>Self-study course</th><th>What your student learns</th></tr></thead>
     <tbody>
-      <tr><td>1</td><td><a href="../academy/">Rover Coding</a></td><td>Block coding: sequences, loops, if / else, variables, functions and lists, in 28 lessons of puzzles. <a href="../academy/lessons/">See all lessons</a></td></tr>
-      <tr><td>2</td><td><a href="../academy/python/">Python Quest</a></td><td>Typing real Python: commands, loops, if / else, while loops, variables and functions, in 21 lessons of an adventure game. <a href="../academy/python/lessons/">See all lessons</a></td></tr>
-      <tr><td>3</td><td><a href="../app-builder/">App Builder</a></td><td>Designing and building an app for a real problem. Good for a project-based semester.</td></tr>
-      <tr><td>4</td><td><a href="../apcsp/">AP Computer Science Principles</a></td><td>A full AP course: data, algorithms, the internet and the impact of computing, with a practice exam.</td></tr>
-      <tr><td>5</td><td><a href="../apcsa/">AP Computer Science A</a></td><td>Java programming the AP way: objects, loops, classes, arrays and ArrayLists, with two full practice exams.</td></tr>
-      <tr><td>6</td><td><a href="../apcybersecurity/">AP Cybersecurity</a></td><td>How attacks work and how to defend people, networks, devices and data.</td></tr>
+      <tr><td>1</td><td><a href="../academy/">Rover Coding</a> and <a href="../academy/python/">Python Quest</a> (free lessons)</td><td>A first taste of coding: Rover Coding Lessons 1 to 6 (block coding puzzles) and Python Quest Unit 1 (typing real Python), with no account.</td></tr>
+      <tr><td>2</td><td><a href="../ai-explorers/">AI Explorers</a></td><td>Middle school AI: how AI learns from data and how computers see, with XP, badges and boss rounds.</td></tr>
+      <tr><td>3</td><td><a href="../apcsp/">AP Computer Science Principles</a></td><td>A full AP course: data, algorithms, the internet and the impact of computing, with topic videos and a practice exam.</td></tr>
+      <tr><td>4</td><td><a href="../apcsa/">AP Computer Science A</a></td><td>Java programming the AP way: objects, loops, classes, arrays and ArrayLists, with two full practice exams.</td></tr>
+      <tr><td>5</td><td><a href="../networking/">AP Networking</a></td><td>How devices connect and move data, from Wi-Fi to IP addresses and routing, with labs and two practice exams.</td></tr>
+      <tr><td>6</td><td><a href="../apcybersecurity/">AP Cybersecurity</a></td><td>How attacks work and how to defend people, networks, devices and data, with videos and labs.</td></tr>
       <tr><td>7</td><td><a href="../securityplus/">CompTIA Security+</a></td><td>An industry certification for older students who want an IT or cyber career head start.</td></tr>
     </tbody>
   </table>
 </div></section>
 
-<section class="block alt"><div class="wrap split">
-  <div>
-    <span class="eyebrow">Parent dashboard</span>
-    <h2 style="font-size:clamp(26px,3.2vw,34px);margin-top:6px">See progress without looking over their shoulder</h2>
-    <ul class="checks">
-      <li>Ask for a free parent account and create a class for your family (<a href="#start">see the steps</a>).</li>
-      <li>Students join with your class code, or you make a username and password for them.</li>
-      <li>See stars, scores and quiz results for every lesson, and unlock lessons when you are ready.</li>
-      <li>Print lesson plans, slides and classwork from <a href="../academy/resources/">teacher resources</a> if you like paper too.</li>
-    </ul>
-    <p style="margin-top:22px"><a class="btn" href="../academy/teacher.html?role=parent">Open the dashboard</a></p>
-  </div>
-  <a class="shot" href="../academy/teacher.html"><img src="../img/home/teacher-dashboard.png" alt="Progress dashboard with scores for each lesson" width="1280" height="580" loading="lazy"></a>
-</div></section>
-
-<section class="block"><div class="wrap">
-  <div class="head"><span class="eyebrow">Courses</span><h2>Every course is free</h2></div>
-  <div class="grid">${[courseCards.rover, courseCards.python, courseCards.app, courseCards.csp, courseCards.cyber, courseCards.sec].join('')}</div>
+<section class="block alt"><div class="wrap">
+  <div class="head"><span class="eyebrow">Self-study courses</span><h2>Every course is free</h2></div>
+  <div class="grid">${[courseCards.csp, courseCards.csa, courseCards.net, courseCards.cyber, courseCards.sec, courseCards.aiexp].join('')}</div>
 </div></section>`,
     faq: [
-      ['Is this a complete homeschool computer science curriculum?', 'Yes. Together the courses cover middle school coding through two full AP courses, and each one has lessons, practice, labs or puzzles, and scored checks.'],
-      ['Do I need to know how to code to teach it?', 'No. The lessons explain each idea to your student directly, the puzzles and quizzes check the answers, and teacher resources include answer keys.'],
-      ['What ages is it for?', 'Middle and high school students, roughly ages 11 to 18. Beginners of any age can start with Rover Coding on the Easy level.'],
+      ['Is this a complete homeschool computer science curriculum?', 'Yes. The self-study courses cover AP Computer Science Principles, AP Computer Science A, AP Networking, AP Cybersecurity and Security+, and each one has lessons, videos, practice and scored checks.'],
+      ['Do I need an account?', 'No. Every self-study course opens without signing up. Your student can sign in with Google to keep progress on any computer.'],
+      ['Can we get a parent or homeschool dashboard account?', 'Not at this time. We approve dashboard accounts only for teachers we can verify at a school, because the dashboard shows student progress and answer keys. Homeschool families use the free self-study courses instead.'],
+      ['Do I need to know how to code to teach it?', 'No. The lessons explain each idea to your student directly, and the quick checks and practice exams score the answers.'],
+      ['What ages is it for?', 'Middle and high school students, roughly ages 11 to 18. Middle schoolers can start with the free coding games and AI Explorers.'],
       ['Can it count as a high school credit?', 'Many families count a full course, such as AP Computer Science Principles or AP Cybersecurity, as one computer science credit. Check the homeschool rules in your state.'],
       ['Can homeschool students take the AP exam?', 'Yes. Homeschool students can take AP Exams at a school that offers them. Contact a local school\'s AP coordinator early in the school year to arrange it.'],
-      ['Does my child need an email address?', 'No. They can sign in with Google, or you can create a username and password for them in the dashboard.'],
-      ['What can we use without an account?', 'Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are free for everyone without signing in. A free parent account opens every other lesson, the reviews, certificates and games, and the progress dashboard.'],
-      ['Why do parent accounts need approval?', 'The dashboard can see student progress and answer keys, so we check each request, usually within a day. You do not need a school or a website.'],
     ],
   });
 
@@ -706,11 +693,11 @@ ${faq ? `<section class="block faq"><div class="wrap">
   layout({
     slug: 'coding-for-kids/', crumb: 'Coding for kids and teens',
     title: 'Free Coding for Kids and Teens (Ages 11-18): Games and Lessons | CyberTeaches',
-    desc: 'Free coding lessons for kids and teens ages 11 to 18: block coding games, Python for beginners, app building and cybersecurity. Self-paced at home, with a free parent dashboard.',
+    desc: 'Free coding lessons for kids and teens ages 11 to 18: block coding games, Python for beginners, app building and cybersecurity. Self-paced at home, with free self-study courses and no account needed.',
     eyebrow: 'For parents',
     h1: 'Free coding for kids and teens, at home or at school',
-    lead: 'Online coding games and lessons for ages 11 to 18 that kids actually want to play. They start with block puzzles, move to real Python, and can go all the way to AP courses. You can follow their progress in a free parent dashboard, and you do not need to know how to code.',
-    ctas: '<a class="btn primary" href="../academy/">Play Lessons 1-6 free</a><a class="btn" href="../homeschool/#start">Get a free parent account</a>',
+    lead: 'Online coding games and lessons for ages 11 to 18 that kids actually want to play. They start with block puzzles, move to real Python, and can go all the way to AP courses. At home they use our free self-study courses, with no account needed, and you do not need to know how to code.',
+    ctas: '<a class="btn primary" href="../academy/">Play Lessons 1-6 free</a><a class="btn" href="../homeschool/#path">See the self-study courses</a>',
     shot: { src: 'img/landing/python-quest.webp', h: 750, href: '../academy/python/', alt: 'A teen writes Python to move an explorer through a jungle temple' },
     body: `
 <section class="block"><div class="wrap">
@@ -729,14 +716,14 @@ ${faq ? `<section class="block faq"><div class="wrap">
   <div class="grid">
     <div class="card"><h3>Free and ad-free</h3><p>No ads, no in-app purchases and no selling data. Lessons 1 to 6 work without an account.</p></div>
     <div class="card"><h3>Self-paced</h3><p>Each lesson teaches itself with pictures, demos and hints, and checks the work. Kids earn stars, ranks and certificates.</p></div>
-    <div class="card"><h3>Parent dashboard</h3><p>A free parent account shows stars and scores for every lesson and lets siblings work at different levels.</p></div>
+    <div class="card"><h3>No sign-up needed</h3><p>The self-study courses open right away. Kids can sign in with Google to keep their progress on any computer.</p></div>
   </div>
   <p style="margin-top:18px">Homeschooling? See the <a href="../homeschool/">homeschool computer science curriculum</a> and the <a href="../homeschool/#path">suggested course path</a>.</p>
 </div></section>`,
     faq: [
       ['What age is good to start coding?', 'CyberTeaches is made for ages 11 to 18 (grades 6 to 12). Younger beginners who read well can try Rover Coding on the Easy level.'],
       ['Is it really free?', 'Yes. There are no fees, ads or in-app purchases. Optional companion books are sold separately.'],
-      ['Does my child need an email address?', 'No. You can create a username and password for your child in the parent dashboard.'],
+      ['Do I need a parent account?', 'No. Parent and homeschool dashboard accounts are not available, because we cannot verify family accounts. At home, kids use the free self-study courses and the free lessons, which need no account.'],
       ['Is it safe for kids?', 'Yes. There is no chat with strangers and no ads, and we collect no personal information from children who play without an account. Read the <a href="../privacy/">privacy policy</a>.'],
       ['Do they learn a real programming language?', 'Yes. After block coding, kids type real Python in Python Quest, and older students can learn Java in AP CSA.'],
     ],

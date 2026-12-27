@@ -758,7 +758,7 @@ function openLevel(id, lv){
   // Visitors on Lesson 1, Level 1: say what is free and how to open the rest.
   if(cur.lesson === 1 && cur.k === 1 && !cur.duel && !cur.story && Cloud && !Cloud.user){
     intro.hidden = false;
-    intro.insertAdjacentHTML('afterbegin', '<p class="guest-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #2E9363;background:rgba(46,147,99,.10)"><b>👋 Welcome! Unit 1 is free for everyone</b>, no account needed. To open Units 2 to 7, <a href="../?next=python">sign in</a> and join a class. Teachers and parents: get a free dashboard account to make a class (<a href="../teacher.html">teachers</a> · <a href="../../homeschool/#start">parents and homeschools</a>).</p>');
+    intro.insertAdjacentHTML('afterbegin', '<p class="guest-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #2E9363;background:rgba(46,147,99,.10)"><b>👋 Welcome! Unit 1 is free for everyone</b>, no account needed. To open Units 2 to 7, <a href="../?next=python">sign in</a> and join a class. Teachers: get a free <a href="../teacher.html">dashboard account</a> to make a class. Homeschool families: try our free <a href="../../homeschool/#path">self-study courses</a>.</p>');
   }
   ta.value = cur.duel ? '' : data.code[cur.id] != null ? data.code[cur.id] : cur.start;
   player.setLevel(cur); player.speed = speed; player.gear = wear(); player.points = myPoints(); player.gain = null;
@@ -1062,7 +1062,7 @@ let pyLocked = new Set(), pyUnlocked = new Set(), pyUnits = new Set(), staff = f
 let locksReady = !Cloud;
 // Units 2 to 7 open only when the class's teacher unlocks them (classes/{code}.pyUnits). Teachers and the admin see everything.
 const unitLocked = n => !staff && !PQ_UNIT_OPEN({pyUnits: [...pyUnits]}, n);
-const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 7 open for students in a class: sign in and join your class. Teachers and parents can get a free dashboard account to make a class.'
+const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 7 open for students in a class: sign in and join your class. Teachers can get a free dashboard account to make a class. Homeschool families: use our free self-study courses.'
   : !inClass ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens the locked units for your class when you are ready. Ask your teacher!';
 const isLocked = n => pyLocked.has(n) || unitLocked(n);
