@@ -154,7 +154,7 @@ ${block(`<div class="head"><span class="eyebrow">For teachers and parents</span>
   });
 
   const rFaq = [
-    ['Is Rover Coding free?', 'Yes. Lessons 1 to 6 are free for everyone with no account. A free teacher or parent account opens all 28 lessons, the unit reviews, certificates, games and the progress dashboard.'],
+    ['Is Rover Coding free?', 'Yes. Lessons 1 to 6 are free for everyone with no account. Students in a teacher\'s class get all 28 lessons, the unit reviews, certificates, games and the progress dashboard.'],
     ['What age is Rover Coding for?', 'Middle and high school students (grades 6 to 12) who are new to coding. Every lesson has Easy, Medium and Hard levels for different grades, ages or experience, so younger and older students can use the same lesson.'],
     ['What do students learn?', 'Sequences, repeat loops, repeat until, if statements, if / else, variables, functions, functions with inputs, and / or / not logic, repeat while, and lists. They can also see their blocks as code.'],
     ['Is there a lesson plan for every lesson?', 'Yes. Each lesson has a lesson plan with CSTA, California CTE and WIDA standards, slides, printable ELL-friendly classwork, a Word copy for Google Classroom and a teacher-only answer key.'],
@@ -231,7 +231,7 @@ ${block(`<div class="head"><span class="eyebrow">For teachers and parents</span>
   });
 
   const pFaq = [
-    ['Is Python Quest free?', 'Yes. Unit 1 is free for everyone with no account. A free teacher or parent account opens all 7 units, the reviews, certificates and the progress dashboard.'],
+    ['Is Python Quest free?', 'Yes. Unit 1 is free for everyone with no account. Students in a teacher\'s class get all 7 units, the reviews, certificates and the progress dashboard.'],
     ['Do students need to know block coding first?', 'No, but it helps. Python Quest follows the same order as Rover Coding (commands, loops, if, if / else, while, variables, functions), so students who finish Rover Coding feel at home.'],
     ['Is it real Python?', 'Yes. Students type real Python code, like for i in range(3): and def dash(steps):, and the game runs it in the browser with friendly error messages.'],
     ['Who is it for?', 'Beginners in middle and high school, in a classroom, a CTE program, a homeschool or on their own.'],

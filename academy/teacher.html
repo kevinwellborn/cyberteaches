@@ -542,9 +542,9 @@ function dashSearchInit(){
 function signInView(mode){
   mode=mode||'in';
   const titles={in:'Sign in', up:'Create a teacher account', reset:'Reset your password'};
-  app.innerHTML=`<section class="hero"><span class="label">For teachers, parents and homeschools</span>
+  app.innerHTML=`<section class="hero"><span class="label">For teachers</span>
     <h1 style="margin-top:8px">See how your class is doing, puzzle by puzzle.</h1>
-    <p>Create a class (a homeschool family is a class too), then share its code or link with students, or make each student a username and password. As students solve puzzles, their stars show up here. <a href="../homeschool/#start">Parents: see how it works</a>.</p>
+    <p>Create a class, then share its code or link with students, or make each student a username and password. As students solve puzzles, their stars show up here. Homeschool families: please use our free <a href="../homeschool/#path">self-study courses</a>, no account needed.</p>
     <form class="panel auth" id="authForm" novalidate><h2 style="font-size:22px;margin-bottom:12px">${titles[mode]}</h2>
       ${mode==='up'?'<label class="label" for="tName">Your name</label><input class="field" id="tName" autocomplete="name" maxlength="60" placeholder="e.g. Ms. Rivera">':''}
       <label class="label" for="tEmail">Email</label><input class="field" id="tEmail" type="email" autocomplete="email">
@@ -1298,7 +1298,9 @@ else Cloud.onChange(c=>{
 });
 // Teachers need Kevin's approval before they can use the dashboard (teachers/{uid}.status).
 let stopStatus=null, shownStatus=null;
-const REQ_ROLE=new URLSearchParams(location.search).get('role')==='parent'?'parent':'teacher';   // teacher.html?role=parent picks "Parent or homeschool" on the request form
+// Kevin 2026-12-27: no new parent / homeschool accounts (we cannot verify families). Old ?role=parent links show a note pointing to self-study.
+const REQ_PARENT=new URLSearchParams(location.search).get('role')==='parent';
+const HOMESCHOOL_NOTE='<b>Parent or homeschool family?</b> Dashboard accounts are only for teachers we can verify at a school, so we cannot open parent or homeschool accounts. Please use our free <a href="../homeschool/#path">self-study courses</a> instead. They open right away, with no account or approval needed.';
 function gate(user){
   app.innerHTML='<p class="muted">Checking your access…</p>'; shownStatus=null;
   stopStatus=Cloud.watchTeacherStatus((t,err)=>{
@@ -1306,7 +1308,7 @@ function gate(user){
     const st=t?t.status:'none'; if(st===shownStatus) return; shownStatus=st;
     if(st==='approved') dashboard(false);
     else if(st==='pending') waitView(t);
-    else if(st==='rejected') app.innerHTML=`<section class="hero"><span class="label">For teachers</span><h1 style="margin-top:8px">This account was not approved.</h1><p>Teacher access for <b>${esc(user.email)}</b> was declined. If you are a teacher or parent and this is a mistake, email the site admin. Students use the course page, not this one.</p><button class="btn" id="so">Sign out</button></section>`;
+    else if(st==='rejected') app.innerHTML=`<section class="hero"><span class="label">For teachers</span><h1 style="margin-top:8px">This account was not approved.</h1><p>Teacher access for <b>${esc(user.email)}</b> was declined. If you are a teacher and this is a mistake, email the site admin. Students use the course page, not this one.</p><button class="btn" id="so">Sign out</button></section>`;
     else requestView(user);
     const so=$('#so'); if(so) so.onclick=()=>Cloud.signOut();
   });
@@ -1316,13 +1318,10 @@ const REQ_SUBJECTS=['Computer Science','Cybersecurity','Information Technology /
   'Business / Marketing','Math','Science','English / ELA','ELD / ESL','World Languages','Social Studies / History','Art / Music / Media Arts','Physical Education / Health',
   'Library / Media','Special Education','Gifted and Talented','Elementary (all subjects)','Counselor / Administrator / Coach'];
 function requestView(user){
-  app.innerHTML=`<section class="hero"><span class="label">For teachers, parents and homeschools</span><h1 style="margin-top:8px">Ask for dashboard access</h1>
-    <p>The dashboard is for teachers, parents and homeschool families. Tell us who you are and the site admin will approve your account, usually within a day. You are signed in as <b>${esc(user.email)}</b>.</p>
+  app.innerHTML=`<section class="hero"><span class="label">For teachers</span><h1 style="margin-top:8px">Ask for teacher access</h1>
+    <p>The dashboard is for school teachers. Tell us about your school and the site admin will approve your account, usually within a day. You are signed in as <b>${esc(user.email)}</b>.</p>
+    <p id="hsNote" style="padding:12px 14px;border-left:4px solid #B45309;background:rgba(180,83,9,.08);border-radius:6px${REQ_PARENT?';font-size:17px':''}">${HOMESCHOOL_NOTE}</p>
     <form class="panel auth" id="reqForm" novalidate>
-      <span class="label">I am a</span>
-      <div class="row" role="radiogroup" style="gap:16px;flex-wrap:wrap;margin:4px 0 10px">
-        <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="teacher" ${REQ_ROLE==='parent'?'':'checked'}> Teacher</label>
-        <label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="radio" name="rRole" value="parent" ${REQ_ROLE==='parent'?'checked':''}> Parent or homeschool</label></div>
       <p class="muted" style="margin:0 0 8px;font-size:14px">Every question with a <span style="color:#dc2626">*</span> is required.</p>
       <label class="label" for="rName">Your name <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rName" maxlength="60" autocomplete="name" placeholder="e.g. Ms. Rivera" value="${esc(user.displayName||'')}">
       <label class="label" for="rSchool"><span id="rSchoolL">School</span> <span class="req" aria-hidden="true" style="color:#dc2626">*</span></label><input class="field" id="rSchool" maxlength="80" autocomplete="organization" placeholder="e.g. Lincoln High School">

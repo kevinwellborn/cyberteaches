@@ -557,7 +557,7 @@ function certCard(cu){
 function lockedMsg(unit){ if(guestLocked(unit)) return signInMsg(unit); showMsg('Lesson locked', `<p>${LOCK_ICO} Your teacher has locked <b>Lesson ${unit}</b> for now. Pick a lesson that is open, or ask your teacher.</p>`) }
 
 let authWaiting=false;   // a puzzle link opened before sign-in was checked
-function signInMsg(unit){ showMsg('Sign in to unlock', `<p>${LOCK_ICO} <b>${unit>100?'This review':'Lesson '+unit}</b> and the other lessons open when you sign in with your school Google account or the student login from your teacher, then join your class.</p><p>Lessons 1 to 6 are free to try without signing in. Parents and homeschool families can get a free account too: <a href="../homeschool/#start">see how</a>.</p>`,
+function signInMsg(unit){ showMsg('Sign in to unlock', `<p>${LOCK_ICO} <b>${unit>100?'This review':'Lesson '+unit}</b> and the other lessons open when you sign in with your school Google account or the student login from your teacher, then join your class.</p><p>Lessons 1 to 6 are free to try without signing in. Homeschool families: please use our free <a href="../homeschool/#path">self-study courses</a>, no account needed.</p>`,
   [['Not now',false],['Sign in',true,()=>{ openSignIn(joinParam); return false }]]) }
 
 // ---------- routing ----------
@@ -923,7 +923,7 @@ function showPuzzle(n, t, ch){
   if(!t && L.unit===1 && L.k===1 && Cloud && !Cloud.user){
     const g=h('div','guest-note');
     g.style.cssText='margin:6px 0 12px;padding:10px 14px;border-radius:12px;border:2px solid #2E9363;background:rgba(46,147,99,.08);font-size:15px;line-height:1.45';
-    g.innerHTML=`<b>👋 Welcome! Lessons 1 to 6 are free for everyone</b>, no account needed. To open Lessons 7 to 28, reviews, certificates and games, <button type="button" class="linkbtn" data-gsi>sign in</button> and join a class. Teachers and parents: get a free dashboard account to make a class for your students or family (<a href="teacher.html">teachers</a> · <a href="../homeschool/#start">parents and homeschools</a>).`;
+    g.innerHTML=`<b>👋 Welcome! Lessons 1 to 6 are free for everyone</b>, no account needed. To open Lessons 7 to 28, reviews, certificates and games, <button type="button" class="linkbtn" data-gsi>sign in</button> and join a class. Teachers: get a free <a href="teacher.html">dashboard account</a> to make a class. Homeschool families: try our free <a href="../homeschool/#path">self-study courses</a>.`;
     g.querySelector('[data-gsi]').onclick=()=>openSignIn(joinParam);
     app.appendChild(g);
   }
