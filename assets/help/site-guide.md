@@ -74,6 +74,8 @@ https://cyberteaches.com/assets/help/site-guide.md within about 10 minutes of a 
 - Rover Coding Lessons 1 to 6 and Python Quest Unit 1 are also free for everyone with no account.
 - We do NOT open parent or homeschool dashboard accounts. The Teacher Dashboard and classroom courses are only for teachers we can verify at a school, because the dashboard shows student progress and answer keys, and we cannot verify family accounts. If a parent asks for an account, say this kindly and point them to the self-study courses.
 - Homeschool page with a suggested self-study path: /homeschool/ (steps at /homeschool/#start, course path at /homeschool/#path)
+- The site menu has a "Parents & homeschool" tab that lists the homeschool guide, the course path and the free self-study courses.
+- Coming soon: Rover Coding Family Edition, a paid yearly family plan (new puzzles, up to 4 kids, parent progress page). It is not open yet; if asked, say it is coming soon and point to /homeschool/#family. Until then, use the free self-study courses.
 - A parent does not need to know how to code. Lessons teach, and quick checks and practice exams score themselves.
 - Homeschool students can take AP exams at a local school that offers them: contact that school's AP coordinator early in the school year.
 
