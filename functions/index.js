@@ -425,3 +425,13 @@ exports.studentLogin = onRequest({region: 'us-central1', maxInstances: 2, concur
     return res.status(503).json(fail);
   }
 });
+
+// ---------- Family Edition yearly plan (Stripe): functions/family.js ----------
+const STRIPE_SECRET_KEY = defineSecret('STRIPE_SECRET_KEY');
+const STRIPE_WEBHOOK_SECRET = defineSecret('STRIPE_WEBHOOK_SECRET');
+const family = require('./family').makeFamily({getAuth, getFirestore, FieldValue, logger, cors, ORIGINS,
+  secret: () => STRIPE_SECRET_KEY.value(), webhookSecret: () => STRIPE_WEBHOOK_SECRET.value()});
+const famOpts = {region: 'us-central1', maxInstances: 2, concurrency: 20, memory: '256MiB', timeoutSeconds: 60};
+exports.familyCheckout = onRequest({...famOpts, secrets: [STRIPE_SECRET_KEY]}, family.checkout);
+exports.familyPortal = onRequest({...famOpts, secrets: [STRIPE_SECRET_KEY]}, family.portal);
+exports.stripeWebhook = onRequest({...famOpts, secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET]}, family.webhook);

@@ -62,7 +62,7 @@
       price:k===2?Math.round(m.price/2):m.price, about:k===2?'Headlights and a racing stripe':'Gold trim and a flashing beacon', req:k===2?m.id:m.id+'-2'}));
     UPGRADES[m.id].forEach(u=>{ ITEM[u.id]=u });
   });
-  const KEY = 'cyberteaches:garage';
+  const KEY = (window.FAM_PREFIX || 'cyberteaches:') + 'garage';   // Family Edition: one garage per child
   const blank = () => ({own:[], model:'m-classic', paint:'p-orange', wheels:'w-dark', top:'t-none', sticker:'s-none', trail:'r-plain'});
   function clean(g){
     const out=blank(); g=g||{};

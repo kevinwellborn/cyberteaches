@@ -17,7 +17,8 @@ const ROOT = path.join(__dirname, '..');
 const V = 10; // bump when assets/site-nav.css or assets/site-nav.js change
 const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide(-\d+)?|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
-const SKIP_FILES = ['award-tracker/index.html'];
+// Family Edition pages get their header from academy/index.html when tools/family/build-rover.js builds them.
+const SKIP_FILES = ['award-tracker/index.html', 'academy/family/index.html', 'academy/family/rover/index.html'];
 
 const L = (href, name, note) => ({ href, name, note });
 const MENU = [

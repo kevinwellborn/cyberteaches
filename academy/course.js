@@ -308,7 +308,8 @@ const L2 = ['forward','left','right','collect','repeat','until'];
 const L3 = ['forward','left','right','fire','repeat'];
 const L4 = ['forward','left','right','until','ifelse'];
 const L5 = ['forward','left','right','repeat','set','change','repeatvar'];
-const LEVELS = [
+// The Family Edition (academy/family/rover/) loads its own puzzles first (levels.js from tools/family/rover-gen.js).
+const LEVELS = window.ROVER_FAMILY_LEVELS || [
   {unit:1, title:'Pick it up', dir:1, ideal:3, blocks:L1,
    goal:'Drive onto the crystal and collect it.',
    hint:'Move forward twice so the rover is on top of the crystal, then use "collect crystal".',
@@ -3707,7 +3708,7 @@ const LEVELS = [
 // (progress, programs and the answer key are stored by n), so it must never change. ORDER is the play order, by lesson.
 // Difficulty levels: every lesson has its own set of 10 puzzles per level. The teacher picks a level for the class
 // (classes/{code}.level, with per-student overrides in classes/{code}.levels). Puzzles without a level are the Hard set.
-const LEVEL_NAMES = {easy:'Easy', medium:'Medium', hard:'Hard'};
+const LEVEL_NAMES = window.ROVER_LEVEL_NAMES || {easy:'Easy', medium:'Medium', hard:'Hard'};   // Family Edition: Starter / Explorer / Expert
 const LEVEL_ORDER = ['easy','medium','hard'];
 // Level colors: green = Easy, yellow = Medium, red = Hard. Pages set --lv / --lv-ink / --lv-soft from the chosen level.
 const LEVEL_COLORS = {
@@ -3725,7 +3726,7 @@ function applyLevelTheme(level){
   r.dataset.level = level; r.style.setProperty('--lv', c.main); r.style.setProperty('--lv-ink', c.ink); r.style.setProperty('--lv-soft', c.soft);
 }
 const levelStyle = level => { const c = levelColor(level); return `--c:${c.main};--ci:${c.ink};--cs:${c.soft}` };
-const DEFAULT_LEVEL = 'hard';
+const DEFAULT_LEVEL = window.ROVER_DEFAULT_LEVEL || 'hard';
 LEVELS.forEach((l,i)=>{ l.level=l.level||'hard'; l.n=i+1; l.k=LEVELS.slice(0,i).filter(o=>o.unit===l.unit && o.level===l.level).length+1 });  // k: puzzle number inside its lesson and level
 // Tank lessons 7-9 (every level): a block limit of goal + 3, so a working program has to stay close to the goal and
 // students cannot win by dragging in lots of blocks. Drive mode records moves instead, so it has no limit.
