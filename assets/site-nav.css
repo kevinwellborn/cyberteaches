@@ -60,6 +60,8 @@
 .ctn-crumbs a:hover{color:var(--ctn-teal);text-decoration:underline;text-underline-offset:3px}
 .ctn-crumbs [aria-current]{color:var(--ctn-ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60vw}
 
+@media (max-width:1240px) and (min-width:961px){.ctn-long{display:none}}
+@media (min-width:961px){.ctn-dd-parents .ctn-panel{left:50%;transform:translateX(-50%)}}
 @media (max-width:1080px){
   .ctn-menu > a,.ctn-dd > summary{padding:8px 9px;font-size:14.5px}
   .ctn-panel.ctn-wide{min-width:640px}

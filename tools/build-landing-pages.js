@@ -375,6 +375,11 @@ ${faq ? `<section class="block faq"><div class="wrap">
   </table>
 </div></section>
 
+<section class="block" id="family"><div class="wrap">
+  <div class="head"><span class="eyebrow">Coming soon</span><h2>Rover Coding Family Edition</h2><p>A paid family plan for kids learning at home: 840 new Rover Coding puzzles that are different from the classroom course, three levels (Starter, Explorer and Expert), up to 4 children on one plan, a parent page that shows each child's progress, and certificates. Lessons 1 to 3 will be free to try. Python Quest Family Edition comes next.</p></div>
+  <p>Until it opens, the free self-study courses above are ready to use today.</p>
+</div></section>
+
 <section class="block alt"><div class="wrap">
   <div class="head"><span class="eyebrow">Self-study courses</span><h2>Every course is free</h2></div>
   <div class="grid">${[courseCards.csp, courseCards.csa, courseCards.net, courseCards.cyber, courseCards.sec, courseCards.aiexp].join('')}</div>

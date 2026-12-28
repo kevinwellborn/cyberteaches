@@ -14,7 +14,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const V = 10; // bump when assets/site-nav.css or assets/site-nav.js change
+const V = 11; // bump when assets/site-nav.css or assets/site-nav.js change
 const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide(-\d+)?|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
 // Family Edition pages get their header from academy/index.html when tools/family/build-rover.js builds them.
@@ -68,6 +68,28 @@ const MENU = [
     { name: 'More', links: [
       L('/cte-curriculum/', 'CTE pathway curriculum', 'ICT, IT and CS course sequences'),
       L('/homeschool/', 'Homeschool'),
+    ] },
+  ] },
+  // Kevin 2026-12-28: a tab for parents and homeschools that points them to the courses meant for them.
+  // Family Edition is listed as coming soon until Stripe checkout is live (then link /academy/family/).
+  { id: 'parents', name: 'Parents<span class="ctn-long"> &amp; homeschool</span>', wide: true, groups: [
+    { name: 'Start here', links: [
+      L('/homeschool/', 'Homeschool guide', 'Which course fits my child'),
+      L('/homeschool/#path', 'Suggested course path', 'Middle school to AP, step by step'),
+      L('/coding-for-kids/', 'Coding for kids and teens'),
+    ] },
+    { name: 'Free self-study courses', links: [
+      L('/academy/', 'Rover Coding', 'Lessons 1-6 free · block coding'),
+      L('/academy/python/', 'Python Quest', 'Unit 1 free · real Python'),
+      L('/ai-explorers/', 'AI Explorers', 'Middle school AI'),
+      L('/apcsp/', 'AP CSP (self-study)'),
+      L('/apcsa/', 'AP CSA (Java)'),
+      L('/networking/', 'AP Networking (self-study)'),
+      L('/apcybersecurity/', 'AP Cybersecurity (self-study)'),
+      L('/securityplus/', 'CompTIA Security+', 'For older students'),
+    ] },
+    { name: 'Family Edition', links: [
+      L('/homeschool/#family', 'Rover Coding Family Edition', 'Coming soon · new puzzles + parent page'),
     ] },
   ] },
   { id: 'districts', name: 'For schools', href: '/cte/' },
@@ -124,7 +146,8 @@ function editionBar(rel) {
 
 // Which top menu is highlighted for a page.
 function section(rel) {
-  if (/^(academy\/resources\/|academy\/teacher\.html|app-builder\/teacher\.html|apcybersecurity\/resources\/|networking\/teachers\/|teachers\/|homeschool\/|vocabulary\/|learn-|cte-curriculum\/|computer-science-curriculum\/|cybersecurity-curriculum\/|middle-school-coding\/|coding-for-kids\/)/.test(rel)) return 'teachers';
+  if (/^(academy\/resources\/|academy\/teacher\.html|app-builder\/teacher\.html|apcybersecurity\/resources\/|networking\/teachers\/|teachers\/|vocabulary\/|learn-|cte-curriculum\/|computer-science-curriculum\/|cybersecurity-curriculum\/|middle-school-coding\/)/.test(rel)) return 'teachers';
+  if (/^(homeschool\/|coding-for-kids\/)/.test(rel)) return 'parents';
   if (/^(academy|apcsp|apcsa|apcybersecurity|ap-cyber|securityplus|networking|apnetworking|app-builder|python)\//.test(rel)) return 'courses';
   if (/^cte\//.test(rel)) return 'districts';
   if (/^(about|privacy|terms|accessibility)\//.test(rel)) return 'about';
@@ -200,7 +223,7 @@ function header(rel, hasMain, hasSkip) {
     const body = m.groups
       ? m.groups.map(g => `<div class="ctn-group${g.kind ? ' ctn-' + g.kind : ''}"><h3>${esc(g.name)}${g.note ? `<small>${esc(g.note)}</small>` : ''}</h3>${g.links.map(l => linkHtml(l, here)).join('')}</div>`).join('')
       : m.links.map(l => linkHtml(l, here)).join('');
-    return `<details class="ctn-dd${on}"><summary>${m.name}</summary><div class="ctn-panel${m.wide ? ' ctn-wide ctn-c' + m.groups.length : ''}">${body}</div></details>`;
+    return `<details class="ctn-dd ctn-dd-${m.id}${on}"><summary>${m.name}</summary><div class="ctn-panel${m.wide ? ' ctn-wide ctn-c' + m.groups.length : ''}">${body}</div></details>`;
   }).join('');
   const cr = crumbs(rel);
   const crumbHtml = cr.length ? `<nav class="ctn-crumbs" aria-label="Breadcrumb"><ol>${cr.map(([h, n], i) => i === cr.length - 1
