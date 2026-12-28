@@ -51,6 +51,28 @@ service cloud.firestore {
       allow read: if signedIn() && request.auth.token.email == "kevinwellborn714@gmail.com";
     }
 
+    // Family Edition (academy/family/family.js): a parent's account with up to 4 child profiles (nickname + picture only).
+    // plan (the paid yearly Family plan) is written only by the Stripe Cloud Functions (functions/family.js), never here.
+    function famKidsOk(d) {
+      return (!('kids' in d) || (d.kids is list && d.kids.size() <= 4))
+        && (!('email' in d) || (d.email is string && d.email.size() <= 120));
+    }
+    match /families/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['kids', 'email']) && famKidsOk(request.resource.data);
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kids', 'email']) && famKidsOk(request.resource.data);
+      // One child's progress in the Family Edition course
+      match /kids/{kid} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow create, update: if signedIn() && request.auth.uid == uid && kid.matches('^[a-z0-9]{6,20}$')
+          && request.resource.data.keys().hasOnly(['progress', 'bonus', 'programs', 'stars', 'solved', 'updatedAt'])
+          && (!('programs' in request.resource.data) || (request.resource.data.programs is string && request.resource.data.programs.size() <= 300000));
+        allow delete: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
     // Classes are created by teachers. Any signed-in student can look one up by its code to join.
     match /classes/{code} {
       allow read: if signedIn();

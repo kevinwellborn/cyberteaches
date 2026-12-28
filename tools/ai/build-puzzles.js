@@ -8,9 +8,10 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
-function rover() {
+function rover(family) {
   const ctx = {window: {}, document: {documentElement: {dataset: {}, style: {setProperty() {}}}}, console};
   vm.createContext(ctx);
+  if (family) vm.runInContext(read('academy/family/rover/levels.js'), ctx);   // Family Edition puzzles replace LEVELS
   vm.runInContext(read('academy/course.js') + '\n;this.__out = {LEVELS, UNITS};', ctx);
   const page = read('academy/index.html');
   const blocks = vm.runInNewContext('(' + /const BLOCKS = (\{[\s\S]*?\n\});/.exec(page)[1] + ')');
@@ -88,7 +89,7 @@ function classroom(dir, global) {
   return out;
 }
 
-const files = {'assets/ai/rover.json': rover(), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
+const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
   'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN')};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {

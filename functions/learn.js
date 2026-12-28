@@ -194,7 +194,8 @@ function cyChallenge(c, withAnswer, course) {
     + `Question: ${c.q}\n` + list('Choices', c.choices) + list('Groups', c.groups) + list('Items', c.items) + list('Lines', c.lines)
     + (withAnswer ? `Right answer (private): ${c.answer}\n${c.hint ? 'Built-in hint (private): ' + c.hint + '\n' : ''}${c.why ? 'Explanation shown after solving (private): ' + c.why + '\n' : ''}` : '');
 }
-const puzzleData = c => (c === 'python' ? 'python.json' : isClassroom(c) ? c + '.json' : 'rover.json');
+// roverfam: Rover Coding Family Edition (its own puzzles, academy/family/rover/levels.js)
+const puzzleData = c => (c === 'python' ? 'python.json' : c === 'roverfam' ? 'roverfam.json' : isClassroom(c) ? c + '.json' : 'rover.json');
 
 const hint = {
   data: puzzleData,

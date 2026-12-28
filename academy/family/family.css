@@ -1,0 +1,24 @@
+/* CyberTeaches Family Edition look: a moon-base palette, so the family course feels like its own world (the classroom
+   Rover course is desert sand). Loaded after the page's own styles by tools/family/build-rover.js. */
+:root{
+  --bg:#EEF0F7; --panel-2:#F5F6FB; --line:#D6D9E8;
+  --accent:#5B4BC4; --accent-ink:#FFFFFF; --accent-soft:#E4E0F8;
+  --sand:#D9DEEC; --sand-2:#CDD3E5; --rock:#6E6A92; --rock-2:#4E4A73; --crack:#A9A6C4;
+  --gem:#E0559B; --gem-hi:#F7A8CF; --flag:#2BA36B;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#15172A; --panel:#1D2036; --panel-2:#23263F; --line:#363A5A;
+  --accent:#9D8DF5; --accent-ink:#120F2B; --accent-soft:#2D2856;
+  --sand:#363B57; --sand-2:#30344F; --rock:#1B1D30; --rock-2:#111223; --crack:#2E3150;
+  --gem:#F07AB4; --gem-hi:#F9B9D9; --flag:#3CC184 } }
+:root[data-theme="dark"]{
+  --bg:#15172A; --panel:#1D2036; --panel-2:#23263F; --line:#363A5A;
+  --accent:#9D8DF5; --accent-ink:#120F2B; --accent-soft:#2D2856;
+  --sand:#363B57; --sand-2:#30344F; --rock:#1B1D30; --rock-2:#111223; --crack:#2E3150;
+  --gem:#F07AB4; --gem-hi:#F9B9D9; --flag:#3CC184 }
+/* No classes in the Family Edition: hide the site header's class and teacher buttons */
+.ctn-join, .ctn-bar > .ctn-cta, .ctn-menu > .ctn-cta { display:none !important }
+.ctn-ed-fam{ background:#EFEAFF; color:#2D2470 } .ctn-ed-fam .ctn-ed-badge{ background:#5B4BC4; color:#fff }
+.fam-banner{ margin:14px 0; padding:12px 16px; border-radius:12px; background:var(--accent-soft); color:var(--ink); border:1px solid var(--line); font-size:15px }
+.fam-banner a{ color:var(--accent); font-weight:700 }
+.fam-pic{ font-size:20px; background:var(--accent-soft) !important }
