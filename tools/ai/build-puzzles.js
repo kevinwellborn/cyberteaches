@@ -1,4 +1,4 @@
-// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json, apcspself.json, apcyberself.json, apnetself.json, apcsaself.json and secplusself.json: what the AI hint coach and "Explain in
+// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json, apcspself.json, apcyberself.json, apnetself.json, apcsaself.json, secplusself.json and aixself.json: what the AI hint coach and "Explain in
 // my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
 // functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
@@ -184,10 +184,30 @@ function secplusself() {
   return out;
 }
 
+// AI Explorers self-study course (ai-explorers/, middle school, no coding): the quick checks, sorting and line puzzles in the
+// page's lessons, keyed '<lesson>-<block index>' ('2-7' = Lesson 2, block 7 of L[1].blocks). Paint by numbers and the boss
+// rounds have no AI help. Line puzzle lines are listed A to Z, so the order the student must find is only in the private answer.
+// The Classroom Edition (academy/aiexplorers/) has its own challenges and no AI help; it is not read here.
+function aixself() {
+  const txt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  const page = read('ai-explorers/index.html'), i = page.indexOf('const L = '), j = page.indexOf('L.forEach(l=>l.blocks.push', i);
+  const L = vm.runInNewContext('(' + page.slice(i + 10, j).trim().replace(/;$/, '') + ')');
+  const out = {};
+  L.forEach((l, n) => l.blocks.forEach((b, k) => {
+    const lesson = `Unit 1, Lesson ${n + 1}: ${l.title}`, id = (n + 1) + '-' + k;
+    if (b.t === 'quiz') out[id] = {lesson, type: 'Choose one', title: '', scene: b.code ? 'Pseudocode:\n' + b.code : '', q: txt(b.q), choices: b.o.map(txt), answer: txt(b.o[b.a]), why: txt(b.why)};
+    if (b.t === 'sort') out[id] = {lesson, type: 'Sort each item into a group', title: txt(b.title), scene: '', q: txt(b.task), groups: b.bins.map(txt), items: b.items.map(x => txt(x[0])),
+      answer: b.items.map(x => `${txt(x[0])} -> ${txt(b.bins[x[1]])}`).join('; '), why: txt(b.why)};
+    if (b.t === 'order') out[id] = {lesson, type: 'Put the steps in order', title: txt(b.title), scene: '', q: txt(b.task), items: b.lines.map(txt).slice().sort(),
+      answer: b.lines.map((x, m) => `${m + 1}. ${txt(x)}`).join(' '), why: ''};
+  }));
+  return out;
+}
+
 const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
   'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN'), 'assets/ai/aiolympiad.json': aiolympiad(),
   'assets/ai/apcspself.json': apcspself(), 'assets/ai/apcyberself.json': apcyberself(), 'assets/ai/apnetself.json': apnetself(),
-  'assets/ai/apcsaself.json': apcsaself(), 'assets/ai/secplusself.json': secplusself()};
+  'assets/ai/apcsaself.json': apcsaself(), 'assets/ai/secplusself.json': secplusself(), 'assets/ai/aixself.json': aixself()};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {
   const json = JSON.stringify(d) + '\n', p = path.join(ROOT, f);
