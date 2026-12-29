@@ -86,6 +86,7 @@ const MENU = [
       L('/apcsa/', 'AP CSA (Java)'),
       L('/networking/', 'AP Networking (self-study)'),
       L('/apcybersecurity/', 'AP Cybersecurity (self-study)'),
+      L('/ai-olympiad/', 'AI Olympiad prep (self-study)', 'High school · all 11 units free for now'),
       L('/securityplus/', 'CompTIA Security+', 'For older students'),
     ] },
     { name: 'Family Edition', links: [
@@ -239,7 +240,7 @@ function header(rel, hasMain, hasSkip) {
 
 const FOOTER = [
   ['Classroom courses', [['/academy/apcyber/', 'AP Cybersecurity Classroom Edition'], ['/academy/apcsp/', 'AP CSP Classroom Edition'], ['/academy/apcsa/', 'AP CSA Classroom Edition'], ['/academy/aiolympiad/', 'AI Olympiad Classroom Edition'], ['/academy/digcit/', 'Digital Citizenship Classroom Edition'], ['/academy/aifound/', 'AI Foundations Classroom Edition'], ['/academy/aiexplorers/', 'AI Explorers Classroom Edition'], ['/academy/apnetworking/', 'AP Networking Classroom Edition'], ['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/#compare', 'Classroom or self-study?']]],
-  ['Self-study courses', [['/apcybersecurity/', 'AP Cybersecurity (self-study)'], ['/apcsp/', 'AP CSP (self-study)'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking (self-study)'], ['/securityplus/', 'Security+']]],
+  ['Self-study courses', [['/apcybersecurity/', 'AP Cybersecurity (self-study)'], ['/apcsp/', 'AP CSP (self-study)'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking (self-study)'], ['/ai-olympiad/', 'AI Olympiad prep (self-study)'], ['/securityplus/', 'Security+']]],
   ['Practice', [['/apcybersecurity/exam/', 'AP Cybersecurity exams'], ['/apcsp/exam/', 'AP CSP exam'], ['/apcsa/exam/', 'AP CSA exams'], ['/academy/quiz/', 'Join Quiz Battle'], ['/vocabulary/', 'Vocabulary lists'], ['/learn-cybersecurity/', 'Learn cybersecurity'], ['/learn-to-code/', 'Learn to code']]],
   ['Teachers', [['/academy/teacher.html', 'Teacher Dashboard'], ['/academy/resources/', 'Teacher resources'], ['/teachers/', 'Guide for teachers'], ['/cte/', 'CTE programs and districts'], ['/homeschool/', 'Homeschool']]],
   ['Curriculum', [['/academy/lessons/', 'Block coding curriculum'], ['/academy/python/lessons/', 'Python curriculum'], ['/computer-science-curriculum/', 'Computer science curriculum'], ['/cybersecurity-curriculum/', 'Cybersecurity curriculum'], ['/cte-curriculum/', 'CTE pathway curriculum'], ['/middle-school-coding/', 'Middle school coding'], ['/coding-for-kids/', 'Coding for kids and teens']]],
