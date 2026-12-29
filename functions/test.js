@@ -257,6 +257,14 @@ console.log('help chat checks passed');
   assert(!yh.error && yh.system.includes('AP Cybersecurity self-study course') && yh.messages[0].content.includes('10.0.5.1') && yh.messages[0].content.includes('Right answer (private): ARP poisoning'), 'apcyberself hint');
   const ye = learn.TOOLS.ell.prepare({course: 'apcyberself', level: '3.1-1', lang: 'es'}, ys);
   assert(!ye.error && !ye.messages[0].content.includes('private') && ye.cacheKey.startsWith('cyss:3.1-1:es:'), 'apcyberself ell');
+  // AP Networking self-study practice questions (networking/course/), its own data file
+  const ns = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetself.json'), 'utf8'));
+  assert.strictEqual(h.data('apnetself'), 'apnetself.json');
+  assert(Object.keys(ns).length === 88 && Object.values(ns).every(x => x.lesson && x.q && x.answer && x.choices.length === 4), 'apnetself data');
+  const nh = h.prepare({course: 'apnetself', level: '2.1-1', program: 'Picked: The device got its address from the router normally', result: 'Not quite.'}, ns);
+  assert(!nh.error && nh.system.includes('AP Networking self-study course') && nh.messages[0].content.includes('169.254.37.112') && nh.messages[0].content.includes('Right answer (private): The device could not get an address'), 'apnetself hint');
+  const ne = learn.TOOLS.ell.prepare({course: 'apnetself', level: '2.1-1', lang: 'es'}, ns);
+  assert(!ne.error && !ne.messages[0].content.includes('private') && ne.cacheKey.startsWith('netss:2.1-1:es:'), 'apnetself ell');
   // scenes only these courses use (code, command window) reach the coach
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));
