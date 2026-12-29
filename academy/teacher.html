@@ -62,6 +62,8 @@ h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balanc
 .courseswitch .tab{text-decoration:none;color:var(--ink)}.courseswitch .tab[aria-pressed="true"]{color:var(--bg)}.courseswitch .muted{font-size:14px}
 .btn.small{padding:4px 10px;font-size:14px;border-radius:99px}
 .btn.resbtn{background:#C8302B;border-color:#C8302B;color:#fff}.btn.resbtn:hover{background:#A82420;border-color:#A82420}
+/* Teacher Edition book card (Kevin 2026-12-29): teacher dashboard only, never on student pages. Amazon Associates link + required disclosure. */
+.tebook{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.tebook img{width:130px;height:auto;border-radius:6px;box-shadow:0 4px 14px rgba(0,0,0,.25);flex:none}.tebook .tbtxt{flex:1;min-width:220px}.tebook ul{margin:8px 0 12px;padding-left:20px}.tebook .disc{font-size:13px;margin:10px 0 0}
 .btn.danger{border-color:#c0392b;color:#c0392b}
 .settings{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}.settings>div{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel)}.settings p{margin:4px 0 10px;font-size:14px}
 .newclass{display:flex;gap:8px;flex-wrap:wrap}
@@ -410,12 +412,12 @@ const JUMP_GROUPS=[
   ['setup','Set up',/class setup|course for|difficulty|level|open to students|units open|lessons open|logins|class settings/i],
   ['progress','Progress and grades',/progress|score|review|guide|certificate|final|exam|written|grad|case|badge|mission|medal|project|lab/i],
   ['games','Games',/leaderboard|duel|flag race|quiz battle|capture the flag|ctf|race|tournament/i],
-  ['teach','Teaching tools',/resource|answer key|teacher helper|share a review/i]];
+  ['teach','Teaching tools',/resource|answer key|teacher helper|share a review|teacher.s edition/i]];
 // Extra words teachers might type, matched to a section heading.
 const JUMP_WORDS=[[/lock|unlock|open|close|hide/i,/open to students|units open|lessons open/i],[/password|username|login|sign ?in|card/i,/logins/i],
   [/grade|score|star|csv|export|report/i,/progress|score/i],[/answer|key|solution/i,/answer key/i],[/archive|delete|remove class|rename/i,/class settings/i],
   [/ai|full ?screen|course|assign/i,/class setup/i],[/certificate|print/i,/certificate/i],[/kahoot|quiz/i,/quiz battle|quiz/i],[/plan|slide|classwork|worksheet/i,/resource/i],
-  [/sub plan|practice question/i,/teacher helper/i],[/teacher|approve|request/i,/teacher access|contact list/i]];
+  [/sub plan|practice question/i,/teacher helper/i],[/book|amazon|print(ed)? edition|teacher.?s? edition/i,/teacher.s edition/i],[/teacher|approve|request/i,/teacher access|contact list/i]];
 const jumpTitle=el=>{ const h=el.querySelector('h2'); return h?h.textContent.replace(/\s+/g,' ').trim():'' };
 function jumpSections(){
   const out=[];
@@ -614,6 +616,12 @@ function dashboard(admin){
     <section id="tourneyview" style="margin-top:12px"></section><div id="assignbar"></div><div id="classview"></div><section id="loginsview"></section>
     <section id="resview"><div class="toolbar"><h2>Teacher resources</h2><div class="spacer"></div><a class="btn resbtn" href="resources/">Open Teacher resources</a></div>
       <p class="muted" style="margin:0">Lesson plans, slides to teach each lesson before students start the puzzles, and printable classwork with an answer key.</p></section>
+    <section id="tebookview"><div class="toolbar"><h2>📘 AP Cybersecurity Teacher's Edition (book)</h2></div>
+      <div class="panel tebook"><a href="https://www.amazon.com/dp/B0HVZS94C2?tag=kevinwellborn-20" target="_blank" rel="sponsored noopener"><img src="../img/books/ap-cyber-teacher-edition.webp" alt="Cover of CyberTeaches Guide to AP Cybersecurity, Teacher's Edition, by Kevin Wellborn" width="360" height="465" loading="lazy"></a>
+        <div class="tbtxt"><p style="margin:0"><b>CyberTeaches Guide to AP Cybersecurity, Teacher's Edition</b> by Kevin Wellborn. A printed, full-color companion to this course for your desk.</p>
+          <ul><li>All 5 units and 24 lessons, color-coded to the CED</li><li>Lesson plans and pacing</li><li>Answer keys and scoring guides</li><li>24 workplace scenarios with worked solutions</li></ul>
+          <a class="btn resbtn" href="https://www.amazon.com/dp/B0HVZS94C2?tag=kevinwellborn-20" target="_blank" rel="sponsored noopener">See it on Amazon</a>
+          <p class="muted disc">Optional. Everything on CyberTeaches stays free without the book. As an Amazon Associate, CyberTeaches earns from qualifying purchases.</p></div></div></section>
     <section id="reviewview"></section>
     <section id="keyview"><div class="toolbar"><h2>Answer key</h2><div class="spacer"></div><button class="btn" id="keyBtn" aria-expanded="false">Show answers</button></div>
       <p class="muted" style="margin:0">A 3-star solution for every puzzle, for teachers only. Answers stay hidden until you press Show answers, so it is safe to project this page.</p><div id="keybody"></div></section>
