@@ -52,7 +52,15 @@
     child:null,   // when a child is signed in: {fam, kid, name, pic, data}
     isChildLogin: u => !!(u && u.email && u.email.endsWith(FAMILY_DOMAIN)),
     setWho(kid){ try { if(kid && Fam.parent){ localStorage.setItem(whoKey, JSON.stringify({fam: Fam.child ? Fam.child.fam : Fam.parent.uid, kid})) } else localStorage.removeItem(whoKey) } catch(e){} },
-    kid(){ return Fam.kids().find(k => k.id === kidId) || null },
+    kid(){ if(Fam.child) return {id: Fam.child.kid, name: Fam.child.name, pic: Fam.child.pic}; return Fam.kids().find(k => k.id === kidId) || null },
+    // Rover Family Edition opens for a family with an active plan OR an approved (free) family registration (Kevin 2026-12-29).
+    roverOpen(){ return !!Fam.child || Fam.active() || Fam.approved() },
+    // One child's Rover progress from their kids/{kid} doc: cp.rover (saved since 2026-12-29, also by child logins, whose rules
+    // allow only cp) merged with the older top-level fields (the best stars of both).
+    roverOf(d){ d = d || {}; const r = (d.cp && d.cp.rover) || {}, progress = {...(d.progress || {})};
+      Object.entries(r.progress || {}).forEach(([n, v]) => { if(+v > (+progress[n] || 0)) progress[n] = +v });
+      const vals = Object.values(progress).map(Number).filter(v => v > 0);
+      return {progress, bonus: {...(d.bonus || {}), ...(r.bonus || {})}, programs: d.programs || '{}', stars: vals.reduce((a, b) => a + b, 0), solved: vals.length} },
     pick(id){ try { if(id) localStorage.setItem(kidKey, id); else localStorage.removeItem(kidKey) } catch(e){} },
   };
   const Cloud = window.Cloud = {
@@ -74,13 +82,16 @@
   const emit = () => { listeners.forEach(fn => { try { fn(Cloud) } catch(e){ console.error(e) } }); famListeners.forEach(fn => { try { fn(Fam) } catch(e){ console.error(e) } }) };
 
   // Save one child's progress (debounced by the page) and a small summary the parent page shows.
+  // Saved in kids/{kid}.cp.rover, which a child login may write too; the parent's device also keeps the programs.
   Cloud.save = async ({progress, bonus, programs}) => {
-    if(!Cloud.user || !db || !Fam.parent || !kidId) return;
+    if(!Cloud.user || !db) return;
+    const t = Fam.child ? {fam: Fam.child.fam, kid: Fam.child.kid} : Fam.parent && kidId ? {fam: Fam.parent.uid, kid: kidId} : null; if(!t) return;
     const vals = Object.values(progress || {}).map(Number).filter(v => v > 0);
-    const data = {progress: progress || {}, bonus: bonus || {}, programs: String(programs || '{}').slice(0, 300000),
-      stars: vals.reduce((a, b) => a + b, 0), solved: vals.length, updatedAt: firebase.firestore.FieldValue.serverTimestamp()};
-    await db.collection('families').doc(Fam.parent.uid).collection('kids').doc(kidId).set(data, {merge: true});
-    Cloud.profile = {...Cloud.profile, progress: data.progress, bonus: data.bonus, programs: data.programs};
+    const rover = {progress: progress || {}, bonus: bonus || {}, stars: vals.reduce((a, b) => a + b, 0), solved: vals.length, at: Date.now()};
+    const data = {cp: {rover}, updatedAt: firebase.firestore.FieldValue.serverTimestamp()};
+    if(!Fam.child) data.programs = String(programs || '{}').slice(0, 300000);
+    await db.collection('families').doc(t.fam).collection('kids').doc(t.kid).set(data, {merge: true});
+    Cloud.profile = {...Cloud.profile, progress: rover.progress, bonus: rover.bonus, programs: String(programs || '{}')};
   };
 
   // Parent page helpers
@@ -155,7 +166,7 @@
           Fam.parent = u || null; Fam.doc = null; Fam.child = null; Cloud.user = null; Cloud.profile = null;
           if(!u){ Cloud.ready = Fam.ready = true; emit(); return }
           if(Fam.isChildLogin(u)){
-            // A child signed in: only their own progress doc. Rover Family Edition stays on the parent's device for now.
+            // A child signed in: only their own progress doc (and Rover Family Edition as that child).
             u.getIdTokenResult().then(t => {
               const fam = t.claims.fam, kid = t.claims.kid;
               if(!fam || !kid){ Fam.error = new Error('This login is not set up yet. Ask your parent to make it again.'); Cloud.ready = Fam.ready = true; emit(); return }
@@ -163,6 +174,13 @@
               stopDoc = db.collection('families').doc(fam).collection('kids').doc(kid).onSnapshot(s => {
                 const d = s.exists ? s.data() : {};
                 Fam.child = {fam, kid, name: d.name || u.displayName || 'Student', pic: d.pic || '⭐', data: d};
+                // Rover Family Edition: the child plays as themself (stars kept under their own prefix on this device).
+                if(!Cloud.user){
+                  if(kidId !== kid && document.querySelector('script[src*="/family/rover/levels.js"]')){ Fam.pick(kid); location.reload(); return }
+                  Fam.pick(kid); const r = Fam.roverOf(d);
+                  Cloud.profile = {progress: r.progress, bonus: r.bonus, programs: '{}'};
+                  Cloud.user = {uid: fam + '_' + kid, displayName: Fam.child.name, email: '', pic: Fam.child.pic, family: true};
+                }
                 Cloud.ready = Fam.ready = true; emit();
               }, e => { console.error(e); Fam.error = e; Cloud.ready = Fam.ready = true; emit() });
             }).catch(e => { console.error(e); Fam.error = e; Cloud.ready = Fam.ready = true; emit() });
@@ -171,10 +189,11 @@
           stopDoc = db.collection('families').doc(u.uid).onSnapshot(async s => {
             Fam.doc = s.exists ? s.data() : {kids: []};
             const k = Fam.kid();
-            if(k && Fam.active()){
+            if(k && (Fam.active() || Fam.approved())){
               if(!Cloud.user || Cloud.user.uid !== u.uid + '_' + k.id){
                 let p = null; try { p = await Fam.kidProgress(k.id) } catch(e){ console.error(e) }
-                Cloud.profile = {progress: (p && p.progress) || {}, bonus: (p && p.bonus) || {}, programs: (p && p.programs) || '{}'};
+                const r = Fam.roverOf(p);
+                Cloud.profile = {progress: r.progress, bonus: r.bonus, programs: r.programs};
                 Cloud.user = {uid: u.uid + '_' + k.id, displayName: k.name, email: '', pic: k.pic, family: true};
               }
             } else { Cloud.user = null; Cloud.profile = null }

@@ -149,7 +149,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Choose a level and unlock lessons</b>Pick Easy, Medium or Hard for the class or for one student, and lock lessons until you are ready.</li>
     <li><b>Watch progress live</b>See stars, scores out of 100 and quiz results for every student and every lesson.</li>
   </ol>
-  <p style="margin-top:18px">Homeschool family? Dashboard accounts are for school teachers only. Homeschool students use our free <a href="../homeschool/">self-study courses</a>, with no account needed.</p>
+  <p style="margin-top:18px">Homeschool family? The Teacher Dashboard is for school teachers. Parents use the free <a href="../academy/family/">Family Dashboard</a> instead: make a login for each child, assign courses and see their progress. Or use the <a href="../homeschool/">self-study courses</a> with no account.</p>
   <p>Planning a program? See the <a href="../computer-science-curriculum/">computer science curriculum</a>, the <a href="../cybersecurity-curriculum/">cybersecurity curriculum</a>, <a href="../middle-school-coding/">middle school coding</a> and the <a href="../cte-curriculum/">CTE pathway curriculum</a>.</p>
 </div></section>
 
@@ -358,7 +358,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Want to try coding games too?</b><a href="../academy/">Rover Coding</a> Lessons 1 to 6 and <a href="../academy/python/">Python Quest</a> Unit 1 are free for everyone with no account.</li>
   </ol>
   <p style="margin-top:22px"><a class="btn primary" href="#path">Choose a self-study course</a></p>
-  <p><b>Why is there no parent dashboard?</b> Our classroom courses and the Teacher Dashboard are for teachers we can verify at a school, because the dashboard shows student progress and answer keys. We cannot verify family accounts, so we do not open parent or homeschool dashboard accounts. The self-study courses have all the lessons your student needs.</p>
+  <p><b>Is there a parent dashboard?</b> Yes. The free <a href="../academy/family/">Family Dashboard</a> lets a parent make a login for each child (up to 4), assign self-study courses and see each child's progress. It is free while we test it, through June 30, 2027. Family accounts never get teacher answer keys or the classroom tests; the Teacher Dashboard stays for teachers we can verify at a school.</p>
 </div></section>
 
 <section class="block" id="path"><div class="wrap">
@@ -378,8 +378,8 @@ ${faq ? `<section class="block faq"><div class="wrap">
 </div></section>
 
 <section class="block" id="family"><div class="wrap">
-  <div class="head"><span class="eyebrow">Coming soon</span><h2>Rover Coding Family Edition</h2><p>A paid family plan for kids learning at home: 840 new Rover Coding puzzles that are different from the classroom course, three levels (Starter, Explorer and Expert), up to 4 children on one plan, a parent page that shows each child's progress, and certificates. Lessons 1 to 3 will be free to try. Python Quest Family Edition comes next.</p></div>
-  <p>Until it opens, the free self-study courses above are ready to use today.</p>
+  <div class="head"><span class="eyebrow">New · free family account</span><h2>Rover Coding Family Edition</h2><p>Block coding for kids learning at home: 840 new Rover Coding puzzles that are different from the classroom course, three levels (Starter, Explorer and Expert), an optional placement quiz, up to 4 children per family, a parent page that shows each child's progress, and certificates. Lessons 1 to 3 are free to try with no account. A free family account opens all 28 lessons.</p></div>
+  <p><a href="/academy/family/rover/">Try Rover Coding Family Edition</a> · <a href="/academy/family/rover/placement/">Placement quiz</a> · <a href="/academy/family/">Register your family (free)</a></p>
 </div></section>
 
 <section class="block alt"><div class="wrap">

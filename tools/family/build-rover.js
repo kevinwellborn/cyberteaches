@@ -11,7 +11,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const V = {family:2, levels:1, page:1, css:1};   // bump when that file changes (stale caches broke pages before)
+const V = {family:3, levels:1, page:2, css:1};   // bump when that file changes (stale caches broke pages before)
 const FREE_LAST = 3;   // Lessons 1..3 are free to try
 
 function sub(s, from, to, all){
@@ -26,7 +26,7 @@ const DESC = 'Rover Coding Family Edition: 28 lessons and 840 new block coding p
 const HEAD_ADD = `<base href="/academy/">\n<meta name="robots" content="noindex">\n`;
 const SCRIPTS_BEFORE = `<script src="/academy/family/family.js?v=${V.family}"></script>\n<script src="/academy/family/rover/levels.js?v=${V.levels}"></script>\n`
   + `<script>window.ROVER_LEVEL_NAMES={easy:'Starter',medium:'Explorer',hard:'Expert'};window.ROVER_DEFAULT_LEVEL='easy';</script>\n`;
-const EDITION = `<div class="ctn-ed ctn-ed-fam"><div class="ctn-ed-in"><span class="ctn-ed-badge">Family Edition</span><span class="ctn-ed-txt"><b>Rover Coding</b>: the at-home edition with its own puzzles. One Family plan covers up to 4 children.</span><a class="ctn-ed-cmp" href="/academy/family/">Parent page</a></div></div>`;
+const EDITION = `<div class="ctn-ed ctn-ed-fam"><div class="ctn-ed-in"><span class="ctn-ed-badge">Family Edition</span><span class="ctn-ed-txt"><b>Rover Coding</b>: the at-home edition with its own puzzles. A free family account covers up to 4 children.</span><a class="ctn-ed-cmp" href="/academy/family/">Parent page</a></div></div>`;
 
 function common(s){
   s = sub(s, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + HEAD_ADD);
@@ -67,8 +67,8 @@ function game(){
   s = s.replace(/\n *\$\{Cloud&&Cloud\.user&&Cloud\.profile&&Cloud\.profile\.classCode\?'<a class="btn" href="#duel"[^\n]*/, '');
   s = s.replace(/\n *\$\{classTourney&&Cloud&&Cloud\.user\?`<a class="btn primary" href="#tourney"[^\n]*/, '');
   s = sub(s, "\n    REVIEWS.filter(r=>r.after===u.n).forEach(r=>reviewCards(r).forEach(c=>units.appendChild(c)));", '');
-  s = sub(s, "guestU?'Sign in to unlock'", "guestU?'Family plan'");
-  s = sub(s, "card.title='Sign in to unlock'", "card.title='Part of the Family plan'");
+  s = sub(s, "guestU?'Sign in to unlock'", "guestU?'Free family account'");
+  s = sub(s, "card.title='Sign in to unlock'", "card.title='Opens with a free family account'");
   s = subRe(s, /const foot=h\('div','foot', Cloud \? '<span>[^']*<\/span>' : '<span>Progress is saved in this browser\.<\/span>'\)/,
     "const foot=h('div','foot', '<span>Each child\\'s stars save to your family account. <a href=\"/academy/family/\">Parent page</a></span>')");
   // AI hint coach: the family puzzles have their own data file (assets/ai/roverfam.json)
