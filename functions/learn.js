@@ -175,9 +175,13 @@ const CLASSROOM = {apcyber: {name: 'AP Cybersecurity Classroom Edition', subject
   // AP Networking self-study course (networking/course/): its own practice questions (assets/ai/apnetself.json)
   apnetself: {name: 'AP Networking self-study course', subject: 'networking'},
   // AP CSA self-study course (apcsa/): its own practice questions (assets/ai/apcsaself.json), Java code in the scene
-  apcsaself: {name: 'AP Computer Science A self-study course', subject: 'Java programming'}};
+  apcsaself: {name: 'AP Computer Science A self-study course', subject: 'Java programming'},
+  // CompTIA Security+ self-study course (securityplus/): its own practice questions (assets/ai/secplusself.json); older students and adults
+  secplusself: {name: 'CompTIA Security+ self-study course', subject: 'security', who: 'high school students and adults'}};
 const isClassroom = c => Object.prototype.hasOwnProperty.call(CLASSROOM, String(c || ''));
-const forCourse = (rules, c) => rules.replace(/\{COURSE\}/g, CLASSROOM[c].name).replace(/\{SUBJECT\}/g, CLASSROOM[c].subject);
+// who: a course for other learners than grades 6 to 12 (Security+ is for older students and adults) says so in the rules
+const forCourse = (rules, c) => rules.replace(/\{COURSE\}/g, CLASSROOM[c].name).replace(/\{SUBJECT\}/g, CLASSROOM[c].subject)
+  .replace(/students in grades 6 to 12/g, CLASSROOM[c].who || 'students in grades 6 to 12');
 const CY_HINT_RULES = `You are the friendly AI coach in the {COURSE} on CyberTeaches, for students in grades 6 to 12. Many are English learners. A student is working on a challenge (multiple choice, sorting, ordering, spotting clues or typing an answer) and pressed "Ask the AI coach". You see the challenge, the right answer, what the student has picked or typed so far and the last message they got.
 
 Your job: give ONE short hint (at most 2 short sentences, under 45 words) that helps the student think it through themselves.
@@ -302,7 +306,7 @@ const ell = {
     if (!lv) return {error: 'This puzzle can not be explained yet.'};
     if (!Object.prototype.hasOwnProperty.call(LANGS, lang)) return {error: 'Please pick a language from the list.'};
     if (isClassroom(body.course)) {
-      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn', apcspself: 'cspss', apcyberself: 'cyss', apnetself: 'netss', apcsaself: 'csass'}[body.course];
+      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn', apcspself: 'cspss', apcyberself: 'cyss', apnetself: 'netss', apcsaself: 'csass', secplusself: 'spss'}[body.course];
       return {system: forCourse(CY_ELL_RULES, body.course), lang, cacheKey: pre + ':' + id + ':' + lang + ':' + JSON.stringify(lv),
         messages: [{role: 'user', content: `<challenge>\n${cyChallenge(lv, false, body.course)}</challenge>\n\nExplain this challenge in ${LANGS[lang]}.`}],
         schema: ELL_SCHEMA};

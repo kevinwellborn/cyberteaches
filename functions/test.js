@@ -273,6 +273,14 @@ console.log('help chat checks passed');
   assert(!sah.error && sah.system.includes('AP Computer Science A self-study course') && sah.messages[0].content.includes('i += 3') && sah.messages[0].content.includes('Right answer (private): 2 5 8'), 'apcsaself hint');
   const sae = learn.TOOLS.ell.prepare({course: 'apcsaself', level: '2.8-1', lang: 'es'}, as);
   assert(!sae.error && !sae.messages[0].content.includes('private') && sae.cacheKey.startsWith('csass:2.8-1:es:'), 'apcsaself ell');
+  // CompTIA Security+ self-study practice questions (securityplus/), its own data file; the scenario reaches the coach as the scene
+  const sp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'secplusself.json'), 'utf8'));
+  assert.strictEqual(h.data('secplusself'), 'secplusself.json');
+  assert(Object.keys(sp).length === 116 && Object.values(sp).every(x => x.lesson && x.q && x.answer && x.choices.length === 4), 'secplusself data');
+  const sph = h.prepare({course: 'secplusself', level: '1.1-1', program: 'Picked: Detective', result: 'Not quite.'}, sp);
+  assert(!sph.error && sph.system.includes('CompTIA Security+ self-study course') && sph.system.includes('high school students and adults') && !sph.system.includes('grades 6 to 12') && sph.messages[0].content.includes('monitored by cameras') && sph.messages[0].content.includes('Right answer (private): Deterrent'), 'secplusself hint');
+  const spe = learn.TOOLS.ell.prepare({course: 'secplusself', level: '1.1-1', lang: 'es'}, sp);
+  assert(!spe.error && spe.system.includes('high school students and adults') && !spe.messages[0].content.includes('private') && spe.cacheKey.startsWith('spss:1.1-1:es:'), 'secplusself ell');
   // scenes only these courses use (code, command window) reach the coach
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));
