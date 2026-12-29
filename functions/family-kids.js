@@ -11,11 +11,16 @@
 //    parent editing nicknames can't lose a login.
 //  - Each child account carries custom claims {fam: parentUid, kid: kidId}, which firestore.rules use so the child can
 //    read and save only their own progress (families/{parentUid}/kids/{kidId}).
-// Called by academy/family/family.js (Family.makeLogin, Family.resetLogin, Family.removeLogin).
+//  - Action 'verify' (Dec 29): emails the parent's confirmation link through the CyberTeaches mailer (Kevin's Gmail,
+//    "CyberTeaches"), because Firebase's own email ("Verify your email for project-...") went to spam in testing.
+//    Limited: one email a minute, VERIFY_PER_DAY a day (families/{uid}.verifySent, written only here).
+// Called by academy/family/family.js (Family.makeLogin, Family.resetLogin, Family.removeLogin, Family.sendVerify).
 const FAMILY_DOMAIN = '@family.cyberteaches.com';   // same as FAMILY_DOMAIN in academy/family/family.js
 const MAX_KIDS = 6;
 const AUTO_MAX_KIDS = 4;                              // Kevin 2026-12-29: at most 4 children per family (the form offers 1 to 4); Kevin can raise one family to 6 on the Admin panel
+const FAMILY_URL = 'https://cyberteaches.com/academy/family/';
 const FREE_UNTIL = '2027-06-30';                      // free access end shown to parents (nothing locks or charges yet); same as FAMILY_FREE_UNTIL in academy/teacher.html                                   // the most children one family can have (Kevin can set 1 to 6)
+const VERIFY_GAP_MS = 60 * 1000, VERIFY_PER_DAY = 5;  // confirmation emails: at most one a minute, five a day
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // no 0/O or 1/I, so a child can read the code aloud
 
 const loginEmail = (code, username) => (String(username) + '.' + String(code) + FAMILY_DOMAIN).toLowerCase();
@@ -33,7 +38,7 @@ function allowedKids(fam) {
 // Checks the request body. Returns {action, kidId, username, password} or {error}.
 function parse(body) {
   const b = body || {}, action = String(b.action || '');
-  if (action === 'approve') return {action};
+  if (action === 'approve' || action === 'verify') return {action};
   if (!['create', 'reset', 'remove'].includes(action)) return {error: 'bad action'};
   const kidId = String(b.kidId || '');
   if (!okKidId(kidId)) return {error: 'bad child'};
@@ -43,9 +48,18 @@ function parse(body) {
   return {action, kidId, username: action === 'create' ? username : undefined, password: action === 'remove' ? undefined : b.password};
 }
 
-// deps: {getAuth, getFirestore, FieldValue, logger, cors}
+// May this parent get another confirmation email now? sent = families/{uid}.verifySent {at (ms), day, n}.
+function verifyAllowed(sent, now) {
+  const s = sent || {}, day = new Date(now).toISOString().slice(0, 10);
+  if (s.at && now - Number(s.at) < VERIFY_GAP_MS) return {ok: false, why: 'wait'};
+  const n = s.day === day ? Number(s.n) || 0 : 0;
+  if (n >= VERIFY_PER_DAY) return {ok: false, why: 'day'};
+  return {ok: true, next: {at: now, day, n: n + 1}};
+}
+
+// deps: {getAuth, getFirestore, FieldValue, logger, cors, send, verifyNote}
 function makeFamilyKids(deps) {
-  const {getAuth, getFirestore, FieldValue, logger, cors} = deps;
+  const {getAuth, getFirestore, FieldValue, logger, cors, send, verifyNote} = deps;
   const fail = {error: 'That did not work. Please try again in a minute.'};
 
   // The family's sign-in code, made once. familyCodes/{code} -> {uid} keeps codes unique (only this file reads it).
@@ -82,6 +96,19 @@ function makeFamilyKids(deps) {
         await famRef.update({'access.status': 'approved', 'access.maxKids': Math.max(1, Math.min(MAX_KIDS, Number(a.kids) || 1)),
           'access.until': FREE_UNTIL, 'access.auto': true, 'access.decidedAt': FieldValue.serverTimestamp()});
         return res.json({ok: true, status: 'approved'});
+      }
+      if (p.action === 'verify') {
+        if (caller.email_verified) return res.json({ok: true, verified: true});
+        const a = fam.access || {};
+        if (!a.status) return res.status(400).json({error: 'Please register your family first.'});
+        const email = String(caller.email || '');
+        if (!email) return res.status(400).json(fail);
+        const ok = verifyAllowed(fam.verifySent, Date.now());
+        if (!ok.ok) return res.status(429).json({error: ok.why === 'wait' ? 'We just sent it. Please wait a minute, and check your spam or junk folder.' : 'We sent several emails today. Please check your spam or junk folder, or email us.'});
+        await famRef.set({verifySent: ok.next}, {merge: true});
+        const link = await getAuth().generateEmailVerificationLink(email, {url: FAMILY_URL});
+        await send(email, verifyNote(link, a));
+        return res.json({ok: true, sent: true});
       }
       const kids = Array.isArray(fam.kids) ? fam.kids : [];
       const kid = kids.find(k => k && k.id === p.kidId);
@@ -127,4 +154,4 @@ function makeFamilyKids(deps) {
   return {handle};
 }
 
-module.exports = {AUTO_MAX_KIDS, FREE_UNTIL, makeFamilyKids, parse, allowedKids, loginEmail, okUsername, okPassword, FAMILY_DOMAIN, MAX_KIDS};
+module.exports = {verifyAllowed, VERIFY_PER_DAY, AUTO_MAX_KIDS, FREE_UNTIL, makeFamilyKids, parse, allowedKids, loginEmail, okUsername, okPassword, FAMILY_DOMAIN, MAX_KIDS};

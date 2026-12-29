@@ -45,6 +45,7 @@ ol.steps{margin:8px 0 0;padding-left:22px} ol.steps li{margin:8px 0}
 .course label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
 table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} table.units td,table.units th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left} table.units th{color:var(--muted);font-weight:600}
 .pw{font:700 18px ui-monospace,Menlo,monospace;background:#FFF4D6;border-radius:8px;padding:2px 8px}
+.fld{display:grid;gap:4px} .fld .err{color:#b91c1c;font-size:14px;font-weight:600} .fld .err:empty{display:none} .fld.bad input:not([type=checkbox]),.fld.bad select,.fld.bad .checks{border-color:#dc2626;outline:2px solid #fecaca} .fld.bad .checks{border:1.5px solid #dc2626;border-radius:10px;padding:6px 8px}
 .form textarea{font:16px var(--f-body);padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);min-height:80px}
 .checks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px} .checks label{display:flex;gap:5px;align-items:center}
 @media (max-width:820px){ .hero,.grid3,.grid2{grid-template-columns:1fr} }
@@ -178,7 +179,7 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
   $('#google').onclick = () => F.signInGoogle().catch(fail);
   const creds = () => [$('#email').value.trim(), $('#pass').value];
   $('#signin').onclick = () => F.signInEmail(...creds()).catch(fail);
-  $('#signup').onclick = () => { const [e, p] = creds(); if(p.length < 8) return note('Please use a password with 8 or more characters.', 'bad'); F.signUpEmail(e, p).then(() => F.sendVerify()).catch(fail) };
+  $('#signup').onclick = () => { const [e, p] = creds(); if(p.length < 8) return note('Please use a password with 8 or more characters.', 'bad'); F.signUpEmail(e, p).catch(fail) };
   $('#forgot').onclick = () => { const e = $('#email').value.trim(); if(!e) return note('Type your email first, then press Forgot password.', 'bad'); F.resetPassword(e).then(() => note('Check your email for a link to set a new password.', 'good')).catch(fail) };
 
   // Course size for the progress bars (the Family Edition puzzles are not loaded here, so use the lesson count)
@@ -255,22 +256,37 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     const out = ` <button class="btn small" id="out2" type="button">Sign out</button>`;
     if(!a){
       box.innerHTML = `<h2>Register your family</h2><p><b>Free through June 30, 2027.</b> A paid subscription may be needed after that, and we'll tell you well before. Confirm your email (<b>${esc(F.parent.email || '')}</b>) and your family is approved right away.</p>
-        <form class="form" id="regForm" style="max-width:560px">
-          <input id="rName" maxlength="80" placeholder="Your name (parent or guardian)" required>
-          <label>How many children will use it? <select id="rKids">${[1,2,3,4].map(n => `<option>${n}</option>`).join('')}</select> <span style="font-size:14px;color:var(--muted)">More than 4? <a href="/about/?topic=general#contact" target="_blank">Contact us</a>.</span></label>
-          <div>Their grades:<div class="checks">${GRADES.map(g => `<label><input type="checkbox" value="${g}">${g === 'Adult' ? 'Adult' : 'Grade ' + g}</label>`).join('')}</div></div>
-          <div>Which courses interest you? <span style="color:var(--muted);font-size:14px">(AI Olympiad is ready now; tell us what to add next)</span><div class="checks" id="rInt">${INTERESTS.map(([k, n]) => `<label><input type="checkbox" value="${k}"${k === 'aiolympiad' ? ' checked' : ''}>${esc(n)}</label>`).join('')}</div></div>
-          <input id="rState" maxlength="40" placeholder="State (or country, outside the US)">
-          <textarea id="rNote" maxlength="1000" placeholder="Anything else? For example: homeschool, after school, which course you want"></textarea>
-          <label style="font-size:15px"><input type="checkbox" id="rAgree"> I am the parent or legal guardian of these children, and I agree to the <a href="/terms/" target="_blank">terms</a> and <a href="/privacy/" target="_blank">privacy policy</a>.</label>
-          <div><button class="btn primary" type="submit">Send for approval</button>${out}</div>
+        <form class="form" id="regForm" style="max-width:560px" novalidate>
+          <p style="margin:0;font-size:14px;color:var(--muted)">Every part is needed except the last box.</p>
+          <div class="fld" data-f="name"><label for="rName">Your name (parent or guardian)</label><input id="rName" maxlength="80" autocomplete="name"><small class="err"></small></div>
+          <div class="fld" data-f="kids"><label for="rKids">How many children will use it?</label> <select id="rKids"><option value="">Choose</option>${[1,2,3,4].map(n => `<option>${n}</option>`).join('')}</select> <span style="font-size:14px;color:var(--muted)">More than 4? <a href="/about/?topic=general#contact" target="_blank">Contact us</a>.</span><small class="err"></small></div>
+          <div class="fld" data-f="grades">Their grades (pick all that apply):<div class="checks" id="rGr">${GRADES.map(g => `<label><input type="checkbox" value="${g}">${g === 'Adult' ? 'Adult' : 'Grade ' + g}</label>`).join('')}</div><small class="err"></small></div>
+          <div class="fld" data-f="interests">Which courses interest you? Pick at least one. <span style="color:var(--muted);font-size:14px">(AI Olympiad is ready now; the others tell us what to add next)</span><div class="checks" id="rInt">${INTERESTS.map(([k, n]) => `<label><input type="checkbox" value="${k}">${esc(n)}</label>`).join('')}</div><small class="err"></small></div>
+          <div class="fld" data-f="state"><label for="rState">State (or country, outside the US)</label><input id="rState" maxlength="40" autocomplete="address-level1"><small class="err"></small></div>
+          <div class="fld"><label for="rNote">Anything else? <span style="color:var(--muted)">(optional)</span></label><textarea id="rNote" maxlength="1000" placeholder="For example: homeschool, after school, which course you want"></textarea></div>
+          <div class="fld" data-f="agree"><label style="font-size:15px"><input type="checkbox" id="rAgree"> I am the parent or legal guardian of these children, and I agree to the <a href="/terms/" target="_blank">terms</a> and <a href="/privacy/" target="_blank">privacy policy</a>.</label><small class="err"></small></div>
+          <div><button class="btn primary" type="submit">Register my family</button>${out}</div>
         </form>`;
-      $('#regForm').onsubmit = async e => {
-        e.preventDefault();
-        const name = $('#rName').value.trim(); if(!name) return note('Please type your name.', 'bad');
-        if(!$('#rAgree').checked) return note('Please tick the box to confirm you are the parent or guardian.', 'bad');
+      const form = $('#regForm');
+      const vals = () => ({name: $('#rName').value.trim(), kids: $('#rKids').value, grades: [...form.querySelectorAll('#rGr input:checked')].map(x => x.value),
+        interests: [...form.querySelectorAll('#rInt input:checked')].map(x => x.value), state: $('#rState').value.trim(), note: $('#rNote').value, agree: $('#rAgree').checked});
+      // Every part is required except the note (Kevin 2026-12-29). Each missing part says so right under it.
+      const MISSING = {name: 'Please type your name.', kids: 'Please choose how many children will use it.', grades: 'Please pick at least one grade.',
+        interests: 'Please pick at least one course.', state: 'Please type your state (or country).', agree: 'Please tick this box to confirm you are the parent or guardian.'};
+      const check = v => Object.keys(MISSING).filter(k => Array.isArray(v[k]) ? !v[k].length : !v[k]);
+      const show = miss => form.querySelectorAll('.fld[data-f]').forEach(f => { const bad = miss.includes(f.dataset.f); f.classList.toggle('bad', bad); f.querySelector('.err').textContent = bad ? MISSING[f.dataset.f] : '' });
+      let touched = false;
+      form.addEventListener('input', () => { if(touched) show(check(vals())) });
+      form.addEventListener('change', () => { if(touched) show(check(vals())) });
+      form.onsubmit = async e => {
+        e.preventDefault(); touched = true;
+        const v = vals(), miss = check(v); show(miss);
+        if(miss.length){ note(miss.length === 1 ? 'One part is missing. It is marked in red.' : `${miss.length} parts are missing. They are marked in red.`, 'bad');
+          const f = form.querySelector(`.fld[data-f="${miss[0]}"]`); f.scrollIntoView({behavior: 'smooth', block: 'center'}); const i = f.querySelector('input,select'); if(i) i.focus({preventScroll: true}); return }
         e.target.querySelector('button[type=submit]').disabled = true;
-        try { await F.register({name, kids: $('#rKids').value, grades: [...box.querySelectorAll('.checks:not(#rInt) input:checked')].map(x => x.value), interests: [...box.querySelectorAll('#rInt input:checked')].map(x => x.value), state: $('#rState').value, note: $('#rNote').value}); note('Thanks! Your family is registered.', 'good'); tryApprove() }
+        try { await F.register(v); note('Thanks! Your family is registered.', 'good');
+          // Email sign-ups get their confirmation link now (Google accounts are already confirmed).
+          if(!F.parent.emailVerified) F.sendVerify().catch(x => console.error(x)); tryApprove() }
         catch(x){ e.target.querySelector('button[type=submit]').disabled = false; fail(x) }
       };
     } else if(a.status === 'pending' && (+a.kids || 1) <= 4 && !F.parent.emailVerified){

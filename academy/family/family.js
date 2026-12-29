@@ -104,7 +104,13 @@
   // Automatic approval (functions/family-kids.js): approved once the email is confirmed.
   Fam.autoApprove = async () => { if(Fam.parent && !Fam.parent.emailVerified){ await Fam.parent.reload().catch(() => {}); Fam.parent = auth.currentUser }
     await Fam.parent.getIdToken(true); return Fam.call('familyKid', {action: 'approve'}) };
-  Fam.sendVerify = () => Fam.parent.sendEmailVerification({url: location.origin + '/academy/family/'});
+  // The confirmation link comes from CyberTeaches' own mailer (Firebase's default email went to spam). If that function
+  // isn't deployed yet (404), fall back to Firebase's email. A "wait a minute" answer is shown to the parent.
+  Fam.sendVerify = async () => {
+    try { return await Fam.call('familyKid', {action: 'verify'}) }
+    catch(e){ if(/wait a minute|several emails|register your family/i.test(e.message)) throw e;
+      return Fam.parent.sendEmailVerification({url: location.origin + '/academy/family/'}) }
+  };
   Fam.makeLogin = (kidId, username, password) => Fam.call('familyKid', {action: 'create', kidId, username, password});
   Fam.resetLogin = (kidId, password) => Fam.call('familyKid', {action: 'reset', kidId, password});
   Fam.removeLogin = kidId => Fam.call('familyKid', {action: 'remove', kidId});

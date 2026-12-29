@@ -15,7 +15,7 @@ const nodemailer = require('nodemailer');
 const {initializeApp} = require('firebase-admin/app');
 const {getFirestore} = require('firebase-admin/firestore');
 const {getAuth} = require('firebase-admin/auth');
-const {requestAlert, receivedNote, approvedNote, justApproved, pilotAlert, familyAlert, familyApprovedNote, familyJustRequested, familyJustApproved} = require('./emails');
+const {requestAlert, receivedNote, approvedNote, justApproved, pilotAlert, familyAlert, familyApprovedNote, familyVerifyNote, familyJustRequested, familyJustApproved} = require('./emails');
 const {checkSite} = require('./site-check');
 initializeApp();
 
@@ -453,5 +453,5 @@ exports.familyAccessEmails = onDocumentWritten({...opts, document: 'families/{ui
     if (to) await send(to, familyApprovedNote(after.access));
   }
 });
-const familyKids = require('./family-kids').makeFamilyKids({getAuth, getFirestore, FieldValue, logger, cors});
-exports.familyKid = onRequest({region: 'us-central1', maxInstances: 2, concurrency: 20, memory: '256MiB', timeoutSeconds: 60}, familyKids.handle);
+const familyKids = require('./family-kids').makeFamilyKids({getAuth, getFirestore, FieldValue, logger, cors, send, verifyNote: familyVerifyNote});
+exports.familyKid = onRequest({region: 'us-central1', secrets: [GMAIL_APP_PASSWORD], maxInstances: 2, concurrency: 20, memory: '256MiB', timeoutSeconds: 60}, familyKids.handle);

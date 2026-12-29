@@ -69,6 +69,15 @@ const F = fam.makeFamily({
 {
   const fk = require('./family-kids');
   assert.deepStrictEqual(fk.parse({action: 'approve'}), {action: 'approve'});
+  assert.deepStrictEqual(fk.parse({action: 'verify'}), {action: 'verify'});
+  { const t0 = Date.parse('2026-12-29T20:00:00Z');
+    let r = fk.verifyAllowed(null, t0); assert(r.ok && r.next.n === 1);
+    assert.strictEqual(fk.verifyAllowed(r.next, t0 + 30000).why, 'wait');            // one a minute
+    let s = r.next; for (let i = 1; i < fk.VERIFY_PER_DAY; i++) { const x = fk.verifyAllowed(s, t0 + i * 61000); assert(x.ok); s = x.next; }
+    assert.strictEqual(fk.verifyAllowed(s, t0 + 9 * 61000).why, 'day');               // five a day
+    assert(fk.verifyAllowed(s, Date.parse('2026-12-30T20:00:00Z')).ok);               // next day is fine
+    const m = require('./emails').familyVerifyNote('https://x.test/a?b=1&c=2', {name: 'Sam\nBcc: x'});
+    assert(/CyberTeaches/.test(m.subject) && m.html.includes('b=1&amp;c=2') && m.text.includes('https://x.test/a?b=1&c=2') && !/\n/.test(m.text.split('\n')[0].slice(3))); }
   assert(fk.parse({action: 'create', kidId: 'abc123', username: 'Sam_1', password: 'rocket42'}).username === 'sam_1');
   assert(fk.parse({action: 'create', kidId: 'abc123', username: 'sam smith', password: 'rocket42'}).error);
   assert(fk.parse({action: 'create', kidId: 'abc123', username: 'sam', password: ' short'}).error);
