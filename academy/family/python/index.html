@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Python Quest Family Edition: Learn Python at Home | CyberTeaches</title>
+<meta name="description" content="Python Quest Family Edition: 21 lessons and 660 new Python levels in three levels (Starter, Explorer, Expert) for kids and teens learning at home, with ranks and certificates for each child.">
+<link rel="canonical" href="https://cyberteaches.com/academy/family/python/">
+<meta property="og:title" content="Python Quest Family Edition: Learn Python at Home | CyberTeaches">
+<meta property="og:description" content="Python Quest Family Edition: 21 lessons and 660 new Python levels in three levels (Starter, Explorer, Expert) for kids and teens learning at home, with ranks and certificates for each child.">
+<meta property="og:image" content="https://cyberteaches.com/yt-banner.jpg">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<style>
+:root{
+  --bg:#EEF1EC; --panel:#FFFFFF; --panel-2:#F6F8F4; --ink:#1C292C; --muted:#5C6B6B; --line:#D5DCD4;
+  --accent:#1F8A5B; --accent-ink:#FFFFFF; --accent-soft:#D7EFE2; --jungle:#123A2B; --jungle-2:#1F5A40; --gold:#E9B21B;
+  --good:#2E9363; --bad:#C8402F; --warn:#B7791F;
+  --code-bg:#0F1F19; --code-ink:#E4EFE9; --code-kw:#FF9F5A; --code-hero:#6FD3A0; --code-num:#F2C14A; --code-str:#9FD7FF; --code-com:#7C978A; --code-line:#5D7A6C;
+  --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#111917; --panel:#1A2420; --panel-2:#202C27; --ink:#E6EEEC; --muted:#9AABA9; --line:#33403B;
+  --accent:#45C38A; --accent-ink:#08170F; --accent-soft:#1C3A2D; --good:#4CC28A; --bad:#EF6B57; --warn:#E3A73C; color-scheme:dark }
+}
+:root[data-theme="dark"]{
+  --bg:#111917; --panel:#1A2420; --panel-2:#202C27; --ink:#E6EEEC; --muted:#9AABA9; --line:#33403B;
+  --accent:#45C38A; --accent-ink:#08170F; --accent-soft:#1C3A2D; --good:#4CC28A; --bad:#EF6B57; --warn:#E3A73C; color-scheme:dark }
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--accent)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px}
+.crumb{color:var(--muted);font-size:14px}
+.crumb a{color:var(--muted)}
+.spacer{flex:1}
+.who{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.btn{border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:8px 14px;font-weight:700;display:inline-flex;gap:6px;align-items:center;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{padding:5px 10px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+.iconbtn{border:2px solid var(--line);background:var(--panel);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;font-size:17px}
+
+/* home */
+.hero-band{background:linear-gradient(135deg,var(--jungle),var(--jungle-2));color:#F2F7EE;border-radius:22px;padding:26px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center;overflow:hidden;position:relative}
+.hero-band h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+.hero-band h1 small{display:block;font-size:.45em;color:#B9E6C9;font-weight:600;margin-top:6px}
+.hero-band p{color:#D9EADF;max-width:52ch}
+.hero-band .btn.primary{background:var(--gold);border-color:var(--gold);color:#2A1E00;font-size:18px;padding:11px 20px}
+.hero-band canvas{width:100%;height:auto;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.sample{font-family:var(--f-mono);background:rgba(0,0,0,.28);border-radius:10px;padding:10px 14px;font-size:14px;margin:14px 0;color:#E4EFE9;white-space:pre;overflow-x:auto}
+.sample .h{color:#6FD3A0}.sample .n{color:#F2C14A}.sample .c{color:#8FB09F}
+.lessons{display:flex;flex-direction:column;gap:14px;margin:22px 0 40px}
+.gear{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 40px}
+.gear h2{margin:0 0 4px}.gear .sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+.gear-row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.gitem{display:flex;flex-direction:column;align-items:center;gap:4px;width:112px;padding:8px;border:2px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer;font:inherit;color:inherit}
+.gitem.on{border-color:var(--good);box-shadow:0 0 0 3px rgba(46,147,99,.25)}
+.gitem[disabled]{opacity:.55;cursor:default}
+.gitem canvas{width:56px;height:75px;background:#1F4B36;border-radius:10px}
+.gitem b{font-size:13px}.gitem small{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.unit-head{display:flex;align-items:center;gap:10px;margin:18px 0 -4px;font-family:var(--f-display);font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.unit-head .ub{color:#fff;border-radius:999px;padding:4px 12px;font-size:13px}
+.unit-head .line{flex:1;height:2px;background:var(--line)}
+.pyrank{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin:18px 0}
+.pyrank .ricon{font-size:34px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#F2C14A,#E08A1E);flex:none}
+.pyrank .rk{flex:1;min-width:220px}.pyrank .rk h2{margin:2px 0 6px;font-size:21px}.pyrank .lbl{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pyrank .bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:4px}.pyrank .bar i{display:block;height:100%;background:linear-gradient(90deg,#F2C14A,#E08A1E)}
+.pyrank .pts{font-family:var(--f-display);font-weight:800;font-size:26px;color:#B7791F}
+.lbtabs{display:flex;gap:8px;margin:4px 0 10px}.lbtabs button{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;color:inherit}.lbtabs button.on{border-color:var(--good);background:rgba(46,147,99,.12)}
+.lbwrap{max-height:52vh;overflow:auto;text-align:left}
+/* ---------- Python Duel ---------- */
+.duel-lobby{max-width:640px;margin:24px auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px}
+.duel-lobby h1{font-size:clamp(26px,4vw,38px);margin:6px 0 12px}
+.duel-lobby .lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.duel-tro{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border-radius:14px;padding:12px 16px}
+.duel-tro span{display:flex;flex-direction:column;font-weight:700}
+.duel-tro small{font-weight:400;color:var(--muted)}
+.duel-big{font-family:var(--f-display);font-size:34px!important;font-weight:800;flex-direction:row!important}
+.duel-list{padding-left:20px;line-height:1.5}
+.duel-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.duel-err{color:var(--bad);font-weight:700;min-height:1em}
+.duel-spin{width:46px;height:46px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--accent);animation:dspin 1s linear infinite;margin:10px 0}
+@keyframes dspin{to{transform:rotate(360deg)}}
+.duel-sol{font-family:var(--f-mono);background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;font-size:14px;overflow:auto}
+.duelbar{background:var(--panel);border:2px solid var(--accent);border-radius:16px;padding:12px 16px;margin:12px 0 0}
+.duel-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.duel-head .who2{flex:1;min-width:200px}
+.duel-opp,.duel-best{margin:4px 0 0}
+.duel-clock{font-family:var(--f-mono);font-size:clamp(28px,5vw,44px);font-weight:600;border:3px solid var(--accent);border-radius:14px;padding:2px 14px;font-variant-numeric:tabular-nums}
+.duel-clock.low{border-color:var(--bad);color:var(--bad)}
+.duel-donetext{margin:8px 0 0;font-weight:700}
+#play.frozen .code-area,#play.frozen #runBtn,#play.frozen #startOverBtn,#play.frozen .cmds{opacity:.5;pointer-events:none}
+#duelModal .modal{text-align:left}
+.lb{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.lb th,.lb td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}.lb th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.lb td.n,.lb th.n{text-align:right}.lb tr.me td{background:rgba(46,147,99,.14);font-weight:700}.lb small{display:block;color:var(--muted);font-weight:400}
+.quest{background:linear-gradient(135deg,#10251C,#1F4B36);color:#EAF4EE;border-radius:18px;padding:16px 18px;margin:0 0 18px;display:grid;grid-template-columns:1fr 260px;gap:16px;align-items:center}
+.quest h2{margin:0 0 4px;font-size:21px;color:#fff}.quest p{margin:0 0 10px;font-size:14px;color:#CFE0D6}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.qdoor{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:92px;padding:8px 10px;border-radius:14px;border:2px dashed rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer;text-align:center}
+.qdoor .ic{font-size:26px;line-height:1.1;filter:grayscale(1) opacity(.55)}.qdoor.got{border-style:solid;border-color:#F2C14A;background:rgba(242,193,74,.14)}.qdoor.got .ic{filter:none;animation:qbob 2.4s ease-in-out infinite}
+.qdoor b{font-size:13px}.qdoor small{font-size:11px;color:#B7CCC0;line-height:1.2}.qdoor[disabled]{cursor:default}
+.qarrow{align-self:center;color:#8FB5A2;font-size:18px}
+@keyframes qbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.quest canvas{width:100%;border-radius:12px;background:#0E2A22;cursor:pointer}
+@media (max-width:760px){.quest{grid-template-columns:1fr}}
+.story-list{list-style:none;padding:0;margin:10px 0;text-align:left}.story-list li{padding:6px 10px;border-radius:10px;margin:4px 0;background:rgba(127,127,127,.12)}
+.story-list li.got{background:rgba(46,147,99,.15)}
+.lesson{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:16px 18px}
+.lesson-head{display:flex;gap:14px;align-items:center}
+.lesson-num{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;color:#fff;font-family:var(--f-display);font-weight:800;font-size:15px;flex:none}
+.lesson h2{font-size:21px}
+.lesson .topic{color:var(--muted);font-size:14px;font-family:var(--f-mono)}
+.lesson.soon{opacity:.6}
+.stops{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.packlabel{flex-basis:100%;font-size:13px;font-weight:700;color:var(--muted);margin-top:6px}
+.stop{width:58px;height:58px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-display);font-weight:800;font-size:18px;display:grid;place-items:center;position:relative;transition:transform .15s}
+.stop:hover{transform:translateY(-2px);border-color:var(--accent)}
+.stop.done{background:var(--accent-soft);border-color:var(--accent)}
+.unit-head .ulock{font-size:13px;font-weight:700;color:var(--muted);background:var(--panel-2);border:1px dashed var(--line);border-radius:8px;padding:2px 8px}
+.unit-head .cert{text-decoration:none;font-size:13px;padding:3px 10px}
+.unit-note{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:15px}
+.lesson.locked{background:transparent;border-style:dashed}
+.lesson.locked .lesson-num{background:var(--line)!important;color:var(--muted)}
+.lesson.locked .stop{opacity:.5;cursor:not-allowed}
+.lock-note{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:16px 0 0;font-weight:700}
+.stop .st{position:absolute;bottom:-8px;font-size:11px;letter-spacing:-1px;background:var(--panel);border-radius:8px;padding:0 3px;color:var(--gold)}
+
+/* play */
+.play{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr);gap:16px;padding-bottom:30px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:14px}
+.levelbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.levelbar h2{font-size:22px}
+.lvl-tag{font-family:var(--f-mono);font-size:13px;background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:2px 8px}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0}
+.dot.done{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.dot.cur{outline:3px solid var(--ink);outline-offset:1px}
+#stage{width:100%;height:auto;display:block;border-radius:12px;background:#0E2A22;image-rendering:auto}
+.goal{margin-top:10px;display:flex;gap:10px;align-items:flex-start}
+.goal b{font-family:var(--f-display)}
+.tipbox{margin-top:8px;font-size:15px;color:var(--muted)}
+.tipbox summary{cursor:pointer;color:var(--accent);font-weight:700}
+.intro{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin-top:10px;font-size:15px}
+.intro code{font-family:var(--f-mono);font-size:14px}
+.cmds{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.cmd{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--panel-2);border-radius:10px;padding:6px 10px}
+.cmd:hover{border-color:var(--accent)}
+.cmd code{font-family:var(--f-mono);font-weight:600;color:var(--accent);white-space:nowrap;font-size:14px}
+.cmd span{font-size:13px;color:var(--muted)}
+.cmd.new code::after{content:'NEW';margin-left:6px;font-size:10px;background:var(--gold);color:#2A1E00;border-radius:5px;padding:1px 4px;vertical-align:2px}
+
+.editor-head{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.editor-head h3{font-size:17px}
+.linecount{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.editor{position:relative;background:var(--code-bg);border-radius:12px;display:flex;font-family:var(--f-mono);font-size:16px;line-height:24px;min-height:300px;overflow:hidden}
+.gutter{padding:10px 0;width:40px;flex:none;text-align:right;color:var(--code-line);user-select:none;background:rgba(0,0,0,.18)}
+.gutter div{padding-right:8px;height:24px}
+.gutter div.err{background:var(--bad);color:#fff}
+.gutter div.run{background:var(--code-hero);color:#08170F}
+.code-area{position:relative;flex:1;min-width:0;overflow:auto}
+.code-area:focus-within{outline:3px solid #7DD3FC;outline-offset:-3px}
+.code-area pre,.code-area textarea{margin:0;padding:10px 12px;font:inherit;line-height:inherit;white-space:pre;tab-size:4;border:0;min-height:300px;width:100%;letter-spacing:0;word-spacing:0}
+.code-area pre{position:absolute;inset:0;color:var(--code-ink);pointer-events:none;overflow:hidden}
+.code-area textarea{position:relative;display:block;background:transparent;color:transparent;caret-color:#fff;resize:none;outline:none;overflow:hidden}
+.code-area textarea::selection{background:rgba(111,211,160,.35);color:transparent}
+.code-area .ln{display:block;min-height:24px}
+.code-area .ln.err{background:rgba(239,91,80,.28)}
+.code-area .ln.run{background:rgba(111,211,160,.22)}
+.tk-kw{color:var(--code-kw);font-weight:600}.tk-hero{color:var(--code-hero)}.tk-num{color:var(--code-num)}.tk-str{color:var(--code-str)}.tk-com{color:var(--code-com);font-style:italic}
+.runbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;align-items:center}
+.runbar .btn.primary{font-size:17px;padding:9px 22px}
+.msg{margin-top:10px;border-radius:12px;padding:10px 14px;font-size:15px;display:none}
+.msg.show{display:block}
+.msg.error{background:rgba(200,64,47,.12);border:2px solid var(--bad)}
+.msg.fail{background:rgba(183,121,31,.12);border:2px solid var(--warn)}
+.msg.win{background:var(--accent-soft);border:2px solid var(--accent)}
+.msg b{font-family:var(--f-display)}
+.out{margin-top:10px;font-family:var(--f-mono);font-size:13px;background:var(--panel-2);border-radius:10px;padding:8px 12px;white-space:pre-wrap;display:none;max-height:120px;overflow:auto}
+.out.show{display:block}
+
+.modal-back{position:fixed;inset:0;background:rgba(5,15,10,.55);display:none;place-items:center;z-index:20;padding:16px}
+.modal-back.show{display:grid}
+.modal{background:var(--panel);border-radius:22px;padding:26px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal h2{font-size:28px}
+.bigstars{font-size:46px;letter-spacing:6px;margin:10px 0;color:var(--gold)}
+.bigstars .off{color:var(--line)}
+.modal p{color:var(--muted)}
+.modal .row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+/* learn */
+.learn{max-width:860px;margin:0 auto 40px}
+.learn-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.learn-top h1{font-size:clamp(22px,3.4vw,30px)}
+.sdots{display:flex;gap:6px}
+.sdot{width:12px;height:12px;border-radius:50%;background:var(--line);border:0;padding:0}
+.sdot.on{background:var(--accent)}
+.slide{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:22px 24px;min-height:340px}
+.slide h2{font-size:26px;margin-bottom:10px}
+.slide p,.slide li{font-size:18px;line-height:1.55}
+.slide code{font-family:var(--f-mono);background:var(--panel-2);border-radius:6px;padding:1px 6px;font-size:.92em}
+.slide code.bad{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.slide pre{font-family:var(--f-mono);background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.6;overflow-x:auto}
+.slide pre .c{color:var(--code-com);font-style:italic}
+.mist{padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.anat{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;margin:22px 0 10px}
+.anat .part{display:flex;flex-direction:column;align-items:center;gap:6px}
+.anat .tok{font-family:var(--f-mono);font-size:clamp(28px,6vw,46px);font-weight:600;padding:6px 12px;border-radius:12px;border:3px solid}
+.anat .lab{font-family:var(--f-display);font-weight:800;font-size:15px}
+.anat .exp{font-size:13px;color:var(--muted);max-width:130px;text-align:center}
+.note{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:16px}
+.demo-cv{width:100%;height:auto;border-radius:12px;display:block;margin:10px 0}
+.progs{display:flex;gap:12px;flex-wrap:wrap}
+.prog{flex:1;min-width:200px;background:var(--code-bg);color:var(--code-ink);border-radius:12px;padding:10px 12px;font-family:var(--f-mono);font-size:15px;white-space:pre}
+.prog button{margin-top:8px;font-family:var(--f-body)}
+.cmdgrid{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.cmdgrid button{font-family:var(--f-mono);font-weight:600;color:var(--accent)}
+.cmdgrid button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cmdsay{font-size:16px;color:var(--muted);min-height:24px}
+.q{margin:14px 0 18px}
+.q .qt{font-weight:700;font-size:18px;margin-bottom:8px}
+.q .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.q .opt{text-align:left;border:2px solid var(--line);background:var(--panel-2);border-radius:12px;padding:9px 12px;font-family:var(--f-mono);font-size:15px}
+.q .opt.right{border-color:var(--good);background:rgba(46,147,99,.15)}
+.q .opt.wrong{border-color:var(--bad);background:rgba(200,64,47,.1)}
+.q .why{font-size:15px;margin-top:6px;color:var(--muted)}
+.vocab{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;margin-top:10px}
+.vocab b{font-family:var(--f-display)}
+.video{max-width:1000px;margin:0 auto}
+.tourvid{max-width:760px;margin:14px 0 4px}
+.tourvid summary{cursor:pointer;font-weight:700;padding:6px 0}
+.tourvid .video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block}
+.vstage{position:relative;aspect-ratio:16/9;background:linear-gradient(160deg,#0E2A22,#1F4B36);border-radius:20px;overflow:hidden;color:#F2F7F4;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:22px 22px 70px}
+.vstage.lava{background:linear-gradient(160deg,#1A0A07,#4A1A0C)}
+.vleft{display:flex;flex-direction:column;gap:12px;min-width:0;align-self:center}
+.vtitle{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,3vw,32px);line-height:1.15}
+.vbul{margin:0;padding-left:20px;font-size:clamp(14px,1.7vw,18px);line-height:1.5}
+.vbul li{opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}.vbul li.on{opacity:1;transform:none}
+.vcode{background:rgba(5,15,11,.85);border-radius:12px;padding:12px 14px;font-family:var(--f-mono);white-space:pre;font-size:clamp(13px,1.6vw,18px);line-height:1.55;overflow:hidden;color:var(--code-ink)}
+.vcode:empty{display:none}
+.vcode .ln{display:block;min-height:1.55em}
+.vright{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
+.vright canvas{width:100%;border-radius:12px;display:block}
+.vlabel{font-weight:700;font-size:14px;opacity:.85;min-height:18px}
+.vcap{position:absolute;left:0;right:0;bottom:0;padding:10px 18px;background:rgba(0,0,0,.62);font-size:clamp(14px,1.8vw,19px);line-height:1.4;text-align:center;min-height:58px;display:flex;align-items:center;justify-content:center}
+.vbig{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(0,0,0,.45);text-align:center;padding:20px}
+.vbig[hidden]{display:none}
+.vbig .btn{font-size:20px;padding:14px 26px}
+.vbar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.vticks{flex:1;display:flex;gap:4px;min-width:160px}
+.vticks button{flex:1;height:10px;border-radius:5px;border:0;background:var(--line);cursor:pointer;padding:0}
+.vticks button.done{background:var(--good)}.vticks button.cur{background:var(--gold)}
+@media (max-width:700px){ .vstage{grid-template-columns:1fr;aspect-ratio:auto;padding:16px 16px 84px} }
+.learn-nav{display:flex;gap:10px;margin-top:14px;align-items:center}
+.stop.review{border-style:dashed}
+.stop.learnstop{width:auto;border-radius:30px;padding:0 16px;font-size:15px;gap:6px;display:flex}
+.lesson.revcard{border-style:dashed;background:linear-gradient(135deg,var(--panel),var(--accent-soft))}
+a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
+@media (max-width:600px){ .q .opts{grid-template-columns:1fr} .slide{padding:16px} }
+.foot{color:var(--muted);font-size:13px;text-align:center;padding:20px}
+[hidden]{display:none!important}
+@media (max-width:900px){
+  .play{grid-template-columns:1fr}
+  .editor,.code-area pre,.code-area textarea{min-height:180px}
+  .hero-band{grid-template-columns:1fr}
+}
+</style>
+<style>
+.ctn-ed-fam{ background:#EFEAFF; color:#2D2470 } .ctn-ed-fam .ctn-ed-badge{ background:#5B4BC4; color:#fff }
+.famlv{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:14px 0 4px }
+.famlv .lbl{ font-weight:700; margin-right:4px }
+.famlv button{ border:2px solid var(--line, #D6D9E8); background:var(--panel, #fff); color:inherit; border-radius:999px; padding:6px 14px; font:inherit; font-weight:700; cursor:pointer }
+.famlv button.on{ color:#fff; border-color:transparent }
+.famlv button[data-t="easy"].on{ background:#2E9363 } .famlv button[data-t="medium"].on{ background:#C98A0B } .famlv button[data-t="hard"].on{ background:#C2413A }
+.famlv small{ flex-basis:100%; opacity:.8 }
+.fam-banner{ margin:12px 0; padding:10px 14px; border-radius:12px; border:2px solid #5B4BC4; background:rgba(91,75,196,.08) }
+</style>
+<script async src="/analytics.js?v=2"></script>
+<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=11"><link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-52323b.css"><script defer src="/assets/site-nav.js?v=11"></script><!--/ct-nav-head-->
+</head><body>
+<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd ctn-dd-courses ctn-on"><summary>Courses</summary><div class="ctn-panel ctn-wide ctn-c4"><div class="ctn-group ctn-sw"><h3>Software and Systems<small>Pathway 1</small></h3><a href="/academy/">Rover Coding<small>Classroom · block coding</small></a><a href="/academy/python/" aria-current="page">Python Quest<small>Classroom · real Python</small></a><a href="/app-builder/">App Builder<small>Classroom · build an app</small></a><a href="/academy/apcsp/">AP CSP<small>Classroom · Self-study</small></a><a href="/academy/apcsa/">AP CSA (Java)<small>Classroom · Self-study</small></a></div><div class="ctn-group ctn-cy"><h3>Cybersecurity<small>Pathway 2</small></h3><a href="/academy/digcit/">Digital Citizenship<small>Classroom · middle school</small></a><a href="/academy/apnetworking/">AP Networking<small>Classroom · Self-study</small></a><a href="/academy/apcyber/">AP Cybersecurity<small>Classroom · Self-study</small></a><a href="/securityplus/">CompTIA Security+<small>Self-study · certification</small></a></div><div class="ctn-group ctn-ai"><h3>Artificial Intelligence<small>Pathway 3</small></h3><a href="/academy/aifound/">AI Foundations<small>Classroom · no coding</small></a><a href="/academy/aiexplorers/">AI Explorers<small>Classroom · Self-study</small></a><a href="/academy/aiolympiad/">AI Olympiad prep<small>Classroom · Self-study</small></a><a href="/#courses">All courses on one map<small>Every pathway, step by step</small></a><a href="/courses/">Every course on one list<small>All free courses, grouped by subject</small></a></div><div class="ctn-group"><h3>Practice<small>Use with any course</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd ctn-dd-teachers"><summary>For teachers</summary><div class="ctn-panel"><div class="ctn-group"><h3>Teach</h3><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a></div><div class="ctn-group"><h3>Plan</h3><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/vocabulary/">Vocabulary lists</a></div><div class="ctn-group"><h3>More</h3><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/homeschool/">Homeschool</a></div></div></details><details class="ctn-dd ctn-dd-parents"><summary>Parents<span class="ctn-long"> &amp; homeschool</span></summary><div class="ctn-panel ctn-wide ctn-c3"><div class="ctn-group"><h3>Start here</h3><a href="/homeschool/">Homeschool guide<small>Which course fits my child</small></a><a href="/homeschool/#path">Suggested course path<small>Middle school to AP, step by step</small></a><a href="/coding-for-kids/">Coding for kids and teens</a></div><div class="ctn-group"><h3>Free self-study courses</h3><a href="/academy/">Rover Coding<small>Lessons 1-6 free · block coding</small></a><a href="/academy/python/" aria-current="page">Python Quest<small>Unit 1 free · real Python</small></a><a href="/ai-explorers/">AI Explorers<small>Middle school AI</small></a><a href="/apcsp/">AP CSP (self-study)</a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking (self-study)</a><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a><a href="/ai-olympiad/">AI Olympiad prep (self-study)<small>High school · Unit 1 free, Units 2-11 with a free family account</small></a><a href="/securityplus/">CompTIA Security+<small>For older students</small></a></div><div class="ctn-group"><h3>Family Edition</h3><a href="/academy/family/">Family Dashboard<small>Free · child logins, assign courses, see progress</small></a><a href="/homeschool/#family">Rover Coding Family Edition<small>Coming soon · new puzzles + parent page</small></a></div></div></details><a class="" href="/cte/">For schools</a><details class="ctn-dd ctn-dd-about"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a><a href="/congressional-award-tracker/">Congressional Award Tracker<small>Free app for students</small></a></div></details><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div><nav class="ctn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Python Quest</span></li></ol></nav><div class="ctn-ed ctn-ed-fam"><div class="ctn-ed-in"><span class="ctn-ed-badge">Family Edition</span><span class="ctn-ed-txt"><b>Python Quest</b>: the at-home edition with its own levels. One Family plan covers up to 4 children.</span><a class="ctn-ed-cmp" href="/academy/family/">Parent page</a></div></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
+<header class="top">
+  <span class="brand"><img src="/logo.png" alt=""></span>
+  <span class="crumb"><a href="#" id="homeLink">Python Quest Family Edition</a></span>
+  <span class="spacer"></span>
+  <span class="who" id="who"></span>
+  <button class="iconbtn" id="musicBtn" title="Music on/off" aria-label="Music on or off">🎵</button>
+  <button class="iconbtn" id="soundBtn" title="Sound on/off" aria-label="Sound on or off">🔊</button>
+</header>
+
+<main id="home" class="wrap" hidden>
+  <section class="hero-band">
+    <div>
+      <h1 id="gameTitle">Python Quest<small>The Jungle Temple</small></h1>
+      <p>Guide an explorer through an ancient jungle temple by writing <b>real Python</b>. Run, jump pits, climb walls, grab jade gems, drink potions and outsmart stone guardians.</p>
+      <div class="sample"><span class="h">hero</span>.run(<span class="n">2</span>)
+<span class="h">hero</span>.jump()
+<span class="h">hero</span>.take()   <span class="c"># grab the gem!</span></div>
+      <button class="btn primary" id="startBtn">▶ Start playing</button>
+    </div>
+    <canvas id="heroArt" width="480" height="300" aria-label="The explorer in the jungle temple"></canvas>
+  </section>
+  <!-- Intro video: set data-yt to the 11-character YouTube id once the Python Quest explainer is uploaded. Stays hidden while empty. -->
+  <details class="tourvid" id="introVideo" data-yt="UDNQxzaebOI" hidden><summary>Watch: Python Quest in a few minutes</summary><div class="video"></div></details>
+  <p class="lock-note" id="lockNote" hidden></p>
+  <div class="famlv" id="famLevel"></div>
+  <section class="pyrank" id="rankBox"></section>
+  <section class="quest" id="questBox"></section>
+  <div class="lessons" id="lessons"></div>
+  <section class="gear" id="gearBox"></section>
+</main>
+
+<script>(function(){var d=document.getElementById('introVideo');if(!d)return;var id=(d.getAttribute('data-yt')||'').trim();if(!/^[\w-]{11}$/.test(id))return;d.querySelector('.video').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'" title="Python Quest: write real Python in a jungle temple game" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>';d.hidden=false;try{d.open=!localStorage.getItem('pq-intro-seen')}catch(e){d.open=true}d.addEventListener('toggle',function(){try{localStorage.setItem('pq-intro-seen','1')}catch(e){}})})()</script>
+<main id="learn" class="wrap" hidden>
+  <div class="learn">
+    <div class="learn-top"><button class="btn small" id="learnBack">← Lessons</button><h1 id="learnTitle"></h1><span class="spacer"></span><div class="sdots" id="sdots"></div></div>
+    <div class="slide" id="slide"></div>
+    <div class="learn-nav"><button class="btn" id="slPrev">← Back</button><span class="spacer"></span><span class="crumb" id="slCount"></span><button class="btn primary" id="slNext">Next →</button></div>
+  </div>
+</main>
+
+<main id="video" class="wrap" hidden>
+  <div class="video">
+    <div class="learn-top"><button class="btn small" id="videoBack">← Lessons</button><h1 id="videoTitle"></h1></div>
+    <div class="vstage" id="vstage">
+      <div class="vleft"><div class="vtitle" id="vTitle"></div><ul class="vbul" id="vBul"></ul><div class="vcode" id="vCode"></div></div>
+      <div class="vright"><div class="vlabel" id="vLabel"></div><canvas id="vCanvas"></canvas></div>
+      <div class="vcap" id="vCap"></div>
+      <div class="vbig" id="vBig"></div>
+    </div>
+    <div class="vbar">
+      <button class="btn small" id="vPrev" title="Previous part">⏮</button>
+      <button class="btn small primary" id="vPlay">▶ Play</button>
+      <button class="btn small" id="vNext" title="Next part">⏭</button>
+      <div class="vticks" id="vTicks"></div>
+      <span class="crumb" id="vCount"></span>
+      <button class="btn small" id="vDone">Skip to practice →</button>
+    </div>
+  </div>
+</main>
+
+<main id="duel" class="wrap" hidden><div class="duel-lobby" id="duelBox"></div></main>
+
+<main id="play" class="wrap" hidden>
+  <div class="duelbar" id="duelBar" hidden>
+    <div class="duel-head">
+      <div class="who2"><b>⚔ Python Duel</b> · fewest lines wins<p class="duel-opp" id="dOpp"></p><p class="duel-best" id="dBest"></p></div>
+      <div class="duel-clock" id="dClock">2:00</div>
+      <button class="btn primary" id="dDone">I'm done</button>
+    </div>
+    <p class="duel-donetext" id="dDoneText" hidden></p>
+  </div>
+  <div class="play">
+    <section>
+      <div class="panel">
+        <div class="levelbar">
+          <button class="btn small" id="backBtn">← Lessons</button>
+          <span class="lvl-tag" id="lvlTag"></span>
+          <h2 id="lvlName"></h2>
+          <span class="spacer"></span>
+          <div class="dots" id="dots"></div>
+        </div>
+        <canvas id="stage"></canvas>
+        <div class="goal"><span>🎯</span><div><b>Goal:</b> <span id="goalText"></span></div></div>
+        <details class="tipbox" id="tipBox"><summary>Need a hint?</summary><div id="tipText"></div></details>
+        <div id="aiHint"></div>
+        <div id="aiEll"></div>
+        <div class="intro" id="introBox" hidden></div>
+      </div>
+    </section>
+    <section>
+      <div class="panel">
+        <div class="editor-head"><h3>🐍 Your Python code</h3><span class="spacer"></span><span class="linecount" id="lineCount"></span></div>
+        <div class="editor" id="editor">
+          <div class="gutter" id="gutter"></div>
+          <div class="code-area" id="codeArea">
+            <pre id="hl" aria-hidden="true"></pre>
+            <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python code"></textarea>
+          </div>
+        </div>
+        <div class="runbar">
+          <button class="btn primary" id="runBtn">▶ Run</button>
+          <button class="btn" id="resetBtn">↺ Reset</button>
+          <button class="btn small" id="speedBtn" title="Animation speed">1×</button>
+          <span class="spacer"></span>
+          <button class="btn small" id="startOverBtn" title="Put back the starting code">Start over</button>
+        </div>
+        <div class="msg" id="msg"></div>
+        <div class="out" id="out"></div>
+        <div class="cmds" id="cmds"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="modal-back" id="winModal"><div class="modal">
+  <h2 id="winTitle">Level complete!</h2>
+  <div class="bigstars" id="winStars"></div>
+  <p id="winText"></p>
+  <div class="row"><button class="btn" id="winAgain">Try for more stars</button><button class="btn primary" id="winNext">Next level →</button><button class="btn primary" id="winHome" hidden>Back to lessons</button></div>
+</div></div>
+
+<div class="modal-back" id="duelModal"><div class="modal">
+  <h2 id="dmTitle"></h2>
+  <div id="dmBody"></div>
+  <div class="row"><button class="btn primary" id="dmClose">Close</button></div>
+</div></div>
+
+<p class="foot">Python Quest is an original CyberTeaches game. Python runs right in your browser.</p>
+
+<script src="/academy/python/pyrun.js?v=4"></script>
+<script src="/academy/firebase-config.js"></script>
+<script src="/academy/family/family.js?v=3"></script>
+<script src="/academy/python/levels.js?v=34"></script>
+<script src="/academy/family/python/levels.js?v=1"></script>
+<script src="/academy/python/game.js?v=20"></script>
+<script src="/academy/python/sound.js?v=4"></script>
+<script src="/academy/python/pyduel.js?v=1"></script>
+<script src="/assets/ai/ai.js?v=8"></script>
+<script>
+(function(){
+const $ = s => document.querySelector(s);
+const h = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
+const LEVELS = PQ_LEVELS, Cloud = window.Cloud;
+$('#gameTitle').innerHTML = esc(PQ_GAME_NAME) + '<small>' + esc(PQ_WORLD) + '</small>';
+
+// ---------- saved progress (this browser + the student's account) ----------
+const KEY = FAM_PREFIX + 'py:' + PQ_FAM_TIER;
+const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch(e){ return {} } };
+let data = load(); data.stars = data.stars || {}; data.code = data.code || {}; data.learned = data.learned || {}; data.watched = data.watched || {};
+// Gear (outfits and weapons): unlocked by solving the level named in PQ_GEAR, so it follows the student's stars everywhere.
+const GEAR = window.PQ_GEAR || [];
+const hasGear = g => !g.soon && (!g.level || !!data.stars[g.level]);
+const wear = () => {
+  const w = data.wear || {}, ok = id => { const g = GEAR.find(x => x.id === id); return g && hasGear(g) };
+  return {outfit: ok(w.outfit) ? w.outfit : 'explorer', weapon: ok(w.weapon) ? w.weapon : 'sword'};
+};
+const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(data)) } catch(e){} };
+let lastUid = null;
+const myPoints = () => PQ_POINTS(data.stars);
+function cloudSave(pointsBefore){
+  if(!Cloud || !Cloud.user || !Cloud.savePy) return;
+  Cloud.savePy({stars: data.stars, code: data.code, points: myPoints(), pointsBefore}).catch(e => console.error('Could not save Python Quest progress', e));
+}
+// ---------- sound: see sound.js (action sounds + music per world) ----------
+let muted = false; try { muted = localStorage.getItem('academy.muted') === '1' } catch(e){}
+const SFX = {take: () => PQSound.play('gem'), bump: () => PQSound.play('bump'), lose: () => PQSound.play('lose'), win: () => PQSound.play('win')};
+const setMusicBtn = () => { const b = $('#musicBtn'); b.style.opacity = PQSound.musicOff ? 0.4 : 1; b.title = PQSound.musicOff ? 'Music off: tap to turn on' : 'Music on: tap to turn off' };
+setMusicBtn(); $('#musicBtn').onclick = () => { PQSound.setMusicOff(!PQSound.musicOff); setMusicBtn() };
+const setSoundBtn = () => { $('#soundBtn').textContent = muted ? '🔇' : '🔊' };
+setSoundBtn();
+$('#soundBtn').onclick = () => { muted = !muted; try { localStorage.setItem('academy.muted', muted ? '1' : '0') } catch(e){} setSoundBtn(); PQSound.setMuted(muted); if(muted){ try { speechSynthesis.cancel() } catch(e){} if(vAudio && !vAudio.paused){ vAudio.pause(); if(vAudio.onended) vAudio.onended() } } };
+
+// ---------- home ----------
+function render(){
+  const box = $('#lessons'); box.innerHTML = '';
+  let lastUnit = null, noteShown = false;
+  PQ_LESSONS.forEach(ls => {
+    if(ls.unit && ls.unit !== lastUnit){
+      lastUnit = ls.unit; const u = (window.PQ_UNITS || []).find(x => x.u === ls.unit);
+      if(u){ const uh = h('div', 'unit-head'), ub = h('span', 'ub', 'Unit ' + u.u); ub.style.background = u.color; uh.append(ub, h('span', '', esc(u.title)), h('span', 'line')); const mat = (window.PQ_MATERIALS || []).find(m => m.unit === u.u); if(mat) uh.append(h('span', '', mat.icon + ' ' + esc(mat.name)));
+        if(unitLocked(ls.n)) uh.append(h('span', 'ulock', '🔒 Locked'));
+        if(PQ_UNIT_DONE(data.stars, u.u)){ const ca = h('a', 'btn small cert', '🎓 Certificate'); ca.href = '/academy/family/python/certificate.html?unit=' + u.u; ca.target = '_blank'; ca.rel = 'noopener'; ca.title = 'You finished Unit ' + u.u + '! Print your certificate'; uh.append(ca) }
+        box.append(uh);
+        if(unitLocked(ls.n) && !noteShown){ noteShown = true; box.append(h('div', 'unit-note', unitMsg())) } }
+    }
+    const lv = LEVELS.filter(l => l.lesson === ls.n);
+    const locked = !ls.soon && isLocked(ls.n);
+    const card = h('div', 'lesson' + (ls.soon ? ' soon' : '') + (locked ? ' locked' : ''));
+    const head = h('div', 'lesson-head');
+    const num = h('div', 'lesson-num', PQ_TAG(ls.n)); num.style.background = ls.color;
+    const solved = lv.filter(l => data.stars[l.id]).length;
+    head.append(num, h('div', '', `<h2>${esc(ls.title)}</h2><div class="topic">${esc(ls.topic)}</div>`));
+    head.append(h('span', 'spacer'));
+    head.append(h('span', 'crumb', ls.soon ? 'Coming soon' : locked ? (unitLocked(ls.n) ? '🔒 Unit locked' : '🔒 Locked by your teacher') : solved + ' / ' + lv.length + ' solved'));
+    card.append(head);
+    if(!ls.soon){
+      const stops = h('div', 'stops');
+      const levelBtn = l => {
+        const st = data.stars[l.id] || 0, b = h('button', 'stop' + (st ? ' done' : '') + (l.review ? ' review' : ''), l.num);
+        b.title = (l.review ? 'Review: ' : '') + l.name; if(st) b.append(h('span', 'st', '★'.repeat(st)));
+        b.onclick = () => go(l.id); if(locked) b.disabled = true; return b;
+      };
+      lv.filter(l => l.review).forEach(l => stops.append(levelBtn(l)));
+      if(PQ_VIDEO[ls.n]){
+        const b = h('button', 'stop learnstop' + (data.watched[ls.n] ? ' done' : ''), '🎬 Video' + (data.watched[ls.n] ? ' ✓' : ''));
+        b.title = 'Watch: ' + PQ_VIDEO[ls.n].title; b.onclick = () => { location.hash = 'video-' + ls.n }; if(locked) b.disabled = true; stops.append(b);
+      }
+      if(PQ_LEARN[ls.n]){
+        const b = h('button', 'stop learnstop' + (data.learned[ls.n] ? ' done' : ''), '📖 Learn' + (data.learned[ls.n] ? ' ✓' : ''));
+        b.title = 'Learn the idea first, then practice in the levels'; b.onclick = () => { location.hash = 'learn-' + ls.n }; if(locked) b.disabled = true; stops.append(b);
+      }
+      lv.filter(l => !l.review).forEach(l => { if(l.pack === 'gadget' && !stops.querySelector('.packlabel')) stops.append(h('div', 'packlabel', '🎒 Gadget practice: collect tools and use them on missions')); stops.append(levelBtn(l)) });
+      card.append(stops);
+    }
+    box.append(card);
+    (window.PQ_REVIEWS || []).filter(r => r.after === ls.n).forEach(r => { const c = reviewCard(r); if(c) box.append(c) });
+    Object.values(window.PQ_STORY || {}).filter(st => st.after === ls.n).forEach(st => box.append(storyCard(st)));
+  });
+  if(cur) drawDots();
+  renderGear(); renderQuest(); renderRank();
+}
+// ---------- the Temple Blade quest: Gate Keeper, materials, forge ----------
+const MATS = window.PQ_MATERIALS || [];
+const hasMat = m => !m.soon && !!data.stars[m.level];
+const BLADE = window.PQ_BLADE || {}, bladeLive = () => LEVELS.some(l => l.id === BLADE.forge);
+const forged = () => !!data.stars[BLADE.forge], keeperBeaten = () => !!data.stars[BLADE.gate];
+const levelWhere = id => { const l = LEVELS.find(x => x.id === id); return l ? 'Beat ' + PQ_NAME(l.lesson) + ', level ' + l.num : '' };
+const matWhere = m => { if(m.soon) return 'Coming in Unit ' + m.unit; const l = LEVELS.find(x => x.id === m.level); return l ? 'Beat ' + PQ_NAME(l.lesson) + ', level ' + l.num : '' };
+function storyCard(st){
+  const card = h('div', 'lesson revcard'), head = h('div', 'lesson-head'), seen = data.story && data.story[st.id];
+  const num = h('div', 'lesson-num', '🏰'); num.style.background = '#4B5563';
+  head.append(num, h('div', '', `<h2>Story: ${esc(st.name)}</h2><div class="topic">${forged() ? (keeperBeaten() ? 'You beat the Gate Keeper with the Temple Blade!' : 'You have the Temple Blade. Go back and beat the Gate Keeper!') : 'A guard blocks the exit. Can your sword beat it?'}</div>`), h('span', 'spacer'), h('span', 'crumb', keeperBeaten() ? 'Beaten ✓' : seen ? 'Seen ✓' : 'New story'));
+  const stops = h('div', 'stops'), b = h('button', 'stop learnstop' + (seen ? ' done' : ''), '🏰 Visit the gate');
+  b.onclick = () => go(st.id); stops.append(b);
+  if(forged()){ const f = h('button', 'stop learnstop' + (keeperBeaten() ? ' done' : ''), '⚔️ Fight the Gate Keeper'); f.onclick = () => { const l = LEVELS.find(x => x.id === BLADE.gate); if(l) goGated(l) }; stops.append(f) }
+  card.append(head, stops); return card;
+}
+// ---------- points, explorer rank and the class leaderboard (classes/{code}/pyBoard) ----------
+function renderRank(){
+  const box = $('#rankBox'); if(!box) return;
+  const pts = myPoints(), r = PQ_RANK(pts), pct = r.next ? (pts - r.min) / (r.next.at - r.min) * 100 : 100;
+  const toNext = r.next ? (r.next.at - pts).toLocaleString('en-US') + ' more points to ' + r.next.title : 'Top rank. Amazing work!';
+  box.innerHTML = `<div class="ricon">${r.icon}</div><div class="rk"><span class="lbl">Your explorer rank</span><h2>${esc(r.title)}</h2><div class="bar"><i style="width:${pct}%"></i></div><span class="lbl" style="text-transform:none;letter-spacing:0">${esc(toNext)} · 100 points per star, 250 per material</span></div><div class="pts">⭐ ${pts.toLocaleString('en-US')}</div>`;
+}
+let boardStop = null, boardTab = 'all';
+function openBoard(){
+  const p = Cloud.profile || {}, me = Cloud.user.uid;
+  $('#winStars').innerHTML = '🏆'; $('#winTitle').textContent = 'Leaderboard: ' + (p.className || p.classCode);
+  $('#winText').innerHTML = '<div class="lbtabs"><button data-tab="all">All time</button><button data-tab="today">⭐ Today</button></div><div class="lbwrap" id="lbBox"><p>Loading…</p></div><p style="font-size:14px;margin:8px 0 0" id="lbNote"></p>';
+  $('#winAgain').hidden = $('#winNext').hidden = true; $('#winHome').hidden = false; $('#winHome').textContent = 'Close';
+  $('#winModal').classList.add('show'); $('#winModal').dataset.board = '1';
+  let rows = null, err = null;
+  const draw = () => {
+    const box = $('#lbBox'); if(!box || !$('#winModal').classList.contains('show')){ if(boardStop){ boardStop(); boardStop = null } return }
+    document.querySelectorAll('.lbtabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === boardTab));
+    $('#lbNote').textContent = boardTab === 'today' ? 'Points earned today. Starts again at 0 tomorrow. Updates live.' : 'Earn points to climb the board: 100 per star, 250 per Temple Blade material.';
+    if(err || !rows){ box.innerHTML = err ? '<p>The leaderboard is not available right now. Try again in a moment.</p>' : '<p>Loading…</p>'; return }
+    const today = Cloud.today(), pts = myPoints(), old = rows.find(r => r.uid === me) || {};
+    const mine = {...old, uid: me, points: pts, solved: Object.values(data.stars).filter(v => v > 0).length, todayPts: Math.max(0, old.day === today ? pts - (old.dayBase || 0) : 0)};
+    let list = rows.filter(r => r.uid !== me).map(r => ({...r, todayPts: r.day === today ? Math.max(0, (r.points || 0) - (r.dayBase || 0)) : 0})).concat([mine]);
+    let place = 0, prev = null;
+    if(boardTab === 'today'){
+      list = list.filter(r => r.todayPts > 0 || r.uid === me).sort((a, b) => b.todayPts - a.todayPts || String(a.name).localeCompare(b.name));
+      if(!list.some(r => r.todayPts > 0)){ box.innerHTML = '<p>No points yet today. Solve a level to be first on today\'s board!</p>'; return }
+      box.innerHTML = '<table class="lb"><thead><tr><th>#</th><th>Explorer</th><th class="n">Today</th></tr></thead><tbody>' + list.map((r, i) => { if(r.todayPts !== prev){ place = i + 1; prev = r.todayPts }
+        return '<tr class="' + (r.uid === me ? 'me' : '') + '"><td>' + (place === 1 && r.todayPts ? '👑' : place) + '</td><td>' + esc(r.uid === me ? 'You' : r.name) + '</td><td class="n">+' + r.todayPts.toLocaleString('en-US') + ' ⭐</td></tr>' }).join('') + '</tbody></table>';
+    } else {
+      list.sort((a, b) => (b.points || 0) - (a.points || 0) || (b.solved || 0) - (a.solved || 0) || String(a.name).localeCompare(b.name));
+      box.innerHTML = '<table class="lb"><thead><tr><th>#</th><th>Explorer</th><th class="n">Points</th><th class="n">Levels</th></tr></thead><tbody>' + list.map((r, i) => { if(r.points !== prev){ place = i + 1; prev = r.points } const rk = PQ_RANK(r.points || 0);
+        return '<tr class="' + (r.uid === me ? 'me' : '') + '"><td>' + place + '</td><td>' + esc(r.uid === me ? 'You' : r.name) + '<small>' + rk.icon + ' ' + esc(rk.title) + '</small></td><td class="n">' + (r.points || 0).toLocaleString('en-US') + ' ⭐</td><td class="n">' + (r.solved || 0) + '</td></tr>' }).join('') + '</tbody></table>';
+    }
+    const mr = box.querySelector('tr.me'); if(mr) mr.scrollIntoView({block: 'nearest'});
+  };
+  document.querySelectorAll('.lbtabs button').forEach(b => b.onclick = () => { boardTab = b.dataset.tab; draw() });
+  draw();
+  if(boardStop) boardStop();
+  boardStop = Cloud.watchPyBoard(p.classCode, (r, e) => { rows = r; err = e || (!r); draw() });
+}
+let questArt = null;
+function renderQuest(){
+  const box = $('#questBox'); if(!box || !MATS.length) return; box.innerHTML = '';
+  const got = MATS.filter(hasMat).length, left = h('div', '');
+  left.append(h('h2', '', '🗺️ Quest Map: the Temple Blade'), h('p', '', 'The Gate Keeper guards the exit, and a normal sword cannot beat it. Win a material at the end of each unit (' + got + ' of ' + MATS.length + ' found), forge the Temple Blade in Unit 5, then go back to the gate.'));
+  const row = h('div', 'qrow');
+  MATS.forEach(m => {
+    const ok = hasMat(m), b = h('button', 'qdoor' + (ok ? ' got' : ''), `<span class="ic">${m.icon}</span><b>${esc(m.name)}</b><small>${ok ? 'Found ✓' : esc(matWhere(m))}</small>`);
+    b.title = m.name + ': ' + m.why; if(m.soon) b.disabled = true; else b.onclick = () => { const l = LEVELS.find(x => x.id === m.level); if(l) goGated(l) };
+    row.append(b, h('span', 'qarrow', '›'));
+  });
+  const fb = h('button', 'qdoor' + (forged() ? ' got' : ''), '<span class="ic">⚒️</span><b>Forge</b><small>' + (!bladeLive() ? 'Coming in Unit 5' : forged() ? 'Temple Blade ✓' : esc(levelWhere(BLADE.forge))) + '</small>');
+  if(bladeLive()){ fb.title = 'Forge the Temple Blade with while not loops'; fb.onclick = () => goGated(LEVELS.find(x => x.id === BLADE.forge)) } else fb.disabled = true;
+  row.append(fb, h('span', 'qarrow', '›'));
+  const gb = h('button', 'qdoor' + (keeperBeaten() ? ' got' : ''), '<span class="ic">🏰</span><b>Gate Keeper</b><small>' + (keeperBeaten() ? 'Beaten ✓' : forged() ? 'Go fight it!' : 'Needs the Temple Blade') + '</small>');
+  gb.onclick = () => forged() ? goGated(LEVELS.find(x => x.id === BLADE.gate)) : go('gate'); row.append(gb);
+  left.append(row);
+  const cv = document.createElement('canvas'); cv.title = 'Visit the Gate Keeper'; cv.onclick = () => forged() ? goGated(LEVELS.find(x => x.id === BLADE.gate)) : go('gate');
+  box.append(left, cv);
+  if(questArt) questArt.destroy();
+  questArt = new PQ.Player(cv); questArt.setLevel({...PQ_STORY.gate, map: ['.......', '.......', '..S.K.D', '#######']}); questArt.gear = wear();
+}
+function storyModal(res){
+  data.story = data.story || {}; data.story[cur.id] = 1; saveLocal();
+  $('#winStars').innerHTML = '🏰';
+  $('#winTitle').textContent = 'Too strong... for now!';
+  $('#winText').innerHTML = '<b>' + esc(res.msg) + '</b><br>The Gate Keeper says: <i>"Come back with a stronger blade!"</i><br>To forge the <b>Temple Blade</b> you need:' +
+    '<ul class="story-list">' + MATS.map(m => '<li class="' + (hasMat(m) ? 'got' : '') + '">' + m.icon + ' <b>' + esc(m.name) + '</b> ' + esc(m.why) + ': ' + (hasMat(m) ? '✓ you have it' : esc(matWhere(m))) + '</li>').join('') + '</ul>Then use a <code>while</code> loop at the forge in Unit 5' + (bladeLive() ? ' (' + esc(levelWhere(BLADE.forge)) + ')' : '') + ' and come back here.';
+  $('#winNext').hidden = true; $('#winHome').hidden = false; $('#winAgain').textContent = 'Watch again';
+  $('#winModal').classList.add('show');
+  showMsg('fail', '<b>📜 Story:</b> the Gate Keeper is too strong for a normal sword. Collect the materials to forge the Temple Blade.');
+}
+// Study guide + quiz after a lesson (PQ_REVIEWS in levels.js). The guide is open unless the teacher locked it; the quiz
+// stays hidden until the teacher opens it (teachers and the admin always see it).
+function reviewCard(r){
+  const rev = (Cloud && Cloud.profile && Cloud.profile.review) || {}, g = rev['g' + r.unit], q = rev['u' + r.unit];
+  const guideOff = isLocked(r.guideId), quizOn = staff || (pyUnlocked.has(r.quizId) && !unitLocked(r.guideId));
+  if(guideOff && !quizOn) return null;
+  const card = h('div', 'lesson revcard'), head = h('div', 'lesson-head');
+  const num = h('div', 'lesson-num', '📝'); num.style.background = r.color;
+  head.append(num, h('div', '', `<h2>${esc(r.name)}</h2><div class="topic">Study guide + quiz · ${esc(r.covers)}</div>`), h('span', 'spacer'),
+    h('span', 'crumb', q ? 'Quiz turned in ✓' : g ? 'Study guide: ' + (g.first != null ? g.first : g.score) + ' / ' + g.total : quizOn ? 'Quiz is open' : 'Study first, then your teacher opens the quiz'));
+  const stops = h('div', 'stops'), link = (cls, text, href, title) => { const a = h('a', 'stop learnstop' + cls, text); a.href = href; a.title = title; return a };
+  if(!guideOff) stops.append(link(g ? ' done' : '', '📖 Study guide' + (g ? ' ✓' : ''), r.path, 'Words, big ideas and sample questions, scored out of 100'));
+  if(quizOn) stops.append(link(q ? ' done' : '', '✏️ ' + (q ? 'See my quiz' : 'Take the quiz'), r.path + 'quiz.html', staff ? 'Teacher preview: students see the quiz only after you open it in the Teacher Dashboard' : 'Turn it in once'));
+  card.append(head, stops); return card;
+}
+function renderGear(){
+  const box = $('#gearBox'); if(!box) return; box.innerHTML = '';
+  const on = wear(), got = GEAR.filter(hasGear).length;
+  box.append(h('h2', '', '🎒 My gear'), h('p', 'sub', 'Open treasure chests and finish big levels to unlock outfits and weapons. You have ' + got + ' of ' + GEAR.length + '. Pick what your explorer wears.'));
+  [['outfit', 'Outfits'], ['weapon', 'Weapons']].forEach(([kind, label]) => {
+    box.append(h('div', 'crumb', label));
+    const row = h('div', 'gear-row');
+    GEAR.filter(g => g.kind === kind).forEach(g => {
+      const open = hasGear(g), b = h('button', 'gitem' + (on[kind] === g.id ? ' on' : ''));
+      const cv = document.createElement('canvas'); cv.width = 48; cv.height = 64; b.append(cv);
+      const look = {...on, [kind]: g.id}, cx = cv.getContext('2d');
+      PQ.drawHero(cx, 0, 0.33, 1, 'idle', 0, 0, false, look);
+      if(!open){ cx.fillStyle = 'rgba(0,0,0,.45)'; cx.fillRect(0, 0, 48, 64); cx.font = '20px system-ui'; cx.textAlign = 'center'; cx.fillText('🔒', 24, 38) }
+      b.append(h('b', '', esc(g.name)), h('small', '', open ? (on[kind] === g.id ? 'Wearing' : 'Tap to wear') : esc(g.how)));
+      if(!open) b.disabled = true;
+      b.onclick = () => { data.wear = {...wear(), [kind]: g.id}; saveLocal(); player.gear = wear(); if(art) art.gear = wear(); renderGear() };
+      row.append(b);
+    });
+    box.append(row);
+  });
+}
+// Before the first new-idea level of a lesson: the explainer video, then the Learn slides (each only until done once).
+const gateFor = l => !l || l.review || l.k !== 1 ? null : PQ_VIDEO[l.lesson] && !data.watched[l.lesson] ? 'video-' + l.lesson : PQ_LEARN[l.lesson] && !data.learned[l.lesson] ? 'learn-' + l.lesson : null;
+const goGated = l => { const g = gateFor(l); if(g) location.hash = g; else go(l.id) };
+const firstOpen = () => (LEVELS.find(l => !data.stars[l.id] && !isLocked(l.lesson)) || LEVELS.find(l => !isLocked(l.lesson)) || LEVELS[0]).id;
+$('#startBtn').onclick = () => goGated(LEVELS.find(x => x.id === firstOpen()));
+$('#homeLink').onclick = e => { e.preventDefault(); location.hash = '' };
+$('#backBtn').onclick = () => { location.hash = '' };
+
+// hero art on the home page: a small looping scene
+const artLevel = {map: ['..........', '..........', 'S..*..^.G.', '##########'], hp: 2};
+let art = null, artOn = false;
+function startArt(){
+  if(artOn) return; artOn = true;
+  if(!art){ art = new PQ.Player($('#heroArt')); art.setLevel(artLevel) }
+  art.gear = wear();
+  const loop = () => { if($('#home').hidden){ art.stop(); artOn = false; return } art.reset(); const r = PQ.simulate(artLevel, 'hero.run(3)\nhero.take()\nhero.run(2)\nhero.jump()\nhero.attack()\nhero.attack()\nhero.run(2)'); art.play(r.events, () => setTimeout(loop, 1500)) };
+  loop();
+}
+
+// ---------- play ----------
+let cur = null, running = false;
+const player = new PQ.Player($('#stage'), {
+  onEvent(e){
+    markRun(e.line);
+    const S = n => PQSound.play(n), th = (cur && cur.theme) || 'jungle';
+    if(e.a === 'step') S('step'); else if(e.a === 'jump') S('jump'); else if(e.a === 'climb') S('climb');
+    else if(e.a === 'take') S(e.item === 'chest' ? 'chest' : e.item === 'key' ? 'key' : e.item === 'gem' ? 'gem' : 'pickup'); else if(e.a === 'mine') S('mine'); else if(e.a === 'drink') S('drink');
+    else if(e.a === 'attack') S(e.miss ? 'swing' : e.ko ? 'ko' : 'clang');
+    else if(e.a === 'hurt') S('hurt'); else if(e.a === 'open') S('gate'); else if(e.a === 'bump') S('bump');
+    else if(e.a === 'defend') S('shield'); else if(e.a === 'block') S('block'); else if(e.a === 'call') S('call');
+    else if(e.a === 'wheel') S(e.shut ? 'gate' : 'key'); else if(e.a === 'build') S('climb'); else if(e.a === 'read') S('pickup'); else if(e.a === 'pump') S('swing'); else if(e.a === 'hammer') S(e.made ? 'chest' : 'clang');
+    else if(e.a === 'win'){ S(e.rescue ? 'rescue' : 'win'); PQSound.music(null) }
+    else if(e.a === 'die'){ S(e.why === 'pit' ? (th === 'lava' ? 'lava' : 'splash') : e.why === 'spikes' ? 'spikes' : 'hurt'); setTimeout(() => S('lose'), 650); PQSound.music(null) }
+    else if(e.a === 'print') showOut(e.text);
+  }
+});
+const ta = $('#code'), hl = $('#hl'), gutter = $('#gutter');
+let errLine = 0, runLine = 0;
+const KW = /\b(if|elif|else|while|for|in|def|return|pass|break|continue|and|or|not|True|False|None|range|print)\b/;
+function highlight(src){
+  return src.split('\n').map((line, i) => {
+    let out = '', rest = line;
+    const re = /(#.*$)|("[^"]*"?|'[^']*'?)|\b(hero)\b|\b(\d+(?:\.\d+)?)\b|\b(if|elif|else|while|for|in|def|return|pass|break|continue|and|or|not|True|False|None|range|print)\b/g;
+    let last = 0, m;
+    while((m = re.exec(line))){
+      out += esc(line.slice(last, m.index));
+      const cls = m[1] ? 'com' : m[2] ? 'str' : m[3] ? 'hero' : m[4] ? 'num' : 'kw';
+      out += `<span class="tk-${cls}">${esc(m[0])}</span>`; last = m.index + m[0].length;
+    }
+    out += esc(line.slice(last));
+    const n = i + 1;
+    return `<span class="ln${n === errLine ? ' err' : ''}${n === runLine ? ' run' : ''}">${out || ' '}</span>`;
+  }).join('');
+}
+function refresh(){
+  const src = ta.value, n = src.split('\n').length;
+  hl.innerHTML = highlight(src);
+  ta.style.height = Math.max(innerWidth <= 900 ? 180 : 300, n * 24 + 20) + 'px';
+  hl.style.minHeight = ta.style.height;
+  let g = ''; for(let i = 1; i <= n; i++) g += `<div class="${i === errLine ? 'err' : i === runLine ? 'run' : ''}">${i}</div>`;
+  gutter.innerHTML = g;
+  const lines = PyRun.countLines(src);
+  $('#lineCount').textContent = lines + ' line' + (lines === 1 ? '' : 's') + (cur.duel ? ' · our solution: ' + cur.par : cur.story ? ' · story level (no stars)' : ' · ★★★ at ' + cur.par + ' or fewer');
+}
+function markRun(line){ runLine = line || 0; refresh() }
+ta.addEventListener('input', () => {
+  errLine = 0; if(!cur.duel){ data.code[cur.id] = ta.value; saveLocal() } refresh();
+  if(!running){ hideMsg(); }
+});
+ta.addEventListener('scroll', () => { hl.scrollTop = ta.scrollTop; hl.scrollLeft = ta.scrollLeft });
+$('#codeArea').addEventListener('scroll', () => {});
+ta.addEventListener('keydown', e => {
+  const s = ta.selectionStart, v = ta.value;
+  if(e.key === 'Tab'){ e.preventDefault(); insertText('    ') }
+  else if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){ e.preventDefault(); runCode() }
+  else if(e.key === 'Enter'){
+    e.preventDefault();
+    const lineStart = v.lastIndexOf('\n', s - 1) + 1, line = v.slice(lineStart, s);
+    let ind = line.match(/^ */)[0];
+    if(/:\s*(#.*)?$/.test(line)) ind += '    ';
+    insertText('\n' + ind);
+  } else if(e.key === 'Backspace' && ta.selectionEnd === s){
+    const lineStart = v.lastIndexOf('\n', s - 1) + 1, before = v.slice(lineStart, s);
+    if(before.length && /^ +$/.test(before) && before.length % 4 === 0){ e.preventDefault(); ta.setSelectionRange(s - 4, s); insertText('') }
+  }
+});
+function insertText(t){
+  ta.focus();
+  if(!document.execCommand || !document.execCommand('insertText', false, t)){
+    const s = ta.selectionStart, e = ta.selectionEnd; ta.value = ta.value.slice(0, s) + t + ta.value.slice(e); ta.selectionStart = ta.selectionEnd = s + t.length;
+    ta.dispatchEvent(new Event('input'));
+  }
+}
+function insertCommand(code){
+  const v = ta.value, s = ta.selectionStart;
+  const lineStart = v.lastIndexOf('\n', s - 1) + 1, lineEnd = v.indexOf('\n', s) < 0 ? v.length : v.indexOf('\n', s);
+  const line = v.slice(lineStart, lineEnd), ind = line.match(/^ */)[0];
+  ta.focus();
+  if(line.trim() === ''){ ta.setSelectionRange(lineStart, lineEnd); insertText(ind + code) }
+  else { ta.setSelectionRange(lineEnd, lineEnd); insertText('\n' + ind + code) }
+}
+
+function showMsg(kind, html){ const m = $('#msg'); m.className = 'msg show ' + kind; m.innerHTML = html; if(kind === 'error' || kind === 'fail') lastMsg = m.textContent }
+let lastMsg = '';   // the last error or "Not yet" message, for the AI coach
+function hideMsg(){ $('#msg').className = 'msg' }
+function showOut(text){ const o = $('#out'); o.classList.add('show'); o.textContent += text + '\n'; o.scrollTop = o.scrollHeight }
+
+function drawDots(){
+  const box = $('#dots'); box.innerHTML = '';
+  if(cur.duel) return;
+  (cur.story ? [cur] : LEVELS.filter(l => l.lesson === cur.lesson)).forEach(l => {
+    const d = h('button', 'dot' + (data.stars[l.id] ? ' done' : '') + (l.id === cur.id ? ' cur' : ''), l.num);
+    d.title = l.name; d.onclick = () => goGated(l); box.append(d);
+  });
+}
+function openLevel(id, lv){
+  cur = lv || LEVELS.find(l => l.id === id) || (window.PQ_STORY || {})[id] || LEVELS[0];
+  PQSound.music(cur.theme || 'jungle');
+  running = false; errLine = runLine = 0;
+  $('#lvlTag').textContent = cur.duel ? '⚔ Duel' : cur.story ? '📜 Story' : PQ_NAME(cur.lesson) + ' · Level ' + cur.num + (cur.review ? ' · Review' : '') + (cur.fix ? ' · 🐞 Bug hunt' : '');
+  $('#lvlName').textContent = cur.name;
+  $('#goalText').textContent = cur.goal + (cur.variants ? '  🔀 This temple changes every time you press Run (' + (cur.variants.length + 1) + ' versions). Your code must work on all of them.' : '');
+  $('#tipText').textContent = cur.tip; $('#tipBox').open = false;
+  // The AI coach (assets/ai/ai.js): a hint about this student's own code. Not in duels or story stops.
+  lastMsg = ''; $('#aiHint').innerHTML = $('#aiEll').innerHTML = ''; if(window.CTAI && !cur.duel && PQ_LEVELS.includes(cur)) { CTAI.hintBox($('#aiHint'), () => ({course: 'pythonfam', level: PQ_FAM_TIER + ':' + cur.id, program: ta.value, result: lastMsg})); CTAI.ellBox($('#aiEll'), () => ({course: 'pythonfam', level: PQ_FAM_TIER + ':' + cur.id})); }
+  const ls = PQ_LESSONS.find(x => x.n === cur.lesson) || {};
+  const intro = $('#introBox');
+  if(cur.k === 1 && ls.intro){
+    intro.hidden = false;
+    intro.innerHTML = '<b>New to Python?</b> ' + esc(ls.intro) + ' Example: <code>hero.run(3)</code> makes the explorer run 3 squares. Type your code on the right and press <b>Run</b>.' + (PQ_LEARN[ls.n] ? ' <a href="#learn-' + ls.n + '">📖 Review the lesson</a>' : '');
+  } else intro.hidden = true;
+  // Visitors on Lesson 1, Level 1: say what is free and how to open the rest.
+  if(cur.lesson === 1 && cur.k === 1 && !cur.duel && !cur.story && Cloud && !Cloud.user){
+    intro.hidden = false;
+    intro.insertAdjacentHTML('afterbegin', '<p class="guest-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #2E9363;background:rgba(46,147,99,.10)"><b>👋 Welcome! Unit 1 is free to try.</b> Parents: <a href="/academy/family/">sign in or get the Family plan</a> to open all 7 units and save each child&rsquo;s stars.</p>');
+  }
+  ta.value = cur.duel ? '' : data.code[cur.id] != null ? data.code[cur.id] : cur.start;
+  player.setLevel(cur); player.speed = speed; player.gear = wear(); player.points = myPoints(); player.gain = null;
+  hideMsg(); $('#out').className = 'out'; $('#out').textContent = '';
+  const cmds = $('#cmds'); cmds.innerHTML = '<div class="crumb">Commands (click to add a line)</div>';
+  const lsNow = PQ_LESSONS.find(x => x.n === cur.lesson) || {}, effL = lsNow.practiceOf || cur.lesson, effK = lsNow.practiceOf ? 99 : cur.k;
+  const ord = n => window.PQ_ORDER ? PQ_ORDER(n) : n;
+  PQ_COMMANDS.filter(c => cur.duel ? /^(hero\.(run|jump|climb|take|attack)\(|for )/.test(c.code) : cur.story ? /^(hero\.run|sword\.attack)/.test(c.code) : ord(c.lesson || 1) < ord(effL) || ((c.lesson || 1) === effL && c.from <= effK)).forEach(c => {
+    const b = h('button', 'cmd' + (c.from === cur.k && (c.lesson || 1) === cur.lesson ? ' new' : ''), `<code>${esc(c.code)}</code><span>${esc(c.say)}</span>`);
+    b.onclick = () => insertCommand(c.insert || c.code); cmds.append(b);
+  });
+  drawDots(); refresh(); setRunning(false);
+}
+function setRunning(on){
+  running = on; $('#runBtn').textContent = on ? '■ Stop' : '▶ Run';
+  ta.readOnly = on;
+}
+let speed = 1;
+$('#speedBtn').onclick = () => { speed = speed === 1 ? 2 : speed === 2 ? 3 : 1; player.speed = speed; $('#speedBtn').textContent = speed + '×' };
+$('#resetBtn').onclick = () => { if(cur) PQSound.music(cur.theme || 'jungle'); player.stop(); player.reset(); setRunning(false); errLine = runLine = 0; refresh(); hideMsg() };
+$('#startOverBtn').onclick = () => { if(ta.value.trim() && !confirmReplace()) return; ta.value = cur.start; ta.dispatchEvent(new Event('input')); $('#resetBtn').onclick() };
+function confirmReplace(){ const b = $('#startOverBtn'); if(b.dataset.armed){ delete b.dataset.armed; b.textContent = 'Start over'; return true } b.dataset.armed = 1; b.textContent = 'Sure? Click again'; setTimeout(() => { delete b.dataset.armed; b.textContent = 'Start over' }, 3000); return false }
+$('#runBtn').onclick = () => running ? $('#resetBtn').onclick() : runCode();
+
+function runCode(){
+  PQSound.music(cur.theme || 'jungle');
+  if(running || (cur.duel && $('#play').classList.contains('frozen'))) return;
+  hideMsg(); errLine = runLine = 0; $('#out').className = 'out'; $('#out').textContent = '';
+  const src = ta.value, all = PQ.simulateAll(cur, src), r = all.run;
+  if(r.result.result === 'error' && !r.result.partial){
+    errLine = r.result.line || 0; refresh(); SFX.bump();
+    showMsg('error', '<b>🐍 Python says:</b> ' + esc(r.result.msg)); return;
+  }
+  player.setLevel(all.level); player.gear = wear(); player.speed = speed; setRunning(true);
+  player.play(r.events, () => finish(r));
+}
+function finish(r){
+  setRunning(false); runLine = 0;
+  const res = r.result;
+  $('#winAgain').textContent = 'Try for more stars'; $('#winAgain').hidden = false;
+  if(res.result === 'story'){ storyModal(res); return }
+  if(cur.duel && res.result === 'win'){ SFX.win(); const m = PQDuel.solved(r.lines); showMsg('win', '<b>⚔ ' + esc(m || 'Solved!') + '</b>'); return }
+  if(res.result === 'win'){
+    const stars = PQ.starsFor(cur, r.lines), before = data.stars[cur.id] || 0, curUnit = (PQ_LESSONS.find(x => x.n === cur.lesson) || {}).unit, unitWas = curUnit && PQ_UNIT_DONE(data.stars, curUnit);
+    const ptsBefore = myPoints();
+    if(stars > before){ data.stars[cur.id] = stars; saveLocal(); cloudSave(ptsBefore) }
+    const gained = myPoints() - ptsBefore; player.points = myPoints(); if(gained) player.gain = {n: gained, until: performance.now() + 1600};
+    const newGear = before ? [] : GEAR.filter(g => g.level === cur.id);
+    const newMat = before ? null : MATS.find(m => m.level === cur.id), base = (PQ_LESSONS.find(x => x.n === cur.lesson) || {}).practiceOf || cur.lesson;
+    refresh(); drawDots(); render();
+    $('#winStars').innerHTML = '★'.repeat(stars) + '<span class="off">' + '★'.repeat(3 - stars) + '</span>';
+    const unitNow = curUnit && !unitWas && PQ_UNIT_DONE(data.stars, curUnit);
+    $('#winText').innerHTML = (unitNow ? '🎓 <b>You finished Unit ' + curUnit + '!</b> <a href="/academy/family/python/certificate.html?unit=' + curUnit + '" target="_blank" rel="noopener">Get your certificate</a><br>' : '') + (cur.gateNext ? '🏰 <b>The temple exit is just ahead... but a giant stone knight blocks it!</b> <a href="#level-gate">Meet the Gate Keeper</a><br>' : '') + (cur.forgesBlade ? '⚔️ <b>You forged the Temple Blade!</b> Now go back to the gate: <a href="#level-' + BLADE.gate + '">Fight the Gate Keeper</a><br>' : '') + (cur.spellbook ? '📖 <b>You found the Spellbook!</b> Every function you wrote is a spell in it. You finished Python Quest. Amazing work, explorer!<br>' : '') + (cur.vaultKey ? '🗝️ <b>You found the Vault Key!</b> It opens the way to the Sunken Temple in Unit 7.<br>' : '') + (cur.keeperWin ? '🏆 <b>You beat the Gate Keeper!</b> The temple exit is open at last. Next: the Sky Bridges in Unit 6.<br>' : '') + (cur.rescue ? '🎉 <b>' + esc(res.msg) + '</b><br>' : '') + newGear.map(g => '🎁 New gear: <b>' + esc(g.name) + '</b>! Wear it from 🎒 My gear on the lessons page.<br>').join('') + (newMat ? '🎁 New material: <b>' + newMat.icon + ' ' + esc(newMat.name) + '</b> ' + esc(newMat.why) + '! It goes on your 🗺️ Quest Map. (' + (MATS.filter(hasMat).length) + ' of ' + MATS.length + ' for the Temple Blade)<br>' : '') + (gained ? '⭐ <b>+' + gained + ' points</b> (' + myPoints().toLocaleString('en-US') + ' in all)<br>' : '') + 'You used <b>' + r.lines + '</b> line' + (r.lines === 1 ? '' : 's') + ' of code.' + (stars < 3 ? ' Can you do it in ' + cur.par + '? Tip: ' + (base >= 2 && (base === 2 || /loop/i.test(cur.goal + cur.tip)) ? 'put the part that repeats inside a for loop.' : base === 3 ? 'one sword.attack( ) per guard with the right number, and hero.run( ) with a bigger number.' : 'hero.run(3) is shorter than three hero.run() lines.') : ' Perfect!');
+    const next = LEVELS[LEVELS.indexOf(cur) + 1];
+    $('#winNext').hidden = !next; $('#winHome').hidden = !!next;
+    $('#winTitle').textContent = next ? 'Level complete!' : 'Lesson complete!';
+    $('#winModal').classList.add('show');
+    showMsg('win', '<b>Solved!</b> ' + '★'.repeat(stars) + ' with ' + r.lines + ' lines.');
+    return;
+  }
+  errLine = res.line || 0; refresh();
+  const mat = MATS.find(m => m.level === cur.id && !hasMat(m));
+  const hint = mat ? ' <br>📜 <b>Story:</b> the ' + mat.icon + ' ' + esc(mat.name) + ' waits behind this door. You need it ' + esc(mat.why) + ' when you forge the Temple Blade.' : cur.story ? ' <br>📜 <b>Story:</b> walk up to the Gate Keeper and try your sword on it.' : '';
+  showMsg(res.result === 'error' ? 'error' : 'fail', (res.result === 'error' ? '<b>🐍 Python says:</b> ' : '<b>Not yet!</b> ') + esc(res.msg) + ' Press <b>Reset</b>, fix your code and try again.' + hint);
+}
+const closeBoard = () => { if(boardStop){ boardStop(); boardStop = null } delete $('#winModal').dataset.board; $('#winHome').textContent = 'Back to lessons'; $('#winAgain').hidden = false };
+$('#winHome').onclick = () => { const wasBoard = $('#winModal').dataset.board; $('#winModal').classList.remove('show'); closeBoard(); if(!wasBoard) location.hash = '' };
+$('#winAgain').onclick = () => { $('#winModal').classList.remove('show'); $('#resetBtn').onclick() };
+$('#winNext').onclick = () => { $('#winModal').classList.remove('show'); const next = LEVELS[LEVELS.indexOf(cur) + 1]; if(next) goGated(next) };
+
+// ---------- learn: teach the idea first (slides + quick check), then practice in the levels ----------
+let L = null, sIdx = 0, demoPlayers = [];
+const mini = (cv, map, extra = {}) => { const p = new PQ.Player(cv); p.setLevel({...extra, map}); p.gear = wear(); demoPlayers.push(p); return p };
+const playOn = (p, code) => { p.stop(); p.reset(); const r = PQ.simulate(p.level, code); p.play(r.events) };
+function openLearn(n){ L = PQ_LEARN[n]; L.n = n; sIdx = 0; $('#learnTitle').textContent = PQ_NAME(n) + ' · ' + L.title.replace(/^Learn: /, ''); showSlide() }
+function showSlide(){
+  demoPlayers.forEach(p => p.destroy()); demoPlayers.length = 0;   // (old canvases are dropped with the slide)
+  const sl = L.slides[sIdx], box = $('#slide'); box.innerHTML = '<h2>' + esc(sl.title) + '</h2>' + (sl.html || '');
+  if(sl.kind === 'anatomy'){
+    const cols = ['#2E9363', '#7C8A78', '#2F6FDE', '#D97E16'], a = h('div', 'anat');
+    sl.parts.forEach(([tok, lab, exp], i) => a.append(h('div', 'part', `<span class="tok" style="border-color:${cols[i]};color:${cols[i]}">${esc(tok)}</span><span class="lab" style="color:${cols[i]}">${esc(lab)}</span><span class="exp">${esc(exp)}</span>`)));
+    box.append(a);
+  }
+  if(sl.kind === 'demo'){
+    const cv = h('canvas', 'demo-cv'); box.append(cv); const p = mini(cv, sl.map, sl);
+    const pr = h('div', 'progs');
+    sl.programs.forEach(g => { const d = h('div', 'prog', esc(g.code) + '\n'); const b = h('button', 'btn small primary', '▶ Run ' + esc(g.label)); b.onclick = () => { const m = g.map || sl.map; if(p.level.map !== m) p.setLevel({...sl, map: m}); playOn(p, g.code) }; d.append(b); pr.append(d) });
+    box.append(pr);
+  }
+  if(sl.kind === 'commands'){
+    const grid = h('div', 'cmdgrid'), say = h('div', 'cmdsay', 'Pick a command.'), cv = h('canvas', 'demo-cv');
+    let p = null;
+    sl.demos.forEach(d => {
+      const b = h('button', 'btn small', esc(d.code));
+      b.onclick = () => {
+        grid.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+        const c = PQ_COMMANDS.find(x => x.code === d.code); say.textContent = c ? c.say : '';
+        demoPlayers.forEach(x => x.destroy()); demoPlayers.length = 0;
+        p = mini(cv, d.map, d); setTimeout(() => playOn(p, d.prog), 250);
+      };
+      grid.append(b);
+    });
+    box.append(grid, say, cv);
+    grid.firstChild.click();
+  }
+  if(sl.kind === 'quiz'){
+    sl.questions.forEach((q, qi) => {
+      const el = h('div', 'q'); el.append(h('div', 'qt', (qi + 1) + '. ' + esc(q.q)));
+      const opts = h('div', 'opts'), why = h('div', 'why');
+      const order = q.a.map((_, i) => i).sort((a, b) => ((a * 7 + qi * 3) % 5) - ((b * 7 + qi * 3) % 5));   // mixed, but the same every time
+      order.forEach(i => {
+        const b = h('button', 'opt', esc(q.a[i]));
+        b.onclick = () => {
+          if(i === q.ok){ opts.querySelectorAll('.opt').forEach(x => x.disabled = true); b.classList.add('right'); why.innerHTML = '✅ ' + esc(q.why); el.dataset.ok = 1; SFX.take() }
+          else { b.classList.add('wrong'); why.innerHTML = '❌ Not quite. Try again!'; SFX.bump() }
+          updateNav();
+        };
+        opts.append(b);
+      });
+      el.append(opts, why); box.append(el);
+    });
+  }
+  if(sl.note) box.append(h('div', 'note', sl.note));
+  if(sIdx === L.slides.length - 1 && L.vocab){
+    box.append(h('h3', '', 'Words to know'));
+    const v = h('div', 'vocab'); L.vocab.forEach(([w, m]) => v.append(h('b', '', esc(w)), h('span', '', esc(m)))); box.append(v);
+  }
+  const dots = $('#sdots'); dots.innerHTML = '';
+  L.slides.forEach((_, i) => { const d = h('button', 'sdot' + (i <= sIdx ? ' on' : ''), ''); d.title = L.slides[i].title; d.onclick = () => { sIdx = i; showSlide() }; dots.append(d) });
+  updateNav(); window.scrollTo(0, 0);
+}
+function updateNav(){
+  const last = sIdx === L.slides.length - 1, sl = L.slides[sIdx];
+  $('#slPrev').disabled = sIdx === 0;
+  $('#slCount').textContent = (sIdx + 1) + ' / ' + L.slides.length;
+  const quizLeft = sl.kind === 'quiz' ? sl.questions.length - $('#slide').querySelectorAll('.q[data-ok]').length : 0;
+  $('#slNext').textContent = last ? (quizLeft ? 'Answer all ' + sl.questions.length + ' to start' : '🎮 Start practicing') : 'Next →';
+  $('#slNext').disabled = last && quizLeft > 0;
+}
+$('#slPrev').onclick = () => { if(sIdx > 0){ sIdx--; showSlide() } };
+$('#slNext').onclick = () => {
+  if(sIdx < L.slides.length - 1){ sIdx++; showSlide(); return }
+  data.learned[L.n] = true; saveLocal();
+  const first = LEVELS.find(l => l.lesson === L.n && !l.review && !data.stars[l.id]) || LEVELS.find(l => l.lesson === L.n && !l.review); go(first.id);
+};
+$('#learnBack').onclick = () => { location.hash = '' };
+
+// ---------- explainer video: narrated scenes (voice + captions), code that types itself, the explorer acting it out ----------
+let V = null, vIdx = 0, vTok = 0, vPlaying = false, vPlayer = null;
+const vVoice = () => { try { const vs = speechSynthesis.getVoices().filter(v => /^en(-|_)/i.test(v.lang)); return vs.find(v => /natural|google us|samantha|aria|jenny/i.test(v.name)) || vs.find(v => /en-us/i.test(v.lang)) || vs[0] } catch(e){ return null } };
+function openVideo(n){
+  V = PQ_VIDEO[n]; V.n = n; vIdx = 0; vPlaying = false;
+  $('#videoTitle').textContent = PQ_NAME(n) + ' · 🎬 ' + V.title;
+  if(!vPlayer){ vPlayer = new PQ.Player($('#vCanvas')) }
+  const lesson = LEVELS.find(l => l.lesson === n && !l.review);
+  $('#vstage').className = 'vstage' + (lesson && lesson.theme === 'lava' ? ' lava' : '');
+  showScene(false);
+  const big = $('#vBig'); big.hidden = false;
+  big.innerHTML = '<div class="vtitle">' + esc(V.title) + '</div><div>About ' + Math.max(1, Math.round(V.scenes.reduce((t, sc) => t + sc.say.split(/\s+/).length, 0) / 150)) + ' minutes · turn your sound on 🔊</div>';
+  const b = h('button', 'btn primary', '▶ Watch the video'); b.onclick = () => { big.hidden = true; playVideo() }; big.append(b);
+}
+function stopVideo(){ vTok++; vPlaying = false; vHush(); if(vPlayer) vPlayer.stop(); const pb = $('#vPlay'); if(pb) pb.textContent = '▶ Play' }
+function playVideo(){ $('#vBig').hidden = true; vPlaying = true; $('#vPlay').textContent = '⏸ Pause'; showScene(true) }
+function vTicks(){
+  const t = $('#vTicks'); t.innerHTML = '';
+  V.scenes.forEach((sc, i) => { const b = h('button', i < vIdx ? 'done' : i === vIdx ? 'cur' : ''); b.title = sc.title; b.onclick = () => { stopVideo(); vIdx = i; playVideo() }; t.append(b) });
+  $('#vCount').textContent = (vIdx + 1) + ' / ' + V.scenes.length;
+}
+let vAudio = null;
+function vSay(text, tok, src){
+  return new Promise(res => {
+    const est = Math.max(2200, text.split(/\s+/).length * 400); let done = false; const fin = () => { if(!done){ done = true; res() } };
+    const speak = () => {
+      if(done || tok !== vTok) return fin();
+      if(!muted && window.speechSynthesis){
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text); u.lang = 'en-US'; u.rate = 0.95; const v = vVoice(); if(v) u.voice = v;
+          u.onend = fin; u.onerror = () => setTimeout(fin, est); speechSynthesis.speak(u); setTimeout(fin, est * 2 + 4000); return;
+        } catch(e){}
+      }
+      setTimeout(fin, est);
+    };
+    if(!muted && src){
+      try {
+        const a = vAudio || (vAudio = new Audio()); a.onended = fin; a.onerror = speak; a.src = src;
+        const pr = a.play(); if(pr && pr.catch) pr.catch(speak); setTimeout(fin, est * 2 + 4000); return;
+      } catch(e){}
+    }
+    speak();
+  });
+}
+const vHush = () => { try { speechSynthesis.cancel() } catch(e){} try { if(vAudio){ vAudio.onended = vAudio.onerror = null; vAudio.pause() } } catch(e){} };
+function vType(code, tok){
+  const el = $('#vCode');
+  return new Promise(res => { let i = 0; const step = () => { if(tok !== vTok) return res(); i++; el.innerHTML = highlight(code.slice(0, i)); if(i < code.length) setTimeout(step, 32); else res() }; step() });
+}
+function vDemos(demos, tok){
+  return demos.reduce((pr, d) => pr.then(() => new Promise(res => {
+    if(tok !== vTok) return res();
+    vPlayer.setLevel(d); vPlayer.gear = wear(); vPlayer.speed = 1; $('#vLabel').textContent = d.label || '';
+    if(!d.prog) return setTimeout(res, 600);
+    setTimeout(() => { if(tok !== vTok) return res(); const r = PQ.simulate(vPlayer.level, d.prog); vPlayer.play(r.events, () => setTimeout(res, 800)) }, 500);
+  })), Promise.resolve());
+}
+function showScene(play){
+  const sc = V.scenes[vIdx], tok = ++vTok;
+  vHush();
+  $('#vTitle').textContent = sc.title; $('#vCap').textContent = sc.say; $('#vLabel').textContent = '';
+  const ul = $('#vBul'); ul.innerHTML = ''; (sc.bullets || []).forEach(t => ul.append(h('li', play ? '' : 'on', esc(t))));
+  const withDemo = sc.demos ? sc : (V.scenes.slice(0, vIdx + 1).reverse().find(x => x.demos) || V.scenes.find(x => x.demos)), lastDemo = withDemo && withDemo.demos[0];
+  vPlayer.stop(); if(lastDemo) vPlayer.setLevel(lastDemo); vPlayer.gear = wear();
+  $('#vCode').innerHTML = play ? '' : highlight(sc.code || '').replace(/^<span class="ln"> <\/span>$/, '');
+  if(!sc.code) $('#vCode').innerHTML = '';
+  vTicks();
+  if(!play) return;
+  ul.querySelectorAll('li').forEach((li, i) => setTimeout(() => { if(tok === vTok) li.classList.add('on') }, 700 + i * 1500));
+  const visual = (sc.code ? vType(sc.code, tok) : Promise.resolve()).then(() => sc.demos && sc.demos.some(d => d.prog) ? vDemos(sc.demos, tok) : null);
+  Promise.all([vSay(sc.say, tok, V.voice ? '/academy/python/voice/v' + V.n + '-' + (vIdx + 1) + '.mp3?v=' + V.voice : null), visual]).then(() => setTimeout(() => {
+    if(tok !== vTok || !vPlaying) return;
+    if(vIdx < V.scenes.length - 1){ vIdx++; showScene(true) } else videoEnd();
+  }, 700));
+}
+function videoEnd(){
+  stopVideo(); data.watched[V.n] = true; saveLocal(); vIdx = V.scenes.length - 1; vTicks();
+  $('#vTicks').querySelectorAll('button').forEach(b => b.className = 'done');
+  const big = $('#vBig'); big.hidden = false; big.innerHTML = '<div class="vtitle">✅ Nice work!</div><div>Next: a quick check, then practice from easy to hard.</div>';
+  const again = h('button', 'btn', '↺ Watch again'); again.onclick = () => { vIdx = 0; playVideo() };
+  const next = h('button', 'btn primary', 'Next →'); next.onclick = videoNext;
+  const row = h('div', 'row'); row.append(again, next); big.append(row);
+}
+function videoNext(){
+  data.watched[V.n] = true; saveLocal(); const n = V.n;
+  if(PQ_LEARN[n] && !data.learned[n]) location.hash = 'learn-' + n;
+  else { const first = LEVELS.find(l => l.lesson === n && !l.review && !data.stars[l.id]) || LEVELS.find(l => l.lesson === n && !l.review); go(first.id) }
+}
+$('#vPlay').onclick = () => { if(vPlaying) stopVideo(); else playVideo() };
+$('#vPrev').onclick = () => { stopVideo(); vIdx = Math.max(0, vIdx - 1); playVideo() };
+$('#vNext').onclick = () => { stopVideo(); if(vIdx < V.scenes.length - 1){ vIdx++; playVideo() } else videoEnd() };
+$('#vDone').onclick = () => { stopVideo(); videoNext() };
+$('#videoBack').onclick = () => { location.hash = '' };
+try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {} } catch(e){}
+
+// ---------- routes: #level-1-3 opens a level, no hash = lesson list ----------
+function go(id){ location.hash = 'level-' + id }
+function route(){
+  const m = location.hash.match(/^#level-(\d+-r?\d+|gate)$/);
+  $('#winModal').classList.remove('show');
+  const ln = location.hash.match(/^#learn-(\d+)$/), vn = location.hash.match(/^#video-(\d+)$/);
+  if(PQDuel.active()) PQDuel.leave();
+  $('#duel').hidden = true; $('#duelModal').classList.remove('show'); duelBar(null);
+  demoPlayers.forEach(p => p.destroy()); demoPlayers.length = 0;
+  $('#learn').hidden = true; stopVideo(); $('#video').hidden = true;
+  if(!m) PQSound.music(null);
+  const lockedLesson = m ? (Number(m[1].split('-')[0]) || 0) : ln ? Number(ln[1]) : vn ? Number(vn[1]) : 0;
+  if(lockedLesson && isLocked(lockedLesson)){ if(locksReady) history.replaceState(null, '', location.pathname); player.stop(); $('#play').hidden = true; $('#home').hidden = false; cur = null; render(); startArt(); $('#lockNote').hidden = false; $('#lockNote').textContent = !locksReady ? 'Checking your class…' : unitLocked(lockedLesson) ? '🔒 ' + unitMsg() : '🔒 Your teacher has locked ' + PQ_NAME(lockedLesson) + ' for now. Pick a lesson that is open.'; return }
+  $('#lockNote').hidden = true;
+  if(m && (LEVELS.some(l => l.id === m[1]) || (window.PQ_STORY || {})[m[1]])){ $('#home').hidden = true; $('#play').hidden = false; openLevel(m[1]); window.scrollTo(0, 0) }
+  else if(vn && PQ_VIDEO[vn[1]]){ player.stop(); $('#home').hidden = true; $('#play').hidden = true; $('#video').hidden = false; cur = null; openVideo(Number(vn[1])); window.scrollTo(0, 0) }
+  else if(ln && PQ_LEARN[ln[1]]){ player.stop(); $('#home').hidden = true; $('#play').hidden = true; $('#learn').hidden = false; cur = null; openLearn(Number(ln[1])) }
+  else { player.stop(); $('#play').hidden = true; $('#home').hidden = false; cur = null; render(); startArt() }
+}
+// ---------- Python Duel (pyduel.js): the lobby is #duel; a running duel uses the play screen with the duel bar on top ----------
+function routeDuel(){
+  if(PQDuel.active() && cur && cur.duel) return;
+  player.stop(); demoPlayers.forEach(p => p.destroy()); demoPlayers.length = 0;
+  ['#home', '#play', '#learn', '#video'].forEach(x => { $(x).hidden = true }); stopVideo(); PQSound.music(null);
+  cur = null; duelBar(null); $('#duel').hidden = false; window.scrollTo(0, 0); PQDuel.show();
+}
+function duelBar(o){
+  const bar = $('#duelBar');
+  if(!o){ bar.hidden = true; $('#play').classList.remove('frozen'); $('#dDoneText').hidden = true; $('#dClock').classList.remove('low'); return }
+  bar.hidden = false;
+  if(o.clock != null) $('#dClock').textContent = o.clock;
+  if(o.low != null) $('#dClock').classList.toggle('low', !!o.low);
+  if(o.opp != null) $('#dOpp').innerHTML = o.opp;
+  if(o.best != null) $('#dBest').innerHTML = o.best;
+  if(o.done) $('#dDone').onclick = o.done;
+  if(o.frozen != null){ $('#play').classList.toggle('frozen', !!o.frozen); $('#dDone').hidden = !!o.frozen; if(o.frozen && running) $('#resetBtn').onclick() }
+  if(o.doneText != null){ $('#dDoneText').hidden = false; $('#dDoneText').textContent = o.doneText }
+}
+let duelClose = null;
+function duelModal(title, html, sound, onClose){
+  $('#dmTitle').innerHTML = title; $('#dmBody').innerHTML = html; duelClose = onClose || null;
+  if(sound) PQSound.play(sound === 'win' ? 'win' : 'lose');
+  $('#duelModal').classList.add('show');
+}
+$('#dmClose').onclick = () => {
+  $('#duelModal').classList.remove('show'); const f = duelClose; duelClose = null; if(f) f();
+  if(location.hash === '#duel' && !PQDuel.active() && (!cur || cur.duel)) routeDuel();
+};
+PQDuel.init({esc, h, duelBar, modal: duelModal, say: showMsg,
+  openDuel(level){ ['#home', '#duel', '#learn', '#video'].forEach(x => { $(x).hidden = true }); $('#play').hidden = false; $('#dDoneText').hidden = true; openLevel(level.id, level); window.scrollTo(0, 0) }});
+
+// Sign-in and lesson locks are wired up last, so everything they draw already exists.
+// ---------- lesson locks: the teacher can lock Python lessons for the class (classes/{code}.pyLocked) ----------
+// Read with a plain HTTPS request (gets through school web filters), then again every 60 s while the page is open.
+let pyLocked = new Set(), pyUnlocked = new Set(), pyUnits = new Set(), staff = false, lockTimer = null, inClass = false;
+// locksReady: we know who is signed in and their class settings, so a locked deep link can be sent back to the lessons page.
+let locksReady = !Cloud;
+// Units 2 to 7 open only when the class's teacher unlocks them (classes/{code}.pyUnits). Teachers and the admin see everything.
+const unitLocked = n => PQ_UNIT_OF(n) > 1 && !(Cloud && Cloud.user);
+const unitMsg = () => !Family.parent ? 'Unit 1 is free to try. Units 2 to 7 are part of the Family plan: a parent signs in on the parent page.' : Family.active() ? 'Pick who is playing on the parent page to open Units 2 to 7.' : 'Unit 1 is free to try. Units 2 to 7 are part of the Family plan ($79 a year for up to 4 children and every Family Edition course).';
+const isLocked = n => pyLocked.has(n) || unitLocked(n);
+let staffPending = false;
+const locksKnown = () => { if(!locksReady && !staffPending){ locksReady = true; route() } };
+function watchLocks(){
+  clearInterval(lockTimer);
+  const code = Cloud && Cloud.user && Cloud.profile && Cloud.profile.classCode;
+  inClass = !!code;
+  if(!code || !Cloud.restGet){ pyLocked = new Set(); pyUnlocked = new Set(); pyUnits = new Set(); locksKnown(); return }
+  const check = () => Cloud.restGet('classes/' + code).then(c => {
+    const next = new Set(((c && c.pyLocked) || []).map(Number)), open = new Set(((c && c.pyUnlocked) || []).map(Number)), units = new Set(((c && c.pyUnits) || []).map(Number));
+    const eq = (a, b) => a.size === b.size && [...a].every(x => b.has(x)), same = eq(next, pyLocked) && eq(open, pyUnlocked) && eq(units, pyUnits);
+    pyLocked = next; pyUnlocked = open; pyUnits = units;
+    if(!locksReady) locksKnown(); else if(!same) route();
+  }).catch(e => { console.error('Could not check lesson locks', e); locksKnown() });
+  check(); lockTimer = setInterval(() => { if(!document.hidden) check() }, 60000);
+}
+
+let lastDuelKey = '';
+if(Cloud) Cloud.onChange(c => {
+  if(c.user){ const g = document.querySelector(".guest-note"); if(g) g.remove() }
+  const u = c.user, who = $('#who');
+  if(u && c.profile && lastUid !== u.uid){
+    lastUid = u.uid;
+    if(data.owner && data.owner !== u.uid) data = {stars: {}, code: {}, learned: {}, watched: {}};
+    const py = c.profile.py || {};
+    Object.entries(py.stars || {}).forEach(([id, s]) => { data.stars[id] = Math.max(data.stars[id] || 0, s) });
+    Object.entries(py.code || {}).forEach(([id, src]) => { if(!data.code[id]) data.code[id] = src });
+    data.owner = u.uid; saveLocal(); render();
+    // Put students who already have points on the class leaderboard (one read, and one write only if their row is missing).
+    if(c.profile.classCode && Cloud.ensurePyBoard && myPoints() > 0) Cloud.ensurePyBoard(c.profile.classCode, data.stars, myPoints()).catch(e => console.error(e));
+    // Teachers and the admin see every unit and the review quizzes (as a preview). Wait for the teacher check before
+    // sending a locked deep link back to the lessons page.
+    staff = Cloud.isAdmin(u); staffPending = false;
+    if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet){ staffPending = true; Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; if(!locksReady) locksKnown(); else if(!cur) route() }, () => { staffPending = false; locksKnown() }) }
+    watchLocks();
+  }
+  if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}, watched: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); pyUnits = new Set(); inClass = false; staff = false; render() }
+  if(c.ready && !u) locksKnown();
+  const dKey = (u ? u.uid : '-') + (c.ready ? 1 : 0) + ((c.profile && c.profile.classCode) || '');
+  if(location.hash === '#duel' && !PQDuel.active() && dKey !== lastDuelKey){ lastDuelKey = dKey; PQDuel.show() }
+  who.innerHTML = '';
+  if(u){ who.append(h('span', '', esc((u.pic || '⭐') + ' ' + (u.displayName || 'Explorer')))); const sw = h('a', 'btn small', 'Switch child'); sw.href = '/academy/family/#kids'; who.append(' ', sw) }
+  else if(c.ready){ const a = h('a', 'btn small', Family.parent ? (Family.active() ? 'Pick who is playing' : 'Get the Family plan') : 'Parent sign in'); a.href = '/academy/family/' + (Family.parent ? (Family.active() ? '#kids' : '#plan') : '?signin=1'); who.append(a) }
+});
+
+// ---------- Family Edition: level picker (each child picks Starter, Explorer or Expert; stars are kept per level) ----------
+(function famLevel(){
+  const box = $('#famLevel'); if(!box) return;
+  const N = window.PQ_LEVEL_NAMES, cur = window.PQ_FAM_TIER;
+  box.append(h('span', 'lbl', 'Level:'));
+  Object.keys(N).forEach(t => { const b = h('button', t === cur ? 'on' : '', esc(N[t])); b.dataset.t = t; b.onclick = () => { if(t === cur) return; try { localStorage.setItem(FAM_PREFIX + 'pylevel', t) } catch(e){} location.hash = ''; location.reload() }; box.append(b) });
+  box.append(h('small', '', 'Starter is a gentle start, Explorer adds more to each level, Expert has the longest temples. Different levels for different ages and experience: stars and progress are saved for each one.'));
+})();
+function famBanner(){
+  const home = $('#home'); if(!home) return; let b = $('.fam-banner'); if(!b){ b = h('div', 'fam-banner'); home.insertBefore(b, $('#famLevel')) }
+  const F = window.Family, k = F.kid();
+  b.innerHTML = Cloud.user ? '<b>' + esc((k ? k.pic + ' ' + k.name : '')) + '</b> is playing. Stars save to your family account. <a href="/academy/family/">Parent page</a>'
+    : F.parent && F.active() ? 'Your Family plan is active. <a href="/academy/family/#kids">Pick who is playing</a> to save stars and open every unit.'
+    : F.parent ? 'Unit 1 is free. <a href="/academy/family/#plan">Get the Family plan</a> to open all 7 units for up to 4 children.'
+    : 'Try Unit 1 free. Parents: <a href="/academy/family/">sign in or get the Family plan</a> to open all 7 units and save each child\'s stars.';
+}
+Cloud.onChange(() => { famBanner(); render() });
+window.addEventListener('hashchange', route);
+route();
+})();
+</script>
+<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn. Questions? <a href="/about/?topic=general#contact">Contact CyberTeaches</a>.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/apcsa/">AP CSA Classroom Edition</a></li><li><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition</a></li><li><a href="/academy/digcit/">Digital Citizenship Classroom Edition</a></li><li><a href="/academy/aifound/">AI Foundations Classroom Edition</a></li><li><a href="/academy/aiexplorers/">AI Explorers Classroom Edition</a></li><li><a href="/academy/apnetworking/">AP Networking Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking (self-study)</a></li><li><a href="/ai-olympiad/">AI Olympiad prep (self-study)</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/privacy/">Student privacy</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
+</body></html>

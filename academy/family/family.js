@@ -8,7 +8,8 @@
 //  - The parent adds up to 4 children as profiles: a nickname and a picture only. Children never get their own login,
 //    email or class, so no child personal information is collected.
 //  - families/{uid}: {email, kids:[{id, name, pic}], plan:{status, until, ...}}. Only Cloud Functions write plan.
-//  - families/{uid}/kids/{kidId}: {name, progress, bonus, programs, stars, solved, updatedAt}: one child's Rover progress.
+//  - families/{uid}/kids/{kidId}: {name, progress, bonus, programs, stars, solved, updatedAt}: one child's Rover progress;
+//    cp.pyfam.<level>: Python Quest Family Edition stars + code (Cloud.savePy, pages built by tools/family/build-python.js).
 //  - On this device the chosen child is kept in localStorage ctfam:kid. Each child's game data is kept under its own
 //    prefix (window.FAM_PREFIX), so brothers and sisters on one computer never mix stars.
 //  - For the game page, window.Cloud looks like academy/cloud.js with no class: Cloud.user is the chosen child (only while
@@ -81,6 +82,17 @@
       stars: vals.reduce((a, b) => a + b, 0), solved: vals.length, updatedAt: firebase.firestore.FieldValue.serverTimestamp()};
     await db.collection('families').doc(Fam.parent.uid).collection('kids').doc(kidId).set(data, {merge: true});
     Cloud.profile = {...Cloud.profile, progress: data.progress, bonus: data.bonus, programs: data.programs};
+  };
+
+  // Python Quest Family Edition: stars and code for the level the child picked (Starter/Explorer/Expert), kept in
+  // kids/{kid}.cp.pyfam.<level> = {stars, code, points, at} (cp is already allowed by the rules, no deploy needed).
+  const pyTier = () => ['easy', 'medium', 'hard'].includes(window.PQ_FAM_TIER) ? window.PQ_FAM_TIER : 'easy';
+  Cloud.savePy = async ({stars, code, points}) => {
+    if(!Cloud.user || !db || !Fam.parent || !kidId) return;
+    let c = {}; try { const j = JSON.stringify(code || {}); c = j.length < 200000 ? code || {} : {} } catch(e){}
+    const t = pyTier(), row = {stars: stars || {}, code: c, points: Number(points) || 0, solved: Object.keys(stars || {}).length, at: Date.now()};
+    await db.collection('families').doc(Fam.parent.uid).collection('kids').doc(kidId).set({cp: {pyfam: {[t]: row}}, updatedAt: firebase.firestore.FieldValue.serverTimestamp()}, {merge: true});
+    Cloud.profile = {...Cloud.profile, py: {stars: row.stars, code: row.code}};
   };
 
   // Parent page helpers
@@ -174,7 +186,8 @@
             if(k && Fam.active()){
               if(!Cloud.user || Cloud.user.uid !== u.uid + '_' + k.id){
                 let p = null; try { p = await Fam.kidProgress(k.id) } catch(e){ console.error(e) }
-                Cloud.profile = {progress: (p && p.progress) || {}, bonus: (p && p.bonus) || {}, programs: (p && p.programs) || '{}'};
+                const py = ((p && p.cp && p.cp.pyfam) || {})[pyTier()] || {};
+                Cloud.profile = {progress: (p && p.progress) || {}, bonus: (p && p.bonus) || {}, programs: (p && p.programs) || '{}', py: {stars: py.stars || {}, code: py.code || {}}};
                 Cloud.user = {uid: u.uid + '_' + k.id, displayName: k.name, email: '', pic: k.pic, family: true};
               }
             } else { Cloud.user = null; Cloud.profile = null }

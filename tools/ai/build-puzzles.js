@@ -1,4 +1,4 @@
-// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json, apcspself.json and apcyberself.json: what the AI hint coach and "Explain in
+// Builds assets/ai/rover.json, roverfam.json, python.json, pythonfam.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json, apcspself.json and apcyberself.json: what the AI hint coach and "Explain in
 // my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
 // functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
@@ -26,15 +26,17 @@ function rover(family) {
   return out;
 }
 
-function python() {
-  const ctx = {window: {}, console};
+function python(family) {
+  const ctx = {window: {}, console, localStorage: {getItem: () => null}};
   vm.createContext(ctx);
   vm.runInContext(read('academy/python/levels.js'), ctx);
+  if (family) vm.runInContext(read('academy/family/python/levels.js'), ctx);   // Family Edition levels, keyed '<level>:<id>'
   const W = ctx.window, out = {};
-  for (const l of W.PQ_LEVELS) {
+  const all = family ? Object.entries(W.PQ_FAMILY_LEVELS).flatMap(([t, ls]) => ls.map(l => [t + ':' + l.id, l])) : W.PQ_LEVELS.map(l => [l.id, l]);
+  for (const [key, l] of all) {
     if (l.duel || !l.id) continue;
     const ls = W.PQ_LESSONS.find(x => x.n === l.lesson) || {};
-    out[l.id] = {lesson: `${ls.title || ''}: ${ls.topic || ''}`, intro: ls.intro || '', name: l.name, goal: l.goal, tip: l.tip || '',
+    out[key] = {lesson: `${ls.title || ''}: ${ls.topic || ''}`, intro: ls.intro || '', name: l.name, goal: l.goal, tip: l.tip || '',
       map: l.map || (l.variants || [])[0] || null, changes: !!(l.variants && l.variants.length > 1), par: l.par,
       bag: l.bag || null, hearts: l.hearts || null, guardStrength: l.hp || null, start: l.start || ''};
   }
@@ -139,7 +141,7 @@ function apcyberself() {
   return out;
 }
 
-const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
+const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/pythonfam.json': python(true), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
   'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN'), 'assets/ai/aiolympiad.json': aiolympiad(),
   'assets/ai/apcspself.json': apcspself(), 'assets/ai/apcyberself.json': apcyberself()};
 let stale = false;
