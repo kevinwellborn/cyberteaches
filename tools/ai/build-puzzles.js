@@ -1,4 +1,4 @@
-// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json and apnetworking.json: what the AI hint coach and "Explain in
+// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json and aiolympiad.json: what the AI hint coach and "Explain in
 // my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
 // functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
@@ -89,8 +89,27 @@ function classroom(dir, global) {
   return out;
 }
 
+// AI Olympiad self-study course (ai-olympiad/index.html = Unit 1, ai-olympiad/unit-N/index.html): the Python exercises,
+// keyed '<unit>-<exercise id>' ('2-5a' = Unit 2, Exercise 5a). The solution and built-in hint are private: the coach
+// uses them to aim its hint and never copies them (the page shows them too, after a hint or two checks).
+function aiolympiad() {
+  const txt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const out = {};
+  for (let u = 1; u <= 11; u++) {
+    const f = u === 1 ? 'ai-olympiad/index.html' : `ai-olympiad/unit-${u}/index.html`;
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
+    const page = read(f), i = page.indexOf('const L = '), j = page.indexOf('L.forEach(l=>l.blocks.push', i);
+    const L = vm.runInNewContext('(' + page.slice(i + 10, j).trim().replace(/;$/, '') + ')');
+    L.forEach((l, k) => l.blocks.filter(b => b.t === 'ex').forEach(b => {
+      out[u + '-' + b.id] = {lesson: `Unit ${u}, Lesson ${u === 1 ? '' : u + '.'}${k + 1}: ${l.title}`, title: txt(b.title), bug: !!b.bug,
+        task: txt(b.task), start: b.start || '', hint: txt(b.hint), solution: b.sol || ''};
+    }));
+  }
+  return out;
+}
+
 const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
-  'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN')};
+  'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN'), 'assets/ai/aiolympiad.json': aiolympiad()};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {
   const json = JSON.stringify(d) + '\n', p = path.join(ROOT, f);
