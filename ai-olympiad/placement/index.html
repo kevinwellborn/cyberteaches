@@ -55,6 +55,7 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 <div id="quiz"></div>
 <div class="bar" id="bar"><button class="b" id="done" type="button">See my result</button><span class="note" id="left"></span></div>
 </main>
+<script src="/assets/placement.js?v=1"></script>
 <script>
 (function(){
 const UNITS={1:['Python for AI','../'],2:['Working with Data','../unit-2/'],3:['The Math Behind ML','../unit-3/'],4:['First Machine Learning','../unit-4/'],
@@ -83,45 +84,7 @@ const Q=[
  {u:10,q:'What does tokenization do to text?',o:['Translates it into English','Splits it into pieces that each get a number','Removes all the vowels','Checks the spelling'],a:1,why:'Models work with numbers, so text is cut into tokens (words or word pieces) and each gets an id.'},
  {u:10,q:'What does attention let a transformer do?',o:['Read text faster by skipping words','Let each word weigh how much the other words matter to it','Store the whole internet','Train without data'],a:1,why:'Attention scores how relevant every other token is, and mixes their information in.'},
 ];
-const KEY='aio-placement-v1', esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-const quiz=document.getElementById('quiz');
-quiz.innerHTML=Q.map((x,i)=>`<fieldset class="q" id="q${i}" style="margin-inline:0"><legend class="k">Question ${i+1} of ${Q.length}</legend><p>${esc(x.q)}</p>${x.code?`<pre>${esc(x.code)}</pre>`:''}<div class="opts">`
- +x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')
- +`<label class="opt idk"><input type="radio" name="q${i}" value="-1"><span>I don't know yet</span></label></div></fieldset>`).join('');
-const picked=i=>{const r=quiz.querySelector(`input[name="q${i}"]:checked`);return r?+r.value:null};
-const left=()=>{const n=Q.filter((x,i)=>picked(i)===null).length;document.getElementById('left').textContent=n?`${n} question${n>1?'s':''} left`:'All answered'};
-quiz.addEventListener('change',left);left();
-// Result: per unit 2 of 2 = Strong, 1 = Review, 0 = New. Start at the first unit that is not Strong.
-function score(answers){
- const byUnit={};for(let u=1;u<=10;u++)byUnit[u]={right:0,of:0};
- Q.forEach((x,i)=>{byUnit[x.u].of++;if(answers[i]===x.a)byUnit[x.u].right++});
- let start=11;for(let u=1;u<=10;u++)if(byUnit[u].right<byUnit[u].of){start=u;break}
- return {byUnit,start};
-}
-function show(r,answers,fresh){
- const lab=b=>b.right===b.of?'<span class="tag s">Strong</span>':b.right?'<span class="tag r">Review</span>':'<span class="tag n">New to you</span>';
- const total=Object.values(r.byUnit).reduce((n,b)=>n+b.right,0);
- document.getElementById('result').innerHTML=`<div class="res" id="res"><h2>Start with Unit ${r.start}: ${UNITS[r.start][0]}</h2>
-  <p>You got <b>${total} of ${Q.length}</b>. ${r.start===1?'Unit 1 builds the Python you need for everything after it.':r.start===11?'You know every topic. Go straight to the mock exams, and go back to any unit you want to sharpen.':`You know the topics before Unit ${r.start} well. Skim the earlier units any time you want a refresher.`}</p>
-  <p><a class="b" href="${UNITS[r.start][1]}">Go to Unit ${r.start} →</a></p>
-  <table><thead><tr><th>Unit</th><th>Topic</th><th>Your result</th></tr></thead><tbody>${Object.entries(r.byUnit).map(([u,b])=>`<tr><td>${u}</td><td><a href="${UNITS[u][1]}">${UNITS[u][0]}</a></td><td>${lab(b)} ${b.right} of ${b.of}</td></tr>`).join('')}</tbody></table>
-  <p class="note">Strong = both right. Review = one right. New to you = none right yet. ${fresh?'':'This is your saved result from '+new Date(r.at).toLocaleDateString()+'.'}</p>
-  <div class="bar"><button class="b sec" type="button" id="again">Take it again</button></div></div>`;
- if(answers)Q.forEach((x,i)=>{const box=document.getElementById('q'+i);box.querySelectorAll('input').forEach(inp=>{inp.disabled=true;const v=+inp.value;inp.checked=v===answers[i];
-   if(v===x.a)inp.parentNode.classList.add('right');else if(v===answers[i])inp.parentNode.classList.add('wrong')});
-   if(!box.querySelector('.why'))box.insertAdjacentHTML('beforeend',`<p class="why">${answers[i]===x.a?'✓ Right. ':'✗ '}${esc(x.why)}</p>`)});
- document.getElementById('bar').hidden=true;
- document.getElementById('again').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
-}
-document.getElementById('done').onclick=()=>{
- const answers=Q.map((x,i)=>picked(i)===null?-1:picked(i));
- const n=answers.filter((a,i)=>picked(i)===null).length;
- if(n&&!confirm(`${n} question${n>1?'s are':' is'} not answered yet. They will count as "I don't know yet". See your result anyway?`))return;
- const r=score(answers);r.v=1;r.at=new Date().toISOString();r.answers=answers;r.total=Object.values(r.byUnit).reduce((t,b)=>t+b.right,0);r.of=Q.length;
- try{localStorage.setItem(KEY,JSON.stringify(r))}catch(e){}
- show(r,answers,true);document.getElementById('res').scrollIntoView({behavior:'smooth'});
-};
-try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&old.v===1&&old.byUnit)show(old,old.answers,false)}catch(e){}
+CTPlacement.start({key:'aio-placement-v1',units:UNITS,questions:Q,after:11,firstNote:'Unit 1 builds the Python you need for everything after it.',allDone:'You know every topic. Go straight to the mock exams, and go back to any unit you want to sharpen.'});
 })();
 /* Saved result, localStorage 'aio-placement-v1' (read it, don't change it):
    {v:1, at:'2026-12-29T20:00:00.000Z', total:13, of:20, start:4,
