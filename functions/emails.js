@@ -187,8 +187,21 @@ ${button(FAMILY_PAGE, 'Open your Family Dashboard')}
 <p style="font-size:14px;color:#6b7280">Use the same account you registered with.</p><p>${esc(what)}</p><p>Kevin Wellborn<br>CyberTeaches</p>`)
   };
 }
+// The parent's "confirm your email" link (functions/family-kids.js, action 'verify'). Sent instead of Firebase's default email.
+function familyVerifyNote(link, a) {
+  const name = oneLine((a || {}).name), hi = name ? `Hi ${name},` : 'Hi,';
+  return {
+    subject: 'Confirm your email for your CyberTeaches family account',
+    text: `${hi}\n\nThanks for registering your family on CyberTeaches. Please confirm your email address with this link:\n\n${link}\n\nAfter that, go back to your Family Dashboard (${FAMILY_PAGE}). Your family is approved right away, free through June 30, 2027.\n\nIf you didn't register, you can ignore this email.\n\nKevin Wellborn\nCyberTeaches`,
+    html: wrap(`<p>${esc(hi)}</p><p>Thanks for registering your family on CyberTeaches. Please confirm your email address:</p>
+${button(esc(link), 'Confirm my email')}
+<p>After that, go back to your <a href="${FAMILY_PAGE}">Family Dashboard</a>. Your family is approved right away, free through June 30, 2027.</p>
+<p style="font-size:14px;color:#6b7280">If the button doesn't work, copy this link into your browser:<br><span style="word-break:break-all">${esc(link)}</span></p>
+<p style="font-size:14px;color:#6b7280">If you didn't register, you can ignore this email.</p><p>Kevin Wellborn<br>CyberTeaches</p>`)
+  };
+}
 const accessOf = d => (d && d.access) || {};
 const familyJustRequested = (before, after) => accessOf(after).status === 'pending' && accessOf(before).status !== 'pending';
 const familyJustApproved = (before, after) => accessOf(after).status === 'approved' && accessOf(before).status !== 'approved';
 
-module.exports = {familyAlert, familyApprovedNote, familyJustRequested, familyJustApproved, FAMILY_PAGE, pilotAlert, isContact, isParent, siteMatchesEmail, gradesText, requestAlert, receivedNote, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};
+module.exports = {familyVerifyNote, familyAlert, familyApprovedNote, familyJustRequested, familyJustApproved, FAMILY_PAGE, pilotAlert, isContact, isParent, siteMatchesEmail, gradesText, requestAlert, receivedNote, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};
