@@ -229,7 +229,7 @@ window.AP_BOOK = {
   buyUrl: 'https://www.amazon.com/dp/B0HMFKHXQ3?tag=kevinwellborn-20',
   kindleUrl: 'https://www.amazon.com/dp/B0HMPK222W?tag=kevinwellborn-20',
   // A second, shorter book, linked in the strip at the top of the course page (self-study only)
-  extra: { title: 'AP Cybersecurity Essentials', url: 'https://www.amazon.com/dp/B0HMFQ22SX?tag=kevinwellborn-20' },
+  extra: { title: 'AP Cybersecurity Essentials', url: 'https://www.amazon.com/dp/B0HMFQ22SX?tag=kevinwellborn-20', cover: 'img/essentials-cover.jpg' },
   cover: '../book-cover.jpg',
   chapters: {}
 };
