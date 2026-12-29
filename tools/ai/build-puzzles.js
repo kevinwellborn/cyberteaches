@@ -1,4 +1,4 @@
-// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json, apcspself.json, apcyberself.json, apnetself.json and apcsaself.json: what the AI hint coach and "Explain in
+// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json, apcspself.json, apcyberself.json, apnetself.json, apcsaself.json and secplusself.json: what the AI hint coach and "Explain in
 // my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
 // functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
@@ -169,10 +169,25 @@ function apcsaself() {
   return out;
 }
 
+// CompTIA Security+ self-study course (securityplus/): the exam-style practice questions on each lesson page, keyed '<lesson>-<n>'
+// (securityplus/questions.js, all original scenarios). There is no Classroom Edition of Security+.
+function secplusself() {
+  const ctx = {console};
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  for (const f of ['securityplus/content.js', 'securityplus/questions.js']) vm.runInContext(read(f), ctx);
+  const out = {};
+  for (const u of ctx.AP_UNITS) for (const t of u.topics) (t.quiz || []).forEach((q, i) => {
+    out[t.id + '-' + (i + 1)] = {lesson: `Domain ${u.num}.0: ${u.title}, Lesson ${t.id}: ${t.title}`, type: 'Choose one', title: '',
+      scene: q.st || '', q: q.q, choices: q.a.slice(), answer: q.a[q.c], why: q.why || ''};
+  });
+  return out;
+}
+
 const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
   'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN'), 'assets/ai/aiolympiad.json': aiolympiad(),
   'assets/ai/apcspself.json': apcspself(), 'assets/ai/apcyberself.json': apcyberself(), 'assets/ai/apnetself.json': apnetself(),
-  'assets/ai/apcsaself.json': apcsaself()};
+  'assets/ai/apcsaself.json': apcsaself(), 'assets/ai/secplusself.json': secplusself()};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {
   const json = JSON.stringify(d) + '\n', p = path.join(ROOT, f);
