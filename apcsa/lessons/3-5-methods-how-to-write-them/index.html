@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">A method header lists the access modifier, the return type, the name, and the parameters, such as public double getAverage(). A void method performs an action, while a non-void method must return a value of its return type on every path, using a return statement. A return statement ends the method immediately. Accessor methods return an object's data without changing it, and mutator methods change the data, often after checking that the new value is valid. A toString method returns a String description of the object, which println uses automatically.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/jmpN8I9EbBQ" title="CyberTeaches video: Methods: How to Write Them" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Methods: How to Write Them vocabulary</h2>
           <ul class="terms"><li><b>Method header:</b> The first line of a method: access, return type, name, and parameters.</li><li><b>return statement:</b> Sends a value back to the caller and ends the method.</li><li><b>void:</b> A return type meaning the method does not return a value.</li><li><b>toString:</b> A method that returns a String describing an object.</li></ul>

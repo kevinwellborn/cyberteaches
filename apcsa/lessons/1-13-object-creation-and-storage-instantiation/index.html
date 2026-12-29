@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -271,7 +275,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         <path d="M126 122C230 122 260 100 330 96" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)"/>
         <rect x="336" y="40" width="230" height="92" rx="8" fill="var(--panel, #fff)" stroke="var(--ink)" stroke-width="2"/><rect x="336" y="40" width="230" height="30" rx="8" fill="var(--u, var(--accent))"/><text x="451" y="61" text-anchor="middle" fill="#fff" font-family="var(--f-mono, monospace)" font-size="15">Dog object</text>
         <text x="352" y="94"  fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">name: "Rex"</text><text x="352" y="118"  fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">age:  3</text></svg><figcaption>A reference variable holds the location of an object, not the object. After b = a, both variables point to the same Dog, so a change through b is seen through a.</figcaption></figure>
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/IyvHg9hTgig" title="CyberTeaches video: Object Creation and Storage (Instantiation)" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Object Creation and Storage (Instantiation) vocabulary</h2>
           <ul class="terms"><li><b>Instantiation:</b> Creating a new object from a class using new.</li><li><b>Constructor:</b> Special code that runs when an object is created and sets its starting values.</li><li><b>Reference:</b> A value that tells where an object is stored in memory.</li><li><b>null:</b> A special value meaning a reference variable does not point to any object.</li></ul>

@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">An if statement runs a block of code only when its condition is true. Adding an else gives a second block that runs when the condition is false, so exactly one of the two blocks runs. Curly braces mark the block; without braces, only the very next statement belongs to the if. A one-way if may skip its code entirely, while a two-way if-else always runs one branch. Indenting code inside the braces makes the structure easy to read.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/FqO95xYJzpE" title="CyberTeaches video: if Statements" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">if Statements vocabulary</h2>
           <ul class="terms"><li><b>if statement:</b> Code that runs a block only when a condition is true.</li><li><b>else:</b> The part of an if statement that runs when the condition is false.</li><li><b>Branch:</b> One of the possible paths through a selection statement.</li><li><b>Block:</b> A group of statements inside curly braces { }.</li></ul>

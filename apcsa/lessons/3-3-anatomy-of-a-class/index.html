@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -271,7 +275,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         <text x="166" y="170"  fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">+ getName() : String</text><text x="166" y="194"  fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">+ setGpa(double g) : void</text>
         <text x="462" y="86" font-size="12" fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">instance variables</text><text x="462" y="138" font-size="12" fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">constructor</text><text x="462" y="182" font-size="12" fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">methods</text>
         <text x="20" y="86" font-size="12" fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">- private</text><text x="20" y="182" font-size="12" fill="var(--ink)" font-family="var(--f-mono, monospace)" font-size="15">+ public</text></svg><figcaption>A class has private instance variables, public constructors, and public methods. Keeping the data private is called encapsulation.</figcaption></figure>
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/JMR3syamp2U" title="CyberTeaches video: Anatomy of a Class" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Anatomy of a Class vocabulary</h2>
           <ul class="terms"><li><b>Instance variable:</b> A variable declared in a class that each object gets its own copy of.</li><li><b>private:</b> An access modifier that allows use only inside the class.</li><li><b>public:</b> An access modifier that allows use from any class.</li><li><b>Encapsulation:</b> Keeping an object's data private and controlling access through methods.</li></ul>

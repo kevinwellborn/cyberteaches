@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">A class method, also called a static method, belongs to the class itself, not to any one object. You call it with the class name, a dot, and the method name, like Math.sqrt(25.0) or Integer.parseInt(&quot;42&quot;). Inside the same class, you can call a static method by its name alone. The call is replaced by the value the method returns, so a call can be used anywhere a value of that type fits, such as inside an expression or as an argument to another method.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/IqlCxCq1GJA" title="CyberTeaches video: Calling Class Methods" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Calling Class Methods vocabulary</h2>
           <ul class="terms"><li><b>Class method:</b> A static method that is called on the class, not on an object.</li><li><b>static:</b> A keyword meaning a method or variable belongs to the class as a whole.</li><li><b>Dot operator:</b> The . used to call a method or reach a variable of a class or object.</li><li><b>Return value:</b> The value a non-void method sends back to the code that called it.</li></ul>

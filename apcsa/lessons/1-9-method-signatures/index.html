@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">A method is a named block of code that does one job. A method signature is the method's name and its list of parameters, such as max(int a, int b). When you call a method you pass arguments, and they must match the parameters in number, order, and type. A void method does an action and returns nothing, while a non-void method returns a value of its return type, which the caller can store or use. Methods can be overloaded, which means several methods share a name but have different parameter lists.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ebd9jkbcKkE" title="CyberTeaches video: Method Signatures" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Method Signatures vocabulary</h2>
           <ul class="terms"><li><b>Method signature:</b> A method name together with the types and order of its parameters.</li><li><b>Parameter:</b> A variable in a method header that receives a value when the method is called.</li><li><b>Argument:</b> The actual value passed into a method when it is called.</li><li><b>Overloading:</b> Having two or more methods with the same name but different parameter lists.</li></ul>

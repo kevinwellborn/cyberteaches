@@ -173,7 +173,9 @@ const CLASSROOM = {apcyber: {name: 'AP Cybersecurity Classroom Edition', subject
   // AP Cybersecurity self-study course (apcybersecurity/): its own practice questions (assets/ai/apcyberself.json)
   apcyberself: {name: 'AP Cybersecurity self-study course', subject: 'security'},
   // AP Networking self-study course (networking/course/): its own practice questions (assets/ai/apnetself.json)
-  apnetself: {name: 'AP Networking self-study course', subject: 'networking'}};
+  apnetself: {name: 'AP Networking self-study course', subject: 'networking'},
+  // AP CSA self-study course (apcsa/): its own practice questions (assets/ai/apcsaself.json), Java code in the scene
+  apcsaself: {name: 'AP Computer Science A self-study course', subject: 'Java programming'}};
 const isClassroom = c => Object.prototype.hasOwnProperty.call(CLASSROOM, String(c || ''));
 const forCourse = (rules, c) => rules.replace(/\{COURSE\}/g, CLASSROOM[c].name).replace(/\{SUBJECT\}/g, CLASSROOM[c].subject);
 const CY_HINT_RULES = `You are the friendly AI coach in the {COURSE} on CyberTeaches, for students in grades 6 to 12. Many are English learners. A student is working on a challenge (multiple choice, sorting, ordering, spotting clues or typing an answer) and pressed "Ask the AI coach". You see the challenge, the right answer, what the student has picked or typed so far and the last message they got.
@@ -300,7 +302,7 @@ const ell = {
     if (!lv) return {error: 'This puzzle can not be explained yet.'};
     if (!Object.prototype.hasOwnProperty.call(LANGS, lang)) return {error: 'Please pick a language from the list.'};
     if (isClassroom(body.course)) {
-      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn', apcspself: 'cspss', apcyberself: 'cyss', apnetself: 'netss'}[body.course];
+      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn', apcspself: 'cspss', apcyberself: 'cyss', apnetself: 'netss', apcsaself: 'csass'}[body.course];
       return {system: forCourse(CY_ELL_RULES, body.course), lang, cacheKey: pre + ':' + id + ':' + lang + ':' + JSON.stringify(lv),
         messages: [{role: 'user', content: `<challenge>\n${cyChallenge(lv, false, body.course)}</challenge>\n\nExplain this challenge in ${LANGS[lang]}.`}],
         schema: ELL_SCHEMA};

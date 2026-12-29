@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">An assignment statement stores a value in a variable using =, which means store, not equals. The expression on the right is evaluated first, then the result goes into the variable on the left, so x = x + 1 adds one to x. A variable can only hold one value at a time, and assigning a new value replaces the old one. Programs can read input from the keyboard with the Scanner class, using methods like nextInt and nextLine. Input lets the same program work with different data each time it runs.</p>
         
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/aoFOvXRW5eQ" title="CyberTeaches video: Assignment Statements and Input" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/JVZ_c5Rkca0" title="CyberTeaches video: Assignment Statements and Input" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="margin:8px 0 0;font-size:15px">More videos for this topic: <a href="https://www.youtube.com/watch?v=aoFOvXRW5eQ" target="_blank" rel="noopener">Video 2</a></p>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Assignment Statements and Input vocabulary</h2>
           <ul class="terms"><li><b>Assignment operator (=):</b> Stores the value on the right side into the variable on the left side.</li><li><b>Initialize:</b> To give a variable its first value.</li><li><b>Scanner:</b> A Java class used to read input, such as numbers and text typed by the user.</li><li><b>Input:</b> Data a program receives while it runs, such as keyboard entry or a file.</li></ul>

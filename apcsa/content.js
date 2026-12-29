@@ -203,17 +203,58 @@ window.AP_BOOK = {
 // CyberTeaches YouTube videos: map from topic id to a YouTube link or video id.
 window.AP_VIDEOS = {
   channelUrl: 'https://www.youtube.com/@cyberteaches',
-  // Main CyberTeaches video for each topic (newest upload).
+  // "Start here" video for the whole course, shown on the course home page.
+  intro: '61eqwETDSFE',
+  // Main CyberTeaches video for each topic (the full topic lesson). Not on the channel yet (Dec 29, 2026): 3.9 and all of Unit 4.
   topics: {
-    '1.1': 'dFnyu6XmZ5k',
-    '1.2': 'Mncr8A07djA',
-    '1.3': 'jQ_vLGNIxvE',
-    '1.4': 'aoFOvXRW5eQ',
-    '1.5': '9hKQlUgsmBo',
-    '1.6': 'QLZkoWGvOzc'
+    '1.1': 'yfyUabf1c0A',
+    '1.2': 'DAXGo2MsSzw',
+    '1.3': 'X5TnU42Og_4',
+    '1.4': 'JVZ_c5Rkca0',
+    '1.5': 'rVKMSQm-nEM',
+    '1.6': 'PYLSjDnfs5k',
+    '1.7': 'RQkE7Hohv5k',
+    '1.8': 'Kv5XIzDIX0k',
+    '1.9': 'ebd9jkbcKkE',
+    '1.10': 'IqlCxCq1GJA',
+    '1.11': 'wc6i5R6pS3s',
+    '1.12': '2gjbAY7RgDo',
+    '1.13': 'IyvHg9hTgig',
+    '1.14': '3ZdcTyywNfA',
+    '1.15': 'gRddS1c26EE',
+    '2.1': '3XAVSL1y01E',
+    '2.2': 'aAeMxzSynTc',
+    '2.3': 'FqO95xYJzpE',
+    '2.4': '4tOaI9iDr-g',
+    '2.5': 'R8jlHkp3CCo',
+    '2.6': 'Ukr5rg4Yov8',
+    '2.7': '-roNjVlA69w',
+    '2.8': '3X21gXAEMF4',
+    '2.9': '8rOiB24fZX8',
+    '2.10': 'GYbx6Gk5ZoM',
+    '2.11': 'dVadkhqrBeM',
+    '2.12': 'Rcwgmb2afD4',
+    '3.1': 'ozcrbeZR7gA',
+    '3.2': 'g_WZVHhiFMk',
+    '3.3': 'JMR3syamp2U',
+    '3.4': 'BGpRvhK397k',
+    '3.5': 'jmpN8I9EbBQ',
+    '3.6': 'JvI2z2xilAc',
+    '3.7': 'cRVDdXLdu-8',
+    '3.8': 'ed1YKtZ_8R0'
   },
-  // Other CyberTeaches videos for the same topic, shown under the main video.
+  // Other CyberTeaches videos for the same topic, shown under the main video (the earlier short versions).
   more: {
-
+    '1.1': ['dFnyu6XmZ5k'],
+    '1.2': ['Mncr8A07djA'],
+    '1.3': ['jQ_vLGNIxvE'],
+    '1.4': ['aoFOvXRW5eQ'],
+    '1.5': ['9hKQlUgsmBo'],
+    '1.6': ['QLZkoWGvOzc']
+  },
+  // Unit review videos, shown under the last topic of the unit.
+  units: {
+    1: 'zUs3210g_NM',
+    2: 'xBhV9AADGqQ'
   }
 };

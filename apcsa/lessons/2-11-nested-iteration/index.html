@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">A nested loop is a loop inside another loop. For every single pass of the outer loop, the inner loop runs all of its passes. If the outer loop runs 3 times and the inner loop runs 4 times, the inner body runs 3 x 4 = 12 times. Nested loops are used to print patterns, compare every pair of items, and visit every cell of a grid. The inner loop's limit can depend on the outer loop variable, which makes triangle shapes.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/dVadkhqrBeM" title="CyberTeaches video: Nested Iteration" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Nested Iteration vocabulary</h2>
           <ul class="terms"><li><b>Nested loop:</b> A loop placed inside the body of another loop.</li><li><b>Outer loop:</b> The loop that contains another loop.</li><li><b>Inner loop:</b> The loop inside; it runs completely for each pass of the outer loop.</li><li><b>Total iterations:</b> For simple nested loops, the outer count times the inner count.</li></ul>
