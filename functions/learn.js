@@ -221,8 +221,9 @@ Rules:
 const aioExercise = (lv, withAnswer) => `USA AI Olympiad prep, ${lv.lesson}\n${lv.bug ? 'Bug hunt' : 'Exercise'}: ${lv.title}\nTask: ${lv.task}\nStarting code:\n${lv.start || '(none)'}\n`
   + (withAnswer ? `Built-in hint (private): ${lv.hint || '(none)'}\nSolution (private):\n${lv.solution}\n` : '');
 
-// roverfam: Rover Coding Family Edition (its own puzzles, academy/family/rover/levels.js)
-const puzzleData = c => (c === 'aiolympiad' ? 'aiolympiad.json' : c === 'python' ? 'python.json' : c === 'roverfam' ? 'roverfam.json' : isClassroom(c) ? c + '.json' : 'rover.json');
+// roverfam: Rover Coding Family Edition (its own puzzles, academy/family/rover/levels.js); pythonfam: Python Quest Family Edition
+// (academy/family/python/levels.js, keyed '<level>:<id>')
+const puzzleData = c => (c === 'aiolympiad' ? 'aiolympiad.json' : c === 'python' ? 'python.json' : c === 'pythonfam' ? 'pythonfam.json' : c === 'roverfam' ? 'roverfam.json' : isClassroom(c) ? c + '.json' : 'rover.json');
 
 const hint = {
   data: puzzleData,
@@ -247,7 +248,7 @@ const hint = {
       return {system: AIO_HINT_RULES, messages: [{role: 'user', content: user}],
         schema: {type: 'object', properties: {hint: {type: 'string'}}, required: ['hint'], additionalProperties: false}};
     }
-    const python = body.course === 'python';
+    const python = body.course === 'python' || body.course === 'pythonfam';
     const puzzle = python
       ? `Python Quest level "${lv.name}" (${lv.lesson})\nLesson idea: ${lv.intro}\nGoal: ${lv.goal}\n${PY_LEGEND}\nMap${lv.changes ? ' (one version; the level changes each run)' : ''}:\n${(lv.map || []).join('\n')}\n`
         + `3 stars at ${lv.par} lines of code or fewer.${lv.bag ? ' Gadgets in the bag at the start: ' + (lv.bag.join(', ') || 'none') + '.' : ''}${lv.guardStrength ? ' Guard strength: ' + lv.guardStrength + '.' : ''}\n`
@@ -308,11 +309,11 @@ const ell = {
         messages: [{role: 'user', content: `<exercise>\n${aioExercise(lv, false)}</exercise>\n\nExplain this exercise in ${LANGS[lang]}.`}],
         schema: ELL_SCHEMA};
     }
-    const python = body.course === 'python';
+    const python = body.course === 'python' || body.course === 'pythonfam';
     const puzzle = python
       ? `Python Quest level "${lv.name}" (${lv.lesson})\nLesson idea: ${lv.intro}\nGoal: ${lv.goal}\n${PY_LEGEND}\nMap:\n${(lv.map || []).join('\n')}\nStarting code: ${lv.start || '(none)'}`
       : `Rover Coding puzzle "${lv.title}" (${lv.lesson})\nGoal: ${lv.goal}\n${ROVER_LEGEND}\nThe rover starts facing ${lv.dir}.\nMap:\n${lv.map.join('\n')}\nBlocks the student can use: ${lv.blocks.join(', ')}.`;
-    return {system: ELL_RULES, lang, cacheKey: (python ? 'py' : 'rv') + ':' + id + ':' + lang + ':' + JSON.stringify(lv),
+    return {system: ELL_RULES, lang, cacheKey: (body.course === 'pythonfam' ? 'pyf' : python ? 'py' : 'rv') + ':' + id + ':' + lang + ':' + JSON.stringify(lv),
       messages: [{role: 'user', content: `<puzzle>\n${puzzle}\n</puzzle>\n\nExplain this puzzle in ${LANGS[lang]}.`}],
       schema: ELL_SCHEMA};
   },

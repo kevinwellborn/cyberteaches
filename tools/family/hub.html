@@ -140,7 +140,8 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
       <div class="price">$79 <small>a year</small></div>
       <ul class="ticks">
         <li>Up to 4 children on one plan</li>
-        <li>28 lessons, 840 puzzles made just for families</li>
+        <li>Rover Coding: 28 lessons, 840 puzzles made just for families</li>
+        <li>Python Quest: 21 lessons, 660 levels made just for families</li>
         <li>Starter, Explorer and Expert levels</li>
         <li>Stars, ranks, medals and printable certificates for each child</li>
         <li>Cancel any time. 14-day money-back promise.</li>
@@ -149,12 +150,22 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     </div>
   </section>
 
+  <!-- Python Quest Family Edition (same plan, not open yet) -->
+  <section class="hero" id="python">
+    <div>
+      <span class="badge" style="background:var(--muted)">Coming soon</span>
+      <h2>Python Quest Family Edition</h2>
+      <p class="lead">Kids type real Python to guide an explorer through a temple: commands, loops, if/else, while loops, variables and functions. 660 levels made just for families, in Starter, Explorer and Expert. For ages 11 and up.</p>
+      <p><a class="btn primary" href="/academy/family/python/">▶ Try Unit 1 free</a></p>
+    </div>
+  </section>
+
   <section class="card">
     <h2>Questions parents ask</h2>
     <details class="faq"><summary>Do I need to teach or grade anything?</summary><p>No. The courses are self-paced. Every exercise, quiz and test is checked automatically and shows your child what went wrong. You just check the dashboard to see how they're doing.</p></details>
     <details class="faq"><summary>How do my kids sign in?</summary><p>You make a username and password for each child here. They sign in with your family code, their username and password. They don't need an email or a Google account. If they forget the password, you make a new one.</p></details>
     <details class="faq"><summary>Why do I confirm my email?</summary><p>So we know a real parent owns the account before child logins open. If you sign in with Google, it's already confirmed. Up to 4 children per family; for more, contact us.</p></details>
-    <details class="faq"><summary>What ages is it for?</summary><p>AI Olympiad prep is for high school students who are ready for Python and some algebra. Rover Coding (coming soon) is for about age 10 and up.</p></details>
+    <details class="faq"><summary>What ages is it for?</summary><p>AI Olympiad prep is for high school students who are ready for Python and some algebra. Rover Coding (coming soon) is for about age 10 and up, and Python Quest (coming soon) for about 11 and up.</p></details>
     <details class="faq"><summary>How is this different from the classroom courses?</summary><p>The Classroom Editions are for schools and are run by a teacher, who grades some of the work. The Family Dashboard uses the self-study courses, which are checked automatically and need no teacher. Families never get teacher answer keys.</p></details>
     <details class="faq"><summary>What do you keep about my children?</summary><p>Only the nickname and picture you choose, the username you make, and their course progress. No real names, emails, birthdays or ads. See our <a href="/privacy/">privacy page</a>.</p></details>
     <details class="faq"><summary>Do I need to install anything?</summary><p>No. It runs in the web browser on a computer or Chromebook. AI Olympiad lessons run real Python in the browser, so a computer works better than a phone.</p></details>
@@ -343,6 +354,8 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     ren.onclick = () => editKid(k);
     if(F.active()){ const play = document.createElement('button'); play.className = 'btn primary small'; play.textContent = '▶ Play Rover';
       play.onclick = () => { F.pick(k.id); location.href = '/academy/family/rover/' }; row.append(play) }
+    if(F.active()){ const py = document.createElement('button'); py.className = 'btn primary small'; py.textContent = '▶ Play Python';
+      py.onclick = () => { F.pick(k.id); location.href = '/academy/family/python/' }; row.append(py) }
     row.append(ren);
     let p = {};
     try { p = progressCache[k.id] || (progressCache[k.id] = await F.kidProgress(k.id) || {}) } catch(e){ stats.textContent = 'Could not load progress.' }
@@ -359,6 +372,11 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
         stats.appendChild(c);
       }
     } else stats.remove();
+    // Python Quest Family Edition progress, per level (Starter / Explorer / Expert)
+    const pyf = (p.cp && p.cp.pyfam) || {}, pyRows = [['easy', 'Starter'], ['medium', 'Explorer'], ['hard', 'Expert']].filter(([t]) => pyf[t] && pyf[t].solved);
+    if(pyRows.length){ const d = document.createElement('div'); d.className = 'stats'; d.style.marginTop = '8px';
+      d.textContent = 'Python Quest: ' + pyRows.map(([t, n]) => n + ' ' + pyf[t].solved + ' levels · ' + Object.values(pyf[t].stars || {}).reduce((a, b) => a + (Number(b) || 0), 0) + ' ★').join(' · ');
+      el.insertBefore(d, row) }
     // Courses: assign, open, progress
     if(F.approved() || (p.courses || []).length){
       const assigned = p.courses || [];

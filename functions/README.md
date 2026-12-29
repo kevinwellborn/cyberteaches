@@ -235,7 +235,16 @@ time someone checks out. `families/{uid}.plan` is written only by the webhook (f
 ### Going live (after the LLC, EIN and business bank account)
 Switch Stripe to live mode, repeat steps 1, 3, 5 and 6 with the live keys, add the refund and Family plan words to
 /terms/ and /privacy/, then remove `<meta name="robots" content="noindex">` from tools/family/hub.html and
-tools/family/build-rover.js, rebuild (`node tools/family/build-rover.js`) and link the parent page from the site.
+tools/family/build-rover.js and tools/family/build-python.js, rebuild (`node tools/family/build-rover.js`,
+`node tools/family/build-python.js`) and link the parent page from the site.
+
+### Python Quest Family Edition
+academy/family/python/ (built by `node tools/family/build-python.js` from academy/python/; levels from
+`tools/family/python-gen.js`). It uses the same plan and child profiles; progress is saved in
+`families/{uid}/kids/{kid}.cp.pyfam.<level>` (already allowed by the rules, no rules deploy). The AI coach uses
+assets/ai/pythonfam.json (course `pythonfam`), which needs one `learnHelp` redeploy:
+`firebase deploy --only functions:learnHelp --project cyberteaches-c7316 --account kevinwellborn714@gmail.com`.
+Until then the coach answers "does not know this puzzle yet" on Family levels; nothing else breaks.
 
 ### Test
 `node functions/family-test.js` (fake Stripe and Firestore). The whole parent flow was also run in the Firebase
