@@ -154,6 +154,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{width:120px;aspect-ratio:2/3;border-radius:8px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .book.big img,.book.big .cover{width:200px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
@@ -216,6 +220,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 <script src="missions.js"></script>
 <script src="questions.js"></script>
 <script src="images.js"></script>
+<script src="/assets/ai/ai.js?v=8"></script>
 <script>
 (function(){
   const app = document.getElementById('app');
@@ -309,6 +314,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
           <div><span class="dim">$</span> ./start_course --units 5</div><div class="dim">loading unit 1: introduction to security…</div>
         </div>
       </section>
+      ${hasBook && BOOK.buyUrl ? `<section class="bookstrip"><a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored"><img src="${esc(BOOK.cover)}" alt="Cover of ${esc(BOOK.title)}" width="72" height="93"></a><div><b>📘 Optional study book:</b> ${esc(BOOK.title)}, written by the teacher behind these lessons to follow the same 24 topics. <a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored">Paperback</a>${BOOK.kindleUrl ? ` · <a href="${esc(BOOK.kindleUrl)}" target="_blank" rel="noopener sponsored">Kindle</a>` : ''}.${BOOK.extra ? ` For a shorter review, there's also <a href="${esc(BOOK.extra.url)}" target="_blank" rel="noopener sponsored">${esc(BOOK.extra.title)}</a>.` : ''} The online course is free without them.<br><small>As an Amazon Associate I earn from qualifying purchases.</small></div></section>` : ''}
+      <p class="placenote">🧭 Already know some cybersecurity? <a href="placement/">Take the 10-minute placement quiz</a> to see your strong units and where to start. It's optional.</p>
       <div class="units">
         ${UNITS.map(u => {
           const ud = u.topics.filter(t => isDone(t.id)).length;
@@ -356,6 +363,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
               <h3>${qi + 1}. ${esc(q.q)}</h3>
               <div class="choices">${order[qi].map((ai, pos) => `<button class="choice" data-a="${ai}"><b class="letter">(${'ABCD'[pos]})</b> ${esc(q.a[ai])}</button>`).join('')}</div>
               <div class="why" aria-live="polite"></div>
+              <div class="aihelp"></div><div class="aiell"></div>
             </div>`).join('')}
             <div id="quizResult" aria-live="polite"></div>
           </section>
@@ -368,15 +376,22 @@ input[type=range]{width:100%;accent-color:var(--accent)}
           <div class="card unitbox"><span class="label">Unit ${u.num}</span><h3 style="margin:6px 0 10px">${esc(u.title)}</h3>
             <div style="display:grid;gap:6px">${u.topics.map(x => `<a href="#/topic/${x.id}" style="text-decoration:none;color:var(--ink);${x.id === t.id ? 'font-weight:700' : ''}">${isDone(x.id) ? '✓' : '○'} ${x.id} ${esc(x.title)}</a>`).join('')}</div>
           </div>
-          ${hasBook ? `<div class="card deeper" style="background:var(--accent-soft);border-color:transparent">${BOOK.cover ? `<a href="${esc(BOOK.buyUrl || '#/book')}"${BOOK.buyUrl ? ' target="_blank" rel="noopener"' : ''}><img src="${esc(BOOK.cover)}" alt="Cover of ${esc(BOOK.title)}"></a>` : ''}<div><span class="label">Go deeper in the book</span><h3 style="margin:6px 0 4px">${esc(BOOK.title)}</h3><p class="muted" style="margin:0 0 10px">${BOOK.chapters && BOOK.chapters[t.id] ? `This topic is covered in ${esc(BOOK.chapters[t.id])}.` : 'More examples and practice for this topic.'}</p>${BOOK.buyUrl ? `<a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener"><b>Get the book</b></a>` : '<a href="#/book"><b>About the book</b></a>'}</div></div>` : ''}
+          ${hasBook ? `<div class="card deeper" style="background:var(--accent-soft);border-color:transparent">${BOOK.cover ? `<a href="${esc(BOOK.buyUrl || '#/book')}"${BOOK.buyUrl ? ' target="_blank" rel="noopener sponsored"' : ''}><img src="${esc(BOOK.cover)}" alt="Cover of ${esc(BOOK.title)}"></a>` : ''}<div><span class="label">Go deeper in the book</span><h3 style="margin:6px 0 4px">${esc(BOOK.title)}</h3><p class="muted" style="margin:0 0 10px">${BOOK.chapters && BOOK.chapters[t.id] ? `This topic is covered in ${esc(BOOK.chapters[t.id])}.` : 'More examples and practice for this topic.'}</p>${BOOK.buyUrl ? `<a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored"><b>Get the book</b></a><small style="display:block;margin-top:6px;opacity:.75">As an Amazon Associate I earn from qualifying purchases.</small>` : '<a href="#/book"><b>About the book</b></a>'}</div></div>` : ''}
           ${labsOf(t).map(k => `<a class="card lab-card" href="#/lab/${k}"><span class="label">${LABS[k].mission ? 'Terminal mission' : 'Hands-on lab'}</span><h3>${esc(LABS[k].title)}</h3><span class="muted">${esc(LABS[k].blurb)}</span></a>`).join('')}
         </aside>
       </div>`;
+    // AI coach + Explain in my language on each question (assets/ai/ai.js, course apcyberself, data assets/ai/apcyberself.json)
+    if (window.CTAI) app.querySelectorAll('.q').forEach(qe => {
+      const qi = +qe.dataset.q, lv = t.id + '-' + (qi + 1);
+      CTAI.hintBox(qe.querySelector('.aihelp'), () => ({ course: 'apcyberself', level: lv, program: qe.dataset.picked ? 'Picked: ' + qe.dataset.picked : '', result: qe.dataset.result || '' }), 'Stuck? The AI coach gives a hint that helps you think it through, not the answer.');
+      CTAI.ellBox(qe.querySelector('.aiell'), () => ({ course: 'apcyberself', level: lv }));
+    });
     app.querySelectorAll('.q').forEach(qe => {
       const qi = +qe.dataset.q, q = t.quiz[qi];
       qe.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
         const ai = +b.dataset.a, right = ai === q.c;
         answers[qi] = right;
+        qe.dataset.picked = q.a[ai]; qe.dataset.result = right ? 'Correct.' : 'Not quite.';
         qe.querySelectorAll('.choice').forEach(x => { x.disabled = true; x.classList.toggle('right', +x.dataset.a === q.c); });
         if (!right) b.classList.add('wrong');
         qe.querySelector('.why').innerHTML = `<b style="color:var(${right ? '--good' : '--bad'})">${right ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why)}`;
