@@ -249,6 +249,14 @@ console.log('help chat checks passed');
   assert(!sh.error && sh.system.includes('AP Computer Science Principles self-study course') && sh.messages[0].content.includes('REMOVE(words, 2)') && sh.messages[0].content.includes('Right answer (private): 2'), 'apcspself hint');
   const se = learn.TOOLS.ell.prepare({course: 'apcspself', level: '3.10-2', lang: 'es'}, ss);
   assert(!se.error && !se.messages[0].content.includes('private') && se.cacheKey.startsWith('cspss:3.10-2:es:'), 'apcspself ell');
+  // AP Cybersecurity self-study practice questions (apcybersecurity/), its own data file
+  const ys = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcyberself.json'), 'utf8'));
+  assert.strictEqual(h.data('apcyberself'), 'apcyberself.json');
+  assert(Object.keys(ys).length === 96 && Object.values(ys).every(x => x.lesson && x.q && x.answer && x.choices.length === 4), 'apcyberself data');
+  const yh = h.prepare({course: 'apcyberself', level: '3.1-1', program: 'Picked: DNS poisoning', result: 'Not quite.'}, ys);
+  assert(!yh.error && yh.system.includes('AP Cybersecurity self-study course') && yh.messages[0].content.includes('10.0.5.1') && yh.messages[0].content.includes('Right answer (private): ARP poisoning'), 'apcyberself hint');
+  const ye = learn.TOOLS.ell.prepare({course: 'apcyberself', level: '3.1-1', lang: 'es'}, ys);
+  assert(!ye.error && !ye.messages[0].content.includes('private') && ye.cacheKey.startsWith('cyss:3.1-1:es:'), 'apcyberself ell');
   // scenes only these courses use (code, command window) reach the coach
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));
