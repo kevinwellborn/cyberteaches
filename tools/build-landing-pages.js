@@ -378,7 +378,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
 </div></section>
 
 <section class="block" id="family"><div class="wrap">
-  <div class="head"><span class="eyebrow">Coming soon</span><h2>Rover Coding Family Edition</h2><p>A paid family plan for kids learning at home: 840 new Rover Coding puzzles that are different from the classroom course, three levels (Starter, Explorer and Expert), up to 4 children on one plan, a parent page that shows each child's progress, and certificates. Lessons 1 to 3 will be free to try. Python Quest Family Edition comes next.</p></div>
+  <div class="head"><span class="eyebrow">Coming soon</span><h2>Rover Coding Family Edition</h2><p>A paid family plan for kids learning at home: 840 new Rover Coding puzzles that are different from the classroom course, three levels (Starter, Explorer and Expert), up to 4 children on one plan, a parent page that shows each child's progress, and certificates. Lessons 1 to 3 will be free to try. Python Quest Family Edition and AI Olympiad Family Edition come next.</p></div>
   <p>Until it opens, the free self-study courses above are ready to use today.</p>
 </div></section>
 

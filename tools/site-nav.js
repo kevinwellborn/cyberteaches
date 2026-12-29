@@ -93,6 +93,7 @@ const MENU = [
     { name: 'Family Edition', links: [
       L('/academy/family/', 'Family Dashboard', 'Free · child logins, assign courses, see progress'),
       L('/homeschool/#family', 'Rover Coding Family Edition', 'Coming soon · new puzzles + parent page'),
+      L('/homeschool/#family', 'AI Olympiad Family Edition', 'Coming soon · new AI challenges at home'),
     ] },
   ] },
   { id: 'districts', name: 'For schools', href: '/cte/' },
