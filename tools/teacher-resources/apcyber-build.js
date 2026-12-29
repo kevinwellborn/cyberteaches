@@ -57,7 +57,7 @@ const SCENE_CSS = `.mail{background:#fff;color:#1b2430;border:1.5px solid #9aa8b
 
 const toolbar = (L, here) => `<div class="toolbar">
   <a class="btn" href="../">← AP Cybersecurity resources</a><span class="label">Classroom Edition · Lesson ${L.id}</span><span class="spacer"></span>
-  ${here !== 'plan' ? '<a class="btn" href="lesson-plan.html">Lesson plan</a>' : ''}${here !== 'slides' ? '<a class="btn" href="slides.html">Slides</a>' : ''}${here !== 'classwork' ? '<a class="btn" href="classwork.html">Classwork</a>' : ''}
+  ${here !== 'plan' ? '<a class="btn" href="lesson-plan.html">Lesson plan</a>' : ''}${here !== 'slides' ? '<a class="btn" href="slides.html">Slides</a>' : ''}${here !== 'classwork' ? '<a class="btn" href="classwork.html">Classwork</a>' : ''}<a class="btn" href="../../../quiz/host.html?lesson=cy${L.id}" target="_blank" rel="noopener" title="Live 10-question quiz game for the projector">⚡ Quiz Battle</a>
   ${here === 'plan' ? '<button class="btn primary" onclick="print()">Print lesson plan</button>' : here === 'classwork' ? '<a class="btn" href="classwork-digital.docx" download="' + slug(L.id) + '-classwork-digital.docx" title="Student copy to type in (Word). Upload to Google Drive and assign in Google Classroom with Make a copy for each student.">⬇ Digital copy (Word)</a><button class="btn" id="pKeyDoc" title="The same Word document with every answer filled in. Approved teachers only.">Answer key (Word)</button><button class="btn" id="pStudents">Print student pages</button><button class="btn primary" id="pAll">Print with answer key</button>' : ''}
 </div>`;
 const head = (title, css, extra = '') => `<!doctype html>
@@ -443,6 +443,7 @@ body{background:#EEF3F5}
 .btn{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
 .btn:hover{border-color:#0F7B78}
 .btn.primary{background:#0F7B78;border-color:#0F7B78;color:#fff}
+.btn.quiz{background:#E9A21B;border-color:#E9A21B;color:#1C292C}
 .hero{padding:10px 0 18px}
 .hero h1{font-size:clamp(30px,5vw,48px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
 .hero p{color:var(--muted);font-size:17px;max-width:70ch;margin:0}
@@ -468,7 +469,7 @@ table.pace th{background:#F3F6F9}
   <header class="topbar">
     <a class="brand" href="../../apcyber/">🛡️ AP Cybersecurity <small style="font-family:var(--f-body);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#0F7B78">Classroom Edition · Teacher</small></a>
     <span class="spacer"></span>
-    <a class="btn" href="../../teacher.html">Teacher Dashboard</a><a class="btn primary" href="../../apcyber/">Open the course</a>
+    <a class="btn" href="../../teacher.html">Teacher Dashboard</a><a class="btn quiz" href="../../quiz/host.html?course=apcyber" target="_blank" rel="noopener">⚡ Quiz Battle</a><a class="btn primary" href="../../apcyber/">Open the course</a>
   </header>
   <section class="hero"><span class="label">Teacher resources</span>
     <h1>Teach AP Cybersecurity, lesson by lesson</h1>
@@ -478,11 +479,12 @@ table.pace th{background:#F3F6F9}
     <div><b>2. Teach with the slides</b>Warm-up, video, key ideas and guided practice. Press N for notes.</div>
     <div><b>3. Students practice online</b>A Learn step and at least 10 challenges per lesson, with stars and ranks.</div>
     <div><b>4. Classwork and exit ticket</b>Parts A to D plus a language page. Print the answer key when signed in as a teacher.</div>
+    <div><b>5. Quiz Battle</b>End with a live 10-question game on the projector. Tap ⚡ Quiz Battle on a lesson; students join with the game PIN.</div>
   </div>
   ${CY.UNITS.map(u => `<div class="unit"><i style="background:${u.color}"></i>Unit ${u.u}: ${esc(u.title)}</div>
   <div class="grid">${CY.OUTLINE.filter(o => o.unit === u.u).map(o => { const L = CY.get(o.id);
     return `<div class="card" style="--c:${u.color}"><span class="num">${o.id}</span><div><h2>${esc(o.title)}</h2>${L ? `<p>${esc(L.tagline)} · ${L.challenges.length} online challenges</p>
-      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a><a class="btn" href="${slug(o.id)}/classwork-digital.docx" download="${slug(o.id)}-classwork-digital.docx" title="Student copy to type in (Word) for Google Classroom. The Word answer key is on the Classwork page (approved teachers).">Digital (Word)</a></div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}</div>`).join('\n  ')}
+      <div class="acts"><a class="btn" href="${slug(o.id)}/lesson-plan.html">Lesson plan</a><a class="btn" href="${slug(o.id)}/slides.html">Slides</a><a class="btn" href="${slug(o.id)}/classwork.html">Classwork</a><a class="btn" href="${slug(o.id)}/classwork-digital.docx" download="${slug(o.id)}-classwork-digital.docx" title="Student copy to type in (Word) for Google Classroom. The Word answer key is on the Classwork page (approved teachers).">Digital (Word)</a><a class="btn quiz" href="../../quiz/host.html?lesson=cy${o.id}" target="_blank" rel="noopener" title="Live 10-question quiz game for the projector. Students join on their own devices with the game PIN.">⚡ Quiz Battle</a></div>` : '<p class="soon">Coming soon</p>'}</div></div>` }).join('')}</div>`).join('\n  ')}
   <div class="unit"><i style="background:#0F7B78"></i>Pacing guide</div>
   <p style="margin:0 0 10px"><b>Full-year syllabus and pacing guide</b> (about 125 class periods before the AP Exam, with College Board scenarios, cyber range missions, labs and exam review, plus a table matching each AP Course Audit requirement): <a class="btn" href="AP-Cybersecurity-Syllabus-and-Pacing-Guide.pdf">PDF</a> <a class="btn" href="AP-Cybersecurity-Syllabus-and-Pacing-Guide.docx" download>Word (editable)</a></p>
   <p class="muted" style="margin:0 0 10px">The short table below counts only the CyberTeaches lessons. Each lesson takes about two class periods. Leave a day per unit for review and a unit test.</p>
