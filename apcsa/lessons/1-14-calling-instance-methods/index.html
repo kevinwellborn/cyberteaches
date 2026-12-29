@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">An instance method belongs to an object and works with that object's own data. You call it with the object's name, a dot, and the method name, like d.bark() or d.getAge(). Different objects of the same class can give different results from the same method because they hold different data. Calling a method on a reference that is null causes a NullPointerException. As with class methods, a non-void instance method returns a value you can store or use in an expression.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/3ZdcTyywNfA" title="CyberTeaches video: Calling Instance Methods" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Calling Instance Methods vocabulary</h2>
           <ul class="terms"><li><b>Instance method:</b> A method that is called on a specific object and uses that object's data.</li><li><b>NullPointerException:</b> An exception thrown when code calls a method on a null reference.</li><li><b>Accessor method:</b> A method that returns information about an object without changing it, often named getSomething.</li><li><b>Mutator method:</b> A method that changes an object's data, often named setSomething.</li></ul>

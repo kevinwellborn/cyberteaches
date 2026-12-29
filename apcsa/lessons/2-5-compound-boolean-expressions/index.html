@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">Logical operators combine Boolean expressions. &amp;&amp; (and) is true only if both sides are true, || (or) is true if at least one side is true, and ! (not) flips true to false. ! is evaluated first, then &amp;&amp;, then ||. Java uses short-circuit evaluation: in a &amp;&amp; b, if a is false, b is never checked, and in a || b, if a is true, b is skipped. Short-circuiting can prevent errors, as in (count != 0 &amp;&amp; total / count &gt; 10), which never divides by zero.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/R8jlHkp3CCo" title="CyberTeaches video: Compound Boolean Expressions" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Compound Boolean Expressions vocabulary</h2>
           <ul class="terms"><li><b>&amp;&amp; (and):</b> True only when both conditions are true.</li><li><b>|| (or):</b> True when at least one condition is true.</li><li><b>! (not):</b> Reverses a Boolean value.</li><li><b>Short-circuit evaluation:</b> Stopping a &amp;&amp; or || expression as soon as the answer is known.</li></ul>

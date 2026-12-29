@@ -773,7 +773,7 @@ window.AP_BOOK_QUESTIONS = {
  "3.2": [
   {
    "book": true,
-   "q": "",
+   "q": "System reliability refers to a program's ability to do what?",
    "a": [
     "perform its tasks as expected under stated conditions without failure",
     "run faster than other programs",
@@ -781,8 +781,7 @@ window.AP_BOOK_QUESTIONS = {
     "be written in the fewest lines of code"
    ],
    "c": 0,
-   "why": "Reliability is about performing as expected without failure.",
-   "st": "System reliability refers to a program's ability to"
+   "why": "Reliability is about performing as expected without failure."
   },
   {
    "book": true,

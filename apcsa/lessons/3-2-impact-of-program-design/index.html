@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">Programs affect real people, so design choices matter. Software can be used in ways its makers never planned, for good or harm. Programmers must protect users' personal data, consider who might be left out, and test for bias in how programs make decisions. Code that others wrote is protected by intellectual property law, so you need permission or a license to use it, and you should credit it. Reliable programs are tested carefully because errors in software for medicine, money, or travel can hurt people.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/g_WZVHhiFMk" title="CyberTeaches video: Impact of Program Design" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Impact of Program Design vocabulary</h2>
           <ul class="terms"><li><b>System reliability:</b> How well a program works correctly under all expected conditions.</li><li><b>Intellectual property:</b> Creations such as code that belong to their creator and are protected by law.</li><li><b>License:</b> Permission that states how others may use, change, or share code.</li><li><b>Bias:</b> Unfair results that favor or harm certain groups, which can be built into software by accident.</li></ul>
@@ -300,8 +304,8 @@ input[type=range]{width:100%;accent-color:var(--accent)}
             <details><summary>Show answer</summary><p><b>(B) Errors could directly harm people, so the system must be reliable</b> System reliability matters most where failures can hurt people.</p></details>
           </div><div class="static-q">
             <span class="skill">From the book</span>
-            <pre class="stim">System reliability refers to a program's ability to</pre>
-            <h3>5. </h3>
+            
+            <h3>5. System reliability refers to a program's ability to do what?</h3>
             <ol><li><b>(A)</b> perform its tasks as expected under stated conditions without failure</li><li><b>(B)</b> run faster than other programs</li><li><b>(C)</b> use the smallest possible amount of memory</li><li><b>(D)</b> be written in the fewest lines of code</li></ol>
             <details><summary>Show answer</summary><p><b>(A) perform its tasks as expected under stated conditions without failure</b> Reliability is about performing as expected without failure.</p></details>
           </div><div class="static-q">

@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">Java always passes arguments by value, meaning the parameter gets a copy of the argument. For a primitive, the method gets a copy of the number, so changing the parameter does not change the caller's variable. For an object, the method gets a copy of the reference, so both point to the same object; calling a mutator through the parameter changes the caller's object. Assigning the parameter to a new object does not affect the caller. A method can also return a reference to an object, which the caller can then use.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/JvI2z2xilAc" title="CyberTeaches video: Methods: Passing and Returning References of an Object" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Methods: Passing and Returning References of an Object vocabulary</h2>
           <ul class="terms"><li><b>Pass by value:</b> Giving a method a copy of the argument's value.</li><li><b>Formal parameter:</b> The variable in the method header that receives the argument.</li><li><b>Actual parameter:</b> Another name for the argument passed in the method call.</li><li><b>Mutable object:</b> An object whose data can be changed after it is created.</li></ul>

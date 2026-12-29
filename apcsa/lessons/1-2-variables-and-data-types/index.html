@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">A variable is a named storage location that holds a value of one type. Java has primitive types that store simple values directly: int for whole numbers, double for numbers with decimals, and boolean for true or false. A variable must be declared with its type before it is used, like int score; and it can be given a starting value in the same line. Reference types, like String and other classes, store the location of an object instead of the object itself. Choosing the right type matters: a count of students is an int, while an average is a double.</p>
         
-        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Mncr8A07djA" title="CyberTeaches video: Variables and Data Types" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/DAXGo2MsSzw" title="CyberTeaches video: Variables and Data Types" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div><p style="margin:8px 0 0;font-size:15px">More videos for this topic: <a href="https://www.youtube.com/watch?v=Mncr8A07djA" target="_blank" rel="noopener">Video 2</a></p>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Variables and Data Types vocabulary</h2>
           <ul class="terms"><li><b>Variable:</b> A named place in memory that stores a value of a specific type.</li><li><b>Primitive type:</b> A basic type that stores its value directly: int, double, or boolean on the AP exam.</li><li><b>Reference type:</b> A type, such as String or a class you write, whose variables store the address of an object.</li><li><b>Declaration:</b> A statement that creates a variable by giving its type and name, such as double price;</li></ul>

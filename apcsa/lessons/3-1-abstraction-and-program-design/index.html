@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">Abstraction means hiding details so you can focus on what matters. Data abstraction groups related data into one class, like a Student with a name and GPA, and procedural abstraction wraps steps into a method with a clear name. When designing a program, programmers decide which classes are needed, what data each one stores, and what each one can do. A class diagram shows a class's name, its instance variables, and its methods. Breaking a big problem into classes and methods makes code easier to write, test, and reuse.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/ozcrbeZR7gA" title="CyberTeaches video: Abstraction and Program Design" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Abstraction and Program Design vocabulary</h2>
           <ul class="terms"><li><b>Abstraction:</b> Hiding details to manage complexity and focus on the big idea.</li><li><b>Data abstraction:</b> Grouping related data into one type and giving it a name.</li><li><b>Class diagram:</b> A diagram that shows a class name, its variables, and its methods.</li><li><b>Decomposition:</b> Breaking a problem into smaller parts, like classes and methods.</li></ul>

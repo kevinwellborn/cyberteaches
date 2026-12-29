@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">A static variable, also called a class variable, is shared by every object of the class; there is only one copy. A static counter can track how many objects have been created by adding 1 in the constructor. A static method belongs to the class and cannot use instance variables or call instance methods directly, because it has no particular object to work with. Static final variables are constants, written in capitals by convention, like MAX_SIZE.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/cRVDdXLdu-8" title="CyberTeaches video: Class Variables and Methods" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Class Variables and Methods vocabulary</h2>
           <ul class="terms"><li><b>Class variable:</b> A static variable shared by all objects of a class.</li><li><b>Static method:</b> A method that belongs to the class and has no this object.</li><li><b>final:</b> A keyword that makes a variable unchangeable after it is set.</li><li><b>Constant:</b> A value that does not change, often declared public static final.</li></ul>

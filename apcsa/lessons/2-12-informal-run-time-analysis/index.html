@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">Run-time analysis estimates how much work an algorithm does as the input grows. A statement execution count is how many times a particular line runs. A single loop over n items does about n steps, while a nested loop over n items does about n x n steps. Two programs can give the same answer while one does much more work. Counting executions helps programmers pick algorithms that stay fast on large data.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/Rcwgmb2afD4" title="CyberTeaches video: Informal Run-Time Analysis" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Informal Run-Time Analysis vocabulary</h2>
           <ul class="terms"><li><b>Statement execution count:</b> The number of times a particular statement runs.</li><li><b>Run time:</b> How long an algorithm takes, often measured by counting steps.</li><li><b>Efficiency:</b> How well an algorithm uses time and memory.</li><li><b>Input size:</b> The amount of data, often called n, that an algorithm processes.</li></ul>

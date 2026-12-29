@@ -265,6 +265,14 @@ console.log('help chat checks passed');
   assert(!nh.error && nh.system.includes('AP Networking self-study course') && nh.messages[0].content.includes('169.254.37.112') && nh.messages[0].content.includes('Right answer (private): The device could not get an address'), 'apnetself hint');
   const ne = learn.TOOLS.ell.prepare({course: 'apnetself', level: '2.1-1', lang: 'es'}, ns);
   assert(!ne.error && !ne.messages[0].content.includes('private') && ne.cacheKey.startsWith('netss:2.1-1:es:'), 'apnetself ell');
+  // AP CSA self-study practice questions (apcsa/), its own data file; Java code reaches the coach as the scene
+  const as = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsaself.json'), 'utf8'));
+  assert.strictEqual(h.data('apcsaself'), 'apcsaself.json');
+  assert(Object.keys(as).length === 318 && Object.values(as).every(x => x.lesson && x.q && x.answer && x.choices.length === 4), 'apcsaself data');
+  const sah = h.prepare({course: 'apcsaself', level: '2.8-1', program: 'Picked: 2 5 8 11', result: 'Not quite.'}, as);
+  assert(!sah.error && sah.system.includes('AP Computer Science A self-study course') && sah.messages[0].content.includes('i += 3') && sah.messages[0].content.includes('Right answer (private): 2 5 8'), 'apcsaself hint');
+  const sae = learn.TOOLS.ell.prepare({course: 'apcsaself', level: '2.8-1', lang: 'es'}, as);
+  assert(!sae.error && !sae.messages[0].content.includes('private') && sae.cacheKey.startsWith('csass:2.8-1:es:'), 'apcsaself ell');
   // scenes only these courses use (code, command window) reach the coach
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));

@@ -156,6 +156,10 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
 .book h2{font-size:26px}
 .book.big img,.book.big .cover{width:200px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
 .deeper{display:flex;gap:14px;align-items:flex-start}
 .deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
 .video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
@@ -266,7 +270,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
         
         <p class="summary">Loops and String methods work together to process text. A loop from 0 to length() - 1 can look at one character at a time with substring(i, i + 1). Common String algorithms count how many times a letter appears, check whether a substring is present, reverse a String by building a new one, and find every place a pattern occurs. Since Strings are immutable, building a result means creating a new String with + each time through the loop.</p>
         
-        
+        <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/GYbx6Gk5ZoM" title="CyberTeaches video: Implementing String Algorithms" allow="encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <section class="card" style="margin-top:20px">
           <h2 style="font-size:22px;margin-bottom:12px">Implementing String Algorithms vocabulary</h2>
           <ul class="terms"><li><b>Traverse:</b> To visit every element, such as every character in a String, in order.</li><li><b>Concatenation:</b> Joining Strings together with +.</li><li><b>Reverse:</b> To build a new String with the characters in the opposite order.</li><li><b>Pattern:</b> A smaller String being searched for inside a larger one.</li></ul>
