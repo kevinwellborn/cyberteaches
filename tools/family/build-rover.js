@@ -11,7 +11,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const V = {family:1, levels:1, page:1, css:1};   // bump when that file changes (stale caches broke pages before)
+const V = {family:2, levels:1, page:1, css:1};   // bump when that file changes (stale caches broke pages before)
 const FREE_LAST = 3;   // Lessons 1..3 are free to try
 
 function sub(s, from, to, all){
