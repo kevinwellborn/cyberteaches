@@ -159,6 +159,7 @@ function section(rel) {
 
 // Breadcrumb names for folders (anything else uses the folder page's own <title>).
 const NAMES = {
+  'reviews/': 'Teacher reviews',
   'academy/': 'Rover Coding', 'academy/python/': 'Python Quest', 'academy/apcyber/': 'AP Cybersecurity Classroom Edition', 'academy/apcsp/': 'AP CSP Classroom Edition', 'academy/apcsa/': 'AP CSA Classroom Edition', 'academy/aiolympiad/': 'AI Olympiad Classroom Edition', 'academy/digcit/': 'Digital Citizenship Classroom Edition', 'academy/aifound/': 'AI Foundations Classroom Edition', 'academy/aiexplorers/': 'AI Explorers Classroom Edition', 'ai-explorers/': 'AI Explorers', 'academy/apnetworking/': 'AP Networking Classroom Edition',
   'academy/resources/': 'Teacher resources', 'academy/resources/python/': 'Python Quest', 'academy/resources/apcyber/': 'AP Cybersecurity Classroom', 'academy/resources/apcsp/': 'AP CSP Classroom', 'academy/resources/apcsa/': 'AP CSA Classroom', 'academy/resources/digcit/': 'Digital Citizenship Classroom', 'academy/resources/aifound/': 'AI Foundations Classroom', 'academy/resources/apnetworking/': 'AP Networking Classroom',
   'cte-curriculum/': 'CTE pathway curriculum', 'computer-science-curriculum/': 'Computer science curriculum', 'cybersecurity-curriculum/': 'Cybersecurity curriculum', 'middle-school-coding/': 'Middle school coding', 'coding-for-kids/': 'Coding for kids and teens', 'courses/': 'All courses',
