@@ -1,5 +1,5 @@
 // Shared placement quiz for CyberTeaches self-study courses (first used by ai-olympiad/placement/).
-// CTPlacement.start({key, units:{n:[title, href]}, questions:[{u, q, code?, o:[...], a, why}], after?, allDone?, firstNote?})
+// CTPlacement.start({key, units:{n:[title, href]}, questions:[{u, q, code?, o:[...], a, why}], after?, allDone?, firstNote?, lockedNote?})
 // The page needs <div id="result">, <div id="quiz">, <div id="bar"> with #done and #left. Questions are grouped by unit u (1..N).
 // A unit is Strong when every question in it is right; the suggested start is the first unit that isn't, or `after` (for example a
 // mock exam unit) when all are. The result is saved in localStorage under `key`:
@@ -25,7 +25,7 @@ function show(r,answers,fresh){
  const total=Object.values(r.byUnit).reduce((n,b)=>n+b.right,0);
  document.getElementById('result').innerHTML=`<div class="res" id="res"><h2>Start with Unit ${r.start}: ${UNITS[r.start][0]}</h2>
   <p>You got <b>${total} of ${Q.length}</b>. ${r.start===1?(cfg.firstNote||'Start from the beginning: Unit 1 builds what everything after it needs.'):r.start>N||(cfg.after&&r.start===cfg.after)?(cfg.allDone||'You know every topic. Go back to any unit you want to sharpen.'):`You know the topics before Unit ${r.start} well. Skim the earlier units any time you want a refresher.`}</p>
-  <p><a class="b" href="${UNITS[r.start][1]}">Go to Unit ${r.start} →</a></p>
+  ${cfg.lockedNote&&cfg.lockedNote(r.start)?`<p><b>${esc(cfg.lockedNote(r.start))}</b></p>`:''}<p><a class="b" href="${UNITS[r.start][1]}">Go to Unit ${r.start} →</a></p>
   <table><thead><tr><th>Unit</th><th>Topic</th><th>Your result</th></tr></thead><tbody>${Object.entries(r.byUnit).map(([u,b])=>`<tr><td>${u}</td><td><a href="${UNITS[u][1]}">${UNITS[u][0]}</a></td><td>${lab(b)} ${b.right} of ${b.of}</td></tr>`).join('')}</tbody></table>
   <p class="note">Strong = both right. Review = one right. New to you = none right yet. ${fresh?'':'This is your saved result from '+new Date(r.at).toLocaleDateString()+'.'}</p>
   <div class="bar"><button class="b sec" type="button" id="again">Take it again</button></div></div>`;
