@@ -130,6 +130,12 @@ header.top{display:flex;align-items:center;gap:12px;padding:12px 16px;max-width:
 .lesson.locked .lesson-num{background:var(--line)!important;color:var(--muted)}
 .lesson.locked .stop{opacity:.5;cursor:not-allowed}
 .lock-note{background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:16px 0 0;font-weight:700}
+/* Families only (see famMode() in the script): placement quiz line, and AI help that waits for a parent's OK */
+.fam-note{margin:14px 0 0;font-size:15px;color:var(--muted)}.fam-note a,.fam-note .linkbtn{color:var(--accent);font-weight:700}
+.fam-note .linkbtn{background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.fam-ai-off{margin:10px 0;padding:10px 14px;border-radius:12px;border:1px dashed var(--line);font-size:15px;color:var(--muted)}
+.fam-ai-off .btn{margin:6px 6px 0 0}.fam-ai-off input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);min-width:240px;max-width:100%}
+.fam-ai-err{color:#b3261e;min-height:1.2em;margin:6px 0 0}
 .stop .st{position:absolute;bottom:-8px;font-size:11px;letter-spacing:-1px;background:var(--panel);border-radius:8px;padding:0 3px;color:var(--gold)}
 
 /* play */
@@ -299,6 +305,7 @@ a.stop.learnstop{text-decoration:none;color:inherit;align-items:center}
   <!-- Intro video: set data-yt to the 11-character YouTube id once the Python Quest explainer is uploaded. Stays hidden while empty. -->
   <details class="tourvid" id="introVideo" data-yt="UDNQxzaebOI" hidden><summary>Watch: Python Quest in a few minutes</summary><div class="video"></div></details>
   <p class="lock-note" id="lockNote" hidden></p>
+  <p class="fam-note" id="famNote" hidden></p>
   <section class="pyrank" id="rankBox"></section>
   <section class="quest" id="questBox"></section>
   <div class="lessons" id="lessons"></div>
@@ -449,6 +456,7 @@ $('#soundBtn').onclick = () => { muted = !muted; try { localStorage.setItem('aca
 
 // ---------- home ----------
 function render(){
+  famNote();
   const box = $('#lessons'); box.innerHTML = '';
   let lastUnit = null, noteShown = false;
   PQ_LESSONS.forEach(ls => {
@@ -748,7 +756,7 @@ function openLevel(id, lv){
   $('#goalText').textContent = cur.goal + (cur.variants ? '  🔀 This temple changes every time you press Run (' + (cur.variants.length + 1) + ' versions). Your code must work on all of them.' : '');
   $('#tipText').textContent = cur.tip; $('#tipBox').open = false;
   // The AI coach (assets/ai/ai.js): a hint about this student's own code. Not in duels or story stops.
-  lastMsg = ''; $('#aiHint').innerHTML = $('#aiEll').innerHTML = ''; if(window.CTAI && !cur.duel && PQ_LEVELS.includes(cur)) { CTAI.hintBox($('#aiHint'), () => ({course: 'python', level: cur.id, program: ta.value, result: lastMsg})); CTAI.ellBox($('#aiEll'), () => ({course: 'python', level: cur.id})); }
+  lastMsg = ''; $('#aiHint').innerHTML = $('#aiEll').innerHTML = ''; if(window.CTAI && !cur.duel && PQ_LEVELS.includes(cur)) { const drawAI = () => { CTAI.hintBox($('#aiHint'), () => ({course: 'python', level: cur.id, program: ta.value, result: lastMsg})); CTAI.ellBox($('#aiEll'), () => ({course: 'python', level: cur.id})); }; if(famMode() && !famAiOk()) famAiOff($('#aiHint'), false, drawAI); else drawAI(); }
   const ls = PQ_LESSONS.find(x => x.n === cur.lesson) || {};
   const intro = $('#introBox');
   if(cur.k === 1 && ls.intro){
@@ -1005,6 +1013,9 @@ try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {} } 
 // ---------- routes: #level-1-3 opens a level, no hash = lesson list ----------
 function go(id){ location.hash = 'level-' + id }
 function route(){
+  const un = location.hash.match(/^#unit-([1-7])$/);
+  if(un){ const ls = PQ_UNIT_LESSONS(Number(un[1]))[0], lv = ls && (LEVELS.find(l => l.lesson === ls.n && l.k === 1) || LEVELS.find(l => l.lesson === ls.n));
+    location.replace(location.pathname + location.search + (lv ? '#level-' + lv.id : '#')); return }
   const m = location.hash.match(/^#level-(\d+-r?\d+|gate)$/);
   $('#winModal').classList.remove('show');
   const ln = location.hash.match(/^#learn-(\d+)$/), vn = location.hash.match(/^#video-(\d+)$/);
@@ -1082,6 +1093,68 @@ function watchLocks(){
   check(); lockTimer = setInterval(() => { if(!document.hidden) check() }, 60000);
 }
 
+// ---------- families learning at home (Family Dashboard) ----------
+// Python Quest is also used by school classes, so nothing here changes for them: famMode() is true only for a family
+// child (a family login, or a device where a family child signed in: localStorage ctfam:who) who is not in a class,
+// or for the signed-in parent of an approved family. Then the home page shows the optional placement quiz
+// (placement/, result in localStorage pq-placement-v1), and the AI coach + "Explain in my language" stay off until a
+// parent turns them on for this device (localStorage ctfam:ai-ok, the same switch as Rover Coding Family Edition).
+var famParentUid = '', famParentOk = false;
+function famChildLogin(){ const u = Cloud && Cloud.user; return !!(u && u.email && /@family\.cyberteaches\.com$/.test(u.email)) }
+function famWho(){ try { const w = JSON.parse(localStorage.getItem('ctfam:who') || 'null'); return !!(w && /^[A-Za-z0-9]{10,40}$/.test(w.fam || '') && /^[a-z0-9]{6,20}$/.test(w.kid || '')) } catch(e){ return false } }
+function famMode(){ try { return !staff && !inClass && (famChildLogin() || famWho() || famParentOk) } catch(e){ return false } }   // try: render() can run before the lock variables exist
+function famAiOk(){ try { return localStorage.getItem('ctfam:ai-ok') === '1' } catch(e){ return false } }
+// The signed-in parent of an approved family (one read of their own families/{uid}; nobody else is checked).
+function famCheckParent(){
+  const u = Cloud && Cloud.user;
+  if(!u || !Cloud.db || staff || inClass || famChildLogin() || (Cloud.isStudentLogin && Cloud.isStudentLogin(u))){ famParentUid = ''; famParentOk = false; return }
+  if(famParentUid === u.uid) return;
+  famParentUid = u.uid; famParentOk = false;
+  Cloud.db.collection('families').doc(u.uid).get().then(d => {
+    if(famParentUid !== u.uid) return;
+    famParentOk = !!(d.exists && ((d.data() || {}).access || {}).status === 'approved');
+    if(famParentOk && !$('#home').hidden) render();
+  }).catch(() => {});
+}
+function famNote(){
+  const n = $('#famNote'); if(!n) return;
+  if(!famMode()){ n.hidden = true; n.innerHTML = ''; return }
+  let place = null; try { place = JSON.parse(localStorage.getItem('pq-placement-v1') || 'null') } catch(e){}
+  const FIRST = [0, 1, 4, 7, 10, 13, 16, 19];
+  let html = place && place.v === 1 && place.start >= 1 && place.start <= 7
+    ? `Placement quiz: start with <a href="#unit-${place.start}">Unit ${place.start} (Lesson ${FIRST[place.start]})</a> · <a href="placement/">see the result</a>`
+    : place && place.v === 1 ? 'Placement quiz: you know every unit. Pick any lesson. · <a href="placement/">see the result</a>'
+    : 'Not sure where to start? Take the optional <a href="placement/">placement quiz</a> (14 questions).';
+  if(famParentOk) html += ` · AI help on this device: <b>${famAiOk() ? 'on' : 'off'}</b> <button type="button" class="linkbtn" id="famAiToggle">${famAiOk() ? 'Turn off' : 'Turn on'}</button>`;
+  n.innerHTML = html; n.hidden = false;
+  const t = $('#famAiToggle');
+  if(t) t.onclick = () => { if(famAiOk()){ try { localStorage.removeItem('ctfam:ai-ok') } catch(e){} famNote() } else if(!$('.fam-ai-home')){ const box = h('div', 'fam-ai-home'); n.after(box); famAiOff(box, true) } };
+}
+// The "AI help is off" box (in a level, or under the home line for the parent). A parent turns it on by typing the
+// email of the parent account they are signed in with; a child login cannot.
+function famAiOff(el, open, draw){
+  if(!el || !window.CTAI || !CTAI.on()) return;
+  el.innerHTML = '<div class="fam-ai-off"><span aria-hidden="true">🤖</span> The AI coach and "Explain in my language" are off. A parent can turn them on. <button type="button" class="btn small">Parent: turn on</button><div class="fam-ai-form"></div></div>';
+  const form = el.querySelector('.fam-ai-form'), btn = el.querySelector('button');
+  const show = () => {
+    btn.hidden = true;
+    const email = famParentOk ? String((Cloud.user && Cloud.user.email) || '').trim().toLowerCase() : '';
+    if(!email){ form.innerHTML = '<p>A parent turns on AI help while signed in to the parent account (the one used on the <a href="/academy/family/">Family Dashboard</a>) on this device. If AI help is already on for Rover Coding on this device, it is on here too.</p>'; return }
+    form.innerHTML = '<p>The <b>AI coach</b> gives your child one hint at a time about their own program (not the answer). <b>Explain in my language</b> explains the level in another language.</p>'
+      + '<p>To write the answer, the level number, your child\'s code and the last error message are sent to an AI service. No name, email or account is sent, and nothing is saved.</p>'
+      + '<p><label>To turn it on for this device, type the email of your parent account:<br><input type="email" maxlength="120" autocapitalize="none" autocomplete="off" class="fam-ai-email"></label></p>'
+      + '<button type="button" class="btn small primary">Turn on AI help</button><button type="button" class="btn small">Cancel</button><p class="fam-ai-err" aria-live="polite"></p>';
+    const [ok, cancel] = form.querySelectorAll('button');
+    ok.onclick = () => {
+      if(String(form.querySelector('.fam-ai-email').value || '').trim().toLowerCase() !== email){ form.querySelector('.fam-ai-err').textContent = 'That is not the email of the parent account.'; return }
+      try { localStorage.setItem('ctfam:ai-ok', '1') } catch(e){}
+      if(draw){ el.innerHTML = ''; draw() } else { el.remove(); render() }
+    };
+    cancel.onclick = () => { if(!draw) el.remove(); else { form.innerHTML = ''; btn.hidden = false } };
+  };
+  btn.onclick = show; if(open) show();
+}
+
 let lastDuelKey = '';
 if(Cloud) Cloud.onChange(c => {
   if(c.user){ const g = document.querySelector(".guest-note"); if(g) g.remove() }
@@ -1101,6 +1174,7 @@ if(Cloud) Cloud.onChange(c => {
     if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet){ staffPending = true; Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; if(!locksReady) locksKnown(); else if(!cur) route() }, () => { staffPending = false; locksKnown() }) }
     watchLocks();
   }
+  famCheckParent();
   if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}, watched: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); pyUnits = new Set(); inClass = false; staff = false; render() }
   if(c.ready && !u) locksKnown();
   const dKey = (u ? u.uid : '-') + (c.ready ? 1 : 0) + ((c.profile && c.profile.classCode) || '');
