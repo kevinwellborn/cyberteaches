@@ -915,7 +915,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
     <li><b>Google Firebase</b> (Google Cloud): sign-in, the database for progress and classes, and server functions.</li>
     <li><b>Google Analytics 4</b>: anonymous usage statistics as described above.</li>
     <li><b>GitHub Pages</b>: hosts the site's pages. Like any web host, it receives your IP address when pages load.</li>
-    <li><b>Gmail</b>: sends emails about teacher access requests.</li>
+    <li><b>Gmail</b>: sends emails about teacher access requests and family accounts (for example, the parent's email confirmation link).</li>
     <li><b>Anthropic</b> (Claude API): writes the help chat's answers and the AI feedback. It receives only the text you send, does not use it to train its AI models, and keeps it for a short time for safety checks.</li>
     <li><b>YouTube</b>: lesson videos play in privacy-enhanced mode (youtube-nocookie.com). <b>Google Fonts</b> serves the site's fonts.</li>
   </ul>
@@ -942,7 +942,7 @@ ${faq ? `<section class="block faq"><div class="wrap">
   <ul>
     <li>Children can use most lessons without an account, and we collect no personal information from them then.</li>
     <li>When a school uses CyberTeaches, the school may give consent on behalf of parents for this educational use only. Teachers should use CyberTeaches according to their school's policies.</li>
-    <li>Outside school (for example, homeschool), a parent or guardian should create or supervise a child's sign-in.</li>
+    <li>Outside school (for example, homeschool), a parent or guardian should create or supervise a child's sign-in. On the <a href="../academy/family/">Family Dashboard</a>, the parent registers with their own email, confirms it, and makes a username and password for each child. Children give no email address. We keep the parent's answers on the registration form (name, email, state, number of children, grades and the courses they are interested in) to run the account, to count which courses families want, and to write to the parent about their account. We don't share them or use them for ads.</li>
     <li>We collect only what is needed for the activity, and we never require a child to give more information to play.</li>
     <li>Parents can review their child's information, ask us to delete it, or stop further collection, through the school or the ${contactLink}.</li>
   </ul>
