@@ -245,6 +245,17 @@ console.log('help chat checks passed');
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));
   assert(Object.values(csp).some(x => x.scene.startsWith('Code:')) && Object.values(apn).some(x => / window:\n/.test(x.scene)), 'code + terminal scenes');
+  // AI Olympiad self-study exercises
+  const aio = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'aiolympiad.json'), 'utf8'));
+  assert.strictEqual(h.data('aiolympiad'), 'aiolympiad.json');
+  assert(Object.keys(aio).length >= 170 && Object.values(aio).every(x => x.lesson && x.task && x.solution), 'aiolympiad data');
+  const ah = h.prepare({course: 'aiolympiad', level: '2-5a', program: 'doubled = nums * 2 # mail me at a@b.com', result: 'doubled is [3, 5, 7, 3, 5, 7]'}, aio);
+  const au = ah.messages[0].content;
+  assert(ah.system.includes('USA AI Olympiad') && au.includes('Doubling went wrong') && au.includes('Solution (private)') && au.includes('doubled is [3, 5, 7') && !au.includes('a@b.com'), 'aiolympiad hint');
+  assert(h.prepare({course: 'aiolympiad', level: '2-5a'}, aio).messages[0].content.includes('Not checked yet.'));
+  assert(h.prepare({course: 'aiolympiad', level: '12-1a'}, aio).error);
+  const ae = learn.TOOLS.ell.prepare({course: 'aiolympiad', level: '2-5a', lang: 'zh'}, aio);
+  assert(!ae.error && ae.system.includes('USA AI Olympiad') && !ae.messages[0].content.includes('private') && !ae.messages[0].content.includes('np.array([3, 5, 7])') && ae.cacheKey.startsWith('aio:2-5a:zh:'), 'aiolympiad ell');
   console.log('hint checks passed');
 }
 

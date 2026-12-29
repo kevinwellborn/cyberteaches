@@ -146,7 +146,7 @@ together stops at `monthlyDollars` in `help.js`.
 | Each helper's rules, limits and checks | `functions/learn.js` (`TOOLS`) |
 | Written questions | `REVIEW.quizOpen` in each review's `data.js` (question, sentence starter, scoring points, sample). Build `assets/ai/reviews.json` with `node tools/ai/build-reviews.js` after a change (`--check` tells you if it is out of date). Students see Part 4 only while the AI helpers are on. |
 | Question data the function reads | `assets/ai/frq.json`, built by `node tools/ai/build-frq.js` from the exam data files. Run it again after changing a free-response question, scoring point or sample (`--check` tells you if it is out of date). The function reads the live copy from cyberteaches.com (10-minute cache), so no redeploy is needed. |
-| Puzzle data for hints | `assets/ai/rover.json` + `assets/ai/python.json`, built by `node tools/ai/build-puzzles.js` from `academy/course.js` and the Python Quest levels. Run it again after changing a puzzle (`--check` tells you if it is out of date). |
+| Puzzle data for hints | `assets/ai/rover.json` + `assets/ai/python.json`, built by `node tools/ai/build-puzzles.js` from `academy/course.js` and the Python Quest levels. The AI Olympiad self-study exercises (course `aiolympiad`, every Python exercise in `ai-olympiad/` Units 1 to 11, keyed `2-5a` = Unit 2, Exercise 5a) are in `assets/ai/aiolympiad.json`, built by the same script. Run it again after changing a puzzle (`--check` tells you if it is out of date). |
 
 ## Protections
 

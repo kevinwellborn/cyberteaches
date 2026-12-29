@@ -222,6 +222,8 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .turnin h2{margin:0 0 8px;font-size:22px}
 #pcode{margin-top:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:0;font-size:13px}
 .crumb{font-weight:600;font-size:15px;color:var(--mut);text-decoration:none;padding-left:12px;border-left:1px solid var(--line)}
+.aihelp .btn,.aiell .btn{min-height:40px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.aihelp,.aiell{padding:0 14px 6px}
 .ln.soon,.srow.soon{opacity:.55}
 @media (max-width:600px){.prog .track{width:70px}.py{display:none}.ai,.ctl{grid-template-columns:minmax(0,1fr)}textarea{font-size:13.5px}}
 @media (prefers-reduced-motion:reduce){.prog .fill{transition:none}}
@@ -240,12 +242,14 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 <nav class="tabs" id="tabs"></nav>
 <div class="shell">
 <aside><div class="u">USA AI Olympiad prep · Beginner, Unit 1 · Grades 9 to 12</div><div id="side"></div>
+<p style="margin-top:14px"><a href="placement/">🧭 Not sure where to start? Take the placement quiz</a></p>
 <p style="margin-top:18px"><a href="unit-2/">Next: Unit 2, Working with Data →</a> <span class="note">All 11 units are free for now.</span></p><p class="note" style="margin-top:18px">Progress, XP and badges are saved in this browser only.</p></aside>
 <div id="toasts" aria-live="polite"></div>
 <main id="main"><h1>Python for AI</h1><p class="lead">Loading lessons…</p></main>
 </div>
 
 <script src="/ai-olympiad/videos.js?v=2"></script>
+<script src="/assets/ai/ai.js?v=8"></script>
 <script>
 {
 const L = [
@@ -464,7 +468,7 @@ function block(b,i,l){
   if(b.t==='callout')return `<div class="callout">${b.x}</div>`;
   if(b.t==='run')return `<div class="cell" id="${id}"><div class="hd"><span class="lab">Try it</span></div><textarea spellcheck="false" rows="${b.code.split('\n').length+1}" aria-label="Python code">${esc(b.code)}</textarea><div class="bar"><button class="b pri" data-act="run">Run</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre></div>`;
   if(b.t==='ex'){const done=S['ex'+b.id];const code=S['code'+b.id]??b.start;
-    return `<div class="cell${done?' passed':''}${b.bug?' bug':''}" id="${id}"><div class="hd"><span class="lab">${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</span><span class="st">${done?'✓ Passed':'+50 XP'}</span></div><div class="task"><p>${b.task}</p></div><textarea spellcheck="false" rows="${Math.max(code.split('\n').length+1,4)}" aria-label="Your code">${esc(code)}</textarea><div class="bar"><button class="b" data-act="run">Run</button><button class="b pri" data-act="check">Check my answer</button><span class="sp"></span><button class="b" data-act="hint">Hint</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre><div class="hint" hidden></div></div>`}
+    return `<div class="cell${done?' passed':''}${b.bug?' bug':''}" id="${id}"><div class="hd"><span class="lab">${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</span><span class="st">${done?'✓ Passed':'+50 XP'}</span></div><div class="task"><p>${b.task}</p></div><textarea spellcheck="false" rows="${Math.max(code.split('\n').length+1,4)}" aria-label="Your code">${esc(code)}</textarea><div class="bar"><button class="b" data-act="run">Run</button><button class="b pri" data-act="check">Check my answer</button><span class="sp"></span><button class="b" data-act="hint">Hint</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre><div class="hint" hidden></div><div class="aihelp" data-ex="${b.id}"></div><div class="aiell" data-ex="${b.id}"></div></div>`}
   if(b.t==='quiz'){const k=l.id+':'+i,f=S.first[k];
     return `<div class="quiz${b.kind==='predict'?' pred':''}" id="${id}"><div class="qh"><span class="lab">${b.kind==='predict'?'Predict the output':'Quick check'}</span><span class="st">${f==='right'?'✓ First try':f?'Answered':'+10 XP on first try'}</span></div>${b.code?`<pre class="ro">${esc(b.code)}</pre>`:''}<div class="q">${b.q}</div><div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}
   if(b.t==='fill')return `<div class="quiz" id="${id}"><div class="qh"><span class="lab">Contest question</span><span class="st">+20 XP</span></div><div class="q">${b.q}</div><div class="fill"><input id="${id}-in" inputmode="numeric" maxlength="3" placeholder="000" aria-label="Three-digit answer"><button class="b pri" data-act="fill">Check</button></div><div class="fb" aria-live="polite"></div></div>`;
@@ -553,7 +557,7 @@ function render(){
   let inner='';
   if(sd.kind==='intro')inner=`<div class="chips"><span class="chip">Lesson ${i+1} of ${L.length}</span><span class="chip">${l.mins} min</span><span class="chip">${sl.length} slides</span></div>
     <h1 style="margin-top:14px">${l.title}</h1><p class="lead">${l.lead}</p>
-    ${i===0&&window.AIO_INTRO_VIDEO?`<details class="introvid"><summary>▶ New here? Watch the course intro (3 min)</summary><div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/${window.AIO_INTRO_VIDEO}" title="AI Olympiad course intro video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>${window.aioBookNote?aioBookNote():''}</details>`:''}
+    ${i===0&&window.AIO_BOOKS?`<div class="aiobooks" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px">${AIO_BOOKS.map((b,k)=>`<a href="${b.url}" target="_blank" rel="noopener sponsored"><img src="img/usaaio-book-volume-${k+1}.jpg" alt="USA AI Olympiad Course Text and Study Guide, ${b.label}" width="86" height="111" style="display:block;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)"></a>`).join('')}<div style="flex:1;min-width:220px"><b>📘 Optional study books</b><br>USA AI Olympiad Course Text &amp; Study Guide: <a href="${AIO_BOOKS[0].url}" target="_blank" rel="noopener sponsored">Volume 1</a> (Units 1 to 6) and <a href="${AIO_BOOKS[1].url}" target="_blank" rel="noopener sponsored">Volume 2</a> (Units 7 to 11), with worked examples for every lesson. The online course is free without them.<br><small style="color:var(--mut)">As an Amazon Associate I earn from qualifying purchases.</small></div></div>`:''}${i===0?`<p class="placenote" style="margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--accs)">🧭 Already know some Python or machine learning? <a href="placement/">Take the 15-minute placement quiz</a> to see your strong topics and which unit to start with.</p>`:''}${i===0&&window.AIO_INTRO_VIDEO?`<details class="introvid"><summary>▶ New here? Watch the course intro (3 min)</summary><div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/${window.AIO_INTRO_VIDEO}" title="AI Olympiad course intro video" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>${window.aioBookNote?aioBookNote():''}</details>`:''}
     ${aioVid('1.'+(i+1))?`<div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/${aioVid('1.'+(i+1))}" title="Video: ${esc(l.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>${window.aioBookNote?aioBookNote():''}`:''}
     <div class="goals"><b>By the end you can</b><ul>${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
     <div class="goals game"><b>Your stars for this lesson</b> <span class="stars big">${starHTML(stars(l))}</span><ul><li>Pass every exercise</li><li>Get every question right on the first try</li><li>Score 60+ in the boss round at the end</li></ul></div>
@@ -572,6 +576,8 @@ function render(){
   <section class="slide">${inner}</section>
   <div class="nav">${prev?`<a href="${prev}" id="prevbtn">← Back</a>`:'<span></span>'}<a class="pri" href="${next}" id="nextbtn">${nextLabel}</a></div>`;
   m._blocks=l.blocks;m._lesson=l;
+  // AI coach + Explain in my language (assets/ai/ai.js, tool hint/ell, course aiolympiad, data assets/ai/aiolympiad.json)
+  if(window.CTAI)m.querySelectorAll('.aihelp').forEach(el=>{const c=el.closest('.cell'),lv='1-'+el.dataset.ex;CTAI.hintBox(el,()=>({course:'aiolympiad',level:lv,program:c.querySelector('textarea').value,result:c.querySelector('.out').textContent}),'Stuck? The AI coach reads your code and gives a hint, not the answer.');CTAI.ellBox(c.querySelector('.aiell'),()=>({course:'aiolympiad',level:lv}))});
   m.querySelectorAll('.olist').forEach(ol=>{const c=ol.closest('.cell');const k=+c.id.slice(1);const b=l.blocks[k];const done=S.got['order:'+l.id+':'+k];c._order=done?b.lines.map((x,j)=>j):shuffled(b.lines,k+i*31);orderList(c,c._order,b)});
   progress();
   if(document.getElementById('fit'))fitter();
