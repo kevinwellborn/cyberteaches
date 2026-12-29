@@ -546,3 +546,275 @@ L[36] = (t, k) => {
   }
 };
 FEAT.wheel = () => [col(1, 'V')];
+
+// ======================= Unit 6: Variables =======================
+// A tracer builds the map from the explorer's moves (the reference program is written next to it).
+function tracer(){
+  const c = [col(1, 'S')]; let x = 0;
+  const at = i => { while(c.length <= i) c.push(col()); return c[i] };
+  const tr = {
+    get x(){ return x }, cols: c,
+    run(n){ at(x + n); x += n; return tr },
+    jump(){ at(x + 2); c[x + 1] = col(0); x += 2; return tr },
+    here(ch){ at(x); c[x] = col(1, ch); return tr },
+    ahead(ch){ at(x + 1); c[x + 1] = ch === '%' ? col(1, '%', '#') : col(1, ch); return tr },
+    gap(w){ at(x + w + 1); for(let i = 1; i <= w; i++) c[x + i] = col(0); return tr },
+    walk(n, f){ for(let i = 0; i < n; i++){ x++; at(x); if(f) f(x, i) } return tr },
+    done(r){ at(x); c[x] = col(1, 'D'); return c.concat(r ? [col(1, 'c'), col()] : [col()]) },
+  };
+  return tr;
+}
+// Random cells along a stretch: returns how many of each were placed. place(ch) at the hero's square.
+function scatter(tr, len, items, opt = {}){
+  const got = {}; let i = 0;
+  const spots = shuffle(Array.from({length: len}, (_, j) => j)).slice(0, items.length).sort((a, b) => a - b);
+  for(let j = 0; j < len; j++){
+    tr.run(1);
+    const s = spots.indexOf(j); if(s >= 0){ const ch = items[s]; tr.here(ch); got[ch] = (got[ch] || 0) + 1 }
+  }
+  return got;
+}
+const VAR = {need: 'var'};
+// Lesson 37 (n 37): Store a number. steps = 3, n = hero.read(), hero.build(gap), hero.unlock(code).
+L[37] = (t, k) => {
+  const r = R(), base = {rescue: r, theme: 'sky', ...VAR};
+  switch(k){
+    case 1: { const a = ri(2, 4), reps = T(t, 3, 3, 4), tr = tracer(); for(let i = 0; i < reps; i++){ tr.run(a); if(i < reps - 1) tr.jump() }
+      const ls = ['steps = ' + a]; for(let i = 0; i < reps; i++){ ls.push('hero.run(steps)'); if(i < reps - 1) ls.push('hero.jump()') }
+      return mk(37, t, k, {cols: tr.done(r), ref: code(ls), ...base, varHint: String(a), goal: `Every part of this sky bridge is ${a} squares long. Store the number once in a variable, then use it ${reps} times.`, tip: `steps = ${a}, then hero.run(steps), hero.jump(), hero.run(steps)... A variable is a name for a number.`, start: 'steps = \n'}) }
+    case 2: { const a = ri(2, 3), h = ri(2, 3), reps = T(t, 2, 3, 3), tr = tracer(); for(let i = 0; i < reps; i++){ tr.run(a - 1).ahead('W').run(1) } tr.run(ri(1, 2));
+      const ls = ['steps = ' + a, 'hits = ' + h]; for(let i = 0; i < reps; i++) ls.push(`hero.run(${i === 0 ? 'steps - 1' : 'steps'})`, 'sword.attack(hits)');
+      const fin = tr.x - (a * reps); ls.push(`hero.run(${fin + 1})`);
+      return mk(37, t, k, {cols: tr.done(r), ref: code(ls.map(l => l === 'hero.run(steps - 1)' && a === 1 ? null : l).filter(Boolean)), ...base, foes: Array(reps).fill(0).map(() => ({hp: h, power: 0})), varHint: String(a),
+        goal: `Sky guards stand ${a} squares apart, and each has ${h} hit points. Use two variables: one for the steps and one for the hits.`, tip: `steps = ${a} and hits = ${h}. Then hero.run(steps) and sword.attack(hits), again and again.`}) }
+    case 3: { const two = t > 0;
+      return vary(37, t, k, () => { const tr = tracer(), s = [ri(2, 6)]; tr.run(1).here('?').run(s[0]); if(two){ s.push(ri(2, 5)); tr.here('?').run(s[1]) } return {cols: tr.done(r), signs: s} },
+        code(['hero.run(1)', 'n = hero.read()', 'hero.run(n)', ...(two ? ['n = hero.read()', 'hero.run(n)'] : [])]),
+        {...base, goal: 'A clue stone ❓ says how far the door is. The number changes every time, so read it into a variable.', tip: 'Stand on the clue stone. n = hero.read() stores its number in n. Then hero.run(n).' + (two ? ' Do it again at the second stone.' : '')}) }
+    case 4: case 5: { const two = k === 5 && t > 0;
+      return vary(37, t, k, () => { const tr = tracer(), s = []; tr.run(1).here('?'); const e = 2; const w = ri(1, 3 + t); s.push(w); tr.run(e).gap(w).run(w + 1);
+        if(k === 5){ tr.run(w); if(two){ const w2 = ri(1, 3); s.push(w2); tr.here('?').run(1).gap(w2).run(w2 + 1) } } else tr.run(2);
+        return {cols: tr.done(r), signs: s} },
+        code(['hero.run(1)', 'gap = hero.read()', 'hero.run(2)', 'hero.build(gap)', 'hero.run(gap + 1)', ...(k === 5 ? ['hero.run(gap)', ...(two ? ['gap = hero.read()', 'hero.run(1)', 'hero.build(gap)', 'hero.run(gap + 1)'] : [])] : ['hero.run(2)'])]),
+        {...base, goal: k === 4 ? 'The sky bridge is broken! The clue stone says how wide the gap is. Build that many planks.' : 'The clue is the gap width. After the bridge, the door is just as far away as the gap is wide.' + (two ? ' Then a second gap!' : ''),
+          tip: 'gap = hero.read(), walk to the edge, hero.build(gap), then hero.run(gap + 1) to cross. You can do math with variables.'}) }
+    case 6: case 7: case 8: { const sum = k === 8, f = ri(2, 3);
+      return vary(37, t, k, () => { const tr = tracer(), a = ri(2, 7), b = ri(1, 6); tr.run(1).here('?'); if(sum) tr.run(2).here('?'); tr.run(2).ahead('$').run(f);
+        return {cols: tr.done(r), signs: sum ? [a, b] : [a], code: k === 6 ? a : k === 7 ? a * 2 : a + b} },
+        code(['hero.run(1)', sum ? 'a = hero.read()' : 'n = hero.read()', ...(sum ? ['hero.run(2)', 'b = hero.read()'] : []), 'hero.run(2)', `hero.unlock(${k === 6 ? 'n' : k === 7 ? 'n * 2' : 'a + b'})`, `hero.run(${f})`]),
+        {...base, codeHint: k === 6 ? 'The vault code is the number on the clue stone.' : k === 7 ? 'The vault code is double the clue: n * 2.' : 'The vault code is the two clues added together: a + b.',
+          goal: k === 6 ? 'A vault door 🔒 blocks the way. The clue stone has its code, and the code changes every time.' : k === 7 ? 'The vault code is DOUBLE the clue. In Python, * means times.' : 'Two clue stones. The vault code is the two numbers added together.',
+          tip: k === 8 ? 'a = hero.read() at the first stone, b = hero.read() at the second. Walk up to the vault and hero.unlock(a + b).' : `n = hero.read(), walk up to the vault, then hero.unlock(${k === 6 ? 'n' : 'n * 2'}).`}) }
+    case 9: { const f = 2;
+      return vary(37, t, k, () => { const tr = tracer(), w = ri(1, 3 + t), c = ri(3, 9); tr.run(1).here('?').run(1).gap(w).run(w + 1).here('?').run(2).ahead('$').run(f); return {cols: tr.done(r), signs: [w, c], code: c} },
+        code(['hero.run(1)', 'gap = hero.read()', 'hero.run(1)', 'hero.build(gap)', 'hero.run(gap + 1)', 'code = hero.read()', 'hero.run(2)', 'hero.unlock(code)', `hero.run(${f})`]),
+        {...base, codeHint: 'The vault code is on the second clue stone.', goal: 'First a broken bridge, then a vault. Each has its own clue stone, and the numbers change every time.', tip: 'gap = hero.read(), build and cross. Then code = hero.read() and hero.unlock(code).'}) }
+    case 10: { const f = 2;
+      return vary(37, t, k, () => { const tr = tracer(), h = ri(1, 3), w = ri(1, 3), a = ri(2, 5), b = ri(2, 5); tr.run(1).here('?').run(1).ahead('W').run(2).here('?').run(1).gap(w).run(w + 1).here('?').run(2).ahead('$').run(f);
+        return {cols: tr.done(r), signs: [h, w, a], foes: [{hp: h, power: 0}], code: a * w} },
+        code(['hero.run(1)', 'hits = hero.read()', 'hero.run(1)', 'sword.attack(hits)', 'hero.run(2)', 'gap = hero.read()', 'hero.run(1)', 'hero.build(gap)', 'hero.run(gap + 1)', 'n = hero.read()', 'hero.run(2)', 'hero.unlock(n * gap)', `hero.run(${f})`]),
+        {...base, rescue: R(['kids']), codeHint: 'The vault code is the last clue times the gap width.', goal: 'The sky fortress: the first clue is the guard\'s hit points, the second is the gap, and the vault code is the last clue TIMES the gap.', tip: 'hits = hero.read(), sword.attack(hits). gap = hero.read(), build, cross. n = hero.read(), hero.unlock(n * gap).'}) }
+  }
+};
+// Lesson 38 (n 38): Change it. Counters with += and -=.
+const UNTIL_VAULT = body => ["while hero.ahead() != 'vault':", ...indent(body)];
+L[38] = (t, k) => {
+  const r = R(), base = {rescue: r, theme: k <= 3 || k === 7 ? 'sky' : 'mine', ...VAR};
+  const len = T(t, 6, 8, 10), f = 2;
+  const take = (name, ch, inc = 1) => [`if hero.here() == '${ch}':`, '    hero.take()', `    ${name} += ${inc}`];
+  switch(k){
+    case 1: return vary(38, t, k, () => { const tr = tracer(), n = ri(1, 3 + t); const g = scatter(tr, len, Array(n).fill('*')); tr.ahead('$').run(f); return {cols: tr.done(r), code: g['*']} },
+      code(['crystals = 0', ...UNTIL_VAULT(['hero.run(1)', ...take('crystals', 'gem')]), 'hero.unlock(crystals)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is how many crystals you took.', goal: 'Crystals in new places every time. Take and count every crystal: the vault code is how many you found.', tip: "crystals = 0 before the loop. Until the vault is ahead: run 1, and if you stand on a crystal, take it and crystals += 1. Then hero.unlock(crystals).", start: t === 0 ? 'crystals = 0\n' : ''});
+    case 2: return vary(38, t, k, () => { const tr = tracer(); let jumps = 0; const n = ri(1, 3 + t); const spots = shuffle(Array.from({length: len - 2}, (_, i) => i)).slice(0, n).sort((a, b) => a - b); let j = 0;
+        tr.run(1); for(let i = 0; i < len - 2; i++){ if(spots.includes(i) && j < n){ tr.jump(); jumps++; j++ } else tr.run(1) } tr.ahead('$').run(f); return {cols: tr.done(r), code: jumps} },
+      code(['jumps = 0', ...UNTIL_VAULT(["if hero.ahead() == 'pit':", '    hero.jump()', '    jumps += 1', 'else:', '    hero.run(1)']), 'hero.unlock(jumps)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is how many pits you jumped.', goal: 'Count your jumps! The vault code is the number of pits you jumped, and the pits move every time.', tip: 'jumps = 0. Until the vault is ahead: if a pit is ahead, jump and jumps += 1, else run 1.'});
+    case 3: return vary(38, t, k, () => { const tr = tracer(), n = ri(1, 3 + t); const g = scatter(tr, len - 2, Array(n).fill('b')); tr.gap(g.b).run(g.b + 1).run(f); return {cols: tr.done(r)} },
+      code(['planks = 0', "while hero.ahead() != 'pit':", '    hero.run(1)', ...indent(take('planks', 'plank')), 'hero.build(planks)', 'hero.run(planks + 1)', `hero.run(${f})`]),
+      {...base, goal: 'Pick up every plank 🪵 on the way and count them. The gap is exactly as wide as the number of planks you find.', tip: 'planks = 0. Until a pit is ahead: run 1, and if you stand on a plank, take it and planks += 1. Then hero.build(planks) and hero.run(planks + 1).'});
+    case 4: { const h = T(t, 2, 2, 3); return vary(38, t, k, () => { const tr = tracer(), n = ri(1, 3 + t); let b = 0; const spots = shuffle(Array.from({length: len - 1}, (_, i) => i)).slice(0, n).sort((a, b2) => a - b2);
+        for(let i = 0; i < len; i++){ if(spots.includes(i)){ tr.ahead('W').run(1); b++ } else tr.run(1) } tr.ahead('$').run(f); return {cols: tr.done(r), code: b, foes: Array(b).fill(0).map(() => ({hp: h, power: 0}))} },
+      code(['beaten = 0', ...UNTIL_VAULT(["if hero.ahead() == 'guard':", `    sword.attack(${h})`, '    beaten += 1', 'else:', '    hero.run(1)']), 'hero.unlock(beaten)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is how many guards you beat.', goal: `Mine guards with ${h} hit points stand in the tunnel. Beat each one and count them. The vault code is how many you beat.`, tip: `beaten = 0. Until the vault is ahead: if a guard is ahead, sword.attack(${h}) and beaten += 1, else run 1.`}) }
+    case 5: return vary(38, t, k, () => { const tr = tracer(), n = T(t, 2, 3, 3), vals = Array(n).fill(0).map(() => ri(1, 9)); scatter(tr, len, Array(n).fill('?')); tr.ahead('$').run(f); return {cols: tr.done(r), signs: vals, code: vals.reduce((a, b) => a + b, 0)} },
+      code(['total = 0', ...UNTIL_VAULT(['hero.run(1)', "if hero.here() == 'sign':", '    total += hero.read()']), 'hero.unlock(total)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is all the clues added up.', goal: 'Clue stones in new places. Add up every clue as you go: the total is the vault code.', tip: "total = 0. Until the vault is ahead: run 1, and if you stand on a clue stone, total += hero.read()."});
+    case 6: return vary(38, t, k, () => { const tr = tracer(); let g = 0, jumps = 0; for(let i = 0; i < len; i++){ const c = ri(0, 999) / 1000; if(c < 0.25 && i < len - 2){ tr.jump(); jumps++ } else { tr.run(1); if(c < 0.5){ tr.here('*'); g++ } } } tr.ahead('$').run(f); return {cols: tr.done(r), code: g + jumps} },
+      code(['crystals = 0', 'jumps = 0', ...UNTIL_VAULT([...take('crystals', 'gem'), "if hero.ahead() == 'pit':", '    hero.jump()', '    jumps += 1', 'else:', '    hero.run(1)']), 'hero.unlock(crystals + jumps)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is crystals plus jumps.', goal: 'Two counters: count the crystals AND the jumps. The vault code is both added together.', tip: 'crystals = 0 and jumps = 0. In the loop: take and count crystals, jump and count pits, or run.'});
+    case 7: return vary(38, t, k, () => { const tr = tracer(), n = ri(3, 5 + t); const g = scatter(tr, len, Array(n).fill('b')); const w = ri(1, g.b - 1); tr.run(1).here('?').gap(w).run(w + 1).run(1).ahead('$').run(f); return {cols: tr.done(r), signs: [w], code: g.b - w} },
+      code(['planks = 0', "while hero.here() != 'sign':", '    hero.run(1)', ...indent(take('planks', 'plank')), 'gap = hero.read()', 'hero.build(gap)', 'planks -= gap', 'hero.run(gap + 2)', 'hero.unlock(planks)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is how many planks you have left after the bridge.', goal: 'Collect and count the planks. Build the bridge with as many as the clue says, then the vault code is how many planks you have LEFT.', tip: 'Count planks until you stand on the clue stone. gap = hero.read(), hero.build(gap), then planks -= gap. hero.unlock(planks).'});
+    case 8: case 9: { const tot = k === 9;
+      return vary(38, t, k, () => { const tr = tracer(); let g = 0; const vals = []; for(let i = 0; i < len; i++){ const c = ri(0, 999) / 1000; if(c < 0.2 && i < len - 2) tr.jump(); else { tr.run(1); if(c < 0.45){ tr.here('*'); g++ } else if(tot && c < 0.6 && vals.length < 3){ tr.here('?'); vals.push(ri(1, 6)) } } }
+        tr.ahead('$').run(f); return {cols: tr.done(r), code: g + vals.reduce((a, b) => a + b, 0), ...(tot ? {signs: vals} : {})} },
+        code(['crystals = 0', ...(tot ? ['total = 0'] : []), ...UNTIL_VAULT([...take('crystals', 'gem'), ...(tot ? ["if hero.here() == 'sign':", '    total += hero.read()'] : []), "if hero.ahead() == 'pit':", '    hero.jump()', 'else:', '    hero.run(1)']), `hero.unlock(${tot ? 'crystals + total' : 'crystals'})`, `hero.run(${f})`]),
+        {...base, codeHint: tot ? 'The code is the crystals plus the total of the clues.' : 'The code is how many crystals you took.', goal: tot ? 'Crystals, clues and pits. The vault code is the number of crystals PLUS the total of the clues.' : 'Crystals and pits in new places every time. Take and count every crystal, jump the pits, then open the vault with your count.', tip: 'Until the vault is ahead: take and count crystals' + (tot ? ', add clues to total' : '') + ', then jump or run.'}) }
+    case 10: return vary(38, t, k, () => { const tr = tracer(), n = ri(2, 4); const g = scatter(tr, len - 2, shuffle([...Array(n).fill('b'), '*', '*'].slice(0, n + 1 + t % 2))); tr.gap(g.b).run(g.b + 1); const m = ri(1, 3); for(let i = 0; i < 3; i++){ tr.run(1); if(i < m) tr.here('*') } tr.ahead('$').run(f); return {cols: tr.done(R(['brother'])), code: (g['*'] || 0) + m} },
+      code(['planks = 0', 'crystals = 0', "while hero.ahead() != 'pit':", '    hero.run(1)', ...indent(take('planks', 'plank')), ...indent(take('crystals', 'gem')), 'hero.build(planks)', 'hero.run(planks + 1)', ...UNTIL_VAULT(['hero.run(1)', ...take('crystals', 'gem')]), 'hero.unlock(crystals)', `hero.run(${f})`]),
+      {...base, rescue: R(['brother']), codeHint: 'The code is how many crystals you took in the whole mine.', goal: 'The deep mine: count planks and crystals, build the bridge with your planks, then open the vault with your crystal count.', tip: 'Two counters in the first loop. Build and cross. Keep counting crystals until the vault.'});
+  }
+};
+// Lesson 39 (n 39): Crafter. Variables in range( ), logs crafted into 2 planks, comparing with > and <.
+L[39] = (t, k) => {
+  const r = R(), base = {rescue: r, theme: 'mine', ...VAR};
+  const len = T(t, 5, 7, 9), f = 2;
+  const take = (name, ch, inc = 1) => [`if hero.here() == '${ch}':`, '    hero.take()', `    ${name} += ${inc}`];
+  switch(k){
+    case 1: return vary(39, t, k, () => { const tr = tracer(), n = ri(2, 3 + t); tr.run(1).here('?'); for(let i = 0; i < n; i++) tr.jump(); tr.run(2); return {cols: tr.done(r), signs: [n]} },
+      code(['hero.run(1)', 'n = hero.read()', 'for i in range(n):', '    hero.jump()', 'hero.run(2)']), {...base, goal: 'The clue stone says how many pits are in a row. Use the number inside range( ).', tip: 'n = hero.read(), then for i in range(n): hero.jump(). A variable works inside range( ) too.'});
+    case 2: return vary(39, t, k, () => { const tr = tracer(), n = ri(1, 2 + (t ? 1 : 0)); const g = scatter(tr, len, Array(n).fill('l')); tr.gap(g.l * 2).run(g.l * 2 + 1).run(f); return {cols: tr.done(r)} },
+      code(['planks = 0', "while hero.ahead() != 'pit':", '    hero.run(1)', ...indent(take('planks', 'log', 2)), 'hero.build(planks)', 'hero.run(planks + 1)', `hero.run(${f})`]),
+      {...base, goal: 'Logs! Each log you take is crafted into 2 planks. The gap is as wide as all your planks.', tip: 'planks = 0. Until a pit is ahead: run 1, and if you stand on a log, take it and planks += 2. Then build and cross.'});
+    case 3: return vary(39, t, k, () => { const tr = tracer(), a = ri(1, 9); let b = ri(1, 9); if(b === a) b = a + 1; tr.run(1).here('?').run(2).here('?').run(2).ahead('$').run(f); return {cols: tr.done(r), signs: [a, b], code: Math.max(a, b)} },
+      code(['hero.run(1)', 'a = hero.read()', 'hero.run(2)', 'b = hero.read()', 'hero.run(2)', 'if a > b:', '    hero.unlock(a)', 'else:', '    hero.unlock(b)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is the BIGGER of the two clues.', goal: 'Two clue stones. The vault code is the bigger number. Compare them!', tip: 'a = hero.read(), b = hero.read(). if a > b: hero.unlock(a), else: hero.unlock(b).'});
+    case 4: return vary(39, t, k, () => { const tr = tracer(), n = ri(1, 2 + t); scatter(tr, len, Array(n).fill('*')); for(let i = 0; i < n; i++) tr.jump(); tr.run(2); return {cols: tr.done(r)} },
+      code(['gems = 0', "while hero.ahead() != 'pit':", '    hero.run(1)', ...indent(take('gems', 'gem')), 'for i in range(gems):', '    hero.jump()', 'hero.run(2)']),
+      {...base, goal: 'There is one pit for every gem you find. Count the gems, then use your count in range( ).', tip: 'gems = 0. Count gems until a pit is ahead. Then for i in range(gems): hero.jump().'});
+    case 5: { const h = 2; return vary(39, t, k, () => { const tr = tracer(), n = ri(1, 3 + t); let b = 0; const spots = shuffle(Array.from({length: len}, (_, i) => i)).slice(0, n); for(let i = 0; i < len + 1; i++){ if(spots.includes(i)){ tr.ahead('W').run(1); b++ } else tr.run(1) } tr.ahead('$').run(f); return {cols: tr.done(r), code: b, foes: Array(b).fill(0).map(() => ({hp: h, power: 0}))} },
+      code(['beaten = 0', ...UNTIL_VAULT(["if hero.ahead() == 'guard':", `    sword.attack(${h})`, '    beaten += 1', 'else:', '    hero.run(1)']), 'hero.unlock(beaten)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is how many guards you beat.', goal: 'Guards with 2 hit points in new spots. Count the guards you beat: that is the vault code.', tip: 'beaten = 0. Until the vault is ahead: if a guard is ahead, sword.attack(2) and beaten += 1, else run 1.'}) }
+    case 6: return vary(39, t, k, () => { const tr = tracer(), n = ri(2, 3 + t); const items = Array(n).fill(0).map(() => pick(['b', 'l'])); const g = scatter(tr, len, items); const w = (g.b || 0) + 2 * (g.l || 0); tr.gap(w).run(w + 1).run(f); return {cols: tr.done(r)} },
+      code(['planks = 0', "while hero.ahead() != 'pit':", '    hero.run(1)', ...indent(take('planks', 'plank')), ...indent(take('planks', 'log', 2)), 'hero.build(planks)', 'hero.run(planks + 1)', `hero.run(${f})`]),
+      {...base, goal: 'Planks give 1, logs give 2. Count every plank you will have, then build the whole bridge.', tip: 'Two ifs in the loop: a plank adds 1, a log adds 2.'});
+    case 7: return vary(39, t, k, () => { const tr = tracer(); let g = 0; const vals = []; for(let i = 0; i < len; i++){ tr.run(1); const c = ri(0, 999) / 1000; if(c < 0.35){ tr.here('*'); g++ } else if(c < 0.55 && vals.length < 2){ tr.here('?'); vals.push(ri(1, 5)) } } const tot = vals.reduce((a, b) => a + b, 0); if(g === tot) throw new Error('tie'); tr.ahead('$').run(f); return {cols: tr.done(r), signs: vals, code: Math.max(g, tot)} },
+      code(['crystals = 0', 'total = 0', ...UNTIL_VAULT(['hero.run(1)', ...take('crystals', 'gem'), "if hero.here() == 'sign':", '    total += hero.read()']), 'if crystals > total:', '    hero.unlock(crystals)', 'else:', '    hero.unlock(total)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is the bigger one: the crystal count or the clue total.', goal: 'Count crystals and add up clues. The vault code is whichever is BIGGER.', tip: 'Two variables in the loop. After the loop: if crystals > total: unlock(crystals), else: unlock(total).'});
+    case 8: return vary(39, t, k, () => { const tr = tracer(), n = ri(2, 3 + t); tr.run(1).here('?'); for(let i = 0; i < n; i++) tr.ahead('G').run(1); tr.run(ri(1, 3)); return {cols: tr.done(r), signs: [n]} },
+      code(['hero.run(1)', 'n = hero.read()', 'for i in range(n):', '    hero.attack()', '    hero.run(1)', "while hero.ahead() != 'door':", '    hero.run(1)', 'hero.run(1)']),
+      {...base, hp: 1, goal: 'The clue says how many guardians stand in a row. Fight that many times with range(n), then walk to the door.', tip: 'n = hero.read(). for i in range(n): hero.attack(), hero.run(1). Then a while loop to the door.'});
+    case 9: return vary(39, t, k, () => { const tr = tracer(), n = ri(1, 2); const g = scatter(tr, len - 2, [...Array(n).fill('l'), '*']); tr.gap(2 * g.l).run(2 * g.l + 1); const m = ri(1, 2); let b = 0; for(let i = 0; i < 4; i++){ if(i % 2 === 0 && b < m){ tr.ahead('W').run(1); b++ } else tr.run(1) } tr.ahead('$').run(f); return {cols: tr.done(r), code: 1 + b, foes: Array(b).fill(0).map(() => ({hp: 2, power: 0}))} },
+      code(['planks = 0', 'score = 0', "while hero.ahead() != 'pit':", '    hero.run(1)', ...indent(take('planks', 'log', 2)), ...indent(take('score', 'gem')), 'hero.build(planks)', 'hero.run(planks + 1)', ...UNTIL_VAULT(["if hero.ahead() == 'guard':", '    sword.attack(2)', '    score += 1', 'else:', '    hero.run(1)']), 'hero.unlock(score)', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is the gems plus the guards you beat.', goal: 'Craft a bridge from logs, then count gems AND guards in one score. The score opens the vault.', tip: 'planks += 2 for a log, score += 1 for a gem and for each guard you beat.'});
+    case 10: return vary(39, t, k, () => { const tr = tracer(); let g = 0; const vals = []; for(let i = 0; i < len; i++){ tr.run(1); const c = ri(0, 999) / 1000; if(c < 0.3){ tr.here('*'); g++ } else if(c < 0.55 && vals.length < 3){ tr.here('?'); vals.push(ri(1, 6)) } } tr.ahead('$').run(2).here('T').run(2);
+        return {cols: tr.done(R(['brother'])), signs: vals, code: g + vals.reduce((a, b) => a + b, 0)} },
+      code(['crystals = 0', 'total = 0', ...UNTIL_VAULT(['hero.run(1)', ...take('crystals', 'gem'), "if hero.here() == 'sign':", '    total += hero.read()']), 'hero.unlock(crystals + total)', 'hero.run(2)', 'hero.take()', 'hero.run(2)']),
+      {...base, vaultKey: true, rescue: R(['brother']), codeHint: 'The code is the number of crystals plus the total of the clues.', goal: 'The great vault holds the Vault Key! Its code is the number of crystals PLUS the total of all clues. Open the vault, then open the chest inside.', tip: 'crystals = 0, total = 0. Count and add on the way. hero.unlock(crystals + total), then run to the chest, take it, and go to the door.'});
+  }
+};
+
+// ======================= Unit 7: Functions =======================
+const DEF = {need: 'def'};
+// Lesson 6 (n 6): Your own commands with def (Sunken Temple).
+L[6] = (t, k) => {
+  const r = R(), base = {rescue: r, theme: 'sea', ...DEF};
+  switch(k){
+    case 1: case 2: case 3: case 4: { // one function, called several times, with other lines in between
+      const a = ri(1, 3), reps = T(t, 3, 3, 4), tr = tracer();
+      const kind = {1: 'hop', 2: 'grab', 3: 'over', 4: 'swim'}[k];
+      const body = {hop: [`hero.run(${a})`, 'hero.jump()'], grab: [`hero.run(${a})`, 'hero.take()'], over: [`hero.run(${a})`, 'hero.climb()', 'hero.run(1)'], swim: [`hero.run(${a})`, 'hero.jump()', 'hero.take()']}[kind];
+      const main = [], extra = t === 0 ? [] : ['take', 'attack'];
+      for(let i = 0; i < reps; i++){
+        if(kind === 'hop'){ tr.run(a).jump() } else if(kind === 'grab'){ tr.run(a).here('*') } else if(kind === 'over'){ tr.run(a); tr.ahead('#'); tr.cols[tr.x + 1] = col(2); tr.run(2) } else { tr.run(a).jump().here('*') }
+        main.push(kind + '()');
+        if(i < reps - 1 && t > 0 && i % 2 === 0){ const e = pick(kind === 'grab' ? ['spikes', 'guardian'] : ['gem', 'guardian']);
+          if(e === 'gem'){ tr.run(1).here('*'); main.push('hero.run(1)', 'hero.take()') } else if(e === 'spikes'){ tr.ahead('^'); tr.run(2); main.push('hero.jump()') } else { tr.ahead('G').run(1); main.push('hero.attack()', 'hero.run(1)') } }
+      }
+      const fin = ri(1, 2); tr.run(fin); main.push(`hero.run(${fin})`);
+      if(k === 4){ /* the chest for the diver helmet: open it right before the door */ }
+      const cols = tr.done(r);
+      if(k === 4){ const di = cols.findIndex(c => c.o === 'D'); cols.splice(di, 0, col(1, 'T')); main.splice(main.length - 1, 1, `hero.run(${fin + 1})`, 'hero.take()', 'hero.run(1)'); main.splice(main.length - 3, 1, `hero.run(${fin})`); }
+      return mk(6, t, k, {cols, ref: code([`def ${kind}():`, ...indent(body), ...main]), ...base, hp: 1, ...(k === 4 ? {chest: 'diver'} : {}),
+        goal: {hop: 'The same hop again and again: run, then jump. Make your own command for it!', grab: 'Pearls the same distance apart. Make a command that runs and grabs one.', over: 'Rocks to climb, all the same. Make a command that climbs over one.', swim: 'Run, jump the trench, grab the pearl. Make it one command' + (k === 4 ? ', and open the treasure chest by the door.' : '.')}[kind],
+        tip: `def ${kind}(): with the moves pushed in under it. Then call ${kind}() on its own line every time you need it.`, start: t === 0 && k === 1 ? 'def hop():\n    \n' : ''}) }
+    case 5: { const steps = Array(T(t, 3, 3, 4)).fill(0).map(() => ri(1, 4)), tr = tracer(); steps.forEach(s => tr.run(s).jump().here('*')); tr.run(1);
+      return mk(6, t, k, {cols: tr.done(r), ref: code(['def dash(steps):', '    hero.run(steps)', '    hero.jump()', '    hero.take()', ...steps.map(s => `dash(${s})`), 'hero.run(1)']), ...base, needParam: true,
+        goal: 'The trenches are different distances apart. Give your function a parameter: dash(steps) runs that many steps, jumps and takes the pearl.', tip: `def dash(steps): hero.run(steps), hero.jump(), hero.take(). Then dash(${steps.join('), dash(')}) and hero.run(1).`, start: 'def dash(steps):\n    hero.run(steps)\n    \n'}) }
+    case 6: { const caps = Array(T(t, 2, 2, 3)).fill(0).map(() => ri(2, 3)), tr = tracer(), main = []; caps.forEach(c => { const a = ri(1, 3); tr.run(a).ahead('W').run(1); main.push(`hero.run(${a})`, ...Array(c).fill('fight()'), 'hero.run(1)') }); tr.run(1); main.push('hero.run(1)');
+      return mk(6, t, k, {cols: tr.done(r), ref: code(G_merge(['def fight():', '    shield.defend(2)', '    sword.attack(3)', ...main])), ...base, shield: 2, hearts: 1, fixedHearts: true, foes: caps.map(c => ({hp: c * 3, power: 2})),
+        goal: 'Shark captains! One round of a fight is: shield up, then attack 3. Make fight() and call it once for every round.', tip: 'def fight(): shield.defend(2), sword.attack(3). A captain with 6 hit points needs fight() twice.'}) }
+    case 7: { const gs = Array(T(t, 3, 3, 4)).fill(0).map(() => [ri(1, 3), ri(1, 3)]), tr = tracer(); gs.forEach(([s, h]) => { tr.run(s).ahead('W').run(1) }); tr.run(1);
+      const calls = gs.map(([s, h], i) => `go(${i === 0 ? s : s + 1}, ${h})`);
+      return mk(6, t, k, {cols: tr.done(r), ref: code(['def go(steps, hits):', '    hero.run(steps)', '    sword.attack(hits)', ...calls, 'hero.run(2)']), ...base, needParam: true, foes: gs.map(([s, h]) => ({hp: h, power: 0})),
+        goal: 'Guards at different distances with different hit points. One function with TWO parameters handles them all.', tip: 'def go(steps, hits): hero.run(steps), sword.attack(hits). Call it with two numbers, like go(2, 3).'}) }
+    case 8: return vary(6, t, k, () => { const n = T(t, 1, 2, 2), rw = rowFromNames(T(t, 7, 9, 11) + ri(0, 2), Array(n).fill('guard'), {min: 2}); return {cols: end(rw, r), foes: Array(n).fill(0).map(() => ({hp: 3 * ri(1, 4), power: 2}))} },
+      code(['def fight():', "    while hero.ahead() == 'guard':", '        shield.defend(2)', '        sword.attack(3)', "while hero.ahead() != 'door':", "    if hero.ahead() == 'guard':", '        fight()', '    else:', '        hero.run(1)', 'hero.run(1)']),
+      {...base, shield: 2, hearts: 2, fixedHearts: true, goal: 'Captains in different spots with different hit points every time. Write fight(): while a guard is ahead, shield up and attack. Use it in your main loop.', tip: "def fight(): while hero.ahead() == 'guard': shield.defend(2), sword.attack(3). Main: while the door is not ahead: if guard, fight(), else run 1."});
+    case 9: return vary(6, t, k, () => { const tr = tracer(), n = T(t, 2, 2, 3), s = []; for(let i = 0; i < n; i++){ const w = ri(1, 3); s.push(w); tr.run(1).here('?').run(1).gap(w).run(w + 1) } tr.run(1); return {cols: tr.done(r), signs: s} },
+      code(['def cross():', '    hero.run(1)', '    gap = hero.read()', '    hero.run(1)', '    hero.build(gap)', '    hero.run(gap + 1)', ...Array(T(t, 2, 2, 3)).fill('cross()'), 'hero.run(1)']),
+      {...base, theme: 'sky', goal: 'Broken bridges with clue stones. Each crossing is the same job: read the clue, build, cross. Put the job in a function.', tip: 'def cross(): run 1, gap = hero.read(), run 1, hero.build(gap), hero.run(gap + 1). Then call cross() for every bridge.'});
+    case 10: { const steps = Array(T(t, 2, 3, 3)).fill(0).map(() => ri(1, 3)), tr = tracer(); steps.forEach(s => tr.run(s).jump().here('*')); const a = ri(1, 2); tr.run(a).ahead('W').run(1).run(1).here('T').run(1);
+      return mk(6, t, k, {cols: tr.done(R(['brother'])), ref: code(['def dash(steps):', '    hero.run(steps)', '    hero.jump()', '    hero.take()', ...steps.map(s => `dash(${s})`), `hero.run(${a})`, 'shield.defend(2)', 'sword.attack(3)', 'sword.attack(3)', 'hero.run(2)', 'hero.take()', 'hero.run(1)']), ...base, needParam: true, shield: 2, foes: [{hp: 6, power: 2}], chest: 'trident', rescue: R(['brother']),
+        goal: 'The sunken treasure! Dash over the trenches with your function, beat the shark captain and open the chest.', tip: 'def dash(steps): run, jump, take. Then fight the captain (6 hit points) and take the chest.'}) }
+  }
+};
+function G_merge(ls){ return X.mergeRuns(ls) }
+// Lesson 26 (n 26): Function practice with gadgets.
+L[26] = (t, k) => {
+  const r = R(), base = {rescue: r, theme: 'sea', gadgets: true, bag: [], ...DEF};
+  switch(k){
+    case 1: case 2: case 3: case 4: {
+      const job = {1: ['dig', ['pickaxe.mine()', 'hero.run(2)', 'hero.take()'], 'x'], 2: ['unlock', ['hero.run(1)', 'hero.take()', 'hero.run(2)'], null], 3: ['smash', ['hero.attack()', 'hero.attack()', 'hero.run(1)'], 'w'], 4: ['scale', ['hero.climb()', 'hero.run(1)'], 'r']}[k];
+      const [name, body, tool] = job, reps = T(t, 3, 3, 4), tr = tracer(), main = [];
+      if(tool){ tr.run(1).here(tool); main.push('hero.run(1)', 'hero.take()') }
+      for(let i = 0; i < reps; i++){
+        const a = ri(1, 2); tr.run(a); main.push(`hero.run(${a})`);
+        if(k === 1){ tr.ahead('%').run(2).here('*') } else if(k === 2){ tr.run(1).here('k').run(1); tr.ahead('|'); tr.run(1) } else if(k === 3){ tr.ahead('G').run(1) } else { tr.cols[tr.x + 1] = col(3); tr.run(2) }
+        main.push(name + '()');
+      }
+      tr.run(1); main.push('hero.run(1)');
+      if(k === 2){ for(let i = 0; i < main.length; i++) if(main[i] === 'unlock()') main[i - 1] = main[i - 1].replace(/\d+/, n => +n) }
+      return mk(26, t, k, {cols: tr.done(r), ref: code(X.mergeRuns([`def ${name}():`, ...indent(body), ...main])), ...base, hp: 2,
+        goal: {1: 'Pearls behind cracked coral. Make dig(): mine, step in, take the pearl.', 2: 'Key, then gate, again and again. Make unlock() for one key and its gate.', 3: 'Coral guardians with 2 hit points. Make smash() to beat one and step forward.', 4: 'Tall reef walls. Take the rope, then make scale() to get over one.'}[k],
+        tip: `Take the gadget first (not in the function). def ${name}(): the moves for one, then call ${name}() each time.`}) }
+    case 5: { const rows = Array(T(t, 2, 3, 3)).fill(0).map(() => ri(1, 3)), tr = tracer(); tr.run(1).here('x'); rows.forEach(n => { tr.run(ri(1, 2)); for(let i = 0; i < n; i++) tr.ahead('%').run(1) }); tr.run(1);
+      const main = ['hero.run(1)', 'hero.take()']; let x = 1; const cs = tr.cols;
+      // walk: runs between rows, then mine_row(n)
+      let i = 2, rowI = 0; let run = 0;
+      for(; i < cs.length; i++){ if(cs[i].o === '%'){ if(run) main.push(`hero.run(${run})`); run = 0; main.push(`mine_row(${rows[rowI]})`); i += rows[rowI] - 1; rowI++ } else run++ }
+      main.push(`hero.run(${run})`);
+      return mk(26, t, k, {cols: tr.done(r), ref: code(['def mine_row(n):', '    for i in range(n):', '        pickaxe.mine()', '        hero.run(1)', ...main]), ...base, needParam: true,
+        goal: 'Rows of cracked coral, each a different length. Give your function a parameter: mine_row(n) mines n blocks in a row.', tip: 'def mine_row(n): for i in range(n): pickaxe.mine(), hero.run(1). Then mine_row(2), mine_row(3)...'}) }
+    case 6: { const caps = Array(T(t, 2, 2, 3)).fill(0).map(() => ri(2, 3)), tr = tracer(), main = []; tr.run(1).here('w').run(1).here('h'); main.push('hero.run(1)', 'hero.take()', 'hero.run(1)', 'hero.take()');
+      caps.forEach(c => { const a = ri(1, 2); tr.run(a).ahead('W').run(1); main.push(`hero.run(${a})`, ...Array(c).fill('fight()'), 'hero.run(1)') }); tr.run(1); main.push('hero.run(1)');
+      return mk(26, t, k, {cols: tr.done(r), ref: code(X.mergeRuns(['def fight():', '    shield.defend(2)', '    sword.attack(3)', ...main])), ...base, shield: 2, hearts: 1, fixedHearts: true, foes: caps.map(c => ({hp: c * 3, power: 2})),
+        goal: 'Pick up the sword and shield, then make fight() for one round and call it for every round.', tip: 'def fight(): shield.defend(2), sword.attack(3). A captain with 9 hit points needs 3 rounds.'}) }
+    case 7: { const gs = Array(T(t, 2, 3, 3)).fill(0).map(() => [ri(1, 3), ri(1, 3)]), tr = tracer(); tr.run(1).here('x'); gs.forEach(([s, c]) => { tr.run(s); for(let i = 0; i < c; i++) tr.ahead('%').run(1) }); tr.run(1);
+      return mk(26, t, k, {cols: tr.done(r), ref: code(['def tunnel(steps, blocks):', '    hero.run(steps)', '    for i in range(blocks):', '        pickaxe.mine()', '        hero.run(1)', 'hero.run(1)', 'hero.take()', ...gs.map(([s, c]) => `tunnel(${s}, ${c})`), 'hero.run(1)']), ...base, needParam: true,
+        goal: 'Tunnels: walk some steps, then mine some blocks. Two parameters: tunnel(steps, blocks).', tip: 'def tunnel(steps, blocks): hero.run(steps), then a for loop that mines and steps blocks times.'}) }
+    case 8: case 9: case 10: { const kinds = k === 8 ? ['cracked'] : k === 9 ? ['cracked', 'guardian'] : ['cracked', 'guardian', 'gem'];
+      const tools = k === 8 ? ['x'] : ['x', 'w'];
+      return vary(26, t, k, () => { const pre = [col(1, 'S')]; tools.forEach(tl => pre.push(...flat(ri(0, 1)), col(1, tl))); const names = []; kinds.forEach(x => { for(let i = 0; i < T(t, 1, 2, 2); i++) names.push(x) });
+        const rw = rowFromNames(names.length * 2 + 4 + ri(0, 2), names, {min: 1}); return {cols: end([...pre, ...rw.slice(1)], k === 10 ? R(['kids']) : r)} },
+        code([...lines(walk([col(1, 'S'), ...tools.flatMap(tl => [col(1, tl)]), col(1, 'D')], {to: tools.length, item: takeItems(true)})).map(l => l), 'def step():', ...indent([...(kinds.includes('gem') ? IFE.gem : []), ...(kinds.includes('gem') ? ['el' + IFE.cracked[0], IFE.cracked[1]] : IFE.cracked), ...(kinds.includes('guardian') ? ['el' + IFE.guardian(2)[0], ...IFE.guardian(2).slice(1)] : []), 'else:', '    hero.run(1)']),
+          "while hero.ahead() != 'door':", '    step()', 'hero.run(1)']),
+        {...base, hp: 2, ...(k === 10 ? {rescue: R(['kids'])} : {}), goal: 'Everything moves every time. Write step(): one smart move (mine, fight, take or run). Then call it until the door is ahead.', tip: "def step(): if, elif, else for one move. Main: while hero.ahead() != 'door': step(). Then hero.run(1)."}) }
+  }
+};
+// Lesson 40 (n 40): Give back an answer with return.
+L[40] = (t, k) => {
+  const r = R(), base = {rescue: r, theme: 'sea', need: 'return'};
+  const f = 2;
+  switch(k){
+    case 1: return vary(40, t, k, () => { const tr = tracer(), n = ri(2, 4); tr.run(1).here('?').run(n * 2); return {cols: tr.done(r), signs: [n]} },
+      code(['def double(n):', '    return n * 2', 'hero.run(1)', 'n = hero.read()', 'hero.run(double(n))']), {...base, goal: 'The door is DOUBLE the clue away. Write double(n) that gives back n * 2, and use its answer.', tip: 'def double(n): return n * 2. Then hero.run(double(n)). The answer goes right where you called the function.', start: t === 0 ? 'def double(n):\n    return \n' : ''});
+    case 2: case 6: return vary(40, t, k, () => { const tr = tracer(), a = ri(1, 9), b = ri(1, 9); tr.run(1).here('?').run(2).here('?').run(2).ahead('$').run(f); return {cols: tr.done(r), signs: [a, b], code: k === 2 ? a + b : a * 10 + b} },
+      code(['def code(a, b):', `    return ${k === 2 ? 'a + b' : 'a * 10 + b'}`, 'hero.run(1)', 'x = hero.read()', 'hero.run(2)', 'y = hero.read()', 'hero.run(2)', 'hero.unlock(code(x, y))', `hero.run(${f})`]),
+      {...base, codeHint: k === 2 ? 'The code is the two clues added together.' : 'The code is the first clue times 10 plus the second clue.', goal: k === 2 ? 'Write code(a, b) that gives back the vault code: the two clues added together.' : 'The royal vault code is the first clue times 10, plus the second clue (3 and 6 make 36). Write code(a, b) to work it out.', tip: `def code(a, b): return ${k === 2 ? 'a + b' : 'a * 10 + b'}. Then hero.unlock(code(x, y)).`});
+    case 3: return vary(40, t, k, () => { const tr = tracer(), w = ri(1, 4); tr.run(1).here('?').run(1).gap(w).run(w + 1).run(w + 1); return {cols: tr.done(r), signs: [w]} },
+      code(['def plus_one(n):', '    return n + 1', 'hero.run(1)', 'gap = hero.read()', 'hero.run(1)', 'hero.build(gap)', 'hero.run(plus_one(gap))', 'hero.run(plus_one(gap))']), {...base, theme: 'sky', goal: 'After building the bridge, you need gap + 1 steps to cross, and the door is gap + 1 further. Write plus_one(n).', tip: 'def plus_one(n): return n + 1. Use it twice: hero.run(plus_one(gap)).'});
+    case 4: return vary(40, t, k, () => { const tr = tracer(), n = ri(2, 5); tr.run(n).gap(n).run(n + 1).run(1); return {cols: tr.done(r)} },
+      code(['def to_pit():', '    steps = 0', "    while hero.ahead() != 'pit':", '        hero.run(1)', '        steps += 1', '    return steps', 'n = to_pit()', 'hero.build(n)', 'hero.run(n + 2)']),
+      {...base, theme: 'sky', goal: 'The gap is exactly as wide as the walk to it. Write to_pit(): run until the pit, count the steps and give back the count.', tip: 'Inside to_pit(): steps = 0, a while loop with steps += 1, then return steps. Outside: n = to_pit(), hero.build(n), hero.run(n + 2).'});
+    case 5: return vary(40, t, k, () => ({cols: end(rowFromNames(T(t, 7, 9, 11) + ri(0, 3), Array(T(t, 2, 3, 3)).fill(0).map(() => pick(['pit', 'spikes'])), {min: 1}), r)}),
+      code(['def safe():', "    return hero.ahead() != 'pit' and hero.ahead() != 'spikes'", "while hero.ahead() != 'door':", '    if safe():', '        hero.run(1)', '    else:', '        hero.jump()', 'hero.run(1)']),
+      {...base, goal: 'A function can give back True or False. Write safe() that says if the square ahead is safe to run onto.', tip: "def safe(): return hero.ahead() != 'pit' and hero.ahead() != 'spikes'. Then if safe(): run, else: jump."});
+    case 7: return vary(40, t, k, () => { const tr = tracer(), a = ri(1, 9); let b = ri(1, 9); if(a === b) b = a % 9 + 1; tr.run(1).here('?').run(2).here('?').run(2).ahead('$').run(f); return {cols: tr.done(r), signs: [a, b], code: Math.max(a, b)} },
+      code(['def bigger(a, b):', '    if a > b:', '        return a', '    return b', 'hero.run(1)', 'x = hero.read()', 'hero.run(2)', 'y = hero.read()', 'hero.run(2)', 'hero.unlock(bigger(x, y))', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is the bigger clue.', goal: 'Write bigger(a, b) that gives back the bigger number. The vault code is the bigger clue.', tip: 'def bigger(a, b): if a > b: return a. Then return b. return ends the function right away.'});
+    case 8: return vary(40, t, k, () => { const tr = tracer(); const g = scatter(tr, T(t, 6, 8, 10), Array(ri(1, 3 + t)).fill('*')); tr.ahead('$').run(f); return {cols: tr.done(r), code: g['*']} },
+      code(['def collect():', '    found = 0', "    while hero.ahead() != 'vault':", '        hero.run(1)', "        if hero.here() == 'gem':", '            hero.take()', '            found += 1', '    return found', 'hero.unlock(collect())', `hero.run(${f})`]),
+      {...base, codeHint: 'The code is how many pearls you found.', goal: 'Write collect(): walk to the vault, take and count every pearl, and give back the count. Use it as the code.', tip: 'Inside collect(): found = 0, the loop, then return found. Outside: hero.unlock(collect()).'});
+    case 9: return vary(40, t, k, () => { const tr = tracer(), w1 = ri(1, 3), w2 = ri(1, 3); tr.run(1).here('?').run(1).gap(w1).run(w1 + 1).here('?').run(1).gap(w2).run(w2 + 1).run(1); return {cols: tr.done(r), signs: [w1, w2]} },
+      code(['def cross():', '    gap = hero.read()', '    hero.run(1)', '    hero.build(gap)', '    hero.run(gap + 1)', '    return gap', 'hero.run(1)', 'a = cross()', 'b = cross()', 'hero.run(1)']),
+      {...base, theme: 'sky', goal: 'Write cross(): read the clue, build, cross, and give back the gap width (the bridge keepers want to know).', tip: 'def cross(): gap = hero.read(), hero.run(1), hero.build(gap), hero.run(gap + 1), return gap. Call it twice.'});
+    case 10: return vary(40, t, k, () => { const a = ri(1, 9), b = ri(0, 9), hp = 5 * ri(2, 3 + (t > 0 ? 1 : 0)); const tr = tracer(); tr.run(1).here('?').run(2).here('?').run(2).ahead('$').run(3).ahead('K').run(2);
+        return {cols: tr.done(true), signs: [a, b], code: a * 10 + b, keeperHp: hp, keeperMoves: moves(ri(3, 5))} },
+      code(['def code(a, b):', '    return a * 10 + b', 'def safe_to_strike():', "    return hero.guard_move() == 'shield'", 'hero.run(1)', 'x = hero.read()', 'hero.run(2)', 'y = hero.read()', 'hero.run(2)', 'hero.unlock(code(x, y))', 'hero.run(3)',
+        "while hero.ahead() == 'guard':", '    if safe_to_strike():', '        sword.attack(5)', '    else:', '        shield.defend(2)', 'hero.run(2)']),
+      {...base, spellbook: true, blade: true, sword: 5, shield: 2, hearts: 3, fixedHearts: true, bossName: 'CORAL TITAN', rescue: {who: 'kids', name: 'the Prince and Princess'}, codeHint: 'The code is the first clue times 10 plus the second clue.',
+        goal: 'The Coral Throne! Open the royal vault with code(a, b), then beat the Coral Titan and free the Prince and Princess. Write safe_to_strike() that gives back True when the Titan hides behind its shield.', tip: "def code(a, b): return a * 10 + b. def safe_to_strike(): return hero.guard_move() == 'shield'. In the fight: if safe_to_strike(): sword.attack(5), else: shield.defend(2)."});
+  }
+};
