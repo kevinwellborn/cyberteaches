@@ -167,7 +167,9 @@ const PY_LEGEND = 'Side view map, top row first: # stone, . air, S explorer star
 // rules for a quiz-style challenge instead of a coding puzzle. {COURSE} is replaced with the course name.
 const CLASSROOM = {apcyber: {name: 'AP Cybersecurity Classroom Edition', subject: 'security'},
   apcsp: {name: 'AP Computer Science Principles Classroom Edition', subject: 'computer science'},
-  apnetworking: {name: 'AP Networking Classroom Edition', subject: 'networking'}};
+  apnetworking: {name: 'AP Networking Classroom Edition', subject: 'networking'},
+  // AP CSP self-study course (apcsp/): its own practice questions (assets/ai/apcspself.json), same challenge format
+  apcspself: {name: 'AP Computer Science Principles self-study course', subject: 'computer science'}};
 const isClassroom = c => Object.prototype.hasOwnProperty.call(CLASSROOM, String(c || ''));
 const forCourse = (rules, c) => rules.replace(/\{COURSE\}/g, CLASSROOM[c].name).replace(/\{SUBJECT\}/g, CLASSROOM[c].subject);
 const CY_HINT_RULES = `You are the friendly AI coach in the {COURSE} on CyberTeaches, for students in grades 6 to 12. Many are English learners. A student is working on a challenge (multiple choice, sorting, ordering, spotting clues or typing an answer) and pressed "Ask the AI coach". You see the challenge, the right answer, what the student has picked or typed so far and the last message they got.
@@ -294,7 +296,7 @@ const ell = {
     if (!lv) return {error: 'This puzzle can not be explained yet.'};
     if (!Object.prototype.hasOwnProperty.call(LANGS, lang)) return {error: 'Please pick a language from the list.'};
     if (isClassroom(body.course)) {
-      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn'}[body.course];
+      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn', apcspself: 'cspss'}[body.course];
       return {system: forCourse(CY_ELL_RULES, body.course), lang, cacheKey: pre + ':' + id + ':' + lang + ':' + JSON.stringify(lv),
         messages: [{role: 'user', content: `<challenge>\n${cyChallenge(lv, false, body.course)}</challenge>\n\nExplain this challenge in ${LANGS[lang]}.`}],
         schema: ELL_SCHEMA};

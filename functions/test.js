@@ -241,6 +241,14 @@ console.log('help chat checks passed');
     const el = learn.TOOLS.ell.prepare({course, level: '1.1-1', lang: 'vi'}, d);
     assert(!el.error && el.system.includes(name) && !el.messages[0].content.includes('private') && el.cacheKey.startsWith({apcsp: 'csp', apnetworking: 'apn'}[course] + ':1.1-1:vi:'), course + ' ell');
   }
+  // AP CSP self-study practice questions (apcsp/), its own data file
+  const ss = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcspself.json'), 'utf8'));
+  assert.strictEqual(h.data('apcspself'), 'apcspself.json');
+  assert(Object.keys(ss).length >= 130 && Object.values(ss).every(x => x.lesson && x.q && x.answer && x.choices.length === 4), 'apcspself data');
+  const sh = h.prepare({course: 'apcspself', level: '3.10-2', program: 'Picked: 3', result: 'Not quite.'}, ss);
+  assert(!sh.error && sh.system.includes('AP Computer Science Principles self-study course') && sh.messages[0].content.includes('REMOVE(words, 2)') && sh.messages[0].content.includes('Right answer (private): 2'), 'apcspself hint');
+  const se = learn.TOOLS.ell.prepare({course: 'apcspself', level: '3.10-2', lang: 'es'}, ss);
+  assert(!se.error && !se.messages[0].content.includes('private') && se.cacheKey.startsWith('cspss:3.10-2:es:'), 'apcspself ell');
   // scenes only these courses use (code, command window) reach the coach
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));

@@ -1,11 +1,13 @@
 // Shared placement quiz for CyberTeaches self-study courses (first used by ai-olympiad/placement/).
-// CTPlacement.start({key, units:{n:[title, href]}, questions:[{u, q, code?, o:[...], a, why}], after?, allDone?, firstNote?, lockedNote?})
+// CTPlacement.start({key, units:{n:[title, href]}, questions:[{u, q, code?, o:[...], a, why}], after?, allDone?, firstNote?, lockedNote?,
+//   unitWord?, unitName?})  unitWord = table heading ('Unit', or 'Big Idea' for AP CSP); unitName(n) = how to name unit n ('Unit 3')
 // The page needs <div id="result">, <div id="quiz">, <div id="bar"> with #done and #left. Questions are grouped by unit u (1..N).
 // A unit is Strong when every question in it is right; the suggested start is the first unit that isn't, or `after` (for example a
 // mock exam unit) when all are. The result is saved in localStorage under `key`:
 //   {v:1, at:ISO time, total, of, start, byUnit:{'1':{right,of}, ...}, answers:[option index per question, -1 = I don't know yet]}
 window.CTPlacement={start:function(cfg){
 const KEY=cfg.key, UNITS=cfg.units, Q=cfg.questions, N=Math.max(...Q.map(x=>x.u)), esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const UW=cfg.unitWord||'Unit', UN=cfg.unitName||(n=>UW+' '+n);
 const quiz=document.getElementById('quiz');
 quiz.innerHTML=Q.map((x,i)=>`<fieldset class="q" id="q${i}" style="margin-inline:0"><legend class="k">Question ${i+1} of ${Q.length}</legend><p>${esc(x.q)}</p>${x.code?`<pre>${esc(x.code)}</pre>`:''}<div class="opts">`
  +x.o.map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')
@@ -23,11 +25,11 @@ function score(answers){
 function show(r,answers,fresh){
  const lab=b=>b.right===b.of?'<span class="tag s">Strong</span>':b.right?'<span class="tag r">Review</span>':'<span class="tag n">New to you</span>';
  const total=Object.values(r.byUnit).reduce((n,b)=>n+b.right,0);
- document.getElementById('result').innerHTML=`<div class="res" id="res"><h2>Start with Unit ${r.start}: ${UNITS[r.start][0]}</h2>
-  <p>You got <b>${total} of ${Q.length}</b>. ${r.start===1?(cfg.firstNote||'Start from the beginning: Unit 1 builds what everything after it needs.'):r.start>N||(cfg.after&&r.start===cfg.after)?(cfg.allDone||'You know every topic. Go back to any unit you want to sharpen.'):`You know the topics before Unit ${r.start} well. Skim the earlier units any time you want a refresher.`}</p>
-  ${cfg.lockedNote&&cfg.lockedNote(r.start)?`<p><b>${esc(cfg.lockedNote(r.start))}</b></p>`:''}<p><a class="b" href="${UNITS[r.start][1]}">Go to Unit ${r.start} →</a></p>
-  <table><thead><tr><th>Unit</th><th>Topic</th><th>Your result</th></tr></thead><tbody>${Object.entries(r.byUnit).map(([u,b])=>`<tr><td>${u}</td><td><a href="${UNITS[u][1]}">${UNITS[u][0]}</a></td><td>${lab(b)} ${b.right} of ${b.of}</td></tr>`).join('')}</tbody></table>
-  <p class="note">Strong = both right. Review = one right. New to you = none right yet. ${fresh?'':'This is your saved result from '+new Date(r.at).toLocaleDateString()+'.'}</p>
+ document.getElementById('result').innerHTML=`<div class="res" id="res"><h2>Start with ${UN(r.start)}: ${UNITS[r.start][0]}</h2>
+  <p>You got <b>${total} of ${Q.length}</b>. ${r.start===1?(cfg.firstNote||'Start from the beginning: Unit 1 builds what everything after it needs.'):r.start>N||(cfg.after&&r.start===cfg.after)?(cfg.allDone||'You know every topic. Go back to any unit you want to sharpen.'):`You know the topics before ${UN(r.start)} well. Skim the earlier units any time you want a refresher.`}</p>
+  ${cfg.lockedNote&&cfg.lockedNote(r.start)?`<p><b>${esc(cfg.lockedNote(r.start))}</b></p>`:''}<p><a class="b" href="${UNITS[r.start][1]}">Go to ${UN(r.start)} →</a></p>
+  <table><thead><tr><th>${UW}</th><th>Topic</th><th>Your result</th></tr></thead><tbody>${Object.entries(r.byUnit).map(([u,b])=>`<tr><td>${u}</td><td><a href="${UNITS[u][1]}">${UNITS[u][0]}</a></td><td>${lab(b)} ${b.right} of ${b.of}</td></tr>`).join('')}</tbody></table>
+  <p class="note">Strong = all right. Review = some right. New to you = none right yet. ${fresh?'':'This is your saved result from '+new Date(r.at).toLocaleDateString()+'.'}</p>
   <div class="bar"><button class="b sec" type="button" id="again">Take it again</button></div></div>`;
  if(answers)Q.forEach((x,i)=>{const box=document.getElementById('q'+i);box.querySelectorAll('input').forEach(inp=>{inp.disabled=true;const v=+inp.value;inp.checked=v===answers[i];
    if(v===x.a)inp.parentNode.classList.add('right');else if(v===answers[i])inp.parentNode.classList.add('wrong')});

@@ -1,4 +1,4 @@
-// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json and aiolympiad.json: what the AI hint coach and "Explain in
+// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json and apcspself.json: what the AI hint coach and "Explain in
 // my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
 // functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
@@ -108,8 +108,25 @@ function aiolympiad() {
   return out;
 }
 
+// AP CSP self-study course (apcsp/): the four AP-style practice questions on each topic page, keyed '<topic>-<n>'
+// ('3.10-2' = Topic 3.10, question 2). Same challenge format as the Classroom Editions, so learn.js treats it as one.
+// These are the self-study questions (apcsp/questions.js), not the Classroom Edition's.
+function apcspself() {
+  const ctx = {console};
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  for (const f of ['content.js', 'questions.js']) vm.runInContext(read('apcsp/' + f), ctx);
+  const out = {};
+  for (const u of ctx.AP_UNITS) for (const t of u.topics) (t.quiz || []).forEach((q, i) => {
+    out[t.id + '-' + (i + 1)] = {lesson: `Big Idea ${u.num}: ${u.title}, Topic ${t.id}: ${t.title}`, type: 'Choose one', title: '',
+      scene: q.st ? (/[←{}]|PROCEDURE|DISPLAY|REPEAT/.test(q.st) ? 'Code:\n' : '') + q.st : '', q: q.q, choices: q.a.slice(), answer: q.a[q.c], why: q.why || ''};
+  });
+  return out;
+}
+
 const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
-  'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN'), 'assets/ai/aiolympiad.json': aiolympiad()};
+  'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN'), 'assets/ai/aiolympiad.json': aiolympiad(),
+  'assets/ai/apcspself.json': apcspself()};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {
   const json = JSON.stringify(d) + '\n', p = path.join(ROOT, f);
