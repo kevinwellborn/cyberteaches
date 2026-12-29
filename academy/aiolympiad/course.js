@@ -81,7 +81,7 @@ print(<span class="s">"Round 1 ready"</span>)</pre></div>
       <div class="stars" title="Stars earned">${stars} ★</div></section>
     ${signedOut ? `<p class="note">You are not signed in, so your stars are saved only in this browser. <a href="../?next=aiolympiad">Sign in and join your class</a> so your teacher sees your progress.</p>` : ''}
     ${Cloud && Cloud.user && !inClass && !staff ? `<p class="note">You are signed in but not in a class yet. <a href="../?next=aiolympiad">Join your class</a> with the code from your teacher. Unit 1 is free for everyone.</p>` : ''}
-    ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 and up, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Homeschool:</b> <a href="../../homeschool/#path">use our free self-study courses</a>. <b>Students:</b> <a href="../?next=aiolympiad">sign in and join your class</a>.</div>` : ''}
+    ${!staff && !inClass ? `<div class="note freenote"><b>🎁 Unit 1 is free for everyone</b>, no account needed. Units 2 and up, their reviews and certificates open in a teacher's class. <b>Teachers:</b> <a href="../teacher.html">register for a free teacher account</a>, make a class and share the code. <b>Families and self-study:</b> <a href="../../ai-olympiad/">all 11 units are free in the self-study course</a> for now. <b>Students:</b> <a href="../?next=aiolympiad">sign in and join your class</a>.</div>` : ''}
     <p class="muted" style="margin:0">⭐ 3 stars = right on the first try · 2 stars = second try · 1 star = solved later. Your lesson score is out of 100.</p>
     ${AIO.UNITS.map(u => {
       const os = AIO.OUTLINE.filter(o => o.unit === u.u), ls = os.map(o => AIO.get(o.id)).filter(Boolean);
@@ -509,7 +509,7 @@ function route(){
   if(isLocked(L.id)){
     if(!locksReady){ app.innerHTML = '<p class="muted">Checking your class…</p>'; return }
     app.innerHTML = `<div class="locknote card"><h1>🔒 Lesson ${L.id} is locked</h1><p>${esc(lockMsg(L.id))}</p>
-      ${!inClass ? `<div class="acts"><a class="btn primary" href="../teacher.html">I'm a teacher: register free</a><a class="btn" href="../../homeschool/#path">Homeschool: self-study courses</a><a class="btn" href="../?next=aiolympiad">Student: sign in and join</a><a class="btn" href="#home">All lessons</a></div>` : '<a class="btn primary" href="#home">All lessons</a>'}</div>`; return;
+      ${!inClass ? `<div class="acts"><a class="btn primary" href="../teacher.html">I'm a teacher: register free</a><a class="btn" href="../../ai-olympiad/unit-${L.id.split('.')[0]}/">Studying on your own? Free self-study Unit ${L.id.split('.')[0]}</a><a class="btn" href="../?next=aiolympiad">Student: sign in and join</a><a class="btn" href="#home">All lessons</a></div>` : '<a class="btn primary" href="#home">All lessons</a>'}</div>`; return;
   }
   if(!m[2]) return renderLearn(L);
   if(m[2] === 'done') return renderDone(L);

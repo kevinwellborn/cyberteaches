@@ -240,7 +240,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 <nav class="tabs" id="tabs"></nav>
 <div class="shell">
 <aside><div class="u">USA AI Olympiad prep · Beginner, Unit 1 · Grades 9 to 12</div><div id="side"></div>
-<p style="margin-top:18px"><a href="/academy/aiolympiad/">Units 2 and up open in a teacher's class: Classroom Edition →</a></p><p class="note" style="margin-top:18px">Progress, XP and badges are saved in this browser only.</p></aside>
+<p style="margin-top:18px"><a href="unit-2/">Next: Unit 2, Working with Data →</a> <span class="note">All 11 units are free for now.</span></p><p class="note" style="margin-top:18px">Progress, XP and badges are saved in this browser only.</p></aside>
 <div id="toasts" aria-live="polite"></div>
 <main id="main"><h1>Python for AI</h1><p class="lead">Loading lessons…</p></main>
 </div>
@@ -534,9 +534,9 @@ function turnIn(){
 /* ---------- trophy room ---------- */
 function trophies(){
   const lv=level(S.xp);
-  return `<h1>Trophy room</h1><p class="lead">Your level, stars and badges for Unit 1.</p>
+  return `<h1>Trophy room</h1><p class="lead">Your level, stars and badges for Unit 1.</p><p><a class="b pri" style="display:inline-flex;align-items:center;text-decoration:none;font-weight:600" href="unit-2/">Next: Unit 2, Working with Data →</a></p>
   <div class="trow"><div class="tcard"><span class="tk">Level</span><b>${lv+1}</b><span>${LEVELS[lv][1]}</span></div><div class="tcard"><span class="tk">Total XP</span><b>${S.xp}</b><span>${LEVELS[lv+1]?`${LEVELS[lv+1][0]-S.xp} to ${LEVELS[lv+1][1]}`:'Top level reached'}</span></div><div class="tcard"><span class="tk">Streak</span><b>${streak()}</b><span>days in a row</span></div><div class="tcard"><span class="tk">Stars</span><b>${L.reduce((n,l)=>n+stars(l).filter(Boolean).length,0)}</b><span>of 12</span></div></div>
-  <h2>Stars by lesson</h2><p class="note">Lessons 2 to 4 are coming soon. Each lesson has 3 stars: pass every exercise, get every question right on the first try, and score 60+ in the boss round.</p>
+  <h2>Stars by lesson</h2><p class="note">Each lesson has 3 stars: pass every exercise, get every question right on the first try, and score 60+ in the boss round.</p>
   <div class="slist">${L.map((l,i)=>{if(!isOpen(l))return `<div class="srow soon"><span><b>Lesson ${i+1}</b> ${l.title}</span><span class="note">Coming soon</span></div>`;const s=stars(l);return `<a href="#${l.id}" class="srow"><span><b>Lesson ${i+1}</b> ${l.title}</span><span class="stars big">${starHTML(s)}</span><span class="note">${['Exercises','First-try questions','Boss 60+'].map((t,k)=>(s[k]?'✓ ':'○ ')+t).join(' · ')}</span></a>`}).join('')}</div>
   <h2>Badges</h2><div class="badges">${BADGES.map(([id,n,d])=>`<div class="badge${S.badges[id]?' on':''}"><span class="medal">${S.badges[id]?'★':'?'}</span><b>${n}</b><span>${d}</span></div>`).join('')}</div>
   <h2>Levels</h2><div class="levels">${LEVELS.map((x,k)=>`<span class="${k<=lv?'on':''}">${k+1}. ${x[1]} <small>${x[0]} XP</small></span>`).join('')}</div>
