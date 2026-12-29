@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AP Networking Self-Study Course: Lessons, Videos and Practice | CyberTeaches</title>
+<meta name="description" content="Free AP Networking self-study course for students and homeschool families: all 22 topics with a video, key ideas, vocabulary and AP-style practice questions with an AI coach.">
+<link rel="canonical" href="https://cyberteaches.com/networking/course/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CyberTeaches">
+<meta property="og:title" content="AP Networking Self-Study Course: Lessons, Videos and Practice | CyberTeaches">
+<meta property="og:description" content="Free AP Networking self-study course for students and homeschool families: all 22 topics with a video, key ideas, vocabulary and AP-style practice questions with an AI coach.">
+<meta property="og:url" content="https://cyberteaches.com/networking/course/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "AP Networking (self-study)", "description": "Free AP Networking self-study course: all 22 topics with a video, key ideas, vocabulary and AP-style practice questions.", "url": "https://cyberteaches.com/networking/course/", "provider": {"@type": "EducationalOrganization", "name": "CyberTeaches", "url": "https://cyberteaches.com/"}, "isAccessibleForFree": true, "inLanguage": "en", "educationalLevel": "High school"}</script>
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
+<style>
+/* AP Networking self-study course (/networking/course/). Styles copied from the AP Cybersecurity self-study course (apcybersecurity/index.html). */
+:root{
+  --bg:#EEF1EC; --panel:#FFFFFF; --panel-2:#F6F8F4; --ink:#1C292C; --muted:#5C6B6B; --line:#D5DCD4;
+  --accent:#0F7B78; --accent-ink:#FFFFFF; --accent-soft:#D6EEEA;
+  --good:#2E9363; --good-soft:#DDF1E6; --bad:#C8402F; --bad-soft:#F8E0DB; --term:#13201F; --term-ink:#B9F5DA;
+  --u1:#0E7C86; --u2:#2F6FDE; --u3:#D97E16; --u4:#7A4FD0;
+  --f-display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --f-body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#141B1C; --panel:#1C2526; --panel-2:#222D2E; --ink:#E6EEEC; --muted:#9AABA9; --line:#33403F;
+  --accent:#3FC1B8; --accent-ink:#0B1A1A; --accent-soft:#1D3A38;
+  --good:#4CC28A; --good-soft:#1B3328; --bad:#EF6B57; --bad-soft:#3A221E; --term:#0C1213; --term-ink:#9FEBC8; --u1:#5B8FF0; --u2:#45B57E; --u3:#E9A04A; --u4:#E06A9E; --u5:#A083EA; color-scheme:dark }
+}
+:root[data-theme="dark"]{
+  --bg:#141B1C; --panel:#1C2526; --panel-2:#222D2E; --ink:#E6EEEC; --muted:#9AABA9; --line:#33403F;
+  --accent:#3FC1B8; --accent-ink:#0B1A1A; --accent-soft:#1D3A38;
+  --good:#4CC28A; --good-soft:#1B3328; --bad:#EF6B57; --bad-soft:#3A221E; --term:#0C1213; --term-ink:#9FEBC8; --u1:#5B8FF0; --u2:#45B57E; --u3:#E9A04A; --u4:#E06A9E; --u5:#A083EA; color-scheme:dark
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-bottom:48px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+.wrap{max-width:1080px;margin:0 auto}
+.topbar{display:flex;align-items:center;gap:14px;padding-block:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:800;font-size:20px;text-decoration:none;color:var(--ink)}
+.brand svg{width:32px;height:32px}
+.brand .logo{width:36px;height:36px;flex:none;border-radius:9px;background:#fff;padding:2px;box-shadow:0 0 0 1px var(--line)}
+.spacer{flex:1}
+.nav a{font-weight:700;text-decoration:none;padding:6px 10px;border-radius:8px;color:var(--ink)}
+.nav a:hover,.nav a.on{background:var(--accent-soft)}
+.btn{border:2px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn.gold{background:#F2C230;border-color:#D9A514;color:#2B2100}
+.btn.gold:hover{background:#FFD24A;border-color:#B8860B}
+.label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:20px 32px}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:18px;color:var(--muted);max-width:54ch;margin:14px 0 20px}
+.terminal{background:var(--term);color:var(--term-ink);border-radius:14px;padding:18px 20px;font-family:var(--f-mono);font-size:14px;line-height:1.7;overflow:hidden;min-width:0}
+.terminal .dim{opacity:.6}
+.meter{display:flex;flex-direction:column;gap:6px;max-width:360px}
+.meter-bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter-bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+
+.units{display:grid;gap:18px}
+.unit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px}
+.unit-num{font-family:var(--f-display);font-weight:800;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:20px}
+.unit h2{font-size:24px}
+.unit .blurb{color:var(--muted);margin:4px 0 14px;max-width:72ch}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.topic-link{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel-2);text-decoration:none;color:var(--ink);font-size:15px;line-height:1.35}
+.topic-link:hover{border-color:var(--accent)}
+.topic-link b{font-family:var(--f-mono);font-size:13px;color:var(--muted);flex:none;padding-top:1px}
+.topic-link .chk{margin-left:auto;flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px}
+.topic-link.done .chk{background:var(--u, var(--good));border-color:var(--u, var(--good));color:#fff}
+/* Unit color coding: each unit section sets --u and its cards, lessons and quiz pick it up */
+.unit{border-top:6px solid var(--u)}
+.unit .pill{background:color-mix(in srgb, var(--u) 16%, transparent)}
+.unit .topic-link{background:color-mix(in srgb, var(--u) 7%, var(--panel))}
+.unit .topic-link:hover{border-color:var(--u)}
+.unit .topic-link b{color:var(--u)}
+.u-scope .label.u{color:var(--u)}
+.u-scope h1{border-bottom:4px solid var(--u);padding-bottom:10px;display:inline-block}
+.u-scope .quiz,.u-scope .side .card.unitbox{border-top:6px solid var(--u)}
+.u-scope .choice:hover:not(:disabled){border-color:var(--u)}
+.u-band{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:3px 12px 3px 4px;border-radius:99px;background:color-mix(in srgb, var(--u) 16%, transparent)}
+.u-band i{font-style:normal;width:22px;height:22px;border-radius:50%;background:var(--u);color:#fff;display:grid;place-items:center;font-size:12px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 14px;flex-wrap:wrap}
+.section-head h2{font-size:28px}
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.lab-card{text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.lab-card:hover{border-color:var(--accent)}
+.lab-card h3{font-size:19px}
+
+.crumbs{font-size:14px;color:var(--muted);margin:6px 0 14px}
+.crumbs a{text-decoration:none}
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.lesson h1{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.lesson .summary{font-size:19px;max-width:68ch}
+.topic-art{display:block;width:100%;max-width:680px;height:auto;margin:14px 0 6px}
+.terms{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.terms li{border-left:4px solid var(--u, var(--accent));padding:4px 0 4px 12px}
+.terms dt,.terms b{font-weight:700}
+.side{display:grid;gap:14px;position:sticky;top:12px}
+.quiz{margin-top:22px;display:grid;gap:18px}
+.q h3{font-family:var(--f-body);font-size:18px;font-weight:700;margin-bottom:10px;line-height:1.4}
+.choices{display:grid;gap:8px}
+.choice{text-align:left;border:2px solid var(--line);background:var(--panel-2);border-radius:10px;padding:10px 14px}
+.choice:hover:not(:disabled){border-color:var(--accent)}
+.choice:disabled{cursor:default}
+.choice.right{border-color:var(--good);background:var(--good-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.why{margin-top:8px;font-size:15px}
+.stim{font-family:var(--f-mono);font-size:13.5px;line-height:1.55;background:var(--panel-2);border:1px solid var(--line);border-left:4px solid var(--u, var(--accent));border-radius:10px;padding:12px 14px;margin:0 0 12px;white-space:pre-wrap;word-break:break-word;overflow-x:auto}
+.skill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+.choice .letter{font-family:var(--f-mono);font-size:14px;margin-right:4px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:26px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--ink)}
+
+/* labs */
+.lab h1{font-size:clamp(28px,4vw,40px)}
+.lab .intro{color:var(--muted);max-width:68ch;margin:8px 0 18px}
+.msg{border:1px solid var(--line);border-radius:12px;background:var(--panel-2);padding:14px 16px;font-size:15px}
+.msg .from{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.result{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:15px}
+.result.ok{background:var(--good-soft)}
+.result.no{background:var(--bad-soft)}
+.mono{font-family:var(--f-mono)}
+.url{font-family:var(--f-mono);font-size:16px;word-break:break-all;padding:10px 14px;border-radius:10px;background:var(--term);color:var(--term-ink)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.scroll{overflow-x:auto}
+.rule{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--panel-2);font-family:var(--f-mono);font-size:14px}
+.tag{font-weight:700;padding:1px 8px;border-radius:6px;font-family:var(--f-body);font-size:13px}
+.tag.allow{background:var(--good-soft);color:var(--good)}
+.tag.deny{background:var(--bad-soft);color:var(--bad)}
+input[type=text],input[type=password]{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.strength{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.strength i{display:block;height:100%;transition:width .3s,background .3s}
+.brute{font-family:var(--f-mono);font-size:14px;display:grid;gap:2px;max-height:320px;overflow:auto;background:var(--term);color:var(--term-ink);padding:12px;border-radius:12px}
+.book{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-top:28px;background:var(--accent-soft);border-color:transparent}
+.book img{width:120px;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.book .cover{width:120px;aspect-ratio:2/3;border-radius:8px;object-fit:cover;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.book .cover{background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;text-align:center;padding:10px;font-family:var(--f-display);font-weight:800;font-size:15px;line-height:1.2}
+.book h2{font-size:26px}
+.bookstrip{display:flex;gap:14px;align-items:center;margin:22px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:14px;background:var(--accent-soft);font-size:15.5px;line-height:1.5}
+.bookstrip img{display:block;width:72px;height:auto;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip small{opacity:.75}
+.placenote{margin:14px 0 0;padding:10px 14px;border:1px solid var(--line);border-radius:12px;font-size:15.5px}
+.book.big img,.book.big .cover{width:200px}
+.deeper{display:flex;gap:14px;align-items:flex-start}
+.deeper img{width:72px;height:auto;border-radius:6px;box-shadow:0 4px 12px rgba(0,0,0,.18);display:block}
+.video{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--term);margin:20px 0 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.morevid{margin-top:14px;border:1px solid var(--line,#dde3ea);border-radius:12px;padding:10px 14px;background:var(--card,#fff)}
+.morevid summary{cursor:pointer;font-weight:700}
+.morevid .video{margin-top:12px}
+.term-box{background:var(--term);color:var(--term-ink);border-radius:14px;font-family:var(--f-mono);font-size:14px;line-height:1.55;display:flex;flex-direction:column;min-width:0;height:520px;cursor:text}
+.term-out{flex:1;overflow:auto;padding:16px 16px 4px;white-space:pre-wrap;word-break:break-word}
+.term-out .cmd{opacity:.65;margin-top:8px}
+.term-out .win{color:#FFE08A}
+.term-in{display:flex;gap:8px;align-items:center;padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.08)}
+.term-in label{flex:none;opacity:.8}
+.term-in input{flex:1;min-width:0;background:transparent;border:0;color:inherit;font-size:14px;outline:none;padding:4px 0}
+.term-in:focus-within{outline:3px solid var(--accent);outline-offset:2px}
+.term-box:focus-within{box-shadow:0 0 0 3px var(--accent)}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px}
+.steps li.ok{color:var(--good);font-weight:700}
+@media (max-width:820px){ .term-box{height:440px} .term-in label{display:none} }
+.foot{margin-top:40px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:820px){ .hero,.lesson{grid-template-columns:1fr} .side{position:static} .unit{grid-template-columns:1fr} }
+.lesson>*{min-width:0}
+.lesson h1{overflow-wrap:break-word}
+.yt-banner{position:relative;display:block;text-decoration:none;margin:12px 0 4px;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.yt-banner img{display:block;width:100%;height:auto}
+.yt-banner .yt-cta{position:absolute;right:12px;bottom:10px;display:inline-flex;align-items:center;gap:6px;background:#E02F2F;color:#fff;font-weight:700;font-size:14px;padding:6px 12px;border-radius:99px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.yt-banner:hover .yt-cta,.yt-banner:focus-visible .yt-cta{background:#C21F1F}
+@media (max-width:560px){ .yt-banner .yt-cta{position:static;display:flex;justify-content:center;border-radius:0;box-shadow:none;font-size:13px;padding:7px} }
+.bookstrip .cover,.deeper .cover{display:grid;place-items:center;box-sizing:border-box;width:72px;aspect-ratio:2/3;padding:6px;border-radius:6px;background:var(--accent);color:var(--accent-ink);text-align:center;font-family:var(--f-display);font-weight:800;font-size:10.5px;line-height:1.2;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.bookstrip a,.deeper a{text-decoration:none}
+.bookstrip div a,.deeper div a{text-decoration:underline}
+.keyideas{font-size:18px;line-height:1.65;max-width:70ch}
+</style>
+<script async src="/analytics.js?v=2"></script>
+<!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=11"><link rel="stylesheet" href="/assets/fonts/inter-plusjakartasans-52323b.css"><script defer src="/assets/site-nav.js?v=11"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberteaches.com/"},{"@type":"ListItem","position":2,"name":"AP Networking","item":"https://cyberteaches.com/networking/"},{"@type":"ListItem","position":3,"name":"Self-study lessons","item":"https://cyberteaches.com/networking/course/"}]}</script><!--/ct-nav-head-->
+</head><body>
+<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd ctn-dd-courses ctn-on"><summary>Courses</summary><div class="ctn-panel ctn-wide ctn-c4"><div class="ctn-group ctn-sw"><h3>Software and Systems<small>Pathway 1</small></h3><a href="/academy/">Rover Coding<small>Classroom · block coding</small></a><a href="/academy/python/">Python Quest<small>Classroom · real Python</small></a><a href="/app-builder/">App Builder<small>Classroom · build an app</small></a><a href="/academy/apcsp/">AP CSP<small>Classroom · Self-study</small></a><a href="/academy/apcsa/">AP CSA (Java)<small>Classroom · Self-study</small></a></div><div class="ctn-group ctn-cy"><h3>Cybersecurity<small>Pathway 2</small></h3><a href="/academy/digcit/">Digital Citizenship<small>Classroom · middle school</small></a><a href="/academy/apnetworking/">AP Networking<small>Classroom · Self-study</small></a><a href="/academy/apcyber/">AP Cybersecurity<small>Classroom · Self-study</small></a><a href="/securityplus/">CompTIA Security+<small>Self-study · certification</small></a></div><div class="ctn-group ctn-ai"><h3>Artificial Intelligence<small>Pathway 3</small></h3><a href="/academy/aifound/">AI Foundations<small>Classroom · no coding</small></a><a href="/academy/aiexplorers/">AI Explorers<small>Classroom · Self-study</small></a><a href="/academy/aiolympiad/">AI Olympiad prep<small>Classroom · Self-study</small></a><a href="/#courses">All courses on one map<small>Every pathway, step by step</small></a><a href="/courses/">Every course on one list<small>All free courses, grouped by subject</small></a></div><div class="ctn-group"><h3>Practice<small>Use with any course</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd ctn-dd-teachers"><summary>For teachers</summary><div class="ctn-panel"><div class="ctn-group"><h3>Teach</h3><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a></div><div class="ctn-group"><h3>Plan</h3><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/vocabulary/">Vocabulary lists</a></div><div class="ctn-group"><h3>More</h3><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/homeschool/">Homeschool</a></div></div></details><details class="ctn-dd ctn-dd-parents"><summary>Parents<span class="ctn-long"> &amp; homeschool</span></summary><div class="ctn-panel ctn-wide ctn-c3"><div class="ctn-group"><h3>Start here</h3><a href="/homeschool/">Homeschool guide<small>Which course fits my child</small></a><a href="/homeschool/#path">Suggested course path<small>Middle school to AP, step by step</small></a><a href="/coding-for-kids/">Coding for kids and teens</a></div><div class="ctn-group"><h3>Free self-study courses</h3><a href="/academy/">Rover Coding<small>Lessons 1-6 free · block coding</small></a><a href="/academy/python/">Python Quest<small>Unit 1 free · real Python</small></a><a href="/ai-explorers/">AI Explorers<small>Middle school AI</small></a><a href="/apcsp/">AP CSP (self-study)</a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking (self-study)</a><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a><a href="/ai-olympiad/">AI Olympiad prep (self-study)<small>High school · Unit 1 free, Units 2-11 with a free family account</small></a><a href="/securityplus/">CompTIA Security+<small>For older students</small></a></div><div class="ctn-group"><h3>Family Edition</h3><a href="/academy/family/">Family Dashboard<small>Free · child logins, assign courses, see progress</small></a><a href="/homeschool/#family">Rover Coding Family Edition<small>Coming soon · new puzzles + parent page</small></a></div></div></details><a class="" href="/cte/">For schools</a><details class="ctn-dd ctn-dd-about"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a><a href="/congressional-award-tracker/">Congressional Award Tracker<small>Free app for students</small></a></div></details><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div><nav class="ctn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/networking/">AP Networking</a></li><li><span aria-current="page">Self-study lessons</span></li></ol></nav><div class="ctn-ed ctn-ed-self"><div class="ctn-ed-in"><span class="ctn-ed-badge">Self-study course</span><span class="ctn-ed-txt"><b>AP Networking self-study course</b>: learn on your own at your pace with a video, key ideas and practice for every topic.</span><a class="ctn-ed-twin" href="/academy/apnetworking/">Teaching a class? Classroom Edition →</a><a class="ctn-ed-cmp" href="/#compare">Which one is for me?</a></div></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="#/">
+      <img class="logo" src="../../logo.png" alt="" width="36" height="36">
+      AP Networking
+    </a>
+    <span class="spacer"></span>
+    <nav class="nav" aria-label="Main">
+      <a href="#/" data-nav="home">Units</a>
+      <a href="../#labs">Labs</a>
+      <a href="../exam-1/">Practice exams</a>
+      <a href="placement/" style="white-space:nowrap">Placement quiz</a>
+      <a href="../" style="white-space:nowrap">Course home</a>
+      <a href="../../academy/apnetworking/" style="white-space:nowrap" title="The classroom course: hands-on challenges, teacher classes, lesson locks and progress">Classroom Edition</a>
+    </nav>
+  </header>
+  <main id="app"></main>
+  <div class="foot"><span>Progress is saved in this browser, and to your account when you sign in.</span><span>Units and topics follow the College Board AP Networking course framework.</span></div>
+</div>
+<script src="../../academy/firebase-config.js"></script>
+<script src="../../academy/cloud.js?v=45"></script>
+<script src="../../account.js"></script>
+<script src="content.js?v=1"></script>
+<script src="/assets/ai/ai.js?v=8"></script>
+<script>
+(function(){
+  const app = document.getElementById('app');
+  const UNITS = window.NET_UNITS, BOOK = window.NET_BOOK || {}, VIDEOS = window.NET_VIDEOS || {}, LABS = window.NET_LABS || {};
+  const ALL = UNITS.flatMap(u => u.topics.map(t => Object.assign({ unit: u }, t)));
+  // Progress: localStorage 'ctnet-progress-v1' = {topicId: {passed: true, at: ms}}, same shape as the AP CSP (ctcsp-progress-v1)
+  // and AP Cybersecurity (ctap-progress-v1) self-study courses, so the Family Dashboard can read all three the same way.
+  const KEY = 'ctnet-progress-v1';
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) {} if (window.Account) Account.push(); };
+  // Signed-in students: combine this browser's progress with their saved progress, then redraw.
+  if (window.Account) Account.attach(KEY, () => progress, merged => { progress = merged; try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch (e) {} route(); });
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const isDone = id => progress[id] && progress[id].passed;
+  const doneCount = () => ALL.filter(t => isDone(t.id)).length;
+  const yt = (id, title) => `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${esc(title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div><p style="margin:8px 0 0;font-size:15px"><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Watch on YouTube</a> · <a href="${esc(VIDEOS.channelUrl)}" target="_blank" rel="noopener">More CyberTeaches videos</a></p>`;
+  const vidBox = (id, label, title) => `<details class="morevid"><summary>${label}</summary>${yt(id, title)}</details>`;
+  const DISCLOSE = '<small style="display:block;margin-top:6px;opacity:.75">As an Amazon Associate I earn from qualifying purchases.</small>';
+  const cover = w => BOOK.cover ? `<img src="${esc(BOOK.cover)}" alt="Cover of ${esc(BOOK.title)}" width="${w}">` : `<div class="cover" aria-hidden="true">${esc(BOOK.title)}</div>`;
+
+  function route(){
+    const parts = (location.hash.replace(/^#\/?/, '') || '').split('/');
+    document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', !parts[0] && a.dataset.nav === 'home'));
+    if (parts[0] === 'topic' && ALL.find(t => t.id === parts[1])) renderTopic(parts[1]); else renderHome();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+
+  function topicLinks(u){
+    return u.topics.map(t => `<a class="topic-link${isDone(t.id) ? ' done' : ''}" href="#/topic/${t.id}"><b>${t.id}</b><span>${esc(t.title)}</span><span class="chk" aria-label="${isDone(t.id) ? 'Completed' : 'Not completed'}">${isDone(t.id) ? '✓' : ''}</span></a>`).join('');
+  }
+
+  function renderHome(){
+    const d = doneCount(), next = ALL.find(t => !isDone(t.id)) || ALL[0];
+    app.innerHTML = `
+      <section class="hero">
+        <div>
+          <span class="label">CyberTeaches · Free self-study course</span>
+          <h1 style="margin-top:8px">AP Networking: learn to <em>think like a network technician.</em></h1>
+          <p>Four units and ${ALL.length} topics. Watch each topic's video, read the key ideas, then pass its quick check to mark it complete. Stuck on a question? Ask the AI coach for a hint, or have it explained in your language.</p>
+          <div class="row" style="margin-bottom:18px">
+            <a class="btn primary" href="#/topic/${next.id}">${d ? 'Continue' : 'Start'} with ${next.id} ${esc(next.title)}</a>
+            <a class="btn gold" href="../exam-1/">Practice Exams</a>
+            <a class="btn" href="../#labs">Unit labs</a>
+          </div>
+          <div class="meter"><span class="label">${d} of ${ALL.length} topics complete</span><div class="meter-bar"><i style="width:${Math.round(d / ALL.length * 100)}%"></i></div></div>
+        </div>
+        <div class="terminal" aria-hidden="true">
+          <div><span class="dim">$</span> ping 192.168.1.1</div><div>Reply from 192.168.1.1: time=3ms</div>
+          <div><span class="dim">$</span> ipconfig</div>
+          <div>IPv4 Address: 192.168.1.24</div><div>Default Gateway: 192.168.1.1</div>
+          <div><span class="dim">$</span> ./start_course --units 4</div><div class="dim">loading unit 1: managing my connections…</div>
+        </div>
+      </section>
+      ${BOOK.buyUrl ? `<section class="bookstrip"><a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored">${cover(72)}</a><div><b>📘 Optional study book:</b> <i>${esc(BOOK.title)}</i>, written by the teacher behind these lessons to follow the same ${ALL.length} topics. <a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored">Paperback</a>${BOOK.kindleUrl ? ` · <a href="${esc(BOOK.kindleUrl)}" target="_blank" rel="noopener sponsored">Kindle</a>` : ''}. The online course is free without it.<br><small>As an Amazon Associate I earn from qualifying purchases.</small></div></section>` : ''}
+      <p class="placenote">🧭 Already know some networking? <a href="placement/">Take the 10-minute placement quiz</a> to see your strong units and where to start. It's optional.</p>
+      ${VIDEOS.intro ? vidBox(VIDEOS.intro, '▶ Start here: how this AP Networking course works', 'CyberTeaches: AP Networking start here') : ''}
+      <div class="units">
+        ${UNITS.map(u => {
+          const ud = u.topics.filter(t => isDone(t.id)).length;
+          return `<section class="card unit" style="--u:var(--u${u.num})">
+            <div class="unit-num" style="background:var(--u)">${u.num}</div>
+            <div>
+              <div class="row" style="justify-content:space-between"><h2>${esc(u.title)}</h2><span class="pill">${ud}/${u.topics.length} done</span></div>
+              <p class="blurb">${esc(u.blurb)}</p>
+              <div class="topics">${topicLinks(u)}</div>
+              <p style="margin:12px 0 0;font-size:15px">${VIDEOS.units && VIDEOS.units[u.num] ? `<a href="https://www.youtube.com/watch?v=${VIDEOS.units[u.num]}" target="_blank" rel="noopener">▶ Unit ${u.num} review video</a>` : ''}${LABS[u.num] ? ` · <a href="${esc(LABS[u.num].url)}">🧪 ${esc(LABS[u.num].title)}</a>` : ''}</p>
+            </div>
+          </section>`; }).join('')}
+      </div>`;
+  }
+
+  function renderTopic(id){
+    const i = ALL.findIndex(t => t.id === id), t = ALL[i], u = t.unit;
+    const prev = ALL[i - 1], next = ALL[i + 1];
+    const answers = {};
+    // Shuffle answer choices on each visit, labeled (A)-(D) like the AP exam.
+    const order = t.quiz.map(q => { const o = q.a.map((_, k) => k); for (let k = o.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [o[k], o[j]] = [o[j], o[k]]; } return o; });
+    const need = t.quiz.length >= 4 ? t.quiz.length - 1 : t.quiz.length;
+    const vid = VIDEOS.topics && VIDEOS.topics[t.id];
+    const isLast = u.topics[u.topics.length - 1].id === t.id;
+    app.innerHTML = `
+      <div class="crumbs"><a href="#/">Units</a> / Unit ${u.num}: ${esc(u.title)}</div>
+      <div class="lesson u-scope" style="--u:var(--u${u.num})">
+        <article>
+          <span class="u-band"><i>${u.num}</i>Unit ${u.num}: ${esc(u.title)}</span><br><span class="label u" style="display:inline-block;margin-top:12px">Topic ${t.id}</span><br>
+          <h1>${esc(t.title)}</h1>
+          ${vid ? yt(vid, 'CyberTeaches video: ' + t.title) : ''}
+          ${isLast && VIDEOS.units && VIDEOS.units[u.num] ? vidBox(VIDEOS.units[u.num], `Unit ${u.num} review video`, `CyberTeaches Unit ${u.num} review`) : ''}
+          <section class="card" style="margin-top:20px">
+            <h2 style="font-size:22px;margin-bottom:12px">Key ideas</h2>
+            <p class="keyideas" style="margin:0">${esc(t.summary)}</p>
+          </section>
+          <section class="card" style="margin-top:20px">
+            <h2 style="font-size:22px;margin-bottom:12px">Vocabulary</h2>
+            <ul class="terms">${t.terms.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>
+          </section>
+          <section class="card quiz" id="quiz">
+            <div><h2 style="font-size:22px">Check for understanding</h2><p class="muted" style="margin:4px 0 0">AP-style practice. Get at least ${need} of ${t.quiz.length} right to complete this topic. You can retry.</p></div>
+            ${t.quiz.map((q, qi) => `<div class="q" data-q="${qi}">
+              ${q.st ? `<pre class="stim">${esc(q.st)}</pre>` : ''}
+              <h3>${qi + 1}. ${esc(q.q)}</h3>
+              <div class="choices">${order[qi].map((ai, pos) => `<button class="choice" data-a="${ai}"><b class="letter">(${'ABCD'[pos]})</b> ${esc(q.a[ai])}</button>`).join('')}</div>
+              <div class="why" aria-live="polite"></div>
+              <div class="aihelp"></div><div class="aiell"></div>
+            </div>`).join('')}
+            <div id="quizResult" aria-live="polite"></div>
+          </section>
+          <nav class="pager">
+            ${prev ? `<a class="btn" href="#/topic/${prev.id}">← ${prev.id} ${esc(prev.title)}</a>` : '<span></span>'}
+            ${next ? `<a class="btn" href="#/topic/${next.id}">${next.id} ${esc(next.title)} →</a>` : '<a class="btn" href="#/">Back to units</a>'}
+          </nav>
+        </article>
+        <aside class="side">
+          <div class="card unitbox"><span class="label">Unit ${u.num}</span><h3 style="margin:6px 0 10px">${esc(u.title)}</h3>
+            <div style="display:grid;gap:6px">${u.topics.map(x => `<a href="#/topic/${x.id}" style="text-decoration:none;color:var(--ink);${x.id === t.id ? 'font-weight:700' : ''}">${isDone(x.id) ? '✓' : '○'} ${x.id} ${esc(x.title)}</a>`).join('')}</div>
+          </div>
+          ${BOOK.buyUrl ? `<div class="card deeper" style="background:var(--accent-soft);border-color:transparent"><a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored">${cover(72)}</a><div><span class="label">Go deeper in the book</span><h3 style="margin:6px 0 4px">${esc(BOOK.title)}</h3><p class="muted" style="margin:0 0 10px">More examples and practice for Topic ${t.id}.</p><a href="${esc(BOOK.buyUrl)}" target="_blank" rel="noopener sponsored"><b>Get the book</b></a>${DISCLOSE}</div></div>` : ''}
+          ${LABS[u.num] ? `<a class="card lab-card" href="${esc(LABS[u.num].url)}"><span class="label">Unit ${u.num} lab</span><h3>${esc(LABS[u.num].title)}</h3><span class="muted">Put the unit to work on a realistic scenario.</span></a>` : ''}
+        </aside>
+      </div>`;
+    // AI coach + Explain in my language on each question (assets/ai/ai.js, course apnetself, data assets/ai/apnetself.json)
+    if (window.CTAI) app.querySelectorAll('.q').forEach(qe => {
+      const qi = +qe.dataset.q, lv = t.id + '-' + (qi + 1);
+      CTAI.hintBox(qe.querySelector('.aihelp'), () => ({ course: 'apnetself', level: lv, program: qe.dataset.picked ? 'Picked: ' + qe.dataset.picked : '', result: qe.dataset.result || '' }), 'Stuck? The AI coach gives a hint that helps you think it through, not the answer.');
+      CTAI.ellBox(qe.querySelector('.aiell'), () => ({ course: 'apnetself', level: lv }));
+    });
+    app.querySelectorAll('.q').forEach(qe => {
+      const qi = +qe.dataset.q, q = t.quiz[qi];
+      qe.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+        const ai = +b.dataset.a, right = ai === q.c;
+        answers[qi] = right;
+        qe.dataset.picked = q.a[ai]; qe.dataset.result = right ? 'Correct.' : 'Not quite.';
+        qe.querySelectorAll('.choice').forEach(x => { x.disabled = true; x.classList.toggle('right', +x.dataset.a === q.c); });
+        if (!right) b.classList.add('wrong');
+        qe.querySelector('.why').innerHTML = `<b style="color:var(${right ? '--good' : '--bad'})">${right ? 'Correct.' : 'Not quite.'}</b> ${esc(q.why)}`;
+        if (Object.keys(answers).length === t.quiz.length) finish();
+      }));
+    });
+    function finish(){
+      const score = Object.values(answers).filter(Boolean).length, all = score >= need;
+      if (all) { progress[t.id] = { passed: true, at: Date.now() }; save(); }
+      const r = document.getElementById('quizResult');
+      r.innerHTML = `<div class="result ${all ? 'ok' : 'no'}">${all ? `${score} of ${t.quiz.length} correct. Topic ${t.id} complete. ` : `${score} of ${t.quiz.length} correct. You need ${need} to complete the topic. `}<button class="btn small" id="retry">${all ? 'Take it again' : 'Try again'}</button></div>`;
+      r.querySelector('#retry').addEventListener('click', () => renderTopic(t.id));
+    }
+  }
+
+  route();
+})();
+</script>
+<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn. Questions? <a href="/about/?topic=general#contact">Contact CyberTeaches</a>.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/apcsa/">AP CSA Classroom Edition</a></li><li><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition</a></li><li><a href="/academy/digcit/">Digital Citizenship Classroom Edition</a></li><li><a href="/academy/aifound/">AI Foundations Classroom Edition</a></li><li><a href="/academy/aiexplorers/">AI Explorers Classroom Edition</a></li><li><a href="/academy/apnetworking/">AP Networking Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking (self-study)</a></li><li><a href="/ai-olympiad/">AI Olympiad prep (self-study)</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/privacy/">Student privacy</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
+</body></html>
