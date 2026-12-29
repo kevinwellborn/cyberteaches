@@ -126,13 +126,14 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     </div>
   </section>
 
-  <!-- Rover Coding Family Edition (paid plan, not open yet) -->
+  <!-- Rover Coding Family Edition: Lessons 1-3 free to all, the rest with a free (approved) family account (Kevin 2026-12-29) -->
   <section class="hero" id="rover">
     <div>
-      <span class="badge" style="background:var(--muted)">Coming soon</span>
+      <span class="badge">New · free with a family account</span>
       <h2>Rover Coding Family Edition</h2>
       <p class="lead">Real programming ideas with drag-and-drop blocks: loops, if/else, variables, functions and lists. Kids guide a rover across a moon base, one puzzle at a time. For ages 10 and up.</p>
-      <p><a class="btn primary" href="/academy/family/rover/">▶ Try Lessons 1 to 3 free</a></p>
+      <p><a class="btn primary" href="/academy/family/rover/">▶ Try Lessons 1 to 3 free</a> <a class="btn" href="/academy/family/rover/placement/">Placement quiz</a></p>
+      <p style="font-size:15px;color:var(--muted)">Register your family below (free) to open all 28 lessons. Then press <b>▶ Play Rover</b> next to a child, or the child signs in with their family login.</p>
     </div>
     <!-- Price card: hidden (no sales yet; free for families through June 30, 2027). Shown only to a family whose plan is active. -->
     <div class="card hidden" id="plan">
@@ -154,7 +155,7 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     <details class="faq"><summary>Do I need to teach or grade anything?</summary><p>No. The courses are self-paced. Every exercise, quiz and test is checked automatically and shows your child what went wrong. You just check the dashboard to see how they're doing.</p></details>
     <details class="faq"><summary>How do my kids sign in?</summary><p>You make a username and password for each child here. They sign in with your family code, their username and password. They don't need an email or a Google account. If they forget the password, you make a new one.</p></details>
     <details class="faq"><summary>Why do I confirm my email?</summary><p>So we know a real parent owns the account before child logins open. If you sign in with Google, it's already confirmed. Up to 4 children per family; for more, contact us.</p></details>
-    <details class="faq"><summary>What ages is it for?</summary><p>AI Olympiad prep is for high school students who are ready for Python and some algebra. Rover Coding (coming soon) is for about age 10 and up.</p></details>
+    <details class="faq"><summary>What ages is it for?</summary><p>AI Olympiad prep is for high school students who are ready for Python and some algebra. Rover Coding Family Edition is for about age 10 and up.</p></details>
     <details class="faq"><summary>How is this different from the classroom courses?</summary><p>The Classroom Editions are for schools and are run by a teacher, who grades some of the work. The Family Dashboard uses the self-study courses, which are checked automatically and need no teacher. Families never get teacher answer keys.</p></details>
     <details class="faq"><summary>What do you keep about my children?</summary><p>Only the nickname and picture you choose, the username you make, and their course progress. No real names, emails, birthdays or ads. See our <a href="/privacy/">privacy page</a>.</p></details>
     <details class="faq"><summary>Do I need to install anything?</summary><p>No. It runs in the web browser on a computer or Chromebook. AI Olympiad lessons run real Python in the browser, so a computer works better than a phone.</p></details>
@@ -341,17 +342,18 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     const row = el.querySelector('.row'), stats = el.querySelector('.stats.rover');
     const ren = document.createElement('button'); ren.className = 'btn small'; ren.textContent = 'Edit';
     ren.onclick = () => editKid(k);
-    if(F.active()){ const play = document.createElement('button'); play.className = 'btn primary small'; play.textContent = '▶ Play Rover';
+    if(F.roverOpen()){ const play = document.createElement('button'); play.className = 'btn primary small'; play.textContent = '▶ Play Rover';
       play.onclick = () => { F.pick(k.id); location.href = '/academy/family/rover/' }; row.append(play) }
     row.append(ren);
     let p = {};
     try { p = progressCache[k.id] || (progressCache[k.id] = await F.kidProgress(k.id) || {}) } catch(e){ stats.textContent = 'Could not load progress.' }
     kidData[k.id] = p;
     // Rover Family Edition progress (only once they have played it)
-    if(p.solved || F.active()){
-      stats.innerHTML = `Rover: ${p.solved || 0} puzzles solved · ${p.stars || 0} ★
-        <div class="bar" style="margin-top:8px" title="Puzzles solved"><i style="width:${Math.min(100, (p.solved || 0) / PER_LEVEL * 100)}%"></i></div>`;
-      if(p.solved && typeof CERT_UNITS !== 'undefined'){
+    const rv = F.roverOf(p);
+    if(rv.solved || F.roverOpen()){
+      stats.innerHTML = `Rover: ${rv.solved} puzzles solved · ${rv.stars} ★
+        <div class="bar" style="margin-top:8px" title="Puzzles solved"><i style="width:${Math.min(100, rv.solved / PER_LEVEL * 100)}%"></i></div>`;
+      if(rv.solved && typeof CERT_UNITS !== 'undefined'){
         const c = document.createElement('div'); c.className = 'certs';
         CERT_UNITS.forEach(cu => { const b = document.createElement('button'); b.className = 'btn small'; b.textContent = '🎓 Unit ' + cu.u;
           b.title = 'Open the Unit ' + cu.u + ' certificate (it shows how close they are if not finished yet)';
@@ -405,8 +407,8 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     const c = F.child, d = c.data || {}, el = $('#childView');
     const assigned = (d.courses || []).filter(key => COURSES[key]);
     el.innerHTML = `<div class="card"><div class="kid"><div class="pic">${esc(c.pic)}</div><h2>Hi, ${esc(c.name)}!</h2></div>
-      ${assigned.length ? '<p>Your courses are below. Your progress saves by itself, so your parent can see how you are doing.</p>' : '<p>Your parent hasn\'t assigned a course yet. Ask them to tick a course on their Family Dashboard.</p>'}
-      <div id="myCourses"></div><p style="margin-top:16px"><button class="btn small" id="kidOut" type="button">Sign out</button></p></div>`;
+      ${assigned.length ? '<p>Your courses are below. Your progress saves by itself, so your parent can see how you are doing.</p>' : '<p>Your parent hasn\'t assigned a course yet. Ask them to tick a course on their Family Dashboard. You can play Rover Coding below.</p>'}
+      <div id="myCourses"></div><div class="course" id="myRover"></div><p style="margin-top:16px"><button class="btn small" id="kidOut" type="button">Sign out</button></p></div>`;
     const box = $('#myCourses');
     assigned.forEach(key => {
       const co = COURSES[key], aio = (d.cp || {})[key] || {}; const us = co.units.filter(un => aio['u' + un.u]); const u = us.length ? us[us.length - 1].u : Math.max(1, Math.min(co.units.length, +((aio.placement || {}).start) || 1));
@@ -417,6 +419,10 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
       co.units.forEach(un => { const a = document.createElement('a'); a.className = 'btn small'; a.href = co.url(un.u); a.textContent = 'Unit ' + un.u; pick.appendChild(a) });
       w.firstElementChild.appendChild(pick); box.appendChild(w);
     });
+    // Rover Coding Family Edition is open to every child login (their family is approved).
+    const rv = F.roverOf(d);
+    $('#myRover').innerHTML = `<b>Rover Coding</b><div class="stats">Block coding · ${rv.solved ? rv.solved + ' puzzles solved · ' + rv.stars + ' ★' : 'Not started yet'}</div>
+      <a class="btn primary" style="margin-top:8px" href="/academy/family/rover/">▶ ${rv.solved ? 'Continue' : 'Play'} Rover Coding</a>${rv.solved ? '' : ' <a class="btn small" style="margin-top:8px" href="/academy/family/rover/placement/">Where should I start?</a>'}`;
     $('#kidOut').onclick = () => F.signOut();
   }
 
@@ -435,8 +441,8 @@ table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} t
     if(F.error && F.isChildLogin(F.parent)) note(esc(F.error.message), 'bad');
     $('#account').classList.toggle('hidden', !!F.parent || !F.ready);
     $('#about').classList.toggle('hidden', !!F.parent);
-    // Rover Family Edition is not for sale yet (Stripe not live): show the teaser, and the plan card only to families who have a plan.
-    $('#rover').classList.toggle('hidden', kid || (signed && !F.active()));
+    // Rover Family Edition: shown to visitors and to families it is open for; the plan card only to families who have a plan.
+    $('#rover').classList.toggle('hidden', kid || (signed && !F.roverOpen()));
     $('#plan').classList.toggle('hidden', !F.active());
     $('#dash').classList.toggle('hidden', !signed);
     $('#childView').classList.toggle('hidden', !kid);

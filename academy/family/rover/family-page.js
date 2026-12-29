@@ -3,7 +3,8 @@
 // student sign-in parts for the parent account, child profiles and the Family plan (academy/family/family.js).
 (function(){
   const HUB = '/academy/family/';
-  const PRICE = 'The Family plan is $79 a year for up to 4 children and every Family Edition course.';
+  // Kevin 2026-12-29: a free family registration (approved once the parent's email is confirmed) opens Lessons 4 to 28.
+  const PRICE = 'A family account is free: a parent registers on the parent page and confirms their email, and every lesson opens for up to 4 children.';
   const go = (q = '') => { location.href = HUB + q };
 
   // Account corner: the child who is playing, with a way back to the parent page.
@@ -15,19 +16,19 @@
     const k = F.kid();
     if(k && Cloud.user){
       a.appendChild(h('div', 'who', `<span class="avatar fam-pic" aria-hidden="true">${k.pic}</span><span class="who-text"><b>${esc(k.name)}</b><small>Family Edition</small></span>`));
-      const s = h('button', 'btn', 'Switch child'); s.onclick = () => go('#kids'); a.appendChild(s);
+      const s = h('button', 'btn', F.child ? 'My courses' : 'Switch child'); s.onclick = () => go(F.child ? '' : '#kids'); a.appendChild(s);
       return;
     }
-    const b = h('button', 'btn primary', F.active() ? 'Pick who is playing' : 'Get the Family plan'); b.onclick = () => go(F.active() ? '#kids' : '#plan'); a.appendChild(b);
+    const b = h('button', 'btn primary', F.roverOpen() ? 'Pick who is playing' : 'Register your family (free)'); b.onclick = () => go(F.roverOpen() ? '#kids' : ''); a.appendChild(b);
   };
   window.openSignIn = () => go('?signin=1');
   window.openJoin = () => go('#kids');
   window.signInMsg = function(unit){
-    const F = window.Family, paid = F.parent && F.active();
-    showMsg(paid ? 'Pick who is playing' : 'Part of the Family plan',
-      paid ? '<p>Choose a child on the parent page, then come back to keep playing.</p>'
-        : `<p>${LOCK_ICO} Lessons 1 to ${FREE_LAST} are free to try. <b>Lesson ${unit > 100 ? '' : unit}</b> and the rest of the course are part of the Family plan.</p><p>${PRICE} Every child gets their own stars, ranks, medals and certificates.</p>`,
-      [['Not now', false], [paid ? 'Open the parent page' : 'See the Family plan', true, () => go(paid ? '#kids' : '#plan')]]);
+    const F = window.Family, open = F.parent && F.roverOpen();
+    showMsg(open ? 'Pick who is playing' : 'Open with a free family account',
+      open ? '<p>Choose a child on the parent page, then come back to keep playing.</p>'
+        : `<p>${LOCK_ICO} Lessons 1 to ${FREE_LAST} are free to try. <b>Lesson ${unit > 100 ? '' : unit}</b> and the rest of the course open with a free family account.</p><p>${PRICE} Every child gets their own stars, ranks, medals and certificates. Children with a family login sign in on the parent page.</p>`,
+      [['Not now', false], [open ? 'Open the parent page' : 'Go to the parent page', true, () => go(open ? '#kids' : '')]]);
   };
 
   // A small banner on the home page: who is playing, or how to get the full course.
@@ -35,9 +36,9 @@
     const app = $('#app'); if(!app || !$('.hero', app) || $('.fam-banner', app)) return;
     const F = window.Family; let html;
     if(Cloud.user){ const k = F.kid(); html = `<b>${k ? k.pic + ' ' + esc(k.name) : ''}</b> is playing. Stars save to your family account. <a href="${HUB}">Parent page</a>` }
-    else if(F.parent && F.active()) html = `Your Family plan is active. <a href="${HUB}#kids">Pick who is playing</a> to save stars and open every lesson.`;
-    else if(F.parent) html = `Lessons 1 to ${FREE_LAST} are free. <a href="${HUB}#plan">Get the Family plan</a> to open all ${UNITS.length} lessons for up to 4 children.`;
-    else html = `Try Lessons 1 to ${FREE_LAST} free. Parents: <a href="${HUB}">sign in or get the Family plan</a> to open all ${UNITS.length} lessons and save each child's stars.`;
+    else if(F.parent && F.roverOpen()) html = `Your family account is ready. <a href="${HUB}#kids">Pick who is playing</a> to save stars and open every lesson.`;
+    else if(F.parent) html = `Lessons 1 to ${FREE_LAST} are free. <a href="${HUB}">Finish your free family registration</a> to open all ${UNITS.length} lessons for up to 4 children.`;
+    else html = `Try Lessons 1 to ${FREE_LAST} free. Parents: <a href="${HUB}">register your family free</a> to open all ${UNITS.length} lessons and save each child's stars. Kids with a family login: <a href="${HUB}">sign in here</a>.`;
     const b = h('div', 'fam-banner', html); app.insertBefore(b, app.children[1] || null);
   };
   const home = window.showHome;
