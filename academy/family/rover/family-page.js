@@ -41,6 +41,72 @@
     const b = h('div', 'fam-banner', html); app.insertBefore(b, app.children[1] || null);
   };
   const home = window.showHome;
-  window.showHome = function(){ home.apply(this, arguments); banner() };
-  Cloud.onChange(() => { if($('.hero')) banner() });
+  window.showHome = function(){ home.apply(this, arguments); banner(); extras() };
+
+  // ---- Family self-study setup (same as the other parent/homeschool courses): placement quiz + AI help with a parent's OK ----
+  // Rover is for younger children, so in the Family Edition the AI coach and "Explain in my language" stay off until a
+  // parent turns them on for this device (localStorage ctfam:ai-ok). The classroom page (academy/index.html) is unchanged.
+  const AIKEY = 'ctfam:ai-ok', PLACEKEY = 'rover-placement-v1';
+  const aiOk = () => { try { return localStorage.getItem(AIKEY) === '1' } catch(e){ return false } };
+  const isParent = () => { const F = window.Family, p = F && F.parent; return !!(p && !(F.isChildLogin && F.isChildLogin(p))) };
+  const st = document.createElement('style');
+  st.textContent = '.fam-ai-off{margin:10px 0;padding:10px 14px;border-radius:12px;border:1px dashed var(--line);font-size:15px;color:var(--muted)}'
+    + '.fam-ai-off .btn{margin-left:8px}.fam-ai-err{color:#b3261e;min-height:1.2em;margin:6px 0 0}.fam-extra{margin:-6px 0 14px;font-size:15px;color:var(--muted)}'
+    + '.fam-extra a,.fam-extra .linkbtn{color:var(--accent);font-weight:700}';
+  document.head.appendChild(st);
+  const CTAI = window.CTAI, pending = [];
+  const COACH_NOTE = 'Stuck? The coach looks at your program and gives a hint, not the answer. Ask a grown-up if something is not clear.';
+  if(CTAI){
+    const hint = CTAI.hintBox, ell = CTAI.ellBox;
+    const renderAll = () => { pending.splice(0).forEach(p => { if(!p.el.isConnected) return; p.el.innerHTML = ''; p.kind === 'hint' ? hint.call(CTAI, p.el, p.get, COACH_NOTE) : ell.call(CTAI, p.el, p.get) }) };
+    CTAI.hintBox = function(el, get){
+      if(!el || !CTAI.on()) return;
+      if(aiOk()) return hint.call(CTAI, el, get, COACH_NOTE);
+      pending.push({kind:'hint', el, get});
+      el.innerHTML = '<div class="fam-ai-off"><span aria-hidden="true">🤖</span> The AI coach and "Explain in my language" are off. A parent can turn them on.<button type="button" class="btn">Parent: turn on</button></div>';
+      el.querySelector('button').onclick = () => parentOk(renderAll);
+    };
+    CTAI.ellBox = function(el, get){ if(!el || !CTAI.on()) return; if(aiOk()) return ell.call(CTAI, el, get); pending.push({kind:'ell', el, get}) };
+  }
+  function parentOk(done){
+    const F = window.Family;
+    if(!isParent()){
+      showMsg('Ask a parent', '<p>A parent turns on AI help while signed in to the parent account on this device.</p>',
+        [['Not now', false], ['Parent sign in', true, () => go('?signin=1')]]);
+      return;
+    }
+    const email = String(F.parent.email || '').trim().toLowerCase();
+    showMsg('For parents: AI help',
+      '<p>The <b>AI coach</b> gives your child one hint at a time about their own program (not the answer). <b>Explain in my language</b> explains the puzzle in another language.</p>'
+      + '<p>To write the answer, the puzzle number and your child\'s blocks are sent to an AI service. No name, email or account is sent, and nothing is saved.</p>'
+      + (email ? '<p>To turn it on for this device, type the email of your parent account.</p>' + studentInput('famAiEmail', 'Parent account email', 'type="email" maxlength="120" autocapitalize="none"') : '')
+      + '<p class="fam-ai-err" id="famAiErr" aria-live="polite"></p>',
+      [['Cancel', false], ['Turn on AI help', true, () => {
+        if(email){ const v = ($('#famAiEmail') || {}).value || ''; if(v.trim().toLowerCase() !== email){ $('#famAiErr').textContent = 'That is not the email of the parent account.'; return false } }
+        try { localStorage.setItem(AIKEY, '1') } catch(e){}
+        if(done) done(); if($('.hero')) extras();
+      }]]);
+  }
+  // Home page: the placement quiz, and (for the parent) whether AI help is on for this device.
+  function extras(){
+    const app = $('#app'); if(!app || !$('.hero', app)) return;
+    let box = $('.fam-extra', app); if(!box){ box = h('p', 'fam-extra'); const b = $('.fam-banner', app); b ? b.after(box) : app.insertBefore(box, app.children[1] || null) }
+    let place = null; try { place = JSON.parse(localStorage.getItem(PLACEKEY) || 'null') } catch(e){}
+    const START = [0, 1, 4, 7, 11, 14, 17, 20, 23, 26];
+    const lesson = place && place.v === 1 ? START[place.start] : 0;
+    let html = lesson ? `Placement quiz: start with <a href="${location.pathname}#lesson-${lesson}">Lesson ${lesson}</a> · <a href="/academy/family/rover/placement/">see the result</a>`
+      : 'Not sure where to start? Take the optional <a href="/academy/family/rover/placement/">placement quiz</a> (16 questions).';
+    if(isParent()) html += ` · AI help on this device: <b>${aiOk() ? 'on' : 'off'}</b> <button type="button" class="linkbtn">${aiOk() ? 'Turn off' : 'Turn on'}</button>`;
+    box.innerHTML = html;
+    const t = $('.linkbtn', box);
+    if(t) t.onclick = () => { if(aiOk()){ try { localStorage.removeItem(AIKEY) } catch(e){} extras() } else parentOk() };
+  }
+  // #lesson-N (links from the placement quiz): open the first puzzle of Lesson N at the child's level.
+  const lessonLink = () => {
+    const m = location.hash.match(/^#lesson-(\d+)$/); if(!m) return;
+    const l = (typeof levelsOf === 'function' ? levelsOf(curLevel, +m[1]) : [])[0];
+    location.replace(location.pathname + location.search + (l ? '#puzzle-' + l.n : '#home'));
+  };
+  window.addEventListener('hashchange', lessonLink); lessonLink();
+  Cloud.onChange(() => { if($('.hero')){ banner(); extras() } });
 })();
