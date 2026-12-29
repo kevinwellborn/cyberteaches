@@ -1384,7 +1384,7 @@ async function loadFamilies(){
     const order={pending:0,approved:1,rejected:2};
     list.sort((a,b)=>(order[a.access.status]??3)-(order[b.access.status]??3)||(a.access.name||'').localeCompare(b.access.name||''));
     const n=list.filter(f=>f.access.status==='pending').length, fb=$('#famBadge'); if(fb) fb.innerHTML=n?`<span class="tstat pending" style="font-size:13px;vertical-align:middle">${n} waiting</span>`:'';
-    familyStats(list).catch(e=>console.error('family stats',e));
+    pcSet(list); familyStats(list).then(()=>pcSet(list)).catch(e=>console.error('family stats',e));
     if(!list.length){ el.innerHTML='<p class="muted">No family registrations yet.</p>'; return }
     el.innerHTML=`<div class="tablewrap"><table><thead><tr><th class="name">Parent</th><th>Children</th><th>Status</th><th>Asked</th><th></th></tr></thead><tbody>${list.map(f=>{const a=f.access, max=a.maxKids||a.kids||1, made=Object.keys(f.logins||{}).length;
       return `<tr><td class="name"><b>${esc(a.name)}</b><small>${esc(f.email||'')}${a.state?' · '+esc(a.state):''}</small>${a.note?`<small style="display:block;max-width:40ch;white-space:pre-line;margin-top:4px;padding:6px 8px;border-left:3px solid #f59e0b;background:rgba(245,158,11,.08)"><b>Note:</b> ${esc(a.note)}</small>`:''}</td>
@@ -1414,16 +1414,76 @@ async function familyStats(list){
   for(const f of approved){
     logins+=Object.keys(f.logins||{}).length;
     const ks=await Cloud.db.collection('families').doc(f.uid).collection('kids').get().catch(()=>null); if(!ks) continue;
+    f.kidsMade=ks.size;
     ks.docs.forEach(d=>{ const k=d.data(); kidsN++; if(ms(k.updatedAt)>month) active++;
+      const t=Math.max(ms(k.updatedAt),...Object.values(k.cp||{}).flatMap(us=>Object.values(us||{}).map(u=>ms(u&&u.at)))); if(t>(f.lastActive||0)) f.lastActive=t;
       (k.courses||[]).forEach(c=>{ if(st[c]) st[c].assigned++ });
       Object.entries(k.cp||{}).forEach(([c,us])=>{ if(!st[c]) return; const vals=Object.entries(us||{}).filter(([u])=>/^u\d+$/.test(u)).map(([,v])=>v); if(vals.length) st[c].started++;
         if(vals.some(u=>ms(u.at)>month)) st[c].active++;
         st[c].units+=vals.filter(u=>(u.lessons||[]).length&&u.lessons.every(l=>l.s&&l.s[0])).length }) });
   }
   const card=(n,l)=>`<div class="tcard" style="min-width:120px"><b style="font-size:22px">${n}</b><span>${l}</span></div>`;
-  el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${card(list.length,'Families registered')}${card(approved.length,'Approved')}${card(list.filter(f=>f.access.status==='pending').length,'Waiting')}${card(logins,'Child logins')}${card(active,'Children active (30 days)')}</div>
+  const tally=fn=>{ const o={}; list.forEach(f=>{ const k=fn(f); if(k) o[k]=(o[k]||0)+1 }); return Object.entries(o) };
+  const byState=tally(f=>String(f.access.state||'').trim()||'Not given').sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+  const byMonth=tally(f=>{ const t=ms(f.access.requestedAt); return t?new Date(t).toISOString().slice(0,7):'' }).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,12);
+  const childrenAsked=list.reduce((n,f)=>n+(+f.access.kids||0),0);
+  const chips=arr=>arr.map(([k,n])=>`<span class="tstat" style="margin:2px">${esc(k)}: <b>${n}</b></span>`).join(' ')||'<span class="muted">–</span>';
+  el.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">${card(list.length,'Families registered')}${card(approved.length,'Approved')}${card(list.filter(f=>f.access.status==='pending').length,'Waiting')}${card(logins,'Child logins')}${card(active,'Children active (30 days)')}${card(childrenAsked,'Children (from the form)')}</div>
+    <p style="margin:0 0 6px"><b>Families by state:</b> ${chips(byState)}</p><p style="margin:0 0 10px"><b>New families by month:</b> ${chips(byMonth)}</p>
     <div class="tablewrap"><table><thead><tr><th class="name">Course</th><th title="Ticked on the registration form">Parents interested</th><th>Children assigned</th><th>Children started</th><th>Active (30 days)</th><th title="Units with every lesson's exercises passed">Units finished</th></tr></thead><tbody>${FAMILY_COURSES.map(([k,n])=>{const s=st[k];
       return `<tr><td class="name">${esc(n)}</td><td>${s.interested}</td><td>${s.assigned}</td><td>${s.started}</td><td>${s.active}</td><td>${s.units}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+
+// ---------- admin: parent contact list (Kevin 2026-12-29: keep track of parents like teachers) ----------
+// One row per registered family: what the parent typed on the form plus counts. No children's names or progress.
+// "Email confirmed": families are approved only after the email is confirmed, so approved = confirmed; a pending family
+// with up to 4 children is waiting on the email link (more than 4 waits for Kevin, email unknown).
+const PC_COLS=[['name','Parent'],['email','Email'],['state','State'],['kids','Children'],['grades','Grades'],['interests','Courses interested'],['status','Status'],['confirmed','Email confirmed'],['logins','Child logins'],['active','Last active'],['asked','Registered'],['note','Note']];
+let pcRows=[], pcSort={k:'asked',dir:-1};
+function pcSet(list){
+  const d=t=>t&&t.toDate?t.toDate():null, cname=k=>(FAMILY_COURSES.find(c=>c[0]===k)||[k,k])[1];
+  pcRows=list.map(f=>{ const a=f.access||{};
+    return {uid:f.uid, name:a.name||'', email:f.email||'', state:a.state||'', kids:+a.kids||0, grades:(a.grades||[]).join(', '), interestKeys:a.interests||[], interests:(a.interests||[]).map(cname).join(', '),
+      status:a.status||'', confirmed:a.status==='approved'?'Yes':a.status==='pending'&&(+a.kids||1)<=4?'No':'–', logins:Object.keys(f.logins||{}).length,
+      active:f.lastActive?new Date(f.lastActive):null, asked:d(a.requestedAt), note:a.note||''} });
+  const fill=(id,vals,all)=>{ const sel=$(id); if(!sel) return; const keep=sel.value; sel.innerHTML=`<option value="">${all}</option>`+vals.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join(''); if(vals.some(([v])=>v===keep)) sel.value=keep };
+  fill('#pcState',[...new Set(pcRows.map(r=>r.state).filter(Boolean))].sort().map(v=>[v,v]),'All states');
+  fill('#pcCourse',FAMILY_COURSES.filter(([k])=>pcRows.some(r=>r.interestKeys.includes(k))),'All courses');
+  pcDraw();
+}
+const pcText=(r,k)=>k==='status'?(r.status==='pending'?'Waiting':r.status==='approved'?'Approved':r.status==='rejected'?'Rejected':r.status):(k==='asked'||k==='active')?ctDay(r[k]):String(r[k]??'');
+function pcShown(){
+  const q=($('#pcSearch')||{}).value||'', st=($('#pcStatus')||{}).value||'', sa=($('#pcState')||{}).value||'', co=($('#pcCourse')||{}).value||'';
+  const words=q.toLowerCase().split(/\s+/).filter(Boolean), {k,dir}=pcSort;
+  return pcRows.filter(r=>(!st||r.status===st)&&(!sa||r.state===sa)&&(!co||r.interestKeys.includes(co))&&words.every(w=>PC_COLS.some(([c])=>pcText(r,c).toLowerCase().includes(w))))
+    .sort((a,b)=>{ if(k==='asked'||k==='active'){ return ((a[k]?a[k].getTime():0)-(b[k]?b[k].getTime():0))*dir }
+      if(k==='kids'||k==='logins') return (a[k]-b[k])*dir; return pcText(a,k).localeCompare(pcText(b,k),undefined,{sensitivity:'base'})*dir });
+}
+function pcDraw(){
+  const el=$('#parentList'); if(!el) return;
+  if(!pcRows.length){ el.innerHTML='<p class="muted">No family registrations yet.</p>'; $('#pcMsg').textContent=''; return }
+  const rows=pcShown(); $('#pcMsg').textContent=`Showing ${rows.length} of ${pcRows.length}`;
+  const cell=(r,k)=>{ const v=pcText(r,k);
+    if(k==='name') return `<td class="l"><b>${esc(v)}</b></td>`;
+    if(k==='email') return `<td class="l"><a href="mailto:${esc(v)}">${esc(v)}</a></td>`;
+    if(k==='status') return `<td><span class="tstat ${esc(r.status)}">${esc(v)}</span></td>`;
+    if(k==='note'||k==='interests') return `<td class="l" style="min-width:18ch;max-width:40ch;white-space:pre-line">${v?esc(v):'<span class="muted">–</span>'}</td>`;
+    return `<td class="l" style="white-space:nowrap">${v!==''?esc(v):'<span class="muted">–</span>'}</td>` };
+  el.innerHTML=rows.length?`<div class="tablewrap"><table><thead><tr>${PC_COLS.map(([k,l])=>`<th class="l"><button type="button" class="linkbtn" data-pcsort="${k}" style="font:inherit;font-weight:700;color:inherit;white-space:nowrap">${l}${pcSort.k===k?(pcSort.dir>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead>
+    <tbody>${rows.map(r=>`<tr>${PC_COLS.map(([k])=>cell(r,k)).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="muted">Nobody matches these filters.</p>';
+}
+function pcWire(){
+  ['#pcSearch','#pcStatus','#pcState','#pcCourse'].forEach(id=>{ const e=$(id); if(e) e.addEventListener(id==='#pcSearch'?'input':'change',pcDraw) });
+  $('#parentList').addEventListener('click',e=>{ const b=e.target.closest('[data-pcsort]'); if(!b) return; const k=b.dataset.pcsort;
+    pcSort=pcSort.k===k?{k,dir:-pcSort.dir}:{k,dir:['asked','active','kids','logins'].includes(k)?-1:1}; pcDraw() });
+  $('#pcCopy').onclick=async()=>{ const list=[...new Set(pcShown().map(r=>r.email.trim()).filter(Boolean))];
+    if(!list.length){ $('#pcMsg').textContent='No emails to copy.'; return }
+    try{ await navigator.clipboard.writeText(list.join(', ')); $('#pcMsg').textContent=`Copied ${list.length} email${list.length>1?'s':''}. Paste them into BCC so parents don't see each other's addresses.` }
+    catch(err){ prompt('Copy these emails:',list.join(', ')) } };
+  $('#pcCsv').onclick=()=>{ const rows=pcShown(); if(!rows.length){ $('#pcMsg').textContent='Nothing to download.'; return }
+    const q=v=>`"${String(v).replace(/"/g,'""')}"`;
+    const csv=[PC_COLS.map(c=>q(c[1])).join(','),...rows.map(r=>PC_COLS.map(([k])=>q(pcText(r,k))).join(','))].join('\r\n');
+    const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'})); a.download='cyberteaches-parents-'+ctDay(new Date())+'.csv'; document.body.appendChild(a); a.click(); a.remove() };
 }
 
 // ---------- admin: CTE pilot requests (written by the form on /cte/) ----------
@@ -1756,6 +1816,15 @@ function adminPanel(){
     <p class="muted" style="margin:0 0 8px">Parents who registered on the <a href="family/" target="_blank" rel="noopener">Family Dashboard</a>. Families are approved automatically once their email is confirmed (up to 4 children each; you can raise one family to 6 here). You can change the number of child logins or Reject (turn off) a family any time. Families never get teacher access, classes or answer keys. The parent gets an email when you approve.</p>
     <div id="familyStats"></div>
     <div id="familyList"><p class="muted">Loading…</p></div>
+    <div class="toolbar" data-fold="admin-parents"><h2>Parent contact list</h2></div>
+    <p class="muted" style="margin:0 0 8px">Every family that registered on the Family Dashboard, with what the parent answered on the form. Search or filter it, click a column title to sort, then copy the emails (for a BCC mailing) or download it for Google Sheets or Excel. Children's names and progress are not included.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+      <input class="field" id="pcSearch" type="search" placeholder="Search name, email, state, note…" style="max-width:260px;margin:0" aria-label="Search the parent list">
+      <select class="field" id="pcStatus" style="max-width:150px;margin:0" aria-label="Status"><option value="">All statuses</option><option value="approved">Approved</option><option value="pending">Waiting</option><option value="rejected">Rejected</option></select>
+      <select class="field" id="pcState" style="max-width:170px;margin:0" aria-label="State"><option value="">All states</option></select>
+      <select class="field" id="pcCourse" style="max-width:200px;margin:0" aria-label="Course interest"><option value="">All courses</option></select></div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn" id="pcCopy">Copy emails</button><button class="btn" id="pcCsv">Download CSV</button><span id="pcMsg" class="muted" role="status"></span></div>
+    <div id="parentList"><p class="muted">Loading…</p></div>
     <div class="toolbar" data-fold="admin-stats" id="statsHead"><h2>Statistics: students by teacher, school, class and course</h2></div>
     <p class="muted" style="margin:0 0 8px">How many students each teacher, school and class has, and which course each class uses. Counts only, no student names. A student counts in the class they are in now. “No teacher request on file” = the class owner's teacher request was removed (or never made), so they are not in the teacher list but their class still works (rows shaded yellow). In <b>By class</b> you can Archive a class: it leaves its teacher's class list, students can still sign in and play, nothing is deleted, and Unarchive brings it back. Active = saved progress in that time. Press <b>Show statistics</b> when you want fresh numbers (it reads every account once).</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center"><button class="btn primary" id="stGo">Show statistics</button><span id="stMsg" class="muted" role="status"></span></div>
@@ -1795,7 +1864,7 @@ function adminPanel(){
     <form class="row" id="secretForm" style="gap:8px;flex-wrap:wrap"><input class="field" id="secretIn" style="max-width:420px" placeholder="Paste the secret" autocomplete="off"><button class="btn" id="secretGo">Save secret</button><span id="secretMsg" class="muted"></span></form>`;
   foldify(box);
   if(window.Reviews) Reviews.adminMount($('#reviewList'), $('#reviewBadge'));
-  loadPilots(); loadFamilies(); usagePanel(); contactsWire(); statsWire();
+  loadPilots(); loadFamilies(); usagePanel(); contactsWire(); pcWire(); statsWire();
   Cloud.getConfig('answerKey').then(c=>{ $('#secretState').textContent=c&&c.secret?'A secret is saved.':'No secret saved yet, so the answer key cannot be opened.' }).catch(()=>{});
   $('#secretForm').addEventListener('submit',async e=>{ e.preventDefault(); const v=$('#secretIn').value.trim(); if(!v) return;
     try{ await Cloud.setConfig('answerKey',{secret:v}); keyData=null; $('#secretMsg').textContent='Saved.'; $('#secretState').textContent='A secret is saved.'; $('#secretIn').value='' }catch(err){ console.error(err); $('#secretMsg').textContent='Could not save.' } });
