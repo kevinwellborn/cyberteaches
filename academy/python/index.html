@@ -766,7 +766,7 @@ function openLevel(id, lv){
   // Visitors on Lesson 1, Level 1: say what is free and how to open the rest.
   if(cur.lesson === 1 && cur.k === 1 && !cur.duel && !cur.story && Cloud && !Cloud.user){
     intro.hidden = false;
-    intro.insertAdjacentHTML('afterbegin', '<p class="guest-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #2E9363;background:rgba(46,147,99,.10)"><b>👋 Welcome! Unit 1 is free for everyone</b>, no account needed. To open Units 2 to 7, <a href="../?next=python">sign in</a> and join a class. Teachers: get a free <a href="../teacher.html">dashboard account</a> to make a class. Homeschool families: try our free <a href="../../homeschool/#path">self-study courses</a>.</p>');
+    intro.insertAdjacentHTML('afterbegin', '<p class="guest-note" style="margin:0 0 8px;padding:8px 12px;border-radius:10px;border:2px solid #2E9363;background:rgba(46,147,99,.10)"><b>👋 Welcome! Unit 1 is free for everyone</b>, no account needed. To open Units 2 to 7, <a href="../?next=python">sign in</a> and join a class. Teachers: get a free <a href="../teacher.html">dashboard account</a> to make a class. Families learning at home: <a href="/academy/family/">register free on the Family Dashboard</a> and sign in to open them.</p>');
   }
   ta.value = cur.duel ? '' : data.code[cur.id] != null ? data.code[cur.id] : cur.start;
   player.setLevel(cur); player.speed = speed; player.gear = wear(); player.points = myPoints(); player.gain = null;
@@ -1072,13 +1072,15 @@ let pyLocked = new Set(), pyUnlocked = new Set(), pyUnits = new Set(), staff = f
 // locksReady: we know who is signed in and their class settings, so a locked deep link can be sent back to the lessons page.
 let locksReady = !Cloud;
 // Units 2 to 7 open only when the class's teacher unlocks them (classes/{code}.pyUnits). Teachers and the admin see everything.
-const unitLocked = n => !staff && !PQ_UNIT_OPEN({pyUnits: [...pyUnits]}, n);
-const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 7 open for students in a class: sign in and join your class. Teachers can get a free dashboard account to make a class. Homeschool families: use our free self-study courses.'
+// Families (Kevin 2026-12-29): a signed-in family child login or the signed-in parent of an approved family gets every unit
+// (famOpen(), below). Students in a class still wait for their teacher.
+const unitLocked = n => !staff && !famOpen() && !PQ_UNIT_OPEN({pyUnits: [...pyUnits]}, n);
+const unitMsg = () => !Cloud || !Cloud.user ? 'Unit 1 is free for everyone. Units 2 to 7 open for students in a class: sign in and join your class. Teachers can get a free dashboard account to make a class. Families learning at home: register free on the Family Dashboard (/academy/family/) and sign in to open them.'
   : !inClass ? 'Unit 1 is open to everyone. Units 2 to 7 open for students in a teacher\'s class: join your class with the code from your teacher.'
   : 'Your teacher opens the locked units for your class when you are ready. Ask your teacher!';
 const isLocked = n => pyLocked.has(n) || unitLocked(n);
 let staffPending = false;
-const locksKnown = () => { if(!locksReady && !staffPending){ locksReady = true; route() } };
+const locksKnown = () => { if(!locksReady && !staffPending && !famPending){ locksReady = true; route() } };
 function watchLocks(){
   clearInterval(lockTimer);
   const code = Cloud && Cloud.user && Cloud.profile && Cloud.profile.classCode;
@@ -1099,22 +1101,27 @@ function watchLocks(){
 // or for the signed-in parent of an approved family. Then the home page shows the optional placement quiz
 // (placement/, result in localStorage pq-placement-v1), and the AI coach + "Explain in my language" stay off until a
 // parent turns them on for this device (localStorage ctfam:ai-ok, the same switch as Rover Coding Family Edition).
-var famParentUid = '', famParentOk = false;
+var famParentUid = '', famParentOk = false, famPending = false;
 function famChildLogin(){ const u = Cloud && Cloud.user; return !!(u && u.email && /@family\.cyberteaches\.com$/.test(u.email)) }
 function famWho(){ try { const w = JSON.parse(localStorage.getItem('ctfam:who') || 'null'); return !!(w && /^[A-Za-z0-9]{10,40}$/.test(w.fam || '') && /^[a-z0-9]{6,20}$/.test(w.kid || '')) } catch(e){ return false } }
+// Units 2 to 7 for families: only a signed-in family login or an approved parent (checked by Firebase), never just ctfam:who.
+function famOpen(){ try { return !inClass && (famChildLogin() || famParentOk) } catch(e){ return false } }
 function famMode(){ try { return !staff && !inClass && (famChildLogin() || famWho() || famParentOk) } catch(e){ return false } }   // try: render() can run before the lock variables exist
 function famAiOk(){ try { return localStorage.getItem('ctfam:ai-ok') === '1' } catch(e){ return false } }
 // The signed-in parent of an approved family (one read of their own families/{uid}; nobody else is checked).
 function famCheckParent(){
   const u = Cloud && Cloud.user;
-  if(!u || !Cloud.db || staff || inClass || famChildLogin() || (Cloud.isStudentLogin && Cloud.isStudentLogin(u))){ famParentUid = ''; famParentOk = false; return }
+  const classCode = Cloud && Cloud.profile && Cloud.profile.classCode;
+  if(!u || !Cloud.db || Cloud.isAdmin(u) || classCode || famChildLogin() || (Cloud.isStudentLogin && Cloud.isStudentLogin(u))){ famParentUid = ''; famParentOk = false; famPending = false; return }
   if(famParentUid === u.uid) return;
-  famParentUid = u.uid; famParentOk = false;
+  famParentUid = u.uid; famParentOk = false; famPending = true;
+  const done = () => { famPending = false; if(!locksReady) locksKnown(); else if(!cur) route() };
   Cloud.db.collection('families').doc(u.uid).get().then(d => {
     if(famParentUid !== u.uid) return;
     famParentOk = !!(d.exists && ((d.data() || {}).access || {}).status === 'approved');
-    if(famParentOk && !$('#home').hidden) render();
-  }).catch(() => {});
+    done();
+  }).catch(() => { if(famParentUid === u.uid) done() });
+  setTimeout(() => { if(famPending && famParentUid === u.uid) done() }, 8000);   // never hold the page on a slow network
 }
 function famNote(){
   const n = $('#famNote'); if(!n) return;
@@ -1172,7 +1179,7 @@ if(Cloud) Cloud.onChange(c => {
     // sending a locked deep link back to the lessons page.
     staff = Cloud.isAdmin(u); staffPending = false;
     if(!staff && !Cloud.isStudentLogin(u) && Cloud.restGet){ staffPending = true; Cloud.restGet('teachers/' + u.uid).then(t => { if(lastUid !== u.uid) return; staffPending = false; if(t && t.status === 'approved') staff = true; if(!locksReady) locksKnown(); else if(!cur) route() }, () => { staffPending = false; locksKnown() }) }
-    watchLocks();
+    famCheckParent(); watchLocks();
   }
   famCheckParent();
   if(!u && lastUid){ lastUid = null; data = {stars: {}, code: {}, learned: {}, watched: {}}; saveLocal(); pyLocked = new Set(); pyUnlocked = new Set(); pyUnits = new Set(); inClass = false; staff = false; render() }
