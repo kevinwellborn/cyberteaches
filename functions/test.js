@@ -281,6 +281,17 @@ console.log('help chat checks passed');
   assert(!sph.error && sph.system.includes('CompTIA Security+ self-study course') && sph.system.includes('high school students and adults') && !sph.system.includes('grades 6 to 12') && sph.messages[0].content.includes('monitored by cameras') && sph.messages[0].content.includes('Right answer (private): Deterrent'), 'secplusself hint');
   const spe = learn.TOOLS.ell.prepare({course: 'secplusself', level: '1.1-1', lang: 'es'}, sp);
   assert(!spe.error && spe.system.includes('high school students and adults') && !spe.messages[0].content.includes('private') && spe.cacheKey.startsWith('spss:1.1-1:es:'), 'secplusself ell');
+  // AI Explorers self-study (ai-explorers/, middle school): quick checks, sorting and line puzzles from the page; line puzzle order stays private
+  const ax = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'aixself.json'), 'utf8'));
+  assert.strictEqual(h.data('aixself'), 'aixself.json');
+  assert(Object.keys(ax).length === 24 && Object.values(ax).every(x => x.lesson && x.q && x.answer), 'aixself data');
+  const axq = Object.keys(ax).find(k => ax[k].type === 'Choose one'), axs = Object.keys(ax).find(k => ax[k].groups), axo = Object.keys(ax).find(k => ax[k].type === 'Put the steps in order');
+  const axh = h.prepare({course: 'aixself', level: axq, program: 'Picked: ' + ax[axq].choices[0], result: 'Not quite.'}, ax);
+  assert(!axh.error && axh.system.includes('AI Explorers self-study course') && axh.system.includes('grades 6 to 8') && !axh.system.includes('grades 6 to 12') && axh.messages[0].content.includes('Right answer (private)'), 'aixself hint');
+  const axsh = h.prepare({course: 'aixself', level: axs, program: '', result: ''}, ax);
+  assert(!axsh.error && axsh.messages[0].content.includes('Groups:') && axsh.messages[0].content.includes(ax[axs].groups[0]), 'aixself sort hint');
+  const axe = learn.TOOLS.ell.prepare({course: 'aixself', level: axo, lang: 'es'}, ax);
+  assert(!axe.error && axe.system.includes('grades 6 to 8') && !axe.messages[0].content.includes('private') && !axe.messages[0].content.includes(ax[axo].answer) && axe.cacheKey.startsWith('aixss:' + axo + ':es:'), 'aixself ell');
   // scenes only these courses use (code, command window) reach the coach
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));

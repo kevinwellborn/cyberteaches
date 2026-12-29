@@ -249,6 +249,15 @@ table.dt th{background:var(--sur)}
 .sitem.good .tx{color:var(--ok);font-weight:600}.sitem.bad .tx{color:var(--bad)}
 .boss .bopts{display:grid;gap:8px;margin:10px 0}
 .boss .bopts .b{text-align:left;background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+/* AI help (assets/ai/ai.js, course aixself) that waits for a parent's OK; placement quiz line; lesson videos (videos.js) */
+.aiwrap{margin:8px 0 0}
+.aihelp .btn,.aiell .btn{min-height:40px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.aihelp,.aiell{padding:0 14px 6px}
+.fam-ai-off{margin:8px 14px 10px;padding:10px 14px;border-radius:12px;border:1px dashed var(--line);font-size:14.5px;color:var(--mut)}
+.fam-ai-off .b{margin:6px 6px 0 0}.fam-ai-off input{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid var(--line);min-width:240px;max-width:100%;background:var(--bg);color:var(--ink)}
+.fam-ai-off p{margin:8px 0 0}.fam-ai-err{color:var(--bad);min-height:1.2em}
+.famline{font-size:14.5px;margin:14px 0 0}@media (min-width:901px){.slide .famline{display:none}}.famline .lb{background:none;border:0;padding:0;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}
+.lvid{position:relative;aspect-ratio:16/9;margin:18px 0;border-radius:12px;overflow:hidden;background:#000}.lvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Course", "name": "AI Explorers (self-study)", "url": "https://cyberteaches.com/ai-explorers/", "description": "Free middle school AI course for grades 6 to 8: find out how AI learns from data and how computers see, with slide-by-slide lessons, XP, badges and boss rounds. No coding needed to start.", "provider": {"@type": "EducationalOrganization", "name": "CyberTeaches", "url": "https://cyberteaches.com/"}, "isAccessibleForFree": true, "inLanguage": "en", "educationalLevel": "Middle school", "teaches": "How artificial intelligence works", "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT10H"}, "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD", "category": "Free"}}</script>
 <!--ct-nav-head--><link rel="stylesheet" href="/assets/site-nav.css?v=11"><script defer src="/assets/site-nav.js?v=11"></script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cyberteaches.com/"},{"@type":"ListItem","position":2,"name":"AI Explorers","item":"https://cyberteaches.com/ai-explorers/"}]}</script><!--/ct-nav-head-->
@@ -263,11 +272,16 @@ table.dt th{background:var(--sur)}
 <nav class="tabs" id="tabs"></nav>
 <div class="shell">
 <aside><div class="u">AI Explorers · Middle school AI · Unit 1 · Grades 6 to 8</div><div id="side"></div>
+<div class="famline" id="famside"></div>
 <p style="margin-top:18px"><a href="/academy/aiexplorers/">Teaching a class? AI Explorers Classroom Edition →</a></p><p class="note" style="margin-top:18px">Progress, XP and badges are saved in this browser only.</p></aside>
 <div id="toasts" aria-live="polite"></div>
 <main id="main"><h1>What Is AI?</h1><p class="lead">Loading lessons…</p></main>
 </div>
 
+<script src="/academy/firebase-config.js"></script>
+<script src="/academy/cloud.js?v=45"></script>
+<script src="videos.js?v=1"></script>
+<script src="/assets/ai/ai.js?v=8"></script>
 <script>
 {
 const L = [
@@ -373,6 +387,87 @@ const actDone=(l,b,i)=>!!S.got[actKey(l,b,i)];
 const actName=b=>({sort:'Sort it',order:'Line puzzle',paint:'Paint by numbers'})[b.t]+' · '+b.title;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strip=s=>String(s).replace(/<[^>]+>/g,'');
+
+/* ---------- families: AI help with a parent's OK, placement quiz, lesson videos ----------
+   Same setup as the other parent and homeschool courses. This is a middle school course, so the AI coach and
+   "Explain in my language" (assets/ai/ai.js, course aixself, data assets/ai/aixself.json built by tools/ai/build-puzzles.js)
+   stay off on this device until a parent turns them on: the parent signs in to an approved family account (Family Dashboard,
+   /academy/family/) and types its email. The switch is localStorage ctfam:ai-ok, the same one Rover Coding and Python Quest
+   Family use. A family child login can't turn it on. No Amazon book links on this page (middle school).
+   The Classroom Edition (/academy/aiexplorers/) is a different page and doesn't change. */
+const AIKEY='ctfam:ai-ok',PLACEKEY='aix-placement-v1';
+const famAiOk=()=>{try{return localStorage.getItem(AIKEY)==='1'}catch(e){return false}};
+let famParentUid='',famParentOk=false;
+function famCheckParent(){
+  const C=window.Cloud,u=C&&C.user;
+  if(!u||!C.db||(C.isStudentLogin&&C.isStudentLogin(u))||/@family\.cyberteaches\.com$/.test(u.email||'')){if(famParentOk||famParentUid){famParentUid='';famParentOk=false;famRefresh()}return}
+  if(famParentUid===u.uid)return;
+  famParentUid=u.uid;famParentOk=false;
+  C.db.collection('families').doc(u.uid).get().then(d=>{
+    if(famParentUid!==u.uid)return;
+    famParentOk=!!(d.exists&&((d.data()||{}).access||{}).status==='approved');
+    if(famParentOk)famRefresh();
+  }).catch(()=>{});
+}
+function famRefresh(){famSide();const m=document.getElementById('main');if(m&&m._lesson)aiWire(m);const f=m&&m.querySelector('.slide .famline');if(f)f.innerHTML=placeLine()}
+if(window.Cloud&&Cloud.onChange)Cloud.onChange(famCheckParent);
+const aiSlot=(l,i)=>`<div class="aiwrap" data-ai="${L.indexOf(l)+1}-${i}"></div>`;
+// What the student has picked so far, for the AI coach (never their name or anything else).
+function aiPicked(c){
+  if(c.dataset.picked)return 'Picked: '+c.dataset.picked;
+  const b=document.getElementById('main')._blocks[+c.id.slice(1)];if(!b)return '';
+  if(b.t==='sort'){const a=[...c.querySelectorAll('.sitem')].map(r=>{const on=r.querySelector('.bn.on');return on?`${b.items[+r.dataset.j][0]} -> ${b.bins[+on.dataset.m]}`:''}).filter(Boolean);return a.length?'Sorted so far: '+a.join('; '):''}
+  if(b.t==='order'&&c._order)return 'Current order: '+c._order.map((v,p)=>`${p+1}. ${b.lines[v]}`).join(' ');
+  return '';
+}
+function aiWire(m){
+  if(!window.CTAI||!CTAI.on())return;
+  m.querySelectorAll('[data-ai]').forEach(w=>{
+    const c=w.closest('[id^=c]'),lv=w.dataset.ai;if(!c)return;
+    const draw=()=>{w.innerHTML='<div class="aihelp"></div><div class="aiell"></div>';
+      CTAI.hintBox(w.querySelector('.aihelp'),()=>({course:'aixself',level:lv,program:aiPicked(c),result:((c.querySelector('.fb,.out')||{}).textContent||'').trim()}),'Stuck? The AI coach gives a hint that helps you think it through, not the answer.');
+      CTAI.ellBox(w.querySelector('.aiell'),()=>({course:'aixself',level:lv}))};
+    if(famAiOk())draw();else famAiOff(w,draw);
+  });
+}
+// "AI help is off" box. A parent turns it on by typing the email of the approved family account they are signed in with.
+function famAiOff(el,draw){
+  el.innerHTML='<div class="fam-ai-off"><span aria-hidden="true">🤖</span> The AI coach and "Explain in my language" are off. A parent can turn them on. <button type="button" class="b sm">Parent: turn on</button><div class="fam-ai-form"></div></div>';
+  const form=el.querySelector('.fam-ai-form'),btn=el.querySelector('button');
+  btn.onclick=()=>{
+    btn.hidden=true;
+    const email=famParentOk?String((Cloud.user&&Cloud.user.email)||'').trim().toLowerCase():'';
+    if(!email){form.innerHTML='<p>A parent turns on AI help while signed in to a free family account on this device. Sign in or register on the <a href="/academy/family/">Family Dashboard</a>, then come back to this page. If AI help is already on for Rover Coding or Python Quest on this device, it is on here too.</p>';return}
+    form.innerHTML='<p>The <b>AI coach</b> gives your child one hint at a time about the question (not the answer). <b>Explain in my language</b> explains the question in another language.</p>'
+      +'<p>To write the answer, the question and what your child picked are sent to an AI service. No name, email or account is sent, and nothing is saved.</p>'
+      +'<p><label>To turn it on for this device, type the email of your parent account:<br><input type="email" maxlength="120" autocapitalize="none" autocomplete="off" class="fam-ai-email"></label></p>'
+      +'<button type="button" class="b sm pri">Turn on AI help</button><button type="button" class="b sm">Cancel</button><p class="fam-ai-err" aria-live="polite"></p>';
+    const [ok,cancel]=form.querySelectorAll('button');
+    ok.onclick=()=>{
+      if(String(form.querySelector('.fam-ai-email').value||'').trim().toLowerCase()!==email){form.querySelector('.fam-ai-err').textContent='That is not the email of the parent account.';return}
+      try{localStorage.setItem(AIKEY,'1')}catch(e){}
+      famRefresh();
+    };
+    cancel.onclick=()=>{form.innerHTML='';btn.hidden=false};
+  };
+}
+// Placement quiz (placement/, saved in localStorage aix-placement-v1): suggested lesson, or a link to the optional quiz.
+function placeLine(){
+  let p=null;try{p=JSON.parse(localStorage.getItem(PLACEKEY)||'null')}catch(e){}
+  let h=p&&p.v===1&&p.start>=1&&p.start<=L.length?`🧭 Placement quiz: start with <a href="#lesson-${p.start}">Lesson ${p.start}: ${esc(L[p.start-1].title)}</a> · <a href="placement/">see the result</a>`
+    :p&&p.v===1?'🧭 Placement quiz: you know every lesson. Try the <a href="#trophies">boss rounds</a> for stars. · <a href="placement/">see the result</a>'
+    :'🧭 Not sure where to start? Take the optional <a href="placement/">placement quiz</a> (12 questions).';
+  if(famParentOk)h+=` · AI help on this device: <b>${famAiOk()?'on':'off'}</b>${famAiOk()?' <button type="button" class="lb" data-famai="off">Turn off</button>':''}`;
+  return h;
+}
+function famSide(){const e=document.getElementById('famside');if(e)e.innerHTML=placeLine()}
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-famai=off]');if(!t)return;try{localStorage.removeItem(AIKEY)}catch(e){}render()});
+// Lesson videos (videos.js, window.AIX_SELF_VIDEOS keyed '1.1' to '1.4'); a video shows only after its publish time.
+function lessonVideo(i){
+  const v=(window.AIX_SELF_VIDEOS||{})['1.'+(i+1)];
+  if(!v||!/^[\w-]{11}$/.test(v.id||'')||(v.at&&Date.now()<Date.parse(v.at)))return '';
+  return `<div class="lvid"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}" title="Video: ${esc(L[i].title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`;
+}
 
 /* ---------- game layer ---------- */
 const LEVELS=[[0,'Explorer'],[60,'Pattern Spotter'],[150,'Data Detective'],[270,'Pixel Reader'],[420,'AI Thinker'],[600,'Junior Olympian']];
@@ -488,16 +583,16 @@ function block(b,i,l){
   if(b.t==='ex'){const done=S['ex'+b.id];const code=S['code'+b.id]??b.start;
     return `<div class="cell${done?' passed':''}${b.bug?' bug':''}" id="${id}"><div class="hd"><span class="lab">${b.bug?'Bug hunt':'Exercise '+b.id} · ${b.title}</span><span class="st">${done?'✓ Passed':'+50 XP'}</span></div><div class="task"><p>${b.task}</p></div><textarea spellcheck="false" rows="${Math.max(code.split('\n').length+1,4)}" aria-label="Your code">${esc(code)}</textarea><div class="bar"><button class="b" data-act="run">Run</button><button class="b pri" data-act="check">Check my answer</button><span class="sp"></span><button class="b" data-act="hint">Hint</button><button class="b" data-act="reset">Reset</button></div><pre class="out" aria-live="polite"></pre><div class="hint" hidden></div></div>`}
   if(b.t==='quiz'){const k=l.id+':'+i,f=S.first[k];
-    return `<div class="quiz${b.kind==='predict'?' pred':''}" id="${id}"><div class="qh"><span class="lab">${b.kind==='predict'?'Predict the output':'Quick check'}</span><span class="st">${f==='right'?'✓ First try':f?'Answered':'+10 XP on first try'}</span></div>${b.code?`<pre class="ro">${esc(b.code)}</pre>`:''}<div class="q">${b.q}</div><div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div></div>`}
+    return `<div class="quiz${b.kind==='predict'?' pred':''}" id="${id}"><div class="qh"><span class="lab">${b.kind==='predict'?'Predict the output':'Quick check'}</span><span class="st">${f==='right'?'✓ First try':f?'Answered':'+10 XP on first try'}</span></div>${b.code?`<pre class="ro">${esc(b.code)}</pre>`:''}<div class="q">${b.q}</div><div class="opts">${b.o.map((o,j)=>`<button class="opt" data-i="${j}">${esc(o)}</button>`).join('')}</div><div class="fb" aria-live="polite"></div>${aiSlot(l,i)}</div>`}
   if(b.t==='fill')return `<div class="quiz" id="${id}"><div class="qh"><span class="lab">Contest question</span><span class="st">+20 XP</span></div><div class="q">${b.q}</div><div class="fill"><input id="${id}-in" inputmode="numeric" maxlength="3" placeholder="000" aria-label="Three-digit answer"><button class="b pri" data-act="fill">Check</button></div><div class="fb" aria-live="polite"></div></div>`;
   if(b.t==='order'){const done=S.got['order:'+l.id+':'+i];
-    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Line puzzle · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div><ol class="olist"></ol><div class="bar"><button class="b pri" data-act="ocheck">Check order</button><button class="b" data-act="oshuffle">Shuffle</button></div><pre class="out" aria-live="polite"></pre></div>`}
+    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Line puzzle · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div><ol class="olist"></ol><div class="bar"><button class="b pri" data-act="ocheck">Check order</button><button class="b" data-act="oshuffle">Shuffle</button></div><pre class="out" aria-live="polite"></pre>${aiSlot(l,i)}</div>`}
   if(b.t==='speed'){const best=S.boss[l.id]||0;
     return `<div class="boss" id="${id}"><div class="bhd"><span class="lab">Boss round</span><span class="st">Best ${best} / 75</span></div><div class="barea"><h2>Beat the clock</h2><p>10 questions in 60 seconds, with olympiad-style scoring: <b>7.5</b> for a right answer, <b>1.5</b> for a skip, <b>0</b> for a wrong one. Guessing wrong costs you, so skip if you are not sure. Score 60 or more to earn this lesson's third star.</p><button class="b pri big" data-act="bstart">Start boss round</button></div></div>`}
   if(b.t==='pix'){const rgb=Array.isArray(b.rows[0][0]);const col=v=>rgb?`rgb(${v.join(',')})`:`rgb(${v},${v},${v})`;const dark=v=>(rgb?(v[0]*299+v[1]*587+v[2]*114)/1000:v)<128;
     return `<div class="pixg${rgb?' rgb':''}" style="--cols:${b.rows[0].length}" role="img" aria-label="Pixel grid with numbers">${b.rows.map(r=>r.map(v=>`<span style="background:${col(v)};color:${dark(v)?'#fff':'#111'}">${rgb?v.join(','):v}</span>`).join('')).join('')}</div>`}
   if(b.t==='sort'){const k=actKey(l,b,i),done=S.got[k];
-    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Sort it · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div>${b.items.map((it,j)=>`<div class="sitem" data-j="${j}"><span class="tx">${esc(it[0])}</span>${b.bins.map((bn,m)=>`<button class="bn${done&&it[1]===m?' on':''}" data-act="sbin" data-j="${j}" data-m="${m}">${esc(bn)}</button>`).join('')}</div>`).join('')}<div class="bar"><button class="b pri" data-act="scheck">Check</button></div><pre class="out" aria-live="polite">${done?esc(b.why):''}</pre></div>`}
+    return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Sort it · ${b.title}</span><span class="st">${done?'✓ Solved':'+20 XP'}</span></div><div class="task"><p>${b.task}</p></div>${b.items.map((it,j)=>`<div class="sitem" data-j="${j}"><span class="tx">${esc(it[0])}</span>${b.bins.map((bn,m)=>`<button class="bn${done&&it[1]===m?' on':''}" data-act="sbin" data-j="${j}" data-m="${m}">${esc(bn)}</button>`).join('')}</div>`).join('')}<div class="bar"><button class="b pri" data-act="scheck">Check</button></div><pre class="out" aria-live="polite">${done?esc(b.why):''}</pre>${aiSlot(l,i)}</div>`}
   if(b.t==='paint'){const k=actKey(l,b,i),done=S.got[k],cols=b.rows[0].length;
     return `<div class="cell${done?' passed':''}" id="${id}"><div class="hd"><span class="lab">Paint by numbers · ${b.title}</span><span class="st">${done?'✓ Solved':'+30 XP'}</span></div><div class="task"><p>${b.task}</p></div><div class="paintwrap"><div><div class="lab2">The numbers</div><div class="pixg target" style="--cols:${cols}">${b.rows.flat().map(v=>`<span>${v}</span>`).join('')}</div></div><div><div class="lab2">Your picture (click to switch black or white)</div><div class="pixg paint" style="--cols:${cols}">${b.rows.flat().map((v,j)=>`<button data-act="pcell" data-j="${j}" class="${done&&v===255?'w':''}" aria-label="Square ${j+1}">${done?v:0}</button>`).join('')}</div></div></div><div class="bar"><button class="b pri" data-act="pcheck">Check my picture</button></div><pre class="out" aria-live="polite">${done?'✓ It matches. You read a picture the way a computer does!':''}</pre></div>`}
   if(b.t==='fitter')return `<div class="fit" id="fit"><h3>Playground: fit a line to house prices</h3><p class="note" style="margin:0 0 8px">Sample data: house size in hundreds of square feet and price in thousands of dollars. Drag the sliders to make the line pass close to the dots. Get the MSE under 160 for +30 XP.</p><div class="fig"><svg id="fitsvg" role="img" aria-label="Scatter plot of house sizes and prices with your line"></svg></div><div class="ctl"><div><label for="fm">Slope m <b id="fmv"></b></label><input type="range" id="fm" min="5" max="35" step="0.2" value="15"></div><div><label for="fb">Intercept b <b id="fbv"></b></label><input type="range" id="fb" min="-150" max="250" step="1" value="50"></div></div><div class="mse"><b id="msev"></b><span id="msenote"></span></div></div>`;
@@ -586,6 +681,7 @@ function render(){
     <h1 style="margin-top:14px">${l.title}</h1><p class="lead">${l.lead}</p>
     <div class="goals"><b>By the end you can</b><ul>${l.goals.map(g=>`<li>${g}</li>`).join('')}</ul></div>
     <div class="goals game"><b>Your stars for this lesson</b> <span class="stars big">${starHTML(stars(l))}</span><ul><li>Solve every activity (sorting, puzzles and paint by numbers)</li><li>Get every question right on the first try</li><li>Score 60+ in the boss round at the end</li></ul></div>
+    ${lessonVideo(i)}${i===0?`<p class="famline">${placeLine()}</p>`:''}
     <p class="note">Use Next to go slide by slide, or press the right and left arrow keys.</p>`;
   else if(sd.kind==='end'){const ex=actsOf(l);const d=ex.filter(([b,k])=>actDone(l,b,k));const st=stars(l);
     inner=`<h1>Lesson ${i+1} complete</h1><p class="stars huge">${starHTML(st)}</p><p class="lead">${st.filter(Boolean).length} of 3 stars · ${d.length} of ${ex.length} activities · boss best ${S.boss[l.id]||0} / 75</p>
@@ -602,7 +698,7 @@ function render(){
   <div class="nav">${prev?`<a href="${prev}" id="prevbtn">← Back</a>`:'<span></span>'}<a class="pri" href="${next}" id="nextbtn">${nextLabel}</a></div>`;
   m._blocks=l.blocks;m._lesson=l;
   m.querySelectorAll('.olist').forEach(ol=>{const c=ol.closest('.cell');const k=+c.id.slice(1);const b=l.blocks[k];const done=S.got['order:'+l.id+':'+k];c._order=done?b.lines.map((x,j)=>j):shuffled(b.lines,k+i*31);orderList(c,c._order,b)});
-  progress();
+  progress();famSide();aiWire(m);
   if(document.getElementById('fit'))fitter();
   window.scrollTo(0,0);
 }
@@ -657,6 +753,7 @@ main.addEventListener('click',async ev=>{
   const ta=c.querySelector('textarea'),out=c.querySelector('.out');
   if(btn.classList.contains('opt')){
     const i=+btn.dataset.i,key=l.id+':'+k,ok=i===b.a;
+    c.dataset.picked=strip(b.o[i]);
     c.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
     btn.classList.add(ok?'right':'wrong');
     if(!S.first[key]){S.first[key]=ok?'right':'wrong';save();c.querySelector('.st').textContent=ok?'✓ First try':'Answered';if(ok)addXP(10,'q:'+key,'first try');else{checkBadges();progress()}}

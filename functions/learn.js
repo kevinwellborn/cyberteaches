@@ -177,7 +177,9 @@ const CLASSROOM = {apcyber: {name: 'AP Cybersecurity Classroom Edition', subject
   // AP CSA self-study course (apcsa/): its own practice questions (assets/ai/apcsaself.json), Java code in the scene
   apcsaself: {name: 'AP Computer Science A self-study course', subject: 'Java programming'},
   // CompTIA Security+ self-study course (securityplus/): its own practice questions (assets/ai/secplusself.json); older students and adults
-  secplusself: {name: 'CompTIA Security+ self-study course', subject: 'security', who: 'high school students and adults'}};
+  secplusself: {name: 'CompTIA Security+ self-study course', subject: 'security', who: 'high school students and adults'},
+  // AI Explorers self-study course (ai-explorers/): middle school, no coding; quick checks, sorting and line puzzles (assets/ai/aixself.json)
+  aixself: {name: 'AI Explorers self-study course', subject: 'artificial intelligence', who: 'middle school students in grades 6 to 8'}};
 const isClassroom = c => Object.prototype.hasOwnProperty.call(CLASSROOM, String(c || ''));
 // who: a course for other learners than grades 6 to 12 (Security+ is for older students and adults) says so in the rules
 const forCourse = (rules, c) => rules.replace(/\{COURSE\}/g, CLASSROOM[c].name).replace(/\{SUBJECT\}/g, CLASSROOM[c].subject)
@@ -306,7 +308,7 @@ const ell = {
     if (!lv) return {error: 'This puzzle can not be explained yet.'};
     if (!Object.prototype.hasOwnProperty.call(LANGS, lang)) return {error: 'Please pick a language from the list.'};
     if (isClassroom(body.course)) {
-      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn', apcspself: 'cspss', apcyberself: 'cyss', apnetself: 'netss', apcsaself: 'csass', secplusself: 'spss'}[body.course];
+      const pre = {apcyber: 'cy', apcsp: 'csp', apnetworking: 'apn', apcspself: 'cspss', apcyberself: 'cyss', apnetself: 'netss', apcsaself: 'csass', secplusself: 'spss', aixself: 'aixss'}[body.course];
       return {system: forCourse(CY_ELL_RULES, body.course), lang, cacheKey: pre + ':' + id + ':' + lang + ':' + JSON.stringify(lv),
         messages: [{role: 'user', content: `<challenge>\n${cyChallenge(lv, false, body.course)}</challenge>\n\nExplain this challenge in ${LANGS[lang]}.`}],
         schema: ELL_SCHEMA};
