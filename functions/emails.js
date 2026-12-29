@@ -159,4 +159,36 @@ function pilotAlert(p) {
 // Send the approval note only when the status changes to approved (not on other edits, not twice).
 const justApproved = (before, after) => !!after && after.status === 'approved' && (!before || before.status !== 'approved');
 
-module.exports = {pilotAlert, isContact, isParent, siteMatchesEmail, gradesText, requestAlert, receivedNote, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};
+// (4) Family Dashboard (academy/family/): a parent registers their family (families/{uid}.access, status 'pending').
+const FAMILY_PAGE = SITE + '/academy/family/';
+function familyAlert(a, email) {
+  const name = oneLine(a.name) || 'A parent', state = oneLine(a.state), kids = Number(a.kids) || 1;
+  const note = String(a.note == null ? '' : a.note).replace(/\r\n?/g, '\n').trim().slice(0, 1000);
+  const rows = [['Name', name], ['Email', oneLine(email) || '-'], ['Children who will use it', String(kids)], ["Children's grades", gradesText(a.grades) || '-'], ['State', state || '-'], ['Courses they want', (Array.isArray(a.interests) ? a.interests.map(oneLine).join(', ') : '') || '-']];
+  return {
+    subject: `New family request: ${name} (${kids} child${kids === 1 ? '' : 'ren'})`,
+    text: `${name} registered a family on CyberTeaches.\n\n${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nTheir note:\n${note || '(No note.)'}\n\n` +
+      (kids > 4 ? `They asked for more than 4 children, so they wait for you: approve or reject it on the Admin panel (Family access): ${TEACHER_PAGE}` : `Nothing to do: families are approved automatically once their email is confirmed. You can change the number of logins or turn a family off on the Admin panel (Family access): ${TEACHER_PAGE}`) + `\nFamilies never get teacher access, classes or answer keys.`,
+    html: wrap(`<p><b>${esc(name)}</b> registered a family on CyberTeaches.</p>
+<table style="border-collapse:collapse;margin:8px 0 16px">${rows.map(([k, v]) => `<tr><td style="padding:2px 12px 2px 0;color:#6b7280">${esc(k)}</td><td>${esc(v)}</td></tr>`).join('\n')}</table>
+<p style="margin:0 0 4px"><b>Their note</b></p>${note ? `<p style="margin:0 0 16px;padding:10px 12px;border-left:4px solid #f59e0b;background:#fffbeb;white-space:pre-line">${esc(note)}</p>` : `<p style="margin:0 0 16px;color:#6b7280">No note.</p>`}
+${button(TEACHER_PAGE, 'Open the Admin panel')}<p style="font-size:14px;color:#6b7280">${kids > 4 ? 'They asked for more than 4 children, so they <b>wait for you</b> under <b>Family access</b>.' : 'Nothing to do: families are approved automatically once their email is confirmed. You can change the number of logins or turn a family off under <b>Family access</b>.'} Families never get teacher access, classes or answer keys.</p>`),
+    replyTo: oneLine(email) || undefined
+  };
+}
+function familyApprovedNote(a) {
+  const name = oneLine(a.name), hi = name ? `Hi ${name},` : 'Hi,', n = Number(a.maxKids || a.kids) || 1;
+  const what = `You can now make a username and password for ${n === 1 ? 'your child' : 'each of your ' + n + ' children'} (no child email needed), assign a course, and see their lessons, stars and scores. Everything is self-paced and checked automatically, so you don't need to grade anything.`;
+  return {
+    subject: 'Your CyberTeaches family account is approved',
+    text: `${hi}\n\nGood news: your CyberTeaches family account is approved.\n\nSign in to your Family Dashboard with the same account: ${FAMILY_PAGE}\n\n${what}\n\nKevin Wellborn\nCyberTeaches`,
+    html: wrap(`<p>${esc(hi)}</p><p>Good news: your CyberTeaches family account is <b>approved</b>.</p>
+${button(FAMILY_PAGE, 'Open your Family Dashboard')}
+<p style="font-size:14px;color:#6b7280">Use the same account you registered with.</p><p>${esc(what)}</p><p>Kevin Wellborn<br>CyberTeaches</p>`)
+  };
+}
+const accessOf = d => (d && d.access) || {};
+const familyJustRequested = (before, after) => accessOf(after).status === 'pending' && accessOf(before).status !== 'pending';
+const familyJustApproved = (before, after) => accessOf(after).status === 'approved' && accessOf(before).status !== 'approved';
+
+module.exports = {familyAlert, familyApprovedNote, familyJustRequested, familyJustApproved, FAMILY_PAGE, pilotAlert, isContact, isParent, siteMatchesEmail, gradesText, requestAlert, receivedNote, approvedNote, justApproved, esc, oneLine, TEACHER_PAGE};

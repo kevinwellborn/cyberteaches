@@ -64,3 +64,20 @@ const F = fam.makeFamily({
   assert.strictEqual(Object.keys(docs).length, 1);
   console.log('family tests passed');
 })().catch(e => { console.error(e); process.exit(1); });
+
+// Family Dashboard child logins (functions/family-kids.js): request checks and the login limit
+{
+  const fk = require('./family-kids');
+  assert.deepStrictEqual(fk.parse({action: 'approve'}), {action: 'approve'});
+  assert(fk.parse({action: 'create', kidId: 'abc123', username: 'Sam_1', password: 'rocket42'}).username === 'sam_1');
+  assert(fk.parse({action: 'create', kidId: 'abc123', username: 'sam smith', password: 'rocket42'}).error);
+  assert(fk.parse({action: 'create', kidId: 'abc123', username: 'sam', password: ' short'}).error);
+  assert(fk.parse({action: 'reset', kidId: '../x', password: 'rocket42'}).error);
+  assert(fk.parse({action: 'delete', kidId: 'abc123'}).error);
+  assert.strictEqual(fk.allowedKids({access: {status: 'pending', kids: 3}}), 0);
+  assert.strictEqual(fk.allowedKids({access: {status: 'approved', kids: 3}}), 3);
+  assert.strictEqual(fk.allowedKids({access: {status: 'approved', kids: 3, maxKids: 6}}), 6);
+  assert.strictEqual(fk.allowedKids({access: {status: 'approved', kids: 99}}), 6);
+  assert.strictEqual(fk.loginEmail('AB12CD', 'Sam'), 'sam.ab12cd@family.cyberteaches.com');
+  console.log('family login tests passed');
+}

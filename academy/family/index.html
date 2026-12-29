@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Family Edition: Coding Courses for Kids at Home | CyberTeaches</title>
-<meta name="description" content="CyberTeaches Family Edition: Rover Coding for kids learning at home. 28 lessons, 840 puzzles, stars, ranks and certificates for up to 4 children on one yearly plan.">
+<title>Family Dashboard: Self-Paced Courses for Kids at Home | CyberTeaches</title>
+<meta name="description" content="CyberTeaches Family Dashboard: register your family, make a login for each child, assign self-paced courses like AI Olympiad prep, and see lessons, stars and test scores. Everything is checked automatically.">
 <link rel="canonical" href="https://cyberteaches.com/academy/family/">
 <link rel="stylesheet" href="/assets/fonts/atkinsonhyperlegible-bricolagegrotesque-jetbrainsmono-bc729d.css">
 <script async src="/analytics.js?v=2"></script>
@@ -30,7 +30,7 @@ ul.ticks{list-style:none;padding:0;margin:12px 0} ul.ticks li{padding-left:28px;
 section{margin:28px 0}
 .form{display:grid;gap:10px;max-width:420px} .form input,.form select{font:16px var(--f-body);padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
 .msg{padding:12px 14px;border-radius:12px;margin:12px 0;background:var(--soft)} .msg.bad{background:#FDE7E3;color:#7A1F12} .msg.good{background:#E1F5EA;color:#14532D}
-.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.kids{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;align-items:start}
 .kid{display:flex;flex-direction:column;gap:8px} .kid .pic{font-size:44px;line-height:1} .kid .stats{color:var(--muted);font-size:15px}
 .kid .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .pics{display:flex;flex-wrap:wrap;gap:6px} .pics button{font-size:24px;border:2px solid var(--line);background:#fff;border-radius:10px;width:44px;height:44px;cursor:pointer} .pics button.on{border-color:var(--accent);background:var(--soft)}
@@ -39,20 +39,100 @@ details.faq{border-top:1px solid var(--line);padding:12px 0} details.faq summary
 .hidden{display:none !important}
 .or{color:var(--muted);text-align:center;font-size:14px}
 .certs{display:flex;flex-wrap:wrap;gap:6px}
-@media (max-width:820px){ .hero,.grid3{grid-template-columns:1fr} }
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ol.steps{margin:8px 0 0;padding-left:22px} ol.steps li{margin:8px 0}
+.code{font:800 26px ui-monospace,Menlo,monospace;letter-spacing:.12em;background:var(--soft);border-radius:10px;padding:4px 12px;display:inline-block}
+.course{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}
+.course label{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
+table.units{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px} table.units td,table.units th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left} table.units th{color:var(--muted);font-weight:600}
+.pw{font:700 18px ui-monospace,Menlo,monospace;background:#FFF4D6;border-radius:8px;padding:2px 8px}
+.form textarea{font:16px var(--f-body);padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);min-height:80px}
+.checks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px} .checks label{display:flex;gap:5px;align-items:center}
+@media (max-width:820px){ .hero,.grid3,.grid2{grid-template-columns:1fr} }
 </style>
 </head><body>
-<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd ctn-dd-courses ctn-on"><summary>Courses</summary><div class="ctn-panel ctn-wide ctn-c4"><div class="ctn-group ctn-sw"><h3>Software and Systems<small>Pathway 1</small></h3><a href="/academy/" aria-current="page">Rover Coding<small>Classroom · block coding</small></a><a href="/academy/python/">Python Quest<small>Classroom · real Python</small></a><a href="/app-builder/">App Builder<small>Classroom · build an app</small></a><a href="/academy/apcsp/">AP CSP<small>Classroom · Self-study</small></a><a href="/academy/apcsa/">AP CSA (Java)<small>Classroom · Self-study</small></a></div><div class="ctn-group ctn-cy"><h3>Cybersecurity<small>Pathway 2</small></h3><a href="/academy/digcit/">Digital Citizenship<small>Classroom · middle school</small></a><a href="/academy/apnetworking/">AP Networking<small>Classroom · Self-study</small></a><a href="/academy/apcyber/">AP Cybersecurity<small>Classroom · Self-study</small></a><a href="/securityplus/">CompTIA Security+<small>Self-study · certification</small></a></div><div class="ctn-group ctn-ai"><h3>Artificial Intelligence<small>Pathway 3</small></h3><a href="/academy/aifound/">AI Foundations<small>Classroom · no coding</small></a><a href="/academy/aiexplorers/">AI Explorers<small>Classroom · Self-study</small></a><a href="/academy/aiolympiad/">AI Olympiad prep<small>Classroom · Self-study</small></a><a href="/#courses">All courses on one map<small>Every pathway, step by step</small></a></div><div class="ctn-group"><h3>Practice<small>Use with any course</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd ctn-dd-teachers"><summary>For teachers</summary><div class="ctn-panel"><div class="ctn-group"><h3>Teach</h3><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a></div><div class="ctn-group"><h3>Plan</h3><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/vocabulary/">Vocabulary lists</a></div><div class="ctn-group"><h3>More</h3><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/homeschool/">Homeschool</a></div></div></details><details class="ctn-dd ctn-dd-parents"><summary>Parents<span class="ctn-long"> &amp; homeschool</span></summary><div class="ctn-panel ctn-wide ctn-c3"><div class="ctn-group"><h3>Start here</h3><a href="/homeschool/">Homeschool guide<small>Which course fits my child</small></a><a href="/homeschool/#path">Suggested course path<small>Middle school to AP, step by step</small></a><a href="/coding-for-kids/">Coding for kids and teens</a></div><div class="ctn-group"><h3>Free self-study courses</h3><a href="/academy/" aria-current="page">Rover Coding<small>Lessons 1-6 free · block coding</small></a><a href="/academy/python/">Python Quest<small>Unit 1 free · real Python</small></a><a href="/ai-explorers/">AI Explorers<small>Middle school AI</small></a><a href="/apcsp/">AP CSP (self-study)</a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking (self-study)</a><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a><a href="/securityplus/">CompTIA Security+<small>For older students</small></a></div><div class="ctn-group"><h3>Family Edition</h3><a href="/homeschool/#family">Rover Coding Family Edition<small>Coming soon · new puzzles + parent page</small></a></div></div></details><a class="" href="/cte/">For schools</a><details class="ctn-dd ctn-dd-about"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a><a href="/congressional-award-tracker/">Congressional Award Tracker<small>Free app for students</small></a></div></details><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
+<!--ct-nav--><div class="ctn" role="banner"><div class="ctn-bar"><a class="ctn-brand" href="/" aria-label="CyberTeaches home"><img src="/logo.png" alt="" width="32" height="32">CyberTeaches</a><button class="ctn-burger" type="button" aria-expanded="false" aria-controls="ctn-menu"><i aria-hidden="true"></i>Menu</button><nav class="ctn-menu" id="ctn-menu" aria-label="Site"><a class="ctn-home" href="/">Home</a><details class="ctn-dd ctn-dd-courses ctn-on"><summary>Courses</summary><div class="ctn-panel ctn-wide ctn-c4"><div class="ctn-group ctn-sw"><h3>Software and Systems<small>Pathway 1</small></h3><a href="/academy/" aria-current="page">Rover Coding<small>Classroom · block coding</small></a><a href="/academy/python/">Python Quest<small>Classroom · real Python</small></a><a href="/app-builder/">App Builder<small>Classroom · build an app</small></a><a href="/academy/apcsp/">AP CSP<small>Classroom · Self-study</small></a><a href="/academy/apcsa/">AP CSA (Java)<small>Classroom · Self-study</small></a></div><div class="ctn-group ctn-cy"><h3>Cybersecurity<small>Pathway 2</small></h3><a href="/academy/digcit/">Digital Citizenship<small>Classroom · middle school</small></a><a href="/academy/apnetworking/">AP Networking<small>Classroom · Self-study</small></a><a href="/academy/apcyber/">AP Cybersecurity<small>Classroom · Self-study</small></a><a href="/securityplus/">CompTIA Security+<small>Self-study · certification</small></a></div><div class="ctn-group ctn-ai"><h3>Artificial Intelligence<small>Pathway 3</small></h3><a href="/academy/aifound/">AI Foundations<small>Classroom · no coding</small></a><a href="/academy/aiexplorers/">AI Explorers<small>Classroom · Self-study</small></a><a href="/academy/aiolympiad/">AI Olympiad prep<small>Classroom · Self-study</small></a><a href="/#courses">All courses on one map<small>Every pathway, step by step</small></a></div><div class="ctn-group"><h3>Practice<small>Use with any course</small></h3><a href="/apcybersecurity/exam/">AP Cybersecurity practice exams</a><a href="/apcsp/exam/">AP CSP practice exam</a><a href="/apcsa/exam/">AP CSA practice exams</a><a href="/apcybersecurity/cyber-range/">Cyber range practice</a><a href="/academy/quiz/">Join Quiz Battle<small>Class game code</small></a><a href="/#compare">Classroom or self-study?<small>Which one is for me</small></a></div></div></details><details class="ctn-dd ctn-dd-teachers"><summary>For teachers</summary><div class="ctn-panel"><div class="ctn-group"><h3>Teach</h3><a href="/academy/teacher.html">Teacher Dashboard<small>Classes, progress, lesson locks</small></a><a href="/academy/quiz/host.html">Host a Quiz Battle</a><a href="/teachers/">Guide for teachers</a></div><div class="ctn-group"><h3>Plan</h3><a href="/academy/resources/">Teacher resources<small>Slides, classwork, lesson plans</small></a><a href="/academy/lessons/">Rover Coding curriculum<small>All 28 block coding lessons</small></a><a href="/academy/python/lessons/">Python Quest curriculum<small>All 21 Python lessons</small></a><a href="/vocabulary/">Vocabulary lists</a></div><div class="ctn-group"><h3>More</h3><a href="/cte-curriculum/">CTE pathway curriculum<small>ICT, IT and CS course sequences</small></a><a href="/homeschool/">Homeschool</a></div></div></details><details class="ctn-dd ctn-dd-parents"><summary>Parents<span class="ctn-long"> &amp; homeschool</span></summary><div class="ctn-panel ctn-wide ctn-c3"><div class="ctn-group"><h3>Start here</h3><a href="/homeschool/">Homeschool guide<small>Which course fits my child</small></a><a href="/homeschool/#path">Suggested course path<small>Middle school to AP, step by step</small></a><a href="/coding-for-kids/">Coding for kids and teens</a></div><div class="ctn-group"><h3>Free self-study courses</h3><a href="/academy/" aria-current="page">Rover Coding<small>Lessons 1-6 free · block coding</small></a><a href="/academy/python/">Python Quest<small>Unit 1 free · real Python</small></a><a href="/ai-explorers/">AI Explorers<small>Middle school AI</small></a><a href="/apcsp/">AP CSP (self-study)</a><a href="/apcsa/">AP CSA (Java)</a><a href="/networking/">AP Networking (self-study)</a><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a><a href="/ai-olympiad/">AI Olympiad prep (self-study)<small>High school · Unit 1 free, Units 2-11 with a free family account</small></a><a href="/securityplus/">CompTIA Security+<small>For older students</small></a></div><div class="ctn-group"><h3>Family Edition</h3><a href="/academy/family/">Family Dashboard<small>Free · child logins, assign courses, see progress</small></a><a href="/homeschool/#family">Rover Coding Family Edition<small>Coming soon · new puzzles + parent page</small></a></div></div></details><a class="" href="/cte/">For schools</a><details class="ctn-dd ctn-dd-about"><summary>About</summary><div class="ctn-panel"><a href="/about/">About CyberTeaches</a><a href="/about/#contact">Contact</a><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube lessons</a><a href="/congressional-award-tracker/">Congressional Award Tracker<small>Free app for students</small></a></div></details><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></nav><a class="ctn-cta ctn-join" href="/academy/?join=1" title="Students: sign in and type the class code from your teacher">Join a class</a><a class="ctn-cta" href="/academy/teacher.html">Teacher Dashboard</a></div></div><script>(function(n){var b=document.body;if(!n||n.parentNode!==b)return;var s=getComputedStyle(b),r=b.getBoundingClientRect(),w=document.documentElement.clientWidth;n.style.marginLeft=-(r.left+parseFloat(s.borderLeftWidth)+parseFloat(s.paddingLeft))+"px";n.style.marginRight=-(w-r.right+parseFloat(s.borderRightWidth)+parseFloat(s.paddingRight))+"px";n.style.marginTop=-parseFloat(s.paddingTop)+"px";n.style.marginBottom=s.paddingTop})(document.currentScript.previousElementSibling)</script><!--/ct-nav-->
 <main>
   <div id="note"></div>
 
-  <!-- Everyone: what the Family Edition is -->
+  <!-- Everyone (signed out): what the Family Dashboard is -->
   <section class="hero" id="about">
     <div>
-      <span class="badge">Family Edition</span>
-      <h1>Coding lessons your kids can do at home</h1>
-      <p class="lead">Rover Coding Family Edition teaches real programming ideas with drag-and-drop blocks: loops, if/else, variables, functions and lists. Kids guide a rover across a moon base, one puzzle at a time.</p>
-      <p><a class="btn primary" href="/academy/family/rover/">▶ Try Lessons 1 to 3 free</a> <a class="btn" href="#plan">See the Family plan</a></p>
+      <span class="badge">Family Dashboard</span>
+      <h1>Self-paced courses your kids can do at home</h1>
+      <p class="lead">Register your family. Once we approve it, make a login for each child, assign a course, and see their lessons, stars and test scores. Every lesson, quiz and test is checked automatically, so you never have to grade or teach.</p>
+      <p><a class="btn primary" href="#account">Register your family</a> <a class="btn" href="#kidlogin">Kids: sign in</a></p>
+      <p style="font-size:15px;color:var(--muted)">Free through June 30, 2027. A paid subscription may be needed after that. First course: <b>AI Olympiad prep</b> (high school, 11 units). More courses are coming.</p>
+    </div>
+    <div class="card">
+      <h3>How it works</h3>
+      <ol class="steps">
+        <li><b>Register.</b> Sign in with your own email and tell us how many children will use it.</li>
+        <li><b>Confirm your email</b> (one click), and your family is approved right away.</li>
+        <li><b>Make a login for each child:</b> a username and password you choose. No child email needed.</li>
+        <li><b>Assign a course</b> and check their progress here any time.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Signed in parent: the dashboard -->
+  <section id="dash" class="hidden">
+    <div class="card" id="famStatus"></div>
+    <div class="card" id="kidsCard" style="margin-top:18px">
+      <h2 id="kids">Your children</h2>
+      <p id="kidsLead">Add each child who will learn here. Use a nickname: we never ask for a child's real name, email or birthday.</p>
+      <div class="kids" id="kidList"></div>
+      <div id="addKid" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- Signed in child: my courses -->
+  <section id="childView" class="hidden"></section>
+
+  <section id="account" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <h2>Parents: sign in</h2>
+        <p>Use your own email. New here? Type your email and a password, then press Create account.</p>
+        <div class="form">
+          <button class="btn" id="google" type="button">Continue with Google</button>
+          <div class="or">or use your email</div>
+          <input id="email" type="email" placeholder="Email" autocomplete="email">
+          <input id="pass" type="password" placeholder="Password (8 or more characters)" autocomplete="current-password">
+          <div><button class="btn primary" id="signin" type="button">Sign in</button> <button class="btn" id="signup" type="button">Create account</button></div>
+          <button class="btn small" id="forgot" type="button" style="justify-self:start">Forgot password?</button>
+        </div>
+      </div>
+      <div class="card" id="kidlogin">
+        <h2>Kids: sign in</h2>
+        <p>Use the family code, username and password your parent gave you.</p>
+        <form class="form" id="kidForm">
+          <input id="kCode" placeholder="Family code (6 letters and numbers)" maxlength="6" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase">
+          <input id="kUser" placeholder="Username" autocomplete="username" autocapitalize="none">
+          <input id="kPass" type="password" placeholder="Password" autocomplete="current-password">
+          <div><button class="btn primary" type="submit">Sign in</button></div>
+          <p style="font-size:14px;color:var(--muted);margin:0">Forgot your password? Ask your parent to make a new one on their Family Dashboard.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Made for learning at home</h2>
+    <div class="grid3">
+      <div class="card"><div class="big">✅</div><h3>Checked for you</h3><p>Code exercises, quizzes and boss-round tests are graded automatically, with feedback right away. Boss rounds pick new questions every time, so there's no answer sheet to copy.</p></div>
+      <div class="card"><div class="big">💡</div><h3>Help when stuck</h3><p>Hints, worked examples and short videos in every lesson, so your child can keep going without you.</p></div>
+      <div class="card"><div class="big">📈</div><h3>Progress you can see</h3><p>See each child's lessons, stars, test scores and the last day they practiced. Their work saves online, so they can switch computers.</p></div>
+    </div>
+  </section>
+
+  <!-- Rover Coding Family Edition (paid plan, not open yet) -->
+  <section class="hero" id="rover">
+    <div>
+      <span class="badge" style="background:var(--muted)">Coming soon</span>
+      <h2>Rover Coding Family Edition</h2>
+      <p class="lead">Real programming ideas with drag-and-drop blocks: loops, if/else, variables, functions and lists. Kids guide a rover across a moon base, one puzzle at a time. For ages 10 and up.</p>
+      <p><a class="btn primary" href="/academy/family/rover/">▶ Try Lessons 1 to 3 free</a></p>
     </div>
     <div class="card" id="plan">
       <span class="launch">Launch price: $59 for the first year</span>
@@ -62,58 +142,28 @@ details.faq{border-top:1px solid var(--line);padding:12px 0} details.faq summary
         <li>28 lessons, 840 puzzles made just for families</li>
         <li>Starter, Explorer and Expert levels</li>
         <li>Stars, ranks, medals and printable certificates for each child</li>
-        <li>New Family Edition courses added during your year</li>
         <li>Cancel any time. 14-day money-back promise.</li>
       </ul>
       <div id="planBox"><p><a class="btn primary" href="#account">Sign in to get started</a></p></div>
     </div>
   </section>
 
-  <!-- Signed in: the parent's dashboard -->
-  <section id="dash" class="hidden">
-    <div class="card" id="kidsCard">
-      <h2 id="kids">Your children</h2>
-      <p id="kidsLead">Add each child who will play. Use a nickname: we never ask for a child's real name, email or birthday.</p>
-      <div class="kids" id="kidList"></div>
-      <div id="addKid" style="margin-top:18px"></div>
-    </div>
-  </section>
-
-  <section id="account" class="card hidden">
-    <h2>Parent sign in</h2>
-    <p>Only parents sign in. Children play under your account, each with their own profile.</p>
-    <div class="form">
-      <button class="btn" id="google" type="button">Continue with Google</button>
-      <div class="or">or use your email</div>
-      <input id="email" type="email" placeholder="Email" autocomplete="email">
-      <input id="pass" type="password" placeholder="Password (8 or more characters)" autocomplete="current-password">
-      <div><button class="btn primary" id="signin" type="button">Sign in</button> <button class="btn" id="signup" type="button">Create account</button></div>
-      <button class="btn small" id="forgot" type="button" style="justify-self:start">Forgot password?</button>
-    </div>
-  </section>
-
-  <section>
-    <h2>Made for learning at home</h2>
-    <div class="grid3">
-      <div class="card"><div class="big">🧩</div><h3>Its own puzzles</h3><p>Every Family Edition puzzle is new, built just for home learners. Schools use a different set.</p></div>
-      <div class="card"><div class="big">💡</div><h3>Help when stuck</h3><p>Each puzzle has a hint, a goal to aim for, and a friendly AI coach that gives one small tip at a time, never the answer.</p></div>
-      <div class="card"><div class="big">🏅</div><h3>Progress you can see</h3><p>Check each child's lessons, stars and rank here. Print a certificate when they finish a unit.</p></div>
-    </div>
-  </section>
-
   <section class="card">
     <h2>Questions parents ask</h2>
-    <details class="faq"><summary>What ages is it for?</summary><p>Kids and teens who can read short instructions, usually around 10 and up. Starter is gentle, Expert is a real challenge. Pick a level any time.</p></details>
-    <details class="faq"><summary>How is this different from the free classroom course?</summary><p>The classroom course is for schools and is run by a teacher. The Family Edition has its own puzzles, a parent page and child profiles instead of classes, and needs no teacher.</p></details>
-    <details class="faq"><summary>What do you keep about my children?</summary><p>Only the nickname and picture you choose and their puzzle progress. No real names, emails, birthdays or ads. Payments are handled by Stripe; we never see your card number.</p></details>
-    <details class="faq"><summary>Can I cancel?</summary><p>Yes, any time from this page with "Manage plan". Your plan stays open until the end of the year you paid for. Changed your mind in the first 14 days? Email us for a full refund.</p></details>
-    <details class="faq"><summary>Do I need to install anything?</summary><p>No. It runs in the web browser on a computer, Chromebook or tablet.</p></details>
+    <details class="faq"><summary>Do I need to teach or grade anything?</summary><p>No. The courses are self-paced. Every exercise, quiz and test is checked automatically and shows your child what went wrong. You just check the dashboard to see how they're doing.</p></details>
+    <details class="faq"><summary>How do my kids sign in?</summary><p>You make a username and password for each child here. They sign in with your family code, their username and password. They don't need an email or a Google account. If they forget the password, you make a new one.</p></details>
+    <details class="faq"><summary>Why do I confirm my email?</summary><p>So we know a real parent owns the account before child logins open. If you sign in with Google, it's already confirmed. Up to 4 children per family; for more, contact us.</p></details>
+    <details class="faq"><summary>What ages is it for?</summary><p>AI Olympiad prep is for high school students who are ready for Python and some algebra. Rover Coding (coming soon) is for about age 10 and up.</p></details>
+    <details class="faq"><summary>How is this different from the classroom courses?</summary><p>The Classroom Editions are for schools and are run by a teacher, who grades some of the work. The Family Dashboard uses the self-study courses, which are checked automatically and need no teacher. Families never get teacher answer keys.</p></details>
+    <details class="faq"><summary>What do you keep about my children?</summary><p>Only the nickname and picture you choose, the username you make, and their course progress. No real names, emails, birthdays or ads. See our <a href="/privacy/">privacy page</a>.</p></details>
+    <details class="faq"><summary>Do I need to install anything?</summary><p>No. It runs in the web browser on a computer or Chromebook. AI Olympiad lessons run real Python in the browser, so a computer works better than a phone.</p></details>
   </section>
 </main>
-<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn. Questions? <a href="/about/?topic=general#contact">Contact CyberTeaches</a>.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/apcsa/">AP CSA Classroom Edition</a></li><li><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition</a></li><li><a href="/academy/digcit/">Digital Citizenship Classroom Edition</a></li><li><a href="/academy/aifound/">AI Foundations Classroom Edition</a></li><li><a href="/academy/aiexplorers/">AI Explorers Classroom Edition</a></li><li><a href="/academy/apnetworking/">AP Networking Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking (self-study)</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/privacy/">Student privacy</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
+<!--ct-legal--><footer class="ctf" aria-label="Site information"><div class="ctf-in"><div class="ctf-cols"><div><a class="ctf-brand" href="/"><img src="/logo.png" alt="" width="30" height="30">CyberTeaches</a><p>Free computer science and cybersecurity courses for grades 6 to 12 from teacher Kevin Wellborn. Questions? <a href="/about/?topic=general#contact">Contact CyberTeaches</a>.</p></div><div><h2>Classroom courses</h2><ul><li><a href="/academy/apcyber/">AP Cybersecurity Classroom Edition</a></li><li><a href="/academy/apcsp/">AP CSP Classroom Edition</a></li><li><a href="/academy/apcsa/">AP CSA Classroom Edition</a></li><li><a href="/academy/aiolympiad/">AI Olympiad Classroom Edition</a></li><li><a href="/academy/digcit/">Digital Citizenship Classroom Edition</a></li><li><a href="/academy/aifound/">AI Foundations Classroom Edition</a></li><li><a href="/academy/aiexplorers/">AI Explorers Classroom Edition</a></li><li><a href="/academy/apnetworking/">AP Networking Classroom Edition</a></li><li><a href="/academy/">Rover Coding</a></li><li><a href="/academy/python/">Python Quest</a></li><li><a href="/app-builder/">App Builder</a></li><li><a href="/#compare">Classroom or self-study?</a></li></ul></div><div><h2>Self-study courses</h2><ul><li><a href="/apcybersecurity/">AP Cybersecurity (self-study)</a></li><li><a href="/apcsp/">AP CSP (self-study)</a></li><li><a href="/apcsa/">AP CSA (Java)</a></li><li><a href="/networking/">AP Networking (self-study)</a></li><li><a href="/ai-olympiad/">AI Olympiad prep (self-study)</a></li><li><a href="/securityplus/">Security+</a></li></ul></div><div><h2>Practice</h2><ul><li><a href="/apcybersecurity/exam/">AP Cybersecurity exams</a></li><li><a href="/apcsp/exam/">AP CSP exam</a></li><li><a href="/apcsa/exam/">AP CSA exams</a></li><li><a href="/academy/quiz/">Join Quiz Battle</a></li><li><a href="/vocabulary/">Vocabulary lists</a></li><li><a href="/learn-cybersecurity/">Learn cybersecurity</a></li><li><a href="/learn-to-code/">Learn to code</a></li></ul></div><div><h2>Teachers</h2><ul><li><a href="/academy/teacher.html">Teacher Dashboard</a></li><li><a href="/academy/resources/">Teacher resources</a></li><li><a href="/teachers/">Guide for teachers</a></li><li><a href="/cte/">CTE programs and districts</a></li><li><a href="/homeschool/">Homeschool</a></li></ul></div><div><h2>Curriculum</h2><ul><li><a href="/academy/lessons/">Block coding curriculum</a></li><li><a href="/academy/python/lessons/">Python curriculum</a></li><li><a href="/computer-science-curriculum/">Computer science curriculum</a></li><li><a href="/cybersecurity-curriculum/">Cybersecurity curriculum</a></li><li><a href="/cte-curriculum/">CTE pathway curriculum</a></li><li><a href="/middle-school-coding/">Middle school coding</a></li><li><a href="/coding-for-kids/">Coding for kids and teens</a></li></ul></div><div><h2>More</h2><ul><li><a href="/about/">About</a></li><li><a href="/about/#contact">Contact</a></li><li><a href="/privacy/">Student privacy</a></li><li><a href="https://www.youtube.com/@cyberteaches" target="_blank" rel="noopener">YouTube</a></li><li><a href="/congressional-award-tracker/">Congressional Award Tracker</a></li></ul></div></div><div class="ctf-legal"><span>© CyberTeaches · <span class="ct-legal-links"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/accessibility/">Accessibility</a></span></span><span>AP® is a trademark of the College Board, which does not endorse this site. CompTIA and Security+ are trademarks of CompTIA.</span></div></div></footer><!--/ct-legal-->
 <script src="/academy/firebase-config.js"></script>
-<script src="/academy/family/family.js?v=1"></script>
+<script src="/academy/family/family.js?v=2"></script>
 <script src="/academy/course.js?v=31"></script>
+<script src="/academy/aiolympiad/units.js?v=3"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s), esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -128,7 +178,7 @@ details.faq{border-top:1px solid var(--line);padding:12px 0} details.faq summary
   $('#google').onclick = () => F.signInGoogle().catch(fail);
   const creds = () => [$('#email').value.trim(), $('#pass').value];
   $('#signin').onclick = () => F.signInEmail(...creds()).catch(fail);
-  $('#signup').onclick = () => { const [e, p] = creds(); if(p.length < 8) return note('Please use a password with 8 or more characters.', 'bad'); F.signUpEmail(e, p).catch(fail) };
+  $('#signup').onclick = () => { const [e, p] = creds(); if(p.length < 8) return note('Please use a password with 8 or more characters.', 'bad'); F.signUpEmail(e, p).then(() => F.sendVerify()).catch(fail) };
   $('#forgot').onclick = () => { const e = $('#email').value.trim(); if(!e) return note('Type your email first, then press Forgot password.', 'bad'); F.resetPassword(e).then(() => note('Check your email for a link to set a new password.', 'good')).catch(fail) };
 
   // Course size for the progress bars (the Family Edition puzzles are not loaded here, so use the lesson count)
@@ -150,20 +200,140 @@ details.faq{border-top:1px solid var(--line);padding:12px 0} details.faq summary
   }
 
   const progressCache = {};
+  // ---------- Family Dashboard ----------
+  // Courses a parent can assign. Self-study only: checked automatically, no teacher or answer key.
+  const AIOU = (window.AIO && AIO.UNITS) || [];
+  const COURSES = {
+    aiolympiad: {key: 'aiolympiad', name: 'AI Olympiad prep', who: 'High school · Python and machine learning · 11 units',
+      units: AIOU.map(u => ({u: u.u, title: u.title})), url: u => u === 1 ? '/ai-olympiad/' : '/ai-olympiad/unit-' + u + '/'},
+  };
+  const GRADES = ['3','4','5','6','7','8','9','10','11','12','Adult'];
+  // "Which courses interest you?" on the registration form. Kevin sees the totals on the Admin panel (Family access),
+  // also for courses not on the Family Dashboard yet. Same keys as FAMILY_COURSES in academy/teacher.html.
+  const INTERESTS = [['rover','Rover Coding (block coding)'],['python','Python Quest'],['aiexplorers','AI Explorers (middle school AI)'],['aiolympiad','AI Olympiad prep'],
+    ['apcsp','AP CSP'],['apcsa','AP CSA (Java)'],['apnetworking','AP Networking'],['apcyber','AP Cybersecurity'],['securityplus','CompTIA Security+'],['digcit','Digital Citizenship']];
+  const when = t => { const ms = t && (t.toMillis ? t.toMillis() : t.seconds != null ? t.seconds * 1000 : 0); return ms ? new Date(ms).toLocaleDateString() : '' };
+  // Courses are general: add a course here and FAM_TRACK = {course: key, ...} to its pages. One unit's summary saved by academy/family/track.js in kids/{kid}.cp.<course>.u<unit>: {xp, badges, lessons:[{id, t, s:[ex, quiz, boss], b}], at}
+  function unitRows(c, d){
+    const aio = (d && d.cp && d.cp[c.key]) || {};   // u1..u11 (and placement, skipped below)
+    let started = 0;
+    const rows = c.units.map(un => {
+      const x = aio['u' + un.u]; if(!x) return `<tr><td>${un.u}. ${esc(un.title)}</td><td colspan="3" style="color:var(--muted)">Not started</td></tr>`;
+      started++;
+      const ls = x.lessons || [], done = ls.filter(l => l.s && l.s[0]).length, stars = ls.reduce((a, l) => a + (l.s || []).filter(Boolean).length, 0);
+      const boss = ls.map(l => l.b ? l.b : '–').join(' · ');
+      return `<tr><td>${un.u}. ${esc(un.title)}</td><td>${done} / ${ls.length || 4}</td><td>${stars} / ${(ls.length || 4) * 3} ★</td><td title="Best boss-round score per lesson (60 or more passes, 75 is perfect)">${boss}</td></tr>`;
+    }).join('');
+    return {started, html: `<table class="units"><thead><tr><th>Unit</th><th>Lessons done</th><th>Stars</th><th>Boss-round tests</th></tr></thead><tbody>${rows}</tbody></table>`};
+  }
+  function courseBlock(c, d, opts){
+    const r = unitRows(c, d);
+    const last = d && d.updatedAt ? when(d.updatedAt) : '';
+    const pl = d && d.cp && d.cp[c.key] && d.cp[c.key].placement;
+    const plTxt = pl ? `<div class="stats">Placement quiz: ${+pl.total} / ${+pl.of || 20} · suggested start: Unit ${+pl.start || 1}</div>` : '';
+    return `<div class="course"><b>${esc(c.name)}</b>${plTxt}<div class="stats">${r.started ? `${r.started} of ${c.units.length} units started${last ? ' · last practiced ' + last : ''}` : 'Not started yet'}</div>
+      <details ${opts && opts.open ? 'open' : ''}><summary style="cursor:pointer;color:var(--accent);font-weight:700;font-size:15px">Progress by unit</summary>${r.html}
+      <p style="font-size:13px;color:var(--muted);margin:6px 0 0">A lesson is done when every code exercise passes. Each lesson has 3 stars: exercises, quiz questions right on the first try, and a boss-round test score of 60 or more.</p></details></div>`;
+  }
+  function openCourse(k, key){ F.setWho(k.id); location.href = COURSES[key].url(firstUnit(key, k)) }
+  const kidData = {};
+  function firstUnit(key, k){ const aio = (((kidData[k.id] || {}).cp) || {})[key] || {}; const us = COURSES[key].units.filter(un => aio['u' + un.u]); return us.length ? us[us.length - 1].u : 1 }
+
+  // Free access end date: set on approval (access.until), shown only; nothing locks or charges yet.
+  const freeUntil = a => { const d = new Date(((a && a.until) || '2027-06-30') + 'T12:00:00'); return isNaN(d) ? 'June 30, 2027' : d.toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'}) };
+  // Automatic approval: the server approves once the email is confirmed (up to 4 children).
+  let tried = false;
+  async function tryApprove(loud){
+    try { const r = await F.autoApprove();
+      if(loud && r.why === 'verify') note('We can\'t see the confirmation yet. Click the link in the email, then try again.', 'bad');
+      if(r.status === 'approved') note('✓ Your family is approved. Add your children and make a login for each one below.', 'good');
+      render() } catch(e){ if(loud) fail(e); else console.error(e) }
+  }
+  // Registration and approval status, at the top of the dashboard.
+  function statusBox(){
+    const box = $('#famStatus'), a = F.access();
+    const out = ` <button class="btn small" id="out2" type="button">Sign out</button>`;
+    if(!a){
+      box.innerHTML = `<h2>Register your family</h2><p><b>Free through June 30, 2027.</b> A paid subscription may be needed after that, and we'll tell you well before. Confirm your email (<b>${esc(F.parent.email || '')}</b>) and your family is approved right away.</p>
+        <form class="form" id="regForm" style="max-width:560px">
+          <input id="rName" maxlength="80" placeholder="Your name (parent or guardian)" required>
+          <label>How many children will use it? <select id="rKids">${[1,2,3,4].map(n => `<option>${n}</option>`).join('')}</select> <span style="font-size:14px;color:var(--muted)">More than 4? <a href="/about/?topic=general#contact" target="_blank">Contact us</a>.</span></label>
+          <div>Their grades:<div class="checks">${GRADES.map(g => `<label><input type="checkbox" value="${g}">${g === 'Adult' ? 'Adult' : 'Grade ' + g}</label>`).join('')}</div></div>
+          <div>Which courses interest you? <span style="color:var(--muted);font-size:14px">(AI Olympiad is ready now; tell us what to add next)</span><div class="checks" id="rInt">${INTERESTS.map(([k, n]) => `<label><input type="checkbox" value="${k}"${k === 'aiolympiad' ? ' checked' : ''}>${esc(n)}</label>`).join('')}</div></div>
+          <input id="rState" maxlength="40" placeholder="State (or country, outside the US)">
+          <textarea id="rNote" maxlength="1000" placeholder="Anything else? For example: homeschool, after school, which course you want"></textarea>
+          <label style="font-size:15px"><input type="checkbox" id="rAgree"> I am the parent or legal guardian of these children, and I agree to the <a href="/terms/" target="_blank">terms</a> and <a href="/privacy/" target="_blank">privacy policy</a>.</label>
+          <div><button class="btn primary" type="submit">Send for approval</button>${out}</div>
+        </form>`;
+      $('#regForm').onsubmit = async e => {
+        e.preventDefault();
+        const name = $('#rName').value.trim(); if(!name) return note('Please type your name.', 'bad');
+        if(!$('#rAgree').checked) return note('Please tick the box to confirm you are the parent or guardian.', 'bad');
+        e.target.querySelector('button[type=submit]').disabled = true;
+        try { await F.register({name, kids: $('#rKids').value, grades: [...box.querySelectorAll('.checks:not(#rInt) input:checked')].map(x => x.value), interests: [...box.querySelectorAll('#rInt input:checked')].map(x => x.value), state: $('#rState').value, note: $('#rNote').value}); note('Thanks! Your family is registered.', 'good'); tryApprove() }
+        catch(x){ e.target.querySelector('button[type=submit]').disabled = false; fail(x) }
+      };
+    } else if(a.status === 'pending' && (+a.kids || 1) <= 4 && !F.parent.emailVerified){
+      box.innerHTML = `<h2>One more step: confirm your email</h2><p>We sent a link to <b>${esc(F.parent.email || '')}</b>. Click it, then press the button below. Your family is approved right after that. (No email? Check the spam folder, or send it again.)</p>
+        <p><button class="btn primary" id="vDone" type="button">I clicked the link</button> <button class="btn" id="vSend" type="button">Send the link again</button>${out}</p>`;
+      $('#vDone').onclick = e => { e.target.disabled = true; tryApprove(true).finally(() => { e.target.disabled = false }) };
+      $('#vSend').onclick = e => { e.target.disabled = true; F.sendVerify().then(() => note('Sent. Check your email.', 'good')).catch(fail) };
+    } else if(a.status === 'pending'){
+      box.innerHTML = `<h2>Thanks, ${esc(a.name || '')}. Your family is waiting for approval.</h2><p>Families with more than 4 children are checked by hand, usually within a day. We'll email <b>${esc(F.parent.email || '')}</b> when it's done. This page updates by itself. You can add your children below now; their logins open after approval.</p><p>${out}</p>`;
+    } else if(a.status === 'rejected'){
+      box.innerHTML = `<h2>This family account was not approved.</h2><p>If you think this is a mistake, please <a href="/about/?topic=general#contact">contact us</a>. The free self-study courses on the <a href="/homeschool/">homeschool page</a> are still open to everyone.</p><p>${out}</p>`;
+    } else {
+      const n = F.maxLogins(), used = F.loginCount();
+      box.innerHTML = `<h2>Family Dashboard</h2><p>✓ Your family is approved for <b>${n}</b> child login${n === 1 ? '' : 's'} (${used} made). Free through ${esc(freeUntil(a))}.${(F.doc || {}).code ? ` Your family code: <span class="code">${esc(F.doc.code)}</span>` : ''}</p>
+        <p style="color:var(--muted);font-size:15px">Kids sign in at <b>cyberteaches.com/academy/family</b> with the family code, their username and password. Need more logins? <a href="/about/?topic=general#contact">Contact us</a>.</p><p>${out}</p>`;
+    }
+    const o = $('#out2'); if(o) o.onclick = () => F.signOut();
+  }
+
+  // The login part of a child's card: make one, or show the username with New password / Remove.
+  function loginBlock(k, el){
+    const box = document.createElement('div'); box.className = 'course';
+    if(!F.approved()){ box.innerHTML = '<b>Login</b><div class="stats">Opens when your family is approved.</div>'; el.appendChild(box); return }
+    const lg = F.loginOf(k.id);
+    if(lg){
+      box.innerHTML = `<b>Login</b><div class="stats">Username: <b>${esc(lg.login)}</b>${(F.doc || {}).code ? ' · Family code: <b>' + esc(F.doc.code) + '</b>' : ''}</div><div class="pwout"></div>
+        <div class="row" style="margin-top:6px"><button class="btn small" data-a="pw" type="button">New password</button> <button class="btn small danger" data-a="rm" type="button">Remove login</button></div>`;
+      box.querySelector('[data-a=pw]').onclick = async e => { const pw = F.newPassword(); e.target.disabled = true;
+        try { await F.resetLogin(k.id, pw); box.querySelector('.pwout').innerHTML = `<p class="msg good" style="margin:6px 0">New password: <span class="pw">${esc(pw)}</span><br><small>Write it down now. We don't keep passwords, so it won't show again.</small></p>` } catch(x){ fail(x) } e.target.disabled = false };
+      let armed = false; box.querySelector('[data-a=rm]').onclick = async e => { if(!armed){ armed = true; e.target.textContent = 'Click again to remove'; return } e.target.disabled = true; try { await F.removeLogin(k.id) } catch(x){ fail(x); e.target.disabled = false } };
+    } else {
+      const left = F.maxLogins() - F.loginCount();
+      if(left <= 0){ box.innerHTML = `<b>Login</b><div class="stats">You've used all ${F.maxLogins()} logins. <a href="/about/?topic=general#contact">Ask for more</a>.</div>`; el.appendChild(box); return }
+      const sug = String(k.name || '').toLowerCase().replace(/[^a-z0-9_]/g, '').slice(0, 14) || 'kid';
+      box.innerHTML = `<b>Make a login</b><div class="form" style="margin-top:6px"><input class="u" maxlength="20" placeholder="Username (letters, numbers, _)" value="${esc(sug)}"><input class="p" maxlength="64" value="${esc(F.newPassword())}" placeholder="Password (6 or more characters)">
+        <div><button class="btn primary small" type="button">Make login</button></div></div><div class="pwout"></div>`;
+      box.querySelector('button').onclick = async e => {
+        const u = box.querySelector('.u').value.trim().toLowerCase(), p = box.querySelector('.p').value;
+        if(!/^[a-z0-9_]{3,20}$/.test(u)) return note('Usernames are 3 to 20 letters, numbers or _ (no spaces).', 'bad');
+        if(p.length < 6 || p !== p.trim()) return note('Passwords are 6 or more characters, with no spaces at the start or end.', 'bad');
+        e.target.disabled = true; e.target.textContent = 'Making…';
+        try { const r = await F.makeLogin(k.id, u, p); note(`Login made for ${esc(k.name)}. Family code <b>${esc(r.code)}</b>, username <b>${esc(r.username)}</b>, password <span class="pw">${esc(p)}</span>. Write the password down now: we don't keep it, so it won't show again.`, 'good'); scrollTo({top: 0, behavior: 'smooth'}) }
+        catch(x){ fail(x); e.target.disabled = false; e.target.textContent = 'Make login' }
+      };
+    }
+    el.appendChild(box);
+  }
+
   async function kidCard(k){
     const el = document.createElement('div'); el.className = 'card kid';
-    el.innerHTML = `<div class="pic">${k.pic}</div><h3>${esc(k.name)}</h3><div class="stats">Loading progress…</div><div class="row"></div>`;
-    const row = el.querySelector('.row'), stats = el.querySelector('.stats');
-    const play = document.createElement('button'); play.className = 'btn primary small'; play.textContent = '▶ Play Rover';
-    play.disabled = !F.active(); play.title = F.active() ? '' : 'Get the Family plan to play every lesson';
-    play.onclick = () => { F.pick(k.id); location.href = '/academy/family/rover/' };
+    el.innerHTML = `<div class="pic">${k.pic}</div><h3>${esc(k.name)}</h3><div class="stats rover">Loading progress…</div><div class="row"></div>`;
+    const row = el.querySelector('.row'), stats = el.querySelector('.stats.rover');
     const ren = document.createElement('button'); ren.className = 'btn small'; ren.textContent = 'Edit';
     ren.onclick = () => editKid(k);
-    row.append(play, ren);
-    try {
-      const p = progressCache[k.id] || (progressCache[k.id] = await F.kidProgress(k.id) || {});
-      const when = p.updatedAt && p.updatedAt.toDate ? p.updatedAt.toDate().toLocaleDateString() : '';
-      stats.innerHTML = `${p.solved || 0} puzzles solved · ${p.stars || 0} ★${when ? '<br>Last played ' + when : '<br>Not started yet'}
+    if(F.active()){ const play = document.createElement('button'); play.className = 'btn primary small'; play.textContent = '▶ Play Rover';
+      play.onclick = () => { F.pick(k.id); location.href = '/academy/family/rover/' }; row.append(play) }
+    row.append(ren);
+    let p = {};
+    try { p = progressCache[k.id] || (progressCache[k.id] = await F.kidProgress(k.id) || {}) } catch(e){ stats.textContent = 'Could not load progress.' }
+    kidData[k.id] = p;
+    // Rover Family Edition progress (only once they have played it)
+    if(p.solved || F.active()){
+      stats.innerHTML = `Rover: ${p.solved || 0} puzzles solved · ${p.stars || 0} ★
         <div class="bar" style="margin-top:8px" title="Puzzles solved"><i style="width:${Math.min(100, (p.solved || 0) / PER_LEVEL * 100)}%"></i></div>`;
       if(p.solved && typeof CERT_UNITS !== 'undefined'){
         const c = document.createElement('div'); c.className = 'certs';
@@ -172,7 +342,26 @@ details.faq{border-top:1px solid var(--line);padding:12px 0} details.faq summary
           b.onclick = () => { F.pick(k.id); location.href = '/academy/family/rover/certificate.html?unit=' + cu.u }; c.appendChild(b) });
         stats.appendChild(c);
       }
-    } catch(e){ stats.textContent = 'Could not load progress.' }
+    } else stats.remove();
+    // Courses: assign, open, progress
+    if(F.approved() || (p.courses || []).length){
+      const assigned = p.courses || [];
+      Object.entries(COURSES).forEach(([key, c]) => {
+        const box = document.createElement('div'); box.className = 'course';
+        const on = assigned.includes(key);
+        box.innerHTML = `<label><input type="checkbox" ${on ? 'checked' : ''}> Assign ${esc(c.name)}</label><div class="stats" style="font-size:13px">${esc(c.who)}</div>`;
+        box.querySelector('input').onchange = async e => { e.target.disabled = true;
+          try { const list = e.target.checked ? [...new Set([...assigned, key])] : assigned.filter(x => x !== key); await F.assign(k.id, list); progressCache[k.id] = {...p, courses: list}; render() } catch(x){ fail(x); e.target.disabled = false } };
+        if(on || (p.cp && p.cp[key])){
+          box.insertAdjacentHTML('beforeend', courseBlock(c, p));
+          const o = document.createElement('button'); o.className = 'btn small'; o.textContent = 'Open on this computer as ' + k.name; o.style.marginTop = '6px';
+          o.title = 'Opens the course here, saving to ' + k.name + '\'s progress (for a shared family computer)';
+          o.onclick = () => openCourse(k, key); box.appendChild(o);
+        }
+        el.appendChild(box);
+      });
+    }
+    loginBlock(k, el);
     return el;
   }
   function picker(sel, cb){ return F.PICS.map(p => `<button type="button" data-p="${p}" class="${p === sel ? 'on' : ''}">${p}</button>`).join('') }
@@ -185,8 +374,9 @@ details.faq{border-top:1px solid var(--line);padding:12px 0} details.faq summary
     wrap.querySelector('#ks').onclick = async () => {
       const name = wrap.querySelector('#kn').value.trim(); if(!name) return note('Please type a nickname.', 'bad');
       const kids = F.kids().slice();
-      if(k) Object.assign(kids.find(x => x.id === k.id), {name, pic}); else { if(kids.length >= F.MAX_KIDS) return; kids.push({id: F.newKidId(), name, pic}) }
-      try { await F.saveKids(kids); note(''); done && done() } catch(e){ fail(e) }
+      let id = k && k.id;
+      if(k) Object.assign(kids.find(x => x.id === k.id), {name, pic}); else { if(kids.length >= F.maxKids()) return; id = F.newKidId(); kids.push({id, name, pic}) }
+      try { await F.saveKids(kids); if(F.approved() || (k && F.loginOf(k.id))) await F.saveKidDoc(id, {name, pic}).catch(e => console.error(e)); delete progressCache[id]; note(''); done && done() } catch(e){ fail(e) }
     };
     if(k){ wrap.querySelector('#kc').onclick = () => render();
       let armed = false; wrap.querySelector('#kd').onclick = async e => { if(!armed){ armed = true; e.target.textContent = 'Click again: this erases ' + k.name + '\'s progress'; return } try { await F.deleteKid(k.id); if(F.kidId === k.id) F.pick('') } catch(x){ fail(x) } } }
@@ -194,26 +384,62 @@ details.faq{border-top:1px solid var(--line);padding:12px 0} details.faq summary
   }
   function editKid(k){ const list = $('#kidList'); list.innerHTML = ''; const c = document.createElement('div'); c.className = 'card'; c.appendChild(kidForm(k, render)); list.appendChild(c); $('#addKid').innerHTML = '' }
 
+  // A child signed in with their family login: their courses.
+  function childView(){
+    const c = F.child, d = c.data || {}, el = $('#childView');
+    const assigned = (d.courses || []).filter(key => COURSES[key]);
+    el.innerHTML = `<div class="card"><div class="kid"><div class="pic">${esc(c.pic)}</div><h2>Hi, ${esc(c.name)}!</h2></div>
+      ${assigned.length ? '<p>Your courses are below. Your progress saves by itself, so your parent can see how you are doing.</p>' : '<p>Your parent hasn\'t assigned a course yet. Ask them to tick a course on their Family Dashboard.</p>'}
+      <div id="myCourses"></div><p style="margin-top:16px"><button class="btn small" id="kidOut" type="button">Sign out</button></p></div>`;
+    const box = $('#myCourses');
+    assigned.forEach(key => {
+      const co = COURSES[key], aio = (d.cp || {})[key] || {}; const us = co.units.filter(un => aio['u' + un.u]); const u = us.length ? us[us.length - 1].u : Math.max(1, Math.min(co.units.length, +((aio.placement || {}).start) || 1));
+      const w = document.createElement('div'); w.innerHTML = courseBlock(co, d, {open: true});
+      const go = document.createElement('a'); go.className = 'btn primary'; go.style.marginTop = '8px'; go.href = co.url(u); go.textContent = (us.length ? '▶ Continue: Unit ' : '▶ Start: Unit ') + u;
+      w.firstElementChild.appendChild(go);
+      const pick = document.createElement('div'); pick.className = 'certs'; pick.style.marginTop = '8px';
+      co.units.forEach(un => { const a = document.createElement('a'); a.className = 'btn small'; a.href = co.url(un.u); a.textContent = 'Unit ' + un.u; pick.appendChild(a) });
+      w.firstElementChild.appendChild(pick); box.appendChild(w);
+    });
+    $('#kidOut').onclick = () => F.signOut();
+  }
+
+  $('#kidForm').onsubmit = e => { e.preventDefault();
+    const code = $('#kCode').value.trim().toUpperCase(), u = $('#kUser').value.trim(), p = $('#kPass').value;
+    if(!/^[A-Z0-9]{6}$/.test(code)) return note('The family code is 6 letters and numbers. Ask your parent for it.', 'bad');
+    if(!u || !p) return note('Type your username and password.', 'bad');
+    F.signInChild(code, u, p).catch(() => note('That family code, username or password is not right. Check them, or ask your parent to make a new password.', 'bad'));
+  };
+
   let renderId = 0;
   async function render(){
     const id = ++renderId;
     planBox();
-    const signed = !!F.parent;
-    $('#account').classList.toggle('hidden', signed || !F.ready);
+    const kid = !!F.child, signed = !!F.parent && !kid && !F.isChildLogin(F.parent);
+    if(F.error && F.isChildLogin(F.parent)) note(esc(F.error.message), 'bad');
+    $('#account').classList.toggle('hidden', !!F.parent || !F.ready);
+    $('#about').classList.toggle('hidden', !!F.parent);
+    // Rover Family Edition is not for sale yet (Stripe not live): show the teaser, and the plan card only to families who have a plan.
+    $('#rover').classList.toggle('hidden', kid || (signed && !F.active()));
+    $('#plan').classList.toggle('hidden', !F.active());
     $('#dash').classList.toggle('hidden', !signed);
+    $('#childView').classList.toggle('hidden', !kid);
+    if(kid){ if(!F.error) note(''); childView(); return }
     if(!signed) return;
+    if(F.access() && F.access().status === 'pending' && !tried){ tried = true; tryApprove() }
+    statusBox();
     const kids = F.kids();
-    $('#kidsLead').innerHTML = F.active()
-      ? (kids.length ? 'Press Play to start a child\'s session on this device. Each child keeps their own stars, ranks, medals and certificates.' : 'Add each child who will play. Use a nickname: we never ask for a child\'s real name, email or birthday.')
-      : 'You can add your children now. Lessons 4 to 28 open when your Family plan is active.';
+    $('#kidsLead').innerHTML = !kids.length ? 'Add each child who will learn here. Use a nickname: we never ask for a child\'s real name, email or birthday.'
+      : F.approved() ? 'Assign a course, make a login, and check each child\'s progress here. Kids can also learn on a shared computer: press "Open on this computer".'
+      : F.active() ? 'Press Play to start a child\'s Rover session on this device.' : 'Course assignments and logins open when your family is approved.';
     const list = $('#kidList'); const cards = await Promise.all(kids.map(kidCard)); if(id !== renderId) return;
     list.innerHTML = ''; cards.forEach(c => list.appendChild(c));
     const add = $('#addKid'); add.innerHTML = '';
-    if(kids.length < F.MAX_KIDS){ const h = document.createElement('h3'); h.textContent = kids.length ? 'Add another child' : 'Add a child'; add.append(h, kidForm(null, render)) }
-    else add.innerHTML = '<p style="color:var(--muted)">Your plan has room for 4 children.</p>';
+    if(kids.length < F.maxKids()){ const h = document.createElement('h3'); h.textContent = kids.length ? 'Add another child' : 'Add a child'; add.append(h, kidForm(null, render)) }
+    else add.innerHTML = `<p style="color:var(--muted)">You have room for ${F.maxKids()} children.</p>`;
   }
   let last = '';
-  F.onChange(() => { const key = JSON.stringify([!!F.parent, F.ready, F.doc]); if(key === last) return; last = key; render() });
+  F.onChange(() => { const key = JSON.stringify([!!F.parent, F.ready, F.doc, F.child && F.child.data, !!F.error]); if(key === last) return; last = key; render() });
 })();
 </script>
 </body></html>

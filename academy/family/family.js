@@ -13,10 +13,23 @@
 //    prefix (window.FAM_PREFIX), so brothers and sisters on one computer never mix stars.
 //  - For the game page, window.Cloud looks like academy/cloud.js with no class: Cloud.user is the chosen child (only while
 //    the plan is active), Cloud.profile is that child's saved progress, and Cloud.save writes it back.
+//
+// Family Dashboard (Kevin 2026-12-29), free while testing:
+//  - The parent registers the family (families/{uid}.access: name, how many children, grades, state, note). Kevin
+//    approves on the Admin panel and sets access.maxKids (how many child logins). Families never get teacher access.
+//  - The parent makes a username and password for each child (functions/family-kids.js). A child signs in with the
+//    family code + username + password and sees the courses the parent assigned. Child accounts carry the claims
+//    {fam, kid}, so they can only read and save families/{fam}/kids/{kid}.
+//  - The parent assigns courses (kids/{kid}.courses, for now 'aiolympiad') and sees progress saved by the course pages
+//    through academy/family/track.js (kids/{kid}.cp.<course>.u<unit>). Every self-study course can join this way.
+//  - localStorage ctfam:who = {fam, kid} tells the course pages which child is learning on this device.
 (function(){
-  const MAX_KIDS = 4;
+  const MAX_KIDS = 6;   // Rover plan: 4 children; approved families: up to the number Kevin allows (at most 6)
+  const FAMILY_DOMAIN = '@family.cyberteaches.com';   // same as functions/family-kids.js
+  const whoKey = 'ctfam:who';
   const PICS = ['🦊','🐼','🐯','🐸','🐙','🦄','🐧','🦖','🐝','🚀','⭐','🤖'];
-  const CF = 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/';
+  let emu = false; try { emu = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !!localStorage.getItem('ctfam:emu') } catch(e){}
+  const CF = emu ? 'http://127.0.0.1:5001/cyberteaches-c7316/us-central1/' : 'https://us-central1-cyberteaches-c7316.cloudfunctions.net/';
   const kidKey = 'ctfam:kid';
   let kidId = ''; try { kidId = localStorage.getItem(kidKey) || '' } catch(e){}
   if(!/^[a-z0-9]{6,20}$/.test(kidId)) kidId = '';
@@ -29,6 +42,16 @@
     active(doc){ const p = (doc || Fam.doc || {}).plan || {}; const until = p.until && (p.until.toMillis ? p.until.toMillis() : p.until.seconds != null ? p.until.seconds * 1000 : +new Date(p.until));
       return (p.status === 'active' || p.status === 'trialing' || p.status === 'past_due') && (!until || until > Date.now() - 3 * 864e5) },
     kids(){ return ((Fam.doc || {}).kids || []).slice(0, MAX_KIDS) },
+    access(){ return (Fam.doc || {}).access || null },
+    loginOf(id){ return ((Fam.doc || {}).logins || {})[id] || null },   // {login, uid}, written only by functions/family-kids.js
+    loginCount(){ return Object.keys((Fam.doc || {}).logins || {}).length },
+    approved(){ const a = Fam.access(); return !!a && a.status === 'approved' },
+    // Child logins allowed (0 until approved) and child profiles allowed.
+    maxLogins(){ const a = Fam.access(); return Fam.approved() ? Math.max(1, Math.min(MAX_KIDS, Number(a.maxKids || a.kids) || 1)) : 0 },
+    maxKids(){ return Math.max(4, Fam.maxLogins()) },
+    child:null,   // when a child is signed in: {fam, kid, name, pic, data}
+    isChildLogin: u => !!(u && u.email && u.email.endsWith(FAMILY_DOMAIN)),
+    setWho(kid){ try { if(kid && Fam.parent){ localStorage.setItem(whoKey, JSON.stringify({fam: Fam.child ? Fam.child.fam : Fam.parent.uid, kid})) } else localStorage.removeItem(whoKey) } catch(e){} },
     kid(){ return Fam.kids().find(k => k.id === kidId) || null },
     pick(id){ try { if(id) localStorage.setItem(kidKey, id); else localStorage.removeItem(kidKey) } catch(e){} },
   };
@@ -62,13 +85,34 @@
 
   // Parent page helpers
   Fam.saveKids = async kids => {
-    kids = kids.slice(0, MAX_KIDS).map(k => ({id: k.id, name: String(k.name || '').trim().slice(0, 20), pic: PICS.includes(k.pic) ? k.pic : PICS[0]}));
+    kids = kids.slice(0, Fam.maxKids()).map(k => ({id: k.id, name: String(k.name || '').trim().slice(0, 20), pic: PICS.includes(k.pic) ? k.pic : PICS[0],
+}));
     await db.collection('families').doc(Fam.parent.uid).set({kids, email: Fam.parent.email || ''}, {merge: true});
     Fam.doc = {...(Fam.doc || {}), kids}; emit();
   };
   Fam.newKidId = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
   Fam.kidProgress = async id => { const s = await db.collection('families').doc(Fam.parent.uid).collection('kids').doc(id).get(); return s.exists ? s.data() : null };
-  Fam.deleteKid = async id => { await db.collection('families').doc(Fam.parent.uid).collection('kids').doc(id).delete().catch(() => {}); await Fam.saveKids(Fam.kids().filter(k => k.id !== id)) };
+  // Family Dashboard
+  Fam.register = async a => {
+    const access = {status: 'pending', agree: true, requestedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      name: String(a.name || '').trim().slice(0, 80), kids: Math.max(1, Math.min(4, parseInt(a.kids, 10) || 1)),
+      grades: (a.grades || []).slice(0, 14).map(String), state: String(a.state || '').slice(0, 40), interests: (a.interests || []).slice(0, 20).map(x => String(x).slice(0, 30)), note: String(a.note || '').trim().slice(0, 1000)};
+    await db.collection('families').doc(Fam.parent.uid).set({access, email: Fam.parent.email || '', ...(Fam.doc && Fam.doc.kids ? {} : {kids: []})}, {merge: true});
+  };
+  Fam.saveKidDoc = (id, data) => db.collection('families').doc(Fam.parent.uid).collection('kids').doc(id).set(data, {merge: true});
+  Fam.assign = (id, courses) => Fam.saveKidDoc(id, {courses: courses.slice(0, 20)});
+  // Automatic approval (functions/family-kids.js): approved once the email is confirmed.
+  Fam.autoApprove = async () => { if(Fam.parent && !Fam.parent.emailVerified){ await Fam.parent.reload().catch(() => {}); Fam.parent = auth.currentUser }
+    await Fam.parent.getIdToken(true); return Fam.call('familyKid', {action: 'approve'}) };
+  Fam.sendVerify = () => Fam.parent.sendEmailVerification({url: location.origin + '/academy/family/'});
+  Fam.makeLogin = (kidId, username, password) => Fam.call('familyKid', {action: 'create', kidId, username, password});
+  Fam.resetLogin = (kidId, password) => Fam.call('familyKid', {action: 'reset', kidId, password});
+  Fam.removeLogin = kidId => Fam.call('familyKid', {action: 'remove', kidId});
+  Fam.signInChild = (code, username, password) => auth.signInWithEmailAndPassword((String(username).trim() + '.' + String(code).trim() + FAMILY_DOMAIN).toLowerCase(), password);
+  Fam.newPassword = () => { const w = ['rocket','planet','comet','tiger','maple','river','pixel','cactus','falcon','robot','lemon','orbit','panda','delta','nova','cobalt'];
+    return w[Math.floor(Math.random() * w.length)] + (10 + Math.floor(Math.random() * 90)) };
+  Fam.deleteKid = async id => {
+    if(Fam.loginOf(id)) await Fam.removeLogin(id); await db.collection('families').doc(Fam.parent.uid).collection('kids').doc(id).delete().catch(() => {}); await Fam.saveKids(Fam.kids().filter(k => k.id !== id)) };
   // Stripe: the Cloud Function makes a Checkout (or billing portal) session and we go there.
   Fam.call = async (name, body = {}) => {
     const idToken = await Fam.parent.getIdToken();
@@ -83,7 +127,7 @@
   Fam.signInEmail = (email, pass) => auth.signInWithEmailAndPassword(email, pass);
   Fam.signUpEmail = (email, pass) => auth.createUserWithEmailAndPassword(email, pass);
   Fam.resetPassword = email => auth.sendPasswordResetEmail(email);
-  Fam.signOut = () => { Fam.pick(''); return auth.signOut() };
+  Fam.signOut = () => { Fam.pick(''); Fam.setWho(''); return auth.signOut() };
 
   let auth, db, stopDoc = null;
   function start(){
@@ -102,8 +146,22 @@
         Fam.db = db;
         auth.onAuthStateChanged(u => {
           if(stopDoc){ stopDoc(); stopDoc = null }
-          Fam.parent = u || null; Fam.doc = null; Cloud.user = null; Cloud.profile = null;
+          Fam.parent = u || null; Fam.doc = null; Fam.child = null; Cloud.user = null; Cloud.profile = null;
           if(!u){ Cloud.ready = Fam.ready = true; emit(); return }
+          if(Fam.isChildLogin(u)){
+            // A child signed in: only their own progress doc. Rover Family Edition stays on the parent's device for now.
+            u.getIdTokenResult().then(t => {
+              const fam = t.claims.fam, kid = t.claims.kid;
+              if(!fam || !kid){ Fam.error = new Error('This login is not set up yet. Ask your parent to make it again.'); Cloud.ready = Fam.ready = true; emit(); return }
+              try { localStorage.setItem(whoKey, JSON.stringify({fam, kid})) } catch(e){}
+              stopDoc = db.collection('families').doc(fam).collection('kids').doc(kid).onSnapshot(s => {
+                const d = s.exists ? s.data() : {};
+                Fam.child = {fam, kid, name: d.name || u.displayName || 'Student', pic: d.pic || '⭐', data: d};
+                Cloud.ready = Fam.ready = true; emit();
+              }, e => { console.error(e); Fam.error = e; Cloud.ready = Fam.ready = true; emit() });
+            }).catch(e => { console.error(e); Fam.error = e; Cloud.ready = Fam.ready = true; emit() });
+            return;
+          }
           stopDoc = db.collection('families').doc(u.uid).onSnapshot(async s => {
             Fam.doc = s.exists ? s.data() : {kids: []};
             const k = Fam.kid();

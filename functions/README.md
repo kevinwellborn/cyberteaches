@@ -240,3 +240,23 @@ tools/family/build-rover.js, rebuild (`node tools/family/build-rover.js`) and li
 ### Test
 `node functions/family-test.js` (fake Stripe and Firestore). The whole parent flow was also run in the Firebase
 emulators: on localhost, `localStorage.setItem('ctfam:emu','1')` makes academy/family/family.js use them.
+
+# Family Dashboard (academy/family/)
+
+Parents register a family (up to 4 children, which courses interest them), confirm their email, and are approved
+automatically (`familyKid` action `approve`, in `family-kids.js`). Then they make a username and password for each child
+(`familyKid` create / reset / remove). Children sign in with the family code + username + password; their accounts carry
+the claims `{fam, kid}` so `firestore.rules` let them read and save only their own progress. AI Olympiad Units 2 to 11
+open for a signed-in family child (`academy/family/track.js`). Kevin sees every family, can change the number of child
+logins (up to 6) or turn a family off on the Admin panel (Family access). `familyAccessEmails` emails Kevin about each new
+family and the parent when they are approved. Free access ends `FREE_UNTIL` (2027-06-30), shown only: nothing locks or charges.
+
+Deploy (in `~/Documents/cyberteaches`, before merging the pull request):
+
+```sh
+git checkout main && git pull && git checkout family-dashboard
+firebase deploy --only firestore:rules --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+firebase deploy --only functions:familyKid,functions:familyAccessEmails --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+```
+
+Firebase console > Authentication > Sign-in method: Email/Password must be on (parents and child logins use it).
