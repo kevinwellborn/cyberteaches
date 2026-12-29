@@ -23,3 +23,6 @@ tools/video-backup/.bunny
 tools/digcit/keys/
 # AI Foundations Classroom Edition plain answer keys: encrypt with node tools/aifound/lock.js, commit only answer-key.enc.json
 tools/aifound/keys/
+
+# Rover Family Edition reference solutions (made by tools/family/rover-gen.js)
+tools/family/keys/

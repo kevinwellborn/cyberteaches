@@ -146,7 +146,7 @@ together stops at `monthlyDollars` in `help.js`.
 | Each helper's rules, limits and checks | `functions/learn.js` (`TOOLS`) |
 | Written questions | `REVIEW.quizOpen` in each review's `data.js` (question, sentence starter, scoring points, sample). Build `assets/ai/reviews.json` with `node tools/ai/build-reviews.js` after a change (`--check` tells you if it is out of date). Students see Part 4 only while the AI helpers are on. |
 | Question data the function reads | `assets/ai/frq.json`, built by `node tools/ai/build-frq.js` from the exam data files. Run it again after changing a free-response question, scoring point or sample (`--check` tells you if it is out of date). The function reads the live copy from cyberteaches.com (10-minute cache), so no redeploy is needed. |
-| Puzzle data for hints | `assets/ai/rover.json` + `assets/ai/python.json`, built by `node tools/ai/build-puzzles.js` from `academy/course.js` and the Python Quest levels. Run it again after changing a puzzle (`--check` tells you if it is out of date). |
+| Puzzle data for hints | `assets/ai/rover.json` + `assets/ai/python.json`, built by `node tools/ai/build-puzzles.js` from `academy/course.js` and the Python Quest levels. The AI Olympiad self-study exercises (course `aiolympiad`, every Python exercise in `ai-olympiad/` Units 1 to 11, keyed `2-5a` = Unit 2, Exercise 5a) are in `assets/ai/aiolympiad.json`, built by the same script. Run it again after changing a puzzle (`--check` tells you if it is out of date). |
 
 ## Protections
 
@@ -209,3 +209,54 @@ unscored. At most 3 graded tries per student a day (`finalLimits/`, no client ac
 Part B's scoring points are not in `assets/ai/reviews.json` either: `learnHelp` (tool `written`) merges them from the key.
 The key is `functions/final-keys/cyf1.enc.json` (encrypted with the answer-key secret, read from Firestore
 `config/answerKey.secret`), written by `node tools/apcyber/final-build.js`. A changed key needs a functions deploy.
+
+## Family Edition plan with Stripe (`familyCheckout`, `familyPortal`, `stripeWebhook`)
+Parents buy the yearly Family plan ($79 a year, $59 the first year at launch) for the Family Edition courses
+(academy/family/). Code: `functions/family.js`. The price is set in code (`PRICE_CENTS`, `LAUNCH_OFF_CENTS`,
+`LAUNCH`), so no product has to be made in Stripe by hand; the launch coupon `FAMILY-LAUNCH-59` is created the first
+time someone checks out. `families/{uid}.plan` is written only by the webhook (firestore.rules stop the browser).
+
+### One-time setup (Kevin), test mode first
+1. Stripe dashboard (test mode on): Developers > API keys > copy the **Secret key** (`sk_test_...`).
+2. Firebase console > Authentication > Sign-in method: turn on **Email/Password** (parents without Google use it).
+3. In Terminal, in ~/Documents/cyberteaches:
+   `firebase functions:secrets:set STRIPE_SECRET_KEY --project cyberteaches-c7316 --account kevinwellborn714@gmail.com` (paste the key)
+4. Deploy rules first, then the functions:
+   `firebase deploy --only firestore:rules --project cyberteaches-c7316 --account kevinwellborn714@gmail.com`
+   `firebase deploy --only functions:familyCheckout,functions:familyPortal,functions:stripeWebhook,functions:learnHelp --project cyberteaches-c7316 --account kevinwellborn714@gmail.com`
+   (`stripeWebhook` needs the next secret; the first deploy asks for it, or set a placeholder and redo step 5.)
+5. Stripe > Developers > Webhooks > Add endpoint: URL `https://us-central1-cyberteaches-c7316.cloudfunctions.net/stripeWebhook`,
+   events `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`,
+   `customer.subscription.deleted`, `invoice.paid`. Copy its **Signing secret** (`whsec_...`), then
+   `firebase functions:secrets:set STRIPE_WEBHOOK_SECRET ...` and deploy `functions:stripeWebhook` again.
+6. Stripe > Settings > Billing > Customer portal: turn it on (cancel at period end, update card, invoices).
+7. Test with card 4242 4242 4242 4242 on /academy/family/. The plan should show as active within a few seconds.
+
+### Going live (after the LLC, EIN and business bank account)
+Switch Stripe to live mode, repeat steps 1, 3, 5 and 6 with the live keys, add the refund and Family plan words to
+/terms/ and /privacy/, then remove `<meta name="robots" content="noindex">` from tools/family/hub.html and
+tools/family/build-rover.js, rebuild (`node tools/family/build-rover.js`) and link the parent page from the site.
+
+### Test
+`node functions/family-test.js` (fake Stripe and Firestore). The whole parent flow was also run in the Firebase
+emulators: on localhost, `localStorage.setItem('ctfam:emu','1')` makes academy/family/family.js use them.
+
+# Family Dashboard (academy/family/)
+
+Parents register a family (up to 4 children, which courses interest them), confirm their email, and are approved
+automatically (`familyKid` action `approve`, in `family-kids.js`). Then they make a username and password for each child
+(`familyKid` create / reset / remove). Children sign in with the family code + username + password; their accounts carry
+the claims `{fam, kid}` so `firestore.rules` let them read and save only their own progress. AI Olympiad Units 2 to 11
+open for a signed-in family child (`academy/family/track.js`). Kevin sees every family, can change the number of child
+logins (up to 6) or turn a family off on the Admin panel (Family access). `familyAccessEmails` emails Kevin about each new
+family and the parent when they are approved. Free access ends `FREE_UNTIL` (2027-06-30), shown only: nothing locks or charges.
+
+Deploy (in `~/Documents/cyberteaches`, before merging the pull request):
+
+```sh
+git checkout main && git pull && git checkout family-dashboard
+firebase deploy --only firestore:rules --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+firebase deploy --only functions:familyKid,functions:familyAccessEmails --project cyberteaches-c7316 --account kevinwellborn714@gmail.com
+```
+
+Firebase console > Authentication > Sign-in method: Email/Password must be on (parents and child logins use it).

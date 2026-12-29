@@ -1,4 +1,4 @@
-// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json and apnetworking.json: what the AI hint coach and "Explain in
+// Builds assets/ai/rover.json, python.json, apcyber.json, apcsp.json, apnetworking.json, aiolympiad.json, apcspself.json and apcyberself.json: what the AI hint coach and "Explain in
 // my language" need to know about each puzzle or AP Cybersecurity Classroom challenge (tools "hint" and "ell" in
 // functions/learn.js). The browser sends only the puzzle id, the student's program and the last
 // message; the puzzle itself is looked up here, so the hint coach can't be used for anything else.
@@ -8,9 +8,10 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..', '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
-function rover() {
+function rover(family) {
   const ctx = {window: {}, document: {documentElement: {dataset: {}, style: {setProperty() {}}}}, console};
   vm.createContext(ctx);
+  if (family) vm.runInContext(read('academy/family/rover/levels.js'), ctx);   // Family Edition puzzles replace LEVELS
   vm.runInContext(read('academy/course.js') + '\n;this.__out = {LEVELS, UNITS};', ctx);
   const page = read('academy/index.html');
   const blocks = vm.runInNewContext('(' + /const BLOCKS = (\{[\s\S]*?\n\});/.exec(page)[1] + ')');
@@ -88,8 +89,59 @@ function classroom(dir, global) {
   return out;
 }
 
-const files = {'assets/ai/rover.json': rover(), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
-  'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN')};
+// AI Olympiad self-study course (ai-olympiad/index.html = Unit 1, ai-olympiad/unit-N/index.html): the Python exercises,
+// keyed '<unit>-<exercise id>' ('2-5a' = Unit 2, Exercise 5a). The solution and built-in hint are private: the coach
+// uses them to aim its hint and never copies them (the page shows them too, after a hint or two checks).
+function aiolympiad() {
+  const txt = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+  const out = {};
+  for (let u = 1; u <= 11; u++) {
+    const f = u === 1 ? 'ai-olympiad/index.html' : `ai-olympiad/unit-${u}/index.html`;
+    if (!fs.existsSync(path.join(ROOT, f))) continue;
+    const page = read(f), i = page.indexOf('const L = '), j = page.indexOf('L.forEach(l=>l.blocks.push', i);
+    const L = vm.runInNewContext('(' + page.slice(i + 10, j).trim().replace(/;$/, '') + ')');
+    L.forEach((l, k) => l.blocks.filter(b => b.t === 'ex').forEach(b => {
+      out[u + '-' + b.id] = {lesson: `Unit ${u}, Lesson ${u === 1 ? '' : u + '.'}${k + 1}: ${l.title}`, title: txt(b.title), bug: !!b.bug,
+        task: txt(b.task), start: b.start || '', hint: txt(b.hint), solution: b.sol || ''};
+    }));
+  }
+  return out;
+}
+
+// AP CSP self-study course (apcsp/): the four AP-style practice questions on each topic page, keyed '<topic>-<n>'
+// ('3.10-2' = Topic 3.10, question 2). Same challenge format as the Classroom Editions, so learn.js treats it as one.
+// These are the self-study questions (apcsp/questions.js), not the Classroom Edition's.
+function apcspself() {
+  const ctx = {console};
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  for (const f of ['content.js', 'questions.js']) vm.runInContext(read('apcsp/' + f), ctx);
+  const out = {};
+  for (const u of ctx.AP_UNITS) for (const t of u.topics) (t.quiz || []).forEach((q, i) => {
+    out[t.id + '-' + (i + 1)] = {lesson: `Big Idea ${u.num}: ${u.title}, Topic ${t.id}: ${t.title}`, type: 'Choose one', title: '',
+      scene: q.st ? (/[←{}]|PROCEDURE|DISPLAY|REPEAT/.test(q.st) ? 'Code:\n' : '') + q.st : '', q: q.q, choices: q.a.slice(), answer: q.a[q.c], why: q.why || ''};
+  });
+  return out;
+}
+
+// AP Cybersecurity self-study course (apcybersecurity/): the four AP-style practice questions on each topic page, keyed '<topic>-<n>'.
+// These are the self-study questions (apcybersecurity/questions.js), not the Classroom Edition's (academy/apcyber/).
+function apcyberself() {
+  const ctx = {console};
+  ctx.window = ctx;
+  vm.createContext(ctx);
+  for (const f of ['content.js', 'questions.js']) vm.runInContext(read('apcybersecurity/' + f), ctx);
+  const out = {};
+  for (const u of ctx.AP_UNITS) for (const t of u.topics) (t.quiz || []).forEach((q, i) => {
+    out[t.id + '-' + (i + 1)] = {lesson: `Unit ${u.num}: ${u.title}, Topic ${t.id}: ${t.title}`, type: 'Choose one', title: '',
+      scene: q.st || '', q: q.q, choices: q.a.slice(), answer: q.a[q.c], why: q.why || ''};
+  });
+  return out;
+}
+
+const files = {'assets/ai/rover.json': rover(), 'assets/ai/roverfam.json': rover(true), 'assets/ai/python.json': python(), 'assets/ai/apcyber.json': classroom('apcyber', 'CY'),
+  'assets/ai/apcsp.json': classroom('apcsp', 'CSPC'), 'assets/ai/apnetworking.json': classroom('apnetworking', 'APN'), 'assets/ai/aiolympiad.json': aiolympiad(),
+  'assets/ai/apcspself.json': apcspself(), 'assets/ai/apcyberself.json': apcyberself()};
 let stale = false;
 for (const [f, d] of Object.entries(files)) {
   const json = JSON.stringify(d) + '\n', p = path.join(ROOT, f);

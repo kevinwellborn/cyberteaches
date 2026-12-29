@@ -3,17 +3,19 @@
 //  - teacherApprovedEmail: Kevin approves on the Admin panel (status becomes 'approved') -> email the teacher.
 //  - pilotRequestAlert: the CTE pilot form (/cte/) or the contact form (/about/) adds pilotRequests/{id} -> email Kevin.
 //  - helpChat: the "Ask CyberTeaches" chat bubble on every page (assets/help/chat.js). Setup and limits: functions/README.md.
+//  - familyAccessEmails: a parent registers a family, or Kevin approves one (families/{uid}.access) -> email Kevin / the parent.
+//  - familyKid: an approved parent makes, resets or removes a child login (functions/family-kids.js).
 //  - learnHelp: AI learning helpers (functions/learn.js), e.g. feedback on AP practice exam free-response answers.
 // Mail goes out through Kevin's Gmail with an app password kept in Secret Manager (GMAIL_APP_PASSWORD),
 // never in this repo. Setup steps: functions/README.md.
-const {onDocumentCreated, onDocumentUpdated} = require('firebase-functions/v2/firestore');
+const {onDocumentCreated, onDocumentUpdated, onDocumentWritten} = require('firebase-functions/v2/firestore');
 const {defineSecret} = require('firebase-functions/params');
 const logger = require('firebase-functions/logger');
 const nodemailer = require('nodemailer');
 const {initializeApp} = require('firebase-admin/app');
 const {getFirestore} = require('firebase-admin/firestore');
 const {getAuth} = require('firebase-admin/auth');
-const {requestAlert, receivedNote, approvedNote, justApproved, pilotAlert} = require('./emails');
+const {requestAlert, receivedNote, approvedNote, justApproved, pilotAlert, familyAlert, familyApprovedNote, familyJustRequested, familyJustApproved} = require('./emails');
 const {checkSite} = require('./site-check');
 initializeApp();
 
@@ -425,3 +427,31 @@ exports.studentLogin = onRequest({region: 'us-central1', maxInstances: 2, concur
     return res.status(503).json(fail);
   }
 });
+
+// ---------- Family Edition yearly plan (Stripe): functions/family.js ----------
+const STRIPE_SECRET_KEY = defineSecret('STRIPE_SECRET_KEY');
+const STRIPE_WEBHOOK_SECRET = defineSecret('STRIPE_WEBHOOK_SECRET');
+const family = require('./family').makeFamily({getAuth, getFirestore, FieldValue, logger, cors, ORIGINS,
+  secret: () => STRIPE_SECRET_KEY.value(), webhookSecret: () => STRIPE_WEBHOOK_SECRET.value()});
+const famOpts = {region: 'us-central1', maxInstances: 2, concurrency: 20, memory: '256MiB', timeoutSeconds: 60};
+exports.familyCheckout = onRequest({...famOpts, secrets: [STRIPE_SECRET_KEY]}, family.checkout);
+exports.familyPortal = onRequest({...famOpts, secrets: [STRIPE_SECRET_KEY]}, family.portal);
+exports.stripeWebhook = onRequest({...famOpts, secrets: [STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET]}, family.webhook);
+
+// ---------- Family Dashboard: family registration emails and child logins ----------
+// Parent registers (access.status becomes 'pending') -> email Kevin. Kevin approves on the Admin panel -> email the parent.
+exports.familyAccessEmails = onDocumentWritten({...opts, document: 'families/{uid}'}, async event => {
+  const before = event.data.before.exists ? event.data.before.data() : null, after = event.data.after.exists ? event.data.after.data() : null;
+  if (!after) return;
+  if (familyJustRequested(before, after)) {
+    let email = after.email || '';
+    try { email = (await getAuth().getUser(event.params.uid)).email || email; } catch (e) { logger.warn('family request: no auth user', {uid: event.params.uid}); }
+    await send(ADMIN_EMAIL, familyAlert(after.access, email));
+  } else if (familyJustApproved(before, after)) {
+    let to = '';
+    try { to = usable((await getAuth().getUser(event.params.uid)).email); } catch (e) { logger.warn('approved family: no auth user', {uid: event.params.uid}); }
+    if (to) await send(to, familyApprovedNote(after.access));
+  }
+});
+const familyKids = require('./family-kids').makeFamilyKids({getAuth, getFirestore, FieldValue, logger, cors});
+exports.familyKid = onRequest({region: 'us-central1', maxInstances: 2, concurrency: 20, memory: '256MiB', timeoutSeconds: 60}, familyKids.handle);

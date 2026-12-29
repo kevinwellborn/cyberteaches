@@ -14,10 +14,11 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
-const V = 10; // bump when assets/site-nav.css or assets/site-nav.js change
+const V = 11; // bump when assets/site-nav.css or assets/site-nav.js change
 const SKIP_NAMES = /^(slides|classwork|lesson-plan|teacher-guide(-\d+)?|certificate|booklet|exam-\d-booklet|.*-key)\.html$/;
 const SKIP_DIRS = ['.git', 'node_modules', '__', 'functions', 'tools', 'docs'];
-const SKIP_FILES = ['award-tracker/index.html'];
+// Family Edition pages get their header from academy/index.html when tools/family/build-rover.js builds them.
+const SKIP_FILES = ['award-tracker/index.html', 'academy/family/index.html', 'academy/family/rover/index.html'];
 
 const L = (href, name, note) => ({ href, name, note });
 const MENU = [
@@ -70,6 +71,30 @@ const MENU = [
       L('/homeschool/', 'Homeschool'),
     ] },
   ] },
+  // Kevin 2026-12-28: a tab for parents and homeschools that points them to the courses meant for them.
+  // Family Edition is listed as coming soon until Stripe checkout is live (then link /academy/family/).
+  { id: 'parents', name: 'Parents<span class="ctn-long"> &amp; homeschool</span>', wide: true, groups: [
+    { name: 'Start here', links: [
+      L('/homeschool/', 'Homeschool guide', 'Which course fits my child'),
+      L('/homeschool/#path', 'Suggested course path', 'Middle school to AP, step by step'),
+      L('/coding-for-kids/', 'Coding for kids and teens'),
+    ] },
+    { name: 'Free self-study courses', links: [
+      L('/academy/', 'Rover Coding', 'Lessons 1-6 free · block coding'),
+      L('/academy/python/', 'Python Quest', 'Unit 1 free · real Python'),
+      L('/ai-explorers/', 'AI Explorers', 'Middle school AI'),
+      L('/apcsp/', 'AP CSP (self-study)'),
+      L('/apcsa/', 'AP CSA (Java)'),
+      L('/networking/', 'AP Networking (self-study)'),
+      L('/apcybersecurity/', 'AP Cybersecurity (self-study)'),
+      L('/ai-olympiad/', 'AI Olympiad prep (self-study)', 'High school · Unit 1 free, Units 2-11 with a free family account'),
+      L('/securityplus/', 'CompTIA Security+', 'For older students'),
+    ] },
+    { name: 'Family Edition', links: [
+      L('/academy/family/', 'Family Dashboard', 'Free · child logins, assign courses, see progress'),
+      L('/homeschool/#family', 'Rover Coding Family Edition', 'Coming soon · new puzzles + parent page'),
+    ] },
+  ] },
   { id: 'districts', name: 'For schools', href: '/cte/' },
   { id: 'about', name: 'About', links: [
     L('/about/', 'About CyberTeaches'),
@@ -93,16 +118,16 @@ const EDITIONS = {
   'academy/aiexplorers/index.html': { kind: 'class', what: 'AI Explorers Classroom Edition', who: 'middle school AI for teachers and their students: class sign-in, Teacher Dashboard and lesson locks.', twin: ['/ai-explorers/', 'Studying on your own? Free self-study version'] },
   'ai-explorers/index.html': { kind: 'self', what: 'AI Explorers self-study course', who: 'middle school AI you learn on your own, at your pace.', twin: ['/academy/aiexplorers/', 'Teaching a class? Classroom Edition'] },
   'ai-olympiad/index.html': { kind: 'self', what: 'AI Olympiad self-study course', who: 'learn on your own at your pace, with Python you run in the browser.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-2/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 2', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-3/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 3', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-4/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 4', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-5/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 5', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-6/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 6', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-7/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 7', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-8/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 8', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-9/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 9', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-10/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 10', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
-  'ai-olympiad/unit-11/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 11', who: 'locked for now. Unit 1 is free; Units 2 and up open in a teacher\'s class.', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-2/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 2', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-3/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 3', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-4/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 4', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-5/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 5', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-6/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 6', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-7/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 7', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-8/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 8', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-9/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 9', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-10/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 10', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
+  'ai-olympiad/unit-11/index.html': { kind: 'self', what: 'AI Olympiad self-study course, Unit 11', who: 'Unit 1 is free; Units 2 to 11 open with a free family account (or in a teacher\'s class).', twin: ['/academy/aiolympiad/', 'Teaching a class? Classroom Edition'] },
   'academy/index.html': { kind: 'class', what: 'Rover Coding', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'academy/python/index.html': { kind: 'class', what: 'Python Quest', who: 'a classroom course that works with the Teacher Dashboard. Students can also play on their own.' },
   'app-builder/index.html': { kind: 'class', what: 'App Builder', who: 'a classroom course with a class gradebook. Anyone can also build on their own.' },
@@ -124,7 +149,8 @@ function editionBar(rel) {
 
 // Which top menu is highlighted for a page.
 function section(rel) {
-  if (/^(academy\/resources\/|academy\/teacher\.html|app-builder\/teacher\.html|apcybersecurity\/resources\/|networking\/teachers\/|teachers\/|homeschool\/|vocabulary\/|learn-|cte-curriculum\/|computer-science-curriculum\/|cybersecurity-curriculum\/|middle-school-coding\/|coding-for-kids\/)/.test(rel)) return 'teachers';
+  if (/^(academy\/resources\/|academy\/teacher\.html|app-builder\/teacher\.html|apcybersecurity\/resources\/|networking\/teachers\/|teachers\/|vocabulary\/|learn-|cte-curriculum\/|computer-science-curriculum\/|cybersecurity-curriculum\/|middle-school-coding\/)/.test(rel)) return 'teachers';
+  if (/^(homeschool\/|coding-for-kids\/)/.test(rel)) return 'parents';
   if (/^(academy|apcsp|apcsa|apcybersecurity|ap-cyber|securityplus|networking|apnetworking|app-builder|python)\//.test(rel)) return 'courses';
   if (/^cte\//.test(rel)) return 'districts';
   if (/^(about|privacy|terms|accessibility)\//.test(rel)) return 'about';
@@ -200,7 +226,7 @@ function header(rel, hasMain, hasSkip) {
     const body = m.groups
       ? m.groups.map(g => `<div class="ctn-group${g.kind ? ' ctn-' + g.kind : ''}"><h3>${esc(g.name)}${g.note ? `<small>${esc(g.note)}</small>` : ''}</h3>${g.links.map(l => linkHtml(l, here)).join('')}</div>`).join('')
       : m.links.map(l => linkHtml(l, here)).join('');
-    return `<details class="ctn-dd${on}"><summary>${m.name}</summary><div class="ctn-panel${m.wide ? ' ctn-wide ctn-c' + m.groups.length : ''}">${body}</div></details>`;
+    return `<details class="ctn-dd ctn-dd-${m.id}${on}"><summary>${m.name}</summary><div class="ctn-panel${m.wide ? ' ctn-wide ctn-c' + m.groups.length : ''}">${body}</div></details>`;
   }).join('');
   const cr = crumbs(rel);
   const crumbHtml = cr.length ? `<nav class="ctn-crumbs" aria-label="Breadcrumb"><ol>${cr.map(([h, n], i) => i === cr.length - 1
@@ -216,7 +242,7 @@ function header(rel, hasMain, hasSkip) {
 
 const FOOTER = [
   ['Classroom courses', [['/academy/apcyber/', 'AP Cybersecurity Classroom Edition'], ['/academy/apcsp/', 'AP CSP Classroom Edition'], ['/academy/apcsa/', 'AP CSA Classroom Edition'], ['/academy/aiolympiad/', 'AI Olympiad Classroom Edition'], ['/academy/digcit/', 'Digital Citizenship Classroom Edition'], ['/academy/aifound/', 'AI Foundations Classroom Edition'], ['/academy/aiexplorers/', 'AI Explorers Classroom Edition'], ['/academy/apnetworking/', 'AP Networking Classroom Edition'], ['/academy/', 'Rover Coding'], ['/academy/python/', 'Python Quest'], ['/app-builder/', 'App Builder'], ['/#compare', 'Classroom or self-study?']]],
-  ['Self-study courses', [['/apcybersecurity/', 'AP Cybersecurity (self-study)'], ['/apcsp/', 'AP CSP (self-study)'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking (self-study)'], ['/securityplus/', 'Security+']]],
+  ['Self-study courses', [['/apcybersecurity/', 'AP Cybersecurity (self-study)'], ['/apcsp/', 'AP CSP (self-study)'], ['/apcsa/', 'AP CSA (Java)'], ['/networking/', 'AP Networking (self-study)'], ['/ai-olympiad/', 'AI Olympiad prep (self-study)'], ['/securityplus/', 'Security+']]],
   ['Practice', [['/apcybersecurity/exam/', 'AP Cybersecurity exams'], ['/apcsp/exam/', 'AP CSP exam'], ['/apcsa/exam/', 'AP CSA exams'], ['/academy/quiz/', 'Join Quiz Battle'], ['/vocabulary/', 'Vocabulary lists'], ['/learn-cybersecurity/', 'Learn cybersecurity'], ['/learn-to-code/', 'Learn to code']]],
   ['Teachers', [['/academy/teacher.html', 'Teacher Dashboard'], ['/academy/resources/', 'Teacher resources'], ['/teachers/', 'Guide for teachers'], ['/cte/', 'CTE programs and districts'], ['/homeschool/', 'Homeschool']]],
   ['Curriculum', [['/academy/lessons/', 'Block coding curriculum'], ['/academy/python/lessons/', 'Python curriculum'], ['/computer-science-curriculum/', 'Computer science curriculum'], ['/cybersecurity-curriculum/', 'Cybersecurity curriculum'], ['/cte-curriculum/', 'CTE pathway curriculum'], ['/middle-school-coding/', 'Middle school coding'], ['/coding-for-kids/', 'Coding for kids and teens']]],

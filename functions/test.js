@@ -241,10 +241,37 @@ console.log('help chat checks passed');
     const el = learn.TOOLS.ell.prepare({course, level: '1.1-1', lang: 'vi'}, d);
     assert(!el.error && el.system.includes(name) && !el.messages[0].content.includes('private') && el.cacheKey.startsWith({apcsp: 'csp', apnetworking: 'apn'}[course] + ':1.1-1:vi:'), course + ' ell');
   }
+  // AP CSP self-study practice questions (apcsp/), its own data file
+  const ss = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcspself.json'), 'utf8'));
+  assert.strictEqual(h.data('apcspself'), 'apcspself.json');
+  assert(Object.keys(ss).length >= 130 && Object.values(ss).every(x => x.lesson && x.q && x.answer && x.choices.length === 4), 'apcspself data');
+  const sh = h.prepare({course: 'apcspself', level: '3.10-2', program: 'Picked: 3', result: 'Not quite.'}, ss);
+  assert(!sh.error && sh.system.includes('AP Computer Science Principles self-study course') && sh.messages[0].content.includes('REMOVE(words, 2)') && sh.messages[0].content.includes('Right answer (private): 2'), 'apcspself hint');
+  const se = learn.TOOLS.ell.prepare({course: 'apcspself', level: '3.10-2', lang: 'es'}, ss);
+  assert(!se.error && !se.messages[0].content.includes('private') && se.cacheKey.startsWith('cspss:3.10-2:es:'), 'apcspself ell');
+  // AP Cybersecurity self-study practice questions (apcybersecurity/), its own data file
+  const ys = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcyberself.json'), 'utf8'));
+  assert.strictEqual(h.data('apcyberself'), 'apcyberself.json');
+  assert(Object.keys(ys).length === 96 && Object.values(ys).every(x => x.lesson && x.q && x.answer && x.choices.length === 4), 'apcyberself data');
+  const yh = h.prepare({course: 'apcyberself', level: '3.1-1', program: 'Picked: DNS poisoning', result: 'Not quite.'}, ys);
+  assert(!yh.error && yh.system.includes('AP Cybersecurity self-study course') && yh.messages[0].content.includes('10.0.5.1') && yh.messages[0].content.includes('Right answer (private): ARP poisoning'), 'apcyberself hint');
+  const ye = learn.TOOLS.ell.prepare({course: 'apcyberself', level: '3.1-1', lang: 'es'}, ys);
+  assert(!ye.error && !ye.messages[0].content.includes('private') && ye.cacheKey.startsWith('cyss:3.1-1:es:'), 'apcyberself ell');
   // scenes only these courses use (code, command window) reach the coach
   const apn = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apnetworking.json'), 'utf8'));
   const csp = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'apcsp.json'), 'utf8'));
   assert(Object.values(csp).some(x => x.scene.startsWith('Code:')) && Object.values(apn).some(x => / window:\n/.test(x.scene)), 'code + terminal scenes');
+  // AI Olympiad self-study exercises
+  const aio = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'assets', 'ai', 'aiolympiad.json'), 'utf8'));
+  assert.strictEqual(h.data('aiolympiad'), 'aiolympiad.json');
+  assert(Object.keys(aio).length >= 170 && Object.values(aio).every(x => x.lesson && x.task && x.solution), 'aiolympiad data');
+  const ah = h.prepare({course: 'aiolympiad', level: '2-5a', program: 'doubled = nums * 2 # mail me at a@b.com', result: 'doubled is [3, 5, 7, 3, 5, 7]'}, aio);
+  const au = ah.messages[0].content;
+  assert(ah.system.includes('USA AI Olympiad') && au.includes('Doubling went wrong') && au.includes('Solution (private)') && au.includes('doubled is [3, 5, 7') && !au.includes('a@b.com'), 'aiolympiad hint');
+  assert(h.prepare({course: 'aiolympiad', level: '2-5a'}, aio).messages[0].content.includes('Not checked yet.'));
+  assert(h.prepare({course: 'aiolympiad', level: '12-1a'}, aio).error);
+  const ae = learn.TOOLS.ell.prepare({course: 'aiolympiad', level: '2-5a', lang: 'zh'}, aio);
+  assert(!ae.error && ae.system.includes('USA AI Olympiad') && !ae.messages[0].content.includes('private') && !ae.messages[0].content.includes('np.array([3, 5, 7])') && ae.cacheKey.startsWith('aio:2-5a:zh:'), 'aiolympiad ell');
   console.log('hint checks passed');
 }
 

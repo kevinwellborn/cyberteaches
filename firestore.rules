@@ -51,6 +51,62 @@ service cloud.firestore {
       allow read: if signedIn() && request.auth.token.email == "kevinwellborn714@gmail.com";
     }
 
+    // Family Edition and Family Dashboard (academy/family/family.js): a parent's account with child profiles (nickname + picture only).
+    // plan (the paid yearly Family plan) is written only by the Stripe Cloud Functions (functions/family.js), and code
+    // (the family sign-in code) only by functions/family-kids.js, never here.
+    // access = the family registration: the parent may add it once, as 'pending'. functions/family-kids.js approves it
+    // automatically once the email is confirmed (the form allows 1 to 4 children; Kevin can raise maxKids to 6); otherwise only the admin changes it
+    // (status; maxKids, the number of child logins allowed; until, the end of the free access, a date like '2027-06-30').
+    function famKidsOk(d) {
+      return (!('kids' in d) || (d.kids is list && d.kids.size() <= 6))
+        && (!('email' in d) || (d.email is string && d.email.size() <= 120));
+    }
+    function famAccessOk(a) {
+      return a is map && a.keys().hasOnly(['status', 'name', 'kids', 'grades', 'state', 'note', 'interests', 'agree', 'requestedAt'])
+        && a.status == 'pending' && a.agree == true && a.requestedAt == request.time
+        && a.name is string && a.name.size() > 0 && a.name.size() <= 80
+        && a.kids is int && a.kids >= 1 && a.kids <= 4
+        && (!('grades' in a) || (a.grades is list && a.grades.size() <= 14))
+        && (!('state' in a) || (a.state is string && a.state.size() <= 40))
+        && (!('note' in a) || (a.note is string && a.note.size() <= 1000))
+        && (!('interests' in a) || (a.interests is list && a.interests.size() <= 20));
+    }
+    // A child login made by the parent (functions/family-kids.js) carries the claims fam (parent uid) and kid.
+    // If Kevin turns a family off (access.status not 'approved'), its child logins stop working too.
+    function famChild(uid, kid) { return signedIn() && request.auth.token.fam == uid && request.auth.token.kid == kid
+      && get(/databases/$(database)/documents/families/$(uid)).data.get('access', {}).get('status', '') == 'approved'; }
+    match /families/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['kids', 'email', 'access']) && famKidsOk(request.resource.data)
+        && (!('access' in request.resource.data) || famAccessOk(request.resource.data.access));
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['kids', 'email', 'access']) && famKidsOk(request.resource.data)
+        && (!('access' in request.resource.data.diff(resource.data).affectedKeys())
+            || (!('access' in resource.data) && famAccessOk(request.resource.data.access)));
+      // The admin approves or rejects a family and sets how many child logins it may make.
+      allow update: if isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['access'])
+        && request.resource.data.access.diff(resource.data.access).affectedKeys().hasOnly(['status', 'maxKids', 'decidedAt', 'until', 'auto'])
+        && request.resource.data.access.status in ['pending', 'approved', 'rejected']
+        && (!('maxKids' in request.resource.data.access) || (request.resource.data.access.maxKids is int
+            && request.resource.data.access.maxKids >= 1 && request.resource.data.access.maxKids <= 6));
+      // One child's progress: Rover Family Edition (progress, bonus, programs, stars, solved), the courses the parent
+      // assigned (courses), and self-study course progress (cp.<course>.u<unit>, saved by academy/family/track.js).
+      match /kids/{kid} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || famChild(uid, kid));
+        allow create, update: if signedIn() && request.auth.uid == uid && kid.matches('^[a-z0-9]{6,20}$')
+          && request.resource.data.keys().hasOnly(['progress', 'bonus', 'programs', 'stars', 'solved', 'updatedAt', 'courses', 'cp', 'name', 'pic'])
+          && (!('programs' in request.resource.data) || (request.resource.data.programs is string && request.resource.data.programs.size() <= 300000))
+          && (!('courses' in request.resource.data) || (request.resource.data.courses is list && request.resource.data.courses.size() <= 20));
+        // The child saves only their own course progress, never the courses list or their name.
+        allow create, update: if famChild(uid, kid)
+          && request.resource.data.keys().hasOnly(['progress', 'bonus', 'programs', 'stars', 'solved', 'updatedAt', 'courses', 'cp', 'name', 'pic'])
+          && request.resource.data.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly(['cp', 'updatedAt'])
+          && (!('cp' in request.resource.data) || request.resource.data.cp is map);
+        allow delete: if signedIn() && request.auth.uid == uid;
+      }
+    }
+
     // Classes are created by teachers. Any signed-in student can look one up by its code to join.
     match /classes/{code} {
       allow read: if signedIn();
